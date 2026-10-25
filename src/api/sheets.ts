@@ -46,10 +46,13 @@ export async function sheetUrl(sheet: CourseSheet): Promise<string> {
   return data.signedUrl;
 }
 
-// Matière → chapitre → fiches, dans l'ordre de listSheets().
+// Matière → chapitre → fiches. Tri « naturel » des chapitres : SEPI 2 avant SEPI 10.
 export function groupSheets(sheets: CourseSheet[]) {
+  const natural = (a: string | null, b: string | null) => (a ?? "").localeCompare(b ?? "", "fr", { numeric: true });
+  const sorted = [...sheets].sort((a, b) =>
+    natural(a.subject, b.subject) || natural(a.chapter, b.chapter) || natural(a.title, b.title));
   const subjects = new Map<string, Map<string, CourseSheet[]>>();
-  for (const s of sheets) {
+  for (const s of sorted) {
     const chapters = subjects.get(s.subject) ?? new Map<string, CourseSheet[]>();
     subjects.set(s.subject, chapters);
     const key = s.chapter ?? "";

@@ -295,7 +295,12 @@ function check(cond, msg) {
     check(backend.db.course_sheets.length === 2 && backend.db.course_sheets[0].chapter === "SEPI 1", "2 fiches de cours enregistrées");
     await shot("15-admin-fiches");
     await page.click(".nav >> text=Fiches de cours");
-    await page.waitForSelector("h3:has-text('SEPI 1')");
+    await page.click(".folder:has-text('Cardiologie')");
+    await page.waitForSelector(".folder:has-text('SEPI 1')");
+    await shot("16-fiches-dossiers");
+    await page.click(".folder:has-text('SEPI 1')");
+    await page.waitForSelector("text=Pathologie vasculaire");
+    check(true, "navigation par dossiers matière › chapitre");
     await shot("16-fiches");
     await page.click("text=Physiologie cardiaque");
     await page.waitForSelector("iframe.pdf-frame");

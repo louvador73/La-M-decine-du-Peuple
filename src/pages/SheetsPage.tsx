@@ -1,56 +1,114 @@
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { getSheet, groupSheets, listSheets, sheetUrl } from "../api/sheets";
-import { Chips, Empty, ErrorBox, Spinner } from "../components/ui";
+import { Empty, ErrorBox, Spinner } from "../components/ui";
 import { useAsync } from "../lib/useAsync";
+import type { CourseSheet } from "../types";
 
-// Liste des fiches de cours, par matière puis par chapitre.
+const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? "s" : ""}`;
+
+// Lien vers un dossier : /fiches?matiere=…&chapitre=…
+export function folderLink(subject?: string, chapter?: string | null) {
+  const params = new URLSearchParams();
+  if (subject) params.set("matiere", subject);
+  if (subject && chapter) params.set("chapitre", chapter);
+  const q = params.toString();
+  return q ? `/fiches?${q}` : "/fiches";
+}
+
+function Folder({ to, name, count, sub }: { to: string; name: string; count: number; sub?: string }) {
+  return (
+    <Link className="folder" to={to}>
+      <svg className="folder-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4l2 2.5h7A2.5 2.5 0 0 1 21 9v8.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z" />
+      </svg>
+      <span className="folder-name">{name}</span>
+      <span className="muted small">{sub ? `${sub} · ` : ""}{plural(count, "fiche")}</span>
+    </Link>
+  );
+}
+
+function SheetList({ sheets, showPath }: { sheets: CourseSheet[]; showPath?: boolean }) {
+  return (
+    <ul className="qlist">
+      {sheets.map((s) => (
+        <li key={s.id}>
+          <Link className="qlink" to={`/fiches/${s.id}`}>{s.title}</Link>
+          <span className="qx">
+            {showPath && <span className="muted small">{s.subject}{s.chapter ? ` › ${s.chapter}` : ""}</span>}
+            <span className="tag">PDF</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// Fiches de cours rangées en dossiers : matières, puis chapitres, puis fiches.
 export function SheetsPage() {
   const { data: sheets, error } = useAsync(listSheets, []);
-  const [subject, setSubject] = useState<string | null>(null);
+  const [params] = useSearchParams();
   const [search, setSearch] = useState("");
 
   if (error) return <ErrorBox message={error} />;
   if (!sheets) return <Spinner />;
 
   const groups = groupSheets(sheets);
-  const subjects = [...groups.keys()];
-  const current = subject && groups.has(subject) ? subject : subjects[0];
+  const subject = params.get("matiere");
+  const chapters = subject ? groups.get(subject) : undefined;
+  const chapter = chapters ? params.get("chapitre") : null;
+  const inChapter = chapter !== null && chapters?.has(chapter) ? chapters.get(chapter)! : null;
+
   const needle = search.trim().toLowerCase();
+  const scope = inChapter ?? (chapters ? [...chapters.values()].flat() : sheets);
+  const found = needle ? scope.filter((s) => s.title.toLowerCase().includes(needle)) : null;
+
+  let body;
+  if (found) {
+    body = found.length ? <SheetList sheets={found} showPath={!inChapter} /> : <Empty>Aucune fiche ne correspond.</Empty>;
+  } else if (inChapter) {
+    body = <SheetList sheets={inChapter} />;
+  } else if (chapters) {
+    // Les fiches sans chapitre restent à la racine de la matière.
+    const loose = chapters.get("") ?? [];
+    body = (
+      <>
+        <div className="folders">
+          {[...chapters].filter(([c]) => c).map(([c, list]) => (
+            <Folder key={c} to={folderLink(subject!, c)} name={c} count={list.length} />
+          ))}
+        </div>
+        {loose.length > 0 && <SheetList sheets={loose} />}
+      </>
+    );
+  } else {
+    body = (
+      <div className="folders">
+        {[...groups].map(([s, chs]) => {
+          const count = [...chs.values()].reduce((n, l) => n + l.length, 0);
+          const named = [...chs.keys()].filter((c) => c).length;
+          return <Folder key={s} to={folderLink(s)} name={s} count={count} sub={named ? plural(named, "dossier") : undefined} />;
+        })}
+      </div>
+    );
+  }
 
   return (
     <>
       <h1 className="page-title">Fiches de cours</h1>
-      {subjects.length === 0 ? <Empty>Aucune fiche pour l'instant.</Empty> : (
-        <>
-          {subjects.length > 1 && (
-            <Chips value={current} onChange={setSubject} options={subjects.map((s) => [s, s] as [string, string])} />
-          )}
-          <section className="card">
-            <div className="toolbar">
-              <h2>{current}</h2>
-              <input className="input" type="search" placeholder="Rechercher une fiche" value={search}
-                onChange={(e) => setSearch(e.target.value)} />
-            </div>
-            {[...groups.get(current)!].map(([chapter, list]) => {
-              const shown = list.filter((s) => !needle || s.title.toLowerCase().includes(needle));
-              if (!shown.length) return null;
-              return (
-                <div key={chapter}>
-                  {chapter && <h3>{chapter}</h3>}
-                  <ul className="qlist">
-                    {shown.map((s) => (
-                      <li key={s.id}>
-                        <Link className="qlink" to={`/fiches/${s.id}`}>{s.title}</Link>
-                        <span className="qx"><span className="tag">PDF</span></span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
-          </section>
-        </>
+      {sheets.length === 0 ? <Empty>Aucune fiche pour l'instant.</Empty> : (
+        <section className="card">
+          <div className="toolbar">
+            <h2 className="crumbs-title">
+              {chapters ? <Link to={folderLink()}>Toutes les matières</Link> : "Toutes les matières"}
+              {chapters && <> › {inChapter ? <Link to={folderLink(subject!)}>{subject}</Link> : subject}</>}
+              {inChapter && <> › {chapter}</>}
+            </h2>
+            <input className="input" type="search" placeholder="Rechercher une fiche" value={search}
+              onChange={(e) => setSearch(e.target.value)} />
+          </div>
+          {body}
+        </section>
       )}
     </>
   );
@@ -72,7 +130,8 @@ export function SheetView() {
   return (
     <>
       <p className="muted small crumbs">
-        <Link to="/fiches">Fiches de cours</Link> › {sheet.subject}{sheet.chapter ? ` › ${sheet.chapter}` : ""}
+        <Link to="/fiches">Fiches de cours</Link> › <Link to={folderLink(sheet.subject)}>{sheet.subject}</Link>
+        {sheet.chapter && <> › <Link to={folderLink(sheet.subject, sheet.chapter)}>{sheet.chapter}</Link></>}
       </p>
       <div className="toolbar">
         <h1 className="page-title">{sheet.title}</h1>
