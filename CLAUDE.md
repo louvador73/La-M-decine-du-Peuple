@@ -15,10 +15,11 @@ Fait :
 - Fonction `admin-users` déployée (via `POST /v1/projects/{ref}/functions/deploy?slug=admin-users`, en multipart, sans la CLI).
 - Compte admin `lounis` (`lounis@ancrage.local`) créé avec un mot de passe temporaire, transmis à Lounis.
 - Annale SQI 2024 importée (23 QCM).
+- Site en ligne sur Vercel : https://la-m-decine-du-peuple-kjcr.vercel.app (connexion de Lounis vérifiée côté Supabase). Le réseau de l'environnement cloud bloque ce domaine tant qu'il n'est pas ajouté aux domaines autorisés.
 
 Reste à faire :
 1. Désactiver l'inscription libre : le jeton n'a pas le droit `project_admin_write`, Lounis doit le faire dans le tableau de bord (Authentication → Sign In / Providers → Email).
-2. Déploiement Vercel (projet `la-m-decine-du-peuple-kjcr`) avec `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` (clé `sb_publishable_…`), puis vérifier le site en ligne.
+2. Lounis change son mot de passe temporaire.
 3. Supprimer le jeton Supabase une fois le site en ligne.
 
 La clé `service_role` (récupérée via `GET /v1/projects/{ref}/api-keys?reveal=true`) ne doit jamais être écrite dans Git.
