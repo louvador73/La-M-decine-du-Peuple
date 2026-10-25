@@ -8,9 +8,9 @@ function createBackend() {
   const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], sheet_reads: [], quest_claims: [],
     // Extrait du catalogue de la migration 20261025050000_shop.sql.
     shop_items: [
-      { id: "cadre-president-ecg", kind: "frame", name: "Président de l'ECG", description: "Cadre rouge qui bat comme un cœur.", price: 80, style: { a: "#dc2626", b: "#fca5a5", pulse: true }, available: true, position: 2 },
+      { id: "cadre-president-ecg", kind: "frame", name: "Président de l'ECG", description: "Cadre rouge qui bat comme un cœur.", price: 80, style: { a: "#dc2626", b: "#fca5a5", pulse: true, emblem: "faluche", emblemPos: "top" }, available: true, position: 2 },
       { id: "titre-rat-bump", kind: "title", name: "Rat de la BUMP", description: "Habite à la bibliothèque.", price: 5, style: { a: "#92400e" }, available: true, position: 6 },
-      { id: "titre-imam", kind: "title", name: "Imam", description: "Guide spirituel de la promo.", price: 30, style: { a: "#15803d" }, available: true, position: 1 },
+      { id: "titre-67ers", kind: "title", name: "67ers", description: "Fierté du Bas-Rhin.", price: 30, style: { a: "#b91c1c" }, available: true, position: 8 },
       { id: "theme-crous", kind: "theme", name: "Abonné du Crous", description: "Bientôt disponible.", price: 150, style: { a: "#0369a1", b: "#7dd3fc" }, available: false, position: 2 },
     ],
     purchases: [], equipment: [],
