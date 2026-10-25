@@ -46,19 +46,31 @@ export const EMBLEMS: Record<string, ReactNode> = {
         fill="#fbbf24" stroke={INK} strokeWidth="1.5" strokeLinejoin="round" transform="translate(0 6)" />
     </>
   ),
-  // Président de l'ECG : la faluche, béret de velours noir au bandeau rouge de médecine, avec ses insignes.
+  // Président de l'ECG : la faluche, béret de velours noir couvert de pin's, ruban rouge de médecine
+  // en V jusqu'au blason, et l'insigne doré qui pend.
   faluche: (
     <>
-      <path d="M48 40l5 18-4-3-3 4-3-17z" fill="#fbbf24" {...line} strokeWidth="2.5" />
-      <path d="M43 41l3 17-4-3-4 3 1-17z" fill="#dc2626" {...line} strokeWidth="2.5" />
-      <path d="M6 33Q6 13 32 11q26 2 26 22-12 7-26 7T6 33z" fill="#27273a" {...line} />
-      <ellipse cx="32" cy="11" rx="3.5" ry="2.2" fill="#27273a" stroke={INK} strokeWidth="2" />
-      <path d="M6 33q12 8 26 8t26-8v6q-12 9-26 9T6 39z" fill="#b91c1c" {...line} />
-      <path d="M14 22q6-7 15-8" stroke="#fff" strokeWidth="3" opacity=".3" fill="none" strokeLinecap="round" />
-      <circle cx="21" cy="27" r="5.5" fill="#fff" stroke={INK} strokeWidth="2" />
-      <path d="M16.5 27h2l1.2-3 1.8 6 1.5-4.5 1 1.5h1.5" fill="none" stroke="#dc2626" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
-      <path d="M41 30c-4-3-6-5-6-7.5a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 2.5-2 4.5-6 7.5z" fill="#ef4444" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
-      <path d="m31 21 1.2-2.6 2.8-.4-2-2 .5-2.8-2.5 1.3-2.5-1.3.5 2.8-2 2 2.8.4z" fill="#fbbf24" stroke={INK} strokeWidth="1.3" strokeLinejoin="round" />
+      <path d="M49 36l5 17-4-3-3 4-2-16z" fill="#dc2626" {...line} strokeWidth="2.2" />
+      <path d="m51 50 1.8 2.6 3.2-.4-1.8 2.7 1.8 2.7-3.2-.4-1.8 2.6-1.8-2.6-3.2.4 1.8-2.7-1.8-2.7 3.2.4z" fill="#fbbf24" stroke={INK} strokeWidth="1.4" strokeLinejoin="round" />
+      <path d="M3 30Q5 13 32 11q27 2 29 19-7 12-29 12T3 30z" fill="#27273a" {...line} />
+      <ellipse cx="32" cy="11.5" rx="3.5" ry="2" fill="#27273a" stroke={INK} strokeWidth="2" />
+      <path d="M12 21q6-7 16-9" stroke="#fff" strokeWidth="3" opacity=".22" fill="none" strokeLinecap="round" />
+      <path d="M15 13q8 9 13 18l4-1q-6-11-13-19z" fill="#dc2626" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <path d="M49 13q-8 9-13 18l-4-1q6-11 13-19z" fill="#dc2626" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <path d="M26 28h12v5.5q0 4.5-6 6.5-6-2-6-6.5z" fill="#b91c1c" stroke="#fbbf24" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M27.5 33.5h2l1-2.5 1.5 5 1.2-3.5.8 1h1.5" fill="none" stroke="#fff" strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round" />
+      <circle cx="10" cy="28" r="2.8" fill="#fbbf24" stroke={INK} strokeWidth="1.3" />
+      <rect x="14" y="19" width="5" height="5" rx="1" fill="#3b82f6" stroke={INK} strokeWidth="1.3" transform="rotate(-12 16.5 21.5)" />
+      <circle cx="20" cy="29" r="2.6" fill="#f472b6" stroke={INK} strokeWidth="1.3" />
+      <rect x="9" y="33" width="6" height="3.5" rx="1" fill="#22c55e" stroke={INK} strokeWidth="1.3" />
+      <path d="M23 15.5l1.5 1.5-1.5 1.5-1.5-1.5z" fill="#fbbf24" stroke={INK} strokeWidth="1.1" />
+      <circle cx="40" cy="18" r="3.6" fill="#fff" stroke={INK} strokeWidth="1.3" />
+      <path d="M37.3 18h1.2l.8-2 1.1 4 .9-3 .6 1h1.1" fill="none" stroke="#dc2626" strokeWidth="1.1" strokeLinejoin="round" strokeLinecap="round" />
+      <path d="M47 26.5c-2.6-2-3.9-3.3-3.9-4.9a2 2 0 0 1 3.9-.6 2 2 0 0 1 3.9.6c0 1.6-1.3 2.9-3.9 4.9z" fill="#ef4444" stroke={INK} strokeWidth="1.3" strokeLinejoin="round" />
+      <path d="m54 27 .9 1.9 2.1.3-1.5 1.5.4 2.1-1.9-1-1.9 1 .4-2.1-1.5-1.5 2.1-.3z" fill="#fbbf24" stroke={INK} strokeWidth="1.1" strokeLinejoin="round" />
+      <rect x="41" y="31" width="5" height="4" rx="1" fill="#a855f7" stroke={INK} strokeWidth="1.3" />
+      <circle cx="51" cy="19" r="2.2" fill="#f97316" stroke={INK} strokeWidth="1.2" />
+      <path d="M33 15h4v3h-4z" fill="#e5e7eb" stroke={INK} strokeWidth="1.1" />
     </>
   ),
 };

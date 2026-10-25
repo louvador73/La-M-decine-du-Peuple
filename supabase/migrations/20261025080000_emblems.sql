@@ -4,7 +4,7 @@ update public.shop_items set style = style || '{"emblem": "rat"}', description =
 where id = 'cadre-rat-bump';
 update public.shop_items set style = style || '{"emblem": "67"}', description = 'L''autocollant 67, rouge et blanc.'
 where id = 'cadre-67ers';
-update public.shop_items set style = style || '{"emblem": "faluche", "emblemPos": "top"}', description = 'La faluche de médecine sur la tête, et un cœur qui bat.'
+update public.shop_items set style = style || '{"emblem": "faluche", "emblemPos": "top"}', description = 'La faluche couverte de pin''s sur la tête, et un cœur qui bat.'
 where id = 'cadre-president-ecg';
 
 -- Personne ne possédait ces articles au moment du retrait.
