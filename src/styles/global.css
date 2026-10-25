@@ -84,7 +84,9 @@ code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-
 .top { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
 .top-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 820px; margin: 0 auto; padding: 12px 16px 4px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); text-decoration: none; }
-.logo { width: 22px; height: 22px; border-radius: 6px; background: var(--accent); flex: none; }
+.logo { width: 26px; height: 26px; border-radius: 7px; flex: none; display: block; }
+.big-brand .logo { width: 34px; height: 34px; border-radius: 9px; }
+.top .brand { min-width: 0; white-space: nowrap; }
 .user { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .user .muted { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 

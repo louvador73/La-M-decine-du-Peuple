@@ -1,4 +1,4 @@
-# Ancrage QCM
+# La Médecine du Peuple
 
 Banque de QCM de médecine, réservée aux personnes qui ont un identifiant :
 

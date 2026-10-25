@@ -19,7 +19,7 @@ export function Layout() {
     <>
       <header className="top">
         <div className="top-in">
-          <NavLink to="/" className="brand"><span className="logo" aria-hidden="true" />Ancrage QCM</NavLink>
+          <NavLink to="/" className="brand"><img className="logo" src="/favicon.svg" alt="" />La Médecine du Peuple</NavLink>
           <div className="user">
             <NavLink to="/mot-de-passe" className="muted small" title="Changer mon mot de passe">
               {profile?.display_name || profile?.username}

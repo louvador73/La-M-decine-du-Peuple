@@ -24,7 +24,7 @@ export function LoginPage() {
   return (
     <div className="login">
       <form className="card login-card" onSubmit={submit}>
-        <div className="brand big-brand"><span className="logo" aria-hidden="true" />Ancrage QCM</div>
+        <div className="brand big-brand"><img className="logo" src="/favicon.svg" alt="" />La Médecine du Peuple</div>
         <p className="muted">Connecte-toi avec les identifiants qu'on t'a donnés.</p>
         <label className="field">
           <span>Identifiant</span>

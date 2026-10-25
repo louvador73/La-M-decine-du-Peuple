@@ -1,4 +1,4 @@
-# Ancrage QCM — notes pour Claude
+# La Médecine du Peuple (ex-« Ancrage QCM ») — notes pour Claude
 
 Site de QCM de médecine (React + TypeScript + Vite, Supabase, hébergement Vercel). Voir README.md pour les fonctionnalités, l'organisation du code et la mise en ligne.
 
