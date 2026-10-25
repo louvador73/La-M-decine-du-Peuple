@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Chips, ErrorBox, Spinner } from "../components/ui";
-import { TagFilter } from "../components/TagFilter";
+import { FOLDER_ICON, TagFolders } from "../components/TagFolders";
 import { plural } from "../lib/format";
 import { shuffle } from "../lib/shuffle";
 import { useLibrary, useProgress } from "../lib/useLibrary";
@@ -49,6 +49,13 @@ export function StudyPage({ mode }: { mode: "libre" | "colle" }) {
     });
   }, [lib, progress, cfg]);
 
+  // Nombre de QCM par banque, pour les dossiers de banques.
+  const bankCounts = useMemo(() => {
+    const m = new Map<string, number>();
+    lib?.questions.forEach((q) => { if (q.bank_id) m.set(q.bank_id, (m.get(q.bank_id) ?? 0) + 1); });
+    return m;
+  }, [lib]);
+
   // Nombre de QCM disponibles par tag avec les autres filtres.
   const tagCounts = useMemo(() => {
     const m = new Map<string, number>();
@@ -86,37 +93,49 @@ export function StudyPage({ mode }: { mode: "libre" | "colle" }) {
       <p className="muted">{INTRO[mode]}</p>
 
       <section className="card">
-        <h3>Banque</h3>
-        <Chips value={cfg.bankId} onChange={(bankId) => set({ bankId })}
-          options={[["all", "Toutes"], ...lib.banks.map((b) => [b.id, b.name] as [string, string])]} />
+        <h3><span className="step">1</span> Banque</h3>
+        <div className="folders">
+          {[["all", "Toutes les banques", lib.questions.length] as const,
+            ...lib.banks.map((b) => [b.id, b.name, bankCounts.get(b.id) ?? 0] as const)].map(([id, name, n]) => (
+            <button type="button" key={id} className={"folder bank-tile" + (cfg.bankId === id ? " on" : "")}
+              aria-pressed={cfg.bankId === id} onClick={() => set({ bankId: id })}>
+              {FOLDER_ICON}
+              <span className="folder-name">{name}</span>
+              <span className="muted small">{plural(n, "QCM")}</span>
+            </button>
+          ))}
+        </div>
 
-        <h3>Tags</h3>
-        <TagFilter tags={lib.tags} selected={cfg.tagIds} onChange={(tagIds) => set({ tagIds })} counts={tagCounts} />
+        <h3><span className="step">2</span> Tags <span className="muted small">(facultatif)</span></h3>
+        <TagFolders tags={lib.tags} selected={cfg.tagIds} onChange={(tagIds) => set({ tagIds })} counts={tagCounts} />
 
-        <h3>Type de question</h3>
+        <h3><span className="step">3</span> Réglages</h3>
+        <div className="settings">
+        <div className="setting-label">Type de question</div>
         <Chips value={cfg.type} onChange={(type) => set({ type })} options={[
           ["all", "Tous"], ["multiple", "Réponses multiples"], ["single", "Réponse unique"], ["qroc", "QROC"]]} />
 
-        <h3>QCM</h3>
+        <div className="setting-label">QCM</div>
         <Chips value={cfg.seen} onChange={(seen) => set({ seen })} options={[
           ["all", "Tous"], ["new", "Jamais faits"], ["failed", "Ratés la dernière fois"]]} />
 
-        <h3>Ordre</h3>
+        <div className="setting-label">Ordre</div>
         <Chips value={cfg.order} onChange={(order) => set({ order })} options={[
           ["source", "Ordre des annales"], ["random", "Aléatoire"]]} />
 
         {mode === "colle" && (
           <>
-            <h3>Nombre de QCM</h3>
+            <div className="setting-label">Nombre de QCM</div>
             <Chips value={cfg.count} onChange={(count) => set({ count })} options={[
               [10, "10"], [20, "20"], [40, "40"], [0, "Tous"]]} />
-            <h3>Chronomètre</h3>
+            <div className="setting-label">Chronomètre</div>
             <Chips value={cfg.timed ? 1 : 0} onChange={(v) => set({ timed: v === 1 })} options={[[1, "Oui"], [0, "Non"]]} />
           </>
         )}
+        </div>
 
-        <div className="actions">
-          <button type="button" className="btn primary" disabled={!size} onClick={start}>
+        <div className="actions start-bar">
+          <button type="button" className="btn primary block start-btn" disabled={!size} onClick={start}>
             {size ? `Commencer (${plural(size, "QCM")})` : "Aucun QCM avec ces filtres"}
           </button>
         </div>

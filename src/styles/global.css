@@ -361,7 +361,7 @@ button.qlink { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: 
 }
 .folder:hover, .folder:focus-visible { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
 .folder-icon { width: 34px; height: 34px; fill: var(--accent); }
-.folder-name { font-weight: 600; overflow-wrap: anywhere; }
+.folder-name { font-weight: 600; overflow-wrap: break-word; hyphens: auto; }
 .crumbs-title { font-size: 18px; }
 .crumbs-title a { color: var(--accent); text-decoration: none; }
 .crumbs-title a:hover { text-decoration: underline; }
@@ -493,3 +493,28 @@ a.quest-alt { color: var(--q); }
   background: linear-gradient(135deg, var(--badge-a) 0 50%, var(--badge-b) 50% 100%);
 }
 a.coins { text-decoration: none; }
+
+/* Mode libre et colle : choix par dossiers */
+button.folder { font: inherit; text-align: left; cursor: pointer; position: relative; }
+.folder.on { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.tile-check {
+  position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 22px; height: 22px;
+  border-radius: 50%; border: 1.5px solid var(--line); font-size: 13px; font-weight: 800; color: var(--on-accent);
+}
+.folder.on .tile-check { background: var(--accent); border-color: var(--accent); }
+.tag-tile { padding: 12px; }
+.tag-tile .folder-name { padding-right: 24px; font-size: 15px; }
+.step {
+  display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 6px; border-radius: 50%;
+  font-size: 13px; color: var(--on-accent); background: var(--accent); vertical-align: 1px;
+}
+.picked { align-items: center; }
+.small-crumbs { font-size: 15px; font-weight: 600; margin: 4px 0 10px; }
+.small-crumbs .link { color: var(--accent); font-weight: 600; }
+.settings .setting-label { font-size: 13px; font-weight: 600; color: var(--muted); margin-top: 8px; }
+.settings .chips { margin-top: 4px; }
+.start-bar {
+  position: sticky; bottom: 0; margin: 16px -4px -4px; padding: 12px 4px 4px;
+  background: linear-gradient(transparent, var(--surface) 30%);
+}
+.start-btn { padding: 14px; font-size: 17px; }

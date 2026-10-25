@@ -143,9 +143,11 @@ function check(cond, msg) {
 
     // Mode libre filtré sur le tag ECG
     await page.click(".nav >> text=Mode libre");
-    await page.click("button.chip:has-text('ECG')");
+    await page.click(".folder:has-text('Matière')");
+    await page.click(".tag-tile:has-text('ECG')");
     await page.waitForSelector("text=Commencer (3 QCM)");
     check(true, "filtre par tag : 3 QCM ECG");
+    await shot("06b-libre-dossiers");
     await page.click("text=Commencer (3 QCM)");
     await page.waitForSelector(".session-head");
     await page.click(".opt >> text=Bloc atrio-ventriculaire du 1er degré");
