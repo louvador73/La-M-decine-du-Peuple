@@ -7,19 +7,21 @@ export function xpFor(attempts: Pick<Attempt, "score">[]): number {
   return attempts.reduce((xp, a) => xp + 10 + Math.round(10 * a.score), 0);
 }
 
-// Le niveau n demande 100 × n XP pour passer au suivant.
+// On démarre au niveau 0 ; le niveau n demande 100 × n XP (100 pour le niveau 0) pour passer au suivant.
 export function levelFor(xp: number) {
-  let level = 1;
+  let level = 0;
   let rest = xp;
-  while (rest >= 100 * level) {
-    rest -= 100 * level;
+  const cost = (n: number) => 100 * Math.max(1, n);
+  while (rest >= cost(level)) {
+    rest -= cost(level);
     level++;
   }
-  return { level, into: rest, needed: 100 * level };
+  return { level, into: rest, needed: cost(level) };
 }
 
 // Grades par ordre croissant, avec le niveau à partir duquel on les obtient.
 const RANKS: [number, string][] = [
+  [0, "Tahane"],
   [1, "P1 fébrile en pré-rentrée"],
   [3, "P1 aguerri"],
   [5, "P2-D1"],

@@ -129,9 +129,10 @@ describe("accueil ludique", () => {
 
   it("calcule l'XP, le niveau et le grade", () => {
     expect(xpFor([{ score: 1 }, { score: 0 }, { score: 0.5 }])).toBe(20 + 10 + 15);
-    expect(levelFor(0)).toEqual({ level: 1, into: 0, needed: 100 });
-    expect(levelFor(150)).toEqual({ level: 2, into: 50, needed: 200 });
-    expect(levelFor(300).level).toBe(3);
+    expect(levelFor(0)).toEqual({ level: 0, into: 0, needed: 100 });
+    expect(levelFor(150)).toEqual({ level: 1, into: 50, needed: 100 });
+    expect(levelFor(250)).toEqual({ level: 2, into: 50, needed: 200 });
+    expect(rankFor(0)).toBe("Tahane");
     expect(rankFor(1)).toBe("P1 fébrile en pré-rentrée");
     expect(rankFor(4)).toBe("P1 aguerri");
     expect(rankFor(8)).toBe("Externe");

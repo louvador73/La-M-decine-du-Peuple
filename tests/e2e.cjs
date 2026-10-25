@@ -209,7 +209,7 @@ function check(cond, msg) {
     const due = Number(await page.textContent("[data-quest=ancrage] .quest-count"));
     check(due > 0, `accueil : ${due} QCM à revoir`);
     check(await page.isVisible(".quest.advised[data-quest=ancrage]"), "l'accueil conseille l'ancrage quand des QCM sont dus");
-    check(Number(await page.textContent(".player-badge")) >= 1, "niveau du joueur affiché");
+    check(Number(await page.textContent(".player-badge")) >= 0, "niveau du joueur affiché");
     await shot("12-accueil");
     await page.click(".nav >> text=Progression");
     await page.waitForSelector(".hero .big");
