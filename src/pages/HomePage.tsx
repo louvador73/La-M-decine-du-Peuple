@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { claimQuest, dailyQuests, listClaims } from "../api/quests";
 import { listSheets } from "../api/sheets";
 import { useAuth } from "../auth/AuthProvider";
 import { ErrorBox, Spinner } from "../components/ui";
@@ -8,6 +9,7 @@ import { levelFor, rankFor, streakFor, xpFor } from "../lib/game";
 import { isDue } from "../lib/srs";
 import { useAsync } from "../lib/useAsync";
 import { useLibrary, useProgress } from "../lib/useLibrary";
+import type { DailyQuest } from "../types";
 
 type QuestId = "qcm" | "ancrage" | "fiches";
 
@@ -39,8 +41,14 @@ export function HomePage() {
   const { lib, error: e1 } = useLibrary();
   const { progress, error: e2 } = useProgress();
   const { data: sheets, error: e3 } = useAsync(listSheets, []);
-  if (e1 || e2 || e3) return <ErrorBox message={(e1 || e2 || e3)!} />;
-  if (!lib || !progress || !sheets) return <Spinner />;
+  const daily = useAsync(async () => {
+    const [quests, claims] = await Promise.all([dailyQuests(), listClaims()]);
+    return { quests, claims };
+  }, []);
+  const e4 = daily.error;
+  if (e1 || e2 || e3 || e4) return <ErrorBox message={(e1 || e2 || e3 || e4)!} />;
+  if (!lib || !progress || !sheets || !daily.data) return <Spinner />;
+  const { quests: todayQuests, claims } = daily.data;
 
   const now = Date.now();
   const known = new Set(lib.questions.map((q) => q.id));
@@ -49,7 +57,8 @@ export function HomePage() {
   const anchored = cards.filter((c) => c.state === "ancre").length;
   const fresh = lib.questions.filter((q) => !progress.lastByQuestion.has(q.id)).length;
 
-  const xp = xpFor(progress.attempts);
+  const xp = xpFor(progress.attempts) + claims.reduce((n, c) => n + c.xp, 0);
+  const coins = claims.reduce((n, c) => n + c.coins, 0);
   const { level, into, needed } = levelFor(xp);
   const streak = streakFor(progress.attempts, now);
   const name = profile?.display_name || profile?.username;
@@ -92,12 +101,17 @@ export function HomePage() {
           </div>
           <div className="player-meta">
             <span>{into} / {needed} XP</span>
+            <span className="coins" title="Pièces, à dépenser bientôt dans la boutique">
+              <span className="coin" aria-hidden="true" />{plural(coins, "pièce")}
+            </span>
             <span className={streak ? "streak on" : "streak"}>
               {streak ? `Série : ${plural(streak, "jour")}` : "Réponds à un QCM pour lancer ta série"}
             </span>
           </div>
         </div>
       </section>
+
+      <DailyQuests quests={todayQuests} onClaimed={daily.reload} />
 
       <h2 className="quest-heading">Choisis ta quête</h2>
       <div className="quests">
@@ -117,5 +131,60 @@ export function HomePage() {
 
       <p className="center muted small"><Link to="/progression">Voir ma progression détaillée</Link></p>
     </>
+  );
+}
+
+// Quêtes du jour : progression, puis bouton pour réclamer la récompense une fois terminée.
+function DailyQuests({ quests, onClaimed }: { quests: DailyQuest[]; onClaimed: () => void }) {
+  const [busy, setBusy] = useState<string | null>(null);
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const done = quests.filter((q) => q.claimed).length;
+
+  async function claim(q: DailyQuest) {
+    setBusy(q.id);
+    try {
+      const c = await claimQuest(q.id);
+      setMessage({ ok: true, text: `${q.title} : +${c.xp ? `${c.xp} XP` : plural(c.coins, "pièce")} !` });
+      onClaimed();
+    } catch (e) {
+      setMessage({ ok: false, text: (e as Error).message });
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  return (
+    <section className="card daily">
+      <div className="toolbar">
+        <h2>Quêtes du jour</h2>
+        <span className="muted small">{done} / {quests.length} terminées · renouvelées à minuit</span>
+      </div>
+      {message && <div className={message.ok ? "daily-msg ok" : "daily-msg bad"} role="status">{message.text}</div>}
+      <ul className="daily-list">
+        {quests.map((q) => {
+          const complete = q.progress >= q.target;
+          return (
+            <li key={q.id} className={q.claimed ? "daily-quest claimed" : "daily-quest"} data-daily={q.id}>
+              <div className="daily-main">
+                <div className="daily-title">{q.title}</div>
+                <div className="muted small">{q.description}</div>
+                <div className="daily-bar"><span style={{ width: `${(100 * q.progress) / q.target}%` }} /></div>
+              </div>
+              <div className="daily-side">
+                <span className={q.xp ? "reward xp-reward" : "reward coin-reward"}>
+                  {q.xp ? `+${q.xp} XP` : <><span className="coin" aria-hidden="true" />+{q.coins}</>}
+                </span>
+                {q.claimed
+                  ? <span className="daily-state">Réclamée ✓</span>
+                  : complete
+                    ? <button type="button" className="btn small-btn daily-claim" disabled={busy !== null}
+                        onClick={() => claim(q)}>{busy === q.id ? "…" : "Réclamer"}</button>
+                    : <span className="daily-state">{q.progress} / {q.target}</span>}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }

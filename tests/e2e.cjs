@@ -210,6 +210,13 @@ function check(cond, msg) {
     check(due > 0, `accueil : ${due} QCM à revoir`);
     check(await page.isVisible(".quest.advised[data-quest=ancrage]"), "l'accueil conseille l'ancrage quand des QCM sont dus");
     check(Number(await page.textContent(".player-badge")) >= 0, "niveau du joueur affiché");
+    // Quêtes du jour : 14 réponses aujourd'hui → « Échauffement » (10 QCM) est terminée, pas « Petit boulot » (15).
+    check(await page.isVisible("[data-daily=petit-boulot] >> text=14 / 15"), "progression d'une quête du jour");
+    const xpBefore = await page.textContent(".player-meta");
+    await page.click("[data-daily=echauffement] >> text=Réclamer");
+    await page.waitForSelector("[data-daily=echauffement] >> text=Réclamée");
+    check(backend.db.quest_claims.length === 1 && backend.db.quest_claims[0].xp === 50, "récompense de quête réclamée (+50 XP)");
+    check(await page.textContent(".player-meta") !== xpBefore, "l'XP de la quête s'ajoute au profil");
     await shot("12-accueil");
     await page.click(".nav >> text=Progression");
     await page.waitForSelector(".hero .big");
@@ -313,6 +320,11 @@ function check(cond, msg) {
     const src = await page.getAttribute("a:has-text('Ouvrir le PDF')", "href");
     const served = await page.evaluate((u) => fetch(u).then((r) => r.text()), src);
     check(served.startsWith("%PDF"), "la fiche s'ouvre en PDF via un lien signé");
+    await page.click(".nav >> text=Accueil");
+    await page.click("[data-daily=lecture-du-jour] >> text=Réclamer");
+    await page.waitForSelector(".coins:has-text('5 pièces')");
+    check(true, "ouvrir une fiche valide la quête de lecture et rapporte des pièces");
+    await shot("16b-quetes");
     await page.goto(`${BASE}/admin/fiches`);
     await page.click("li:has-text('Pathologie vasculaire') >> text=Supprimer");
     await page.waitForFunction(() => !document.body.innerText.includes("Pathologie vasculaire"));

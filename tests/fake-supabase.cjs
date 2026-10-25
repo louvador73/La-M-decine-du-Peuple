@@ -5,7 +5,7 @@
 const { randomUUID } = require("node:crypto");
 
 function createBackend() {
-  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [] };
+  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], sheet_reads: [], quest_claims: [] };
   const users = new Map(); // email → { id, password }
   const files = new Map();
   let attemptId = 1;
@@ -16,6 +16,32 @@ function createBackend() {
     users.set(`${username}@ancrage.local`, { id, password });
     db.profiles.push({ id, username, display_name, role, must_change_password, created_at: new Date().toISOString() });
     return id;
+  }
+
+  // Quêtes du jour, comme la fonction SQL daily_quests() : on prend ici toujours les deux premières
+  // quêtes XP et les deux premières quêtes pièces, pour des tests reproductibles.
+  const QUESTS = [
+    { id: "echauffement", title: "Échauffement", description: "Réponds à 10 QCM", metric: "answers", target: 10, xp: 50, coins: 0 },
+    { id: "rat-de-bibliotheque", title: "Rat de bibliothèque", description: "Ouvre 3 fiches de cours", metric: "reads", target: 3, xp: 40, coins: 0 },
+    { id: "petit-boulot", title: "Petit boulot", description: "Réponds à 15 QCM", metric: "answers", target: 15, xp: 0, coins: 10 },
+    { id: "lecture-du-jour", title: "Lecture du jour", description: "Ouvre une fiche de cours", metric: "reads", target: 1, xp: 0, coins: 5 },
+  ];
+  const today = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
+  function dailyQuests(userId) {
+    const isToday = (r) => r.user_id === userId && new Date(r.created_at).toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" }) === today();
+    const attempts = db.attempts.filter(isToday);
+    const counts = {
+      answers: attempts.length,
+      perfect: attempts.filter((a) => Number(a.score) === 1).length,
+      ancrage: attempts.filter((a) => a.mode === "ancrage").length,
+      colle: attempts.filter((a) => a.mode === "colle").length,
+      reads: db.sheet_reads.filter(isToday).length,
+    };
+    return QUESTS.map((q) => ({
+      ...q,
+      progress: Math.min(q.target, counts[q.metric]),
+      claimed: db.quest_claims.some((c) => c.user_id === userId && c.day === today() && c.quest_id === q.id),
+    }));
   }
 
   const view = () => db.questions.map((q) => ({
@@ -53,7 +79,8 @@ function createBackend() {
   function handleRest(method, table, params, headers, body, user) {
     const profile = user && db.profiles.find((p) => p.id === user.id);
     const canEdit = profile?.role === "admin" || profile?.role === "editor";
-    const scoped = table === "cards" || table === "attempts";
+    const scoped = ["cards", "attempts", "sheet_reads", "quest_claims"].includes(table);
+    if (table === "quest_claims" && method !== "GET") return [403, { message: "permission denied for table quest_claims" }];
     const content = ["banks", "tags", "questions", "question_tags", "course_sheets"].includes(table);
     if (!user) return [401, { message: "JWT manquant" }];
     if (method !== "GET" && content && !canEdit) {
@@ -255,6 +282,18 @@ function createBackend() {
       }
       files.set(key, { data, type });
       return reply(200, { Key: key, Id: randomUUID() });
+    }
+    if (p === "/rest/v1/rpc/daily_quests" || p === "/rest/v1/rpc/claim_quest") {
+      if (!user) return reply(401, { message: "JWT manquant" });
+      const quests = dailyQuests(user.id);
+      if (p.endsWith("daily_quests")) return reply(200, quests);
+      const q = quests.find((x) => x.id === json()?.p_quest);
+      if (!q) return reply(400, { message: "Cette quête n'est pas une quête du jour" });
+      if (q.claimed) return reply(400, { message: "Récompense déjà réclamée" });
+      if (q.progress < q.target) return reply(400, { message: "Quête pas encore terminée" });
+      const claim = { user_id: user.id, day: today(), quest_id: q.id, xp: q.xp, coins: q.coins, created_at: new Date().toISOString() };
+      db.quest_claims.push(claim);
+      return reply(200, claim);
     }
     if (p === "/rest/v1/rpc/password_changed") {
       const me = user && db.profiles.find((x) => x.id === user.id);

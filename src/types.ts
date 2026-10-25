@@ -85,3 +85,26 @@ export interface CourseSheet {
   file_size: number | null;
   created_at: string;
 }
+
+export type QuestMetric = "answers" | "perfect" | "ancrage" | "colle" | "reads";
+
+export interface DailyQuest {
+  id: string;
+  title: string;
+  description: string;
+  metric: QuestMetric;
+  target: number;
+  xp: number;
+  coins: number;
+  progress: number;
+  claimed: boolean;
+}
+
+export interface QuestClaim {
+  user_id: string;
+  day: string;
+  quest_id: string;
+  xp: number;
+  coins: number;
+  created_at: string;
+}

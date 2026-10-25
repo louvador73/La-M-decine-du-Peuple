@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
+import { recordSheetRead } from "../api/quests";
 import { getSheet, groupSheets, listSheets, sheetUrl } from "../api/sheets";
 import { Empty, ErrorBox, Spinner } from "../components/ui";
 import { useAsync } from "../lib/useAsync";
@@ -121,6 +122,9 @@ export function SheetView() {
     const sheet = await getSheet(id!);
     if (!sheet) throw new Error("Fiche introuvable");
     return { sheet, url: await sheetUrl(sheet) };
+  }, [id]);
+  useEffect(() => {
+    if (id) recordSheetRead(id).catch(() => {});
   }, [id]);
 
   if (error) return <ErrorBox message={error} />;
