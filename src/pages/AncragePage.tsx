@@ -6,6 +6,7 @@ import { plural, whenLabel } from "../lib/format";
 import { ANCHOR_INTERVAL, ANCHOR_STREAK, isDue } from "../lib/srs";
 import { useLibrary, useProgress, type Library, type Progress } from "../lib/useLibrary";
 import { StudySession } from "../study/StudySession";
+import { TrainingHeader } from "../components/TrainingHeader";
 import type { Card, Question } from "../types";
 
 function dueQuestions(lib: Library, progress: Progress, now: number): Question[] {
@@ -62,7 +63,7 @@ export function AncragePage() {
 
   return (
     <>
-      <h1 className="page-title">Ancrage</h1>
+      <TrainingHeader />
 
       <section className="card hero">
         <div>

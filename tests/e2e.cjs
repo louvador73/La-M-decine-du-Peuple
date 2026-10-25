@@ -142,7 +142,7 @@ function check(cond, msg) {
     await shot("06-admin-tags");
 
     // Mode libre filtré sur le tag ECG
-    await page.click(".nav >> text=Mode libre");
+    await page.click(".nav >> text=S'entraîner");
     await page.click(".folder:has-text('Matière')");
     await page.click(".tag-tile:has-text('ECG')");
     await page.waitForSelector("text=Commencer (3 QCM)");
@@ -175,7 +175,7 @@ function check(cond, msg) {
     await page.click("button:has-text('Terminer')");
 
     // QROC : tolérance aux accents et majuscules
-    await page.click(".nav >> text=Mode libre");
+    await page.click(".nav >> text=S'entraîner");
     await page.click("text=Effacer la sélection");
     await page.click("button.chip:has-text('QROC')");
     await page.click("text=Commencer (1 QCM)");
@@ -187,7 +187,8 @@ function check(cond, msg) {
     await page.click("button:has-text('Terminer')");
 
     // Colle de 10 QCM, corrigée à la fin
-    await page.click(".nav >> text=Colle");
+    await page.click(".nav >> text=S'entraîner");
+    await page.click(".modes >> text=Colle");
     await page.click("button.chip:text-is('Réponses multiples')");
     await page.click("button.chip:text-is('10')");
     await page.click("text=Commencer (10 QCM)");
@@ -228,7 +229,8 @@ function check(cond, msg) {
     await page.waitForSelector(".badge:has-text('Ancrage')");
     check(true, "le bouton de l'accueil lance directement l'ancrage");
     await page.click("text=Quitter");
-    await page.click(".nav >> text=Ancrage");
+    await page.click(".nav >> text=S'entraîner");
+    await page.click(".modes >> text=Ancrage");
     await page.waitForSelector("text=Réviser maintenant");
     await shot("13-ancrage");
 

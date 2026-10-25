@@ -1,11 +1,10 @@
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { TRAINING_PATHS } from "./TrainingHeader";
 import { useAuth } from "../auth/AuthProvider";
 
 const LINKS: [string, string][] = [
   ["/", "Accueil"],
-  ["/libre", "Mode libre"],
-  ["/colle", "Colle"],
-  ["/ancrage", "Ancrage"],
+  ["/libre", "S'entraîner"],
   ["/fiches", "Fiches de cours"],
   ["/progression", "Progression"],
   ["/classement", "Classement"],
@@ -15,6 +14,7 @@ const LINKS: [string, string][] = [
 export function Layout() {
   const { profile, canEdit, signOut } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   return (
     <>
       <header className="top">
@@ -29,7 +29,10 @@ export function Layout() {
         </div>
         <nav className="nav">
           {LINKS.map(([to, label]) => (
-            <NavLink key={to} to={to} end={to === "/"}>{label}</NavLink>
+            <NavLink key={to} to={to} end={to === "/"}
+              className={({ isActive }) => (isActive || (to === "/libre" && TRAINING_PATHS.includes(pathname)) ? "active" : "")}>
+              {label}
+            </NavLink>
           ))}
           {canEdit && <NavLink to="/admin">Admin</NavLink>}
         </nav>

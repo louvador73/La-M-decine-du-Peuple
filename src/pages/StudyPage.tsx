@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { TrainingHeader } from "../components/TrainingHeader";
 import { Chips, ErrorBox, Spinner } from "../components/ui";
 import { FOLDER_ICON, TagFolders } from "../components/TagFolders";
 import { plural } from "../lib/format";
@@ -89,7 +90,7 @@ export function StudyPage({ mode }: { mode: "libre" | "colle" }) {
 
   return (
     <>
-      <h1 className="page-title">{mode === "libre" ? "Mode libre" : "Colle"}</h1>
+      <TrainingHeader />
       <p className="muted">{INTRO[mode]}</p>
 
       <section className="card">
