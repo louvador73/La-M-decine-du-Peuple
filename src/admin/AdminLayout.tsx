@@ -6,6 +6,7 @@ const TABS: [string, string][] = [
   ["/admin/import", "Importer"],
   ["/admin/tags", "Tags"],
   ["/admin/banques", "Banques"],
+  ["/admin/fiches", "Fiches"],
 ];
 
 export function AdminLayout() {

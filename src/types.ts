@@ -74,3 +74,13 @@ export interface ManagedUser extends Profile {
   created_at: string;
   last_sign_in_at: string | null;
 }
+
+export interface CourseSheet {
+  id: string;
+  subject: string;
+  chapter: string | null;
+  title: string;
+  file_path: string;
+  file_size: number | null;
+  created_at: string;
+}

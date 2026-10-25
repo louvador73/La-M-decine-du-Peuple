@@ -320,6 +320,9 @@ button.qlink { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: 
 .wrap-x { flex-wrap: wrap; justify-content: flex-end; max-width: 50%; }
 .when { font-size: 13px; color: var(--muted); white-space: nowrap; }
 .when.due { color: var(--accent); font-weight: 700; }
+.crumbs { margin: 16px 0 0; }
+.crumbs a { color: var(--accent); text-decoration: none; }
+.pdf-frame { width: 100%; height: 80vh; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .pager { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 12px; }
 
 /* ---------- Admin ---------- */

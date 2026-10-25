@@ -5,7 +5,7 @@
 const { randomUUID } = require("node:crypto");
 
 function createBackend() {
-  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [] };
+  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [] };
   const users = new Map(); // email → { id, password }
   const files = new Map();
   let attemptId = 1;
@@ -53,7 +53,7 @@ function createBackend() {
     const profile = user && db.profiles.find((p) => p.id === user.id);
     const canEdit = profile?.role === "admin" || profile?.role === "editor";
     const scoped = table === "cards" || table === "attempts";
-    const content = ["banks", "tags", "questions", "question_tags"].includes(table);
+    const content = ["banks", "tags", "questions", "question_tags", "course_sheets"].includes(table);
     if (!user) return [401, { message: "JWT manquant" }];
     if (method !== "GET" && content && !canEdit) {
       return [403, { message: 'new row violates row-level security policy for table "' + table + '"' }];
@@ -106,7 +106,7 @@ function createBackend() {
         const row = { ...item };
         if (scoped) row.user_id = user.id;
         if (table === "attempts") row.id = attemptId++;
-        if (["banks", "tags", "questions"].includes(table)) row.id = row.id || randomUUID();
+        if (["banks", "tags", "questions", "course_sheets"].includes(table)) row.id = row.id || randomUUID();
         if (table === "questions") {
           const nCorrect = (row.options || []).filter((o) => o.correct).length;
           if (row.type === "single" && nCorrect !== 1) return [400, { message: "Un QCM à réponse unique doit avoir exactement une bonne réponse" }];
@@ -215,6 +215,21 @@ function createBackend() {
       const f = files.get(p.replace("/storage/v1/object/public/", ""));
       return f ? r.fulfill({ status: 200, headers: { ...cors, "content-type": f.type }, body: f.data }) : reply(404, {});
     }
+    if (p.startsWith("/storage/v1/object/sign/")) {
+      // Lien signé : création (POST) puis lecture (GET) du fichier privé.
+      const key = p.replace("/storage/v1/object/sign/", "");
+      if (req.method() === "POST") {
+        if (!user) return reply(400, { message: "jwt manquant" });
+        return reply(200, { signedURL: `/object/sign/${key}?token=t` });
+      }
+      const f = files.get(key);
+      return f ? r.fulfill({ status: 200, headers: { ...cors, "content-type": f.type }, body: f.data }) : reply(404, {});
+    }
+    if (p.startsWith("/storage/v1/object/") && req.method() === "DELETE") {
+      const bucket = p.replace("/storage/v1/object/", "");
+      for (const prefix of json()?.prefixes ?? []) files.delete(`${bucket}/${prefix}`);
+      return reply(200, []);
+    }
     if (p.startsWith("/storage/v1/object/")) {
       const key = p.replace("/storage/v1/object/", "");
       if (!["admin", "editor"].includes(db.profiles.find((x) => x.id === user?.id)?.role)) return reply(403, { message: "new row violates row-level security policy" });
@@ -224,7 +239,7 @@ function createBackend() {
       if (boundary) {
         // Envoi multipart : on garde la partie qui contient le fichier.
         const parts = data.toString("latin1").split(`--${boundary[1]}`);
-        const filePart = parts.find((x) => /content-type:\s*image\//i.test(x)) || parts.find((x) => /filename=/i.test(x));
+        const filePart = parts.find((x) => /content-type:\s*(image\/|application\/pdf)/i.test(x)) || parts.find((x) => /filename=/i.test(x));
         const start = filePart.indexOf("\r\n\r\n") + 4;
         type = (filePart.match(/content-type:\s*([^\r\n]+)/i) || [])[1] || "image/jpeg";
         data = Buffer.from(filePart.slice(start, filePart.length - 2), "latin1");

@@ -15,6 +15,7 @@ Fait :
 - Fonction `admin-users` déployée (via `POST /v1/projects/{ref}/functions/deploy?slug=admin-users`, en multipart, sans la CLI).
 - Compte admin `lounis` (`lounis@ancrage.local`) créé avec un mot de passe temporaire, transmis à Lounis.
 - Annale SQI 2024 importée (23 QCM).
+- Fiches de cours (migration `20261025020000_course_sheets.sql`) : table `course_sheets` + espace privé `fiches` (PDF, liens signés). Les PDF de cardiologie sont sur le Drive partagé par Amine Abdallahoui (`MÉDECINE/CARDIOLOGIE/D1/COURS`, sous-dossiers SEPI 1, SEPI 5, SEPI 6, ANGOR, CLAUDICO) ; le réseau de la session bloque le téléchargement depuis Drive, donc l'envoi se fait par Admin → Fiches.
 - Rôle « rédacteur » (`editor`, migration `20261025010000_editor_role.sql`) appliqué : gère le contenu, pas les comptes. Lounis reste le seul admin.
 - Site en ligne sur Vercel : https://la-m-decine-du-peuple-kjcr.vercel.app (connexion de Lounis vérifiée côté Supabase). Le réseau de l'environnement cloud bloque ce domaine tant qu'il n'est pas ajouté aux domaines autorisés.
 

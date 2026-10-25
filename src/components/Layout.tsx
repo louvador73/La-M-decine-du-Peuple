@@ -6,6 +6,7 @@ const LINKS: [string, string][] = [
   ["/libre", "Mode libre"],
   ["/colle", "Colle"],
   ["/ancrage", "Ancrage"],
+  ["/fiches", "Fiches de cours"],
 ];
 
 export function Layout() {

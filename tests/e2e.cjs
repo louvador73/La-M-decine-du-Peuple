@@ -222,6 +222,32 @@ function check(cond, msg) {
     await page.click(".actions >> text=Enregistrer");
     await page.waitForSelector("text=Banque de Karim");
     check(backend.db.banks.length === banks + 1, "un rédacteur peut ajouter du contenu");
+    // Fiches de cours : envoi de deux PDF par un rédacteur, puis lecture
+    const pdf = Buffer.from("%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[]/Count 0>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n");
+    await page.click(".tabs >> text=Fiches");
+    await page.fill("input[placeholder='Cardiologie']", "Cardiologie");
+    await page.fill("input[placeholder='SEPI 1']", "SEPI 1");
+    await page.setInputFiles("input[type=file]", [
+      { name: "Physiologie cardiaque.pdf", mimeType: "application/pdf", buffer: pdf },
+      { name: "Pathologie vasculaire.pdf", mimeType: "application/pdf", buffer: pdf },
+    ]);
+    await page.click("text=Envoyer les 2 fiches");
+    await page.waitForSelector("text=2 fiches ajoutées");
+    check(backend.db.course_sheets.length === 2 && backend.db.course_sheets[0].chapter === "SEPI 1", "2 fiches de cours enregistrées");
+    await shot("15-admin-fiches");
+    await page.click(".nav >> text=Fiches de cours");
+    await page.waitForSelector("h3:has-text('SEPI 1')");
+    await shot("16-fiches");
+    await page.click("text=Physiologie cardiaque");
+    await page.waitForSelector("iframe.pdf-frame");
+    const src = await page.getAttribute("a:has-text('Ouvrir le PDF')", "href");
+    const served = await page.evaluate((u) => fetch(u).then((r) => r.text()), src);
+    check(served.startsWith("%PDF"), "la fiche s'ouvre en PDF via un lien signé");
+    await page.goto(`${BASE}/admin/fiches`);
+    await page.click("li:has-text('Pathologie vasculaire') >> text=Supprimer");
+    await page.waitForFunction(() => !document.body.innerText.includes("Pathologie vasculaire"));
+    check(backend.db.course_sheets.length === 1, "une fiche peut être supprimée");
+
     await page.goto(`${BASE}/admin/comptes`);
     await page.waitForSelector(".tabs >> text=Importer");
     check(!(await page.isVisible("text=Nouveau compte")), "/admin/comptes redirige un rédacteur");
@@ -237,7 +263,7 @@ function check(cond, msg) {
     check(res === 403, "la fonction des comptes refuse un rédacteur");
 
     // Largeur : pas de défilement horizontal sur mobile
-    for (const p of ["/", "/libre", "/colle", "/ancrage"]) {
+    for (const p of ["/", "/libre", "/colle", "/ancrage", "/fiches"]) {
       await page.goto(BASE + p);
       await page.waitForTimeout(400);
       const w = await page.evaluate(() => document.documentElement.scrollWidth);

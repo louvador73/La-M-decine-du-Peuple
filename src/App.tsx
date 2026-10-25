@@ -4,6 +4,7 @@ import { BanksAdmin } from "./admin/BanksAdmin";
 import { ImportAdmin } from "./admin/ImportAdmin";
 import { QuestionEditor } from "./admin/QuestionEditor";
 import { QuestionsAdmin } from "./admin/QuestionsAdmin";
+import { SheetsAdmin } from "./admin/SheetsAdmin";
 import { TagsAdmin } from "./admin/TagsAdmin";
 import { UsersAdmin } from "./admin/UsersAdmin";
 import { AuthProvider, useAuth } from "./auth/AuthProvider";
@@ -13,6 +14,7 @@ import { isConfigured } from "./lib/supabase";
 import { AncragePage } from "./pages/AncragePage";
 import { HomePage } from "./pages/HomePage";
 import { LoginPage } from "./pages/LoginPage";
+import { SheetsPage, SheetView } from "./pages/SheetsPage";
 import { StudyPage } from "./pages/StudyPage";
 
 function Gate() {
@@ -57,6 +59,8 @@ export function App() {
               <Route path="libre" element={<StudyPage key="libre" mode="libre" />} />
               <Route path="colle" element={<StudyPage key="colle" mode="colle" />} />
               <Route path="ancrage" element={<AncragePage />} />
+              <Route path="fiches" element={<SheetsPage />} />
+              <Route path="fiches/:id" element={<SheetView />} />
               <Route element={<EditorOnly />}>
                 <Route path="admin" element={<AdminLayout />}>
                   <Route index element={<QuestionsAdmin />} />
@@ -64,6 +68,7 @@ export function App() {
                   <Route path="import" element={<ImportAdmin />} />
                   <Route path="tags" element={<TagsAdmin />} />
                   <Route path="banques" element={<BanksAdmin />} />
+                  <Route path="fiches" element={<SheetsAdmin />} />
                   <Route element={<AdminOnly />}>
                     <Route path="comptes" element={<UsersAdmin />} />
                   </Route>
