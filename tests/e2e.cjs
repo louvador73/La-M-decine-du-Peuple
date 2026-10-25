@@ -325,6 +325,27 @@ function check(cond, msg) {
     await page.waitForSelector(".coins:has-text('5 pièces')");
     check(true, "ouvrir une fiche valide la quête de lecture et rapporte des pièces");
     await shot("16b-quetes");
+    // Boutique : avec 5 pièces, on peut acheter le titre à 5 mais pas le cadre à 80.
+    await page.click(".coins:has-text('5 pièces')");
+    await page.waitForSelector("h1:has-text('Boutique')");
+    check(await page.isDisabled("[data-item=cadre-president-ecg] .shop-buy"), "un article trop cher ne peut pas être acheté");
+    await page.click(".chip:has-text('Titres')");
+    await page.click("[data-item=titre-rat-bump] .shop-buy");
+    await page.waitForSelector("text=Rat de la BUMP acheté et équipé");
+    await page.waitForSelector(".shop-wallet:has-text('0 pièce')");
+    check(backend.db.purchases.length === 1, "achat d'un titre avec les pièces des quêtes");
+    check(await page.isVisible(".shop-preview .title-chip:has-text('Rat de la BUMP')"), "le titre acheté est équipé");
+    await page.click(".chip:has-text('Thèmes')");
+    check(await page.isVisible("[data-item=theme-crous] >> text=Bientôt"), "les thèmes sont annoncés pour bientôt");
+    await shot("16c-boutique");
+    await page.click(".nav >> text=Accueil");
+    await page.waitForSelector(".player .title-chip:has-text('Rat de la BUMP')");
+    check(true, "le titre équipé s'affiche sur l'accueil");
+    await page.goto(`${BASE}/boutique`);
+    await page.click(".chip:has-text('Titres')");
+    await page.click("[data-item=titre-rat-bump] >> text=Retirer");
+    await page.waitForSelector("[data-item=titre-rat-bump] >> text=Équiper");
+    check(backend.db.equipment[0].title === null, "un cosmétique peut être retiré");
     await page.goto(`${BASE}/admin/fiches`);
     await page.click("li:has-text('Pathologie vasculaire') >> text=Supprimer");
     await page.waitForFunction(() => !document.body.innerText.includes("Pathologie vasculaire"));
@@ -345,7 +366,7 @@ function check(cond, msg) {
     check(res === 403, "la fonction des comptes refuse un rédacteur");
 
     // Largeur : pas de défilement horizontal sur mobile
-    for (const p of ["/", "/libre", "/colle", "/ancrage", "/fiches", "/progression"]) {
+    for (const p of ["/", "/libre", "/colle", "/ancrage", "/fiches", "/progression", "/boutique"]) {
       await page.goto(BASE + p);
       await page.waitForTimeout(400);
       const w = await page.evaluate(() => document.documentElement.scrollWidth);

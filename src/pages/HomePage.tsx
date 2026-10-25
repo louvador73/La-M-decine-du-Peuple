@@ -1,8 +1,10 @@
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { claimQuest, dailyQuests, listClaims } from "../api/quests";
+import { claimQuest, dailyQuests } from "../api/quests";
+import { loadWallet } from "../api/shop";
 import { listSheets } from "../api/sheets";
 import { useAuth } from "../auth/AuthProvider";
+import { LevelBadge, TitleChip } from "../components/Cosmetics";
 import { ErrorBox, Spinner } from "../components/ui";
 import { plural } from "../lib/format";
 import { levelFor, rankFor, streakFor, xpFor } from "../lib/game";
@@ -42,13 +44,14 @@ export function HomePage() {
   const { progress, error: e2 } = useProgress();
   const { data: sheets, error: e3 } = useAsync(listSheets, []);
   const daily = useAsync(async () => {
-    const [quests, claims] = await Promise.all([dailyQuests(), listClaims()]);
-    return { quests, claims };
+    const [quests, wallet] = await Promise.all([dailyQuests(), loadWallet()]);
+    return { quests, wallet };
   }, []);
   const e4 = daily.error;
   if (e1 || e2 || e3 || e4) return <ErrorBox message={(e1 || e2 || e3 || e4)!} />;
   if (!lib || !progress || !sheets || !daily.data) return <Spinner />;
-  const { quests: todayQuests, claims } = daily.data;
+  const { quests: todayQuests, wallet } = daily.data;
+  const { coins, equipped } = wallet;
 
   const now = Date.now();
   const known = new Set(lib.questions.map((q) => q.id));
@@ -57,8 +60,7 @@ export function HomePage() {
   const anchored = cards.filter((c) => c.state === "ancre").length;
   const fresh = lib.questions.filter((q) => !progress.lastByQuestion.has(q.id)).length;
 
-  const xp = xpFor(progress.attempts) + claims.reduce((n, c) => n + c.xp, 0);
-  const coins = claims.reduce((n, c) => n + c.coins, 0);
+  const xp = xpFor(progress.attempts) + wallet.earnedXp;
   const { level, into, needed } = levelFor(xp);
   const streak = streakFor(progress.attempts, now);
   const name = profile?.display_name || profile?.username;
@@ -91,19 +93,19 @@ export function HomePage() {
 
   return (
     <>
-      <section className="player">
-        <div className="player-badge" aria-hidden="true">{level}</div>
+      <section className="player" style={equipped.color ? { "--badge-a": equipped.color.style.a, "--badge-b": equipped.color.style.b } as CSSProperties : undefined}>
+        <LevelBadge level={level} frame={equipped.frame} color={equipped.color} />
         <div className="player-main">
           <div className="player-rank">{rankFor(level)} · niveau {level}</div>
-          <h1 className="player-name">Bonjour {name}</h1>
+          <h1 className="player-name">Bonjour {name} <TitleChip title={equipped.title} /></h1>
           <div className="xp" role="progressbar" aria-label="Expérience" aria-valuemin={0} aria-valuemax={needed} aria-valuenow={into}>
             <span style={{ width: `${(100 * into) / needed}%` }} />
           </div>
           <div className="player-meta">
             <span>{into} / {needed} XP</span>
-            <span className="coins" title="Pièces, à dépenser bientôt dans la boutique">
+            <Link className="coins" to="/boutique" title="Dépenser mes pièces dans la boutique">
               <span className="coin" aria-hidden="true" />{plural(coins, "pièce")}
-            </span>
+            </Link>
             <span className={streak ? "streak on" : "streak"}>
               {streak ? `Série : ${plural(streak, "jour")}` : "Réponds à un QCM pour lancer ta série"}
             </span>

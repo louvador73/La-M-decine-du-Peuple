@@ -5,7 +5,15 @@
 const { randomUUID } = require("node:crypto");
 
 function createBackend() {
-  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], sheet_reads: [], quest_claims: [] };
+  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], sheet_reads: [], quest_claims: [],
+    // Extrait du catalogue de la migration 20261025050000_shop.sql.
+    shop_items: [
+      { id: "cadre-president-ecg", kind: "frame", name: "Président de l'ECG", description: "Cadre rouge qui bat comme un cœur.", price: 80, style: { a: "#dc2626", b: "#fca5a5", pulse: true }, available: true, position: 2 },
+      { id: "titre-rat-bump", kind: "title", name: "Rat de la BUMP", description: "Habite à la bibliothèque.", price: 5, style: { a: "#92400e" }, available: true, position: 6 },
+      { id: "titre-imam", kind: "title", name: "Imam", description: "Guide spirituel de la promo.", price: 30, style: { a: "#15803d" }, available: true, position: 1 },
+      { id: "theme-crous", kind: "theme", name: "Abonné du Crous", description: "Bientôt disponible.", price: 150, style: { a: "#0369a1", b: "#7dd3fc" }, available: false, position: 2 },
+    ],
+    purchases: [], equipment: [] };
   const users = new Map(); // email → { id, password }
   const files = new Map();
   let attemptId = 1;
@@ -79,8 +87,10 @@ function createBackend() {
   function handleRest(method, table, params, headers, body, user) {
     const profile = user && db.profiles.find((p) => p.id === user.id);
     const canEdit = profile?.role === "admin" || profile?.role === "editor";
-    const scoped = ["cards", "attempts", "sheet_reads", "quest_claims"].includes(table);
-    if (table === "quest_claims" && method !== "GET") return [403, { message: "permission denied for table quest_claims" }];
+    const scoped = ["cards", "attempts", "sheet_reads", "quest_claims", "purchases", "equipment"].includes(table);
+    if (["quest_claims", "purchases", "equipment", "shop_items"].includes(table) && method !== "GET") {
+      return [403, { message: `permission denied for table ${table}` }];
+    }
     const content = ["banks", "tags", "questions", "question_tags", "course_sheets"].includes(table);
     if (!user) return [401, { message: "JWT manquant" }];
     if (method !== "GET" && content && !canEdit) {
@@ -294,6 +304,28 @@ function createBackend() {
       const claim = { user_id: user.id, day: today(), quest_id: q.id, xp: q.xp, coins: q.coins, created_at: new Date().toISOString() };
       db.quest_claims.push(claim);
       return reply(200, claim);
+    }
+    if (p === "/rest/v1/rpc/buy_item" || p === "/rest/v1/rpc/equip_item") {
+      if (!user) return reply(401, { message: "JWT manquant" });
+      const body = json() || {};
+      if (p.endsWith("buy_item")) {
+        const item = db.shop_items.find((i) => i.id === body.p_item);
+        if (!item || !item.available) return reply(400, { message: "Cet article n'est pas en vente" });
+        const mine = db.purchases.filter((x) => x.user_id === user.id);
+        if (mine.some((x) => x.item_id === item.id)) return reply(400, { message: "Tu possèdes déjà cet article" });
+        const earned = db.quest_claims.filter((c) => c.user_id === user.id).reduce((n, c) => n + c.coins, 0);
+        if (earned - mine.reduce((n, x) => n + x.price, 0) < item.price) return reply(400, { message: "Pas assez de pièces" });
+        const row = { user_id: user.id, item_id: item.id, price: item.price, created_at: new Date().toISOString() };
+        db.purchases.push(row);
+        return reply(200, row);
+      }
+      const owned = db.purchases.some((x) => x.user_id === user.id && x.item_id === body.p_item
+        && db.shop_items.find((i) => i.id === x.item_id)?.kind === body.p_kind);
+      if (body.p_item !== null && !owned) return reply(400, { message: "Tu ne possèdes pas cet article" });
+      let eq = db.equipment.find((e) => e.user_id === user.id);
+      if (!eq) { eq = { user_id: user.id, frame: null, title: null, color: null, theme: null }; db.equipment.push(eq); }
+      eq[body.p_kind] = body.p_item;
+      return reply(200, eq);
     }
     if (p === "/rest/v1/rpc/password_changed") {
       const me = user && db.profiles.find((x) => x.id === user.id);

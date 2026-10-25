@@ -17,6 +17,7 @@ import { ProgressPage } from "./pages/ProgressPage";
 import { LoginPage } from "./pages/LoginPage";
 import { FirstPasswordPage, PasswordPage } from "./pages/PasswordPage";
 import { SheetsPage, SheetView } from "./pages/SheetsPage";
+import { ShopPage } from "./pages/ShopPage";
 import { StudyPage } from "./pages/StudyPage";
 
 function Gate() {
@@ -60,6 +61,7 @@ export function App() {
             <Route element={<Layout />}>
               <Route index element={<HomePage />} />
               <Route path="progression" element={<ProgressPage />} />
+              <Route path="boutique" element={<ShopPage />} />
               <Route path="libre" element={<StudyPage key="libre" mode="libre" />} />
               <Route path="colle" element={<StudyPage key="colle" mode="colle" />} />
               <Route path="ancrage" element={<AncragePage />} />

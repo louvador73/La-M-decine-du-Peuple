@@ -108,3 +108,25 @@ export interface QuestClaim {
   coins: number;
   created_at: string;
 }
+
+export type ItemKind = "frame" | "title" | "color" | "theme";
+
+export interface ShopItem {
+  id: string;
+  kind: ItemKind;
+  name: string;
+  description: string;
+  price: number;
+  style: { a?: string; b?: string; pulse?: boolean };
+  available: boolean;
+  position: number;
+}
+
+export interface Purchase {
+  user_id: string;
+  item_id: string;
+  price: number;
+  created_at: string;
+}
+
+export type Equipment = Partial<Record<ItemKind, string | null>>;

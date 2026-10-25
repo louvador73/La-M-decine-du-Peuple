@@ -1,0 +1,52 @@
+// Boutique : catalogue, achats et cosmétiques équipés. Achats et équipement sont vérifiés
+// côté serveur (migration 20261025050000_shop.sql).
+import { must, supabase } from "../lib/supabase";
+import type { Equipment, ItemKind, Purchase, ShopItem } from "../types";
+import { listClaims } from "./quests";
+
+export async function listItems(): Promise<ShopItem[]> {
+  return must(await supabase.from("shop_items").select("*").order("kind").order("position")) as ShopItem[];
+}
+
+export async function listPurchases(): Promise<Purchase[]> {
+  return must(await supabase.from("purchases").select("*")) as Purchase[];
+}
+
+export async function getEquipment(): Promise<Equipment> {
+  const rows = must(await supabase.from("equipment").select("frame, title, color, theme")) as Equipment[];
+  return rows[0] ?? {};
+}
+
+export async function buyItem(id: string): Promise<void> {
+  must(await supabase.rpc("buy_item", { p_item: id }));
+}
+
+export async function equipItem(kind: ItemKind, id: string | null): Promise<void> {
+  must(await supabase.rpc("equip_item", { p_kind: kind, p_item: id }));
+}
+
+export interface Wallet {
+  coins: number;
+  earnedXp: number;
+  items: ShopItem[];
+  owned: Set<string>;
+  equipped: Partial<Record<ItemKind, ShopItem>>;
+}
+
+// Porte-monnaie du joueur : pièces gagnées moins pièces dépensées, articles possédés et équipés.
+export async function loadWallet(): Promise<Wallet> {
+  const [claims, items, purchases, equipment] = await Promise.all([listClaims(), listItems(), listPurchases(), getEquipment()]);
+  const byId = new Map(items.map((i) => [i.id, i]));
+  const equipped: Wallet["equipped"] = {};
+  for (const [kind, id] of Object.entries(equipment) as [ItemKind, string | null][]) {
+    const item = id ? byId.get(id) : undefined;
+    if (item) equipped[kind] = item;
+  }
+  return {
+    coins: claims.reduce((n, c) => n + c.coins, 0) - purchases.reduce((n, p) => n + p.price, 0),
+    earnedXp: claims.reduce((n, c) => n + c.xp, 0),
+    items,
+    owned: new Set(purchases.map((p) => p.item_id)),
+    equipped,
+  };
+}
