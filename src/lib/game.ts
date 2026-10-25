@@ -18,10 +18,21 @@ export function levelFor(xp: number) {
   return { level, into: rest, needed: 100 * level };
 }
 
-const RANKS: [number, string][] = [[20, "Professeur"], [10, "Chef de clinique"], [5, "Interne"], [1, "Externe"]];
+// Grades par ordre croissant, avec le niveau à partir duquel on les obtient.
+const RANKS: [number, string][] = [
+  [1, "P1 fébrile en pré-rentrée"],
+  [3, "P1 aguerri"],
+  [5, "P2-D1"],
+  [8, "Externe"],
+  [12, "Interne"],
+  [16, "Docteur"],
+  [20, "Chef de clinique"],
+  [25, "Professeur"],
+  [30, "PU-PH"],
+];
 
 export function rankFor(level: number): string {
-  return RANKS.find(([min]) => level >= min)![1];
+  return [...RANKS].reverse().find(([min]) => level >= min)![1];
 }
 
 // Jours consécutifs avec au moins une réponse, jusqu'à aujourd'hui (ou hier si rien encore aujourd'hui).

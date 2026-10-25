@@ -132,9 +132,12 @@ describe("accueil ludique", () => {
     expect(levelFor(0)).toEqual({ level: 1, into: 0, needed: 100 });
     expect(levelFor(150)).toEqual({ level: 2, into: 50, needed: 200 });
     expect(levelFor(300).level).toBe(3);
-    expect(rankFor(1)).toBe("Externe");
-    expect(rankFor(7)).toBe("Interne");
-    expect(rankFor(25)).toBe("Professeur");
+    expect(rankFor(1)).toBe("P1 fébrile en pré-rentrée");
+    expect(rankFor(4)).toBe("P1 aguerri");
+    expect(rankFor(8)).toBe("Externe");
+    expect(rankFor(16)).toBe("Docteur");
+    expect(rankFor(29)).toBe("Professeur");
+    expect(rankFor(40)).toBe("PU-PH");
   });
 
   it("compte la série de jours consécutifs", () => {
