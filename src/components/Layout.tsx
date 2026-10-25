@@ -9,7 +9,7 @@ const LINKS: [string, string][] = [
 ];
 
 export function Layout() {
-  const { profile, isAdmin, signOut } = useAuth();
+  const { profile, canEdit, signOut } = useAuth();
   const navigate = useNavigate();
   return (
     <>
@@ -25,7 +25,7 @@ export function Layout() {
           {LINKS.map(([to, label]) => (
             <NavLink key={to} to={to} end={to === "/"}>{label}</NavLink>
           ))}
-          {isAdmin && <NavLink to="/admin">Admin</NavLink>}
+          {canEdit && <NavLink to="/admin">Admin</NavLink>}
         </nav>
       </header>
       <main className="wrap">

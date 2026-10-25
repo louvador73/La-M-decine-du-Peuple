@@ -61,11 +61,13 @@ export interface Attempt {
   created_at: string;
 }
 
+export type Role = "user" | "editor" | "admin";
+
 export interface Profile {
   id: string;
   username: string;
   display_name: string | null;
-  role: "user" | "admin";
+  role: Role;
 }
 
 export interface ManagedUser extends Profile {

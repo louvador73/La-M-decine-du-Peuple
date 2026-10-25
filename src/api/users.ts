@@ -1,6 +1,6 @@
 // Gestion des comptes : passe par la fonction Supabase « admin-users » (réservée aux admins).
 import { supabase } from "../lib/supabase";
-import type { ManagedUser } from "../types";
+import type { ManagedUser, Role } from "../types";
 
 async function call<T>(body: Record<string, unknown>): Promise<T> {
   const { data, error } = await supabase.functions.invoke("admin-users", { body });
@@ -15,10 +15,10 @@ async function call<T>(body: Record<string, unknown>): Promise<T> {
 
 export const listUsers = () => call<{ users: ManagedUser[] }>({ action: "list" }).then((r) => r.users);
 
-export const createUser = (u: { username: string; password: string; display_name: string; role: "user" | "admin" }) =>
+export const createUser = (u: { username: string; password: string; display_name: string; role: Role }) =>
   call<{ id: string }>({ action: "create", ...u });
 
-export const updateUser = (id: string, changes: { password?: string; role?: "user" | "admin"; display_name?: string }) =>
+export const updateUser = (id: string, changes: { password?: string; role?: Role; display_name?: string }) =>
   call({ action: "update", id, ...changes });
 
 export const deleteUser = (id: string) => call({ action: "delete", id });

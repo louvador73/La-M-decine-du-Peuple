@@ -5,6 +5,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.75.0";
 
 const LOGIN_DOMAIN = Deno.env.get("LOGIN_DOMAIN") ?? "ancrage.local";
 const USERNAME_RE = /^[a-z0-9._-]{3,32}$/;
+const ROLES = ["user", "editor", "admin"];
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -63,7 +64,7 @@ Deno.serve(async (req) => {
     case "create": {
       const username = String(body.username ?? "").trim().toLowerCase();
       const password = String(body.password ?? "");
-      const role = body.role === "admin" ? "admin" : "user";
+      const role = ROLES.includes(body.role as string) ? (body.role as string) : "user";
       const displayName = String(body.display_name ?? "").trim() || null;
       if (!USERNAME_RE.test(username)) {
         return json({ error: "Identifiant invalide : 3 à 32 caractères, lettres minuscules, chiffres, . _ -" }, 400);
@@ -80,7 +81,7 @@ Deno.serve(async (req) => {
         const taken = /already|registered|exists/i.test(error.message);
         return json({ error: taken ? "Cet identifiant existe déjà" : error.message }, 400);
       }
-      if (role === "admin") {
+      if (role !== "user") {
         await admin.from("profiles").update({ role }).eq("id", data.user.id);
       }
       return json({ id: data.user.id });
@@ -97,8 +98,8 @@ Deno.serve(async (req) => {
       }
 
       const changes: Record<string, unknown> = {};
-      if (body.role === "admin" || body.role === "user") {
-        if (body.role === "user" && id === auth.user.id) {
+      if (ROLES.includes(body.role as string)) {
+        if (body.role !== "admin" && id === auth.user.id) {
           return json({ error: "Tu ne peux pas retirer ton propre rôle admin" }, 400);
         }
         changes.role = body.role;

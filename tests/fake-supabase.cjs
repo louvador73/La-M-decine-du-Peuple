@@ -1,6 +1,7 @@
 // Faux Supabase en mémoire pour les tests navigateur (Playwright).
 // Il imite le sous-ensemble de l'API REST, Auth, Storage et Functions utilisé par le site,
-// y compris les droits : seuls les admins modifient le contenu, chacun ne voit que sa progression.
+// y compris les droits : seuls les admins et rédacteurs modifient le contenu, seuls les admins gèrent
+// les comptes, chacun ne voit que sa progression.
 const { randomUUID } = require("node:crypto");
 
 function createBackend() {
@@ -50,11 +51,11 @@ function createBackend() {
 
   function handleRest(method, table, params, headers, body, user) {
     const profile = user && db.profiles.find((p) => p.id === user.id);
-    const isAdmin = profile?.role === "admin";
+    const canEdit = profile?.role === "admin" || profile?.role === "editor";
     const scoped = table === "cards" || table === "attempts";
     const content = ["banks", "tags", "questions", "question_tags"].includes(table);
     if (!user) return [401, { message: "JWT manquant" }];
-    if (method !== "GET" && content && !isAdmin) {
+    if (method !== "GET" && content && !canEdit) {
       return [403, { message: 'new row violates row-level security policy for table "' + table + '"' }];
     }
 
@@ -72,7 +73,7 @@ function createBackend() {
       else filters.push(matcher(k, v));
     }
     if (scoped) filters.push((r) => r.user_id === user.id);
-    if (table === "profiles" && !isAdmin) filters.push((r) => r.id === user.id);
+    if (table === "profiles" && profile?.role !== "admin") filters.push((r) => r.id === user.id);
     const match = (r) => filters.every((f) => f(r));
     const wantsObject = (headers.accept || "").includes("vnd.pgrst.object");
     const returning = (headers.prefer || "").includes("return=representation");
@@ -216,7 +217,7 @@ function createBackend() {
     }
     if (p.startsWith("/storage/v1/object/")) {
       const key = p.replace("/storage/v1/object/", "");
-      if (db.profiles.find((x) => x.id === user?.id)?.role !== "admin") return reply(403, { message: "new row violates row-level security policy" });
+      if (!["admin", "editor"].includes(db.profiles.find((x) => x.id === user?.id)?.role)) return reply(403, { message: "new row violates row-level security policy" });
       let data = req.postDataBuffer();
       let type = headers["content-type"] || "image/jpeg";
       const boundary = type.match(/boundary=(.+)$/);

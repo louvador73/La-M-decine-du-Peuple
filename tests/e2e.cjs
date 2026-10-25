@@ -102,6 +102,16 @@ function check(cond, msg) {
     await shot("05-admin-comptes");
     check(backend.db.profiles.some((p) => p.username === "amine" && p.role === "user"), "compte étudiant créé");
 
+    // Création d'un compte rédacteur
+    await page.click("text=Nouveau compte");
+    await page.fill("input[placeholder='prenom.nom']", "karim");
+    await page.fill("input[placeholder='Prénom']", "Karim");
+    await page.fill("input.mono", "secret456");
+    await page.click("button.chip:has-text('Rédacteur')");
+    await page.click("text=Créer le compte");
+    await page.waitForSelector("text=Identifiants à transmettre");
+    check(backend.db.profiles.some((p) => p.username === "karim" && p.role === "editor"), "compte rédacteur créé");
+
     // Tags
     await page.click(".tabs >> text=Tags");
     await page.waitForSelector("h2:has-text('Matière')");
@@ -194,6 +204,37 @@ function check(cond, msg) {
     await page.waitForSelector("text=Bonjour Amine");
     check(true, "/admin redirige un étudiant vers l'accueil");
     check((await page.textContent(".hero .big")).trim() === "0", "la progression de Lounis n'est pas visible par Amine");
+
+    // Rédacteur : gère le contenu, pas les comptes
+    await page.click("text=Déconnexion");
+    await page.fill("input[autocomplete=username]", "karim");
+    await page.fill("input[type=password]", "secret456");
+    await page.click("button:has-text('Se connecter')");
+    await page.waitForSelector("text=Bonjour Karim");
+    await page.click(".nav >> text=Admin");
+    await page.waitForSelector(".tabs >> text=Importer");
+    check(!(await page.isVisible(".tabs >> text=Comptes")), "un rédacteur ne voit pas l'onglet Comptes");
+    await page.click(".tabs >> text=Banques");
+    await page.waitForSelector("text=Annale SQI 2024");
+    const banks = backend.db.banks.length;
+    await page.click("text=Nouvelle banque");
+    await page.fill(".field:has-text('Nom') input", "Banque de Karim");
+    await page.click(".actions >> text=Enregistrer");
+    await page.waitForSelector("text=Banque de Karim");
+    check(backend.db.banks.length === banks + 1, "un rédacteur peut ajouter du contenu");
+    await page.goto(`${BASE}/admin/comptes`);
+    await page.waitForSelector(".tabs >> text=Importer");
+    check(!(await page.isVisible("text=Nouveau compte")), "/admin/comptes redirige un rédacteur");
+    const res = await page.evaluate(async () => {
+      const key = Object.keys(localStorage).find((k) => k.includes("auth-token"));
+      const token = JSON.parse(localStorage.getItem(key)).access_token;
+      const r = await fetch("http://fake.supabase.test/functions/v1/admin-users", {
+        method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "list" }),
+      });
+      return r.status;
+    });
+    check(res === 403, "la fonction des comptes refuse un rédacteur");
 
     // Largeur : pas de défilement horizontal sur mobile
     for (const p of ["/", "/libre", "/colle", "/ancrage"]) {

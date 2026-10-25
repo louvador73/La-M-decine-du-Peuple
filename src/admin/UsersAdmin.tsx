@@ -3,7 +3,7 @@ import { createUser, deleteUser, listUsers, updateUser } from "../api/users";
 import { useAuth } from "../auth/AuthProvider";
 import { Chips, ErrorBox, Spinner } from "../components/ui";
 import { useAsync } from "../lib/useAsync";
-import type { ManagedUser } from "../types";
+import type { ManagedUser, Role } from "../types";
 
 // Mot de passe lisible, facile à transmettre (sans caractères ambigus).
 function randomPassword() {
@@ -12,7 +12,9 @@ function randomPassword() {
   return Array.from(bytes, (b) => chars[b % chars.length]).join("");
 }
 
-interface NewUser { username: string; display_name: string; password: string; role: "user" | "admin" }
+const ROLES: [Role, string][] = [["user", "Étudiant"], ["editor", "Rédacteur"], ["admin", "Admin"]];
+
+interface NewUser { username: string; display_name: string; password: string; role: Role }
 
 export function UsersAdmin() {
   const { profile } = useAuth();
@@ -76,7 +78,7 @@ export function UsersAdmin() {
           )}
         </div>
         <p className="muted small">
-          Pas d'inscription libre : seuls les admins créent les comptes. Les admins peuvent gérer les QCM, les tags, les banques et les comptes.
+          Pas d'inscription libre : seuls les admins créent les comptes. Les rédacteurs gèrent les QCM, l'import, les tags et les banques. Les admins ont en plus la main sur les comptes.
         </p>
 
         {created && (
@@ -113,7 +115,7 @@ export function UsersAdmin() {
             <div className="field">
               <span>Rôle</span>
               <Chips value={form.role} onChange={(role) => setForm({ ...form, role })}
-                options={[["user", "Étudiant"], ["admin", "Admin"]]} />
+                options={ROLES} />
             </div>
             {problem && <div className="alert bad">{problem}</div>}
             <div className="actions">
@@ -133,6 +135,7 @@ export function UsersAdmin() {
                 <span className="qlink">
                   <strong>{u.display_name || u.username}</strong> <span className="muted small">@{u.username}</span>
                   {u.role === "admin" && <span className="tag t-ok">Admin</span>}
+                  {u.role === "editor" && <span className="tag">Rédacteur</span>}
                   {me && <span className="tag">Toi</span>}
                   <br />
                   <span className="muted small">
@@ -141,11 +144,11 @@ export function UsersAdmin() {
                 </span>
                 <span className="qx wrap-x">
                   <button type="button" className="link" onClick={() => resetPassword(u)}>Nouveau mot de passe</button>
-                  {!me && (
-                    <button type="button" className="link" onClick={() => act(() => updateUser(u.id, { role: u.role === "admin" ? "user" : "admin" }))}>
-                      {u.role === "admin" ? "Retirer admin" : "Passer admin"}
+                  {!me && ROLES.filter(([r]) => r !== u.role).map(([r, label]) => (
+                    <button key={r} type="button" className="link" onClick={() => act(() => updateUser(u.id, { role: r }))}>
+                      Passer {label.toLowerCase()}
                     </button>
-                  )}
+                  ))}
                   {!me && !(u.role === "admin" && admins <= 1) && (
                     <button type="button" className="link danger-link" onClick={() =>
                       confirm(`Supprimer le compte ${u.username} et toute sa progression ?`) && act(() => deleteUser(u.id))}>

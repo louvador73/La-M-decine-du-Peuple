@@ -15,6 +15,7 @@ Fait :
 - Fonction `admin-users` déployée (via `POST /v1/projects/{ref}/functions/deploy?slug=admin-users`, en multipart, sans la CLI).
 - Compte admin `lounis` (`lounis@ancrage.local`) créé avec un mot de passe temporaire, transmis à Lounis.
 - Annale SQI 2024 importée (23 QCM).
+- Rôle « rédacteur » (`editor`, migration `20261025010000_editor_role.sql`) appliqué : gère le contenu, pas les comptes. Lounis reste le seul admin.
 - Site en ligne sur Vercel : https://la-m-decine-du-peuple-kjcr.vercel.app (connexion de Lounis vérifiée côté Supabase). Le réseau de l'environnement cloud bloque ce domaine tant qu'il n'est pas ajouté aux domaines autorisés.
 
 Reste à faire :

@@ -21,9 +21,14 @@ function Gate() {
   return session ? <Outlet /> : <LoginPage />;
 }
 
+function EditorOnly() {
+  const { canEdit } = useAuth();
+  return canEdit ? <Outlet /> : <Navigate to="/" replace />;
+}
+
 function AdminOnly() {
   const { isAdmin } = useAuth();
-  return isAdmin ? <Outlet /> : <Navigate to="/" replace />;
+  return isAdmin ? <Outlet /> : <Navigate to="/admin" replace />;
 }
 
 function NotConfigured() {
@@ -52,14 +57,16 @@ export function App() {
               <Route path="libre" element={<StudyPage key="libre" mode="libre" />} />
               <Route path="colle" element={<StudyPage key="colle" mode="colle" />} />
               <Route path="ancrage" element={<AncragePage />} />
-              <Route element={<AdminOnly />}>
+              <Route element={<EditorOnly />}>
                 <Route path="admin" element={<AdminLayout />}>
                   <Route index element={<QuestionsAdmin />} />
                   <Route path="qcm/:id" element={<QuestionEditor />} />
                   <Route path="import" element={<ImportAdmin />} />
                   <Route path="tags" element={<TagsAdmin />} />
                   <Route path="banques" element={<BanksAdmin />} />
-                  <Route path="comptes" element={<UsersAdmin />} />
+                  <Route element={<AdminOnly />}>
+                    <Route path="comptes" element={<UsersAdmin />} />
+                  </Route>
                 </Route>
               </Route>
               <Route path="*" element={<Navigate to="/" replace />} />

@@ -8,6 +8,8 @@ interface AuthState {
   session: Session | null;
   profile: Profile | null;
   isAdmin: boolean;
+  /** Admin ou rédacteur : peut gérer le contenu (QCM, tags, banques, import). */
+  canEdit: boolean;
   signIn: (username: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
 }
@@ -55,6 +57,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     session,
     profile,
     isAdmin: profile?.role === "admin",
+    canEdit: profile?.role === "admin" || profile?.role === "editor",
     async signIn(username, password) {
       const { error } = await supabase.auth.signInWithPassword({ email: toEmail(username), password });
       if (error) {
