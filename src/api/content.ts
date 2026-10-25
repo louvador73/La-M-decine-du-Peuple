@@ -72,6 +72,23 @@ export async function setQuestionTags(questionId: string, tagIds: string[]) {
   }
 }
 
+// Ajoute et retire des tags sur plusieurs QCM d'un coup. Les tags actuels de chaque QCM (tag_ids)
+// servent à n'insérer que les liens manquants.
+export async function bulkSetTags(
+  questions: { id: string; tag_ids: string[] }[], add: string[], remove: string[],
+) {
+  const rows = questions.flatMap((q) => add.filter((t) => !q.tag_ids.includes(t)).map((tag_id) => ({ question_id: q.id, tag_id })));
+  for (let i = 0; i < rows.length; i += CHUNK * 5) {
+    must(await supabase.from("question_tags").insert(rows.slice(i, i + CHUNK * 5)));
+  }
+  if (remove.length) {
+    const ids = questions.map((q) => q.id);
+    for (let i = 0; i < ids.length; i += CHUNK) {
+      must(await supabase.from("question_tags").delete().in("question_id", ids.slice(i, i + CHUNK)).in("tag_id", remove));
+    }
+  }
+}
+
 export async function deleteQuestions(ids: string[]) {
   for (let i = 0; i < ids.length; i += CHUNK) {
     must(await supabase.from("questions").delete().in("id", ids.slice(i, i + CHUNK)));

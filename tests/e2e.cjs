@@ -68,6 +68,30 @@ function check(cond, msg) {
     await page.click(".tabs >> text=QCM");
     await page.waitForSelector("text=23 QCM");
     await shot("03-admin-liste");
+
+    // Tags en sélection multiple : ajout d'un nouveau tag aux 23 QCM, puis retrait
+    const linksTo = (name) => {
+      const tag = backend.db.tags.find((t) => t.name === name);
+      return tag ? backend.db.question_tags.filter((qt) => qt.tag_id === tag.id).length : 0;
+    };
+    const ecgBefore = linksTo("ECG");
+    await page.click(".select-all input");
+    await page.click("text=Modifier les tags (23)");
+    check(await page.isVisible(".bulk-tags .chip.partial:has-text('ECG')"), "un tag présent sur une partie des QCM est signalé");
+    await page.fill(".bulk-tags input", "Item 232");
+    await page.click(".bulk-tags >> text=Créer");
+    await page.waitForSelector(".bulk-tags .chip.on:has-text('Item 232')");
+    await shot("03b-admin-tags-multiples");
+    await page.click(".bulk-tags >> text=Appliquer");
+    await page.waitForSelector(".bulk-tags", { state: "detached" });
+    check(linksTo("Item 232") === 23, "tag ajouté aux 23 QCM sélectionnés");
+    await page.waitForSelector(".qlink-tags >> text=Item 232");
+    await page.click("text=Modifier les tags (23)");
+    await page.click(".bulk-tags .chip:has-text('Item 232')");
+    await page.click(".bulk-tags >> text=Appliquer");
+    await page.waitForSelector(".bulk-tags", { state: "detached" });
+    check(linksTo("Item 232") === 0 && linksTo("ECG") === ecgBefore, "tag retiré des 23 QCM, les autres tags intacts");
+    await page.click(".select-all input");
     await page.click("text=Nouveau QCM");
     await page.click("button.chip:has-text('QROC')");
     await page.fill("textarea >> nth=0", "Quel diurétique de l'anse est le plus prescrit en France ?");

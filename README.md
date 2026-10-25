@@ -7,6 +7,7 @@ Banque de QCM de médecine, réservée aux personnes qui ont un identifiant :
 - **Ancrage** : les QCM ratés reviennent au bon moment grâce à la répétition espacée (FSRS, l'algorithme d'Anki). Raté → le lendemain ; 1 discordance → intervalle un peu plus long ; sans faute → intervalle nettement allongé. Un QCM est **ancré** après 3 réussites d'affilée avec un intervalle d'au moins 21 jours.
 - **Types de questions** : réponse unique, réponses multiples (barème en discordances 1 / 0,5 / 0,2 / 0), QROC (réponse en un mot, sans tenir compte des accents ni des majuscules).
 - **Administration** : QCM (création, modification, images), import depuis Claude, tags (Item 232, UE, matières…), banques, comptes.
+- **Tags en lot** : Admin → QCM, coche plusieurs QCM (ou tous ceux filtrés) → *Modifier les tags*.
 - **Fiches de cours** : PDF rangés par matière et chapitre, lisibles sur le site (Admin → Fiches pour en ajouter).
 - **Mot de passe** : à la première connexion, chacun choisit le sien ; ensuite, clic sur son nom en haut à droite → *Mon compte*.
 - **Rôles** : étudiant (s'entraîne), rédacteur (gère aussi le contenu : QCM, import, tags, banques), admin (gère en plus les comptes et les rôles).

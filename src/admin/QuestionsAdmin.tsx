@@ -6,6 +6,7 @@ import { TagFilter } from "../components/TagFilter";
 import { Chips, Empty, ErrorBox, Spinner } from "../components/ui";
 import { plural, TYPE_LABEL } from "../lib/format";
 import { useLibrary } from "../lib/useLibrary";
+import { BulkTags } from "./BulkTags";
 import type { QuestionType } from "../types";
 
 const PAGE = 50;
@@ -20,6 +21,7 @@ export function QuestionsAdmin() {
   const [page, setPage] = useState(0);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [busy, setBusy] = useState(false);
+  const [editingTags, setEditingTags] = useState(false);
 
   const filtered = useMemo(() => {
     if (!lib) return [];
@@ -60,6 +62,11 @@ export function QuestionsAdmin() {
     });
   }
 
+  const allFilteredSelected = filtered.length > 0 && filtered.every((q) => selected.has(q.id));
+  function toggleAll() {
+    setSelected(allFilteredSelected ? new Set() : new Set(filtered.map((q) => q.id)));
+  }
+
   return (
     <>
       <section className="card">
@@ -84,13 +91,26 @@ export function QuestionsAdmin() {
 
       <section className="card">
         <div className="toolbar">
-          <strong>{plural(filtered.length, "QCM")}</strong>
+          <label className="select-all">
+            <input type="checkbox" checked={allFilteredSelected} onChange={toggleAll} disabled={!filtered.length} />
+            <strong>{plural(filtered.length, "QCM")}</strong>
+          </label>
           {selected.size > 0 && (
-            <button type="button" className="btn danger small-btn" disabled={busy} onClick={removeSelected}>
-              Supprimer ({selected.size})
-            </button>
+            <span className="qx wrap-x">
+              <button type="button" className="btn primary small-btn" onClick={() => setEditingTags(true)}>
+                Modifier les tags ({selected.size})
+              </button>
+              <button type="button" className="btn danger small-btn" disabled={busy} onClick={removeSelected}>
+                Supprimer ({selected.size})
+              </button>
+            </span>
           )}
         </div>
+        {editingTags && selected.size > 0 && (
+          <BulkTags questions={lib.questions.filter((q) => selected.has(q.id))} tags={lib.tags}
+            onCancel={() => setEditingTags(false)}
+            onDone={() => { setEditingTags(false); reload(); }} />
+        )}
         {shown.length === 0 ? <Empty>Aucun QCM. Crée-en un ou importe une annale.</Empty> : (
           <ul className="qlist admin-list">
             {shown.map((q) => (
