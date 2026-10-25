@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { getMySettings, leaderboard, listPromos, setLeaderboardVisible, setMyPromo } from "../api/leaderboard";
+import { getMySettings, leaderboard, listPrizes, listPromos, setLeaderboardVisible, setMyPromo } from "../api/leaderboard";
 import { listItems } from "../api/shop";
 import { useAuth } from "../auth/AuthProvider";
 import { LevelBadge, TitleChip } from "../components/Cosmetics";
@@ -10,21 +10,34 @@ import type { LeaderboardPeriod, LeaderboardRow, LeaderboardScope, ShopItem } fr
 
 const MEDALS = ["", "or", "argent", "bronze"];
 
+// Fin du mois en cours, heure locale du navigateur (le serveur compte en heure de Paris).
+function monthInfo(now = new Date()) {
+  const end = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+  const days = Math.ceil((end.getTime() - now.getTime()) / 86_400_000);
+  const month = now.toLocaleDateString("fr-FR", { month: "long" });
+  const last = new Date(now.getFullYear(), now.getMonth() - 1, 1).toLocaleDateString("fr-FR", { month: "long" });
+  return { days, month, last };
+}
+
 export function LeaderboardPage() {
   const { profile } = useAuth();
   const [scope, setScope] = useState<LeaderboardScope>("promo");
-  const [period, setPeriod] = useState<LeaderboardPeriod>("week");
+  const [period, setPeriod] = useState<LeaderboardPeriod>("month");
   const [saving, setSaving] = useState(false);
 
   const setup = useAsync(async () => {
-    const [promos, settings, items] = await Promise.all([listPromos(), getMySettings(profile!.id), listItems()]);
-    return { promos, settings, items: new Map(items.map((i) => [i.id, i])) };
+    const [promos, settings, items, prizes] = await Promise.all([listPromos(), getMySettings(profile!.id), listItems(), listPrizes()]);
+    return { promos, settings, items: new Map(items.map((i) => [i.id, i])), prizes };
   }, [profile?.id]);
   const board = useAsync(() => leaderboard(scope, period), [scope, period, setup.data?.settings.promo_id]);
+  const winners = useAsync(() => leaderboard("promo", "lastmonth"), [setup.data?.settings.promo_id]);
 
   if (setup.error || board.error) return <ErrorBox message={(setup.error || board.error)!} />;
   if (!setup.data) return <Spinner />;
-  const { promos, settings, items } = setup.data;
+  const { promos, settings, items, prizes } = setup.data;
+  const { days, month, last } = monthInfo();
+  const prizeFor = (rank: number) => (period === "month" ? prizes.find((p) => p.rank === rank)?.label : undefined);
+  const lastWinners = (winners.data ?? []).filter((r) => r.rank <= 3);
   const myPromo = promos.find((p) => p.id === settings.promo_id);
 
   async function change(fn: () => Promise<void>) {
@@ -38,7 +51,7 @@ export function LeaderboardPage() {
   }
 
   const rows = board.data ?? [];
-  const podium = rows.filter((r) => r.rank <= 3).slice(0, 3);
+  const podium = rows.filter((r) => r.rank <= 3 && r.xp > 0).slice(0, 3);
   const me = rows.find((r) => r.is_me);
 
   return (
@@ -61,8 +74,25 @@ export function LeaderboardPage() {
         </label>
       </section>
 
+      {prizes.length > 0 && (
+        <section className="card prize-banner">
+          <div className="prize-head">
+            <h2>Classement de {month}</h2>
+            <span className="prize-countdown">{days > 1 ? `Fin dans ${days} jours` : "Dernier jour !"}</span>
+          </div>
+          <p className="muted small">Remis à zéro le 1er de chaque mois. Les 3 premiers de chaque promo gagnent :</p>
+          <ol className="prize-list">
+            {prizes.map((p) => (
+              <li key={p.rank} className={`medal-${MEDALS[p.rank]}`}>
+                <span className="board-rank">{p.rank}</span> {p.label}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
       <div className="board-filters">
-        <Chips value={period} onChange={setPeriod} options={[["week", "Cette semaine"], ["all", "Depuis toujours"]]} />
+        <Chips value={period} onChange={setPeriod} options={[["month", "Ce mois-ci"], ["week", "Cette semaine"], ["all", "Depuis toujours"]]} />
         <Chips value={scope} onChange={setScope} options={[["promo", myPromo ? myPromo.name : "Ma promo"], ["all", "Tout le site"]]} />
       </div>
 
@@ -80,6 +110,7 @@ export function LeaderboardPage() {
                   <div className="podium-name">{r.name}</div>
                   <TitleChip title={r.title ? items.get(r.title) : undefined} />
                   <div className="podium-xp">{r.xp} XP</div>
+                  {prizeFor(r.rank) && <div className="podium-prize">{prizeFor(r.rank)}</div>}
                   <div className="podium-block">{r.rank}</div>
                 </div>
               ))}
@@ -103,6 +134,20 @@ export function LeaderboardPage() {
               </li>
             ))}
           </ol>
+          {myPromo && lastWinners.length > 0 && (
+            <section className="card hall">
+              <h2>Gagnants de {last}</h2>
+              <ol className="board">
+                {lastWinners.map((r) => (
+                  <li key={`w-${r.rank}-${r.name}`} className={r.is_me ? "board-row me" : "board-row"}>
+                    <span className={`board-rank medal-${MEDALS[r.rank]}`}>{r.rank}</span>
+                    <span className="board-who"><span className="board-name">{r.name}</span></span>
+                    <span className="board-xp"><strong>{r.xp} XP</strong></span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
           {me && !settings.leaderboard_visible && (
             <p className="muted small center">Tu es masqué : les autres ne voient pas ta ligne.</p>
           )}

@@ -243,6 +243,10 @@ function check(cond, msg) {
     await page.click("button:has-text('Ajouter')");
     await page.waitForSelector("li:has-text('D1 2027-2028')");
     check(backend.db.promos.length === 2, "l'admin ajoute une promo");
+    await page.fill(".field:has-text('2e') input", "Un stéthoscope");
+    await page.click("text=Enregistrer les lots");
+    await page.waitForSelector("text=Lots enregistrés");
+    check(backend.db.leaderboard_prizes.find((x) => x.rank === 2).label === "Un stéthoscope", "l'admin modifie les lots du mois");
 
     // Étudiant : pas d'accès admin
     await page.click("text=Déconnexion");
@@ -270,6 +274,9 @@ function check(cond, msg) {
     await page.selectOption(".board-settings select", { label: "D1 2026-2027" });
     await page.waitForSelector(".board-row.me:has-text('Amine')");
     check(await page.isVisible(".board-row:has-text('Lounis')"), "Amine voit Lounis dans le classement de sa promo");
+    check(await page.isVisible(".prize-banner:has-text('Collège')"), "les lots du mois sont affichés");
+    check(await page.isVisible(".podium .medal-or .podium-prize:has-text('Collège')"), "le 1er du mois voit son lot sur le podium");
+    check(!(await page.isVisible(".podium:has-text('Amine')")), "un joueur à 0 XP ne monte pas sur le podium");
     await shot("18-classement");
     await page.click(".chip:has-text('Tout le site')");
     await page.waitForSelector(".board-promo:has-text('D1 2026-2027')");

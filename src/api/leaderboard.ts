@@ -1,7 +1,7 @@
 // Classement par promo (migration 20261025060000_leaderboard.sql). Les profils des autres joueurs
 // ne sont pas lisibles : tout passe par la fonction leaderboard(), qui ne renvoie que le nécessaire.
 import { must, supabase } from "../lib/supabase";
-import type { LeaderboardPeriod, LeaderboardRow, LeaderboardScope, Promo } from "../types";
+import type { LeaderboardPeriod, LeaderboardRow, LeaderboardScope, Prize, Promo } from "../types";
 
 export async function listPromos(): Promise<Promo[]> {
   return must(await supabase.from("promos").select("id, name").order("name")) as Promo[];
@@ -32,4 +32,13 @@ export async function setLeaderboardVisible(visible: boolean): Promise<void> {
 export async function leaderboard(scope: LeaderboardScope, period: LeaderboardPeriod): Promise<LeaderboardRow[]> {
   const rows = must(await supabase.rpc("leaderboard", { p_scope: scope, p_period: period })) as LeaderboardRow[];
   return rows.map((r) => ({ ...r, rank: Number(r.rank), xp: Number(r.xp), answers: Number(r.answers) }));
+}
+
+// Lots du classement mensuel (rangs 1 à 3).
+export async function listPrizes(): Promise<Prize[]> {
+  return must(await supabase.from("leaderboard_prizes").select("rank, label").order("rank")) as Prize[];
+}
+
+export async function savePrize(rank: number, label: string): Promise<void> {
+  must(await supabase.from("leaderboard_prizes").upsert({ rank, label }));
 }

@@ -137,7 +137,12 @@ export interface Promo {
 }
 
 export type LeaderboardScope = "promo" | "all";
-export type LeaderboardPeriod = "week" | "all";
+export type LeaderboardPeriod = "month" | "lastmonth" | "week" | "all";
+
+export interface Prize {
+  rank: number;
+  label: string;
+}
 
 export interface LeaderboardRow {
   rank: number;

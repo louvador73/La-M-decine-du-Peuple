@@ -557,3 +557,15 @@ button.folder { font: inherit; text-align: left; cursor: pointer; position: rela
 .board-who .title-chip { margin: 0; font-size: 11px; }
 .board-promo { width: 100%; }
 .board-xp { flex: none; display: flex; flex-direction: column; align-items: flex-end; font-variant-numeric: tabular-nums; }
+.prize-banner {
+  border: 2px solid #ca8a04;
+  background: linear-gradient(135deg, color-mix(in srgb, #ca8a04 14%, var(--surface)), var(--surface) 70%);
+}
+.prize-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.prize-head h2 { margin: 0; }
+.prize-countdown { padding: 3px 10px; border-radius: 99px; font-size: 13px; font-weight: 700; color: #fff; background: #ca8a04; }
+.prize-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.prize-list li { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.prize-list .board-rank { width: 26px; height: 26px; color: #fff; background: var(--medal); }
+.podium-prize { font-size: 11px; font-weight: 700; color: var(--medal); max-width: 100%; }
+.hall { margin-top: 16px; }

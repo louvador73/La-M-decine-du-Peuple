@@ -14,7 +14,8 @@ function createBackend() {
       { id: "theme-crous", kind: "theme", name: "Abonné du Crous", description: "Bientôt disponible.", price: 150, style: { a: "#0369a1", b: "#7dd3fc" }, available: false, position: 2 },
     ],
     purchases: [], equipment: [],
-    promos: [{ id: randomUUID(), name: "D1 2026-2027", created_at: new Date().toISOString() }] };
+    promos: [{ id: randomUUID(), name: "D1 2026-2027", created_at: new Date().toISOString() }],
+    leaderboard_prizes: [{ rank: 1, label: "Un Collège (livre de médecine) au choix" }, { rank: 2, label: "Lot surprise" }, { rank: 3, label: "Lot surprise" }] };
   const users = new Map(); // email → { id, password }
   const files = new Map();
   let attemptId = 1;
@@ -89,8 +90,8 @@ function createBackend() {
     const profile = user && db.profiles.find((p) => p.id === user.id);
     const canEdit = profile?.role === "admin" || profile?.role === "editor";
     const scoped = ["cards", "attempts", "sheet_reads", "quest_claims", "purchases", "equipment"].includes(table);
-    if (table === "promos" && method !== "GET" && profile?.role !== "admin") {
-      return [403, { message: 'new row violates row-level security policy for table "promos"' }];
+    if (["promos", "leaderboard_prizes"].includes(table) && method !== "GET" && profile?.role !== "admin") {
+      return [403, { message: `new row violates row-level security policy for table "${table}"` }];
     }
     if (table === "promos" && method === "POST" && db.promos.some((x) => x.name === body?.name)) {
       return [409, { message: 'duplicate key value violates unique constraint "promos_name_key"' }];
@@ -165,6 +166,10 @@ function createBackend() {
         }
         if (table === "tags" && db.tags.some((t) => t.name === row.name && t.category === row.category)) {
           return [409, { message: "duplicate key value violates unique constraint" }];
+        }
+        if (upsert && table === "leaderboard_prizes") {
+          const i = db.leaderboard_prizes.findIndex((x) => x.rank === row.rank);
+          if (i >= 0) { db.leaderboard_prizes[i] = { ...db.leaderboard_prizes[i], ...row }; created.push(db.leaderboard_prizes[i]); continue; }
         }
         if (upsert && table === "cards") {
           const i = db.cards.findIndex((c) => c.user_id === user.id && c.question_id === row.question_id);
@@ -342,12 +347,23 @@ function createBackend() {
       if (p.endsWith("set_leaderboard_visible")) { me.leaderboard_visible = body.p_visible; return reply(204, null); }
       // Comme la fonction SQL leaderboard() : XP depuis lundi (ou depuis toujours), ma promo ou tout le site.
       const monday = new Date(); monday.setHours(0, 0, 0, 0); monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
-      const since = body.p_period === "week" ? monday.getTime() : -Infinity;
+      const now = new Date();
+      const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+      const lastStart = new Date(now.getFullYear(), now.getMonth() - 1, 1).getTime();
+      const since = { week: monday.getTime(), month: monthStart, lastmonth: lastStart }[body.p_period] ?? -Infinity;
+      const until = body.p_period === "lastmonth" ? monthStart : Infinity;
+      const inRange = (t) => Date.parse(t) >= since && Date.parse(t) < until;
       const players = db.profiles.filter((x) => (x.leaderboard_visible || x.id === me.id)
         && (body.p_scope === "all" || (me.promo_id && x.promo_id === me.promo_id)));
       const rows = players.map((x) => {
-        const answers = db.attempts.filter((a) => a.user_id === x.id && Date.parse(a.created_at) >= since);
-        const quests = db.quest_claims.filter((c) => c.user_id === x.id && Date.parse(c.created_at) >= since);
+        // Comme en SQL : chaque QCM ne compte qu'une fois par jour, avec sa meilleure note.
+        const best = new Map();
+        db.attempts.filter((a) => a.user_id === x.id && inRange(a.created_at)).forEach((a) => {
+          const key = `${a.question_id}|${new Date(a.created_at).toDateString()}`;
+          best.set(key, Math.max(best.get(key) ?? 0, Number(a.score)));
+        });
+        const answers = [...best.values()].map((score) => ({ score }));
+        const quests = db.quest_claims.filter((c) => c.user_id === x.id && inRange(c.created_at));
         const eq = db.equipment.find((e) => e.user_id === x.id) || {};
         return {
           is_me: x.id === me.id, name: x.display_name || x.username,
@@ -355,7 +371,7 @@ function createBackend() {
           xp: answers.reduce((n, a) => n + 10 + Math.round(10 * Number(a.score)), 0) + quests.reduce((n, c) => n + c.xp, 0),
           answers: answers.length, frame: eq.frame ?? null, title: eq.title ?? null, color: eq.color ?? null,
         };
-      }).filter((r) => r.xp > 0 || r.is_me).sort((a, b) => b.xp - a.xp || a.name.localeCompare(b.name));
+      }).filter((r) => r.xp > 0 || (r.is_me && body.p_period !== "lastmonth")).sort((a, b) => b.xp - a.xp || a.name.localeCompare(b.name));
       rows.forEach((r, i) => { r.rank = i > 0 && rows[i - 1].xp === r.xp ? rows[i - 1].rank : i + 1; });
       return reply(200, rows);
     }
