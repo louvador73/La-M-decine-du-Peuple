@@ -8,6 +8,7 @@ Banque de QCM de médecine, réservée aux personnes qui ont un identifiant :
 - **Types de questions** : réponse unique, réponses multiples (barème en discordances 1 / 0,5 / 0,2 / 0), QROC (réponse en un mot, sans tenir compte des accents ni des majuscules).
 - **Administration** : QCM (création, modification, images), import depuis Claude, tags (Item 232, UE, matières…), banques, comptes.
 - **Fiches de cours** : PDF rangés par matière et chapitre, lisibles sur le site (Admin → Fiches pour en ajouter).
+- **Mot de passe** : à la première connexion, chacun choisit le sien ; ensuite, clic sur son nom en haut à droite → *Mon compte*.
 - **Rôles** : étudiant (s'entraîne), rédacteur (gère aussi le contenu : QCM, import, tags, banques), admin (gère en plus les comptes et les rôles).
 
 ## Mise en ligne (une seule fois, environ 15 minutes)
@@ -15,7 +16,7 @@ Banque de QCM de médecine, réservée aux personnes qui ont un identifiant :
 ### 1. Supabase (base de données et comptes)
 
 1. Crée un compte sur [supabase.com](https://supabase.com), puis **New project** (région : Paris ou Francfort). Note le mot de passe de la base.
-2. **SQL Editor** → **New query** → colle le fichier `supabase/migrations/20261025000000_init.sql` → **Run**, puis fais de même avec `20261025010000_editor_role.sql` et `20261025020000_course_sheets.sql`.
+2. **SQL Editor** → **New query** → colle le fichier `supabase/migrations/20261025000000_init.sql` → **Run**, puis fais de même avec `20261025010000_editor_role.sql` `20261025020000_course_sheets.sql` et `20261025030000_password_change.sql`.
 3. **Authentication → Sign In / Providers → Email** : désactive **Allow new users to sign up**. Ainsi, personne ne peut créer de compte à part les admins.
 4. Crée ton compte admin : **Authentication → Users → Add user → Create new user**.
    - Email : `lounis@ancrage.local` (ton identifiant suivi de `@ancrage.local`) ;

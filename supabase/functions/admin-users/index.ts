@@ -98,6 +98,8 @@ Deno.serve(async (req) => {
       }
 
       const changes: Record<string, unknown> = {};
+      // Mot de passe donné par un admin : l'utilisateur devra en choisir un à sa prochaine connexion.
+      if (typeof body.password === "string" && body.password) changes.must_change_password = true;
       if (ROLES.includes(body.role as string)) {
         if (body.role !== "admin" && id === auth.user.id) {
           return json({ error: "Tu ne peux pas retirer ton propre rôle admin" }, 400);

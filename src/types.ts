@@ -68,6 +68,7 @@ export interface Profile {
   username: string;
   display_name: string | null;
   role: Role;
+  must_change_password: boolean;
 }
 
 export interface ManagedUser extends Profile {

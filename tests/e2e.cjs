@@ -22,7 +22,7 @@ function check(cond, msg) {
   await new Promise((r) => setTimeout(r, 2500));
 
   const backend = createBackend();
-  backend.addUser("lounis", "motdepasse1", "admin", "Lounis");
+  backend.addUser("lounis", "motdepasse1", "admin", "Lounis", false);
 
   const browser = await chromium.launch();
   const errors = [];
@@ -198,7 +198,18 @@ function check(cond, msg) {
     await page.fill("input[autocomplete=username]", "amine");
     await page.fill("input[type=password]", "secret123");
     await page.click("button:has-text('Se connecter')");
+    // Première connexion : choix du mot de passe obligatoire
+    await page.waitForSelector("text=choisis ton propre mot de passe");
+    check(!(await page.isVisible(".nav")), "première connexion : le site reste caché tant que le mot de passe n'est pas choisi");
+    await page.fill("input[autocomplete=new-password] >> nth=0", "amine-perso1");
+    await page.fill("input[autocomplete=new-password] >> nth=1", "amine-perso2");
+    await page.click("text=Enregistrer le mot de passe");
+    check(await page.isVisible("text=pas identiques"), "confirmation différente refusée");
+    await page.fill("input[autocomplete=new-password] >> nth=1", "amine-perso1");
+    await page.click("text=Enregistrer le mot de passe");
     await page.waitForSelector("text=Bonjour Amine");
+    await shot("17-premiere-connexion");
+    check([...backend.db.profiles].find((x) => x.username === "amine").must_change_password === false, "mot de passe choisi à la première connexion");
     check(!(await page.isVisible(".nav >> text=Admin")), "un étudiant ne voit pas le menu Admin");
     await page.goto(`${BASE}/admin`);
     await page.waitForSelector("text=Bonjour Amine");
@@ -210,7 +221,31 @@ function check(cond, msg) {
     await page.fill("input[autocomplete=username]", "karim");
     await page.fill("input[type=password]", "secret456");
     await page.click("button:has-text('Se connecter')");
+    await page.waitForSelector("text=choisis ton propre mot de passe");
+    await page.fill("input[autocomplete=new-password] >> nth=0", "karim-perso1");
+    await page.fill("input[autocomplete=new-password] >> nth=1", "karim-perso1");
+    await page.click("text=Enregistrer le mot de passe");
     await page.waitForSelector("text=Bonjour Karim");
+    // Changement volontaire depuis « Mon compte »
+    await page.click(".user >> text=Karim");
+    await page.waitForSelector("text=Changer mon mot de passe");
+    await page.fill("input[autocomplete=current-password]", "mauvais");
+    await page.fill("input[autocomplete=new-password] >> nth=0", "karim-perso2");
+    await page.fill("input[autocomplete=new-password] >> nth=1", "karim-perso2");
+    await page.click("text=Enregistrer le mot de passe");
+    await page.waitForSelector("text=Mot de passe actuel incorrect");
+    check(true, "mauvais mot de passe actuel refusé");
+    await page.fill("input[autocomplete=current-password]", "karim-perso1");
+    await page.click("text=Enregistrer le mot de passe");
+    await page.waitForSelector("text=Mot de passe modifié");
+    await shot("18-mon-compte");
+    check(true, "mot de passe changé depuis Mon compte");
+    await page.click("text=Déconnexion");
+    await page.fill("input[autocomplete=username]", "karim");
+    await page.fill("input[type=password]", "karim-perso2");
+    await page.click("button:has-text('Se connecter')");
+    await page.waitForSelector("text=Bonjour Karim");
+    check(true, "reconnexion avec le nouveau mot de passe");
     await page.click(".nav >> text=Admin");
     await page.waitForSelector(".tabs >> text=Importer");
     check(!(await page.isVisible(".tabs >> text=Comptes")), "un rédacteur ne voit pas l'onglet Comptes");

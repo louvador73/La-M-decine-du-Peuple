@@ -16,12 +16,13 @@ Fait :
 - Compte admin `lounis` (`lounis@ancrage.local`) créé avec un mot de passe temporaire, transmis à Lounis.
 - Annale SQI 2024 importée (23 QCM).
 - Fiches de cours (migration `20261025020000_course_sheets.sql`) : table `course_sheets` + espace privé `fiches` (PDF, liens signés). Les PDF de cardiologie sont sur le Drive partagé par Amine Abdallahoui (`MÉDECINE/CARDIOLOGIE/D1/COURS`, sous-dossiers SEPI 1, SEPI 5, SEPI 6, ANGOR, CLAUDICO) ; le réseau de la session bloque le téléchargement depuis Drive, donc l'envoi se fait par Admin → Fiches.
+- Changement de mot de passe (migration `20261025030000_password_change.sql`) : `profiles.must_change_password` (vrai à la création et après une réinitialisation par un admin) force le choix du mot de passe à la connexion ; page « Mon compte » (`/mot-de-passe`) via le nom en haut à droite.
 - Rôle « rédacteur » (`editor`, migration `20261025010000_editor_role.sql`) appliqué : gère le contenu, pas les comptes. Lounis reste le seul admin.
 - Site en ligne sur Vercel : https://la-m-decine-du-peuple-kjcr.vercel.app (connexion de Lounis vérifiée côté Supabase). Le réseau de l'environnement cloud bloque ce domaine tant qu'il n'est pas ajouté aux domaines autorisés.
 
 Reste à faire :
 1. Désactiver l'inscription libre : le jeton n'a pas le droit `project_admin_write`, Lounis doit le faire dans le tableau de bord (Authentication → Sign In / Providers → Email).
-2. Lounis change son mot de passe temporaire.
+2. Lounis change son mot de passe temporaire (le site le lui demandera à sa prochaine connexion).
 3. Supprimer le jeton Supabase une fois le site en ligne.
 
 La clé `service_role` (récupérée via `GET /v1/projects/{ref}/api-keys?reveal=true`) ne doit jamais être écrite dans Git.

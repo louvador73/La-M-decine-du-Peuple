@@ -12,6 +12,8 @@ interface AuthState {
   canEdit: boolean;
   signIn: (username: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
+  /** Sans mot de passe actuel : premier changement, juste après la connexion. */
+  changePassword: (newPassword: string, currentPassword?: string) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthState | null>(null);
@@ -45,7 +47,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const userId = session?.user.id;
   useEffect(() => {
     if (!userId) return;
-    supabase.from("profiles").select("id, username, display_name, role").eq("id", userId).single()
+    supabase.from("profiles").select("id, username, display_name, role, must_change_password").eq("id", userId).single()
       .then(({ data }) => {
         setProfile(data as Profile | null);
         setLoading(false);
@@ -66,6 +68,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     },
     async signOut() {
       await supabase.auth.signOut();
+    },
+    async changePassword(newPassword, currentPassword) {
+      if (currentPassword !== undefined) {
+        const { error } = await supabase.auth.signInWithPassword({ email: session!.user.email!, password: currentPassword });
+        if (error) throw new Error("Mot de passe actuel incorrect");
+      }
+      const { error } = await supabase.auth.updateUser({ password: newPassword });
+      if (error) {
+        throw new Error(/different|same/i.test(error.message) ? "Le nouveau mot de passe doit être différent de l'ancien" : error.message);
+      }
+      await supabase.rpc("password_changed");
+      setProfile((p) => (p ? { ...p, must_change_password: false } : p));
     },
   };
 

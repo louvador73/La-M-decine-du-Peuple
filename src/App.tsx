@@ -14,13 +14,15 @@ import { isConfigured } from "./lib/supabase";
 import { AncragePage } from "./pages/AncragePage";
 import { HomePage } from "./pages/HomePage";
 import { LoginPage } from "./pages/LoginPage";
+import { FirstPasswordPage, PasswordPage } from "./pages/PasswordPage";
 import { SheetsPage, SheetView } from "./pages/SheetsPage";
 import { StudyPage } from "./pages/StudyPage";
 
 function Gate() {
-  const { loading, session } = useAuth();
+  const { loading, session, profile } = useAuth();
   if (loading) return <div className="wrap"><Spinner /></div>;
-  return session ? <Outlet /> : <LoginPage />;
+  if (!session) return <LoginPage />;
+  return profile?.must_change_password ? <FirstPasswordPage /> : <Outlet />;
 }
 
 function EditorOnly() {
@@ -61,6 +63,7 @@ export function App() {
               <Route path="ancrage" element={<AncragePage />} />
               <Route path="fiches" element={<SheetsPage />} />
               <Route path="fiches/:id" element={<SheetView />} />
+              <Route path="mot-de-passe" element={<PasswordPage />} />
               <Route element={<EditorOnly />}>
                 <Route path="admin" element={<AdminLayout />}>
                   <Route index element={<QuestionsAdmin />} />

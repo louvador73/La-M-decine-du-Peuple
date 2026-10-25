@@ -10,10 +10,11 @@ function createBackend() {
   const files = new Map();
   let attemptId = 1;
 
-  function addUser(username, password, role, display_name = null) {
+  // Comme en vrai, un compte créé doit choisir son mot de passe à la première connexion.
+  function addUser(username, password, role, display_name = null, must_change_password = true) {
     const id = randomUUID();
     users.set(`${username}@ancrage.local`, { id, password });
-    db.profiles.push({ id, username, display_name, role, created_at: new Date().toISOString() });
+    db.profiles.push({ id, username, display_name, role, must_change_password, created_at: new Date().toISOString() });
     return id;
   }
 
@@ -168,7 +169,10 @@ function createBackend() {
     if (body.action === "update") {
       const p = db.profiles.find((x) => x.id === body.id);
       if (body.role) p.role = body.role;
-      if (body.password) [...users.values()].find((u) => u.id === body.id).password = body.password;
+      if (body.password) {
+        [...users.values()].find((u) => u.id === body.id).password = body.password;
+        p.must_change_password = true;
+      }
       return [200, { ok: true }];
     }
     if (body.action === "delete") {
@@ -203,6 +207,11 @@ function createBackend() {
     }
     if (p === "/auth/v1/user") {
       if (!user) return reply(401, { msg: "invalid" });
+      if (req.method() === "PUT") {
+        const { password } = json();
+        if (password === user.password) return reply(422, { code: "same_password", msg: "New password should be different from the old password." });
+        user.password = password;
+      }
       const email = [...users.entries()].find(([, v]) => v === user)[0];
       return reply(200, { id: user.id, email, aud: "authenticated", role: "authenticated", app_metadata: {}, user_metadata: {} });
     }
@@ -246,6 +255,12 @@ function createBackend() {
       }
       files.set(key, { data, type });
       return reply(200, { Key: key, Id: randomUUID() });
+    }
+    if (p === "/rest/v1/rpc/password_changed") {
+      const me = user && db.profiles.find((x) => x.id === user.id);
+      if (!me) return reply(401, { message: "JWT manquant" });
+      me.must_change_password = false;
+      return reply(204, null);
     }
     if (p.startsWith("/rest/v1/")) {
       const table = p.replace("/rest/v1/", "");

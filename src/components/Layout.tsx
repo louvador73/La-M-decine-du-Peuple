@@ -18,7 +18,9 @@ export function Layout() {
         <div className="top-in">
           <NavLink to="/" className="brand"><span className="logo" aria-hidden="true" />Ancrage QCM</NavLink>
           <div className="user">
-            <span className="muted small">{profile?.display_name || profile?.username}</span>
+            <NavLink to="/mot-de-passe" className="muted small" title="Changer mon mot de passe">
+              {profile?.display_name || profile?.username}
+            </NavLink>
             <button type="button" className="link" onClick={() => signOut().then(() => navigate("/"))}>Déconnexion</button>
           </div>
         </div>
