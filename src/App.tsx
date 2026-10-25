@@ -1,0 +1,72 @@
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
+import { AdminLayout } from "./admin/AdminLayout";
+import { BanksAdmin } from "./admin/BanksAdmin";
+import { ImportAdmin } from "./admin/ImportAdmin";
+import { QuestionEditor } from "./admin/QuestionEditor";
+import { QuestionsAdmin } from "./admin/QuestionsAdmin";
+import { TagsAdmin } from "./admin/TagsAdmin";
+import { UsersAdmin } from "./admin/UsersAdmin";
+import { AuthProvider, useAuth } from "./auth/AuthProvider";
+import { Layout } from "./components/Layout";
+import { Spinner } from "./components/ui";
+import { isConfigured } from "./lib/supabase";
+import { AncragePage } from "./pages/AncragePage";
+import { HomePage } from "./pages/HomePage";
+import { LoginPage } from "./pages/LoginPage";
+import { StudyPage } from "./pages/StudyPage";
+
+function Gate() {
+  const { loading, session } = useAuth();
+  if (loading) return <div className="wrap"><Spinner /></div>;
+  return session ? <Outlet /> : <LoginPage />;
+}
+
+function AdminOnly() {
+  const { isAdmin } = useAuth();
+  return isAdmin ? <Outlet /> : <Navigate to="/" replace />;
+}
+
+function NotConfigured() {
+  return (
+    <div className="login">
+      <div className="card login-card">
+        <h2>Configuration manquante</h2>
+        <p className="muted">
+          Les variables <code>VITE_SUPABASE_URL</code> et <code>VITE_SUPABASE_ANON_KEY</code> ne sont pas définies.
+          Voir le README, section « Mise en ligne ».
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export function App() {
+  if (!isConfigured) return <NotConfigured />;
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<Gate />}>
+            <Route element={<Layout />}>
+              <Route index element={<HomePage />} />
+              <Route path="libre" element={<StudyPage key="libre" mode="libre" />} />
+              <Route path="colle" element={<StudyPage key="colle" mode="colle" />} />
+              <Route path="ancrage" element={<AncragePage />} />
+              <Route element={<AdminOnly />}>
+                <Route path="admin" element={<AdminLayout />}>
+                  <Route index element={<QuestionsAdmin />} />
+                  <Route path="qcm/:id" element={<QuestionEditor />} />
+                  <Route path="import" element={<ImportAdmin />} />
+                  <Route path="tags" element={<TagsAdmin />} />
+                  <Route path="banques" element={<BanksAdmin />} />
+                  <Route path="comptes" element={<UsersAdmin />} />
+                </Route>
+              </Route>
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Route>
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  );
+}

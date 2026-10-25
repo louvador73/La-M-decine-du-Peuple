@@ -1,0 +1,249 @@
+// Faux Supabase en mémoire pour les tests navigateur (Playwright).
+// Il imite le sous-ensemble de l'API REST, Auth, Storage et Functions utilisé par le site,
+// y compris les droits : seuls les admins modifient le contenu, chacun ne voit que sa progression.
+const { randomUUID } = require("node:crypto");
+
+function createBackend() {
+  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [] };
+  const users = new Map(); // email → { id, password }
+  const files = new Map();
+  let attemptId = 1;
+
+  function addUser(username, password, role, display_name = null) {
+    const id = randomUUID();
+    users.set(`${username}@ancrage.local`, { id, password });
+    db.profiles.push({ id, username, display_name, role, created_at: new Date().toISOString() });
+    return id;
+  }
+
+  const view = () => db.questions.map((q) => ({
+    ...q, tag_ids: db.question_tags.filter((qt) => qt.question_id === q.id).map((qt) => qt.tag_id),
+  }));
+
+  function parseValue(v) {
+    if (v === "null") return null;
+    if (v === "true") return true;
+    if (v === "false") return false;
+    return v.replace(/^"(.*)"$/, "$1");
+  }
+
+  function matcher(key, raw) {
+    const dot = raw.indexOf(".");
+    const op = raw.slice(0, dot);
+    const val = raw.slice(dot + 1);
+    if (op === "eq") return (r) => String(r[key]) === String(parseValue(val));
+    if (op === "lt") return (r) => r[key] < parseValue(val);
+    if (op === "in") {
+      const list = val.replace(/^\(|\)$/g, "").split(",").map(parseValue);
+      return (r) => list.includes(r[key]);
+    }
+    if (op === "ov") {
+      const list = val.replace(/^\{|\}$/g, "").split(",").map(parseValue);
+      return (r) => (r[key] || []).some((x) => list.includes(x));
+    }
+    if (op === "ilike") {
+      const needle = val.replace(/^\*|\*$/g, "").replace(/%/g, "").toLowerCase();
+      return (r) => String(r[key] ?? "").toLowerCase().includes(needle);
+    }
+    throw new Error(`Opérateur non géré : ${op}`);
+  }
+
+  function handleRest(method, table, params, headers, body, user) {
+    const profile = user && db.profiles.find((p) => p.id === user.id);
+    const isAdmin = profile?.role === "admin";
+    const scoped = table === "cards" || table === "attempts";
+    const content = ["banks", "tags", "questions", "question_tags"].includes(table);
+    if (!user) return [401, { message: "JWT manquant" }];
+    if (method !== "GET" && content && !isAdmin) {
+      return [403, { message: 'new row violates row-level security policy for table "' + table + '"' }];
+    }
+
+    let rows = table === "questions_with_tags" ? view() : db[table];
+    if (!rows) return [404, { message: `table ${table} inconnue` }];
+    const filters = [];
+    let order = [];
+    let limit = null;
+    let offset = 0;
+    for (const [k, v] of params) {
+      if (k === "select" || k === "columns" || k === "on_conflict") continue;
+      if (k === "order") order = v.split(",").map((s) => s.split("."));
+      else if (k === "limit") limit = Number(v);
+      else if (k === "offset") offset = Number(v);
+      else filters.push(matcher(k, v));
+    }
+    if (scoped) filters.push((r) => r.user_id === user.id);
+    if (table === "profiles" && !isAdmin) filters.push((r) => r.id === user.id);
+    const match = (r) => filters.every((f) => f(r));
+    const wantsObject = (headers.accept || "").includes("vnd.pgrst.object");
+    const returning = (headers.prefer || "").includes("return=representation");
+
+    if (method === "GET") {
+      let out = rows.filter(match);
+      for (const [col, dir] of [...order].reverse()) {
+        out = [...out].sort((a, b) => {
+          const x = a[col], y = b[col];
+          if (x === y) return 0;
+          if (x === null || x === undefined) return 1;
+          if (y === null || y === undefined) return -1;
+          return (x < y ? -1 : 1) * (dir === "desc" ? -1 : 1);
+        });
+      }
+      out = out.slice(offset, limit === null ? undefined : offset + limit);
+      if (headers.range) {
+        const [a, b] = headers.range.split("-").map(Number);
+        out = out.slice(a, b + 1);
+      }
+      if (wantsObject) return out.length === 1 ? [200, out[0]] : [406, { message: "JSON object requested, multiple (or no) rows returned" }];
+      return [200, out];
+    }
+
+    if (method === "POST") {
+      const list = Array.isArray(body) ? body : [body];
+      const upsert = (headers.prefer || "").includes("merge-duplicates");
+      const created = [];
+      for (const item of list) {
+        const row = { ...item };
+        if (scoped) row.user_id = user.id;
+        if (table === "attempts") row.id = attemptId++;
+        if (["banks", "tags", "questions"].includes(table)) row.id = row.id || randomUUID();
+        if (table === "questions") {
+          const nCorrect = (row.options || []).filter((o) => o.correct).length;
+          if (row.type === "single" && nCorrect !== 1) return [400, { message: "Un QCM à réponse unique doit avoir exactement une bonne réponse" }];
+          row.created_at = new Date().toISOString();
+          row.options = row.options || [];
+          row.accepted_answers = row.accepted_answers || [];
+        }
+        if (row.created_at === undefined) row.created_at = new Date().toISOString();
+        if (table === "banks" && db.banks.some((b) => b.name === row.name)) {
+          return [409, { message: 'duplicate key value violates unique constraint "banks_name_key"' }];
+        }
+        if (table === "tags" && db.tags.some((t) => t.name === row.name && t.category === row.category)) {
+          return [409, { message: "duplicate key value violates unique constraint" }];
+        }
+        if (upsert && table === "cards") {
+          const i = db.cards.findIndex((c) => c.user_id === user.id && c.question_id === row.question_id);
+          if (i >= 0) { db.cards[i] = { ...db.cards[i], ...row }; created.push(db.cards[i]); continue; }
+        }
+        db[table].push(row);
+        created.push(row);
+      }
+      if (!returning) return [201, null];
+      return [201, wantsObject ? created[0] : created];
+    }
+
+    if (method === "PATCH") {
+      const changed = [];
+      db[table].forEach((r, i) => { if (match(r)) { db[table][i] = { ...r, ...body }; changed.push(db[table][i]); } });
+      if (!returning) return [204, null];
+      return [200, wantsObject ? changed[0] : changed];
+    }
+
+    if (method === "DELETE") {
+      const removed = db[table].filter(match);
+      db[table] = db[table].filter((r) => !match(r));
+      if (table === "questions") {
+        const ids = new Set(removed.map((r) => r.id));
+        db.question_tags = db.question_tags.filter((qt) => !ids.has(qt.question_id));
+        db.cards = db.cards.filter((c) => !ids.has(c.question_id));
+      }
+      if (table === "tags") {
+        const ids = new Set(removed.map((r) => r.id));
+        db.question_tags = db.question_tags.filter((qt) => !ids.has(qt.tag_id));
+      }
+      return [204, null];
+    }
+    return [405, { message: "méthode" }];
+  }
+
+  function handleFunction(body, user) {
+    const me = user && db.profiles.find((p) => p.id === user.id);
+    if (me?.role !== "admin") return [403, { error: "Réservé aux administrateurs" }];
+    if (body.action === "list") return [200, { users: db.profiles.map((p) => ({ ...p, last_sign_in_at: null })) }];
+    if (body.action === "create") {
+      if (db.profiles.some((p) => p.username === body.username)) return [400, { error: "Cet identifiant existe déjà" }];
+      if ((body.password || "").length < 8) return [400, { error: "Mot de passe trop court (8 caractères minimum)" }];
+      return [200, { id: addUser(body.username, body.password, body.role, body.display_name || null) }];
+    }
+    if (body.action === "update") {
+      const p = db.profiles.find((x) => x.id === body.id);
+      if (body.role) p.role = body.role;
+      if (body.password) [...users.values()].find((u) => u.id === body.id).password = body.password;
+      return [200, { ok: true }];
+    }
+    if (body.action === "delete") {
+      db.profiles = db.profiles.filter((p) => p.id !== body.id);
+      return [200, { ok: true }];
+    }
+    return [400, { error: "Action inconnue" }];
+  }
+
+  async function route(r) {
+    const req = r.request();
+    const url = new URL(req.url());
+    const headers = req.headers();
+    const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*", "access-control-expose-headers": "*" };
+    const reply = (status, body, type = "application/json") => r.fulfill({
+      status, headers: { ...cors, "content-type": type },
+      body: body === null ? "" : type === "application/json" ? JSON.stringify(body) : body,
+    });
+    if (req.method() === "OPTIONS") return reply(200, null);
+
+    const token = (headers.authorization || "").replace("Bearer ", "");
+    const user = [...users.values()].find((u) => `tok-${u.id}` === token) || null;
+    const json = () => { try { return req.postDataJSON(); } catch { return null; } };
+    const p = url.pathname;
+
+    if (p === "/auth/v1/token") {
+      const { email, password } = json();
+      const u = users.get(email);
+      if (!u || u.password !== password) return reply(400, { error: "invalid_grant", error_description: "Invalid login credentials", msg: "Invalid login credentials", code: "invalid_credentials" });
+      const authUser = { id: u.id, email, aud: "authenticated", role: "authenticated", app_metadata: {}, user_metadata: {}, created_at: new Date().toISOString() };
+      return reply(200, { access_token: `tok-${u.id}`, token_type: "bearer", expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, refresh_token: "r", user: authUser });
+    }
+    if (p === "/auth/v1/user") {
+      if (!user) return reply(401, { msg: "invalid" });
+      const email = [...users.entries()].find(([, v]) => v === user)[0];
+      return reply(200, { id: user.id, email, aud: "authenticated", role: "authenticated", app_metadata: {}, user_metadata: {} });
+    }
+    if (p === "/auth/v1/logout") return reply(204, null);
+    if (p.startsWith("/functions/v1/admin-users")) {
+      const [s, b] = handleFunction(json(), user);
+      return reply(s, b);
+    }
+    if (p.startsWith("/storage/v1/object/public/")) {
+      const f = files.get(p.replace("/storage/v1/object/public/", ""));
+      return f ? r.fulfill({ status: 200, headers: { ...cors, "content-type": f.type }, body: f.data }) : reply(404, {});
+    }
+    if (p.startsWith("/storage/v1/object/")) {
+      const key = p.replace("/storage/v1/object/", "");
+      if (db.profiles.find((x) => x.id === user?.id)?.role !== "admin") return reply(403, { message: "new row violates row-level security policy" });
+      let data = req.postDataBuffer();
+      let type = headers["content-type"] || "image/jpeg";
+      const boundary = type.match(/boundary=(.+)$/);
+      if (boundary) {
+        // Envoi multipart : on garde la partie qui contient le fichier.
+        const parts = data.toString("latin1").split(`--${boundary[1]}`);
+        const filePart = parts.find((x) => /content-type:\s*image\//i.test(x)) || parts.find((x) => /filename=/i.test(x));
+        const start = filePart.indexOf("\r\n\r\n") + 4;
+        type = (filePart.match(/content-type:\s*([^\r\n]+)/i) || [])[1] || "image/jpeg";
+        data = Buffer.from(filePart.slice(start, filePart.length - 2), "latin1");
+      }
+      files.set(key, { data, type });
+      return reply(200, { Key: key, Id: randomUUID() });
+    }
+    if (p.startsWith("/rest/v1/")) {
+      const table = p.replace("/rest/v1/", "");
+      try {
+        const [s, b] = handleRest(req.method(), table, [...url.searchParams.entries()], headers, json(), user);
+        return reply(s, b);
+      } catch (e) {
+        return reply(500, { message: String(e.message) });
+      }
+    }
+    return reply(404, { message: `route inconnue ${p}` });
+  }
+
+  return { db, addUser, route };
+}
+
+module.exports = { createBackend };

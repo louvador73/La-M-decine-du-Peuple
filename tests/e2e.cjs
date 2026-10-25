@@ -1,0 +1,224 @@
+// Parcours complet dans un vrai navigateur, contre le faux Supabase en mémoire.
+// Usage : npm run build:test && node tests/e2e.cjs [dossier-captures]
+const { chromium } = require("playwright");
+const { spawn } = require("node:child_process");
+const fs = require("node:fs");
+const path = require("node:path");
+const { createBackend } = require("./fake-supabase.cjs");
+
+const OUT = process.argv[2] || "test-results";
+const PORT = 4179;
+const BASE = `http://localhost:${PORT}`;
+const ROOT = path.join(__dirname, "..");
+
+function check(cond, msg) {
+  if (!cond) throw new Error(`ÉCHEC : ${msg}`);
+  console.log(`✓ ${msg}`);
+}
+
+(async () => {
+  fs.mkdirSync(OUT, { recursive: true });
+  const server = spawn("npx", ["vite", "preview", "--port", String(PORT), "--strictPort"], { cwd: ROOT, stdio: "ignore" });
+  await new Promise((r) => setTimeout(r, 2500));
+
+  const backend = createBackend();
+  backend.addUser("lounis", "motdepasse1", "admin", "Lounis");
+
+  const browser = await chromium.launch();
+  const errors = [];
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await ctx.route("http://fake.supabase.test/**", backend.route);
+  const page = await ctx.newPage();
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("dialog", (d) => d.accept());
+  const shot = (name) => page.screenshot({ path: path.join(OUT, `${name}.png`), fullPage: true });
+
+  try {
+    // Connexion
+    await page.goto(BASE);
+    await shot("01-connexion");
+    await page.fill("input[autocomplete=username]", "lounis");
+    await page.fill("input[type=password]", "mauvais");
+    await page.click("button:has-text('Se connecter')");
+    await page.waitForSelector(".alert.bad");
+    check((await page.textContent(".alert.bad")).includes("incorrect"), "mauvais mot de passe refusé");
+    await page.fill("input[type=password]", "motdepasse1");
+    await page.click("button:has-text('Se connecter')");
+    await page.waitForSelector("text=Bonjour Lounis");
+    check(await page.isVisible(".nav >> text=Admin"), "un admin voit le menu Admin");
+
+    // Import de l'annale avec ses images
+    await page.click(".nav >> text=Admin");
+    await page.click(".tabs >> text=Importer");
+    await page.fill("textarea.mono", fs.readFileSync(path.join(ROOT, "seed/sqi-2024.json"), "utf8"));
+    const imgs = fs.readdirSync(path.join(ROOT, "seed/images")).map((f) => path.join(ROOT, "seed/images", f));
+    await page.setInputFiles("input[type=file][multiple]", imgs);
+    await page.waitForSelector("text=23 QCM prêts");
+    check(!(await page.isVisible("text=Images manquantes")), "les 4 images sont reconnues");
+    await page.click(".res-head >> nth=6");
+    await shot("02-import-apercu");
+    await page.click("button:has-text('Importer 23 QCM')");
+    await page.waitForSelector("text=23 QCM importés", { timeout: 15000 });
+    check(backend.db.questions.length === 23, "23 QCM enregistrés en base");
+    check(backend.db.questions.filter((q) => q.image_url).length === 4, "4 QCM avec image");
+    check(backend.db.tags.some((t) => t.name === "UE 2 - Cardio" && t.category === "UE"), "tag UE créé");
+    check(backend.db.tags.some((t) => t.name === "ECG" && t.category === "Matière"), "tag Matière créé");
+
+    // Liste des QCM et création d'une QROC
+    await page.click(".tabs >> text=QCM");
+    await page.waitForSelector("text=23 QCM");
+    await shot("03-admin-liste");
+    await page.click("text=Nouveau QCM");
+    await page.click("button.chip:has-text('QROC')");
+    await page.fill("textarea >> nth=0", "Quel diurétique de l'anse est le plus prescrit en France ?");
+    await page.fill("textarea[placeholder*='furosémide']", "Furosémide\nLasilix");
+    await page.fill("input[placeholder^='Nouveau tag']", "Matière: Pharmacologie cardiovasculaire");
+    await page.click("button:has-text('Ajouter')");
+    await page.waitForTimeout(300);
+    await shot("04-admin-editeur-qroc");
+    await page.click(".sticky-actions >> text=Enregistrer >> nth=-1");
+    await page.waitForSelector("text=QCM créé");
+    const qroc = backend.db.questions.find((q) => q.type === "qroc");
+    check(qroc && qroc.accepted_answers.length === 2, "QROC créée avec 2 réponses acceptées");
+    check(backend.db.question_tags.some((qt) => qt.question_id === qroc.id), "QROC taguée");
+
+    // Validation : un QCM à réponse unique avec 0 bonne réponse est refusé
+    await page.click("text=← Tous les QCM");
+    await page.click("text=Nouveau QCM");
+    await page.click("button.chip:has-text('Réponse unique')");
+    await page.fill("textarea >> nth=0", "Test");
+    for (let i = 0; i < 5; i++) await page.fill(`input[placeholder='Proposition ${"ABCDE"[i]}']`, `p${i}`);
+    await page.click(".sticky-actions >> text=Enregistrer >> nth=-1");
+    check(await page.isVisible("text=exactement une bonne réponse"), "QCM unique sans bonne réponse refusé");
+
+    // Création d'un compte étudiant
+    await page.click(".tabs >> text=Comptes");
+    await page.click("text=Nouveau compte");
+    await page.fill("input[placeholder='prenom.nom']", "amine");
+    await page.fill("input[placeholder='Prénom']", "Amine");
+    await page.fill("input.mono", "secret123");
+    await page.click("text=Créer le compte");
+    await page.waitForSelector("text=Identifiants à transmettre");
+    await shot("05-admin-comptes");
+    check(backend.db.profiles.some((p) => p.username === "amine" && p.role === "user"), "compte étudiant créé");
+
+    // Tags
+    await page.click(".tabs >> text=Tags");
+    await page.waitForSelector("h2:has-text('Matière')");
+    await shot("06-admin-tags");
+
+    // Mode libre filtré sur le tag ECG
+    await page.click(".nav >> text=Mode libre");
+    await page.click("button.chip:has-text('ECG')");
+    await page.waitForSelector("text=Commencer (3 QCM)");
+    check(true, "filtre par tag : 3 QCM ECG");
+    await page.click("text=Commencer (3 QCM)");
+    await page.waitForSelector(".session-head");
+    await page.click(".opt >> text=Bloc atrio-ventriculaire du 1er degré");
+    await page.click("button:has-text('Valider')");
+    await page.waitForSelector(".feedback");
+    check((await page.textContent(".feedback")).includes("demain"), "QCM raté → ancrage demain");
+    await shot("07-libre-correction");
+    await page.click("text=Question suivante");
+    for (const l of ["A", "B", "C"]) await page.click(`.opt:has(.opt-l:text-is('${l}'))`);
+    await page.click("button:has-text('Valider')");
+    check((await page.textContent(".feedback")).includes("Sans faute"), "QCM juste → sans faute");
+    await page.click("button.chip:has-text(\"J'ai hésité\")");
+    check((await page.textContent(".feedback")).includes("ancrage"), "« J'ai hésité » → part en ancrage");
+    await page.click("text=Question suivante");
+    await page.click(".strip-n >> nth=0");
+    check(await page.isVisible(".opt.bad"), "retour sur une question corrigée : correction conservée");
+    await page.click(".strip-n >> nth=2");
+    for (const l of ["A", "B"]) await page.click(`.opt:has(.opt-l:text-is('${l}'))`);
+    await page.click("button:has-text('Valider')");
+    await page.click("text=Terminer");
+    await page.waitForSelector("text=Mode libre terminée");
+    await shot("08-libre-resultats");
+    check(backend.db.attempts.length === 3, "3 réponses enregistrées");
+    check(backend.db.cards.filter((c) => c.state === "ancrage").length === 3, "3 QCM en ancrage");
+    await page.click("button:has-text('Terminer')");
+
+    // QROC : tolérance aux accents et majuscules
+    await page.click(".nav >> text=Mode libre");
+    await page.click("text=Effacer la sélection");
+    await page.click("button.chip:has-text('QROC')");
+    await page.click("text=Commencer (1 QCM)");
+    await page.fill(".qroc-input", "FUROSEMIDE");
+    await page.click("button:has-text('Valider')");
+    check((await page.textContent(".feedback")).includes("Sans faute"), "QROC « FUROSEMIDE » acceptée");
+    await shot("09-qroc");
+    await page.click("text=Terminer");
+    await page.click("button:has-text('Terminer')");
+
+    // Colle de 10 QCM, corrigée à la fin
+    await page.click(".nav >> text=Colle");
+    await page.click("button.chip:text-is('Réponses multiples')");
+    await page.click("button.chip:text-is('10')");
+    await page.click("text=Commencer (10 QCM)");
+    await page.waitForSelector(".session-head");
+    check(await page.isVisible(".timer"), "chronomètre affiché");
+    check(!(await page.isVisible(".feedback")), "pas de correction pendant la colle");
+    await page.click(".opt >> nth=0");
+    await shot("10-colle");
+    for (let i = 0; i < 9; i++) await page.click("button:has-text('Suivante')");
+    await page.click("text=Terminer la colle");
+    await page.waitForSelector("text=Colle terminée", { timeout: 15000 });
+    await page.click(".res-head >> nth=0");
+    await shot("11-colle-resultats");
+    check(backend.db.attempts.length === 14, "10 réponses de colle enregistrées");
+    await page.click("button:has-text('Terminer')");
+
+    // Ancrage : on avance le temps en rendant toutes les cartes dues
+    backend.db.cards.forEach((c) => { c.due = new Date(Date.now() - 86400000).toISOString(); });
+    await page.click(".nav >> text=Accueil");
+    await page.waitForSelector(".hero .big");
+    const due = Number(await page.textContent(".hero .big"));
+    check(due > 0, `accueil : ${due} QCM à revoir`);
+    await shot("12-accueil");
+    await page.click("text=Lancer l'ancrage");
+    await page.waitForSelector(".badge:has-text('Ancrage')");
+    check(true, "le bouton de l'accueil lance directement l'ancrage");
+    await page.click("text=Quitter");
+    await page.click(".nav >> text=Ancrage");
+    await page.waitForSelector("text=Réviser maintenant");
+    await shot("13-ancrage");
+
+    // Étudiant : pas d'accès admin
+    await page.click("text=Déconnexion");
+    await page.fill("input[autocomplete=username]", "amine");
+    await page.fill("input[type=password]", "secret123");
+    await page.click("button:has-text('Se connecter')");
+    await page.waitForSelector("text=Bonjour Amine");
+    check(!(await page.isVisible(".nav >> text=Admin")), "un étudiant ne voit pas le menu Admin");
+    await page.goto(`${BASE}/admin`);
+    await page.waitForSelector("text=Bonjour Amine");
+    check(true, "/admin redirige un étudiant vers l'accueil");
+    check((await page.textContent(".hero .big")).trim() === "0", "la progression de Lounis n'est pas visible par Amine");
+
+    // Largeur : pas de défilement horizontal sur mobile
+    for (const p of ["/", "/libre", "/colle", "/ancrage"]) {
+      await page.goto(BASE + p);
+      await page.waitForTimeout(400);
+      const w = await page.evaluate(() => document.documentElement.scrollWidth);
+      check(w <= 390, `pas de débordement horizontal sur ${p} (${w}px)`);
+    }
+
+    // Bureau
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(`${BASE}/libre`);
+    await page.click("button:has-text('Commencer')");
+    await page.click(".opt >> nth=1");
+    await page.click("button:has-text('Valider')");
+    await shot("14-bureau-libre");
+
+    check(errors.length === 0, `aucune erreur JavaScript (${errors.join(" | ")})`);
+    console.log("\nTOUS LES TESTS PASSENT");
+  } catch (e) {
+    await shot("zz-echec");
+    console.error(e.message, errors);
+    process.exitCode = 1;
+  } finally {
+    await browser.close();
+    server.kill();
+  }
+})();

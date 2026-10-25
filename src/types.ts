@@ -1,0 +1,74 @@
+export type QuestionType = "single" | "multiple" | "qroc";
+
+export interface QuestionOption {
+  key: string;
+  text: string;
+  correct: boolean;
+  explanation?: string;
+}
+
+export interface Question {
+  id: string;
+  bank_id: string | null;
+  type: QuestionType;
+  stem: string;
+  image_url: string | null;
+  options: QuestionOption[];
+  accepted_answers: string[];
+  explanation: string | null;
+  source: string | null;
+  position: number | null;
+  tag_ids: string[];
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface Tag {
+  id: string;
+  name: string;
+  category: string;
+  color: string | null;
+}
+
+export interface Bank {
+  id: string;
+  name: string;
+  description: string | null;
+}
+
+export type CardState = "ancrage" | "ancre";
+
+export interface Card {
+  question_id: string;
+  state: CardState;
+  stability: number | null;
+  difficulty: number | null;
+  due: string;
+  last_review: string | null;
+  interval_days: number | null;
+  reps: number;
+  lapses: number;
+  streak: number;
+}
+
+export type StudyMode = "libre" | "colle" | "ancrage";
+
+export interface Attempt {
+  question_id: string;
+  mode: StudyMode;
+  score: number;
+  discordances: number;
+  created_at: string;
+}
+
+export interface Profile {
+  id: string;
+  username: string;
+  display_name: string | null;
+  role: "user" | "admin";
+}
+
+export interface ManagedUser extends Profile {
+  created_at: string;
+  last_sign_in_at: string | null;
+}

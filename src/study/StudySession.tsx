@@ -1,0 +1,298 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { listCards, nextSchedule, recordAnswer, toSchedule } from "../api/progress";
+import { QuestionView } from "../components/QuestionView";
+import { Spinner } from "../components/ui";
+import { clock, fmtScore, plural, whenLabel } from "../lib/format";
+import { emptyAnswer, isAnswered, overrideCorrect, scoreAnswer, type Adjust, type AnswerValue, type Result } from "../lib/scoring";
+import type { Schedule } from "../lib/srs";
+import type { Question, StudyMode, Tag } from "../types";
+
+interface Props {
+  mode: StudyMode;
+  questions: Question[];
+  tags: Map<string, Tag>;
+  timed?: boolean;
+  onExit: () => void;
+}
+
+interface Slot {
+  answer: AnswerValue;
+  result: Result | null;   // défini une fois la question corrigée
+  adjust: Adjust;
+  committed: boolean;      // réponse enregistrée en base
+  saved: Schedule | null;  // état d'ancrage après enregistrement
+}
+
+const MODE_LABEL: Record<StudyMode, string> = { libre: "Mode libre", colle: "Colle", ancrage: "Ancrage" };
+
+// Moteur commun aux trois modes :
+// - libre et ancrage : correction après chaque question, enregistrée en passant à la suivante ;
+// - colle : aucune correction avant la fin, tout est enregistré en terminant.
+export function StudySession({ mode, questions, tags, timed, onExit }: Props) {
+  const [schedules, setSchedules] = useState<Map<string, Schedule> | null>(null);
+  const [slots, setSlots] = useState<Slot[]>(() =>
+    questions.map(() => ({ answer: emptyAnswer(), result: null, adjust: null, committed: false, saved: null })));
+  const [idx, setIdx] = useState(0);
+  const [finished, setFinished] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [startedAt] = useState(Date.now());
+  const [now, setNow] = useState(Date.now());
+  const [duration, setDuration] = useState<number | null>(null);
+  const topRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    listCards()
+      .then((cards) => setSchedules(new Map(cards.map((c) => [c.question_id, toSchedule(c)]))))
+      .catch((e: Error) => setError(e.message));
+  }, []);
+
+  useEffect(() => {
+    if (!timed || finished) return;
+    const h = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(h);
+  }, [timed, finished]);
+
+  const q = questions[idx];
+  const slot = slots[idx];
+  const isColle = mode === "colle";
+
+  function patch(i: number, p: Partial<Slot>) {
+    setSlots((s) => s.map((x, j) => (j === i ? { ...x, ...p } : x)));
+  }
+
+  async function commit(i: number, s: Slot = slots[i]): Promise<void> {
+    if (s.committed || !s.result || !schedules) return;
+    const question = questions[i];
+    const saved = await recordAnswer(question, schedules.get(question.id) ?? null, s.answer, s.result, s.adjust, mode);
+    if (saved) setSchedules((m) => new Map(m!).set(question.id, saved));
+    patch(i, { committed: true, saved });
+  }
+
+  async function go(to: number) {
+    setError(null);
+    try {
+      if (!isColle) await commit(idx);
+    } catch (e) {
+      setError(`Réponse non enregistrée : ${(e as Error).message}`);
+      return;
+    }
+    if (to >= questions.length) await finish();
+    else {
+      setIdx(to);
+      topRef.current?.scrollIntoView({ block: "start" });
+    }
+  }
+
+  function validate() {
+    patch(idx, { result: scoreAnswer(q, slot.answer) });
+  }
+
+  async function finish() {
+    setSaving(true);
+    setError(null);
+    try {
+      if (isColle) {
+        const scored = slots.map((s, i) => ({ ...s, result: scoreAnswer(questions[i], s.answer) }));
+        setSlots(scored);
+        // Enregistrement en série pour que chaque QCM parte de l'état d'ancrage à jour.
+        let map = new Map(schedules!);
+        const done: Slot[] = [];
+        for (let i = 0; i < scored.length; i++) {
+          const question = questions[i];
+          const saved = await recordAnswer(question, map.get(question.id) ?? null, scored[i].answer, scored[i].result, null, mode);
+          if (saved) map = new Map(map).set(question.id, saved);
+          done.push({ ...scored[i], committed: true, saved });
+        }
+        setSchedules(map);
+        setSlots(done);
+        setDuration(Date.now() - startedAt);
+      }
+      setFinished(true);
+      window.scrollTo(0, 0);
+    } catch (e) {
+      setError(`Enregistrement impossible : ${(e as Error).message}`);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  if (!schedules) return error ? <div className="alert bad">{error}</div> : <Spinner />;
+
+  if (finished) {
+    return <Summary mode={mode} questions={questions} slots={slots} tags={tags} duration={duration} onExit={onExit} />;
+  }
+
+  const corrected = !isColle && slot.result !== null;
+  const answeredCount = slots.filter((s, i) => isAnswered(questions[i], s.answer)).length;
+
+  return (
+    <div className="session" ref={topRef}>
+      <div className="session-head">
+        <span className="badge">{MODE_LABEL[mode]}</span>
+        <span className="muted">{idx + 1} / {questions.length}</span>
+        {timed && <span className="timer">{clock(now - startedAt)}</span>}
+        <button type="button" className="link push" onClick={() => {
+          if (!isColle || confirm("Quitter la colle ? Tes réponses ne seront pas enregistrées.")) {
+            if (!isColle) commit(idx).catch(() => undefined);
+            onExit();
+          }
+        }}>Quitter</button>
+      </div>
+      <div className="progress"><span style={{ width: `${(100 * idx) / questions.length}%` }} /></div>
+
+      <div className="card">
+        <QuestionView
+          question={q}
+          answer={slot.answer}
+          onChange={(a) => patch(idx, { answer: a })}
+          corrected={corrected}
+          result={slot.result}
+          tags={tags}
+          meta={[q.source, q.position ? `Q${q.position}` : null].filter(Boolean).join(" · ")}
+        />
+
+        {corrected && slot.result && (
+          <Feedback
+            question={q}
+            result={slot.result}
+            adjust={slot.adjust}
+            committed={slot.committed}
+            preview={slot.committed ? slot.saved
+              : nextSchedule(q, schedules.get(q.id) ?? null, slot.result, slot.adjust, mode)}
+            current={schedules.get(q.id) ?? null}
+            onAdjust={(a) => patch(idx, { adjust: slot.adjust === a ? null : a })}
+            onOverride={() => patch(idx, { result: overrideCorrect() })}
+          />
+        )}
+
+        {error && <div className="alert bad">{error}</div>}
+
+        <div className="actions">
+          {idx > 0 && <button type="button" className="btn" onClick={() => go(idx - 1)}>Précédente</button>}
+          {isColle ? (
+            idx < questions.length - 1
+              ? <button type="button" className="btn primary" onClick={() => go(idx + 1)}>Suivante</button>
+              : <button type="button" className="btn primary" disabled={saving} onClick={() => {
+                const missing = questions.length - answeredCount;
+                if (!missing || confirm(`${plural(missing, "QCM")} sans réponse. Terminer quand même ?`)) finish();
+              }}>{saving ? "Correction…" : "Terminer la colle"}</button>
+          ) : corrected ? (
+            <button type="button" className="btn primary" onClick={() => go(idx + 1)}>
+              {idx < questions.length - 1 ? "Question suivante" : "Terminer"}
+            </button>
+          ) : (
+            <button type="button" className="btn primary" onClick={validate} disabled={!isAnswered(q, slot.answer)}>
+              Valider
+            </button>
+          )}
+        </div>
+      </div>
+
+      <nav className="strip" aria-label="Aller à la question">
+        {questions.map((qq, i) => {
+          const s = slots[i];
+          const state = !isColle && s.result ? (s.result.correct ? "g" : s.result.score > 0 ? "o" : "r")
+            : isAnswered(qq, s.answer) ? "a" : "";
+          return (
+            <button type="button" key={qq.id} className={`strip-n ${state}${i === idx ? " cur" : ""}`} onClick={() => go(i)}>
+              {i + 1}
+            </button>
+          );
+        })}
+      </nav>
+    </div>
+  );
+}
+
+function Feedback({ question, result, adjust, committed, preview, current, onAdjust, onOverride }: {
+  question: Question;
+  result: Result;
+  adjust: Adjust;
+  committed: boolean;
+  preview: Schedule | null;
+  current: Schedule | null;
+  onAdjust: (a: Adjust) => void;
+  onOverride: () => void;
+}) {
+  let line: React.ReactNode;
+  const target = preview ?? current;
+  if (preview?.state === "ancre") line = <>QCM <strong>ancré</strong> ✓ Il sort de l'ancrage.</>;
+  else if (preview) line = <>{current?.state === "ancrage" ? "Prochaine révision" : "Part en ancrage · prochaine révision"} <strong>{whenLabel(preview.due)}</strong>.</>;
+  else if (target?.state === "ancrage") line = <>Déjà en ancrage · prochaine révision <strong>{whenLabel(target.due)}</strong>.</>;
+  else line = "Réussi : pas besoin d'ancrage.";
+
+  return (
+    <div className="feedback">
+      <div>
+        {result.correct
+          ? <strong className="good">{result.overridden ? "Validée" : "Sans faute"}</strong>
+          : <strong className="badtxt">{question.type === "multiple" ? plural(result.discordances, "discordance") : "Faux"}</strong>}
+        <span className="muted"> · {fmtScore(result.score)} / 1 pt</span>
+      </div>
+      <div className="fb-line">{line}</div>
+      {!committed && (
+        <div className="adjust">
+          {result.correct && (
+            <>
+              <button type="button" className={"chip" + (adjust === "hesitated" ? " on" : "")} onClick={() => onAdjust("hesitated")}>J'ai hésité</button>
+              <button type="button" className={"chip" + (adjust === "easy" ? " on" : "")} onClick={() => onAdjust("easy")}>Trop facile</button>
+            </>
+          )}
+          {question.type === "qroc" && !result.correct && (
+            <button type="button" className="chip" onClick={onOverride}>Ma réponse était juste (synonyme)</button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Summary({ mode, questions, slots, tags, duration, onExit }: {
+  mode: StudyMode;
+  questions: Question[];
+  slots: Slot[];
+  tags: Map<string, Tag>;
+  duration: number | null;
+  onExit: () => void;
+}) {
+  const done = useMemo(() => slots.map((s, i) => ({ s, q: questions[i] })).filter((x) => x.s.result), [slots, questions]);
+  const total = done.reduce((sum, x) => sum + x.s.result!.score, 0);
+  const perfect = done.filter((x) => x.s.result!.correct).length;
+  const toAncrage = done.filter((x) => x.s.saved?.state === "ancrage").length;
+  const [open, setOpen] = useState<number | null>(null);
+
+  return (
+    <div className="session">
+      <section className="card hero">
+        <div>
+          <div className="eyebrow">{MODE_LABEL[mode]} terminée</div>
+          <div className="big">{fmtScore(total)} / {done.length}</div>
+          <div className="muted">
+            {perfect} sans faute · {plural(toAncrage, "QCM")} {mode === "ancrage" ? "encore en ancrage" : "envoyé" + (toAncrage > 1 ? "s" : "") + " en ancrage"}
+            {duration ? ` · ${clock(duration)}` : ""}
+          </div>
+        </div>
+        <button type="button" className="btn primary" onClick={onExit}>Terminer</button>
+      </section>
+
+      <section className="card">
+        <h2>Correction</h2>
+        {done.map(({ s, q }, i) => (
+          <div key={q.id} className="res">
+            <button type="button" className="res-head" onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i}>
+              <span className={"dot " + (s.result!.correct ? "g" : s.result!.score > 0 ? "o" : "r")} />
+              <span className="res-title">{i + 1}. {q.stem}</span>
+              <span className="muted small">{fmtScore(s.result!.score)}</span>
+            </button>
+            {open === i && (
+              <div className="res-body">
+                <QuestionView question={q} answer={s.answer} corrected result={s.result} tags={tags} />
+              </div>
+            )}
+          </div>
+        ))}
+      </section>
+    </div>
+  );
+}

@@ -1,0 +1,163 @@
+import { useState } from "react";
+import { createUser, deleteUser, listUsers, updateUser } from "../api/users";
+import { useAuth } from "../auth/AuthProvider";
+import { Chips, ErrorBox, Spinner } from "../components/ui";
+import { useAsync } from "../lib/useAsync";
+import type { ManagedUser } from "../types";
+
+// Mot de passe lisible, facile à transmettre (sans caractères ambigus).
+function randomPassword() {
+  const chars = "abcdefghjkmnpqrstuvwxyz23456789";
+  const bytes = crypto.getRandomValues(new Uint8Array(10));
+  return Array.from(bytes, (b) => chars[b % chars.length]).join("");
+}
+
+interface NewUser { username: string; display_name: string; password: string; role: "user" | "admin" }
+
+export function UsersAdmin() {
+  const { profile } = useAuth();
+  const { data: users, error, reload } = useAsync(listUsers, []);
+  const [form, setForm] = useState<NewUser | null>(null);
+  const [problem, setProblem] = useState<string | null>(null);
+  const [created, setCreated] = useState<{ username: string; password: string } | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  if (error) {
+    return <ErrorBox message={`Impossible de charger les comptes (${error}). Vérifie que la fonction « admin-users » est déployée sur Supabase.`} />;
+  }
+  if (!users) return <Spinner />;
+
+  async function submit() {
+    if (!form) return;
+    setBusy(true);
+    setProblem(null);
+    try {
+      await createUser({ ...form, username: form.username.trim().toLowerCase() });
+      setCreated({ username: form.username.trim().toLowerCase(), password: form.password });
+      setForm(null);
+      reload();
+    } catch (e) {
+      setProblem((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function act(fn: () => Promise<unknown>) {
+    try {
+      await fn();
+      reload();
+    } catch (e) {
+      alert((e as Error).message);
+    }
+  }
+
+  function resetPassword(u: ManagedUser) {
+    const pwd = randomPassword();
+    if (!confirm(`Réinitialiser le mot de passe de ${u.username} ?`)) return;
+    act(async () => {
+      await updateUser(u.id, { password: pwd });
+      setCreated({ username: u.username, password: pwd });
+    });
+  }
+
+  const admins = users.filter((u) => u.role === "admin").length;
+
+  return (
+    <>
+      <section className="card form">
+        <div className="toolbar">
+          <h2>Comptes</h2>
+          {!form && (
+            <button type="button" className="btn primary" onClick={() => {
+              setCreated(null);
+              setForm({ username: "", display_name: "", password: randomPassword(), role: "user" });
+            }}>Nouveau compte</button>
+          )}
+        </div>
+        <p className="muted small">
+          Pas d'inscription libre : seuls les admins créent les comptes. Les admins peuvent gérer les QCM, les tags, les banques et les comptes.
+        </p>
+
+        {created && (
+          <div className="alert ok">
+            Identifiants à transmettre : <strong>{created.username}</strong> / <code>{created.password}</code>
+            <button type="button" className="link" onClick={() =>
+              navigator.clipboard.writeText(`Identifiant : ${created.username}\nMot de passe : ${created.password}\nSite : ${location.origin}`)}>
+              Copier
+            </button>
+          </div>
+        )}
+
+        {form && (
+          <>
+            <div className="grid-2">
+              <label className="field">
+                <span>Identifiant</span>
+                <input className="input" value={form.username} autoFocus autoCapitalize="none" placeholder="prenom.nom"
+                  onChange={(e) => setForm({ ...form, username: e.target.value })} />
+              </label>
+              <label className="field">
+                <span>Nom affiché</span>
+                <input className="input" value={form.display_name} placeholder="Prénom"
+                  onChange={(e) => setForm({ ...form, display_name: e.target.value })} />
+              </label>
+            </div>
+            <label className="field">
+              <span>Mot de passe (8 caractères minimum)</span>
+              <div className="inline-add">
+                <input className="input mono" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
+                <button type="button" className="btn" onClick={() => setForm({ ...form, password: randomPassword() })}>Générer</button>
+              </div>
+            </label>
+            <div className="field">
+              <span>Rôle</span>
+              <Chips value={form.role} onChange={(role) => setForm({ ...form, role })}
+                options={[["user", "Étudiant"], ["admin", "Admin"]]} />
+            </div>
+            {problem && <div className="alert bad">{problem}</div>}
+            <div className="actions">
+              <button type="button" className="btn" onClick={() => { setForm(null); setProblem(null); }}>Annuler</button>
+              <button type="button" className="btn primary" disabled={busy} onClick={submit}>{busy ? "Création…" : "Créer le compte"}</button>
+            </div>
+          </>
+        )}
+      </section>
+
+      <section className="card">
+        <ul className="qlist">
+          {users.map((u) => {
+            const me = u.id === profile?.id;
+            return (
+              <li key={u.id}>
+                <span className="qlink">
+                  <strong>{u.display_name || u.username}</strong> <span className="muted small">@{u.username}</span>
+                  {u.role === "admin" && <span className="tag t-ok">Admin</span>}
+                  {me && <span className="tag">Toi</span>}
+                  <br />
+                  <span className="muted small">
+                    {u.last_sign_in_at ? `Dernière connexion le ${new Date(u.last_sign_in_at).toLocaleDateString("fr-FR")}` : "Jamais connecté"}
+                  </span>
+                </span>
+                <span className="qx wrap-x">
+                  <button type="button" className="link" onClick={() => resetPassword(u)}>Nouveau mot de passe</button>
+                  {!me && (
+                    <button type="button" className="link" onClick={() => act(() => updateUser(u.id, { role: u.role === "admin" ? "user" : "admin" }))}>
+                      {u.role === "admin" ? "Retirer admin" : "Passer admin"}
+                    </button>
+                  )}
+                  {!me && !(u.role === "admin" && admins <= 1) && (
+                    <button type="button" className="link danger-link" onClick={() =>
+                      confirm(`Supprimer le compte ${u.username} et toute sa progression ?`) && act(() => deleteUser(u.id))}>
+                      Supprimer
+                    </button>
+                  )}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    </>
+  );
+}

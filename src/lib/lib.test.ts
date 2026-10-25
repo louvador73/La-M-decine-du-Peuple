@@ -1,0 +1,124 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import type { Question } from "../types";
+import { parseImport, parseTag } from "./importFormat";
+import { gradeFor, normalize, scoreAnswer } from "./scoring";
+import { DAY, isDue, review, startOfDay, type Grade, type Schedule } from "./srs";
+
+const T0 = new Date(2026, 9, 25, 10).getTime();
+
+function run(grades: Grade[]) {
+  let s: Schedule | null = null;
+  let t = T0;
+  const intervals: number[] = [];
+  for (const g of grades) {
+    s = review(s, g, t);
+    intervals.push(s.interval!);
+    t = s.due + 10 * 3600_000;
+  }
+  return { s: s!, intervals };
+}
+
+describe("ancrage (FSRS)", () => {
+  it("un QCM raté revient le lendemain", () => {
+    const { s } = run([1]);
+    expect(s.due).toBe(startOfDay(T0) + DAY);
+    expect(s.state).toBe("ancrage");
+  });
+
+  it("les intervalles s'allongent avec les réussites puis le QCM est ancré", () => {
+    const { s, intervals } = run([1, 3, 3, 3, 3]);
+    for (let i = 2; i < intervals.length; i++) expect(intervals[i]).toBeGreaterThan(intervals[i - 1]);
+    expect(s.state).toBe("ancre");
+  });
+
+  it("un échec remet à zéro la série", () => {
+    const { s } = run([3, 3, 1]);
+    expect(s.streak).toBe(0);
+    expect(s.lapses).toBe(1);
+    expect(s.interval).toBe(1);
+  });
+
+  it("isDue tient compte de la journée entière", () => {
+    const { s } = run([1]);
+    expect(isDue(s, T0)).toBe(false);
+    expect(isDue(s, T0 + DAY)).toBe(true);
+  });
+});
+
+const qcm = (type: Question["type"], correct: string[], accepted: string[] = []): Question => ({
+  id: "x", bank_id: null, type, stem: "?", image_url: null, explanation: null, source: null, position: 1, tag_ids: [],
+  accepted_answers: accepted,
+  options: ["A", "B", "C", "D", "E"].map((key) => ({ key, text: key, correct: correct.includes(key) })),
+});
+
+describe("notation", () => {
+  it("QCM multiple : barème en discordances", () => {
+    const q = qcm("multiple", ["A", "B"]);
+    expect(scoreAnswer(q, { selected: ["A", "B"], text: "" }).score).toBe(1);
+    expect(scoreAnswer(q, { selected: ["A"], text: "" }).score).toBe(0.5);
+    expect(scoreAnswer(q, { selected: ["A", "C"], text: "" }).score).toBe(0.2);
+    expect(scoreAnswer(q, { selected: ["C", "D", "E"], text: "" }).score).toBe(0);
+  });
+
+  it("QCM à réponse unique : tout ou rien", () => {
+    const q = qcm("single", ["C"]);
+    expect(scoreAnswer(q, { selected: ["C"], text: "" }).correct).toBe(true);
+    expect(scoreAnswer(q, { selected: ["B"], text: "" }).score).toBe(0);
+  });
+
+  it("QROC : accents, majuscules et espaces ignorés", () => {
+    const q = qcm("qroc", [], ["Furosémide", "Lasilix"]);
+    expect(scoreAnswer(q, { selected: [], text: "  furosemide " }).correct).toBe(true);
+    expect(scoreAnswer(q, { selected: [], text: "LASILIX" }).correct).toBe(true);
+    expect(scoreAnswer(q, { selected: [], text: "bumétanide" }).correct).toBe(false);
+    expect(normalize("Œdème aigu")).toBe(normalize("oedeme  AIGU"));
+  });
+
+  it("notes d'ancrage", () => {
+    const m = qcm("multiple", ["A"]);
+    expect(gradeFor(m, { score: 1, discordances: 0, correct: true }, null)).toBe(3);
+    expect(gradeFor(m, { score: 1, discordances: 0, correct: true }, "hesitated")).toBe(2);
+    expect(gradeFor(m, { score: 1, discordances: 0, correct: true }, "easy")).toBe(4);
+    expect(gradeFor(m, { score: 0.5, discordances: 1, correct: false }, null)).toBe(2);
+    expect(gradeFor(m, { score: 0.2, discordances: 2, correct: false }, null)).toBe(1);
+  });
+});
+
+describe("import", () => {
+  it("lit l'annale SQI 2024", () => {
+    const r = parseImport(readFileSync("seed/sqi-2024.json", "utf8"));
+    expect(r.errors).toEqual([]);
+    expect(r.bank).toBe("Annale SQI 2024");
+    expect(r.questions).toHaveLength(23);
+    const q7 = r.questions.find((q) => q.position === 7)!;
+    expect(q7.image).toBe("sqi24-q7-coronarographie.jpg");
+    expect(q7.options.filter((o) => o.correct).map((o) => o.key)).toEqual(["B", "D"]);
+    expect(q7.tags).toContainEqual({ category: "UE", name: "UE 2 - Cardio" });
+    expect(q7.options[0].explanation).toBeTruthy();
+  });
+
+  it("signale les erreurs sans bloquer les QCM valides", () => {
+    const r = parseImport(JSON.stringify({
+      qcm: [
+        { type: "unique", enonce: "Q1", propositions: ["a", "b"], reponses: "AB" },
+        { type: "qroc", enonce: "Q2", reponses_acceptees: ["x"] },
+        { enonce: "", propositions: { A: "a" } },
+      ],
+    }));
+    expect(r.questions).toHaveLength(1);
+    expect(r.errors).toHaveLength(2);
+  });
+
+  it("accepte un bloc de code collé depuis Claude", () => {
+    const r = parseImport("```json\n[{\"enonce\":\"Q\",\"propositions\":{\"A\":\"a\",\"B\":\"b\"},\"reponses\":[\"A\"]}]\n```");
+    expect(r.errors).toEqual([]);
+    expect(r.questions[0].type).toBe("multiple");
+  });
+
+  it("catégories de tags", () => {
+    expect(parseTag("item 232")).toEqual({ category: "Item", name: "Item 232" });
+    expect(parseTag("Matière: Cardiologie")).toEqual({ category: "Matière", name: "Cardiologie" });
+    expect(parseTag("Pharmaco")).toEqual({ category: "Matière", name: "Pharmaco" });
+  });
+});

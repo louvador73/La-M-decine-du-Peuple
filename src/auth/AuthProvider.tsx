@@ -1,0 +1,76 @@
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import type { Session } from "@supabase/supabase-js";
+import { LOGIN_DOMAIN, supabase } from "../lib/supabase";
+import type { Profile } from "../types";
+
+interface AuthState {
+  loading: boolean;
+  session: Session | null;
+  profile: Profile | null;
+  isAdmin: boolean;
+  signIn: (username: string, password: string) => Promise<void>;
+  signOut: () => Promise<void>;
+}
+
+const AuthContext = createContext<AuthState | null>(null);
+
+// L'identifiant peut être tapé seul (« lounis ») ou comme adresse complète.
+export function toEmail(username: string): string {
+  const u = username.trim().toLowerCase();
+  return u.includes("@") ? u : `${u}@${LOGIN_DOMAIN}`;
+}
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [session, setSession] = useState<Session | null>(null);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      setSession(data.session);
+      if (!data.session) setLoading(false);
+    });
+    const { data } = supabase.auth.onAuthStateChange((_event, s) => {
+      setSession(s);
+      if (!s) {
+        setProfile(null);
+        setLoading(false);
+      }
+    });
+    return () => data.subscription.unsubscribe();
+  }, []);
+
+  const userId = session?.user.id;
+  useEffect(() => {
+    if (!userId) return;
+    supabase.from("profiles").select("id, username, display_name, role").eq("id", userId).single()
+      .then(({ data }) => {
+        setProfile(data as Profile | null);
+        setLoading(false);
+      });
+  }, [userId]);
+
+  const value: AuthState = {
+    loading,
+    session,
+    profile,
+    isAdmin: profile?.role === "admin",
+    async signIn(username, password) {
+      const { error } = await supabase.auth.signInWithPassword({ email: toEmail(username), password });
+      if (error) {
+        throw new Error(/invalid/i.test(error.message) ? "Identifiant ou mot de passe incorrect" : error.message);
+      }
+    },
+    async signOut() {
+      await supabase.auth.signOut();
+    },
+  };
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+}
+
+export function useAuth(): AuthState {
+  const ctx = useContext(AuthContext);
+  if (!ctx) throw new Error("useAuth doit être utilisé dans AuthProvider");
+  return ctx;
+}
