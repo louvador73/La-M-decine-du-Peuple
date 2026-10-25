@@ -8,6 +8,7 @@ const LINKS: [string, string][] = [
   ["/ancrage", "Ancrage"],
   ["/fiches", "Fiches de cours"],
   ["/progression", "Progression"],
+  ["/classement", "Classement"],
   ["/boutique", "Boutique"],
 ];
 

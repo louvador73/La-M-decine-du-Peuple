@@ -12,7 +12,7 @@ const TABS: [string, string][] = [
 export function AdminLayout() {
   const { isAdmin } = useAuth();
   // Les comptes sont réservés aux admins ; les rédacteurs ne gèrent que le contenu.
-  const tabs: [string, string][] = isAdmin ? [...TABS, ["/admin/comptes", "Comptes"]] : TABS;
+  const tabs: [string, string][] = isAdmin ? [...TABS, ["/admin/promos", "Promos"], ["/admin/comptes", "Comptes"]] : TABS;
   return (
     <>
       <h1 className="page-title">Administration</h1>

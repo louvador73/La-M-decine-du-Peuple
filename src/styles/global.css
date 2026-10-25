@@ -518,3 +518,42 @@ button.folder { font: inherit; text-align: left; cursor: pointer; position: rela
   background: linear-gradient(transparent, var(--surface) 30%);
 }
 .start-btn { padding: 14px; font-size: 17px; }
+
+/* Classement */
+.board-settings { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.board-settings .field { margin: 0; flex: 1; min-width: 180px; }
+.check { display: flex; align-items: center; gap: 8px; font-size: 14px; padding-bottom: 10px; cursor: pointer; }
+.board-filters { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.podium { display: flex; justify-content: center; align-items: flex-end; gap: 10px; margin: 18px 0 8px; }
+.podium-step { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 110px; min-width: 0; text-align: center; }
+.podium-name { font-weight: 700; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.podium-step .title-chip { margin: 0; font-size: 11px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.podium-xp { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.podium-block {
+  width: 100%; display: grid; place-items: center; margin-top: 6px; border-radius: 10px 10px 0 0;
+  font-size: 26px; font-weight: 800; color: #fff; background: var(--medal);
+}
+.medal-or { --medal: #ca8a04; }
+.medal-argent { --medal: #94a3b8; }
+.medal-bronze { --medal: #b45309; }
+.medal-or .podium-block { height: 90px; }
+.medal-argent .podium-block { height: 64px; }
+.medal-bronze .podium-block { height: 46px; }
+.podium-step.me .podium-name { color: var(--accent); }
+.board { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.board-row {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+}
+.board-row.me { border: 2px solid var(--accent); background: var(--accent-soft); }
+.board-row .player-badge.framed { margin: 5px; box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--frame-a), 0 0 0 6px var(--frame-b); }
+.board-rank {
+  flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%;
+  font-weight: 800; font-variant-numeric: tabular-nums; color: var(--muted);
+}
+.board-rank.medal-or, .board-rank.medal-argent, .board-rank.medal-bronze { color: #fff; background: var(--medal); }
+.board-who { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.board-name { font-weight: 600; overflow-wrap: anywhere; }
+.board-who .title-chip { margin: 0; font-size: 11px; }
+.board-promo { width: 100%; }
+.board-xp { flex: none; display: flex; flex-direction: column; align-items: flex-end; font-variant-numeric: tabular-nums; }

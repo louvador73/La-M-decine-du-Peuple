@@ -3,6 +3,7 @@ import { AdminLayout } from "./admin/AdminLayout";
 import { BanksAdmin } from "./admin/BanksAdmin";
 import { ImportAdmin } from "./admin/ImportAdmin";
 import { QuestionEditor } from "./admin/QuestionEditor";
+import { PromosAdmin } from "./admin/PromosAdmin";
 import { QuestionsAdmin } from "./admin/QuestionsAdmin";
 import { SheetsAdmin } from "./admin/SheetsAdmin";
 import { TagsAdmin } from "./admin/TagsAdmin";
@@ -13,6 +14,7 @@ import { Spinner } from "./components/ui";
 import { isConfigured } from "./lib/supabase";
 import { AncragePage } from "./pages/AncragePage";
 import { HomePage } from "./pages/HomePage";
+import { LeaderboardPage } from "./pages/LeaderboardPage";
 import { ProgressPage } from "./pages/ProgressPage";
 import { LoginPage } from "./pages/LoginPage";
 import { FirstPasswordPage, PasswordPage } from "./pages/PasswordPage";
@@ -62,6 +64,7 @@ export function App() {
               <Route index element={<HomePage />} />
               <Route path="progression" element={<ProgressPage />} />
               <Route path="boutique" element={<ShopPage />} />
+              <Route path="classement" element={<LeaderboardPage />} />
               <Route path="libre" element={<StudyPage key="libre" mode="libre" />} />
               <Route path="colle" element={<StudyPage key="colle" mode="colle" />} />
               <Route path="ancrage" element={<AncragePage />} />
@@ -78,6 +81,7 @@ export function App() {
                   <Route path="fiches" element={<SheetsAdmin />} />
                   <Route element={<AdminOnly />}>
                     <Route path="comptes" element={<UsersAdmin />} />
+                    <Route path="promos" element={<PromosAdmin />} />
                   </Route>
                 </Route>
               </Route>

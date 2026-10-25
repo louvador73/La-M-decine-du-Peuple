@@ -131,7 +131,9 @@ export function HomePage() {
 
       <DailyQuests quests={todayQuests} onClaimed={daily.reload} />
 
-      <p className="center muted small"><Link to="/progression">Voir ma progression détaillée</Link></p>
+      <p className="center muted small">
+        <Link to="/classement">Voir le classement de ma promo</Link> · <Link to="/progression">Ma progression détaillée</Link>
+      </p>
     </>
   );
 }

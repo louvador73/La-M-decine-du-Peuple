@@ -130,3 +130,23 @@ export interface Purchase {
 }
 
 export type Equipment = Partial<Record<ItemKind, string | null>>;
+
+export interface Promo {
+  id: string;
+  name: string;
+}
+
+export type LeaderboardScope = "promo" | "all";
+export type LeaderboardPeriod = "week" | "all";
+
+export interface LeaderboardRow {
+  rank: number;
+  is_me: boolean;
+  name: string;
+  promo: string | null;
+  xp: number;
+  answers: number;
+  frame: string | null;
+  title: string | null;
+  color: string | null;
+}

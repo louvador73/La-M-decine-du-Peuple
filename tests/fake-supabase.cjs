@@ -13,7 +13,8 @@ function createBackend() {
       { id: "titre-imam", kind: "title", name: "Imam", description: "Guide spirituel de la promo.", price: 30, style: { a: "#15803d" }, available: true, position: 1 },
       { id: "theme-crous", kind: "theme", name: "Abonné du Crous", description: "Bientôt disponible.", price: 150, style: { a: "#0369a1", b: "#7dd3fc" }, available: false, position: 2 },
     ],
-    purchases: [], equipment: [] };
+    purchases: [], equipment: [],
+    promos: [{ id: randomUUID(), name: "D1 2026-2027", created_at: new Date().toISOString() }] };
   const users = new Map(); // email → { id, password }
   const files = new Map();
   let attemptId = 1;
@@ -22,7 +23,7 @@ function createBackend() {
   function addUser(username, password, role, display_name = null, must_change_password = true) {
     const id = randomUUID();
     users.set(`${username}@ancrage.local`, { id, password });
-    db.profiles.push({ id, username, display_name, role, must_change_password, created_at: new Date().toISOString() });
+    db.profiles.push({ id, username, display_name, role, must_change_password, promo_id: null, leaderboard_visible: true, created_at: new Date().toISOString() });
     return id;
   }
 
@@ -88,6 +89,12 @@ function createBackend() {
     const profile = user && db.profiles.find((p) => p.id === user.id);
     const canEdit = profile?.role === "admin" || profile?.role === "editor";
     const scoped = ["cards", "attempts", "sheet_reads", "quest_claims", "purchases", "equipment"].includes(table);
+    if (table === "promos" && method !== "GET" && profile?.role !== "admin") {
+      return [403, { message: 'new row violates row-level security policy for table "promos"' }];
+    }
+    if (table === "promos" && method === "POST" && db.promos.some((x) => x.name === body?.name)) {
+      return [409, { message: 'duplicate key value violates unique constraint "promos_name_key"' }];
+    }
     if (["quest_claims", "purchases", "equipment", "shop_items"].includes(table) && method !== "GET") {
       return [403, { message: `permission denied for table ${table}` }];
     }
@@ -144,7 +151,7 @@ function createBackend() {
         const row = { ...item };
         if (scoped) row.user_id = user.id;
         if (table === "attempts") row.id = attemptId++;
-        if (["banks", "tags", "questions", "course_sheets"].includes(table)) row.id = row.id || randomUUID();
+        if (["banks", "tags", "questions", "course_sheets", "promos"].includes(table)) row.id = row.id || randomUUID();
         if (table === "questions") {
           const nCorrect = (row.options || []).filter((o) => o.correct).length;
           if (row.type === "single" && nCorrect !== 1) return [400, { message: "Un QCM à réponse unique doit avoir exactement une bonne réponse" }];
@@ -326,6 +333,31 @@ function createBackend() {
       if (!eq) { eq = { user_id: user.id, frame: null, title: null, color: null, theme: null }; db.equipment.push(eq); }
       eq[body.p_kind] = body.p_item;
       return reply(200, eq);
+    }
+    if (["/rest/v1/rpc/set_my_promo", "/rest/v1/rpc/set_leaderboard_visible", "/rest/v1/rpc/leaderboard"].includes(p)) {
+      const me = user && db.profiles.find((x) => x.id === user.id);
+      if (!me) return reply(401, { message: "JWT manquant" });
+      const body = json() || {};
+      if (p.endsWith("set_my_promo")) { me.promo_id = body.p_promo; return reply(204, null); }
+      if (p.endsWith("set_leaderboard_visible")) { me.leaderboard_visible = body.p_visible; return reply(204, null); }
+      // Comme la fonction SQL leaderboard() : XP depuis lundi (ou depuis toujours), ma promo ou tout le site.
+      const monday = new Date(); monday.setHours(0, 0, 0, 0); monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+      const since = body.p_period === "week" ? monday.getTime() : -Infinity;
+      const players = db.profiles.filter((x) => (x.leaderboard_visible || x.id === me.id)
+        && (body.p_scope === "all" || (me.promo_id && x.promo_id === me.promo_id)));
+      const rows = players.map((x) => {
+        const answers = db.attempts.filter((a) => a.user_id === x.id && Date.parse(a.created_at) >= since);
+        const quests = db.quest_claims.filter((c) => c.user_id === x.id && Date.parse(c.created_at) >= since);
+        const eq = db.equipment.find((e) => e.user_id === x.id) || {};
+        return {
+          is_me: x.id === me.id, name: x.display_name || x.username,
+          promo: db.promos.find((pr) => pr.id === x.promo_id)?.name ?? null,
+          xp: answers.reduce((n, a) => n + 10 + Math.round(10 * Number(a.score)), 0) + quests.reduce((n, c) => n + c.xp, 0),
+          answers: answers.length, frame: eq.frame ?? null, title: eq.title ?? null, color: eq.color ?? null,
+        };
+      }).filter((r) => r.xp > 0 || r.is_me).sort((a, b) => b.xp - a.xp || a.name.localeCompare(b.name));
+      rows.forEach((r, i) => { r.rank = i > 0 && rows[i - 1].xp === r.xp ? rows[i - 1].rank : i + 1; });
+      return reply(200, rows);
     }
     if (p === "/rest/v1/rpc/password_changed") {
       const me = user && db.profiles.find((x) => x.id === user.id);

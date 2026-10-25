@@ -21,6 +21,7 @@ Fait :
 - Accueil ludique (niveau, XP, grades de « Tahane » à « PU-PH », série) ; statistiques détaillées sur `/progression`.
 - Quêtes du jour (migration `20261025040000_daily_quests.sql`, appliquée) : tables `quests`, `quest_claims`, `sheet_reads`, fonctions `daily_quests()` et `claim_quest()`.
 - Boutique (migration `20261025050000_shop.sql`, appliquée) : `shop_items`, `purchases`, `equipment`, fonctions `coin_balance()`, `buy_item()`, `equip_item()`. Thèmes et images définitives à venir.
+- Classement (migration `20261025060000_leaderboard.sql`, appliquée) : table `promos` (gérée dans Admin → Promos), `profiles.promo_id` et `profiles.leaderboard_visible`, fonctions `set_my_promo()`, `set_leaderboard_visible()`, `leaderboard(scope, period)`.
 - Site en ligne sur Vercel : https://la-m-decine-du-peuple-kjcr.vercel.app (connexion de Lounis vérifiée côté Supabase). Le réseau de l'environnement cloud bloque ce domaine tant qu'il n'est pas ajouté aux domaines autorisés.
 
 Reste à faire :

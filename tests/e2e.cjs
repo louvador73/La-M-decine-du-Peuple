@@ -232,6 +232,18 @@ function check(cond, msg) {
     await page.waitForSelector("text=Réviser maintenant");
     await shot("13-ancrage");
 
+    // Classement : Lounis rejoint sa promo, et l'admin ajoute une promo
+    await page.click(".nav >> text=Classement");
+    await page.waitForSelector("text=Choisis ta promo");
+    await page.selectOption(".board-settings select", { label: "D1 2026-2027" });
+    await page.waitForSelector(".board-row.me:has-text('Lounis')");
+    check(await page.isVisible(".podium .medal-or:has-text('Lounis')"), "classement : Lounis premier de sa promo");
+    await page.goto(`${BASE}/admin/promos`);
+    await page.fill("input[placeholder='D1 2026-2027']", "D1 2027-2028");
+    await page.click("button:has-text('Ajouter')");
+    await page.waitForSelector("li:has-text('D1 2027-2028')");
+    check(backend.db.promos.length === 2, "l'admin ajoute une promo");
+
     // Étudiant : pas d'accès admin
     await page.click("text=Déconnexion");
     await page.fill("input[autocomplete=username]", "amine");
@@ -254,6 +266,21 @@ function check(cond, msg) {
     await page.waitForSelector("text=Bonjour Amine");
     check(true, "/admin redirige un étudiant vers l'accueil");
     check((await page.textContent("[data-quest=ancrage] .quest-count")).trim() === "0", "la progression de Lounis n'est pas visible par Amine");
+    await page.goto(`${BASE}/classement`);
+    await page.selectOption(".board-settings select", { label: "D1 2026-2027" });
+    await page.waitForSelector(".board-row.me:has-text('Amine')");
+    check(await page.isVisible(".board-row:has-text('Lounis')"), "Amine voit Lounis dans le classement de sa promo");
+    await shot("18-classement");
+    await page.click(".chip:has-text('Tout le site')");
+    await page.waitForSelector(".board-promo:has-text('D1 2026-2027')");
+    check(true, "classement de tout le site, avec la promo de chacun");
+    const lounis = backend.db.profiles.find((x) => x.username === "lounis");
+    lounis.leaderboard_visible = false;
+    await page.click(".chip:has-text('Cette semaine')");
+    await page.click(".chip:has-text('Depuis toujours')");
+    await page.waitForFunction(() => !document.querySelector(".board")?.innerText.includes("Lounis"));
+    check(true, "un joueur masqué n'apparaît plus chez les autres");
+    lounis.leaderboard_visible = true;
 
     // Rédacteur : gère le contenu, pas les comptes
     await page.click("text=Déconnexion");
@@ -368,7 +395,7 @@ function check(cond, msg) {
     check(res === 403, "la fonction des comptes refuse un rédacteur");
 
     // Largeur : pas de défilement horizontal sur mobile
-    for (const p of ["/", "/libre", "/colle", "/ancrage", "/fiches", "/progression", "/boutique"]) {
+    for (const p of ["/", "/libre", "/colle", "/ancrage", "/fiches", "/progression", "/boutique", "/classement"]) {
       await page.goto(BASE + p);
       await page.waitForTimeout(400);
       const w = await page.evaluate(() => document.documentElement.scrollWidth);
