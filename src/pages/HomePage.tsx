@@ -113,8 +113,6 @@ export function HomePage() {
         </div>
       </section>
 
-      <DailyQuests quests={todayQuests} onClaimed={daily.reload} />
-
       <h2 className="quest-heading">Choisis ta quête</h2>
       <div className="quests">
         {quests.map((q) => (
@@ -130,6 +128,8 @@ export function HomePage() {
           </article>
         ))}
       </div>
+
+      <DailyQuests quests={todayQuests} onClaimed={daily.reload} />
 
       <p className="center muted small"><Link to="/progression">Voir ma progression détaillée</Link></p>
     </>
