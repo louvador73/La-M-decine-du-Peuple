@@ -18,6 +18,9 @@ Fait :
 - Fiches de cours (migration `20261025020000_course_sheets.sql`) : table `course_sheets` + espace privé `fiches` (PDF, liens signés). Les PDF de cardiologie sont sur le Drive partagé par Amine Abdallahoui (`MÉDECINE/CARDIOLOGIE/D1/COURS`, sous-dossiers SEPI 1, SEPI 5, SEPI 6, ANGOR, CLAUDICO) ; le réseau de la session bloque le téléchargement depuis Drive, donc l'envoi se fait par Admin → Fiches.
 - Changement de mot de passe (migration `20261025030000_password_change.sql`) : `profiles.must_change_password` (vrai à la création et après une réinitialisation par un admin) force le choix du mot de passe à la connexion ; page « Mon compte » (`/mot-de-passe`) via le nom en haut à droite.
 - Rôle « rédacteur » (`editor`, migration `20261025010000_editor_role.sql`) appliqué : gère le contenu, pas les comptes. Lounis reste le seul admin.
+- Accueil ludique (niveau, XP, grades de « Tahane » à « PU-PH », série) ; statistiques détaillées sur `/progression`.
+- Quêtes du jour (migration `20261025040000_daily_quests.sql`, appliquée) : tables `quests`, `quest_claims`, `sheet_reads`, fonctions `daily_quests()` et `claim_quest()`.
+- Boutique (migration `20261025050000_shop.sql`, appliquée) : `shop_items`, `purchases`, `equipment`, fonctions `coin_balance()`, `buy_item()`, `equip_item()`. Thèmes et images définitives à venir.
 - Site en ligne sur Vercel : https://la-m-decine-du-peuple-kjcr.vercel.app (connexion de Lounis vérifiée côté Supabase). Le réseau de l'environnement cloud bloque ce domaine tant qu'il n'est pas ajouté aux domaines autorisés.
 
 Reste à faire :
