@@ -8,13 +8,17 @@ Site de QCM de médecine (React + TypeScript + Vite, Supabase, hébergement Verc
 
 ## Mise en ligne — état au 25/10/2026
 
-Fait : code sur GitHub (branche `main`).
+Projet Supabase : `hzkvshojykyidplzemsq` (URL `https://hzkvshojykyidplzemsq.supabase.co`). Le jeton d'accès est injecté par le proxy de l'environnement cloud sur `api.supabase.com` (pas de variable d'environnement à lire).
 
-À faire, dans cet ordre (le jeton est lu dans la variable d'environnement `SUPABASE_ACCESS_TOKEN`) :
+Fait :
+- Schéma `supabase/migrations/20261025000000_init.sql` appliqué (via `POST /v1/projects/{ref}/database/query`).
+- Fonction `admin-users` déployée (via `POST /v1/projects/{ref}/functions/deploy?slug=admin-users`, en multipart, sans la CLI).
+- Compte admin `lounis` (`lounis@ancrage.local`) créé avec un mot de passe temporaire, transmis à Lounis.
+- Annale SQI 2024 importée (23 QCM).
 
-1. Appliquer `supabase/migrations/20261025000000_init.sql` sur le projet, via l'API Management (`POST /v1/projects/{ref}/database/query`).
-2. Désactiver l'inscription libre (`PATCH /v1/projects/{ref}/config/auth`, `disable_signup: true`).
-3. Déployer la fonction `supabase/functions/admin-users` (`npx supabase functions deploy admin-users --project-ref {ref}`).
-4. Créer le compte admin `lounis` (email `lounis@ancrage.local`) avec un mot de passe temporaire, le passer admin, et donner le mot de passe à Lounis pour qu'il le change.
-5. Importer l'annale : `npm run import -- seed/sqi-2024.json --images seed/images` (avec `SUPABASE_URL` et `SUPABASE_SERVICE_ROLE_KEY`, récupérée via `GET /v1/projects/{ref}/api-keys`, jamais écrite dans Git).
-6. Donner à Lounis l'URL et la clé anon à mettre dans Vercel (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`), puis vérifier le site en ligne.
+Reste à faire :
+1. Désactiver l'inscription libre : le jeton n'a pas le droit `project_admin_write`, Lounis doit le faire dans le tableau de bord (Authentication → Sign In / Providers → Email).
+2. Déploiement Vercel (projet `la-m-decine-du-peuple-kjcr`) avec `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` (clé `sb_publishable_…`), puis vérifier le site en ligne.
+3. Supprimer le jeton Supabase une fois le site en ligne.
+
+La clé `service_role` (récupérée via `GET /v1/projects/{ref}/api-keys?reveal=true`) ne doit jamais être écrite dans Git.
