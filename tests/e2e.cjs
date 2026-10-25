@@ -205,10 +205,16 @@ function check(cond, msg) {
     // Ancrage : on avance le temps en rendant toutes les cartes dues
     backend.db.cards.forEach((c) => { c.due = new Date(Date.now() - 86400000).toISOString(); });
     await page.click(".nav >> text=Accueil");
-    await page.waitForSelector(".hero .big");
-    const due = Number(await page.textContent(".hero .big"));
+    await page.waitForSelector("[data-quest=ancrage] .quest-count");
+    const due = Number(await page.textContent("[data-quest=ancrage] .quest-count"));
     check(due > 0, `accueil : ${due} QCM à revoir`);
+    check(await page.isVisible(".quest.advised[data-quest=ancrage]"), "l'accueil conseille l'ancrage quand des QCM sont dus");
+    check(Number(await page.textContent(".player-badge")) >= 1, "niveau du joueur affiché");
     await shot("12-accueil");
+    await page.click(".nav >> text=Progression");
+    await page.waitForSelector(".hero .big");
+    check(Number(await page.textContent(".hero .big")) === due, "la page Progression reprend l'ancrage du jour");
+    await page.click(".nav >> text=Accueil");
     await page.click("text=Lancer l'ancrage");
     await page.waitForSelector(".badge:has-text('Ancrage')");
     check(true, "le bouton de l'accueil lance directement l'ancrage");
@@ -238,7 +244,7 @@ function check(cond, msg) {
     await page.goto(`${BASE}/admin`);
     await page.waitForSelector("text=Bonjour Amine");
     check(true, "/admin redirige un étudiant vers l'accueil");
-    check((await page.textContent(".hero .big")).trim() === "0", "la progression de Lounis n'est pas visible par Amine");
+    check((await page.textContent("[data-quest=ancrage] .quest-count")).trim() === "0", "la progression de Lounis n'est pas visible par Amine");
 
     // Rédacteur : gère le contenu, pas les comptes
     await page.click("text=Déconnexion");
@@ -327,7 +333,7 @@ function check(cond, msg) {
     check(res === 403, "la fonction des comptes refuse un rédacteur");
 
     // Largeur : pas de défilement horizontal sur mobile
-    for (const p of ["/", "/libre", "/colle", "/ancrage", "/fiches"]) {
+    for (const p of ["/", "/libre", "/colle", "/ancrage", "/fiches", "/progression"]) {
       await page.goto(BASE + p);
       await page.waitForTimeout(400);
       const w = await page.evaluate(() => document.documentElement.scrollWidth);

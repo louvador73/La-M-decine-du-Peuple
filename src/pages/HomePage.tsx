@@ -1,117 +1,121 @@
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { Spinner, ErrorBox, Stat, Empty } from "../components/ui";
-import { tagStyle } from "../components/QuestionView";
-import { plural } from "../lib/format";
-import { daysFromToday, isDue } from "../lib/srs";
-import { useLibrary, useProgress } from "../lib/useLibrary";
+import { listSheets } from "../api/sheets";
 import { useAuth } from "../auth/AuthProvider";
+import { ErrorBox, Spinner } from "../components/ui";
+import { plural } from "../lib/format";
+import { levelFor, rankFor, streakFor, xpFor } from "../lib/game";
+import { isDue } from "../lib/srs";
+import { useAsync } from "../lib/useAsync";
+import { useLibrary, useProgress } from "../lib/useLibrary";
 
+type QuestId = "qcm" | "ancrage" | "fiches";
+
+interface Quest {
+  id: QuestId;
+  kind: string;
+  title: string;
+  pitch: string;
+  icon: ReactNode;
+  count: number;
+  countLabel: string;
+  to: string;
+  cta: string;
+  extra?: ReactNode;
+}
+
+const ICONS: Record<QuestId, ReactNode> = {
+  // Épée : attaquer de nouveaux QCM.
+  qcm: <path d="M14.5 3H21v6.5l-9.8 9.8 1.4 1.4-1.4 1.4-2.8-2.8-3 3-1.4-1.4 3-3-2.8-2.8 1.4-1.4 1.4 1.4zM16 5l-8.4 8.4 2.8 2.8L19 7.7V5z" />,
+  // Bouclier : consolider ses points faibles.
+  ancrage: <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5zm-1 14.2-3.7-3.7 1.4-1.4 2.3 2.3 4.6-4.6 1.4 1.4z" />,
+  // Livre : relire ses cours.
+  fiches: <path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2zm2 14v2h10v-2zm2-11v2h7V6zm0 4v2h7v-2z" />,
+};
+
+// Accueil façon écran de sélection de quête : profil du joueur, puis trois façons de réviser.
 export function HomePage() {
   const { profile } = useAuth();
   const { lib, error: e1 } = useLibrary();
   const { progress, error: e2 } = useProgress();
-  if (e1 || e2) return <ErrorBox message={(e1 || e2)!} />;
-  if (!lib || !progress) return <Spinner />;
+  const { data: sheets, error: e3 } = useAsync(listSheets, []);
+  if (e1 || e2 || e3) return <ErrorBox message={(e1 || e2 || e3)!} />;
+  if (!lib || !progress || !sheets) return <Spinner />;
 
   const now = Date.now();
   const known = new Set(lib.questions.map((q) => q.id));
   const cards = progress.cards.filter((c) => known.has(c.question_id));
-  const inAncrage = cards.filter((c) => c.state === "ancrage");
-  const due = inAncrage.filter((c) => isDue({ state: c.state, due: Date.parse(c.due) }, now));
-  const anchored = cards.filter((c) => c.state === "ancre");
-  const tried = lib.questions.filter((q) => progress.lastByQuestion.has(q.id));
-  const perfect = tried.filter((q) => progress.lastByQuestion.get(q.id)!.score === 1);
+  const due = cards.filter((c) => c.state === "ancrage" && isDue({ state: c.state, due: Date.parse(c.due) }, now)).length;
+  const anchored = cards.filter((c) => c.state === "ancre").length;
+  const fresh = lib.questions.filter((q) => !progress.lastByQuestion.has(q.id)).length;
 
-  // Prévision sur 7 jours.
-  const forecast = Array.from({ length: 7 }, () => 0);
-  inAncrage.forEach((c) => {
-    const d = Math.max(0, daysFromToday(Date.parse(c.due), now));
-    if (d < 7) forecast[d]++;
-  });
-  const maxF = Math.max(1, ...forecast);
-  const dayNames = forecast.map((_, i) => i === 0 ? "Auj." : i === 1 ? "Dem."
-    : new Date(now + i * 86_400_000).toLocaleDateString("fr-FR", { weekday: "short" }));
+  const xp = xpFor(progress.attempts);
+  const { level, into, needed } = levelFor(xp);
+  const streak = streakFor(progress.attempts, now);
+  const name = profile?.display_name || profile?.username;
 
-  // Statistiques par tag : réussite (dernière tentative) et QCM en ancrage.
-  const qById = new Map(lib.questions.map((q) => [q.id, q]));
-  const tagStats = lib.tags.map((t) => {
-    const qs = lib.questions.filter((q) => q.tag_ids.includes(t.id));
-    const done = qs.filter((q) => progress.lastByQuestion.has(q.id));
-    const ok = done.filter((q) => progress.lastByQuestion.get(q.id)!.score === 1).length;
-    const weak = inAncrage.filter((c) => qById.get(c.question_id)?.tag_ids.includes(t.id)).length;
-    return { tag: t, total: qs.length, done: done.length, ok, weak };
-  }).filter((s) => s.total > 0);
-  // Les UE sont trop larges pour cibler une révision : on garde items et matières.
-  const weakest = tagStats.filter((s) => s.weak >= 2 && s.tag.category !== "UE").sort((a, b) => b.weak - a.weak).slice(0, 3);
+  // La quête conseillée : d'abord les erreurs à revoir, sinon de nouveaux QCM, sinon la lecture.
+  const advised: QuestId = due > 0 ? "ancrage" : fresh > 0 ? "qcm" : "fiches";
+
+  const quests: Quest[] = [
+    {
+      id: "qcm", kind: "Entraînement", title: "Affronter des QCM",
+      pitch: "Enchaîne les questions, gagne de l'XP et repère ce qui coince.",
+      icon: ICONS.qcm, count: fresh, countLabel: fresh > 1 ? "QCM jamais faits" : "QCM jamais fait",
+      to: "/libre", cta: "S'entraîner",
+      extra: <Link className="quest-alt" to="/colle">ou passer une colle chronométrée</Link>,
+    },
+    {
+      id: "ancrage", kind: "Ancrage", title: "Revoir ses erreurs",
+      pitch: "Les QCM ratés reviennent au bon moment jusqu'à être ancrés pour de bon.",
+      icon: ICONS.ancrage, count: due, countLabel: "à revoir aujourd'hui",
+      to: due ? "/ancrage?start=1" : "/ancrage", cta: due ? "Lancer l'ancrage" : "Voir mes ancrages",
+      extra: <span className="quest-alt">{plural(anchored, "QCM")} {anchored > 1 ? "ancrés" : "ancré"}</span>,
+    },
+    {
+      id: "fiches", kind: "Bibliothèque", title: "Relire ses fiches",
+      pitch: "Mode calme : parcours les fiches de cours, matière par matière.",
+      icon: ICONS.fiches, count: sheets.length, countLabel: sheets.length > 1 ? "fiches de cours" : "fiche de cours",
+      to: "/fiches", cta: "Ouvrir la bibliothèque",
+    },
+  ];
 
   return (
     <>
-      <h1 className="page-title">Bonjour {profile?.display_name || profile?.username}</h1>
-
-      <section className="card hero">
-        <div>
-          <div className="eyebrow">Ancrage du jour</div>
-          <div className="big">{due.length}</div>
-          <div className="muted">{due.length ? `${plural(due.length, "QCM")} à revoir aujourd'hui` : "Rien à revoir aujourd'hui"}</div>
-        </div>
-        {due.length
-          ? <Link className="btn primary" to="/ancrage?start=1">Lancer l'ancrage</Link>
-          : <Link className="btn primary" to="/libre">S'entraîner</Link>}
-      </section>
-
-      <section className="stats">
-        <Stat value={inAncrage.length} label="en ancrage" />
-        <Stat value={anchored.length} label="ancrés" />
-        <Stat value={`${tried.length} / ${lib.questions.length}`} label="QCM faits" />
-        <Stat value={tried.length ? `${Math.round((100 * perfect.length) / tried.length)} %` : "—"} label="sans faute" />
-      </section>
-
-      {lib.questions.length === 0 && (
-        <Empty>La banque est vide pour l'instant. Un admin doit ajouter des QCM.</Empty>
-      )}
-
-      {weakest.length > 0 && (
-        <section className="card">
-          <h2>Points faibles</h2>
-          {weakest.map((s) => (
-            <div key={s.tag.id} className="alert">
-              <strong>{plural(s.weak, "QCM")}</strong> en ancrage sur <strong>{s.tag.name}</strong> : relis ce passage du cours.
-            </div>
-          ))}
-        </section>
-      )}
-
-      <section className="card">
-        <h2>Révisions des 7 prochains jours</h2>
-        <div className="forecast">
-          {forecast.map((n, i) => (
-            <div key={i} className="fc">
-              <div className="fc-bar"><span style={{ height: `${(100 * n) / maxF}%` }} /></div>
-              <div className="fc-n">{n}</div>
-              <div className="fc-d">{dayNames[i]}</div>
-            </div>
-          ))}
+      <section className="player">
+        <div className="player-badge" aria-hidden="true">{level}</div>
+        <div className="player-main">
+          <div className="player-rank">{rankFor(level)} · niveau {level}</div>
+          <h1 className="player-name">Bonjour {name}</h1>
+          <div className="xp" role="progressbar" aria-label="Expérience" aria-valuemin={0} aria-valuemax={needed} aria-valuenow={into}>
+            <span style={{ width: `${(100 * into) / needed}%` }} />
+          </div>
+          <div className="player-meta">
+            <span>{into} / {needed} XP</span>
+            <span className={streak ? "streak on" : "streak"}>
+              {streak ? `Série : ${plural(streak, "jour")}` : "Réponds à un QCM pour lancer ta série"}
+            </span>
+          </div>
         </div>
       </section>
 
-      {tagStats.length > 0 && (
-        <section className="card">
-          <h2>Réussite par tag</h2>
-          {tagStats.map((s) => {
-            const pct = s.done ? Math.round((100 * s.ok) / s.done) : 0;
-            return (
-              <div key={s.tag.id} className="bar-row">
-                <div className="bar-label">
-                  <span className="tag" style={tagStyle(s.tag)}>{s.tag.name}</span>
-                  <span className="muted small"> {s.done}/{s.total} faits</span>
-                </div>
-                <div className="bar"><span style={{ width: `${pct}%` }} /></div>
-                <div className="bar-val">{s.done ? `${pct} %` : "—"}</div>
-              </div>
-            );
-          })}
-        </section>
-      )}
+      <h2 className="quest-heading">Choisis ta quête</h2>
+      <div className="quests">
+        {quests.map((q) => (
+          <article key={q.id} className={`quest quest-${q.id}${q.id === advised ? " advised" : ""}`} data-quest={q.id}>
+            {q.id === advised && <span className="quest-ribbon">Conseillé</span>}
+            <svg className="quest-icon" viewBox="0 0 24 24" aria-hidden="true">{q.icon}</svg>
+            <div className="quest-kind">{q.kind}</div>
+            <h3 className="quest-title">{q.title}</h3>
+            <p className="quest-pitch">{q.pitch}</p>
+            <div className="quest-stat"><span className="quest-count">{q.count}</span> {q.countLabel}</div>
+            <Link className="btn quest-go" to={q.to}>{q.cta} <span aria-hidden="true">▸</span></Link>
+            {q.extra}
+          </article>
+        ))}
+      </div>
+
+      <p className="center muted small"><Link to="/progression">Voir ma progression détaillée</Link></p>
     </>
   );
 }

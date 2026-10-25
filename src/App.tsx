@@ -13,6 +13,7 @@ import { Spinner } from "./components/ui";
 import { isConfigured } from "./lib/supabase";
 import { AncragePage } from "./pages/AncragePage";
 import { HomePage } from "./pages/HomePage";
+import { ProgressPage } from "./pages/ProgressPage";
 import { LoginPage } from "./pages/LoginPage";
 import { FirstPasswordPage, PasswordPage } from "./pages/PasswordPage";
 import { SheetsPage, SheetView } from "./pages/SheetsPage";
@@ -58,6 +59,7 @@ export function App() {
           <Route element={<Gate />}>
             <Route element={<Layout />}>
               <Route index element={<HomePage />} />
+              <Route path="progression" element={<ProgressPage />} />
               <Route path="libre" element={<StudyPage key="libre" mode="libre" />} />
               <Route path="colle" element={<StudyPage key="colle" mode="colle" />} />
               <Route path="ancrage" element={<AncragePage />} />

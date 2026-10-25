@@ -4,6 +4,7 @@ import type { Question } from "../types";
 import { parseImport, parseTag } from "./importFormat";
 import { gradeFor, normalize, scoreAnswer } from "./scoring";
 import { DAY, isDue, review, startOfDay, type Grade, type Schedule } from "./srs";
+import { levelFor, rankFor, streakFor, xpFor } from "./game";
 
 const T0 = new Date(2026, 9, 25, 10).getTime();
 
@@ -120,5 +121,26 @@ describe("import", () => {
     expect(parseTag("item 232")).toEqual({ category: "Item", name: "Item 232" });
     expect(parseTag("Matière: Cardiologie")).toEqual({ category: "Matière", name: "Cardiologie" });
     expect(parseTag("Pharmaco")).toEqual({ category: "Matière", name: "Pharmaco" });
+  });
+});
+
+describe("accueil ludique", () => {
+  const at = (daysAgo: number) => ({ created_at: new Date(T0 - daysAgo * DAY).toISOString() });
+
+  it("calcule l'XP, le niveau et le grade", () => {
+    expect(xpFor([{ score: 1 }, { score: 0 }, { score: 0.5 }])).toBe(20 + 10 + 15);
+    expect(levelFor(0)).toEqual({ level: 1, into: 0, needed: 100 });
+    expect(levelFor(150)).toEqual({ level: 2, into: 50, needed: 200 });
+    expect(levelFor(300).level).toBe(3);
+    expect(rankFor(1)).toBe("Externe");
+    expect(rankFor(7)).toBe("Interne");
+    expect(rankFor(25)).toBe("Professeur");
+  });
+
+  it("compte la série de jours consécutifs", () => {
+    expect(streakFor([], T0)).toBe(0);
+    expect(streakFor([at(0), at(0), at(1), at(2), at(4)], T0)).toBe(3);
+    expect(streakFor([at(1), at(2)], T0)).toBe(2);
+    expect(streakFor([at(2)], T0)).toBe(0);
   });
 });

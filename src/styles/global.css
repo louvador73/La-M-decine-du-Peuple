@@ -365,3 +365,66 @@ button.qlink { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: 
 .crumbs-title { font-size: 18px; }
 .crumbs-title a { color: var(--accent); text-decoration: none; }
 .crumbs-title a:hover { text-decoration: underline; }
+
+/* ---------- Accueil ludique ---------- */
+
+:root { --q-qcm: #4f46e5; --q-ancrage: #c2410c; --q-fiches: #0f766e; --gold: #ca8a04; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --q-qcm: #818cf8; --q-ancrage: #fb923c; --q-fiches: #2dd4bf; --gold: #facc15; }
+}
+:root[data-theme="dark"] { --q-qcm: #818cf8; --q-ancrage: #fb923c; --q-fiches: #2dd4bf; --gold: #facc15; }
+
+.player {
+  display: flex; align-items: center; gap: 16px; margin: 20px 0 8px; padding: 18px;
+  border-radius: var(--radius); border: 1px solid var(--line);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--q-qcm) 14%, var(--surface)), color-mix(in srgb, var(--q-fiches) 14%, var(--surface)));
+}
+.player-badge {
+  flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%;
+  font-size: 26px; font-weight: 800; color: var(--surface); background: var(--gold);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 30%, transparent);
+}
+.player-main { flex: 1; min-width: 0; }
+.player-rank { font-size: 13px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: .06em; }
+.player-name { font-size: 24px; margin: 2px 0 8px; }
+.xp { height: 12px; border-radius: 99px; background: color-mix(in srgb, var(--text) 10%, transparent); overflow: hidden; }
+.xp span {
+  display: block; height: 100%; border-radius: inherit; transition: width .6s ease;
+  background: linear-gradient(90deg, var(--gold), color-mix(in srgb, var(--gold) 60%, #fff));
+}
+.player-meta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 6px; font-size: 14px; color: var(--muted); }
+.streak.on { color: var(--q-ancrage); font-weight: 700; }
+
+.quest-heading { font-size: 18px; margin: 24px 0 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.quests { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+@media (max-width: 760px) { .quests { grid-template-columns: 1fr; } }
+.quest {
+  --q: var(--accent);
+  position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px;
+  border-radius: var(--radius); border: 2px solid color-mix(in srgb, var(--q) 35%, var(--line));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--q) 12%, var(--surface)), var(--surface) 70%);
+  transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+.quest:hover { transform: translateY(-3px); border-color: var(--q); box-shadow: 0 8px 24px color-mix(in srgb, var(--q) 25%, transparent); }
+.quest-qcm { --q: var(--q-qcm); }
+.quest-ancrage { --q: var(--q-ancrage); }
+.quest-fiches { --q: var(--q-fiches); }
+.quest.advised { border-color: var(--q); animation: quest-glow 2.4s ease-in-out infinite; }
+@keyframes quest-glow {
+  50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--q) 25%, transparent), 0 8px 24px color-mix(in srgb, var(--q) 25%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { .quest, .xp span { transition: none; } .quest.advised { animation: none; } }
+.quest-ribbon {
+  position: absolute; top: 12px; right: 12px; padding: 3px 10px; border-radius: 99px;
+  font-size: 12px; font-weight: 700; color: var(--surface); background: var(--q);
+}
+.quest-icon { width: 44px; height: 44px; fill: var(--q); }
+.quest-kind { font-size: 12px; font-weight: 700; color: var(--q); text-transform: uppercase; letter-spacing: .08em; }
+.quest-title { margin: 0; font-size: 20px; color: var(--text); text-transform: none; letter-spacing: normal; }
+.quest-pitch { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
+.quest-stat { font-size: 14px; color: var(--muted); }
+.quest-count { font-size: 28px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+.quest-go { margin-top: 6px; justify-content: center; background: var(--q); border-color: var(--q); color: var(--surface); font-weight: 700; }
+.quest-go:hover:not(:disabled) { border-color: var(--q); filter: brightness(1.08); }
+.quest-alt { font-size: 13px; color: var(--muted); text-align: center; }
+a.quest-alt { color: var(--q); }
