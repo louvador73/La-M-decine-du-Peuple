@@ -5,7 +5,7 @@
 const { randomUUID } = require("node:crypto");
 
 function createBackend() {
-  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], sheet_reads: [], quest_claims: [],
+  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], sheet_reads: [], quest_claims: [],
     // Extrait du catalogue de la migration 20261025050000_shop.sql.
     shop_items: [
       { id: "cadre-president-ecg", kind: "frame", name: "Président de l'ECG", description: "Cadre rouge qui bat comme un cœur.", price: 80, style: { a: "#dc2626", b: "#fca5a5", pulse: true, emblem: "faluche", emblemPos: "top" }, available: true, position: 2 },
@@ -99,7 +99,7 @@ function createBackend() {
     if (["quest_claims", "purchases", "equipment", "shop_items"].includes(table) && method !== "GET") {
       return [403, { message: `permission denied for table ${table}` }];
     }
-    const content = ["banks", "tags", "questions", "question_tags", "course_sheets"].includes(table);
+    const content = ["banks", "tags", "questions", "question_tags", "course_sheets", "case_files"].includes(table);
     if (!user) return [401, { message: "JWT manquant" }];
     if (method !== "GET" && content && !canEdit) {
       return [403, { message: 'new row violates row-level security policy for table "' + table + '"' }];
@@ -152,7 +152,7 @@ function createBackend() {
         const row = { ...item };
         if (scoped) row.user_id = user.id;
         if (table === "attempts") row.id = attemptId++;
-        if (["banks", "tags", "questions", "course_sheets", "promos"].includes(table)) row.id = row.id || randomUUID();
+        if (["banks", "tags", "questions", "course_sheets", "promos", "case_files"].includes(table)) row.id = row.id || randomUUID();
         if (table === "questions") {
           const nCorrect = (row.options || []).filter((o) => o.correct).length;
           if (row.type === "single" && nCorrect !== 1) return [400, { message: "Un QCM à réponse unique doit avoir exactement une bonne réponse" }];
@@ -192,7 +192,13 @@ function createBackend() {
     if (method === "DELETE") {
       const removed = db[table].filter(match);
       db[table] = db[table].filter((r) => !match(r));
-      if (table === "questions") {
+      if (table === "case_files") {
+        // Comme la clé étrangère « on delete cascade » : le dossier part avec ses questions.
+        const ids = new Set(removed.map((r) => r.id));
+        removed.push(...db.questions.filter((q) => ids.has(q.case_id)));
+        db.questions = db.questions.filter((q) => !ids.has(q.case_id));
+      }
+      if (table === "questions" || table === "case_files") {
         const ids = new Set(removed.map((r) => r.id));
         db.question_tags = db.question_tags.filter((qt) => !ids.has(qt.question_id));
         db.cards = db.cards.filter((c) => !ids.has(c.question_id));

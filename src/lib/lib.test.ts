@@ -148,3 +148,30 @@ describe("accueil ludique", () => {
     expect(streakFor([at(2)], T0)).toBe(0);
   });
 });
+
+describe("dossiers progressifs à l'import", () => {
+  const q = (stem: string) => ({ type: "unique", enonce: stem, propositions: { A: "oui", B: "non" }, reponses: ["A"] });
+
+  it("garde l'ordre des questions et les rattache à leur dossier", () => {
+    const r = parseImport(JSON.stringify({
+      banque: "DP", tags: ["UE 2 - Cardio"],
+      qcm: [q("Question seule")],
+      dossiers: [{ titre: "Douleur thoracique", enonce: "Homme de 62 ans…", tags: ["Item 334"], questions: [q("Q1"), q("Q2"), q("Q3")] }],
+    }));
+    expect(r.errors).toEqual([]);
+    expect(r.cases).toEqual([{ title: "Douleur thoracique", intro: "Homme de 62 ans…", image: null }]);
+    const inCase = r.questions.filter((d) => d.caseIndex === 0);
+    expect(inCase.map((d) => [d.stem, d.step])).toEqual([["Q1", 1], ["Q2", 2], ["Q3", 3]]);
+    expect(inCase[0].tags.map((t) => t.name)).toEqual(["UE 2 - Cardio", "Item 334"]);
+    expect(r.questions.find((d) => d.stem === "Question seule")!.caseIndex).toBeUndefined();
+  });
+
+  it("écarte un dossier dont une question est invalide", () => {
+    const r = parseImport(JSON.stringify({
+      dossiers: [{ titre: "Cas", enonce: "…", questions: [q("Q1"), { type: "unique", enonce: "Q2", propositions: { A: "a", B: "b" }, reponses: [] }] }],
+    }));
+    expect(r.cases).toEqual([]);
+    expect(r.questions).toEqual([]);
+    expect(r.errors[0]).toContain("Cas, question 2");
+  });
+});

@@ -1,25 +1,28 @@
 import { useMemo } from "react";
-import { listBanks, listQuestions, listTags } from "../api/content";
+import { listBanks, listCases, listQuestions, listTags } from "../api/content";
 import { listAttempts, listCards } from "../api/progress";
-import type { Attempt, Bank, Card, Question, Tag } from "../types";
+import type { Attempt, Bank, Card, CaseFile, Question, Tag } from "../types";
 import { useAsync } from "./useAsync";
 
 export interface Library {
   questions: Question[];
   tags: Tag[];
   banks: Bank[];
+  cases: CaseFile[];
   tagById: Map<string, Tag>;
+  caseById: Map<string, CaseFile>;
 }
 
 // Contenu complet de la banque (QCM, tags, banques).
 export function useLibrary() {
   const res = useAsync(async () => {
-    const [questions, tags, banks] = await Promise.all([listQuestions(), listTags(), listBanks()]);
-    return { questions, tags, banks };
+    const [questions, tags, banks, cases] = await Promise.all([listQuestions(), listTags(), listBanks(), listCases()]);
+    return { questions, tags, banks, cases };
   }, []);
   const lib = useMemo<Library | null>(() => res.data && {
     ...res.data,
     tagById: new Map(res.data.tags.map((t) => [t.id, t])),
+    caseById: new Map(res.data.cases.map((c) => [c.id, c])),
   }, [res.data]);
   return { ...res, lib };
 }

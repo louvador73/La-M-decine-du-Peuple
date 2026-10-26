@@ -1,11 +1,12 @@
 import { NavLink } from "react-router-dom";
 
-// Les trois façons de s'entraîner, regroupées sous un seul onglet « S'entraîner ».
-export const TRAINING_PATHS = ["/libre", "/colle", "/ancrage"];
+// Les quatre façons de s'entraîner, regroupées sous un seul onglet « S'entraîner ».
+export const TRAINING_PATHS = ["/libre", "/colle", "/dossiers", "/ancrage"];
 
 const MODES: [string, string, string][] = [
   ["/libre", "Mode libre", "À ton rythme, corrigé à chaque question"],
   ["/colle", "Colle", "Chronométrée, corrigée à la fin"],
+  ["/dossiers", "Dossiers", "Questions liées, à faire dans l'ordre"],
   ["/ancrage", "Ancrage", "Revoir tes erreurs au bon moment"],
 ];
 

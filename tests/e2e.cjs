@@ -91,6 +91,21 @@ function check(cond, msg) {
     await page.click(".bulk-tags >> text=Appliquer");
     await page.waitForSelector(".bulk-tags", { state: "detached" });
     check(linksTo("Item 232") === 0 && linksTo("ECG") === ecgBefore, "tag retiré des 23 QCM, les autres tags intacts");
+
+    // Dossier progressif : import d'un cas clinique à 3 questions liées
+    await page.click(".tabs >> text=Importer");
+    await page.fill("textarea.mono", JSON.stringify({"banque": "Dossiers SQI", "dossiers": [{"titre": "Douleur thoracique", "enonce": "M. D., 62 ans, fumeur, consulte pour une douleur thoracique constrictive depuis 40 minutes.", "questions": [{"type": "unique", "enonce": "Quel examen réalisez-vous en premier ?", "propositions": {"A": "ECG 18 dérivations", "B": "Scanner thoracique", "C": "Échographie abdominale"}, "reponses": ["A"]}, {"type": "unique", "enonce": "L'ECG montre un sus-décalage du segment ST en DII, DIII, aVF. Quel territoire ?", "propositions": {"A": "Antérieur", "B": "Inférieur", "C": "Latéral"}, "reponses": ["B"]}, {"type": "multiple", "enonce": "Quelle prise en charge immédiate ?", "propositions": {"A": "Aspirine", "B": "Coronarographie en urgence", "C": "Retour à domicile"}, "reponses": ["A", "B"]}]}]}));
+    await page.waitForSelector("text=1 dossier progressif");
+    await page.click("button:has-text('Importer 3 QCM')");
+    await page.waitForSelector(".alert.ok:has-text('dossier progressif')");
+    const dpQs = backend.db.questions.filter((q) => q.case_id);
+    check(backend.db.case_files.length === 1 && dpQs.length === 3 && dpQs.map((q) => q.case_step).join() === "1,2,3",
+      "dossier progressif importé avec ses 3 questions dans l'ordre");
+    await page.click(".tabs >> text=Dossiers");
+    await page.waitForSelector("li:has-text('Douleur thoracique') >> text=3 questions");
+    check(true, "le dossier apparaît dans Admin → Dossiers");
+    await page.click(".tabs >> text=QCM");
+    await page.waitForSelector(".select-all input");
     await page.click(".select-all input");
     await page.click("text=Nouveau QCM");
     await page.click("button.chip:has-text('QROC')");
@@ -291,6 +306,32 @@ function check(cond, msg) {
     check(true, "un joueur masqué n'apparaît plus chez les autres");
     lounis.leaderboard_visible = true;
 
+    // Dossier progressif fait par Amine : questions débloquées une à une
+    await page.click(".nav >> text=S'entraîner");
+    await page.click(".modes >> text=Dossiers");
+    await page.click(".case-tile:has-text('Douleur thoracique')");
+    await page.waitForSelector(".case-intro:has-text('62 ans')");
+    check(await page.isDisabled(".strip-n >> nth=1") && await page.isDisabled(".strip-n >> nth=2"), "questions 2 et 3 verrouillées au départ");
+    await shot("19-dossier-progressif");
+    await page.click(".opt >> text=ECG 18 dérivations");
+    await page.click("button:has-text('Valider')");
+    check(!(await page.isDisabled(".strip-n >> nth=1")) && await page.isDisabled(".strip-n >> nth=2"), "la question 2 se débloque après validation de la 1");
+    await page.click("text=Question suivante");
+    await page.waitForSelector("text=Quel territoire");
+    check(await page.isVisible(".case-intro:has-text('62 ans')"), "l'énoncé du dossier reste affiché");
+    await page.click(".opt >> text=Antérieur");
+    await page.click("button:has-text('Valider')");
+    await page.click("text=Question suivante");
+    await page.click(".opt >> text=Aspirine");
+    await page.click(".opt >> text=Coronarographie en urgence");
+    await page.click("button:has-text('Valider')");
+    await page.click("text=Terminer");
+    await page.waitForSelector("text=Dossier progressif terminé");
+    check(backend.db.attempts.filter((a) => dpQs.some((q) => q.id === a.question_id)).length === 3, "les 3 réponses du dossier sont enregistrées");
+    await page.click("button:has-text('Terminer')");
+    await page.waitForSelector(".case-tile:has-text('Dernier score : 2 / 3')");
+    check(true, "le dossier affiche le dernier score");
+
     // Rédacteur : gère le contenu, pas les comptes
     await page.click("text=Déconnexion");
     await page.fill("input[autocomplete=username]", "karim");
@@ -404,7 +445,7 @@ function check(cond, msg) {
     check(res === 403, "la fonction des comptes refuse un rédacteur");
 
     // Largeur : pas de défilement horizontal sur mobile
-    for (const p of ["/", "/libre", "/colle", "/ancrage", "/fiches", "/progression", "/boutique", "/classement"]) {
+    for (const p of ["/", "/libre", "/colle", "/ancrage", "/fiches", "/progression", "/boutique", "/classement", "/dossiers"]) {
       await page.goto(BASE + p);
       await page.waitForTimeout(400);
       const w = await page.evaluate(() => document.documentElement.scrollWidth);

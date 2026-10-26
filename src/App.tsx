@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { AdminLayout } from "./admin/AdminLayout";
 import { BanksAdmin } from "./admin/BanksAdmin";
+import { CasesAdmin } from "./admin/CasesAdmin";
 import { ImportAdmin } from "./admin/ImportAdmin";
 import { QuestionEditor } from "./admin/QuestionEditor";
 import { PromosAdmin } from "./admin/PromosAdmin";
@@ -13,6 +14,7 @@ import { Layout } from "./components/Layout";
 import { Spinner } from "./components/ui";
 import { isConfigured } from "./lib/supabase";
 import { AncragePage } from "./pages/AncragePage";
+import { CasesPage } from "./pages/CasesPage";
 import { HomePage } from "./pages/HomePage";
 import { LeaderboardPage } from "./pages/LeaderboardPage";
 import { ProgressPage } from "./pages/ProgressPage";
@@ -68,6 +70,7 @@ export function App() {
               <Route path="libre" element={<StudyPage key="libre" mode="libre" />} />
               <Route path="colle" element={<StudyPage key="colle" mode="colle" />} />
               <Route path="ancrage" element={<AncragePage />} />
+              <Route path="dossiers" element={<CasesPage />} />
               <Route path="fiches" element={<SheetsPage />} />
               <Route path="fiches/:id" element={<SheetView />} />
               <Route path="mot-de-passe" element={<PasswordPage />} />
@@ -76,6 +79,7 @@ export function App() {
                   <Route index element={<QuestionsAdmin />} />
                   <Route path="qcm/:id" element={<QuestionEditor />} />
                   <Route path="import" element={<ImportAdmin />} />
+                  <Route path="dossiers" element={<CasesAdmin />} />
                   <Route path="tags" element={<TagsAdmin />} />
                   <Route path="banques" element={<BanksAdmin />} />
                   <Route path="fiches" element={<SheetsAdmin />} />

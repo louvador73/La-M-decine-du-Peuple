@@ -1,7 +1,7 @@
 // Lecture et écriture du contenu : QCM, tags, banques.
 import { must, supabase } from "../lib/supabase";
 import type { TagRef } from "../lib/importFormat";
-import type { Bank, Question, QuestionOption, QuestionType, Tag } from "../types";
+import type { Bank, CaseFile, Question, QuestionOption, QuestionType, Tag } from "../types";
 
 const CHUNK = 100;
 
@@ -156,6 +156,27 @@ export async function deleteBank(id: string) {
 export async function ensureBank(name: string, banks: Bank[]): Promise<Bank> {
   const found = banks.find((b) => b.name.toLowerCase() === name.toLowerCase());
   return found ?? saveBank(null, { name, description: null });
+}
+
+// ---------- Dossiers progressifs ----------
+
+export async function listCases(): Promise<CaseFile[]> {
+  return must(await supabase.from("case_files").select("id, bank_id, title, intro, image_url, source")
+    .order("created_at")) as CaseFile[];
+}
+
+export async function saveCase(id: string, c: Pick<CaseFile, "title" | "intro">) {
+  must(await supabase.from("case_files").update(c).eq("id", id));
+}
+
+// Supprime aussi les questions du dossier.
+export async function deleteCase(id: string) {
+  must(await supabase.from("case_files").delete().eq("id", id));
+}
+
+// Questions d'un dossier, dans l'ordre où elles se débloquent.
+export function caseQuestions(questions: Question[], caseId: string): Question[] {
+  return questions.filter((q) => q.case_id === caseId).sort((a, b) => (a.case_step ?? 0) - (b.case_step ?? 0));
 }
 
 // ---------- Images ----------

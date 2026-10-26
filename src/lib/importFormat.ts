@@ -16,11 +16,21 @@ export interface QuestionDraft {
   image: string | null; // URL, ou nom d'un fichier image joint à l'import
   tags: TagRef[];
   position: number;
+  /** Dossier progressif : indice dans ParsedImport.cases et rang de la question dans le dossier. */
+  caseIndex?: number;
+  step?: number;
+}
+
+export interface CaseDraft {
+  title: string;
+  intro: string;
+  image: string | null;
 }
 
 export interface ParsedImport {
   bank: string | null;
   questions: QuestionDraft[];
+  cases: CaseDraft[];
   errors: string[];
 }
 
@@ -98,13 +108,14 @@ export function parseImport(input: string): ParsedImport {
   try {
     data = JSON.parse(input.trim().replace(/^```(?:json)?\s*|\s*```$/g, ""));
   } catch (e) {
-    return { bank: null, questions: [], errors: [`JSON invalide : ${(e as Error).message}`] };
+    return { bank: null, questions: [], cases: [], errors: [`JSON invalide : ${(e as Error).message}`] };
   }
 
   const root = (Array.isArray(data) ? { qcm: data } : data) as Record<string, unknown>;
-  const list = pick(root, "qcm", "questions");
-  if (!Array.isArray(list)) {
-    return { bank: null, questions: [], errors: ["Le fichier doit contenir une liste « qcm »."] };
+  const list = pick(root, "qcm", "questions") ?? [];
+  const caseList = pick(root, "dossiers", "cases") ?? [];
+  if (!Array.isArray(list) || !Array.isArray(caseList) || (!list.length && !caseList.length)) {
+    return { bank: null, questions: [], cases: [], errors: ["Le fichier doit contenir une liste « qcm » ou « dossiers »."] };
   }
 
   const bank = str(pick(root, "banque", "bank")) || null;
@@ -113,51 +124,76 @@ export function parseImport(input: string): ParsedImport {
 
   const questions: QuestionDraft[] = [];
   list.forEach((item, i) => {
-    const n = i + 1;
-    if (!item || typeof item !== "object") {
-      errors.push(`QCM ${n} : format invalide`);
-      return;
-    }
-    const o = item as Record<string, unknown>;
-    const stem = str(pick(o, "enonce", "énoncé", "question", "stem"));
-    const accepted = (pick(o, "reponses_acceptees", "accepted_answers") as unknown[] | undefined ?? [])
-      .map(str).filter(Boolean);
-    const type = parseType(o.type, accepted.length > 0);
-    const answers = toLetters(pick(o, "reponses", "réponses", "answer", "answers"));
-    const why = (pick(o, "explications", "why") ?? {}) as Record<string, unknown>;
-    const options = type === "qroc" ? [] : parseOptions(pick(o, "propositions", "options"), answers, why);
-    const label = `QCM ${n}${stem ? ` (« ${stem.slice(0, 40)}${stem.length > 40 ? "…" : ""} »)` : ""}`;
-
-    if (!stem) { errors.push(`${label} : énoncé manquant`); return; }
-    if (!type) { errors.push(`${label} : type inconnu « ${str(o.type)} » (unique, multiple ou qroc)`); return; }
-    if (type === "qroc" && !accepted.length) { errors.push(`${label} : aucune réponse acceptée pour la QROC`); return; }
-    if (type !== "qroc") {
-      const nCorrect = options.filter((x) => x.correct).length;
-      if (options.length < 2) { errors.push(`${label} : il faut au moins 2 propositions`); return; }
-      if (options.some((x) => !x.text)) { errors.push(`${label} : une proposition est vide`); return; }
-      if (type === "single" && nCorrect !== 1) { errors.push(`${label} : un QCM à réponse unique doit avoir exactement 1 bonne réponse`); return; }
-      if (type === "multiple" && nCorrect < 1) { errors.push(`${label} : aucune bonne réponse indiquée`); return; }
-    }
-
-    const ownTags = (Array.isArray(o.tags) ? o.tags : []).map((t) => parseTag(str(t))).filter(Boolean) as TagRef[];
-    const tags = [...commonTags, ...ownTags].filter(
-      (t, idx, all) => all.findIndex((x) => x.category === t.category && x.name === t.name) === idx,
-    );
-
-    questions.push({
-      type,
-      stem,
-      options,
-      accepted_answers: accepted,
-      explanation: str(pick(o, "explication", "explanation")) || null,
-      source: str(o.source) || defaultSource,
-      image: str(o.image) || null,
-      tags,
-      position: Number(pick(o, "numero", "numéro", "num")) || n,
-    });
+    const d = parseQuestion(item, `QCM ${i + 1}`, i + 1, commonTags, defaultSource, errors);
+    if (d) questions.push(d);
   });
 
-  return { bank, questions, errors };
+  // Dossiers progressifs : un énoncé commun puis des questions liées, dans l'ordre.
+  const cases: CaseDraft[] = [];
+  caseList.forEach((item, ci) => {
+    const o = (item ?? {}) as Record<string, unknown>;
+    const title = str(pick(o, "titre", "title")) || `Dossier ${ci + 1}`;
+    const intro = str(pick(o, "enonce", "énoncé", "intro", "vignette"));
+    const items = pick(o, "questions", "qcm");
+    if (!intro) { errors.push(`${title} : énoncé du dossier manquant`); return; }
+    if (!Array.isArray(items) || items.length < 2) { errors.push(`${title} : il faut au moins 2 questions`); return; }
+    const caseTags = (Array.isArray(o.tags) ? o.tags : []).map((t) => parseTag(str(t))).filter(Boolean) as TagRef[];
+    const drafts = items.map((q, qi) =>
+      parseQuestion(q, `${title}, question ${qi + 1}`, qi + 1, [...commonTags, ...caseTags], str(o.source) || defaultSource, errors));
+    // Un dossier incomplet n'aurait plus de sens : on l'écarte entièrement.
+    if (drafts.some((d) => !d)) return;
+    const caseIndex = cases.length;
+    cases.push({ title, intro, image: str(o.image) || null });
+    drafts.forEach((d, qi) => questions.push({ ...d!, caseIndex, step: qi + 1 }));
+  });
+
+  return { bank, questions, cases, errors };
+}
+
+function parseQuestion(
+  item: unknown, name: string, n: number, commonTags: TagRef[], defaultSource: string | null, errors: string[],
+): QuestionDraft | null {
+  if (!item || typeof item !== "object") {
+    errors.push(`${name} : format invalide`);
+    return null;
+  }
+  const o = item as Record<string, unknown>;
+  const stem = str(pick(o, "enonce", "énoncé", "question", "stem"));
+  const accepted = (pick(o, "reponses_acceptees", "accepted_answers") as unknown[] | undefined ?? [])
+    .map(str).filter(Boolean);
+  const type = parseType(o.type, accepted.length > 0);
+  const answers = toLetters(pick(o, "reponses", "réponses", "answer", "answers"));
+  const why = (pick(o, "explications", "why") ?? {}) as Record<string, unknown>;
+  const options = type === "qroc" ? [] : parseOptions(pick(o, "propositions", "options"), answers, why);
+  const label = `${name}${stem ? ` (« ${stem.slice(0, 40)}${stem.length > 40 ? "…" : ""} »)` : ""}`;
+
+  if (!stem) { errors.push(`${label} : énoncé manquant`); return null; }
+  if (!type) { errors.push(`${label} : type inconnu « ${str(o.type)} » (unique, multiple ou qroc)`); return null; }
+  if (type === "qroc" && !accepted.length) { errors.push(`${label} : aucune réponse acceptée pour la QROC`); return null; }
+  if (type !== "qroc") {
+    const nCorrect = options.filter((x) => x.correct).length;
+    if (options.length < 2) { errors.push(`${label} : il faut au moins 2 propositions`); return null; }
+    if (options.some((x) => !x.text)) { errors.push(`${label} : une proposition est vide`); return null; }
+    if (type === "single" && nCorrect !== 1) { errors.push(`${label} : un QCM à réponse unique doit avoir exactement 1 bonne réponse`); return null; }
+    if (type === "multiple" && nCorrect < 1) { errors.push(`${label} : aucune bonne réponse indiquée`); return null; }
+  }
+
+  const ownTags = (Array.isArray(o.tags) ? o.tags : []).map((t) => parseTag(str(t))).filter(Boolean) as TagRef[];
+  const tags = [...commonTags, ...ownTags].filter(
+    (t, idx, all) => all.findIndex((x) => x.category === t.category && x.name === t.name) === idx,
+  );
+
+  return {
+    type,
+    stem,
+    options,
+    accepted_answers: accepted,
+    explanation: str(pick(o, "explication", "explanation")) || null,
+    source: str(o.source) || defaultSource,
+    image: str(o.image) || null,
+    tags,
+    position: Number(pick(o, "numero", "numéro", "num")) || n,
+  };
 }
 
 // Consigne à donner à Claude pour qu'il produise des QCM dans ce format.
@@ -185,6 +221,17 @@ export const CLAUDE_PROMPT = `Transforme le document ci-joint (annale ou cours d
       "reponses_acceptees": ["furosémide", "Lasilix"],
       "explication": "…"
     }
+  ],
+  "dossiers": [
+    {
+      "titre": "Douleur thoracique aux urgences",
+      "enonce": "M. D., 62 ans, fumeur, consulte pour une douleur thoracique constrictive depuis 40 minutes…",
+      "tags": ["Item 334"],
+      "questions": [
+        { "type": "multiple", "enonce": "Quels examens demandez-vous en urgence ?", "propositions": { "A": "…", "B": "…", "C": "…", "D": "…", "E": "…" }, "reponses": ["A", "B"] },
+        { "type": "unique", "enonce": "L'ECG montre un sus-décalage du segment ST en DII, DIII, aVF. Quel est votre diagnostic ?", "propositions": { "A": "…", "B": "…", "C": "…", "D": "…", "E": "…" }, "reponses": ["C"] }
+      ]
+    }
   ]
 }
 
@@ -193,4 +240,5 @@ Règles :
 - 5 propositions A à E pour les QCM. Une explication courte pour chaque proposition.
 - Pour une annale, garde exactement les réponses du corrigé. N'invente pas de corrigé s'il manque : ignore la question.
 - "tags" : les items (« Item 232 ») et la matière (« Matière: Cardiologie »).
-- "image" : uniquement si la question s'appuie sur une image ; indique le nom du fichier image que je joindrai.`;
+- "image" : uniquement si la question s'appuie sur une image ; indique le nom du fichier image que je joindrai.
+- "dossiers" : pour un dossier progressif (cas clinique avec questions liées). "enonce" est le cas clinique de départ ; les questions sont dans l'ordre où elles se débloquent, et chacune peut apporter de nouvelles informations dans son énoncé (« Le bilan revient… »). Mets "qcm": [] s'il n'y a que des dossiers.`;

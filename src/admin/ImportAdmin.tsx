@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ensureBank, ensureTags, uploadImage } from "../api/content";
 import { QuestionView } from "../components/QuestionView";
 import { ErrorBox, Spinner } from "../components/ui";
-import { CLAUDE_PROMPT, parseImport, parseTag, tagLabel, type QuestionDraft } from "../lib/importFormat";
+import { CLAUDE_PROMPT, parseImport, parseTag, tagLabel, type CaseDraft, type QuestionDraft } from "../lib/importFormat";
 import { plural } from "../lib/format";
 import { must, supabase } from "../lib/supabase";
 import { useLibrary } from "../lib/useLibrary";
@@ -26,7 +26,7 @@ export function ImportAdmin() {
   const parsed = useMemo(() => (text.trim() ? parseImport(text) : null), [text]);
   const imageByName = useMemo(() => new Map(images.map((f) => [baseName(f.name), f])), [images]);
   const bank = bankName.trim() || parsed?.bank || "";
-  const missingImages = (parsed?.questions ?? [])
+  const missingImages = [...(parsed?.questions ?? []), ...(parsed?.cases ?? [])]
     .filter((q) => q.image && !/^https?:\/\//.test(q.image) && !imageByName.has(baseName(q.image)))
     .map((q) => q.image!);
 
@@ -37,7 +37,7 @@ export function ImportAdmin() {
     if (f) setText(await f.text());
   }
 
-  async function run(drafts: QuestionDraft[]) {
+  async function run(drafts: QuestionDraft[], cases: CaseDraft[]) {
     setFailure(null);
     setDone(null);
     try {
@@ -49,12 +49,24 @@ export function ImportAdmin() {
       const tagId = new Map(allRefs.map((r, i) => [tagLabel(r).toLowerCase(), tags[i].id]));
 
       const urls = new Map<string, string>();
-      const needed = [...new Set(drafts.map((d) => d.image).filter((x): x is string => !!x && !/^https?:\/\//.test(x)))];
+      const needed = [...new Set([...drafts, ...cases].map((d) => d.image).filter((x): x is string => !!x && !/^https?:\/\//.test(x)))];
       for (let i = 0; i < needed.length; i++) {
         const f = imageByName.get(baseName(needed[i]));
         if (!f) continue;
         setStatus(`Envoi des images (${i + 1}/${needed.length})…`);
         urls.set(needed[i], await uploadImage(f));
+      }
+
+      const imageUrl = (img: string | null) => (img ? (/^https?:\/\//.test(img) ? img : urls.get(img) ?? null) : null);
+
+      // Les dossiers d'abord, pour y rattacher leurs questions.
+      const caseIds: string[] = [];
+      if (cases.length) {
+        setStatus(`Création des dossiers progressifs (${cases.length})…`);
+        const rows = must(await supabase.from("case_files").insert(cases.map((c) => ({
+          bank_id: b?.id ?? null, title: c.title, intro: c.intro, image_url: imageUrl(c.image), source: bank || null,
+        }))).select("id")) as { id: string }[];
+        caseIds.push(...rows.map((r) => r.id));
       }
 
       for (let i = 0; i < drafts.length; i += 50) {
@@ -64,12 +76,14 @@ export function ImportAdmin() {
           bank_id: b?.id ?? null,
           type: d.type,
           stem: d.stem,
-          image_url: d.image ? (/^https?:\/\//.test(d.image) ? d.image : urls.get(d.image) ?? null) : null,
+          image_url: imageUrl(d.image),
           options: d.options,
           accepted_answers: d.accepted_answers,
           explanation: d.explanation,
           source: d.source,
           position: d.position,
+          case_id: d.caseIndex !== undefined ? caseIds[d.caseIndex] : null,
+          case_step: d.step ?? null,
         }))).select("id")) as { id: string }[];
         const links = rows.flatMap((r, j) => {
           const ids = new Set([...batch[j].tags, ...extra].map((t) => tagId.get(tagLabel(t).toLowerCase())!));
@@ -77,7 +91,9 @@ export function ImportAdmin() {
         });
         if (links.length) must(await supabase.from("question_tags").insert(links));
       }
-      setDone(`${plural(drafts.length, "QCM")} importé${drafts.length > 1 ? "s" : ""}${b ? ` dans « ${b.name} »` : ""}.`);
+      setDone(`${plural(drafts.length, "QCM")} importé${drafts.length > 1 ? "s" : ""}`
+        + `${cases.length ? `, dont ${cases.length > 1 ? `${cases.length} dossiers progressifs` : "1 dossier progressif"}` : ""}`
+        + `${b ? ` dans « ${b.name} »` : ""}.`);
       setText("");
       setImages([]);
       reload();
@@ -145,6 +161,12 @@ export function ImportAdmin() {
           <p><strong>{plural(parsed.questions.length, "QCM")} prêt{parsed.questions.length > 1 ? "s" : ""}</strong>
             {bank && <> dans la banque <strong>{bank}</strong>{lib.banks.some((b) => b.name.toLowerCase() === bank.toLowerCase()) ? "" : " (nouvelle)"}</>}
           </p>
+          {parsed.cases.length > 0 && (
+            <p className="muted small">
+              Dont {parsed.cases.length > 1 ? `${parsed.cases.length} dossiers progressifs` : "1 dossier progressif"} :{" "}
+              {parsed.cases.map((c, ci) => `${c.title} (${parsed.questions.filter((d) => d.caseIndex === ci).length} questions)`).join(", ")}.
+            </p>
+          )}
           {parsed.errors.map((e) => <div key={e} className="alert bad">{e}</div>)}
           {missingImages.length > 0 && (
             <div className="alert">Images manquantes : {missingImages.join(", ")}. Joins-les, sinon ces QCM seront importés sans image.</div>
@@ -152,8 +174,10 @@ export function ImportAdmin() {
           {parsed.questions.map((d, i) => (
             <div key={i} className="res">
               <button type="button" className="res-head" onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i}>
-                <span className="muted small">{d.position}</span>
-                <span className="res-title">{d.stem}</span>
+                <span className="muted small">{d.caseIndex !== undefined ? `DP ${d.caseIndex + 1}.${d.step}` : d.position}</span>
+                <span className="res-title">
+                  {d.caseIndex !== undefined && <strong>{parsed.cases[d.caseIndex].title} · </strong>}{d.stem}
+                </span>
                 <span className="muted small">{d.tags.map(tagLabel).join(", ")}</span>
               </button>
               {open === i && (
@@ -167,7 +191,7 @@ export function ImportAdmin() {
           <div className="actions">
             {status && <span className="muted">{status}</span>}
             <button type="button" className="btn primary" disabled={!parsed.questions.length || !!status}
-              onClick={() => run(parsed.questions)}>
+              onClick={() => run(parsed.questions, parsed.cases)}>
               Importer {plural(parsed.questions.length, "QCM")}
             </button>
           </div>

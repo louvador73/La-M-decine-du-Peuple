@@ -18,6 +18,8 @@ export interface Question {
   explanation: string | null;
   source: string | null;
   position: number | null;
+  case_id?: string | null;
+  case_step?: number | null;
   tag_ids: string[];
   created_at?: string;
   updated_at?: string;
@@ -154,4 +156,14 @@ export interface LeaderboardRow {
   frame: string | null;
   title: string | null;
   color: string | null;
+}
+
+// Dossier progressif : énoncé clinique commun à une suite de QCM liés.
+export interface CaseFile {
+  id: string;
+  bank_id: string | null;
+  title: string;
+  intro: string;
+  image_url: string | null;
+  source: string | null;
 }

@@ -49,7 +49,7 @@ export function AncragePage() {
 
   if (running) {
     return (
-      <StudySession key={running.map((q) => q.id).join()} mode="ancrage" questions={running} tags={lib.tagById}
+      <StudySession key={running.map((q) => q.id).join()} mode="ancrage" questions={running} tags={lib.tagById} caseById={lib.caseById}
         onExit={() => { setRunning(null); reload(); }} />
     );
   }

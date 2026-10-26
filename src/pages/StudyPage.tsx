@@ -37,9 +37,12 @@ export function StudyPage({ mode }: { mode: "libre" | "colle" }) {
   const [cfg, setCfg] = useState<Config>(DEFAULTS[mode]);
   const [running, setRunning] = useState<Question[] | null>(null);
 
+  // Les questions des dossiers progressifs se font en bloc, dans l'onglet Dossiers.
+  const single = useMemo(() => lib?.questions.filter((q) => !q.case_id) ?? [], [lib]);
+
   const pool = useMemo(() => {
     if (!lib || !progress) return [];
-    return lib.questions.filter((q) => {
+    return single.filter((q) => {
       if (cfg.bankId !== "all" && q.bank_id !== cfg.bankId) return false;
       if (cfg.tagIds.length && !q.tag_ids.some((t) => cfg.tagIds.includes(t))) return false;
       if (cfg.type !== "all" && q.type !== cfg.type) return false;
@@ -48,24 +51,24 @@ export function StudyPage({ mode }: { mode: "libre" | "colle" }) {
       if (cfg.seen === "failed" && (!last || last.score === 1)) return false;
       return true;
     });
-  }, [lib, progress, cfg]);
+  }, [lib, single, progress, cfg]);
 
   // Nombre de QCM par banque, pour les dossiers de banques.
   const bankCounts = useMemo(() => {
     const m = new Map<string, number>();
-    lib?.questions.forEach((q) => { if (q.bank_id) m.set(q.bank_id, (m.get(q.bank_id) ?? 0) + 1); });
+    single.forEach((q) => { if (q.bank_id) m.set(q.bank_id, (m.get(q.bank_id) ?? 0) + 1); });
     return m;
-  }, [lib]);
+  }, [single]);
 
   // Nombre de QCM disponibles par tag avec les autres filtres.
   const tagCounts = useMemo(() => {
     const m = new Map<string, number>();
-    lib?.questions.forEach((q) => {
+    single.forEach((q) => {
       if (cfg.bankId !== "all" && q.bank_id !== cfg.bankId) return;
       q.tag_ids.forEach((t) => m.set(t, (m.get(t) ?? 0) + 1));
     });
     return m;
-  }, [lib, cfg.bankId]);
+  }, [single, cfg.bankId]);
 
   if (e1 || e2) return <ErrorBox message={(e1 || e2)!} />;
   if (!lib || !progress) return <Spinner />;
@@ -96,7 +99,7 @@ export function StudyPage({ mode }: { mode: "libre" | "colle" }) {
       <section className="card">
         <h3><span className="step">1</span> Banque</h3>
         <div className="folders">
-          {[["all", "Toutes les banques", lib.questions.length] as const,
+          {[["all", "Toutes les banques", single.length] as const,
             ...lib.banks.map((b) => [b.id, b.name, bankCounts.get(b.id) ?? 0] as const)].map(([id, name, n]) => (
             <button type="button" key={id} className={"folder bank-tile" + (cfg.bankId === id ? " on" : "")}
               aria-pressed={cfg.bankId === id} onClick={() => set({ bankId: id })}>

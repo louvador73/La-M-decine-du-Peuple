@@ -5,13 +5,18 @@ import { Spinner } from "../components/ui";
 import { clock, fmtScore, plural, whenLabel } from "../lib/format";
 import { emptyAnswer, isAnswered, overrideCorrect, scoreAnswer, type Adjust, type AnswerValue, type Result } from "../lib/scoring";
 import type { Schedule } from "../lib/srs";
-import type { Question, StudyMode, Tag } from "../types";
+import type { CaseFile, Question, StudyMode, Tag } from "../types";
 
 interface Props {
   mode: StudyMode;
   questions: Question[];
   tags: Map<string, Tag>;
   timed?: boolean;
+  /** Dossier progressif : questions dans l'ordre, chacune débloquée par la validation de la précédente. */
+  sequential?: boolean;
+  /** Énoncés des dossiers, affichés au-dessus de leurs questions (aussi en ancrage). */
+  caseById?: Map<string, CaseFile>;
+  label?: string;
   onExit: () => void;
 }
 
@@ -28,7 +33,7 @@ const MODE_LABEL: Record<StudyMode, string> = { libre: "Mode libre", colle: "Col
 // Moteur commun aux trois modes :
 // - libre et ancrage : correction après chaque question, enregistrée en passant à la suivante ;
 // - colle : aucune correction avant la fin, tout est enregistré en terminant.
-export function StudySession({ mode, questions, tags, timed, onExit }: Props) {
+export function StudySession({ mode, questions, tags, timed, sequential, caseById, label, onExit }: Props) {
   const [schedules, setSchedules] = useState<Map<string, Schedule> | null>(null);
   const [slots, setSlots] = useState<Slot[]>(() =>
     questions.map(() => ({ answer: emptyAnswer(), result: null, adjust: null, committed: false, saved: null })));
@@ -69,7 +74,12 @@ export function StudySession({ mode, questions, tags, timed, onExit }: Props) {
     patch(i, { committed: true, saved });
   }
 
+  // En dossier progressif, on ne peut pas aller au-delà de la première question non validée.
+  const unlocked = sequential ? Math.max(0, slots.findIndex((s) => !s.result)) : questions.length;
+  const allDone = slots.every((s) => s.result);
+
   async function go(to: number) {
+    if (sequential && to > unlocked && !allDone) return;
     setError(null);
     try {
       if (!isColle) await commit(idx);
@@ -120,7 +130,7 @@ export function StudySession({ mode, questions, tags, timed, onExit }: Props) {
   if (!schedules) return error ? <div className="alert bad">{error}</div> : <Spinner />;
 
   if (finished) {
-    return <Summary mode={mode} questions={questions} slots={slots} tags={tags} duration={duration} onExit={onExit} />;
+    return <Summary mode={mode} label={label} questions={questions} slots={slots} tags={tags} duration={duration} onExit={onExit} />;
   }
 
   const corrected = !isColle && slot.result !== null;
@@ -129,17 +139,22 @@ export function StudySession({ mode, questions, tags, timed, onExit }: Props) {
   return (
     <div className="session" ref={topRef}>
       <div className="session-head">
-        <span className="badge">{MODE_LABEL[mode]}</span>
+        <span className="badge">{label ?? MODE_LABEL[mode]}</span>
         <span className="muted">{idx + 1} / {questions.length}</span>
         {timed && <span className="timer">{clock(now - startedAt)}</span>}
         <button type="button" className="link push" onClick={() => {
-          if (!isColle || confirm("Quitter la colle ? Tes réponses ne seront pas enregistrées.")) {
+          const leave = isColle ? confirm("Quitter la colle ? Tes réponses ne seront pas enregistrées.")
+            : sequential && !allDone ? confirm("Un dossier se fait d'une traite. Quitter quand même ? Tes réponses déjà validées sont gardées.")
+            : true;
+          if (leave) {
             if (!isColle) commit(idx).catch(() => undefined);
             onExit();
           }
         }}>Quitter</button>
       </div>
       <div className="progress"><span style={{ width: `${(100 * idx) / questions.length}%` }} /></div>
+
+      {q.case_id && caseById?.get(q.case_id) && <CaseIntro file={caseById.get(q.case_id)!} step={q.case_step} />}
 
       <div className="card">
         <QuestionView
@@ -194,9 +209,11 @@ export function StudySession({ mode, questions, tags, timed, onExit }: Props) {
           const s = slots[i];
           const state = !isColle && s.result ? (s.result.correct ? "g" : s.result.score > 0 ? "o" : "r")
             : isAnswered(qq, s.answer) ? "a" : "";
+          const locked = sequential && i > unlocked;
           return (
-            <button type="button" key={qq.id} className={`strip-n ${state}${i === idx ? " cur" : ""}`} onClick={() => go(i)}>
-              {i + 1}
+            <button type="button" key={qq.id} className={`strip-n ${state}${i === idx ? " cur" : ""}${locked ? " locked" : ""}`}
+              onClick={() => go(i)} disabled={locked} title={locked ? "Valide la question précédente pour débloquer" : undefined}>
+              {locked ? "🔒" : i + 1}
             </button>
           );
         })}
@@ -248,8 +265,32 @@ function Feedback({ question, result, adjust, committed, preview, current, onAdj
   );
 }
 
-function Summary({ mode, questions, slots, tags, duration, onExit }: {
+// Énoncé commun du dossier progressif, rappelé au-dessus de chaque question.
+function CaseIntro({ file, step }: { file: CaseFile; step?: number | null }) {
+  const [zoom, setZoom] = useState(false);
+  return (
+    <section className="card case-intro">
+      <div className="eyebrow">Dossier progressif{step ? ` · question ${step}` : ""}</div>
+      <h3 className="case-title">{file.title}</h3>
+      <p className="case-text">{file.intro}</p>
+      {file.image_url && (
+        <button type="button" className="q-img" onClick={() => setZoom(true)}>
+          <img src={file.image_url} alt="Image du dossier" />
+          <span className="zoom-hint">Agrandir</span>
+        </button>
+      )}
+      {zoom && file.image_url && (
+        <div className="lightbox" onClick={() => setZoom(false)} role="dialog" aria-label="Image agrandie">
+          <img src={file.image_url} alt="" />
+        </div>
+      )}
+    </section>
+  );
+}
+
+function Summary({ mode, label, questions, slots, tags, duration, onExit }: {
   mode: StudyMode;
+  label?: string;
   questions: Question[];
   slots: Slot[];
   tags: Map<string, Tag>;
@@ -266,7 +307,7 @@ function Summary({ mode, questions, slots, tags, duration, onExit }: {
     <div className="session">
       <section className="card hero">
         <div>
-          <div className="eyebrow">{MODE_LABEL[mode]} terminée</div>
+          <div className="eyebrow">{label ?? MODE_LABEL[mode]} terminé{label ? "" : "e"}</div>
           <div className="big">{fmtScore(total)} / {done.length}</div>
           <div className="muted">
             {perfect} sans faute · {plural(toAncrage, "QCM")} {mode === "ancrage" ? "encore en ancrage" : "envoyé" + (toAncrage > 1 ? "s" : "") + " en ancrage"}

@@ -573,7 +573,8 @@ button.folder { font: inherit; text-align: left; cursor: pointer; position: rela
 .hall { margin-top: 16px; }
 
 /* S'entraîner : choix du mode (libre, colle, ancrage) */
-.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+.modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+@media (max-width: 520px) { .modes { grid-template-columns: repeat(2, 1fr); } }
 .mode-tab {
   display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px;
   border: 1px solid var(--line); background: var(--surface); color: var(--text); text-decoration: none;
@@ -592,3 +593,25 @@ button.folder { font: inherit; text-align: left; cursor: pointer; position: rela
 .emblem-corner { width: calc(var(--badge-size) * .7); height: calc(var(--badge-size) * .7); right: -24%; bottom: -18%; transform: rotate(10deg); }
 .emblem-top { width: calc(var(--badge-size) * .9); height: calc(var(--badge-size) * .9); left: 50%; top: -52%; transform: translateX(-50%) rotate(-10deg); }
 .badge-wrap:has(.emblem-top) { margin-top: calc(var(--badge-size) * .35); }
+
+/* Dossiers progressifs */
+.case-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.case-tile {
+  display: flex; flex-direction: column; gap: 6px; padding: 16px; text-align: left; font: inherit; cursor: pointer;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text);
+  transition: border-color .15s, transform .15s;
+}
+.case-tile:hover { border-color: var(--accent); transform: translateY(-2px); }
+.case-name { font-weight: 700; font-size: 17px; }
+.case-status { font-size: 13px; color: var(--muted); }
+.case-go { align-self: flex-start; margin-top: 4px; }
+.case-steps { display: flex; gap: 4px; }
+.step-dot { width: 18px; height: 6px; border-radius: 99px; background: var(--line); }
+.step-dot.g { background: var(--ok); }
+.step-dot.o { background: var(--warn); }
+.step-dot.r { background: var(--bad); }
+.case-intro { border-left: 4px solid var(--accent); }
+.case-title { margin: 2px 0 6px; font-size: 18px; color: var(--text); text-transform: none; letter-spacing: normal; }
+.case-text { margin: 0; white-space: pre-wrap; line-height: 1.55; }
+.strip-n.locked { opacity: .55; cursor: not-allowed; }
+.case-edit { display: block; }

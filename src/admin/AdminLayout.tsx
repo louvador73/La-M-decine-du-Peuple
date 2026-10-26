@@ -4,6 +4,7 @@ import { useAuth } from "../auth/AuthProvider";
 const TABS: [string, string][] = [
   ["/admin", "QCM"],
   ["/admin/import", "Importer"],
+  ["/admin/dossiers", "Dossiers"],
   ["/admin/tags", "Tags"],
   ["/admin/banques", "Banques"],
   ["/admin/fiches", "Fiches"],
