@@ -49,3 +49,12 @@ export function streakFor(attempts: Pick<Attempt, "created_at">[], now = Date.no
   }
   return n;
 }
+
+// Saisons du classement : une par mois, la saison 1 étant novembre 2026. Avant, c'est l'échauffement (saison 0).
+const SEASON_ONE = { year: 2026, month: 10 };
+
+export function seasonOf(date: Date): number {
+  return Math.max(0, (date.getFullYear() - SEASON_ONE.year) * 12 + date.getMonth() - SEASON_ONE.month + 1);
+}
+
+export const SEASON_ONE_START = new Date(SEASON_ONE.year, SEASON_ONE.month, 1);

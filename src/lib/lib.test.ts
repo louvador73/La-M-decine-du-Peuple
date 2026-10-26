@@ -4,7 +4,7 @@ import type { Question } from "../types";
 import { parseImport, parseTag } from "./importFormat";
 import { gradeFor, normalize, scoreAnswer } from "./scoring";
 import { DAY, isDue, review, startOfDay, type Grade, type Schedule } from "./srs";
-import { levelFor, rankFor, streakFor, xpFor } from "./game";
+import { levelFor, rankFor, seasonOf, streakFor, xpFor } from "./game";
 
 const T0 = new Date(2026, 9, 25, 10).getTime();
 
@@ -173,5 +173,14 @@ describe("dossiers progressifs à l'import", () => {
     expect(r.cases).toEqual([]);
     expect(r.questions).toEqual([]);
     expect(r.errors[0]).toContain("Cas, question 2");
+  });
+});
+
+describe("saisons du classement", () => {
+  it("octobre 2026 est l'échauffement, novembre la saison 1", () => {
+    expect(seasonOf(new Date(2026, 9, 26))).toBe(0);
+    expect(seasonOf(new Date(2026, 10, 1))).toBe(1);
+    expect(seasonOf(new Date(2026, 11, 15))).toBe(2);
+    expect(seasonOf(new Date(2027, 0, 3))).toBe(3);
   });
 });

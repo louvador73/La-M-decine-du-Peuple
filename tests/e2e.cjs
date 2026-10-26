@@ -298,7 +298,13 @@ function check(cond, msg) {
     await page.waitForSelector(".board-row.me:has-text('Amine')");
     check(await page.isVisible(".board-row:has-text('Lounis')"), "Amine voit Lounis dans le classement de sa promo");
     check(await page.isVisible(".prize-banner:has-text('Collège')"), "les lots du mois sont affichés");
-    check(await page.isVisible(".podium .medal-or .podium-prize:has-text('Collège')"), "le 1er du mois voit son lot sur le podium");
+    if (await page.isVisible(".prize-banner.warmup")) {
+      // Avant la saison 1 (novembre 2026) : échauffement, sans lots sur le podium.
+      check(await page.isVisible(".prize-banner:has-text('Saison 1 dans')") && !(await page.isVisible(".podium-prize")),
+        "échauffement avant la saison 1 : compte à rebours, pas de lot sur le podium");
+    } else {
+      check(await page.isVisible(".podium .medal-or .podium-prize:has-text('Collège')"), "le 1er du mois voit son lot sur le podium");
+    }
     check(!(await page.isVisible(".podium:has-text('Amine')")), "un joueur à 0 XP ne monte pas sur le podium");
     await shot("18-classement");
     await page.click(".chip:has-text('Tout le site')");
@@ -478,6 +484,7 @@ function check(cond, msg) {
 
     // Inscription gratuite par le lien d'invitation
     await page.click("text=Déconnexion");
+    await page.waitForSelector("button:has-text('Se connecter')");
     await page.goto(`${BASE}/rejoindre/inconnu`);
     await page.waitForSelector("text=plus valide");
     check(true, "un lien inconnu est refusé");

@@ -633,3 +633,4 @@ button.folder { font: inherit; text-align: left; cursor: pointer; position: rela
 .consent input { margin-top: 3px; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .user-contact { display: block; }
+.prize-banner.warmup { border-style: dashed; }

@@ -25,6 +25,7 @@ Fait :
 - Classement mensuel avec lots (migration `20261025070000_monthly_leaderboard.sql`, appliquée) : remise à zéro le 1er du mois (heure de Paris), table `leaderboard_prizes` (Admin → Promos et lots), gagnants du mois précédent affichés. Anti-triche : un QCM ne compte qu'une fois par jour (meilleure note).
 - Dossiers progressifs (migration `20261026000000_case_files.sql`, appliquée) : table `case_files` (énoncé clinique), `questions.case_id` et `questions.case_step`, vue `questions_with_tags` recréée. Import via le bloc « dossiers » du JSON ; onglet S'entraîner → Dossiers (questions débloquées une à une) ; Admin → Dossiers. Ces questions sont exclues du mode libre et de la colle.
 - Inscription par lien d'invitation (migration `20261026010000_invite_links.sql`, appliquée ; fonction `signup` déployée, `admin-users` redéployée) : page publique `/rejoindre/<code>`, table `invite_links` (Admin → Invitations), `profiles.first_name/last_name/contact_email/invite_code`. Lien « instagram » créé (promo au choix, illimité).
+- Saisons du classement (`seasonOf` dans `src/lib/game.ts`) : octobre 2026 = échauffement sans lots, saison 1 = novembre 2026, puis une saison par mois. Côté affichage uniquement (la base garde le classement mensuel).
 - Site en ligne sur Vercel : https://la-m-decine-du-peuple-kjcr.vercel.app (connexion de Lounis vérifiée côté Supabase). Le réseau de l'environnement cloud bloque ce domaine tant qu'il n'est pas ajouté aux domaines autorisés.
 
 Reste à faire :

@@ -5,18 +5,20 @@ import { useAuth } from "../auth/AuthProvider";
 import { LevelBadge, TitleChip } from "../components/Cosmetics";
 import { Chips, Empty, ErrorBox, Spinner } from "../components/ui";
 import { plural } from "../lib/format";
+import { SEASON_ONE_START, seasonOf } from "../lib/game";
 import { useAsync } from "../lib/useAsync";
 import type { LeaderboardPeriod, LeaderboardRow, LeaderboardScope, ShopItem } from "../types";
 
 const MEDALS = ["", "or", "argent", "bronze"];
 
-// Fin du mois en cours, heure locale du navigateur (le serveur compte en heure de Paris).
+// Fin du mois en cours et saisons, heure locale du navigateur (le serveur compte en heure de Paris).
 function monthInfo(now = new Date()) {
   const end = new Date(now.getFullYear(), now.getMonth() + 1, 1);
   const days = Math.ceil((end.getTime() - now.getTime()) / 86_400_000);
   const month = now.toLocaleDateString("fr-FR", { month: "long" });
-  const last = new Date(now.getFullYear(), now.getMonth() - 1, 1).toLocaleDateString("fr-FR", { month: "long" });
-  return { days, month, last };
+  const lastDate = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+  const last = lastDate.toLocaleDateString("fr-FR", { month: "long" });
+  return { days, month, last, season: seasonOf(now), lastSeason: seasonOf(lastDate) };
 }
 
 export function LeaderboardPage() {
@@ -35,9 +37,11 @@ export function LeaderboardPage() {
   if (setup.error || board.error) return <ErrorBox message={(setup.error || board.error)!} />;
   if (!setup.data) return <Spinner />;
   const { promos, settings, items, prizes } = setup.data;
-  const { days, month, last } = monthInfo();
-  const prizeFor = (rank: number) => (period === "month" ? prizes.find((p) => p.rank === rank)?.label : undefined);
-  const lastWinners = (winners.data ?? []).filter((r) => r.rank <= 3);
+  const { days, month, last, season, lastSeason } = monthInfo();
+  const warmup = season === 0;
+  // Pendant l'échauffement, pas de lots ; et ses « gagnants » ne sont pas affichés le mois suivant.
+  const prizeFor = (rank: number) => (period === "month" && !warmup ? prizes.find((p) => p.rank === rank)?.label : undefined);
+  const lastWinners = lastSeason > 0 ? (winners.data ?? []).filter((r) => r.rank <= 3) : [];
   const myPromo = promos.find((p) => p.id === settings.promo_id);
 
   async function change(fn: () => Promise<void>) {
@@ -75,12 +79,21 @@ export function LeaderboardPage() {
       </section>
 
       {prizes.length > 0 && (
-        <section className="card prize-banner">
+        <section className={"card prize-banner" + (warmup ? " warmup" : "")}>
           <div className="prize-head">
-            <h2>Classement de {month}</h2>
-            <span className="prize-countdown">{days > 1 ? `Fin dans ${days} jours` : "Dernier jour !"}</span>
+            <h2>{warmup ? "Échauffement" : `Saison ${season} · ${month}`}</h2>
+            <span className="prize-countdown">
+              {warmup ? `Saison 1 dans ${plural(days, "jour")}` : days > 1 ? `Fin dans ${days} jours` : "Dernier jour !"}
+            </span>
           </div>
-          <p className="muted small">Remis à zéro le 1er de chaque mois. Les 3 premiers de chaque promo gagnent :</p>
+          {warmup ? (
+            <p className="muted small">
+              Le classement de {month} sert d'entraînement, sans lots. Le <strong>1er {SEASON_ONE_START.toLocaleDateString("fr-FR", { month: "long" })}</strong>,
+              il repart à zéro et la <strong>saison 1</strong> est lancée : les 3 premiers de chaque promo gagneront :
+            </p>
+          ) : (
+            <p className="muted small">Une saison par mois, remise à zéro le 1er. Les 3 premiers de chaque promo gagnent :</p>
+          )}
           <ol className="prize-list">
             {prizes.map((p) => (
               <li key={p.rank} className={`medal-${MEDALS[p.rank]}`}>
@@ -136,7 +149,7 @@ export function LeaderboardPage() {
           </ol>
           {myPromo && lastWinners.length > 0 && (
             <section className="card hall">
-              <h2>Gagnants de {last}</h2>
+              <h2>Gagnants de la saison {lastSeason} ({last})</h2>
               <ol className="board">
                 {lastWinners.map((r) => (
                   <li key={`w-${r.rank}-${r.name}`} className={r.is_me ? "board-row me" : "board-row"}>
