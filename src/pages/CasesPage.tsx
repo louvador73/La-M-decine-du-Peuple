@@ -7,11 +7,25 @@ import { useLibrary, useProgress } from "../lib/useLibrary";
 import { StudySession } from "../study/StudySession";
 import type { CaseFile, Question } from "../types";
 
-// Dossiers progressifs : on choisit un dossier, puis ses questions se débloquent une à une.
+type Correction = "each" | "exam";
+
+const CHOICE_KEY = "dossiers.correction";
+
+function lastChoice(): Correction {
+  try {
+    return localStorage.getItem(CHOICE_KEY) === "exam" ? "exam" : "each";
+  } catch {
+    return "each";
+  }
+}
+
+// Dossiers progressifs : on choisit un dossier et la façon d'être corrigé, puis ses questions se débloquent une à une.
 export function CasesPage() {
   const { lib, error: e1 } = useLibrary();
   const { progress, error: e2, reload } = useProgress();
-  const [running, setRunning] = useState<{ file: CaseFile; questions: Question[] } | null>(null);
+  const [running, setRunning] = useState<{ file: CaseFile; questions: Question[]; correction: Correction } | null>(null);
+  const [choosing, setChoosing] = useState<{ file: CaseFile; questions: Question[] } | null>(null);
+  const [correction, setCorrection] = useState<Correction>(lastChoice);
 
   if (e1 || e2) return <ErrorBox message={(e1 || e2)!} />;
   if (!lib || !progress) return <Spinner />;
@@ -20,10 +34,50 @@ export function CasesPage() {
     return (
       <StudySession
         key={running.file.id}
-        mode="libre" label="Dossier progressif" sequential
+        mode={running.correction === "exam" ? "colle" : "libre"} exam={running.correction === "exam"}
+        label={running.correction === "exam" ? "Dossier · mode examen" : "Dossier progressif"} sequential
         questions={running.questions} tags={lib.tagById} caseById={lib.caseById}
         onExit={() => { setRunning(null); reload(); }}
       />
+    );
+  }
+
+  function start() {
+    try {
+      localStorage.setItem(CHOICE_KEY, correction);
+    } catch {
+      // Préférence non mémorisée : sans importance.
+    }
+    setRunning({ ...choosing!, correction });
+    setChoosing(null);
+  }
+
+  if (choosing) {
+    return (
+      <>
+        <TrainingHeader />
+        <section className="card correction-choice">
+          <div className="eyebrow">Dossier progressif · {plural(choosing.questions.length, "question")}</div>
+          <h2>{choosing.file.title}</h2>
+          <p className="muted">Comment veux-tu être corrigé ?</p>
+          <div className="choice-grid">
+            <button type="button" className={"choice" + (correction === "each" ? " on" : "")} aria-pressed={correction === "each"}
+              onClick={() => setCorrection("each")}>
+              <span className="choice-name">Question après question</span>
+              <span className="muted small">La correction s'affiche dès que tu valides une question, avant de passer à la suivante.</span>
+            </button>
+            <button type="button" className={"choice" + (correction === "exam" ? " on" : "")} aria-pressed={correction === "exam"}
+              onClick={() => setCorrection("exam")}>
+              <span className="choice-name">Mode examen</span>
+              <span className="muted small">Comme aux EDN : tes réponses sont figées à la validation, et toute la correction arrive à la fin du dossier.</span>
+            </button>
+          </div>
+          <div className="actions">
+            <button type="button" className="btn" onClick={() => setChoosing(null)}>Retour</button>
+            <button type="button" className="btn primary" onClick={start}>Commencer le dossier</button>
+          </div>
+        </section>
+      </>
     );
   }
 
@@ -48,7 +102,7 @@ export function CasesPage() {
             const done = last.filter(Boolean).length;
             const score = last.reduce((n, a) => n + (a?.score ?? 0), 0);
             return (
-              <button type="button" key={file.id} className="case-tile" onClick={() => setRunning({ file, questions })}>
+              <button type="button" key={file.id} className="case-tile" onClick={() => setChoosing({ file, questions })}>
                 <span className="case-steps" aria-hidden="true">
                   {questions.map((q, i) => {
                     const a = last[i];

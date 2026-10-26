@@ -14,6 +14,8 @@ interface Props {
   timed?: boolean;
   /** Dossier progressif : questions dans l'ordre, chacune débloquée par la validation de la précédente. */
   sequential?: boolean;
+  /** Avec sequential et le mode colle : mode examen, réponses figées à la validation, correction à la fin. */
+  exam?: boolean;
   /** Énoncés des dossiers, affichés au-dessus de leurs questions (aussi en ancrage). */
   caseById?: Map<string, CaseFile>;
   label?: string;
@@ -25,6 +27,7 @@ interface Slot {
   result: Result | null;   // défini une fois la question corrigée
   adjust: Adjust;
   committed: boolean;      // réponse enregistrée en base
+  locked?: boolean;        // mode examen : réponse validée, plus modifiable, corrigée à la fin
   saved: Schedule | null;  // état d'ancrage après enregistrement
 }
 
@@ -33,7 +36,7 @@ const MODE_LABEL: Record<StudyMode, string> = { libre: "Mode libre", colle: "Col
 // Moteur commun aux trois modes :
 // - libre et ancrage : correction après chaque question, enregistrée en passant à la suivante ;
 // - colle : aucune correction avant la fin, tout est enregistré en terminant.
-export function StudySession({ mode, questions, tags, timed, sequential, caseById, label, onExit }: Props) {
+export function StudySession({ mode, questions, tags, timed, sequential, exam, caseById, label, onExit }: Props) {
   const [schedules, setSchedules] = useState<Map<string, Schedule> | null>(null);
   const [slots, setSlots] = useState<Slot[]>(() =>
     questions.map(() => ({ answer: emptyAnswer(), result: null, adjust: null, committed: false, saved: null })));
@@ -75,8 +78,10 @@ export function StudySession({ mode, questions, tags, timed, sequential, caseByI
   }
 
   // En dossier progressif, on ne peut pas aller au-delà de la première question non validée.
-  const unlocked = sequential ? Math.max(0, slots.findIndex((s) => !s.result)) : questions.length;
-  const allDone = slots.every((s) => s.result);
+  const validated = (s: Slot) => Boolean(s.result || s.locked);
+  const firstOpen = slots.findIndex((s) => !validated(s));
+  const unlocked = sequential && firstOpen >= 0 ? firstOpen : questions.length;
+  const allDone = slots.every(validated);
 
   async function go(to: number) {
     if (sequential && to > unlocked && !allDone) return;
@@ -143,7 +148,8 @@ export function StudySession({ mode, questions, tags, timed, sequential, caseByI
         <span className="muted">{idx + 1} / {questions.length}</span>
         {timed && <span className="timer">{clock(now - startedAt)}</span>}
         <button type="button" className="link push" onClick={() => {
-          const leave = isColle ? confirm("Quitter la colle ? Tes réponses ne seront pas enregistrées.")
+          const leave = exam ? confirm("Quitter le dossier ? En mode examen, tes réponses ne seront pas enregistrées.")
+            : isColle ? confirm("Quitter la colle ? Tes réponses ne seront pas enregistrées.")
             : sequential && !allDone ? confirm("Un dossier se fait d'une traite. Quitter quand même ? Tes réponses déjà validées sont gardées.")
             : true;
           if (leave) {
@@ -160,7 +166,7 @@ export function StudySession({ mode, questions, tags, timed, sequential, caseByI
         <QuestionView
           question={q}
           answer={slot.answer}
-          onChange={(a) => patch(idx, { answer: a })}
+          onChange={slot.locked ? undefined : (a) => patch(idx, { answer: a })}
           corrected={corrected}
           result={slot.result}
           tags={tags}
@@ -181,11 +187,22 @@ export function StudySession({ mode, questions, tags, timed, sequential, caseByI
           />
         )}
 
+        {exam && slot.locked && <div className="alert">Réponse validée. La correction sera donnée à la fin du dossier.</div>}
         {error && <div className="alert bad">{error}</div>}
 
         <div className="actions">
           {idx > 0 && <button type="button" className="btn" onClick={() => go(idx - 1)}>Précédente</button>}
-          {isColle ? (
+          {exam ? (
+            !slot.locked
+              ? <button type="button" className="btn primary" onClick={() => patch(idx, { locked: true })} disabled={!isAnswered(q, slot.answer)}>
+                Valider ma réponse
+              </button>
+              : idx < questions.length - 1
+                ? <button type="button" className="btn primary" onClick={() => go(idx + 1)}>Question suivante</button>
+                : <button type="button" className="btn primary" disabled={saving} onClick={finish}>
+                  {saving ? "Correction…" : "Terminer et voir la correction"}
+                </button>
+          ) : isColle ? (
             idx < questions.length - 1
               ? <button type="button" className="btn primary" onClick={() => go(idx + 1)}>Suivante</button>
               : <button type="button" className="btn primary" disabled={saving} onClick={() => {

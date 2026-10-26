@@ -310,6 +310,8 @@ function check(cond, msg) {
     await page.click(".nav >> text=S'entraîner");
     await page.click(".modes >> text=Dossiers");
     await page.click(".case-tile:has-text('Douleur thoracique')");
+    await page.waitForSelector("text=Comment veux-tu être corrigé ?");
+    await page.click("button:has-text('Commencer le dossier')");
     await page.waitForSelector(".case-intro:has-text('62 ans')");
     check(await page.isDisabled(".strip-n >> nth=1") && await page.isDisabled(".strip-n >> nth=2"), "questions 2 et 3 verrouillées au départ");
     await shot("19-dossier-progressif");
@@ -331,6 +333,30 @@ function check(cond, msg) {
     await page.click("button:has-text('Terminer')");
     await page.waitForSelector(".case-tile:has-text('Dernier score : 2 / 3')");
     check(true, "le dossier affiche le dernier score");
+
+    // Même dossier en mode examen : réponses figées, aucune correction avant la fin
+    const before = backend.db.attempts.length;
+    await page.click(".case-tile:has-text('Douleur thoracique')");
+    await page.click(".choice:has-text('Mode examen')");
+    await page.click("button:has-text('Commencer le dossier')");
+    await page.waitForSelector(".badge:has-text('mode examen')");
+    await page.click(".opt >> text=ECG 18 dérivations");
+    await page.click("button:has-text('Valider ma réponse')");
+    check(!(await page.isVisible(".feedback")) && !(await page.isVisible(".opt.ok")), "mode examen : pas de correction après la question");
+    check(await page.isDisabled(".opt >> nth=1") && !(await page.isDisabled(".strip-n >> nth=1")), "mode examen : réponse figée, question suivante débloquée");
+    await page.click("text=Question suivante");
+    await page.click(".opt >> text=Inférieur");
+    await page.click("button:has-text('Valider ma réponse')");
+    await page.click("text=Question suivante");
+    await page.click(".opt >> text=Aspirine");
+    await page.click(".opt >> text=Coronarographie en urgence");
+    await page.click("button:has-text('Valider ma réponse')");
+    await shot("20-dossier-examen");
+    await page.click("text=Terminer et voir la correction");
+    await page.waitForSelector("text=mode examen terminé");
+    check(backend.db.attempts.length === before + 3 && (await page.textContent(".hero .big")).includes("3 / 3"),
+      "mode examen : correction et enregistrement à la fin (3 / 3)");
+    await page.click("button:has-text('Terminer')");
 
     // Rédacteur : gère le contenu, pas les comptes
     await page.click("text=Déconnexion");

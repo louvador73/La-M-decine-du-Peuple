@@ -615,3 +615,13 @@ button.folder { font: inherit; text-align: left; cursor: pointer; position: rela
 .case-text { margin: 0; white-space: pre-wrap; line-height: 1.55; }
 .strip-n.locked { opacity: .55; cursor: not-allowed; }
 .case-edit { display: block; }
+.correction-choice h2 { margin: 4px 0; }
+.choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 4px; }
+@media (max-width: 560px) { .choice-grid { grid-template-columns: 1fr; } }
+.choice {
+  display: flex; flex-direction: column; gap: 4px; padding: 14px; text-align: left; font: inherit; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text);
+}
+.choice:hover { border-color: var(--accent); }
+.choice.on { border: 2px solid var(--accent); background: var(--accent-soft); padding: 13px; }
+.choice-name { font-weight: 700; }
