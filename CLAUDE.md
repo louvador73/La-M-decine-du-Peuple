@@ -24,10 +24,11 @@ Fait :
 - Classement (migration `20261025060000_leaderboard.sql`, appliquée) : table `promos` (gérée dans Admin → Promos), `profiles.promo_id` et `profiles.leaderboard_visible`, fonctions `set_my_promo()`, `set_leaderboard_visible()`, `leaderboard(scope, period)`.
 - Classement mensuel avec lots (migration `20261025070000_monthly_leaderboard.sql`, appliquée) : remise à zéro le 1er du mois (heure de Paris), table `leaderboard_prizes` (Admin → Promos et lots), gagnants du mois précédent affichés. Anti-triche : un QCM ne compte qu'une fois par jour (meilleure note).
 - Dossiers progressifs (migration `20261026000000_case_files.sql`, appliquée) : table `case_files` (énoncé clinique), `questions.case_id` et `questions.case_step`, vue `questions_with_tags` recréée. Import via le bloc « dossiers » du JSON ; onglet S'entraîner → Dossiers (questions débloquées une à une) ; Admin → Dossiers. Ces questions sont exclues du mode libre et de la colle.
+- Inscription par lien d'invitation (migration `20261026010000_invite_links.sql`, appliquée ; fonction `signup` déployée, `admin-users` redéployée) : page publique `/rejoindre/<code>`, table `invite_links` (Admin → Invitations), `profiles.first_name/last_name/contact_email/invite_code`. Lien « instagram » créé (promo au choix, illimité).
 - Site en ligne sur Vercel : https://la-m-decine-du-peuple-kjcr.vercel.app (connexion de Lounis vérifiée côté Supabase). Le réseau de l'environnement cloud bloque ce domaine tant qu'il n'est pas ajouté aux domaines autorisés.
 
 Reste à faire :
-1. Désactiver l'inscription libre : le jeton n'a pas le droit `project_admin_write`, Lounis doit le faire dans le tableau de bord (Authentication → Sign In / Providers → Email).
+1. Désactiver l'inscription libre de Supabase (toujours ouverte au 26/10) : le jeton n'a pas le droit `project_admin_write`, Lounis doit le faire dans le tableau de bord (Authentication → Sign In / Providers → « Allow new users to sign up »). Sans effet sur les liens d'invitation, qui passent par la fonction `signup`.
 2. Lounis change son mot de passe temporaire (le site le lui demandera à sa prochaine connexion).
 3. Supprimer le jeton Supabase une fois le site en ligne.
 

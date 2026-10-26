@@ -13,7 +13,7 @@ function createBackend() {
       { id: "titre-67ers", kind: "title", name: "67ers", description: "Fierté du Bas-Rhin.", price: 30, style: { a: "#b91c1c" }, available: true, position: 8 },
       { id: "theme-crous", kind: "theme", name: "Abonné du Crous", description: "Bientôt disponible.", price: 150, style: { a: "#0369a1", b: "#7dd3fc" }, available: false, position: 2 },
     ],
-    purchases: [], equipment: [],
+    purchases: [], equipment: [], invite_links: [],
     promos: [{ id: randomUUID(), name: "D1 2026-2027", created_at: new Date().toISOString() }],
     leaderboard_prizes: [{ rank: 1, label: "Un Collège (livre de médecine) au choix" }, { rank: 2, label: "Lot surprise" }, { rank: 3, label: "Lot surprise" }] };
   const users = new Map(); // email → { id, password }
@@ -24,7 +24,8 @@ function createBackend() {
   function addUser(username, password, role, display_name = null, must_change_password = true) {
     const id = randomUUID();
     users.set(`${username}@ancrage.local`, { id, password });
-    db.profiles.push({ id, username, display_name, role, must_change_password, promo_id: null, leaderboard_visible: true, created_at: new Date().toISOString() });
+    db.profiles.push({ id, username, display_name, role, must_change_password, promo_id: null, leaderboard_visible: true,
+      first_name: null, last_name: null, contact_email: null, invite_code: null, created_at: new Date().toISOString() });
     return id;
   }
 
@@ -90,6 +91,10 @@ function createBackend() {
     const profile = user && db.profiles.find((p) => p.id === user.id);
     const canEdit = profile?.role === "admin" || profile?.role === "editor";
     const scoped = ["cards", "attempts", "sheet_reads", "quest_claims", "purchases", "equipment"].includes(table);
+    if (table === "invite_links" && profile?.role !== "admin") return [method === "GET" ? 200 : 403, method === "GET" ? [] : { message: "permission denied" }];
+    if (table === "invite_links" && method === "POST" && db.invite_links.some((x) => x.code === body?.code)) {
+      return [409, { message: 'duplicate key value violates unique constraint "invite_links_pkey"' }];
+    }
     if (["promos", "leaderboard_prizes"].includes(table) && method !== "GET" && profile?.role !== "admin") {
       return [403, { message: `new row violates row-level security policy for table "${table}"` }];
     }
@@ -153,6 +158,7 @@ function createBackend() {
         if (scoped) row.user_id = user.id;
         if (table === "attempts") row.id = attemptId++;
         if (["banks", "tags", "questions", "course_sheets", "promos", "case_files"].includes(table)) row.id = row.id || randomUUID();
+        if (table === "invite_links") Object.assign(row, { uses: 0, active: true, ...row });
         if (table === "questions") {
           const nCorrect = (row.options || []).filter((o) => o.correct).length;
           if (row.type === "single" && nCorrect !== 1) return [400, { message: "Un QCM à réponse unique doit avoir exactement une bonne réponse" }];
@@ -271,6 +277,31 @@ function createBackend() {
       return reply(200, { id: user.id, email, aud: "authenticated", role: "authenticated", app_metadata: {}, user_metadata: {} });
     }
     if (p === "/auth/v1/logout") return reply(204, null);
+    if (p.startsWith("/functions/v1/signup")) {
+      // Comme la fonction « signup » : lien valide, champs vérifiés, compte créé sans changement de mot de passe.
+      const body = json() || {};
+      const link = db.invite_links.find((x) => x.code === body.code);
+      const valid = link && link.active && (!link.expires_at || Date.parse(link.expires_at) > Date.now())
+        && (link.max_uses == null || link.uses < link.max_uses);
+      if (!valid) return reply(404, { error: "Ce lien d'invitation n'est plus valide. Demande un nouveau lien." });
+      if (body.action === "check") return reply(200, { label: link.label, promo_id: link.promo_id, promos: db.promos.map(({ id, name }) => ({ id, name })) });
+      const username = String(body.username || "").toLowerCase();
+      if (!/^[a-z0-9._-]{3,32}$/.test(username)) return reply(400, { error: "Pseudo invalide" });
+      if (!body.first_name || !body.last_name) return reply(400, { error: "Prénom et nom obligatoires" });
+      if ((body.password || "").length < 8) return reply(400, { error: "Mot de passe trop court (8 caractères minimum)" });
+      if (body.consent !== true) return reply(400, { error: "Merci d'accepter l'utilisation de tes données" });
+      if (db.profiles.some((x) => x.username === username)) return reply(400, { error: "Ce pseudo est déjà pris" });
+      if (db.profiles.some((x) => (x.contact_email || "") === String(body.email).toLowerCase())) {
+        return reply(400, { error: "Un compte existe déjà avec cette adresse e-mail" });
+      }
+      link.uses++;
+      const id = addUser(username, body.password, "user", null, false);
+      Object.assign(db.profiles.find((x) => x.id === id), {
+        first_name: body.first_name, last_name: body.last_name, contact_email: String(body.email).toLowerCase(),
+        promo_id: link.promo_id || body.promo_id || null, invite_code: link.code,
+      });
+      return reply(200, { username });
+    }
     if (p.startsWith("/functions/v1/admin-users")) {
       const [s, b] = handleFunction(json(), user);
       return reply(s, b);

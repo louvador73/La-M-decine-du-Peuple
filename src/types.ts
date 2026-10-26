@@ -76,6 +76,10 @@ export interface Profile {
 export interface ManagedUser extends Profile {
   created_at: string;
   last_sign_in_at: string | null;
+  first_name?: string | null;
+  last_name?: string | null;
+  contact_email?: string | null;
+  invite_code?: string | null;
 }
 
 export interface CourseSheet {
@@ -166,4 +170,15 @@ export interface CaseFile {
   intro: string;
   image_url: string | null;
   source: string | null;
+}
+
+export interface InviteLink {
+  code: string;
+  label: string;
+  promo_id: string | null;
+  max_uses: number | null;
+  uses: number;
+  expires_at: string | null;
+  active: boolean;
+  created_at: string;
 }

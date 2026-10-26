@@ -264,6 +264,12 @@ function check(cond, msg) {
     await page.click("text=Enregistrer les lots");
     await page.waitForSelector("text=Lots enregistrés");
     check(backend.db.leaderboard_prizes.find((x) => x.rank === 2).label === "Un stéthoscope", "l'admin modifie les lots du mois");
+    await page.goto(`${BASE}/admin/invitations`);
+    await page.fill("input[placeholder='Instagram']", "Instagram");
+    await page.selectOption(".field:has-text('Promo attribuée') select", { label: "D1 2026-2027" });
+    await page.click("button:has-text('Créer le lien')");
+    await page.waitForSelector("li:has-text('/rejoindre/instagram')");
+    check(backend.db.invite_links.length === 1 && backend.db.invite_links[0].code === "instagram", "l'admin crée un lien d'inscription");
 
     // Étudiant : pas d'accès admin
     await page.click("text=Déconnexion");
@@ -470,8 +476,38 @@ function check(cond, msg) {
     });
     check(res === 403, "la fonction des comptes refuse un rédacteur");
 
+    // Inscription gratuite par le lien d'invitation
+    await page.click("text=Déconnexion");
+    await page.goto(`${BASE}/rejoindre/inconnu`);
+    await page.waitForSelector("text=plus valide");
+    check(true, "un lien inconnu est refusé");
+    await page.goto(`${BASE}/rejoindre/instagram`);
+    await page.waitForSelector("text=Crée ton compte gratuitement");
+    await shot("21-inscription");
+    await page.fill(".signup-card input[autocomplete=username]", "Lounis");
+    await page.fill("input[autocomplete=given-name]", "Sara");
+    await page.fill("input[autocomplete=family-name]", "Benali");
+    await page.fill("input[type=email]", "sara@example.com");
+    await page.fill("input[autocomplete=new-password] >> nth=0", "sara-secret1");
+    await page.fill("input[autocomplete=new-password] >> nth=1", "sara-secret1");
+    await page.check(".consent input");
+    await page.click("button:has-text('Créer mon compte')");
+    await page.waitForSelector("text=Ce pseudo est déjà pris");
+    check(true, "un pseudo déjà pris est refusé");
+    await page.fill(".signup-card input[autocomplete=username]", "sara.b");
+    await page.click("button:has-text('Créer mon compte')");
+    await page.waitForSelector("text=Bonjour sara.b");
+    const sara = backend.db.profiles.find((x) => x.username === "sara.b");
+    check(sara && sara.first_name === "Sara" && sara.contact_email === "sara@example.com" && sara.promo_id === backend.db.promos[0].id
+      && backend.db.invite_links[0].uses === 1, "compte créé par le lien, connecté directement, dans la bonne promo");
+    await page.click("text=Déconnexion");
+    await page.fill("input[autocomplete=username]", "karim");
+    await page.fill("input[type=password]", "karim-perso2");
+    await page.click("button:has-text('Se connecter')");
+    await page.waitForSelector("text=Bonjour Karim");
+
     // Largeur : pas de défilement horizontal sur mobile
-    for (const p of ["/", "/libre", "/colle", "/ancrage", "/fiches", "/progression", "/boutique", "/classement", "/dossiers"]) {
+    for (const p of ["/", "/libre", "/colle", "/ancrage", "/fiches", "/progression", "/boutique", "/classement", "/dossiers", "/rejoindre/instagram"]) {
       await page.goto(BASE + p);
       await page.waitForTimeout(400);
       const w = await page.evaluate(() => document.documentElement.scrollWidth);

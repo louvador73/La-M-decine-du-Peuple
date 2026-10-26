@@ -1,0 +1,134 @@
+import { useState, type FormEvent } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { checkInvite, signup } from "../api/invites";
+import { useAuth } from "../auth/AuthProvider";
+import { Spinner } from "../components/ui";
+import { useAsync } from "../lib/useAsync";
+
+// Inscription gratuite par lien d'invitation : /rejoindre/<code>.
+export function SignupPage() {
+  const { code = "" } = useParams();
+  const { session, signIn } = useAuth();
+  const navigate = useNavigate();
+  const { data: invite, error: linkError } = useAsync(() => checkInvite(code), [code]);
+  const [form, setForm] = useState({
+    username: "", first_name: "", last_name: "", email: "", password: "", confirm: "", promo_id: "", consent: false, website: "",
+  });
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const set = (p: Partial<typeof form>) => setForm((f) => ({ ...f, ...p }));
+
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    setError(null);
+    if (form.password !== form.confirm) { setError("Les deux mots de passe ne sont pas identiques."); return; }
+    if (!form.consent) { setError("Merci d'accepter l'utilisation de tes données pour créer ton compte."); return; }
+    setBusy(true);
+    try {
+      const { username } = await signup({
+        code, username: form.username, first_name: form.first_name, last_name: form.last_name, email: form.email,
+        password: form.password, promo_id: invite?.promo_id ?? (form.promo_id || null), consent: form.consent, website: form.website,
+      });
+      await signIn(username, form.password);
+      navigate("/", { replace: true });
+    } catch (err) {
+      setError((err as Error).message);
+      setBusy(false);
+    }
+  }
+
+  const brand = <div className="brand big-brand"><img className="logo" src="/favicon.svg" alt="" />La Médecine du Peuple</div>;
+
+  if (session) {
+    return (
+      <div className="login">
+        <div className="card login-card">
+          {brand}
+          <p>Tu es déjà connecté.</p>
+          <Link className="btn primary block" to="/">Aller à l'accueil</Link>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="login">
+      <form className="card login-card signup-card" onSubmit={submit}>
+        {brand}
+        {linkError ? (
+          <>
+            <div className="alert bad">{linkError}</div>
+            <Link className="link" to="/">J'ai déjà un compte : me connecter</Link>
+          </>
+        ) : !invite ? <Spinner /> : (
+          <>
+            <p className="muted">
+              Crée ton compte gratuitement : QCM, ancrage de tes erreurs, fiches de cours, classement de ta promo et
+              un Collège à gagner chaque mois.
+            </p>
+            <label className="field">
+              <span>Pseudo</span>
+              <input className="input" value={form.username} required minLength={3} maxLength={32}
+                pattern="[A-Za-z0-9._\-]{3,32}" title="3 à 32 caractères : lettres sans accent, chiffres, . _ -"
+                onChange={(e) => set({ username: e.target.value.toLowerCase().replace(/\s/g, "") })}
+                autoComplete="username" autoCapitalize="none" />
+              <small className="muted">C'est ton identifiant de connexion et le nom affiché dans le classement.</small>
+            </label>
+            <div className="grid-2">
+              <label className="field">
+                <span>Prénom</span>
+                <input className="input" value={form.first_name} required maxLength={60} autoComplete="given-name"
+                  onChange={(e) => set({ first_name: e.target.value })} />
+              </label>
+              <label className="field">
+                <span>Nom</span>
+                <input className="input" value={form.last_name} required maxLength={60} autoComplete="family-name"
+                  onChange={(e) => set({ last_name: e.target.value })} />
+              </label>
+            </div>
+            <label className="field">
+              <span>Adresse e-mail</span>
+              <input className="input" type="email" value={form.email} required maxLength={200} autoComplete="email"
+                onChange={(e) => set({ email: e.target.value })} />
+            </label>
+            {!invite.promo_id && invite.promos.length > 0 && (
+              <label className="field">
+                <span>Ta promo</span>
+                <select className="input" value={form.promo_id} onChange={(e) => set({ promo_id: e.target.value })}>
+                  <option value="">— Je choisirai plus tard —</option>
+                  {invite.promos.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+                </select>
+              </label>
+            )}
+            <div className="grid-2">
+              <label className="field">
+                <span>Mot de passe</span>
+                <input className="input" type="password" value={form.password} required minLength={8} autoComplete="new-password"
+                  onChange={(e) => set({ password: e.target.value })} />
+              </label>
+              <label className="field">
+                <span>Confirmation</span>
+                <input className="input" type="password" value={form.confirm} required minLength={8} autoComplete="new-password"
+                  onChange={(e) => set({ confirm: e.target.value })} />
+              </label>
+            </div>
+            {/* Piège à robots : invisible pour les humains. */}
+            <input className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" value={form.website}
+              onChange={(e) => set({ website: e.target.value })} />
+            <label className="check consent">
+              <input type="checkbox" checked={form.consent} onChange={(e) => set({ consent: e.target.checked })} />
+              <span>
+                J'accepte que mon prénom, mon nom et mon e-mail soient conservés pour gérer mon compte et me contacter
+                (par exemple si je gagne un lot). Ils ne sont visibles que par l'administrateur, jamais partagés, et je
+                peux demander leur suppression à tout moment.
+              </span>
+            </label>
+            {error && <div className="alert bad">{error}</div>}
+            <button className="btn primary block" disabled={busy}>{busy ? "Création du compte…" : "Créer mon compte"}</button>
+            <Link className="link small center" to="/">J'ai déjà un compte : me connecter</Link>
+          </>
+        )}
+      </form>
+    </div>
+  );
+}

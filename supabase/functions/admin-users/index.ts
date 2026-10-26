@@ -52,7 +52,8 @@ Deno.serve(async (req) => {
   switch (body.action) {
     case "list": {
       const { data: profiles, error } = await admin
-        .from("profiles").select("id, username, display_name, role, created_at").order("username");
+        .from("profiles").select("id, username, display_name, role, created_at, first_name, last_name, contact_email, invite_code")
+        .order("username");
       if (error) return json({ error: error.message }, 500);
       const { data: list } = await admin.auth.admin.listUsers({ perPage: 1000 });
       const lastSignIn = new Map(list?.users.map((u) => [u.id, u.last_sign_in_at]) ?? []);

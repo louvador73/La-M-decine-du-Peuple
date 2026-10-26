@@ -134,6 +134,12 @@ export function UsersAdmin() {
               <li key={u.id}>
                 <span className="qlink">
                   <strong>{u.display_name || u.username}</strong> <span className="muted small">@{u.username}</span>
+                  {(u.first_name || u.contact_email) && (
+                    <span className="muted small user-contact">
+                      {[u.first_name, u.last_name].filter(Boolean).join(" ")}{u.contact_email ? ` · ${u.contact_email}` : ""}
+                      {u.invite_code ? ` · inscrit via « ${u.invite_code} »` : ""}
+                    </span>
+                  )}
                   {u.role === "admin" && <span className="tag t-ok">Admin</span>}
                   {u.role === "editor" && <span className="tag">Rédacteur</span>}
                   {me && <span className="tag">Toi</span>}

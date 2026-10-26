@@ -3,6 +3,7 @@ import { AdminLayout } from "./admin/AdminLayout";
 import { BanksAdmin } from "./admin/BanksAdmin";
 import { CasesAdmin } from "./admin/CasesAdmin";
 import { ImportAdmin } from "./admin/ImportAdmin";
+import { InvitesAdmin } from "./admin/InvitesAdmin";
 import { QuestionEditor } from "./admin/QuestionEditor";
 import { PromosAdmin } from "./admin/PromosAdmin";
 import { QuestionsAdmin } from "./admin/QuestionsAdmin";
@@ -22,6 +23,7 @@ import { LoginPage } from "./pages/LoginPage";
 import { FirstPasswordPage, PasswordPage } from "./pages/PasswordPage";
 import { SheetsPage, SheetView } from "./pages/SheetsPage";
 import { ShopPage } from "./pages/ShopPage";
+import { SignupPage } from "./pages/SignupPage";
 import { StudyPage } from "./pages/StudyPage";
 
 function Gate() {
@@ -61,6 +63,7 @@ export function App() {
     <AuthProvider>
       <BrowserRouter>
         <Routes>
+          <Route path="rejoindre/:code" element={<SignupPage />} />
           <Route element={<Gate />}>
             <Route element={<Layout />}>
               <Route index element={<HomePage />} />
@@ -86,6 +89,7 @@ export function App() {
                   <Route element={<AdminOnly />}>
                     <Route path="comptes" element={<UsersAdmin />} />
                     <Route path="promos" element={<PromosAdmin />} />
+                    <Route path="invitations" element={<InvitesAdmin />} />
                   </Route>
                 </Route>
               </Route>
