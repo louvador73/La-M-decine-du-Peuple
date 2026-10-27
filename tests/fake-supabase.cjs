@@ -8,6 +8,7 @@ function createBackend() {
   const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], sheet_reads: [], quest_claims: [],
     // Extrait du catalogue de la migration 20261025050000_shop.sql.
     shop_items: [
+      { id: "cadre-kylian", kind: "frame", name: "Kylian", description: "Avatar cartoon de l'attaquant en bleu, n° 10 dans le dos.", price: 120, style: { a: "#1e3a8a", b: "#fbbf24", emblem: "kylian", emblemPos: "avatar" }, available: true, position: 5 },
       { id: "cadre-president-ecg", kind: "frame", name: "Président de l'ECG", description: "Cadre rouge qui bat comme un cœur.", price: 80, style: { a: "#dc2626", b: "#fca5a5", pulse: true, emblem: "faluche", emblemPos: "top" }, available: true, position: 2 },
       { id: "titre-rat-bump", kind: "title", name: "Rat de la BUMP", description: "Habite à la bibliothèque.", price: 5, style: { a: "#92400e" }, available: true, position: 6 },
       { id: "titre-67ers", kind: "title", name: "67ers", description: "Fierté du Bas-Rhin.", price: 30, style: { a: "#b91c1c" }, available: true, position: 8 },

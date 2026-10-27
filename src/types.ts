@@ -123,7 +123,7 @@ export interface ShopItem {
   name: string;
   description: string;
   price: number;
-  style: { a?: string; b?: string; pulse?: boolean; emblem?: string; emblemPos?: "top" | "corner" };
+  style: { a?: string; b?: string; pulse?: boolean; emblem?: string; emblemPos?: "top" | "corner" | "avatar" };
   available: boolean;
   position: number;
 }

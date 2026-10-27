@@ -73,6 +73,44 @@ export const EMBLEMS: Record<string, ReactNode> = {
       <path d="M33 15h4v3h-4z" fill="#e5e7eb" stroke={INK} strokeWidth="1.1" />
     </>
   ),
+  // Kylian : avatar cartoon d'attaquant en maillot bleu n° 10, qui remplit tout le badge.
+  kylian: (
+    <>
+      <defs>
+        <radialGradient id="kyl-bg" cx="50%" cy="30%" r="75%"><stop offset="0" stopColor="#7dd3fc" /><stop offset=".6" stopColor="#2563eb" /><stop offset="1" stopColor="#1e3a8a" /></radialGradient>
+        <linearGradient id="kyl-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#c18a62" /><stop offset="1" stopColor="#a8734d" /></linearGradient>
+      </defs>
+      <rect width="64" height="64" fill="url(#kyl-bg)" />
+      <path d="M0 30 18 0h6L4 34zM64 30 46 0h-6l20 34z" fill="#fff" opacity=".18" />
+      <g fill="#fff" opacity=".9"><circle cx="9" cy="10" r="1.4" /><circle cx="55" cy="12" r="1.2" /><circle cx="50" cy="5" r=".9" /><circle cx="14" cy="4" r=".9" /></g>
+      <path d="M2 66q1-14 18-18l12 6 12-6q17 4 18 18z" fill="#1e3a8a" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <path d="M20 48q-3 6-4 18M44 48q3 6 4 18" stroke="#1e40af" strokeWidth="2" fill="none" />
+      <path d="M25 46.5 32 55l7-8.5" fill="#a8734d" stroke="#fff" strokeWidth="2.6" strokeLinejoin="round" />
+      <path d="M25 46.5 32 55l7-8.5" fill="none" stroke="#dc2626" strokeWidth="1" strokeLinejoin="round" transform="translate(0 1.6)" />
+      <path d="m12.5 53.5.9 1.9 2.1.3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1-1.5-1.4 2.1-.3zM18 52l.8 1.6 1.8.3-1.3 1.2.3 1.8-1.6-.8-1.6.8.3-1.8-1.3-1.2 1.8-.3z" fill="#fbbf24" stroke={INK} strokeWidth=".8" strokeLinejoin="round" />
+      <text x="46" y="62" textAnchor="middle" fontSize="9" fontWeight="900" fontFamily="'Arial Black', Impact, system-ui, sans-serif" fill="#fff" stroke={INK} strokeWidth="1.6" paintOrder="stroke">10</text>
+      <path d="M26.5 39h11v8.5q-5.5 3-11 0z" fill="#956243" stroke={INK} strokeWidth="2" strokeLinejoin="round" /><path d="M27 41q5 2.4 10 0" stroke="#6b4029" strokeWidth="1.2" opacity=".5" fill="none" />
+      <ellipse cx="17.6" cy="28.5" rx="3.6" ry="4.6" fill="url(#kyl-skin)" stroke={INK} strokeWidth="2.4" />
+      <ellipse cx="46.4" cy="28.5" rx="3.6" ry="4.6" fill="url(#kyl-skin)" stroke={INK} strokeWidth="2.4" />
+      <path d="M17.8 27q1 1.5 0 3M46.2 27q-1 1.5 0 3" stroke="#7c4d31" strokeWidth="1.2" fill="none" strokeLinecap="round" />
+      <path d="M32 8.5c-9 0-14.5 6.5-14.5 15.5 0 6 1.5 11 4.5 14.5 2.8 3.2 6.3 4.8 10 4.8s7.2-1.6 10-4.8c3-3.5 4.5-8.5 4.5-14.5C46.5 15 41 8.5 32 8.5z" fill="url(#kyl-skin)" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+      <path d="M17.6 24.5c-1.2-10 4.6-16.6 14.4-16.6s15.6 6.6 14.4 16.6c-.8-3.4-2.2-5.8-4.4-7-3 1.2-6.4 1.7-10 1.6-3.6.1-7-.4-10-1.6-2.2 1.2-3.6 3.6-4.4 7z" fill="#1f140d" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+      <path d="M18.3 24.6q-.3 3 .4 5.4l1.6-.4q-.4-2.6.1-6.4zM45.7 24.6q.3 3-.4 5.4l-1.6-.4q.4-2.6-.1-6.4z" fill="#1f140d" opacity=".75" />
+      <g fill="#3a2618"><circle cx="24" cy="12.5" r="1.3" /><circle cx="28.5" cy="10.6" r="1.3" /><circle cx="33" cy="10" r="1.3" /><circle cx="37.6" cy="10.8" r="1.3" /><circle cx="41.6" cy="13" r="1.3" /><circle cx="21.4" cy="16.4" r="1.1" /><circle cx="26.2" cy="14.8" r="1.2" /><circle cx="31" cy="13.9" r="1.2" /><circle cx="35.8" cy="14.2" r="1.2" /><circle cx="40.2" cy="15.6" r="1.1" /><circle cx="43.4" cy="17.2" r="1" /></g>
+      <path d="M23 11.8q4-3 9.5-3.2" stroke="#fff" strokeWidth="1.6" opacity=".22" fill="none" strokeLinecap="round" />
+      
+      <path d="M23.2 23.4q2.9-2.2 6.1-.9M40.8 23.4q-2.9-2.2-6.1-.9" stroke={INK} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+      <ellipse cx="26.6" cy="27.3" rx="2.5" ry="2.1" fill="#fff" stroke={INK} strokeWidth=".8" />
+      <ellipse cx="37.4" cy="27.3" rx="2.5" ry="2.1" fill="#fff" stroke={INK} strokeWidth=".8" />
+      <circle cx="27" cy="27.4" r="1.6" fill="#3b2314" /><circle cx="37" cy="27.4" r="1.6" fill="#3b2314" /><circle cx="27" cy="27.4" r=".8" fill="#0b0a10" /><circle cx="37" cy="27.4" r=".8" fill="#0b0a10" />
+      <circle cx="27.6" cy="26.7" r=".55" fill="#fff" /><circle cx="37.6" cy="26.7" r=".55" fill="#fff" /><path d="M24.2 25.4q2.4-1.4 4.8 0M35 25.4q2.4-1.4 4.8 0" stroke={INK} strokeWidth=".9" fill="none" strokeLinecap="round" />
+      <path d="M31 29q-.3 2.4-1.2 3.3" stroke="#7c4d31" strokeWidth="1" fill="none" strokeLinecap="round" /><path d="M29 32.6q.9 1.1 3 1 2.1.1 3-1" stroke={INK} strokeWidth="1.2" fill="none" strokeLinecap="round" /><ellipse cx="32" cy="32.4" rx="2.6" ry="1.3" fill="#956243" opacity=".5" />
+      <path d="M24.8 34.6q7.2 7.2 14.4 0z" fill="#3b0d14" stroke={INK} strokeWidth="1.6" strokeLinejoin="round" /><path d="M25.6 35.2h12.8q-.6 1.8-1.6 2.6h-9.6q-1-.8-1.6-2.6z" fill="#fff" />
+      
+      <path d="M28.6 39.2q3.4 1.4 6.8 0q-3.4-1.6-6.8 0z" fill="#e11d48" opacity=".8" />
+      <ellipse cx="22.5" cy="32.5" rx="2.4" ry="1.4" fill="#e11d48" opacity=".18" /><ellipse cx="41.5" cy="32.5" rx="2.4" ry="1.4" fill="#e11d48" opacity=".18" />
+    </>
+  ),
 };
 
 export function Emblem({ name, className }: { name: string; className?: string }) {

@@ -593,6 +593,14 @@ button.folder { font: inherit; text-align: left; cursor: pointer; position: rela
 .emblem-corner { width: calc(var(--badge-size) * .7); height: calc(var(--badge-size) * .7); right: -24%; bottom: -18%; transform: rotate(10deg); }
 .emblem-top { width: calc(var(--badge-size) * .9); height: calc(var(--badge-size) * .9); left: 50%; top: -52%; transform: translateX(-50%) rotate(-10deg); }
 .badge-wrap:has(.emblem-top) { margin-top: calc(var(--badge-size) * .35); }
+.player-badge.avatar { overflow: hidden; background: var(--frame-a); }
+.badge-avatar { width: 100%; height: 100%; display: block; }
+.badge-level {
+  position: absolute; left: 50%; bottom: calc(var(--badge-size) * -.12); transform: translateX(-50%);
+  min-width: calc(var(--badge-size) * .36); padding: 0 calc(var(--badge-size) * .07); border-radius: 99px;
+  font-size: max(11px, calc(var(--badge-size) * .22)); font-weight: 800; line-height: 1.5; text-align: center;
+  color: #fff; background: #1e1b2e; box-shadow: 0 0 0 2px var(--surface);
+}
 
 /* Dossiers progressifs */
 .case-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
