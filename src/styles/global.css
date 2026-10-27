@@ -715,3 +715,5 @@ a.player-rank:hover { text-decoration: underline; }
   .welcome-pack { flex-wrap: wrap; }
   .welcome-actions { flex-direction: row; width: 100%; justify-content: space-between; }
 }
+.modes.modes-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 520px) { .modes.modes-3 { grid-template-columns: repeat(3, 1fr); } .modes-3 .mode-hint { display: none; } }

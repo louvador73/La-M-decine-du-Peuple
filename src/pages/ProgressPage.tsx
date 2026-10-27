@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { StandingsHeader } from "../components/StandingsHeader";
 import { Spinner, ErrorBox, Stat, Empty } from "../components/ui";
 import { tagStyle } from "../components/QuestionView";
 import { plural } from "../lib/format";
@@ -45,7 +46,7 @@ export function ProgressPage() {
 
   return (
     <>
-      <h1 className="page-title">Ma progression</h1>
+      <StandingsHeader />
 
       <section className="card hero">
         <div>

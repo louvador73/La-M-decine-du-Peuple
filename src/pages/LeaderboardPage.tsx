@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { StandingsHeader } from "../components/StandingsHeader";
 import { getMySettings, leaderboard, listPrizes, listPromos, setLeaderboardVisible, setMyPromo } from "../api/leaderboard";
 import { listItems } from "../api/shop";
 import { useAuth } from "../auth/AuthProvider";
@@ -60,7 +61,7 @@ export function LeaderboardPage() {
 
   return (
     <>
-      <h1 className="page-title">Classement</h1>
+      <StandingsHeader />
 
       <section className="card board-settings">
         <label className="field">

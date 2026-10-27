@@ -1,4 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from "react";
+import { StandingsHeader } from "../components/StandingsHeader";
 import { loadWallet } from "../api/shop";
 import { RankIcon } from "../components/RankIcon";
 import { ErrorBox, Spinner } from "../components/ui";
@@ -39,7 +40,7 @@ export function RanksPage() {
 
   return (
     <>
-      <h1 className="page-title">Rangs</h1>
+      <StandingsHeader />
 
       <section className="card my-rank" style={{ "--rank": rank.color } as CSSProperties}>
         <div className="my-rank-head">

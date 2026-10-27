@@ -236,8 +236,10 @@ function check(cond, msg) {
     check(backend.db.quest_claims.length === 1 && backend.db.quest_claims[0].xp === 50, "récompense de quête réclamée (+50 XP)");
     check(await page.textContent(".player-meta") !== xpBefore, "l'XP de la quête s'ajoute au profil");
     await shot("12-accueil");
-    await page.click(".nav >> text=Progression");
+    await page.click(".nav >> text=Classement");
+    await page.click(".modes >> text=Statistiques");
     await page.waitForSelector(".hero .big");
+    check(await page.locator(".nav a.active").textContent() === "Classement", "Statistiques et rang regroupés sous l'onglet Classement");
     check(Number(await page.textContent(".hero .big")) === due, "la page Progression reprend l'ancrage du jour");
     await page.click(".nav >> text=Accueil");
     await page.click("text=Lancer l'ancrage");

@@ -1,4 +1,5 @@
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { STANDINGS_PATHS } from "./StandingsHeader";
 import { TRAINING_PATHS } from "./TrainingHeader";
 import { useAuth } from "../auth/AuthProvider";
 
@@ -6,8 +7,6 @@ const LINKS: [string, string][] = [
   ["/", "Accueil"],
   ["/libre", "S'entraîner"],
   ["/fiches", "Fiches de cours"],
-  ["/progression", "Progression"],
-  ["/rangs", "Rangs"],
   ["/classement", "Classement"],
   ["/boutique", "Boutique"],
 ];
@@ -31,7 +30,8 @@ export function Layout() {
         <nav className="nav">
           {LINKS.map(([to, label]) => (
             <NavLink key={to} to={to} end={to === "/"}
-              className={({ isActive }) => (isActive || (to === "/libre" && TRAINING_PATHS.includes(pathname)) ? "active" : "")}>
+              className={({ isActive }) => (isActive || (to === "/libre" && TRAINING_PATHS.includes(pathname))
+                || (to === "/classement" && STANDINGS_PATHS.includes(pathname)) ? "active" : "")}>
               {label}
             </NavLink>
           ))}
