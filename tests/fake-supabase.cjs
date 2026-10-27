@@ -5,9 +5,10 @@
 const { randomUUID } = require("node:crypto");
 
 function createBackend() {
-  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], sheet_reads: [], quest_claims: [],
+  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], sheet_reads: [], quest_claims: [], bonuses: [],
     // Extrait du catalogue de la migration 20261025050000_shop.sql.
     shop_items: [
+      { id: "cadre-pionnier", kind: "frame", name: "Pionnier", description: "Offert aux membres arrivés avant la saison 1.", price: 0, style: { a: "#ca8a04", b: "#fde68a", emblem: "pionnier", exclusive: true }, available: false, position: 0 },
       { id: "cadre-kylian", kind: "frame", name: "Kylian", description: "Avatar cartoon de l'attaquant en bleu, n° 10 dans le dos.", price: 120, style: { a: "#1e3a8a", b: "#fbbf24", emblem: "kylian", emblemPos: "avatar" }, available: true, position: 5 },
       { id: "cadre-president-ecg", kind: "frame", name: "Président de l'ECG", description: "Cadre rouge qui bat comme un cœur.", price: 80, style: { a: "#dc2626", b: "#fca5a5", pulse: true, emblem: "faluche", emblemPos: "top" }, available: true, position: 2 },
       { id: "titre-rat-bump", kind: "title", name: "Rat de la BUMP", description: "Habite à la bibliothèque.", price: 5, style: { a: "#92400e" }, available: true, position: 6 },
@@ -91,7 +92,7 @@ function createBackend() {
   function handleRest(method, table, params, headers, body, user) {
     const profile = user && db.profiles.find((p) => p.id === user.id);
     const canEdit = profile?.role === "admin" || profile?.role === "editor";
-    const scoped = ["cards", "attempts", "sheet_reads", "quest_claims", "purchases", "equipment"].includes(table);
+    const scoped = ["cards", "attempts", "sheet_reads", "quest_claims", "bonuses", "purchases", "equipment"].includes(table);
     if (table === "invite_links" && profile?.role !== "admin") return [method === "GET" ? 200 : 403, method === "GET" ? [] : { message: "permission denied" }];
     if (table === "invite_links" && method === "POST" && db.invite_links.some((x) => x.code === body?.code)) {
       return [409, { message: 'duplicate key value violates unique constraint "invite_links_pkey"' }];
@@ -102,7 +103,7 @@ function createBackend() {
     if (table === "promos" && method === "POST" && db.promos.some((x) => x.name === body?.name)) {
       return [409, { message: 'duplicate key value violates unique constraint "promos_name_key"' }];
     }
-    if (["quest_claims", "purchases", "equipment", "shop_items"].includes(table) && method !== "GET") {
+    if (["quest_claims", "bonuses", "purchases", "equipment", "shop_items"].includes(table) && method !== "GET") {
       return [403, { message: `permission denied for table ${table}` }];
     }
     const content = ["banks", "tags", "questions", "question_tags", "course_sheets", "case_files"].includes(table);
@@ -363,7 +364,7 @@ function createBackend() {
         if (!item || !item.available) return reply(400, { message: "Cet article n'est pas en vente" });
         const mine = db.purchases.filter((x) => x.user_id === user.id);
         if (mine.some((x) => x.item_id === item.id)) return reply(400, { message: "Tu possèdes déjà cet article" });
-        const earned = db.quest_claims.filter((c) => c.user_id === user.id).reduce((n, c) => n + c.coins, 0);
+        const earned = [...db.quest_claims, ...db.bonuses].filter((c) => c.user_id === user.id).reduce((n, c) => n + c.coins, 0);
         if (earned - mine.reduce((n, x) => n + x.price, 0) < item.price) return reply(400, { message: "Pas assez de pièces" });
         const row = { user_id: user.id, item_id: item.id, price: item.price, created_at: new Date().toISOString() };
         db.purchases.push(row);

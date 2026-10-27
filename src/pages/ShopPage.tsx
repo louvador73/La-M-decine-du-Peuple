@@ -80,16 +80,16 @@ export function ShopPage() {
           const has = owned.has(item.id);
           const on = equipped[item.kind]?.id === item.id;
           return (
-            <article key={item.id} className={`shop-item${on ? " equipped" : ""}${item.available ? "" : " soon"}`} data-item={item.id}>
+            <article key={item.id} className={`shop-item${on ? " equipped" : ""}${item.available || has ? "" : " soon"}`} data-item={item.id}>
               <div className="shop-visual"><Preview item={item} /></div>
               <h3 className="shop-name">{item.name}</h3>
               <p className="muted small shop-desc">{item.description}</p>
-              {!item.available ? (
-                <span className="btn small-btn" aria-disabled="true">Bientôt</span>
-              ) : on ? (
+              {on ? (
                 <button type="button" className="btn small-btn" disabled={busy !== null} onClick={() => act(item, "unequip")}>Retirer</button>
               ) : has ? (
                 <button type="button" className="btn small-btn primary" disabled={busy !== null} onClick={() => act(item, "equip")}>Équiper</button>
+              ) : !item.available ? (
+                <span className="btn small-btn" aria-disabled="true">{item.style.exclusive ? "Exclusif" : "Bientôt"}</span>
               ) : (
                 <button type="button" className="btn small-btn shop-buy" disabled={busy !== null || coins < item.price}
                   onClick={() => act(item, "buy")}>

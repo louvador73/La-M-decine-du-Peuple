@@ -5,6 +5,7 @@ import { loadWallet } from "../api/shop";
 import { listSheets } from "../api/sheets";
 import { useAuth } from "../auth/AuthProvider";
 import { LevelBadge, TitleChip } from "../components/Cosmetics";
+import { Emblem } from "../components/Emblems";
 import { ErrorBox, Spinner } from "../components/ui";
 import { plural } from "../lib/format";
 import { levelFor, rankFor, streakFor, xpFor } from "../lib/game";
@@ -113,6 +114,8 @@ export function HomePage() {
         </div>
       </section>
 
+      {wallet.bonuses.includes("welcome-pack") && <WelcomePack equipped={equipped.frame?.id === "cadre-pionnier"} />}
+
       <h2 className="quest-heading">Choisis ta quête</h2>
       <div className="quests">
         {quests.map((q) => (
@@ -189,6 +192,35 @@ function DailyQuests({ quests, onClaimed }: { quests: DailyQuest[]; onClaimed: (
           );
         })}
       </ul>
+    </section>
+  );
+}
+
+// Bannière du welcome pack (inscrits d'avant la saison 1), jusqu'à ce que le joueur la ferme.
+function WelcomePack({ equipped }: { equipped: boolean }) {
+  const key = "welcome-pack-vu";
+  const [hidden, setHidden] = useState(() => {
+    try { return localStorage.getItem(key) === "1"; } catch { return false; }
+  });
+  if (hidden) return null;
+  function close() {
+    try { localStorage.setItem(key, "1"); } catch { /* stockage indisponible */ }
+    setHidden(true);
+  }
+  return (
+    <section className="card welcome-pack">
+      <Emblem name="pionnier" className="welcome-emblem" />
+      <div className="welcome-text">
+        <strong>🎁 Ton welcome pack est arrivé !</strong>
+        <span className="muted small">
+          Merci d'être là avant la saison 1 : <strong className="ink">+67 pièces</strong> et le cadre exclusif <strong className="ink">Pionnier</strong>,
+          introuvable après le 1er novembre.
+        </span>
+      </div>
+      <div className="welcome-actions">
+        {!equipped && <Link className="btn primary" to="/boutique">Équiper mon cadre</Link>}
+        <button type="button" className="link" onClick={close}>Fermer</button>
+      </div>
     </section>
   );
 }

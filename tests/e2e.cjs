@@ -525,6 +525,22 @@ function check(cond, msg) {
     check(await page.locator(".rank-tile").count() === 10 && await page.locator(".rank-tile.current").count() === 1,
       "page Rangs : les 10 grades, le mien mis en avant");
 
+    // Welcome pack : 67 pièces et le cadre exclusif Pionnier, à équiper depuis l'accueil
+    const karimId = backend.db.profiles.find((x) => x.username === "karim").id;
+    backend.db.bonuses.push({ user_id: karimId, id: "welcome-pack", label: "Welcome pack", coins: 67, created_at: new Date().toISOString() });
+    backend.db.purchases.push({ user_id: karimId, item_id: "cadre-pionnier", price: 0, created_at: new Date().toISOString() });
+    await page.goto(BASE + "/");
+    await page.waitForSelector(".welcome-pack");
+    await page.click(".welcome-pack >> text=Équiper mon cadre");
+    await page.click("[data-item=cadre-pionnier] >> text=Équiper");
+    await page.waitForSelector("[data-item=cadre-pionnier] >> text=Équipé");
+    check(backend.db.equipment.find((e) => e.user_id === karimId)?.frame === "cadre-pionnier", "welcome pack : cadre Pionnier offert et équipé");
+    await page.goto(BASE + "/");
+    await page.click(".welcome-pack >> text=Fermer");
+    await page.reload();
+    await page.waitForSelector(".player");
+    check(await page.locator(".welcome-pack").count() === 0, "welcome pack : la bannière fermée ne revient pas");
+
     // Bureau
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(`${BASE}/libre`);

@@ -12,6 +12,11 @@ export async function listPurchases(): Promise<Purchase[]> {
   return must(await supabase.from("purchases").select("*")) as Purchase[];
 }
 
+// Bonus de pièces attribués côté serveur (welcome pack…).
+export async function listBonuses(): Promise<{ id: string; label: string; coins: number }[]> {
+  return must(await supabase.from("bonuses").select("id, label, coins")) as { id: string; label: string; coins: number }[];
+}
+
 export async function getEquipment(): Promise<Equipment> {
   const rows = must(await supabase.from("equipment").select("frame, title, color, theme")) as Equipment[];
   return rows[0] ?? {};
@@ -28,14 +33,15 @@ export async function equipItem(kind: ItemKind, id: string | null): Promise<void
 export interface Wallet {
   coins: number;
   earnedXp: number;
+  bonuses: string[];
   items: ShopItem[];
   owned: Set<string>;
   equipped: Partial<Record<ItemKind, ShopItem>>;
 }
 
-// Porte-monnaie du joueur : pièces gagnées moins pièces dépensées, articles possédés et équipés.
+// Porte-monnaie du joueur : pièces gagnées et offertes moins pièces dépensées, articles possédés et équipés.
 export async function loadWallet(): Promise<Wallet> {
-  const [claims, items, purchases, equipment] = await Promise.all([listClaims(), listItems(), listPurchases(), getEquipment()]);
+  const [claims, items, purchases, equipment, bonuses] = await Promise.all([listClaims(), listItems(), listPurchases(), getEquipment(), listBonuses()]);
   const byId = new Map(items.map((i) => [i.id, i]));
   const equipped: Wallet["equipped"] = {};
   for (const [kind, id] of Object.entries(equipment) as [ItemKind, string | null][]) {
@@ -43,8 +49,10 @@ export async function loadWallet(): Promise<Wallet> {
     if (item) equipped[kind] = item;
   }
   return {
-    coins: claims.reduce((n, c) => n + c.coins, 0) - purchases.reduce((n, p) => n + p.price, 0),
+    coins: claims.reduce((n, c) => n + c.coins, 0) + bonuses.reduce((n, b) => n + b.coins, 0)
+      - purchases.reduce((n, p) => n + p.price, 0),
     earnedXp: claims.reduce((n, c) => n + c.xp, 0),
+    bonuses: bonuses.map((b) => b.id),
     items,
     owned: new Set(purchases.map((p) => p.item_id)),
     equipped,

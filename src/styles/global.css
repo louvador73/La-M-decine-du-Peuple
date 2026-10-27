@@ -702,3 +702,16 @@ a.player-rank:hover { text-decoration: underline; }
 .top .brand { flex: 0 1 auto; overflow: hidden; }
 .brand-name { overflow: hidden; text-overflow: ellipsis; }
 .top .user { flex: none; max-width: 45%; }
+
+/* Welcome pack */
+.welcome-pack {
+  display: flex; align-items: center; gap: 16px; border-color: #fbbf24;
+  background: linear-gradient(120deg, color-mix(in srgb, #fde68a 35%, var(--surface)), var(--surface) 70%);
+}
+.welcome-emblem { flex: none; width: 64px; height: 64px; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .2)); }
+.welcome-text { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.welcome-actions { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: none; }
+@media (max-width: 560px) {
+  .welcome-pack { flex-wrap: wrap; }
+  .welcome-actions { flex-direction: row; width: 100%; justify-content: space-between; }
+}

@@ -111,6 +111,22 @@ export const EMBLEMS: Record<string, ReactNode> = {
       <ellipse cx="22.5" cy="32.5" rx="2.4" ry="1.4" fill="#e11d48" opacity=".18" /><ellipse cx="41.5" cy="32.5" rx="2.4" ry="1.4" fill="#e11d48" opacity=".18" />
     </>
   ),
+  // Pionnier : médaille d'or « OG » des inscrits d'avant la saison 1, rubans bleu et rouge.
+  pionnier: (
+    <>
+      <path d="M17 1h11l7 21H24z" fill="#2563eb" {...line} strokeWidth="2.4" />
+      <path d="M47 1H36l-7 21h11z" fill="#dc2626" {...line} strokeWidth="2.4" />
+      <path d="M24 1h4l7 21h-4z" fill="#fff" opacity=".5" />
+      <circle cx="32" cy="40" r="21" fill="#fbbf24" {...line} />
+      <circle cx="32" cy="40" r="15.5" fill="#f59e0b" stroke="#fde68a" strokeWidth="2" />
+      <path d="M19.5 46q-3-7 1-14M44.5 46q3-7-1-14" stroke="#b45309" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+      <path d="M18.6 41.5l-3-1.2M18.8 36.8l-2.8-2M21 32.6l-2-2.6M45.4 41.5l3-1.2M45.2 36.8l2.8-2M43 32.6l2-2.6" stroke="#b45309" strokeWidth="2.2" strokeLinecap="round" />
+      <text x="32" y="45.5" textAnchor="middle" fontSize="15" fontWeight="900" fontFamily="'Arial Black', Impact, system-ui, sans-serif"
+        fill="#fff" stroke={INK} strokeWidth="2.2" paintOrder="stroke" strokeLinejoin="round">OG</text>
+      <path d="M17 31q5-9 15-10" stroke="#fff" strokeWidth="2.6" opacity=".55" fill="none" strokeLinecap="round" />
+      <path d="m51 22 1.2 2.6 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4z" fill="#fff" stroke={INK} strokeWidth="1.2" strokeLinejoin="round" />
+    </>
+  ),
 };
 
 export function Emblem({ name, className }: { name: string; className?: string }) {
