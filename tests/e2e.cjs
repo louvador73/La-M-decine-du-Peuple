@@ -314,6 +314,13 @@ function check(cond, msg) {
     check(true, "classement de tout le site, avec la promo de chacun");
     check(!(await page.isVisible("text=Apparaître dans le classement")) && await page.isVisible(".board-row:has-text('Amine')"),
       "tout le monde apparaît au classement, même à 0 XP, sans option pour se masquer");
+    const lounis = backend.db.profiles.find((x) => x.username === "lounis");
+    lounis.leaderboard_visible = false;
+    await page.click(".chip:has-text('Cette semaine')");
+    await page.click(".chip:has-text('Depuis toujours')");
+    await page.waitForFunction(() => !document.querySelector(".board")?.innerText.includes("Lounis"));
+    check(true, "un compte retiré par l'admin (démo) n'apparaît plus au classement");
+    lounis.leaderboard_visible = true;
 
     // Dossier progressif fait par Amine : questions débloquées une à une
     await page.click(".nav >> text=S'entraîner");
