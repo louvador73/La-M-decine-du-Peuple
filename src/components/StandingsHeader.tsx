@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 
-// Classement, rang et statistiques, regroupés sous un seul onglet « Classement ».
+// Classement, rang et statistiques, regroupés sous un seul onglet « Communauté ».
 export const STANDINGS_PATHS = ["/classement", "/rangs", "/progression"];
 
 const TABS: [string, string, string][] = [
@@ -12,7 +12,7 @@ const TABS: [string, string, string][] = [
 export function StandingsHeader() {
   return (
     <>
-      <h1 className="page-title">Classement</h1>
+      <h1 className="page-title">Communauté</h1>
       <nav className="modes modes-3" aria-label="Classement, rang et statistiques">
         {TABS.map(([to, label, hint]) => (
           <NavLink key={to} to={to} className="mode-tab">
