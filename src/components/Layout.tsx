@@ -7,6 +7,7 @@ const LINKS: [string, string][] = [
   ["/libre", "S'entraîner"],
   ["/fiches", "Fiches de cours"],
   ["/progression", "Progression"],
+  ["/rangs", "Rangs"],
   ["/classement", "Classement"],
   ["/boutique", "Boutique"],
 ];

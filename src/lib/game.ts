@@ -19,22 +19,35 @@ export function levelFor(xp: number) {
   return { level, into: rest, needed: cost(level) };
 }
 
-// Grades par ordre croissant, avec le niveau à partir duquel on les obtient.
-const RANKS: [number, string][] = [
-  [0, "Tahane"],
-  [1, "P1 fébrile en pré-rentrée"],
-  [3, "P1 aguerri"],
-  [5, "P2-D1"],
-  [8, "Externe"],
-  [12, "Interne"],
-  [16, "Docteur"],
-  [20, "Chef de clinique"],
-  [25, "Professeur"],
-  [30, "PU-PH"],
-];
+// XP totale à atteindre pour arriver au niveau n.
+export function xpForLevel(n: number): number {
+  let xp = 0;
+  for (let l = 0; l < n; l++) xp += 100 * Math.max(1, l);
+  return xp;
+}
+
+// Grades par ordre croissant : niveau à partir duquel on les obtient, icône et couleur (page Rangs).
+export interface Rank { level: number; name: string; icon: string; color: string; minXp: number }
+
+export const RANKS: Rank[] = ([
+  [0, "Tahane", "sprout", "#8b8f98"],
+  [1, "P1 fébrile en pré-rentrée", "coffee", "#b7794a"],
+  [3, "P1 aguerri", "book", "#94a3b8"],
+  [5, "P2-D1", "stethoscope", "#d4a017"],
+  [8, "Externe", "clipboard", "#14b8a6"],
+  [12, "Interne", "syringe", "#3b82f6"],
+  [16, "Docteur", "pulse", "#6366f1"],
+  [20, "Chef de clinique", "shield", "#a855f7"],
+  [25, "Professeur", "cap", "#e11d48"],
+  [30, "PU-PH", "crown", "#06b6d4"],
+] as const).map(([level, name, icon, color]) => ({ level, name, icon, color, minXp: xpForLevel(level) }));
+
+export function rankIndexFor(level: number): number {
+  return RANKS.reduce((found, r, i) => (level >= r.level ? i : found), 0);
+}
 
 export function rankFor(level: number): string {
-  return [...RANKS].reverse().find(([min]) => level >= min)![1];
+  return RANKS[rankIndexFor(level)].name;
 }
 
 // Jours consécutifs avec au moins une réponse, jusqu'à aujourd'hui (ou hier si rien encore aujourd'hui).

@@ -514,12 +514,16 @@ function check(cond, msg) {
     await page.waitForSelector("text=Bonjour Karim");
 
     // Largeur : pas de défilement horizontal sur mobile
-    for (const p of ["/", "/libre", "/colle", "/ancrage", "/fiches", "/progression", "/boutique", "/classement", "/dossiers", "/rejoindre/instagram"]) {
+    for (const p of ["/", "/libre", "/colle", "/ancrage", "/fiches", "/progression", "/rangs", "/boutique", "/classement", "/dossiers", "/rejoindre/instagram"]) {
       await page.goto(BASE + p);
       await page.waitForTimeout(400);
       const w = await page.evaluate(() => document.documentElement.scrollWidth);
       check(w <= 390, `pas de débordement horizontal sur ${p} (${w}px)`);
     }
+    await page.goto(`${BASE}/rangs`);
+    await page.waitForSelector(".my-rank-name");
+    check(await page.locator(".rank-tile").count() === 10 && await page.locator(".rank-tile.current").count() === 1,
+      "page Rangs : les 10 grades, le mien mis en avant");
 
     // Bureau
     await page.setViewportSize({ width: 1280, height: 900 });

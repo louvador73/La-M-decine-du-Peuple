@@ -96,7 +96,7 @@ export function HomePage() {
       <section className="player" style={equipped.color ? { "--badge-a": equipped.color.style.a, "--badge-b": equipped.color.style.b } as CSSProperties : undefined}>
         <LevelBadge level={level} frame={equipped.frame} color={equipped.color} />
         <div className="player-main">
-          <div className="player-rank">{rankFor(level)} · niveau {level}</div>
+          <Link to="/rangs" className="player-rank">{rankFor(level)} · niveau {level}</Link>
           <h1 className="player-name">Bonjour {name} <TitleChip title={equipped.title} /></h1>
           <div className="xp" role="progressbar" aria-label="Expérience" aria-valuemin={0} aria-valuemax={needed} aria-valuenow={into}>
             <span style={{ width: `${(100 * into) / needed}%` }} />
