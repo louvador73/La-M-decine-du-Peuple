@@ -33,6 +33,7 @@ Fait :
 - Classement pour tous (migration `20261027020000_leaderboard_everyone.sql`, appliquée) : tous les joueurs visibles de la promo apparaissent, même à 0 XP ; les comptes sans promo ont été rangés dans « D1 2026-2027 » (seule promo).
 - Plus d'option « se masquer » (migration `20261027030000_leaderboard_no_hiding.sql`, appliquée) : tous les inscrits apparaissent au classement de leur promo ; `set_leaderboard_visible` n'est plus appelable.
 - Compte de démo « Dr Tachycarde » (`demo`) retiré du classement (migration `20261028000000_leaderboard_hide_demo.sql`, appliquée) : `profiles.leaderboard_visible = false` n'est plus réglable par les joueurs, seulement en base.
+- Réponses conservées quand un QCM est supprimé (migration `20261028010000_attempts_keep_on_delete.sql`, appliquée le 27/10) : plus de clé étrangère `attempts.question_id` → `questions`, donc plus de suppression en cascade. L'XP des joueurs ne baisse plus quand une banque ou un QCM est supprimé. Contexte : le 27/10, la suppression de la banque « Annales des profs » (82 QCM) avait effacé les réponses correspondantes et fait baisser l'XP (non récupérable). Les annales sont à réimporter (SQI 2024 dans `seed/sqi-2024.json` ; SQI 2022 et 2023 depuis le Drive « DEBRIEF CARDIO », images toujours dans `qcm-images/annales/`).
 - Site en ligne sur Vercel : https://la-m-decine-du-peuple-kjcr.vercel.app (connexion de Lounis vérifiée côté Supabase). Le réseau de l'environnement cloud bloque ce domaine tant qu'il n'est pas ajouté aux domaines autorisés.
 
 Reste à faire :
