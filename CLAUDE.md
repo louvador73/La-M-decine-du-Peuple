@@ -39,5 +39,6 @@ Reste à faire :
 1. Désactiver l'inscription libre de Supabase (toujours ouverte au 26/10) : le jeton n'a pas le droit `project_admin_write`, Lounis doit le faire dans le tableau de bord (Authentication → Sign In / Providers → « Allow new users to sign up »). Sans effet sur les liens d'invitation, qui passent par la fonction `signup`.
 2. Lounis change son mot de passe temporaire (le site le lui demandera à sa prochaine connexion).
 3. Supprimer le jeton Supabase une fois le site en ligne.
+4. Prochaine étape demandée par Lounis (27/10) : importer les annales UNESS (plateforme de la fac) dans le site, sur le modèle des annales des profs (banque, tags Source/Annale, explications par proposition). UNESS demande une connexion : Lounis doit fournir les annales (export, captures ou PDF).
 
 La clé `service_role` (récupérée via `GET /v1/projects/{ref}/api-keys?reveal=true`) ne doit jamais être écrite dans Git.
