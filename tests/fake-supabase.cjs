@@ -410,7 +410,7 @@ function createBackend() {
           xp: answers.reduce((n, a) => n + 10 + Math.round(10 * Number(a.score)), 0) + quests.reduce((n, c) => n + c.xp, 0),
           answers: answers.length, frame: eq.frame ?? null, title: eq.title ?? null, color: eq.color ?? null,
         };
-      }).filter((r) => r.xp > 0 || (r.is_me && body.p_period !== "lastmonth")).sort((a, b) => b.xp - a.xp || a.name.localeCompare(b.name));
+      }).filter((r) => body.p_period !== "lastmonth" || r.xp > 0).sort((a, b) => b.xp - a.xp || a.name.localeCompare(b.name));
       rows.forEach((r, i) => { r.rank = i > 0 && rows[i - 1].xp === r.xp ? rows[i - 1].rank : i + 1; });
       return reply(200, rows);
     }

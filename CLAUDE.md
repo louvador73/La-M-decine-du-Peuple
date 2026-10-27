@@ -30,6 +30,7 @@ Fait :
 - Avatar Kylian (migration `20261027000000_avatar_kylian.sql`, appliquée) : premier cadre « avatar » (`style.emblemPos = 'avatar'`), l'emblème remplit le badge et le niveau passe dans une pastille ; dessin dans `src/components/Emblems.tsx`.
 - Welcome pack (migration `20261027010000_welcome_pack.sql`, appliquée) : table `bonuses` (pièces offertes, comptées dans `coin_balance()`), cadre exclusif « Pionnier » (`cadre-pionnier`, hors vente, `style.exclusive`). Les 22 inscrits du 27/10 l'ont reçu ; le déclencheur `welcome_pack` sur `profiles` l'offre aux nouveaux jusqu'au 1er novembre 2026 (heure de Paris). Bannière sur l'accueil.
 - Onglet « Communauté » (`src/components/StandingsHeader.tsx`) : sous-onglets Classement (`/classement`), Mon rang (`/rangs`) et Statistiques (`/progression`).
+- Classement pour tous (migration `20261027020000_leaderboard_everyone.sql`, appliquée) : tous les joueurs visibles de la promo apparaissent, même à 0 XP ; les comptes sans promo ont été rangés dans « D1 2026-2027 » (seule promo).
 - Site en ligne sur Vercel : https://la-m-decine-du-peuple-kjcr.vercel.app (connexion de Lounis vérifiée côté Supabase). Le réseau de l'environnement cloud bloque ce domaine tant qu'il n'est pas ajouté aux domaines autorisés.
 
 Reste à faire :
