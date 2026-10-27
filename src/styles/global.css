@@ -698,5 +698,7 @@ button.folder { font: inherit; text-align: left; cursor: pointer; position: rela
 }
 a.player-rank { display: block; text-decoration: none; }
 a.player-rank:hover { text-decoration: underline; }
-/* En-tête sur petit écran : le pseudo ne chevauche plus le nom du site. */
-@media (max-width: 440px) { .top .user .muted { display: none; } }
+/* En-tête sur petit écran : le nom du site se raccourcit au lieu de passer sous le pseudo. */
+.top .brand { flex: 0 1 auto; overflow: hidden; }
+.brand-name { overflow: hidden; text-overflow: ellipsis; }
+.top .user { flex: none; max-width: 45%; }
