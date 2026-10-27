@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { StandingsHeader } from "../components/StandingsHeader";
-import { getMySettings, leaderboard, listPrizes, listPromos, setLeaderboardVisible, setMyPromo } from "../api/leaderboard";
+import { getMySettings, leaderboard, listPrizes, listPromos, setMyPromo } from "../api/leaderboard";
 import { listItems } from "../api/shop";
 import { useAuth } from "../auth/AuthProvider";
 import { LevelBadge, TitleChip } from "../components/Cosmetics";
@@ -57,7 +57,6 @@ export function LeaderboardPage() {
 
   const rows = board.data ?? [];
   const podium = rows.filter((r) => r.rank <= 3 && r.xp > 0).slice(0, 3);
-  const me = rows.find((r) => r.is_me);
 
   return (
     <>
@@ -71,11 +70,6 @@ export function LeaderboardPage() {
             <option value="">— Choisir —</option>
             {promos.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select>
-        </label>
-        <label className="check">
-          <input type="checkbox" checked={settings.leaderboard_visible} disabled={saving}
-            onChange={(e) => change(() => setLeaderboardVisible(e.target.checked))} />
-          Apparaître dans le classement des autres
         </label>
       </section>
 
@@ -161,9 +155,6 @@ export function LeaderboardPage() {
                 ))}
               </ol>
             </section>
-          )}
-          {me && !settings.leaderboard_visible && (
-            <p className="muted small center">Tu es masqué : les autres ne voient pas ta ligne.</p>
           )}
         </>
       )}

@@ -392,8 +392,7 @@ function createBackend() {
       const since = { week: monday.getTime(), month: monthStart, lastmonth: lastStart }[body.p_period] ?? -Infinity;
       const until = body.p_period === "lastmonth" ? monthStart : Infinity;
       const inRange = (t) => Date.parse(t) >= since && Date.parse(t) < until;
-      const players = db.profiles.filter((x) => (x.leaderboard_visible || x.id === me.id)
-        && (body.p_scope === "all" || (me.promo_id && x.promo_id === me.promo_id)));
+      const players = db.profiles.filter((x) => body.p_scope === "all" || (me.promo_id && x.promo_id === me.promo_id));
       const rows = players.map((x) => {
         // Comme en SQL : chaque QCM ne compte qu'une fois par jour, avec sa meilleure note.
         const best = new Map();

@@ -15,18 +15,13 @@ export async function deletePromo(id: string): Promise<void> {
   must(await supabase.from("promos").delete().eq("id", id));
 }
 
-export async function getMySettings(userId: string): Promise<{ promo_id: string | null; leaderboard_visible: boolean }> {
-  const rows = must(await supabase.from("profiles").select("promo_id, leaderboard_visible").eq("id", userId)) as
-    { promo_id: string | null; leaderboard_visible: boolean }[];
-  return rows[0] ?? { promo_id: null, leaderboard_visible: true };
+export async function getMySettings(userId: string): Promise<{ promo_id: string | null }> {
+  const rows = must(await supabase.from("profiles").select("promo_id").eq("id", userId)) as { promo_id: string | null }[];
+  return rows[0] ?? { promo_id: null };
 }
 
 export async function setMyPromo(promoId: string | null): Promise<void> {
   must(await supabase.rpc("set_my_promo", { p_promo: promoId }));
-}
-
-export async function setLeaderboardVisible(visible: boolean): Promise<void> {
-  must(await supabase.rpc("set_leaderboard_visible", { p_visible: visible }));
 }
 
 export async function leaderboard(scope: LeaderboardScope, period: LeaderboardPeriod): Promise<LeaderboardRow[]> {

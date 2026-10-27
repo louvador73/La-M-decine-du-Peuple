@@ -312,13 +312,8 @@ function check(cond, msg) {
     await page.click(".chip:has-text('Tout le site')");
     await page.waitForSelector(".board-promo:has-text('D1 2026-2027')");
     check(true, "classement de tout le site, avec la promo de chacun");
-    const lounis = backend.db.profiles.find((x) => x.username === "lounis");
-    lounis.leaderboard_visible = false;
-    await page.click(".chip:has-text('Cette semaine')");
-    await page.click(".chip:has-text('Depuis toujours')");
-    await page.waitForFunction(() => !document.querySelector(".board")?.innerText.includes("Lounis"));
-    check(true, "un joueur masqué n'apparaît plus chez les autres");
-    lounis.leaderboard_visible = true;
+    check(!(await page.isVisible("text=Apparaître dans le classement")) && await page.isVisible(".board-row:has-text('Amine')"),
+      "tout le monde apparaît au classement, même à 0 XP, sans option pour se masquer");
 
     // Dossier progressif fait par Amine : questions débloquées une à une
     await page.click(".nav >> text=S'entraîner");
