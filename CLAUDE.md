@@ -9,7 +9,7 @@ Site de QCM de médecine (React + TypeScript + Vite, Supabase, hébergement Verc
 ## Communication
 
 - Règle de Lounis (29/10) : chaque nouveauté créée avec l'IA (fonctionnalité, matière, annales converties…) doit être présentée dans un post Instagram, par exemple en « avant / après » (original flouté, en citant la source, puis le rendu sur le site). Idées et suivi sur la page Notion « Idées de contenus Instagram ».
-- Messages aux inscrits (e-mails envoyés depuis le Gmail de Lounis) : toujours signer « La Médecine du Peuple », jamais « Lounis ».
+- Messages aux inscrits : toujours signer « La Médecine du Peuple », jamais « Lounis ». Lounis veut rester anonyme (29/10) : ne plus rien envoyer depuis son Gmail personnel ; attendre l'adresse dédiée au site qu'il doit créer.
 
 ## Mise en ligne — état au 25/10/2026
 
