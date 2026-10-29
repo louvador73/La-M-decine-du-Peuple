@@ -49,7 +49,7 @@ export function QuestionEditor() {
   const isNew = !id || id === "nouveau";
   const navigate = useNavigate();
   const carry = (useLocation().state as { carry?: Partial<Form> } | null)?.carry;
-  const { lib, error: libError, reload: reloadLib } = useLibrary();
+  const { lib, error: libError, reload: reloadLib } = useLibrary({ all: true });
   const [form, setForm] = useState<Form | null>(isNew ? toForm(null) : null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);

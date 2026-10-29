@@ -12,7 +12,7 @@ import type { QuestionType } from "../types";
 const PAGE = 50;
 
 export function QuestionsAdmin() {
-  const { lib, error, reload } = useLibrary();
+  const { lib, error, reload } = useLibrary({ all: true });
   const [search, setSearch] = useState("");
   const [bankId, setBankId] = useState("all");
   const [type, setType] = useState<QuestionType | "all">("all");

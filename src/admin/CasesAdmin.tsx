@@ -7,7 +7,7 @@ import type { CaseFile } from "../types";
 
 // Dossiers progressifs : on les crée par l'import ; ici on corrige leur titre et leur énoncé, ou on les supprime.
 export function CasesAdmin() {
-  const { lib, error, reload } = useLibrary();
+  const { lib, error, reload } = useLibrary({ all: true });
   const [editing, setEditing] = useState<CaseFile | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
 

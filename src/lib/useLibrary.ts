@@ -1,7 +1,10 @@
 import { useMemo } from "react";
+import { useAuth } from "../auth/AuthProvider";
 import { listBanks, listCases, listQuestions, listTags } from "../api/content";
+import { getMySettings, listPromos } from "../api/leaderboard";
 import { listAttempts, listCards } from "../api/progress";
-import type { Attempt, Bank, Card, CaseFile, Question, Tag } from "../types";
+import type { Attempt, Bank, Card, CaseFile, Profile, Question, Tag } from "../types";
+import { DEFAULT_LEVEL, scopeLibrary } from "./levels";
 import { useAsync } from "./useAsync";
 
 export interface Library {
@@ -11,14 +14,32 @@ export interface Library {
   cases: CaseFile[];
   tagById: Map<string, Tag>;
   caseById: Map<string, CaseFile>;
+  hiddenUeNames: Set<string>; // UE d'une autre année : leurs fiches sont masquées aussi
 }
 
-// Contenu complet de la banque (QCM, tags, banques).
-export function useLibrary() {
+// Année d'études de l'étudiant connecté, d'après sa promo (D1 par défaut). Null = tout voir.
+export async function myLevel(profile: Profile | null): Promise<string | null> {
+  if (!profile || profile.role !== "user") return null;
+  const { promo_id } = await getMySettings(profile.id);
+  const promo = promo_id ? (await listPromos()).find((p) => p.id === promo_id) : undefined;
+  return promo?.level ?? DEFAULT_LEVEL;
+}
+
+// Noms des UE d'une autre année que celle de l'étudiant (leurs fiches de cours sont masquées).
+export async function hiddenUeNames(profile: Profile | null): Promise<Set<string>> {
+  const [tags, level] = await Promise.all([listTags(), myLevel(profile)]);
+  return new Set(tags.filter((t) => t.category === "UE" && level && t.level && t.level !== level).map((t) => t.name));
+}
+
+// Contenu de la banque (QCM, tags, banques, dossiers). Côté étudiant, limité à l'année de sa promo ;
+// les pages d'administration passent { all: true } pour tout voir.
+export function useLibrary({ all = false }: { all?: boolean } = {}) {
+  const { profile } = useAuth();
   const res = useAsync(async () => {
-    const [questions, tags, banks, cases] = await Promise.all([listQuestions(), listTags(), listBanks(), listCases()]);
-    return { questions, tags, banks, cases };
-  }, []);
+    const [questions, tags, banks, cases, level] = await Promise.all(
+      [listQuestions(), listTags(), listBanks(), listCases(), all ? null : myLevel(profile)] as const);
+    return scopeLibrary({ questions, tags, banks, cases }, level);
+  }, [all, profile?.id, profile?.role]);
   const lib = useMemo<Library | null>(() => res.data && {
     ...res.data,
     tagById: new Map(res.data.tags.map((t) => [t.id, t])),

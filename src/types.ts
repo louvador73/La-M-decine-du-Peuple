@@ -30,6 +30,7 @@ export interface Tag {
   name: string;
   category: string;
   color: string | null;
+  level?: string | null; // année d'études (D1, P2…) pour les tags d'UE
 }
 
 export interface Bank {
@@ -140,6 +141,7 @@ export type Equipment = Partial<Record<ItemKind, string | null>>;
 export interface Promo {
   id: string;
   name: string;
+  level?: string | null;
 }
 
 export type LeaderboardScope = "promo" | "all";

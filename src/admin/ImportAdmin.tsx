@@ -12,7 +12,7 @@ import type { Question } from "../types";
 const baseName = (s: string) => s.split(/[\\/]/).pop()!.toLowerCase();
 
 export function ImportAdmin() {
-  const { lib, error, reload } = useLibrary();
+  const { lib, error, reload } = useLibrary({ all: true });
   const [text, setText] = useState("");
   const [images, setImages] = useState<File[]>([]);
   const [bankName, setBankName] = useState("");

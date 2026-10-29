@@ -98,7 +98,7 @@ export async function deleteQuestions(ids: string[]) {
 // ---------- Tags ----------
 
 export async function listTags(): Promise<Tag[]> {
-  return must(await supabase.from("tags").select("id, name, category, color").order("category").order("name")) as Tag[];
+  return must(await supabase.from("tags").select("id, name, category, color, level").order("category").order("name")) as Tag[];
 }
 
 export async function tagUsage(): Promise<Map<string, number>> {

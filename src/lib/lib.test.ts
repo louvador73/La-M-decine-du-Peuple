@@ -5,6 +5,7 @@ import { parseImport, parseTag } from "./importFormat";
 import { gradeFor, normalize, scoreAnswer } from "./scoring";
 import { DAY, isDue, review, startOfDay, type Grade, type Schedule } from "./srs";
 import { levelFor, rankFor, seasonOf, streakFor, xpFor } from "./game";
+import { scopeLibrary } from "./levels";
 
 const T0 = new Date(2026, 9, 25, 10).getTime();
 
@@ -182,5 +183,34 @@ describe("saisons du classement", () => {
     expect(seasonOf(new Date(2026, 10, 1))).toBe(1);
     expect(seasonOf(new Date(2026, 11, 15))).toBe(2);
     expect(seasonOf(new Date(2027, 0, 3))).toBe(3);
+  });
+});
+
+describe("espaces par année", () => {
+  const tags = [
+    { id: "cardio", name: "Cardiologie", category: "UE", color: null, level: "D1" },
+    { id: "endoc", name: "Endocrinologie", category: "UE", color: null, level: "P2" },
+    { id: "claude", name: "Claude", category: "Source", color: null },
+  ];
+  const q = (id: string, tag_ids: string[], case_id: string | null = null) => ({ id, tag_ids, case_id }) as unknown as Question;
+  const raw = {
+    questions: [q("d1", ["cardio", "claude"]), q("p2", ["endoc"], "dp-p2"), q("libre", ["claude"])],
+    tags, banks: [],
+    cases: [{ id: "dp-p2" }] as never[],
+  };
+
+  it("un étudiant P2 ne voit que les UE de P2 (et les QCM sans UE)", () => {
+    const s = scopeLibrary(raw, "P2");
+    expect(s.questions.map((x) => x.id)).toEqual(["p2", "libre"]);
+    expect(s.tags.map((t) => t.id)).toEqual(["endoc", "claude"]);
+    expect(s.cases).toHaveLength(1);
+    expect([...s.hiddenUeNames]).toEqual(["Cardiologie"]);
+  });
+
+  it("un étudiant D1 ne voit pas les dossiers de P2 ; sans année, tout est visible", () => {
+    const s = scopeLibrary(raw, "D1");
+    expect(s.questions.map((x) => x.id)).toEqual(["d1", "libre"]);
+    expect(s.cases).toHaveLength(0);
+    expect(scopeLibrary(raw, null).questions).toHaveLength(3);
   });
 });
