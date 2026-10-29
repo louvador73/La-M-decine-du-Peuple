@@ -1,0 +1,215 @@
+# Format : « # DP Titre », « @ énoncé du dossier », « Q énoncé » (QRM) / « Q* » (QRU) / « R » (réponse courte),
+# « + » proposition juste / « - » fausse, « | » sépare l'explication, « = » réponses acceptées (séparées par ;), « ! » commentaire.
+# DP Hirsutisme et HTA de la femme jeune
+@ Madame X, 32 ans, essaie d'avoir un enfant avec son conjoint depuis 6 mois, sans succès. Elle vient vous consulter et vous notez plusieurs problèmes : depuis qu'elle a arrêté la pilule, ses règles ne sont pas revenues (premières règles à 13 ans, vite régulières, pilule de 18 ans jusqu'à l'arrêt il y a 6 mois) ; elle doit s'épiler dans des régions où elle ne le faisait pas auparavant (menton, lèvre supérieure, autour des mamelons, ligne ombilico-pubienne) ; une prise de poids est apparue depuis un an, environ 6 kg (actuellement 76 kg pour 167 cm) ; elle a une faiblesse musculaire, en particulier dans les jambes, et du mal à monter les escaliers ; enfin, sa tension artérielle est de 170/105 mmHg.
+Q Quel(s) signe(s) clinique(s) vous semble(nt) important(s) dans ce dossier ?
+- Aménorrhée primaire | Faux. Elle a eu des règles régulières : c'est une aménorrhée SECONDAIRE (absence de règles depuis 6 mois après arrêt de la pilule).
+- Perte de poids | Faux. Elle a PRIS 6 kg en un an.
++ Hirsutisme | Vrai. Pilosité de topographie masculine (menton, lèvre supérieure, aréoles, ligne ombilico-pubienne) : signe d'hyperandrogénie.
++ Hypertension artérielle systolique | Vrai. 170 mmHg de systolique.
+- Tension artérielle diastolique normale | Faux. 105 mmHg de diastolique, c'est élevé (normale < 90).
+Q La patiente a regardé sur internet et a trouvé qu'elle pourrait peut-être avoir un syndrome des ovaires polykystiques. Quel(s) est (sont) le(s) critère(s) diagnostique(s) de SOPK ?
++ Règles irrégulières | Vrai. Troubles du cycle (oligo-anovulation), 1er critère de Rotterdam.
+- Prise de poids | Faux. Fréquente dans le SOPK mais ce n'est pas un critère diagnostique.
++ Hyperandrogénie | Vrai. Clinique (hirsutisme, acné) ou biologique : 2e critère de Rotterdam.
++ Ovaires polykystiques à l'échographie | Vrai. 3e critère de Rotterdam (il en faut 2 sur 3).
+- L'absence d'ovaires polykystiques à l'échographie élimine le diagnostic | Faux. Deux critères sur trois suffisent : l'échographie peut être normale.
+Q Le taux de testostérone de la patiente est modérément élevé. Un SOPK semble peu probable car la patiente n'a eu aucune irrégularité menstruelle dans son adolescence. Une échographie ovarienne ne retrouve pas d'aspect micropolykystique des ovaires, qui ont un volume normal ; elle laisse un doute sur une image surrénalienne droite. Une TDM abdominale confirme une image surrénalienne droite. À propos de la surrénale, quelle(s) est (sont) la (les) réponse(s) valide(s) ?
++ La glande surrénale est composée d'un cortex et d'une médullaire | Vrai.
++ La zone glomérulée sécrète les minéralocorticoïdes | Vrai. Aldostérone.
+- La zone fasciculée sécrète les androgènes | Faux. Elle sécrète les glucocorticoïdes (cortisol) ; les androgènes viennent surtout de la zone réticulée.
+- La zone réticulée sécrète les catécholamines | Faux. Les catécholamines viennent de la médullosurrénale.
++ Le cortex surrénalien est composé de 3 zones | Vrai. Glomérulée, fasciculée, réticulée (de l'extérieur vers l'intérieur).
+Q Quelle(s) hormone(s) surrénalienne(s) peut (peuvent) être responsable(s) de l'hypertension artérielle ?
++ Cortisol | Vrai. Syndrome de Cushing : effet minéralocorticoïde à forte dose, sensibilité accrue aux catécholamines.
++ Aldostérone | Vrai. Hyperaldostéronisme primaire (adénome de Conn).
++ Adrénaline | Vrai. Phéochromocytome.
++ Noradrénaline | Vrai. Phéochromocytome.
+- Androgènes | Faux. Ils donnent hirsutisme et virilisation, pas d'HTA.
+Q À propos des tumeurs surrénaliennes, quelle(s) est (sont) la (les) réponse(s) correcte(s) ?
+- Les adénomes qui sécrètent du cortisol provoquent une acromégalie | Faux. L'acromégalie est due à l'hormone de croissance (adénome hypophysaire somatotrope).
++ Les adénomes qui sécrètent du cortisol provoquent un syndrome de Cushing | Vrai.
++ Un phéochromocytome est une tumeur de la médullosurrénale | Vrai. Tumeur sécrétant des catécholamines.
++ L'adénome de Conn est responsable d'un hyperaldostéronisme primaire | Vrai.
+- L'adénome de Conn est une tumeur maligne | Faux. C'est un adénome, donc bénin.
+Q Si vous suspectez un phéochromocytome chez la patiente, quel(s) signe(s) clinique(s) peut (peuvent) être présent(s) ?
++ Hypertension artérielle | Vrai. Permanente ou paroxystique.
++ Sueurs | Vrai. Triade de Ménard : céphalées, sueurs, palpitations.
++ Palpitations | Vrai.
++ Pâleur | Vrai. Vasoconstriction lors des crises.
+- Dépression | Faux. Ce n'est pas un signe du phéochromocytome.
+Q La patiente n'a pas de signe clinique en faveur d'un phéochromocytome. Par ailleurs, la mesure des dérivés méthoxylés des catécholamines est normale, éliminant cette pathologie. Vous suspectez un syndrome de Cushing. Quel(s) signe(s) clinique(s) peut (peuvent) être présent(s) ?
++ Érythrose faciale | Vrai. Visage rouge, bouffi (faciès cushingoïde).
++ Vergetures pourpres | Vrai. Larges, rouge violacé (fragilité cutanée par catabolisme protidique).
++ Bosse de bison | Vrai. Répartition facio-tronculaire des graisses.
+- Visage pâle | Faux. Le visage est érythrosique.
+- Ailes du nez élargies | Faux. C'est un signe d'acromégalie.
+R Finalement, vos explorations biologiques confirment un hypercortisolisme. Vous savez que, dans ce contexte, les nodules surrénaliens peuvent être réactionnels à une maladie de Cushing, donc à un adénome hypophysaire sécrétant. Quelle hormone dosez-vous pour différencier un hypercortisolisme surrénalien d'un hypercortisolisme d'origine hypophysaire ?
+= ACTH ; ACTH plasmatique ; Dosage de l'ACTH ; Corticotrophine
+! L'ACTH est effondrée si le cortisol vient d'une tumeur surrénalienne (rétrocontrôle négatif), normale ou élevée dans la maladie de Cushing (adénome hypophysaire corticotrope).
+# DP Diabète de type 1 sous pompe
+@ Thomas P., 29 ans, ingénieur spécialiste aéronautique, présente un diabète de type 1 depuis l'âge de 17 ans, sans autres antécédents personnels ou familiaux. Vous le recevez en consultation pour la première fois. Il pèse 60 kg pour une taille de 172 cm, et son examen clinique est sans particularité. Il est traité depuis 5 ans par une pompe à insuline, délivrant un analogue rapide de l'insuline par voie sous-cutanée.
+Q Thomas commence la consultation en vous challengeant sur vos connaissances en matière de diabète. Les affirmations suivantes concernant le diabète de type 1 sont-elles exactes ?
++ Taux plasmatique d'insuline et de C-peptide bas au regard de la glycémie | Vrai. Carence insulinique par destruction des cellules bêta.
+- Présence d'anticorps anti-glutamate décarboxylase dans le plasma exerçant un effet cytotoxique sur les cellules bêta des îlots pancréatiques | Faux. Les anti-GAD sont des marqueurs de l'auto-immunité, ils ne sont pas cytotoxiques : la destruction est faite par les lymphocytes T.
++ Présence de lymphocytes T cytotoxiques que l'on pourrait activer en présence de tissu pancréatique | Vrai. Ce sont les effecteurs de la destruction des cellules bêta.
+- Destruction de toutes les cellules endocrines des îlots pancréatiques par les cellules lymphocytaires du patient | Faux. Seules les cellules bêta sont détruites (les cellules alpha, delta… persistent).
++ Destruction des cellules bêta des îlots pancréatiques par les cellules lymphocytaires du patient | Vrai.
+Q Pendant la consultation, vous avez demandé à Thomas de réaliser une bandelette urinaire, qui a confirmé la présence d'une glycosurie (2+). Dans le même temps, Thomas a vérifié sa glycémie interstitielle à l'aide d'un capteur de glucose : 235 mg/dL. Indiquez les propositions qui vous paraissent correctes.
++ La présence d'une glycosurie signifie que la glycémie a dépassé le seuil de réabsorption tubulaire du glucose depuis la précédente miction | Vrai.
++ Le seuil rénal de réabsorption tubulaire est généralement de l'ordre de 180 mg/dL chez l'adulte jeune | Vrai. Environ 1,8 g/L.
++ Si la quantification précise de cette glycosurie donne 50 grammes sur les urines de 24 h, cela traduit une déperdition énergétique de 200 kcal par jour | Vrai. 50 g × 4 kcal/g = 200 kcal.
++ La persistance d'une glycosurie importante s'associe à une polyurie, d'origine osmotique, qui correspond à de l'eau liée et non pas libre | Vrai.
+- L'absence de glycosurie permet le plus souvent d'écarter l'existence d'une hyperglycémie : c'est pour cela qu'on utilise volontiers des bandelettes urinaires pour dépister un diabète | Faux. Une hyperglycémie sous le seuil rénal (jusqu'à 1,8 g/L) ne donne pas de glycosurie : la bandelette n'est pas un test de dépistage fiable.
+Q Vous vous attendez à ce que l'insulinothérapie agisse sur le métabolisme lipidique de Thomas de la manière suivante :
++ Stimulation de la lipogenèse | Vrai. L'insuline est anabolique.
+- Stimulation de la lipolyse | Faux. Elle l'inhibe.
+- Stimulation de la cétogenèse | Faux. Elle l'inhibe (la carence en insuline donne la cétose).
++ Inhibition de la lipase hormonosensible, permettant d'éviter la dégradation des triglycérides contenus dans les adipocytes | Vrai.
++ Stimulation de la lipoprotéine lipase, permettant de dégrader les particules riches en triglycérides du sang circulant | Vrai.
+Q* Une pompe à insuline fait pénétrer l'insuline à travers une canule en téflon insérée dans le tissu sous-cutané, changée tous les 3 jours. Admettons que Thomas ait posé une nouvelle canule le soir vers 23 h et que cette pose l'ait coudée, empêchant l'insuline de circuler. En quelques heures, pendant son sommeil, Thomas va se retrouver en carence aiguë d'insuline. Décrivez les symptômes qui risquent de survenir, dans leur ordre chronologique habituel d'apparition.
+- Vomissements, puis douleurs abdominales, puis polyurie, puis troubles du rythme, puis polypnée | Faux. La polyurie (hyperglycémie) apparaît en premier.
++ Polyurie, puis douleurs abdominales, puis polypnée, puis troubles du rythme | Vrai. Hyperglycémie et polyurie osmotique, puis cétose (troubles digestifs), puis acidose (polypnée de Kussmaul), puis troubles du rythme liés à la kaliémie.
+- Troubles du rythme, puis polypnée, puis vomissements, puis polyurie | Faux. Ordre inversé.
+- Vomissements, puis polyurie, puis troubles du rythme, puis douleurs abdominales, puis polypnée | Faux.
+- Polypnée, puis troubles du rythme, puis vomissements, puis polyurie | Faux.
+! Sous pompe, il n'y a pas de réserve d'insuline lente : une interruption entraîne une cétose en quelques heures.
+R Thomas est équipé d'une pompe à insuline et d'un capteur mesurant sa glycémie en continu. Il implémente dans sa pompe un programme qu'il a conçu lui-même, qui pilote le débit en fonction de la glycémie ; le paramètre « durée d'action de l'insuline » y joue un rôle essentiel (environ 4 h pour l'insuline rapide sous-cutanée). Supposons qu'il ait renseigné une durée d'action trop courte par rapport à la réalité. Cette erreur risque-t-elle d'augmenter le risque d'hypoglycémie ou d'hyperglycémie ?
+= Hypoglycémie ; Hypo ; Risque d'hypoglycémie ; Hypoglycémies
+! L'algorithme croit que l'insuline déjà injectée n'agit plus, alors qu'elle agit encore : il en rajoute, ce qui cumule les doses (« insulin stacking ») et expose à l'hypoglycémie.
+Q Après quelques années, Thomas néglige son diabète. Vous le recevez aux urgences : il a interrompu son traitement par insuline depuis 72 h, il est dans un état stuporeux, il présente des douleurs abdominales diffuses depuis plusieurs heures et a vomi à deux reprises. Dans vos investigations, vous vous attendez à observer :
++ Une fréquence respiratoire à 40/min | Vrai. Polypnée de Kussmaul, compensation respiratoire de l'acidose.
+- Une fréquence respiratoire à 18/min | Faux. Fréquence normale, peu compatible avec une acidocétose sévère.
++ Une réserve alcaline à 10 mmol/L | Vrai. Acidose métabolique (normale 24 à 28 mmol/L).
+- Une réserve alcaline à 30 mmol/L | Faux. Ce serait une alcalose.
++ Une kaliémie à 6 mmol/L | Vrai. Hyperkaliémie de transfert à l'admission (acidose, carence en insuline), malgré un déficit potassique global.
+- Une kaliémie à 2 mmol/L | Faux. L'hypokaliémie apparaît plutôt sous traitement (l'insuline fait rentrer le potassium dans les cellules).
+Q Parmi les explorations biologiques effectuées à l'admission, vous mesurez l'hémoglobine glyquée (HbA1c) : 13 % (valeurs normales du laboratoire 4 à 6 %). Les informations suivantes concernant l'HbA1c sont exactes :
+- La formation d'HbA1c est liée à la fixation de résidus osidiques sur les molécules d'hémoglobine par un mécanisme enzymatique activé par la carence en insuline | Faux. La glycation est NON enzymatique.
++ La glycation de l'hémoglobine est une modification post-traductionnelle de l'hémoglobine, liée à la présence de sucres réducteurs | Vrai.
++ La formation de l'HbA1c est fonction de l'intensité et de la durée de l'exposition à l'hyperglycémie | Vrai. Elle reflète la glycémie moyenne des 2 à 3 derniers mois.
+- L'HbA1c appartient à la famille des produits avancés de glycation, dont l'accumulation contribue aux complications du diabète | Faux. L'HbA1c est un produit précoce de glycation (produit d'Amadori), pas un produit avancé.
++ Le taux d'HbA1c est influencé par l'état de l'hématopoïèse du patient | Vrai. Durée de vie des globules rouges : faussé par une anémie, une hémolyse, une transfusion.
+Q Nous sommes 10 ans plus tard. Thomas s'est soigné de façon très relâchée. Il s'apprête à partir pour un voyage au Népal avec des ascensions himalayennes. Vous le lui déconseillez car il a développé une microangiopathie, notamment une rétinopathie diabétique sévère. Quelles anomalies biochimiques et physiopathologiques ont pu conduire à cette évolution ?
+- Une diminution de la pression intracapillaire rétinienne, correspondant à une ischémie déterminée par l'athérosclérose des gros vaisseaux des troncs supra-aortiques | Faux. La rétinopathie est une MICROangiopathie, sans lien avec l'athérosclérose des gros troncs.
++ Une augmentation de la pression intracapillaire rétinienne | Vrai. Hyperpression et hyperperfusion capillaires.
++ La mise en jeu de certaines voies métaboliques induites par l'hyperglycémie chronique, notamment une hyperactivité de la protéine kinase C et de la voie des polyols | Vrai.
++ La synthèse accrue de facteurs de croissance au niveau de la rétine, notamment le VEGF | Vrai. Base de la néovascularisation (et des traitements anti-VEGF).
++ Une augmentation chronique du stress oxydatif intrarétinien | Vrai.
+# DP Obésité sévère du jeune homme
+@ Un jeune homme de 20 ans consulte pour une obésité avec un IMC de 51 kg/m².
+Q Concernant cette obésité, quelles propositions sont vraies ?
+- Il s'agit d'une obésité de classe I | Faux. IMC ≥ 40 : obésité de classe III (massive).
++ Un excès de graisse viscérale induit un risque de diabète de type 2 | Vrai. Insulinorésistance.
+- Un excès de graisse viscérale induit une hypercholestérolémie se traduisant par une élévation du LDL-c au-dessus de 2 g/L | Faux. La dyslipidémie de l'obésité viscérale associe hypertriglycéridémie et HDL bas, pas un LDL très élevé.
++ Un excès de graisse viscérale induit une inflammation de bas grade | Vrai. Sécrétion de cytokines par le tissu adipeux.
++ Le patient est à risque de syndrome d'apnées obstructives du sommeil | Vrai.
+Q Cette obésité s'est développée rapidement, depuis les premiers mois de vie, avec une faim insatiable. Vous suspectez une obésité génétique. Quelles propositions sont vraies ?
+- Les neurones NPY induisent la satiété : une mutation du gène NPY peut induire une obésité génétique | Faux. Les neurones NPY/AgRP sont orexigènes (ils stimulent la faim).
++ Les neurones POMC induisent la satiété : une mutation du gène POMC peut induire une obésité génétique | Vrai.
++ Les neurones MC4-R induisent la satiété : une mutation du gène MC4-R peut induire une obésité génétique | Vrai. C'est la cause monogénique la plus fréquente.
+- Une mutation inactivatrice de la ghréline peut induire une obésité génétique | Faux. La ghréline stimule la faim : son inactivation ne fait pas grossir.
++ Une mutation inactivatrice de la leptine peut induire une obésité génétique | Vrai. La leptine est anorexigène.
+Q Si vous faites l'hypothèse d'un syndrome de Prader-Willi, quelles propositions sont vraies ?
+- Cette hypothèse est compatible avec une obésité débutant dès les premiers mois de la vie | Faux selon le corrigé : les premiers mois sont marqués par une hypotonie et des difficultés alimentaires ; l'obésité s'installe plus tard dans l'enfance.
++ Le syndrome de Prader-Willi se caractérise par une faim insatiable, notamment après l'âge de 6 ans | Vrai.
++ Le syndrome de Prader-Willi inclut un déficit cognitif et des troubles du comportement | Vrai.
++ La région chromosomique 15q11-q13 est impliquée dans le développement de l'hypothalamus : une anomalie génétique à ce niveau altère la faim et la satiété homéostatiques | Vrai.
+- Le syndrome de Prader-Willi correspond à une mutation du récepteur de la leptine | Faux. C'est une anomalie de la région 15q11-q13 (empreinte parentale).
+Q Les mécanismes induisant la satiété sont les suivants :
+- Baisse de la glycémie | Faux. Elle stimule la faim.
++ Distension gastrique | Vrai. Signal mécanique de satiété.
+- Sécrétion de ghréline par certaines cellules de l'estomac | Faux. La ghréline est orexigène (hormone de la faim).
++ Sécrétion de GLP-1 par l'intestin grêle | Vrai. Incrétine anorexigène.
++ Sécrétion de GIP par l'intestin grêle | Vrai selon le corrigé (incrétine sécrétée après le repas).
+Q On retrouve dans l'histoire de la prise de poids du patient différents éléments pouvant évoquer une augmentation de la faim hédonique. Quels pourraient être ces éléments ?
++ Le patient explique qu'il a envie d'aliments sucrés lorsqu'il est triste | Vrai. Prise alimentaire émotionnelle.
+- Le patient exprime un dégoût alimentaire, une absence de plaisir à manger | Faux. C'est l'inverse de la faim hédonique.
++ Le patient exprime qu'il peut avoir envie de manger à la vue de nourriture, même lorsqu'il n'a pas faim | Vrai. Faim déclenchée par les stimuli, sans besoin énergétique.
++ Le patient rapporte qu'il a pris 15 kg en 3 mois à la suite du décès de son grand-père | Vrai. Prise de poids réactionnelle à un événement de vie.
+- Le patient rapporte qu'il ne parvient plus à faire d'activité physique régulièrement | Faux. Cela concerne la dépense énergétique, pas la faim hédonique.
+Q Vous réalisez un bilan sanguin et découvrez une glycémie à 2,50 g/L. Vous posez le diagnostic de diabète. Quelles propositions parmi les suivantes sont vraies ?
+- S'il a de nombreux cas de diabète de type 2 dans sa famille, c'est un argument pour un diabète de type 1 | Faux. C'est un argument pour un diabète de type 2.
++ Si c'est un diabète de type 2, cela signifie qu'il présente une carence relative en insuline | Vrai. Insulinorésistance avec insulinosécrétion insuffisante pour la compenser.
+- S'il présente un diabète de type 2, cela peut être en raison d'une plus grande insulinosensibilité | Faux. C'est une insulinoRÉSISTANCE.
++ S'il parvient à perdre du poids, cela pourrait permettre une rémission d'un diabète de type 2 | Vrai.
++ Si on retrouve des anticorps anti-GAD, anti-îlots, anti-IA2 ou anti-ZnT8, il s'agit d'un diabète de type 1 | Vrai. Auto-immunité anti-cellules bêta.
+Q Le bilan biologique retrouve aussi une hypertriglycéridémie à 17 g/L.
++ Le patient peut avoir un déficit de la fonction de la lipoprotéine lipase | Vrai. Cause d'hyperchylomicronémie (type I).
+- Il pourrait présenter des xanthomes tendineux | Faux. Ils évoquent une hypercholestérolémie familiale (LDL).
++ Il pourrait présenter une xanthomatose éruptive | Vrai. Typique des hypertriglycéridémies majeures.
+- Il pourrait présenter un arc cornéen | Faux. Il évoque une hypercholestérolémie.
++ Il pourrait présenter une lipémie rétinienne | Vrai. Aspect laiteux des vaisseaux rétiniens.
+Q Le patient présente, en raison de cette hypertriglycéridémie majeure :
+- Un risque cardiovasculaire très augmenté | Faux selon le corrigé : les très gros chylomicrons et VLDL sont peu athérogènes ; le risque principal est la pancréatite.
++ Un risque de pancréatite aiguë | Vrai. Risque majeur au-delà de 10 g/L.
++ Un critère du syndrome métabolique | Vrai. Triglycérides ≥ 1,5 g/L.
++ Une dyslipidémie de type I ou IV dans la classification de Fredrickson | Vrai.
+- Un facteur d'augmentation des plaques d'athérome | Faux selon le corrigé (voir A).
+# SQI
+Q Vous recevez Mme A., 56 ans, qui vous consulte pour des palpitations et des diarrhées. Vous suspectez une hyperthyroïdie. Quel(s) signe(s) clinique(s) peut-elle présenter ?
++ Amaigrissement | Vrai. Hypercatabolisme.
++ Asthénie | Vrai.
+- Ralentissement psychomoteur | Faux. Signe d'HYPOthyroïdie (l'hyperthyroïdie donne agitation, nervosité).
+- Frilosité | Faux. Signe d'hypothyroïdie (l'hyperthyroïdie donne une thermophobie).
++ Tremblements des extrémités | Vrai. Tremblement fin et rapide.
+Q* Quel(s) est (sont) l'(les) anticorps utile(s) au diagnostic positif de la maladie de Basedow ?
+- Anticorps anti-TPO | Faux. Fréquents mais non spécifiques (aussi dans la thyroïdite de Hashimoto).
+- Anticorps anti-thyroglobuline | Faux. Non spécifiques.
+- Anticorps anti-GAD | Faux. Marqueurs du diabète de type 1.
++ Anticorps anti-récepteur de la TSH | Vrai. Les TRAK sont spécifiques de la maladie de Basedow.
+- Anticorps anti-thyréocytes | Faux.
+Q Parmi les médicaments suivants, lesquels sont hypolipémiants ?
+- La metformine | Faux. Antidiabétique (biguanide).
+- Les analogues du GLP-1 | Faux. Antidiabétiques et traitements de l'obésité.
++ Les inhibiteurs de l'HMG-CoA réductase | Vrai. Les statines.
+- Les gliflozines | Faux. Inhibiteurs de SGLT2 (antidiabétiques).
++ Les inhibiteurs de la PCSK9 | Vrai. Ils augmentent les récepteurs aux LDL.
+Q Le sémaglutide :
++ Est un médicament antidiabétique | Vrai. Analogue du GLP-1.
++ Est un médicament de l'obésité | Vrai. À plus forte dose (Wegovy).
++ Entraîne des lithiases biliaires | Vrai. Effet indésirable connu (perte de poids rapide).
+- Est un analogue de la somatostatine | Faux. C'est un analogue du GLP-1.
+- Est bien toléré sur le plan digestif | Faux. Nausées, vomissements, diarrhée sont fréquents.
+Q Les inhibiteurs de l'HMG-CoA réductase :
+- Sont également appelés gliflozines | Faux. Ce sont les statines.
++ Augmentent l'expression du récepteur aux LDL dans le foie | Vrai. La baisse du cholestérol intracellulaire augmente les récepteurs.
++ Sont pour certains biotransformés par le CYP3A4 | Vrai. Simvastatine, atorvastatine : interactions médicamenteuses.
++ Présentent une toxicité musculaire | Vrai. Myalgies, rhabdomyolyse.
+- Sont hématotoxiques | Faux.
+Q La metformine :
++ Est un médicament du diabète | Vrai. Traitement de première intention du diabète de type 2.
+- Appartient à la classe des gliflozines | Faux. C'est un biguanide.
++ Expose au risque d'acidose lactique | Vrai. Rare mais grave.
++ Est contre-indiquée en cas de débit de filtration glomérulaire inférieur à 30 mL/min/1,73 m² | Vrai.
+- Expose au risque d'hypoglycémie | Faux. Pas d'hypoglycémie en monothérapie.
+Q Les contraceptifs œstroprogestatifs :
+- Agissent principalement par des effets périphériques sur la glaire cervicale | Faux. Ils agissent surtout en bloquant l'ovulation (rétrocontrôle sur l'axe hypothalamo-hypophysaire).
++ Sont éliminés par voie hépatique | Vrai.
+- Comportent du lévonorgestrel comme progestatif pour les contraceptifs de troisième génération | Faux. Le lévonorgestrel est un progestatif de 2e génération (3e génération : désogestrel, gestodène).
++ Sont contre-indiqués en cas d'antécédent de migraine avec aura | Vrai. Risque d'AVC.
+- Sont la méthode contraceptive de référence en cas d'antécédent de diabète avec complications vasculaires | Faux. Ils sont contre-indiqués dans cette situation.
+Q Une femme de 55 ans est hospitalisée en réanimation pour une légionellose, avec un poids à l'entrée de 82 kg pour 1,65 m (IMC 30,1). De retour chez elle après 3 semaines d'hospitalisation, elle pèse 70 kg (IMC 25,7). Vous concluez :
+- Que la patiente est obèse | Faux. Son IMC actuel est de 25,7.
++ Que la patiente est en surpoids | Vrai. IMC entre 25 et 30.
+- Que la patiente a un poids normal | Faux.
+- Que la patiente est modérément dénutrie | Faux. La perte est trop importante.
++ Que la patiente est sévèrement dénutrie | Vrai. Perte de 12 kg (≈ 15 %) en moins d'un mois : dénutrition sévère, même avec un IMC de surpoids.
+Q* 1 gramme de muscle contient approximativement :
++ 1 kcal | Vrai. Le muscle est surtout composé d'eau (environ 75 %) ; ses protéines (environ 20 %) apportent environ 4 kcal/g.
+- 4 kcal | Faux. C'est la valeur de 1 g de protéines pures.
+- 4,7 kcal | Faux.
+- 7 kcal | Faux. C'est la valeur de 1 g d'alcool.
+- 9 kcal | Faux. C'est la valeur de 1 g de lipides.
+Q Lors de l'installation d'une carence en insuline marquée, on constate un emballement de la néoglucogenèse. Indiquez les principaux précurseurs de ce processus métabolique.
++ Le lactate | Vrai. Cycle de Cori.
+- Le palmitate | Faux. Les acides gras à nombre pair de carbones ne donnent pas de glucose.
++ Le glycérol | Vrai. Issu de la lipolyse.
+- L'acétoacétate | Faux. C'est un corps cétonique, pas un précurseur du glucose.
++ L'alanine | Vrai. Cycle glucose-alanine, issue du catabolisme musculaire.
+Q Quels sont les effets attendus de l'insuline sur le foie ?
++ Augmentation de la synthèse de glycogène | Vrai.
++ Inhibition de la néoglucogenèse | Vrai.
++ Inhibition de la gluconéogenèse | Vrai. C'est le même processus que la néoglucogenèse.
++ Stimulation de la glycolyse | Vrai.
++ Freinage de la production hépatique de glucose | Vrai.

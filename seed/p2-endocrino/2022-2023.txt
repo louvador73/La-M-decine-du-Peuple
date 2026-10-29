@@ -1,0 +1,61 @@
+# SQI
+Q Indiquez les effets attendus de l'insuline sur le métabolisme lipidique :
++ Stimulation de la lipogenèse | Vrai. L'insuline est anabolique.
+- Stimulation de la lipolyse | Faux. Elle l'inhibe.
+- Stimulation de la cétogenèse | Faux. Elle l'inhibe.
++ Activation de la lipoprotéine lipase, permettant d'épurer le plasma des VLDL riches en triglycérides | Vrai.
++ Inhibition de la lipase hormonosensible au niveau des adipocytes | Vrai.
+Q Une patiente diabétique de type 1, Billie, interrompt son traitement par insuline pendant 3 jours à l'occasion d'un grand stress professionnel. Elle est conduite aux urgences dans un état léthargique ; elle présente des douleurs abdominales diffuses depuis plusieurs heures et a vomi à deux reprises. Dans vos investigations, vous vous attendez à observer :
++ Une fréquence respiratoire à 40/min | Vrai. Polypnée de Kussmaul.
+- Une fréquence respiratoire à 18/min | Faux. Fréquence normale.
++ Une réserve alcaline à 10 mmol/L | Vrai. Acidose métabolique.
+- Une réserve alcaline à 30 mmol/L | Faux. Ce serait une alcalose.
++ Une kaliémie à 6 mmol/L | Vrai. Hyperkaliémie de transfert à l'admission.
+- Une kaliémie à 2 mmol/L | Faux. L'hypokaliémie apparaît plutôt sous insuline.
+# DP Asthénie et amaigrissement de la jeune femme
+@ Billie E., 27 ans, se plaint d'une asthénie inhabituelle évoluant depuis 2 mois. Elle n'a aucun antécédent. Elle est pacsée, sans enfant, musicienne pop professionnelle. Notion de vitiligo chez le père. L'interrogatoire retient une polyurie. L'examen note un poids de 53 kg pour 168 cm, avec un amaigrissement récent de 5 kg. La pression artérielle est de 128/76 mmHg. Le reste de l'examen est sans particularité.
+Q Quels sont les mécanismes physiopathologiques plausibles pouvant expliquer l'amaigrissement de cette patiente ?
++ Régime hypocalorique non déclaré par la patiente | Vrai selon le corrigé (à toujours évoquer).
++ Augmentation de la lipolyse par défaut d'inhibition de la lipase hormonosensible | Vrai.
++ Polyurie osmotique | Vrai. Fuite calorique urinaire (glycosurie) et déshydratation.
+- Réduction du métabolisme basal | Faux. Elle ferait prendre du poids.
++ Carence en insuline | Vrai. Catabolisme lipidique et protéique.
+Q* La glycémie capillaire est à 280 mg/dL, confirmée au laboratoire à deux reprises. Vous retenez le diagnostic de diabète sucré. À quelle forme de diabète pensez-vous comme la plus probable chez Billie ?
+- Diabète par mutation du récepteur SUR1 | Faux. Diabète néonatal.
+- Diabète de type 2 | Faux. Jeune femme mince qui maigrit, terrain auto-immun familial.
+- Diabète monogénique par mutation de la glucokinase | Faux. Hyperglycémie modérée, familiale, asymptomatique.
+- Diabète secondaire à une pathologie néoplasique pancréatique | Faux. Pas d'argument.
++ Diabète de type 1 | Vrai. Syndrome cardinal (polyurie, amaigrissement), jeune, mince, auto-immunité familiale (vitiligo).
+Q Vous avez retenu le diagnostic de diabète de type 1. Les affirmations suivantes concernant son mécanisme sont exactes :
++ Taux plasmatique d'insuline et de C-peptide bas au regard de la glycémie | Vrai.
+- Présence d'anticorps anti-GAD exerçant un effet cytotoxique sur les cellules bêta | Faux. Les anti-GAD sont des marqueurs, pas les effecteurs.
++ Présence de lymphocytes T cytotoxiques que l'on pourrait activer en présence de tissu pancréatique | Vrai.
+- Destruction de toutes les cellules endocrines des îlots par les lymphocytes de la patiente | Faux. Seules les cellules bêta.
+- Maladie multigénique fortement transmissible à la descendance | Faux. La transmission est faible (quelques % pour un enfant de parent diabétique de type 1).
+Q L'HbA1c de Billie est à 13 % (normale 4 à 6 %). Les informations suivantes concernant l'HbA1c sont exactes :
+- La formation de l'HbA1c est liée à la fixation de résidus osidiques sur l'hémoglobine par un mécanisme enzymatique activé par la carence en insuline | Faux. La glycation est non enzymatique.
++ La glycation de l'hémoglobine est une modification post-traductionnelle liée à la présence de sucres réducteurs | Vrai.
++ La formation de l'HbA1c est fonction de l'intensité et de la durée de l'exposition à l'hyperglycémie | Vrai.
+- L'HbA1c appartient à la famille des produits avancés de glycation | Faux. C'est un produit précoce (Amadori).
++ Le taux d'HbA1c est influencé par l'état de l'hématopoïèse | Vrai.
+Q Vous instaurez une insulinothérapie : insuline lente une fois par jour (24 h) et insuline rapide à chaque repas. Les principes physiopathologiques guidant votre prescription sont les suivants :
++ La dose quotidienne totale d'insuline correspond habituellement à la sécrétion physiologique totale quotidienne d'insuline | Vrai.
++ La dose habituelle pour une adulte de 58 kg (poids de croisière) est d'environ 36 U | Vrai. Environ 0,6 U/kg/jour.
++ 17 U d'insuline lente et 19 U d'insuline rapide par jour correspondent à une répartition classique chez un diabétique de type 1 insulinoprive | Vrai. Environ moitié basale, moitié prandiale.
++ La quantité d'insuline nécessaire pour contrôler la production hépatique de glucose et maintenir une glycémie stable et normale à jeun est de 0,3 U/kg/j | Vrai. C'est la part basale, environ la moitié de la dose totale.
+- La quantité d'insuline nécessaire pour maintenir une glycémie stable et normale à jeun est de 0,6 U/kg/j | Faux. 0,6 U/kg/j, c'est la dose TOTALE (basale + repas).
+Q En instaurant cette insulinothérapie, vous vous attendez à observer les effets suivants de l'insuline :
++ Augmentation de la synthèse de glycogène | Vrai.
++ Inhibition de la néoglucogenèse | Vrai.
++ Inhibition de la glycogénolyse | Vrai.
++ Stimulation de la glycolyse | Vrai.
++ Inhibition de la protéolyse | Vrai. L'insuline est anabolique protidique.
+Q Billie a une sœur jumelle homozygote, non diabétique, qui voudrait lui donner la moitié de son pancréas pour une greffe. Dans votre discours, vous pouvez mentionner les faits exacts suivants :
++ Au cours du diabète de type 1, une hypothèse dit que c'est le système immunitaire qui développe une anomalie de tolérance vis-à-vis de cellules pancréatiques normales à la naissance | Vrai.
++ Comme ces cellules pancréatiques sont normales chez Billie, elles sont identiques à celles de sa sœur sur un plan moléculaire et antigénique | Vrai. Jumelles homozygotes.
++ En l'absence de traitement immunosuppresseur ou immunomodulateur, il est hautement probable que la greffe soit détruite | Vrai. Pas de rejet allogénique, mais la récidive auto-immune détruit les nouvelles cellules bêta.
+- Si Billie donnait son sang, transfuser son plasma contenant des anti-GAD à un receveur exposerait à une transmission du diabète, ce qui explique l'exclusion du don de sang | Faux. Les anticorps ne sont pas pathogènes : ils ne transmettent pas le diabète.
++ Si l'on greffait la moelle de Billie (contenant ses lymphocytes T) à sa sœur, il y aurait un risque non nul de transmission du diabète | Vrai. Ce sont les lymphocytes T qui détruisent les cellules bêta.
+R Cinq ans plus tard, Billie, 32 ans, consulte pour une fatigabilité anormale. Elle est irritable, se dispute souvent avec son entourage, et a maigri de 3 kg, alors que ses glycémies paraissent bien contrôlées. Vous évoquez un diagnostic hautement plausible. Quel examen biologique est susceptible de le confirmer ou l'infirmer de façon très fiable ?
+= TSH ; Dosage de la TSH ; TSH plasmatique ; TSHus
+! Suspicion d'hyperthyroïdie auto-immune (maladie de Basedow), fréquente avec le diabète de type 1 : la TSH est l'examen de première intention.

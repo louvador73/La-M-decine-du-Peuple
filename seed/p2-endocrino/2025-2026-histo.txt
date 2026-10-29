@@ -1,0 +1,29 @@
+# DP Histologie de la thyroïde
+@ Dossier d'histologie de l'examen d'endocrinologie : observation de coupes de glande thyroïde.
+Q Sur cette coupe, quels éléments permettent de reconnaître une glande thyroïde ?
+% p2-endoc-2026-histo-1.png
+- La présence de thyréocytes présentant des microvillosités à leur pôle apical | Faux. Les microvillosités ne sont pas visibles à ce grossissement en microscopie optique.
++ L'organisation en follicules du parenchyme glandulaire | Vrai. Les vésicules (follicules) sont caractéristiques de la thyroïde.
+- La présence de capillaires fenêtrés | Faux. Ils ne sont pas visibles en microscopie optique.
++ La présence d'une capsule de tissu conjonctif colorée en bleu | Vrai.
+- L'organisation en cordons cellulaires du parenchyme glandulaire | Faux. Les cordons caractérisent d'autres glandes endocrines (surrénale, antéhypophyse).
+! L'énoncé de cette question n'a pas été retranscrit dans le débrief ; il a été reconstitué d'après les propositions.
+Q À propos de cette coupe de thyroïde :
+% p2-endoc-2026-histo-2.png
++ Les thyréocytes ont un aspect pavimenteux | Vrai. Cellules aplaties : signe de repos.
+- Les vésicules sont affaissées | Faux. Elles sont grandes et distendues.
++ La colloïde est abondante | Vrai. Stockage.
+- La thyroïde semble en hyperfonctionnement | Faux. Grandes vésicules, colloïde abondante, épithélium plat : thyroïde au repos.
++ On distingue quelques cellules parafolliculaires | Vrai. Cellules C, entre les vésicules.
+Q À propos de cette coupe de thyroïde :
+% p2-endoc-2026-histo-3.png
+- Les éléments fléchés en 1 ont un aspect strié | Faux. 1 désigne la colloïde, homogène.
++ Les éléments fléchés en 2 sont assez volumineux par rapport aux éléments fléchés en 3 | Vrai. Les cellules C (parafolliculaires) sont plus grandes et plus claires que les thyréocytes.
+- Les éléments fléchés en 2 ont un pôle apical en contact avec la colloïde | Faux. Les cellules C ne touchent pas la colloïde.
+- Les éléments fléchés en 3 ont une forme pavimenteuse | Faux selon le corrigé : ici, les thyréocytes sont cubiques.
++ Les éléments fléchés en 2 sont responsables de la sécrétion de la calcitonine | Vrai. Ce sont les cellules C.
+Q* À quel stade d'activité correspond la coupe histologique de thyroïde suivante ?
+% p2-endoc-2026-histo-4.png
++ Thyroïde en hyperactivité | Vrai. Petites vésicules, épithélium haut, colloïde peu abondante et festonnée (vacuoles de résorption).
+- Thyroïde au repos | Faux. Le repos montre de grandes vésicules, une colloïde abondante et un épithélium plat.
+- Thyroïde en fonctionnement normal | Faux.

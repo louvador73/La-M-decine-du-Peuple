@@ -1,0 +1,322 @@
+# SQI
+Q Concernant les médicaments des dyslipidémies :
++ Les « statines » sont des inhibiteurs de l'HMG-coenzyme A réductase | Vrai.
++ Les « statines » agissent en grande partie en augmentant l'expression des récepteurs membranaires aux LDL par les hépatocytes | Vrai. La baisse du cholestérol intracellulaire augmente les récepteurs, qui captent le LDL circulant.
+- Les fibrates sont des agonistes du récepteur nucléaire GCRE (glucocorticoid response element) | Faux. Ce sont des agonistes du récepteur nucléaire PPAR-alpha.
+- L'ézétimibe réduit l'absorption du cholestérol alimentaire par l'inhibition des lipases intestinales | Faux. Il inhibe le transporteur NPC1L1 (absorption intestinale du cholestérol) ; l'inhibiteur des lipases, c'est l'orlistat.
++ Les résines échangeuses d'ions captent les acides biliaires, empêchant leur réabsorption dans l'intestin grêle | Vrai. Exemple : colestyramine.
+Q Concernant le traitement médicamenteux de l'obésité :
+- Il doit être privilégié en première intention | Faux. La première intention reste la prise en charge hygiéno-diététique et l'activité physique.
+- Il comprend en France principalement des médicaments d'action centrale | Faux selon le corrigé (à l'époque, l'orlistat, d'action intestinale, était le principal).
+- L'orlistat est un inhibiteur non sélectif de la recapture de la noradrénaline et de la sérotonine | Faux. C'est un inhibiteur des lipases digestives (c'était le mécanisme de la sibutramine, retirée).
++ L'orlistat induit fréquemment des selles liquides et une stéatorrhée | Vrai. Les graisses non digérées sont éliminées dans les selles.
++ L'orlistat diminue l'efficacité de la contraception œstroprogestative | Vrai. Par les diarrhées (moins bonne absorption) : prévoir une contraception complémentaire.
+Q La contraception œstroprogestative :
++ Comporte des spécialités par voie orale, un patch contraceptif ou des anneaux vaginaux | Vrai.
+- Agit exclusivement en altérant la glaire cervicale utérine | Faux. Elle agit surtout en bloquant l'ovulation.
+- Comporte des spécialités différant principalement par la nature des œstrogènes | Faux. Elles diffèrent surtout par le progestatif (« générations ») ; l'œstrogène est presque toujours l'éthinylestradiol.
+- Est plus efficace en vie courante que la contraception par dispositif intra-utérin | Faux. Le DIU est plus efficace en vie courante (pas d'oubli possible).
++ Est responsable d'une augmentation du risque thromboembolique à la fois artériel et veineux | Vrai.
+Q La contraception progestative pure :
++ Est moins efficace que la contraception œstroprogestative combinée | Vrai selon le corrigé (pour les microprogestatifs oraux, plus sensibles aux oublis).
+- Agit principalement en inhibant l'ovulation | Faux selon le corrigé : les microprogestatifs agissent surtout sur la glaire cervicale et l'endomètre.
+- Est immédiatement efficace | Faux. Il faut attendre 48 heures pour l'action sur la glaire.
+- Est prise en continu pendant 21 jours, suivie de 7 jours d'arrêt | Faux. Elle se prend en continu, sans interruption.
++ Induit fréquemment des « spottings » ou métrorragies | Vrai. Saignements irréguliers : principal effet indésirable.
+Q La metformine :
+- Est exclusivement éliminée par biotransformation hépatique | Faux. Elle est éliminée sous forme inchangée par le rein (d'où les contre-indications en insuffisance rénale).
+- Induit des hypoglycémies | Faux. Pas en monothérapie.
++ Induit fréquemment des troubles gastro-intestinaux en début de traitement | Vrai. Diarrhée, nausées : augmenter les doses progressivement.
+- Bloque les canaux potassiques ATP-dépendants | Faux. C'est le mécanisme des sulfamides hypoglycémiants.
++ Doit être arrêtée avant un examen avec injection de produit de contraste iodé, et réintroduite après contrôle de la fonction rénale | Vrai. Risque d'acidose lactique en cas d'insuffisance rénale aiguë.
+Q Concernant les médicaments du diabète :
++ Les insulines peuvent entraîner des lipodystrophies au point d'injection | Vrai. D'où la rotation des sites.
++ Les insulines commercialisées comportent des spécialités d'action rapide, intermédiaire et lente | Vrai.
+- Les sulfamides hypoglycémiants bloquent les canaux calciques voltage-dépendants | Faux. Ils bloquent les canaux potassiques ATP-dépendants (SUR1), ce qui ouvre secondairement les canaux calciques.
++ Les inhibiteurs de la dipeptidyl peptidase 4 sont responsables d'une augmentation de l'incidence des rhinopharyngites | Vrai. Effet indésirable décrit des gliptines.
+- Tous les médicaments disponibles augmentent l'insulinosécrétion | Faux. La metformine, les gliflozines, l'acarbose n'agissent pas sur l'insulinosécrétion.
+Q À propos de l'illustration ci-dessous :
+% p2-endoc-2021-thyroide.png
+- La coupe histologique a été colorée en HES | Faux selon le corrigé.
++ Le parenchyme glandulaire est organisé en vésicules | Vrai. Vésicules (follicules) thyroïdiennes remplies de colloïde.
++ La cellule indiquée en 2 est appelée thyréocyte | Vrai. Cellule folliculaire bordant la vésicule.
+- Les cellules fléchées en 3 réalisent de nombreux échanges avec la colloïde | Faux selon le corrigé : les cellules 3 sont en position parafolliculaire, sans contact avec la colloïde.
+- Les cellules fléchées en 4 sont des cellules parafolliculaires | Faux selon le corrigé.
+Q À propos de l'illustration ci-dessous :
+% p2-endoc-2021-pancreas.png
+- On peut aisément distinguer les cellules bêta présentes dans les amas cellulaires fléchés en 1 | Faux. En coloration standard, les différents types de cellules des îlots ne se distinguent pas : il faut une immunohistochimie.
++ Les amas cellulaires fléchés en 1 contiennent des cellules glandulaires et des capillaires fenestrés | Vrai. Îlots de Langerhans (pancréas endocrine), richement vascularisés.
+- Les éléments fléchés en 3 sont des canaux excréteurs | Faux. Ce sont des éléments nerveux.
++ Les éléments fléchés en 2 appartiennent au pancréas exocrine | Vrai. Acini séreux.
++ Les éléments fléchés en 3 sont des éléments nerveux | Vrai.
+Q* The following questions are related to the micrographs below:
+% p2-endoc-2021-ilots.png
+- The microscope used in micrograph B is an electronic microscope | Faux. B est une immunohistochimie en microscopie optique ; c'est C qui est une microscopie électronique.
++ The microscope used for micrograph C can be used to describe the size and internal density of secretory vesicles | Vrai. Microscopie électronique : on voit les grains de sécrétion.
+- Micrograph A shows a staining by immunohistochemistry | Faux. C'est B qui est une immunohistochimie (marquage brun).
+- Micrograph C shows a staining by a special stain (Gomori stain) | Faux. C est une microscopie électronique, pas une coloration.
+- The structures shown in these micrographs belong to the pituitary gland | Faux. Ce sont des îlots de Langerhans (pancréas).
+Q The following questions are related to the micrograph below:
+% p2-endoc-2021-hypophyse.png
++ The structure shown in 3 is the anterior lobe | Vrai. Adénohypophyse.
+- The structure shown in 2 is the posterior lobe | Faux selon le corrigé.
++ The structure shown in 1 is the infundibular stalk | Vrai. Tige pituitaire.
+- The structure shown in 5 is the pars tuberalis | Faux selon le corrigé.
++ The structure shown in 4 is the intermediate lobe | Vrai. Pars intermedia, entre lobes antérieur et postérieur.
+# DP Craniopharyngiome et insuffisance hypophysaire
+@ M. M est pris en charge par les services d'endocrinologie et de neurochirurgie pour un craniopharyngiome, révélé par des céphalées et des troubles visuels. Le craniopharyngiome est une tumeur de la région hypothalamo-hypophysaire qui se développe à partir d'un reliquat de la poche de Rathke, le plus souvent juste au-dessus de l'hypophyse. Il s'agit d'une tumeur bénigne, mais dont les parois sont très adhérentes aux tissus et qui peut développer des kystes volumineux. Son traitement peut être difficile, et la tumeur comme le traitement exposent à des complications parfois sévères.
+Q Le traitement a été très difficile : le neurochirurgien a eu de grandes difficultés à disséquer la tumeur de l'hypothalamus et de la tige pituitaire, qu'il n'est pas sûr d'avoir préservée ; il est sûr de ne pas avoir abîmé l'hypophyse elle-même. La demi-vie du cortisol, de l'aldostérone et de la testostérone est de quelques heures ; celle de l'ADH de quelques minutes. Si la tige pituitaire est effectivement abîmée, quelles conséquences peut-on attendre dans les jours qui suivent l'intervention ?
++ Perte de libido | Vrai. Plus de stimulation gonadotrope : la testostérone (demi-vie de quelques heures) chute vite.
++ Insuffisance en cortisol | Vrai. Insuffisance corticotrope, d'apparition rapide (demi-vie courte du cortisol).
+- Insuffisance en aldostérone | Faux. L'aldostérone dépend surtout du système rénine-angiotensine et de la kaliémie, pas de l'ACTH.
++ Polyurie-polydipsie insipide | Vrai. L'ADH, produite par l'hypothalamus, passe par la tige : diabète insipide central.
+- Atrophie testiculaire | Faux. Elle demande plusieurs semaines à mois.
+Q La demi-vie de la TSH est de quelques heures, celle de la T4 libre d'environ une semaine et celle de la T3 libre d'environ 24 h. Si la tige pituitaire est complètement détruite pendant l'intervention, quel(s) résultat(s) peut-on attendre sur le plan thyroïdien 2 jours après ?
++ T4 libre normale ou à peine basse et T3 libre normale | Vrai. En 2 jours, la T4 (demi-vie d'une semaine) a peu baissé, et la conversion périphérique maintient la T3.
+- T4 libre et T3 libre très basses | Faux. C'est trop tôt.
++ TSH très basse | Vrai. Plus de stimulation par la TRH.
+- TSH élevée | Faux. L'atteinte est centrale.
+- T4 libre normale ou à peine basse et T3 libre indétectable | Faux. La T3 est encore produite à partir de la T4.
+Q Si la tige pituitaire est complètement détruite, mais que l'hypophyse elle-même n'est pas abîmée, quels résultats peut-on attendre sur la prolactine et l'axe gonadotrope ?
+- Prolactine normale | Faux. Voir C.
+- LH élevée | Faux. Plus de GnRH : LH basse.
++ Prolactine élevée | Vrai. La dopamine hypothalamique, qui freine la prolactine, n'arrive plus : hyperprolactinémie de déconnexion.
++ Testostérone basse | Vrai. Hypogonadisme hypogonadotrope.
+- Prolactine basse | Faux.
+Q Dès le lendemain de l'intervention, on constate une polyurie-polydipsie : diurèse de 5 L, boissons de 5,2 L, poids stable. Natrémie 143 mmol/L (N 135-145), kaliémie 3,9 mmol/L. Un Labstix montre l'absence de glycosurie. Quelles sont les affirmations exactes ?
+- La natrémie du patient reste normale parce qu'il garde une sécrétion d'ADH normale | Faux. Il a un diabète insipide ; c'est la soif qui compense.
++ L'osmolarité plasmatique du patient est normale | Vrai. Natrémie normale.
++ L'osmolarité urinaire du patient est basse | Vrai. Urines diluées faute d'ADH.
++ Malgré l'absence de glycosurie, il reste possible que la polyurie-polydipsie soit liée à un diabète sucré | Vrai selon le corrigé.
++ La natrémie du patient reste normale parce qu'il a gardé un sens de la soif normal | Vrai. Il compense en buvant.
+Q* La demi-vie du cortisol est courte (environ 3 heures). Le patient a été opéré le matin ; le soir, il présente une hyperthermie à 39 °C, sans signes évidents de méningite. Il n'a pas encore reçu de traitement substitutif. Un cortisol prélevé à 23 h revient à 30 nmol/L (normale entre 22 h et 24 h : < 50 nmol/L). Que devez-vous conclure ?
+- Le patient a un déficit corticotrope mais il faut attendre le lendemain matin pour démarrer un traitement substitutif | Faux. Avec la fièvre, le risque d'insuffisance surrénale aiguë impose de traiter tout de suite.
+- Il n'est pas possible de savoir s'il a un déficit corticotrope, il faut réaliser un test de stimulation | Faux selon le corrigé.
++ Le patient a un déficit corticotrope et il faut démarrer le traitement substitutif sans attendre, en urgence | Vrai. En situation de stress (chirurgie, fièvre), le cortisol devrait être très élevé : 30 nmol/L est effondré.
+- Il n'est pas possible de savoir s'il a un déficit, il faut attendre un dosage le lendemain matin | Faux. Attendre expose à une insuffisance surrénale aiguë.
+- Le patient n'a pas de déficit de la fonction corticotrope | Faux. Le chiffre est « normal » pour un soir calme, pas pour un patient opéré et fébrile.
+Q Les explorations post-opératoires montrent une insuffisance hypophysaire globale, antéhypophysaire et posthypophysaire. La fièvre était liée à une infection urinaire, bien contrôlée par antibiotiques. Parmi les traitements ci-dessous, lesquels faut-il donner pour la pathologie hypothalamo-hypophysaire ?
++ De l'hydrocortisone | Vrai. Insuffisance corticotrope.
++ De la lévothyroxine (LT4) | Vrai. Insuffisance thyréotrope.
++ De la testostérone | Vrai. Insuffisance gonadotrope.
++ Un agoniste des récepteurs V2 de la vasopressine (ADH) | Vrai. Desmopressine pour le diabète insipide.
+- De la triiodothyronine (LT3) | Faux. La LT4 suffit (conversion périphérique en T3).
+Q* Vous expliquez au patient que son hypophyse ne marche plus et qu'il faut des traitements substitutifs. Il est inquiet pour ses testicules et vous demande s'il aura une fonction sexuelle normale et s'il pourra avoir des enfants. Vous répondez que :
++ Pour avoir des enfants, il faudra remplacer le traitement par testostérone par un traitement par FSH | Vrai selon le corrigé. Point discuté : en pratique, on associe hCG (action LH) et FSH (proposition D).
+- Il ne pourra pas avoir d'enfants autrement que par don de sperme ou adoption | Faux. La spermatogenèse peut être induite par les gonadotrophines.
+- Sous testostérone, il aura une libido et des érections normales mais pas d'éjaculation, car le liquide spermatique ne pourra pas être synthétisé | Faux. Le liquide séminal (prostate, vésicules séminales) dépend des androgènes : l'éjaculation est possible.
+- Pour avoir des enfants, il faudra remplacer le traitement par testostérone par un traitement par FSH et hCG | Faux selon le corrigé. Point discuté : c'est pourtant le protocole habituel.
+- Sous traitement par testostérone, il pourra avoir des enfants | Faux. La testostérone exogène ne permet pas la spermatogenèse (il faut FSH et testostérone intratesticulaire).
+! Point discuté : le corrigé ne retient que A, alors que l'induction de la spermatogenèse associe en pratique hCG et FSH.
+Q* Le patient reçoit un traitement substitutif par hydrocortisone (matin et midi), desmopressine, lévothyroxine et testostérone. Pour savoir s'il est bien équilibré, quelles informations pourrez-vous retirer des paramètres suivants ? (L'hydrocortisone a une demi-vie de quelques heures.)
+- Le taux de cortisol, mesuré le matin avant la prise d'hydrocortisone, permet d'évaluer le traitement par hydrocortisone | Faux. Avec une demi-vie courte, un dosage avant la prise ne reflète pas le traitement : on se fie à la clinique.
++ Une natrémie basse signifie que le patient a trop bu ou pris trop de desmopressine | Vrai. Hyponatrémie de dilution.
+- Les taux de LH et FSH permettent d'évaluer le traitement par testostérone | Faux. L'atteinte est centrale : LH et FSH restent basses quoi qu'il arrive.
+- Un résultat normal de natrémie suffit pour affirmer que le traitement par desmopressine est bien équilibré | Faux. La soif peut compenser un sous-dosage : il faut aussi la clinique (diurèse, soif).
+- Le taux de TSH permettra d'évaluer le traitement par lévothyroxine | Faux. En insuffisance thyréotrope, la TSH n'est pas interprétable : on suit la T4 libre.
+Q Le traitement de l'insuffisance surrénale centrale est, en situation normale, de 10 mg d'hydrocortisone le matin et 10 mg le midi. Vous voulez être sûr que le patient sait adapter son traitement pour limiter le risque d'insuffisance surrénale aiguë. Quelles adaptations sont appropriées ?
++ S'il a des vomissements répétés le soir, il doit recevoir le soir même une injection d'hydrocortisone et il peut être nécessaire de le perfuser | Vrai. Les comprimés ne sont plus absorbés.
+- S'il a des vomissements répétés le soir, il peut attendre de voir son médecin traitant le lendemain matin | Faux. Risque d'insuffisance surrénale aiguë dans la nuit.
+- S'il a de la fièvre le soir, il doit doubler la dose d'hydrocortisone du lendemain matin et midi | Faux. Il faut agir dès le soir.
++ S'il a de la fièvre le soir, il doit prendre dès le soir 20 mg d'hydrocortisone et doubler la dose le lendemain matin, midi et soir | Vrai.
+- S'il a des vomissements répétés, il ne sert à rien de prendre les comprimés et il doit attendre la fin des vomissements pour reprendre son traitement | Faux. Il faut passer à la voie injectable, pas arrêter.
+Q* Un mois plus tard, le patient va bien mais a pris du poids (de 76 kg à 83 kg pour 180 cm), sans œdèmes, avec un appétit augmenté. Quel(s) sur- ou sous-dosage du traitement substitutif pourrai(en)t expliquer une augmentation de l'appétit et une prise de poids ?
+- Sous-dosage en hydrocortisone | Faux. Il donne asthénie, anorexie et amaigrissement.
+- Surdosage en desmopressine | Faux. Il donne une rétention d'eau et une hyponatrémie, pas une augmentation de l'appétit.
++ Surdosage en hydrocortisone | Vrai. Les glucocorticoïdes stimulent l'appétit et favorisent la prise de poids.
+- Sous-dosage en lévothyroxine | Faux selon le corrigé : il peut faire prendre un peu de poids, mais diminue l'appétit.
+- Surdosage en lévothyroxine | Faux. Il augmente l'appétit mais fait maigrir.
+Q Vous concluez que l'hydrocortisone n'est pas surdosée et suspectez une atteinte hypothalamique. Quelles propositions sont vraies sur le contrôle hypothalamique de l'appétit ?
++ Les noyaux hypothalamiques contiennent des neurones qui contrôlent la prise alimentaire et la dépense énergétique | Vrai.
++ L'action de la leptine sur l'hypothalamus a un effet satiétogène | Vrai.
+- L'activation des neurones NPY aboutit à une augmentation de la dépense énergétique | Faux. Elle diminue la dépense énergétique.
++ L'activation des neurones NPY a un effet orexigène | Vrai.
++ L'activation des neurones POMC a un effet satiétogène | Vrai. Via l'α-MSH et le récepteur MC4R.
+Q Deux mois plus tard, le poids est stable, sous traitement substitutif. Un autre médecin a prescrit une prise de sang : TSH 0,01 mUI/L (N 0,4-4), cortisol à 8 h 20 nmol/L (N 220-500), natrémie 148 mmol/L, kaliémie 3,4 mmol/L, créatinine 80 µmol/L. Quelles sont les réponses exactes ?
++ Pour évaluer le traitement par lévothyroxine, il faut doser la T4 libre | Vrai. La TSH n'est pas interprétable en cas d'insuffisance thyréotrope.
+- La natrémie un peu haute peut être liée à un surdosage en desmopressine | Faux. Un surdosage donne une hyponatrémie ; une natrémie haute évoque plutôt un sous-dosage.
++ Si le patient avait une hypophyse et un hypothalamus intacts, le résultat de la TSH ferait conclure à un surdosage en lévothyroxine | Vrai.
+- La kaliémie un peu basse peut être liée à un sous-dosage en hydrocortisone | Faux. C'est plutôt un excès de cortisol (effet minéralocorticoïde) qui baisse la kaliémie.
+- Le cortisol bas peut être lié à une prise d'hydrocortisone le matin avant la prise de sang | Faux. Une prise juste avant donnerait un cortisol élevé ; 20 nmol/L signe l'absence de prise récente.
+Q La testostérone est mesurée à 2 nmol/L (N 10-20). La dernière injection de testostérone retard date de 3 semaines (injections toutes les 3 semaines, posologie habituelle). Le patient se sent très bien la première semaine, à peu près bien la deuxième, mais la troisième semaine sa libido est au calme plat. Quelles sont les réponses exactes ?
++ Cela suggère que la demi-vie de la testostérone retard chez ce patient est bien inférieure à 3 semaines | Vrai.
+- Le volume testiculaire doit être normal la première semaine après l'injection mais diminué la troisième semaine | Faux. Le volume testiculaire dépend de la FSH et de la testostérone intratesticulaire : il reste petit tout le temps.
++ Pour obtenir une efficacité plus constante, il peut être utile de rapprocher les injections (en injectant une dose plus faible à chaque fois) | Vrai.
++ Il est possible que le patient ait des troubles de l'érection pendant la troisième semaine après l'injection | Vrai.
++ Il est probable que la testostérone soit normale, voire élevée, la première semaine après l'injection | Vrai. Pic après l'injection.
+Q Vous vous interrogez sur la kaliémie un peu basse et sur le lien entre kaliémie et fonction surrénalienne. Quelles réponses sont exactes ?
+- Dans l'hyperaldostéronisme primaire, il peut y avoir une kaliémie élevée et une kaliurie basse | Faux. C'est l'inverse.
+- Dans l'hyperaldostéronisme primaire, la rénine plasmatique est élevée | Faux. Elle est freinée (basse).
++ Dans l'hyperaldostéronisme primaire, il peut y avoir une kaliémie basse et une kaliurie élevée | Vrai. Fuite rénale de potassium.
++ Si la kaliurie est basse, l'hypokaliémie peut être d'origine digestive | Vrai. Le rein économise le potassium.
++ Si la kaliurie est élevée, l'hypokaliémie est d'origine rénale | Vrai.
+Q Deux mois plus tard, le patient est hospitalisé pour une tétraparésie, expliquée par une hypokaliémie profonde à 2,2 mmol/L ; la natrémie est à 158 mmol/L. Une hypokaliémie sévère peut empêcher le rein de générer le gradient osmolaire cortico-médullaire, essentiel pour concentrer l'urine. Quelles sont les réponses exactes ?
+- L'osmolarité plasmatique du patient est basse | Faux. Hypernatrémie : elle est élevée.
+- L'osmolarité urinaire est plus élevée que l'osmolarité plasmatique | Faux. Le rein ne peut plus concentrer : les urines sont diluées.
++ Si le rein ne peut pas générer un gradient cortico-médullaire normal, les urines auront une osmolarité faible | Vrai.
++ Le patient peut présenter des signes de déshydratation intracellulaire | Vrai. L'hypernatrémie fait sortir l'eau des cellules.
+- Les mécanismes d'adaptation à une hypernatrémie chronique comprennent une entrée d'eau dans les cellules | Faux selon le corrigé : les cellules s'adaptent en produisant des osmoles intracellulaires.
+Q Le patient a reçu du G5 % avec du KCl, et la desmopressine a été augmentée. Alors que la kaliémie était encore à 2,2 mmol/L, la rénine et l'aldostérone plasmatiques reviennent très basses. Quelles sont les réponses exactes ?
++ Physiologiquement, la sécrétion d'aldostérone est stimulée par la kaliémie | Vrai. L'hyperkaliémie stimule l'aldostérone.
+- Physiologiquement, la sécrétion de rénine est stimulée par l'hypovolémie | Faux selon le corrigé. Point discuté : l'hypovolémie stimule pourtant bien la sécrétion de rénine (barorécepteurs de l'artériole afférente).
+- Ce patient ne peut pas sécréter d'aldostérone à cause de son insuffisance surrénale centrale | Faux. L'aldostérone dépend du système rénine-angiotensine, pas de l'ACTH.
++ Dans l'hyperaldostéronisme primaire, la kaliémie peut être basse | Vrai.
+- Dans l'hyperaldostéronisme primaire, la rénine peut être élevée | Faux. Elle est basse.
+! Point discuté : le corrigé ne valide pas la proposition B, qui est pourtant exacte sur le plan physiologique.
+Q En l'interrogeant, vous apprenez qu'il consomme parfois de très grandes quantités de réglisse. La réglisse contient de la glycyrrhizine, un excellent inhibiteur de la 11β-HSD de type 2, qui transforme le cortisol en cortisone (laquelle n'active aucun récepteur). Quelles sont les réponses exactes ?
++ Les cellules tubulaires rénales sensibles à l'aldostérone expriment le récepteur minéralocorticoïde | Vrai.
++ C'est l'absence d'inactivation du cortisol dans les cellules tubulaires rénales qui explique l'hypokaliémie | Vrai. Le cortisol non inactivé active le récepteur minéralocorticoïde.
++ La concentration plasmatique normale de cortisol est beaucoup plus élevée que celle d'aldostérone | Vrai. Environ 100 à 1000 fois.
++ Le cortisol est un excellent agoniste du récepteur minéralocorticoïde | Vrai. D'où le rôle protecteur de la 11β-HSD2.
+- C'est la baisse de la cortisone dans les cellules tubulaires rénales qui explique l'hypokaliémie | Faux. La cortisone n'active aucun récepteur : c'est l'excès de cortisol actif qui compte.
+# DP Diabète révélé à 17 ans
+@ Lucy, 17 ans, est hospitalisée aux urgences avec, sur la lettre de son médecin traitant, la seule mention « diagnostic de diabète, glycémie capillaire 4,50 g/L ». Elle n'a aucun antécédent, aucun diabétique dans sa famille, et pèse 54 kg pour 175 cm. Aucune particularité à l'examen, si ce n'est un début de vitiligo (dépigmentation cutanée) au niveau des doigts de chaque main.
+Q Les symptômes suivants peuvent-ils être retrouvés à l'interrogatoire d'une patiente en hyperglycémie sévère liée à une carence en insuline ?
++ Flou visuel chez une patiente préalablement emmétrope ou hypermétrope | Vrai. Modification de l'indice de réfraction du cristallin.
++ Polyurie pouvant dépasser 4 L par jour | Vrai. Polyurie osmotique.
+- Douleurs thoraciques avec irradiation brachiale droite | Faux. Sans lien avec l'hyperglycémie.
++ Polydipsie pouvant dépasser 4 L par jour | Vrai. Compensation de la polyurie.
++ Amaigrissement avec fatigabilité proximale des membres inférieurs | Vrai. Catabolisme protéique et lipidique.
+Q* Parmi les étiologies suivantes de diabète, laquelle vous paraît la plus plausible ?
+- Diabète monogénique par mutation de la glucokinase | Faux. Hyperglycémie modérée et familiale, sans décompensation.
++ Diabète de type 1 | Vrai. Jeune, mince, sans antécédent familial, terrain auto-immun (vitiligo), glycémie très élevée.
+- Diabète par mutation du récepteur SUR1 | Faux. Diabète néonatal.
+- Diabète lié à des autoanticorps bloquants ciblant le récepteur de l'insuline | Faux. Exceptionnel.
+- Diabète secondaire à une pathologie dégénérative chronique du pancréas | Faux. Pas de contexte (pancréatite chronique, alcool).
+Q Vous êtes interne aux urgences et devez prescrire des examens pour préciser la gravité du tableau métabolique et guider votre thérapeutique. Quels examens sont absolument indispensables ?
+- Dosage des lipides circulants | Faux. Non urgent.
+- Dosage des transaminases | Faux. Non urgent.
+- Dosage des D-dimères | Faux. Sans rapport.
++ Dosage des bicarbonates plasmatiques (réserve alcaline) | Vrai. Recherche d'une acidocétose.
++ Dosage de la kaliémie | Vrai. Indispensable avant l'insuline (qui fait baisser la kaliémie).
+Q Les bicarbonates sont à 8 mmol/L (normale 24-27) et la kaliémie à 6,2 mmol/L (N 3,5-5). L'interprétation est la suivante :
++ Il existe une baisse de la réserve alcaline qui traduit une acidose métabolique | Vrai. Acidocétose.
+- L'hyperkaliémie est la conséquence d'une insuffisance rénale fonctionnelle liée à la déshydratation | Faux selon le corrigé : elle est surtout due au transfert (acidose, carence en insuline).
+- Il existe une baisse de la réserve alcaline qui traduit une acidose respiratoire | Faux. L'acidose respiratoire augmente les bicarbonates.
++ L'hyperkaliémie est la conséquence de l'acidose, avec des échanges entre ions H+ extracellulaires et ions K+ intracellulaires | Vrai.
++ Si vous dosez le pH artériel, vous vous attendez à un résultat très inférieur à 7,4 | Vrai.
+Q* Lucy est en acidose métabolique. Décrivez la chronologie habituelle des symptômes en l'absence de traitement.
+- Troubles du rythme, puis polypnée, puis vomissements | Faux.
+- Vomissements, puis douleurs abdominales, puis troubles du rythme, puis polypnée | Faux.
+- Polypnée, puis troubles du rythme, puis vomissements | Faux.
++ Douleurs abdominales et vomissements, puis polypnée, puis troubles du rythme | Vrai. Cétose digestive, puis acidose (Kussmaul), puis troubles du rythme liés à la kaliémie.
+- Vomissements, puis troubles du rythme, puis douleurs abdominales, puis polypnée | Faux.
+R Si ces symptômes apparaissent (douleurs abdominales et vomissements, puis polypnée, puis troubles du rythme), quelle est l'évolution possible à court terme en l'absence de traitement ?
+= Coma ; Décès ; Coma puis décès ; Mort ; Coma acidocétosique
+! Sans insuline ni réhydratation, l'acidocétose évolue vers le coma et le décès.
+Q Lucy pesait 61 kg il y a à peine 2 mois. Quels mécanismes peuvent expliquer son amaigrissement ?
++ Début de protéolyse liée à la carence en insuline | Vrai.
+- Polyurie insipide | Faux. La polyurie est osmotique (glucose), pas insipide.
+- Réduction du métabolisme basal | Faux. Elle ferait prendre du poids.
++ Augmentation de la lipolyse par défaut d'inhibition des enzymes insulinosensibles | Vrai. Lipase hormonosensible.
++ Régime hypocalorique non déclaré par la patiente | Vrai selon le corrigé (à toujours évoquer chez une adolescente).
+Q Lucy souhaite un bon niveau de preuve pour affirmer qu'elle a un diabète de type 1. Quelles affirmations concernant le diabète de type 1 sont exactes ?
++ Taux plasmatique d'insuline et de C-peptide bas au regard de la glycémie | Vrai.
+- Destruction de toutes les cellules endocrines des îlots par les lymphocytes de la patiente | Faux. Seules les cellules bêta sont détruites.
++ Présence d'un terrain auto-immun personnel (vitiligo) et absence de diabète dans la famille (cas sporadique) | Vrai. Arguments cliniques en faveur.
++ Présence de lymphocytes T cytotoxiques que l'on pourrait activer en présence de tissu pancréatique endocrine | Vrai.
+- Présence d'anticorps anti-GAD exerçant un effet cytotoxique sur les cellules bêta | Faux. Les anti-GAD sont des marqueurs, pas les effecteurs.
+Q Une insulinothérapie est instaurée : insuline lente une fois par jour (24 h) et insuline rapide à chaque repas. Les principes physiopathologiques guidant la prescription sont les suivants :
++ Si l'insuline était délivrée directement dans la veine porte par une pompe intra-abdominale, on reproduirait plus fidèlement le trajet de l'insuline sécrétée par le pancréas | Vrai. Premier passage hépatique.
++ La dose quotidienne totale d'insuline correspond habituellement à la sécrétion physiologique totale quotidienne | Vrai.
++ La dose habituelle pour une adulte de 61 kg est d'environ 36 U | Vrai. Environ 0,6 U/kg/jour.
++ La dose correcte d'insuline lente correspond à celle qui maintient une glycémie stable et normale au repos et sans apport alimentaire | Vrai. C'est l'insuline basale.
++ 16 U d'insuline lente et 20 U d'insuline rapide par jour correspondent à une répartition classique chez un diabétique de type 1 insulinoprive | Vrai. Environ 40 à 50 % de basale.
+Q Quels sont les effets attendus de cette insulinothérapie sur le foie ?
++ Inhibition de la glycogénolyse | Vrai.
++ Stimulation de la glycolyse | Vrai.
++ Augmentation de la synthèse de glycogène | Vrai.
++ Inhibition de la cétogenèse à partir des acides gras circulants | Vrai.
++ Inhibition de la néoglucogenèse | Vrai.
+Q Dans le cadre de la surveillance au long cours, vous mesurez régulièrement l'HbA1c. Quelles informations concernant l'HbA1c sont exactes ?
+- La formation de l'HbA1c est liée à la fixation de résidus osidiques sur l'hémoglobine par un mécanisme enzymatique activé par la carence en insuline | Faux. La glycation est non enzymatique.
++ La glycation de l'hémoglobine est une modification post-traductionnelle liée à la présence de sucres réducteurs | Vrai.
+- L'HbA1c appartient à la famille des produits avancés de glycation | Faux. C'est un produit précoce (Amadori).
++ La formation de l'HbA1c est fonction de l'intensité et de la durée de l'exposition à l'hyperglycémie | Vrai.
++ Le taux d'HbA1c est influencé par l'état de l'hématopoïèse | Vrai. Durée de vie des globules rouges.
+R Dix ans plus tard, Lucy a négligé son diabète ; son HbA1c est restée à 10 % (N 4-6). Les examens révèlent des anomalies vasculaires consécutives à l'hyperglycémie chronique et spécifiques du diabète. Quelle est la nature probable de ces anomalies et leur localisation présumée ? (un terme générique et/ou une localisation anatomique sont attendus)
+= Microangiopathie ; Microangiopathie diabétique ; Rétinopathie ; Rétinopathie diabétique ; Néphropathie ; Néphropathie diabétique ; Microangiopathie rétinienne et rénale
+! Les lésions spécifiques du diabète sont microangiopathiques : rétine, rein (et nerfs). La macroangiopathie (athérosclérose) n'est pas spécifique.
+Q Lucy a développé une rétinopathie diabétique sévère. Quelles anomalies biochimiques et physiopathologiques ont pu y conduire ?
+- Une diminution de la pression intracapillaire rétinienne, correspondant à une ischémie par athérosclérose des troncs supra-aortiques | Faux. C'est une microangiopathie.
++ Une augmentation de la pression intracapillaire rétinienne, liée en partie à la perte de l'autorégulation du flux microcirculatoire | Vrai.
++ La mise en jeu de voies métaboliques induites par l'hyperglycémie chronique, notamment une hyperactivité de la protéine kinase C | Vrai.
++ Une augmentation chronique du stress oxydatif intrarétinien | Vrai.
++ La synthèse accrue de facteurs de croissance au niveau de la rétine, notamment le VEGF | Vrai.
+R Dix ans plus tard, Lucy a 37 ans. Elle consulte pour une fatigabilité anormale, une irritabilité, un regard inquiétant et un amaigrissement de 4 kg, alors que ses glycémies sont bien contrôlées. Quel examen biologique est susceptible de confirmer ou infirmer votre suspicion de façon très fiable ?
+= TSH ; Dosage de la TSH ; TSH plasmatique ; TSHus
+! Suspicion d'hyperthyroïdie (maladie de Basedow, avec atteinte oculaire) : la TSH est l'examen de première intention.
+Q* La TSH revient anormalement basse. Dans le contexte de Lucy, quelle est l'origine la plus plausible ?
+- Une insuffisance de production hypophysaire de TSH, devant faire rechercher un adénome hypophysaire | Faux. Le tableau est celui d'une hyperthyroïdie.
++ Une hyperthyroïdie liée à des anticorps stimulant le récepteur de la TSH, dans le cadre d'une polyendocrinopathie auto-immune | Vrai. Maladie de Basedow chez une patiente avec diabète de type 1 et vitiligo.
+- Un adénome toxique | Faux. Moins probable dans ce contexte auto-immun.
+- Une thyroïdite subaiguë | Faux. Pas de contexte (douleur cervicale, fièvre).
+- Une thyrotoxicose liée à la prise factice d'hormones thyroïdiennes | Faux. Diagnostic d'élimination.
+# DP Diabète de type 2 de l'enfant
+@ A 5-year-old indigenous girl accompanied her mother to an appointment in a remote community in Australia. Towards the end of the consultation, the mother mentioned concerns about her daughter bedwetting for the past 12 months. Noting the child's obesity, two random blood glucose tests were done, showing 3.5 g/L and 3.2 g/L. A urine dipstick was negative for ketones. The child was born macrosomic (4.5 kg) at 38 weeks. Her diet was high in large portions of refined carbohydrates and simple sugars. There was a strong family history of type 2 diabetes.
+Q Cette jeune enfant présente probablement :
++ Une prédisposition ethnique au diabète de type 2 | Vrai. Populations aborigènes à très haut risque.
+- Une carence profonde en insuline évoquant un diabète de type 1 | Faux. Pas de cétose, obésité, antécédents familiaux de type 2.
++ Une stéatose hépatique par dépôt ectopique de graisse au niveau du foie | Vrai. Fréquente dans l'obésité avec insulinorésistance.
++ Une résistance à l'insuline | Vrai.
++ Un diabète | Vrai. Deux glycémies aléatoires > 2 g/L avec symptômes.
+R Quel symptôme du diabète l'énurésie de cette enfant vous évoque-t-elle ?
+= Polyurie ; Polyurie osmotique
+! L'énurésie secondaire est une manifestation de la polyurie osmotique liée à la glycosurie.
+Q Cette enfant présente le signe clinique suivant :
+% p2-endoc-2021-acanthosis.png
+- Sa présence exclut le diagnostic de diabète de type 2 | Faux. Elle est au contraire très évocatrice d'insulinorésistance.
++ Il s'agit d'un marqueur d'insulinorésistance | Vrai.
++ On peut retrouver ce même aspect cutané au niveau des aisselles | Vrai. Plis axillaires, inguinaux, nuque.
++ Il s'agit d'un acanthosis nigricans | Vrai. Épaississement pigmenté et velouté de la peau.
++ Il peut accompagner une obésité de répartition centrale | Vrai.
+Q* Laquelle de ces trois courbes (rouge, noire, bleue) démontre une insulinorésistance lors d'une hyperglycémie provoquée par voie orale (75 g de glucose) ?
+% p2-endoc-2021-hgpo.png
+- La courbe rouge | Faux. Insulinémie très basse : profil de carence en insuline.
++ La courbe noire | Vrai. Il faut une insulinémie très élevée pour maintenir une glycémie presque normale : c'est l'insulinorésistance.
+- La courbe bleue | Faux. Profil normal.
+Q Cette jeune fille présente un diabète de type 2. Parmi les facteurs qui peuvent l'expliquer, on retrouve :
++ Une alimentation favorisante | Vrai.
++ Une ethnie à risque élevé de diabète | Vrai.
++ Une hérédité familiale avec agrégation de cas de diabète dans la parentèle | Vrai.
+- Un âge classique pour le début de cette pathologie | Faux. Le diabète de type 2 à 5 ans est exceptionnel.
++ Une obésité | Vrai.
+R Le poids de naissance de cette enfant était de 4,5 kg. À quelle pathologie de la grossesse peut-on rapporter cette macrosomie ?
+= Diabète gestationnel ; Diabète de grossesse ; Diabète maternel
+! L'hyperglycémie maternelle entraîne un hyperinsulinisme fœtal, facteur de croissance : macrosomie.
+Q La mère présente elle aussi un diabète de type 2. Quelles anomalies du bilan lipidique sont les plus probables chez elle ?
+- Hypercholestérolémie familiale ou dyslipidémie IIa | Faux. Ce n'est pas la dyslipidémie du diabète de type 2.
++ Élévation des triglycérides | Vrai.
++ Dyslipidémie combinée ou mixte, de type IIb | Vrai.
+- Dyslipidémie qui peut induire des xanthomes tendineux | Faux. Ils évoquent une hypercholestérolémie familiale.
+- Élévation du HDL-cholestérol | Faux. Le HDL est bas.
+Q La mère présente une forme sévère de COVID-19 qui la conduit en réanimation durant 3 semaines. Elle pesait 82 kg à l'entrée (IMC 30,1) ; à son retour à domicile, elle pèse 70 kg pour 1,65 m (IMC 25,7). Vous concluez :
+- Que la patiente a un poids normal | Faux. IMC 25,7.
+- Que la patiente est modérément dénutrie | Faux. La perte est trop importante.
+- Que la patiente est obèse | Faux.
++ Que la patiente est sévèrement dénutrie | Vrai. Perte d'environ 15 % en 3 semaines.
++ Que la patiente est en surpoids | Vrai. IMC entre 25 et 30.
+R Quel examen sanguin est nécessaire pour confirmer le diagnostic de dénutrition ?
+= Aucun ; Aucun dosage sanguin ; Aucun examen ; Rien ; Aucun examen sanguin
+! Le diagnostic de dénutrition est clinique (perte de poids, IMC, masse musculaire) ; l'albumine sert à évaluer la sévérité, pas à poser le diagnostic.
+R En complément de la perte de poids, quel critère vous permet de retenir le diagnostic de dénutrition ?
+= Pathologie aiguë ; Agression aiguë ; Situation d'agression ; Inflammation ; Pathologie aigue ; Réanimation
+! Il faut un critère phénotypique (ici la perte de poids) ET un critère étiologique (ici la pathologie aiguë, avec inflammation).
+Q Cette patiente est assez contente de sa perte de poids et ne souhaite pas reprendre son poids antérieur.
+- Vous l'encouragez à entreprendre un régime modérément hypocalorique | Faux. Elle est dénutrie.
++ Vous lui expliquez qu'elle a perdu essentiellement du muscle | Vrai. Fonte musculaire liée à l'agression et à l'alitement.
++ Vous l'encouragez à faire plus d'activité physique | Vrai. Pour reconstituer sa masse musculaire.
++ Vous lui expliquez que reprendre du muscle lui fera sûrement prendre du poids | Vrai.
+- Vous la félicitez de cette perte de poids | Faux.
+Q Quel(s) mécanisme(s) physiopathologique(s) explique(nt) la fonte musculaire ?
+- Lipolyse | Faux. Elle concerne le tissu adipeux.
+- Carence en insuline | Faux selon le corrigé.
++ Syndrome inflammatoire | Vrai. Cytokines pro-cataboliques.
++ Protéolyse | Vrai.
+- Cétogenèse | Faux.
+Q* 1 gramme de muscle contient approximativement :
+- 4 kcal | Faux. C'est la valeur de 1 g de protéines pures.
+- 4,7 kcal | Faux.
+- 9 kcal | Faux. C'est la valeur de 1 g de lipides.
+- 7 kcal | Faux. C'est la valeur de 1 g d'alcool.
++ 1 kcal | Vrai. Le muscle est surtout fait d'eau ; ses protéines apportent environ 4 kcal/g.

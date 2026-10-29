@@ -1,0 +1,95 @@
+# DP Obésité après craniopharyngiome
+@ Mme J, 40 ans, a eu à l'âge de 11 ans une tumeur cérébrale de la région hypophysaire, un craniopharyngiome : tumeur non maligne, mais dangereuse du fait de sa localisation et de son augmentation progressive de taille. Elle a été opérée à 11 ans et garde des séquelles de cette pathologie, qui a endommagé l'hypothalamus.
+Q En cas de lésion de l'hypothalamus, les circuits neuronaux qui favorisent la satiété ne fonctionnent plus et ceux qui favorisent la prise alimentaire restent actifs, sans régulation inhibitrice. On peut dire que chez Mme J :
+- Le récepteur MC4R est activé en permanence | Faux. La voie POMC/MC4R (satiété) est justement altérée.
++ Les neurones à NPY restent actifs | Vrai. Les circuits orexigènes ne sont plus freinés.
+- La patiente reste sensible à des signaux de satiété comme la sécrétion de GLP-1 ou la distension des mécanorécepteurs | Faux. Ces signaux périphériques n'ont plus de relais hypothalamique fonctionnel : la faim persiste par défaut.
++ La patiente a l'impulsion de manger même si ses besoins énergétiques sont couverts | Vrai.
+- La patiente est à risque de dénutrition | Faux. Elle est plutôt à risque de surnutrition et d'obésité hypothalamique.
+Q La patiente a pris du poids progressivement depuis 11 ans : elle pèse désormais 160 kg pour 1,66 m (IMC 58 kg/m²), avec un excès d'adiposité à la fois viscérale et sous-cutanée. Elle a une alimentation très restrictive, contrôlée par l'absence de nourriture à disposition dans son appartement, mais présente des compulsions alimentaires, par exemple dans les magasins, en particulier quand son moral est moins bon.
+- La patiente présente une obésité de classe II | Faux. IMC ≥ 40 : classe III.
++ La patiente présente une composante d'alimentation émotionnelle | Vrai. Compulsions quand le moral est bas.
++ La patiente essaie de contrôler sa prise alimentaire de manière cognitive | Vrai. Restriction par l'absence de nourriture à disposition.
+- La patiente ne présente aucun risque de maladie lié au poids | Faux. La graisse viscérale expose à un risque cardiométabolique.
+- La patiente nécessite un régime drastiquement hypocalorique | Faux. Surtout pas : effet yoyo et aggravation des compulsions.
+Q À 30 ans, un bilan a montré une glycémie à jeun à 1,34 g/L ; le contrôle suivant a retrouvé 1,45 g/L, sans cétonurie.
+- Il n'y a pas de diabète car les glycémies sont inférieures à 2 g/L | Faux. Deux glycémies à jeun ≥ 1,26 g/L suffisent au diagnostic.
+- Il s'agit probablement d'un diabète de type 1 car on retrouve des signes de carence en insuline | Faux. Pas de cétonurie, obésité massive.
++ Il s'agit probablement d'un diabète de type 2 car la patiente présente probablement une insulinorésistance | Vrai.
++ La glycémie s'élève car il y a une carence relative de sécrétion d'insuline par rapport aux besoins | Vrai.
++ Il faut introduire un médicament qui améliore la sensibilité à l'insuline | Vrai. La metformine en première intention.
+Q Les facteurs de risque de diabète de type 2 sont par ailleurs :
++ La sédentarité | Vrai.
++ L'insécurité alimentaire dans l'enfance | Vrai selon le corrigé.
+- L'excès d'adiposité sous-cutanée | Faux. C'est la graisse viscérale qui est délétère.
+- Des antécédents familiaux de diabète de type 1 | Faux. Ce sont les antécédents familiaux de type 2 qui comptent.
++ L'obésité de répartition centrale | Vrai.
+Q Mme J présente le bilan lipidique suivant : LDL-c 1,02 g/L, HDL-c 0,36 g/L, triglycérides 2,30 g/L.
+- Il s'agit d'une dyslipidémie de type I liée à une perte d'activité de la lipoprotéine lipase | Faux. Le type I donne des triglycérides beaucoup plus élevés (chylomicrons).
++ Il s'agit d'une dyslipidémie de type IIb s'inscrivant dans le syndrome métabolique | Vrai selon le corrigé.
+- La patiente présente un risque de pancréatite aiguë | Faux. Le risque apparaît au-delà de 10 g/L de triglycérides.
++ Cette dyslipidémie augmente le risque cardiovasculaire | Vrai.
++ Cette dyslipidémie s'accompagne de particules LDL petites et denses, athérogènes | Vrai.
+Q Si Mme J développait une hypertriglycéridémie majeure, par exemple lors d'un grand déséquilibre de son diabète, avec des triglycérides à 34 g/L, quels signes cliniques pourrait-elle présenter ?
+- Xanthomes tendineux | Faux. Ils évoquent une hypercholestérolémie familiale.
+- Arc cornéen | Faux. Il évoque une hypercholestérolémie.
++ Xanthomatose éruptive | Vrai. Papules jaunâtres des hypertriglycéridémies majeures (proposition reconstituée : elle manquait dans le débrief).
++ Lipémie rétinienne | Vrai. Vaisseaux rétiniens d'aspect laiteux.
+- Xanthélasma | Faux. Il évoque plutôt une hypercholestérolémie.
+Q Quel est le risque principal de chaque dyslipidémie ?
++ Pancréatite aiguë : type I | Vrai. Hyperchylomicronémie.
+- Augmentation du risque cardiovasculaire : types IV et V | Faux selon le corrigé : leur risque principal est la pancréatite.
++ Augmentation du risque cardiovasculaire : types IIa et III | Vrai.
++ Augmentation du risque cardiovasculaire : type IIb | Vrai.
++ Pancréatite aiguë : hypertriglycéridémie majeure | Vrai.
+Q Si l'obésité de la patiente avait été d'origine monogénique, quelles anomalies auraient pu la causer ?
++ Une mutation activatrice du gène Agouti | Vrai. La protéine agouti antagonise le récepteur MC4R.
+- Une mutation activatrice du MC4R | Faux. Elle protège plutôt de l'obésité (c'est la perte de fonction qui fait grossir).
++ Une mutation inactivatrice du récepteur de la leptine | Vrai.
++ Une mutation inactivatrice de la pro-opiomélanocortine (POMC) | Vrai.
+- Une mutation activatrice de la leptine | Faux. La leptine est anorexigène : c'est son déficit qui fait grossir.
+# DP Fatigue et insuffisance hypophysaire
+@ Mme J, 40 ans, a été opérée à 11 ans d'un craniopharyngiome de la région hypophysaire. Elle consulte pour une fatigue. Elle a des antécédents familiaux de maladie thyroïdienne.
+Q Du fait de ses antécédents familiaux, vous suspectez une hyperthyroïdie. Quels symptômes recherchez-vous à l'interrogatoire ?
++ Irritabilité | Vrai.
++ Palpitations | Vrai.
+- Frilosité | Faux. Signe d'hypothyroïdie (l'hyperthyroïdie donne une thermophobie).
++ Tremblement | Vrai.
+- Constipation | Faux. Signe d'hypothyroïdie (l'hyperthyroïdie donne une accélération du transit).
+R Elle ne se plaint pas de palpitations, ni de diarrhée, ni d'irritabilité, ni de tremblement. Vous souhaitez tout de même éliminer une hyperthyroïdie périphérique. Quelle hormone dosez-vous ?
+= TSH ; Dosage de la TSH ; TSHus
+! La TSH est l'examen de première intention.
+R Vous dosez la TSH. Si votre hypothèse diagnostique d'hyperthyroïdie périphérique est juste, comment sera la TSH ?
+= Effondrée ; Basse ; Très basse ; Indétectable ; Diminuée
+! Rétrocontrôle négatif des hormones thyroïdiennes en excès sur l'hypophyse.
+R La TSH revient à 0,285 mUI/L (N 0,4-4), un peu basse mais pas assez pour poser le diagnostic d'hyperthyroïdie périphérique. La T4 libre revient à 6,3 pmol/L (N 12-22). Quel est le diagnostic devant ce bilan hormonal ?
+= Hypothyroïdie centrale ; Insuffisance thyréotrope ; Hypothyroïdie d'origine centrale ; Hypothyroïdie hypophysaire
+! T4 libre basse avec une TSH basse ou inadaptée : l'hypophyse ne stimule plus la thyroïde.
+R Devant ce diagnostic d'insuffisance thyréotrope, quel examen d'imagerie prescrivez-vous ?
+= IRM hypophysaire ; IRM de l'hypophyse ; IRM hypothalamo-hypophysaire
+! Le corrigé précise : IRM hypophysaire, pas un scanner, ni une IRM « seule », ni une IRM cérébrale.
+Q L'IRM hypophysaire montre une lésion de 26 × 13 × 11 mm, s'étendant en suprasellaire et refoulant le chiasma optique, d'aspect évocateur d'un adénome. Vous vérifiez l'absence de complication hormonale. À propos des dosages hormonaux :
++ Si une hormone est sécrétée de manière constante, le moment du prélèvement n'est pas important | Vrai. Exemple : T4 libre.
++ Si on recherche une hypersécrétion hormonale, il faut doser l'hormone au moment où elle est la plus basse | Vrai. Exemple : cortisol à minuit pour un Cushing.
+- Si on recherche une insuffisance de sécrétion, il faut doser l'hormone au moment où elle est la plus basse | Faux. On la dose au moment où elle est la plus haute (cortisol à 8 h).
+- Les hormones centrales suffisent à faire le diagnostic d'hypo- ou d'hypersécrétion | Faux. Il faut aussi les hormones périphériques.
++ Il faut parfois faire des tests hormonaux dynamiques pour affirmer une hypersécrétion ou une insuffisance | Vrai. Tests de stimulation ou de freinage.
+Q La patiente présente un panhypopituitarisme, qui explique sa fatigue. Vous la substituez, notamment sur le plan corticotrope : en 48 h, la fatigue a disparu. Elle est opérée de son hypophyse. Le lendemain, elle se plaint d'uriner beaucoup et d'avoir très soif.
++ La patiente a probablement un diabète insipide | Vrai. Défaut d'ADH après chirurgie hypophysaire.
+- La patiente a probablement un syndrome de sécrétion inappropriée d'ADH | Faux. Il donnerait une rétention d'eau, pas une polyurie.
++ La natrémie de la patiente peut être élevée | Vrai. Si elle ne boit pas assez pour compenser.
++ La natrémie de la patiente peut être normale | Vrai. Si la soif compense.
+- La natrémie de la patiente peut être basse | Faux. Le diabète insipide ne donne pas d'hyponatrémie.
+# SQI
+Q Quelles situations peuvent expliquer un hypogonadisme hypogonadotrope ?
++ Hyperprolactinémie | Vrai. Elle freine la GnRH.
+- Ménopause | Faux. À la ménopause, ce sont les ovaires qui s'arrêtent : hypogonadisme HYPERgonadotrope.
++ Microadénome hypophysaire | Vrai.
+- Ovariectomie bilatérale | Faux. Atteinte périphérique : hypergonadotrope.
+- Chirurgie utérine | Faux. Sans effet sur l'axe gonadotrope.
+Q À propos des glandes surrénales :
++ La glande surrénale comporte un cortex et une médullaire | Vrai.
+- La médullaire fabrique l'aldostérone | Faux. L'aldostérone vient de la zone glomérulée du cortex ; la médullaire fait les catécholamines.
+- Le cortex est subdivisé en 2 zones | Faux. 3 zones : glomérulée, fasciculée, réticulée.
++ La zone fasciculée produit les glucocorticoïdes | Vrai. Cortisol.
+- La zone glomérulée produit les androgènes surrénaliens | Faux. Elle produit les minéralocorticoïdes ; les androgènes viennent de la zone réticulée.
