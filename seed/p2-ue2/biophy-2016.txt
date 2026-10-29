@@ -1,0 +1,146 @@
+# SQI
+Q À propos de l'onde ultrasonore :
++ La célérité est la vitesse de propagation de la variation de pression dans le milieu | Vrai.
++ Dans les tissus mous, la célérité varie peu ; sa valeur moyenne est de 1 540 m/s | Vrai.
+- L'intensité ultrasonore décroît plus lentement dans les premiers centimètres qu'en profondeur | Faux. La décroissance est exponentielle : elle est plus rapide au début.
++ Le coefficient de réflexion dépend de l'impédance | Vrai.
+- Toutes les autres propositions sont fausses | Faux.
+Q MRI safety.
+- MRI is contraindicated during pregnancy | Faux.
+- MRI should be avoided in patients with prosthetic material < 2000 | Faux. La prudence concerne surtout les matériels d'avant 1986.
+- MRI has the same safety limitations as computed tomography | Faux. Contraintes différentes (pas d'irradiation en IRM).
++ MRI may elicit peripheral nerve stimulation | Vrai. Commutation rapide des gradients.
++ The specific absorption rate has to be optimized to prevent tissue heating | Vrai. Le DAS (SAR) limite l'échauffement par les ondes de radiofréquence.
+Q Sélectionner la (ou les) réponse(s) correcte(s) concernant le rayonnement diffusé :
++ Il est lié à l'effet Compton | Vrai.
+- Il améliore la qualité des radiographies | Faux. Il dégrade le contraste.
++ Il est dirigé dans toutes les directions de l'espace | Vrai.
++ Il croît avec les kV du rayonnement X | Vrai. L'effet Compton domine aux énergies plus élevées.
++ Il est arrêté par un tablier plombé | Vrai. Radioprotection du personnel.
+Q Les produits de contraste iodés utilisés en radiologie ont pour objectif de :
++ Augmenter le µ (coefficient d'atténuation) du milieu opacifié | Vrai.
+- Augmenter la production de rayons X | Faux.
+- Diminuer le µ du milieu | Faux.
+- Réduire le rayonnement diffusé | Faux.
++ Majorer le différentiel d'absorption des rayons X | Vrai. Augmentation du contraste.
+Q Signal de résonance magnétique nucléaire :
++ Le retour à l'équilibre après une impulsion de 90° est schématisé par une trajectoire en spirale de l'aimantation résultante | Vrai.
+- La trajectoire démarre en Mz0 et s'achève en Mxy | Faux. C'est l'inverse : retour de Mxy vers Mz0.
++ L'axe vertical (axe z) correspond, sur les machines conventionnelles, à l'axe longitudinal du tunnel | Vrai. Direction du champ principal B0.
++ La relaxation est un phénomène de restitution de l'énergie apportée à un ensemble de noyaux excitables | Vrai.
+- Tous les autres items sont faux | Faux.
+Q Quelles sont les propositions exactes ?
++ L'utilisation de moyens informatiques est extrêmement courante en imagerie médicale | Vrai.
++ Un examen d'imagerie peut contenir de nombreuses images (plus de 100), voire des vidéos | Vrai.
+- Tout examen d'imagerie doit être sauvegardé en dix exemplaires au moins | Faux.
++ Il est courant de disposer d'un réseau de visualisation et d'archivage des examens d'imagerie | Vrai. Le PACS.
+- Toutes les autres propositions sont fausses | Faux.
+Q MRI contrasts and acquisitions.
++ MRI provides numerous contrasts | Vrai. T1, T2, densité de protons, diffusion…
++ Similar weighted images may be acquired using different sequences | Vrai.
++ MRI examinations gather several sequences | Vrai.
++ MRI may provide multiplanar images | Vrai.
++ Fast MRI can be performed using echo-planar imaging | Vrai.
+Q À propos des ultrasons :
++ L'échographie est une imagerie de la différence d'impédance de deux tissus ; la réflexion renseigne sur le contour des organes | Vrai.
++ Le mode TM est utile pour les explorations cardiaques | Vrai. Temps-mouvement : parois, valves, fraction d'éjection.
+- Les sondes à balayage électronique sont utiles pour réduire les artéfacts dus aux ombres acoustiques | Faux. Elles servent à focaliser le faisceau.
+- La résolution latérale permet de distinguer deux cibles proches dans l'axe de tir | Faux. C'est la résolution axiale ; la latérale distingue deux cibles perpendiculaires à l'axe.
+- L'échographie nécessite un compromis entre une fréquence moyenne, souhaitable pour une bonne résolution, et une fréquence élevée, pour une bonne exploration en profondeur | Faux. C'est l'inverse : fréquence élevée pour la résolution, plus basse pour la profondeur.
+Q À propos des ultrasons :
++ Le doppler couleur renseigne sur le sens de circulation dans un vaisseau | Vrai.
++ Le doppler couleur repère les zones de turbulence | Vrai.
+- Le doppler couleur permet une quantification de la vitesse de circulation | Faux. C'est le doppler pulsé.
+- Le doppler couleur est souvent réalisé après une exploration en doppler pulsé | Faux. Le couleur repère d'abord, puis le pulsé mesure.
++ Le doppler pulsé donne accès à la vitesse de circulation et à l'index de résistance | Vrai.
+Q About the MRI spin echo sequence, select the correct answers:
++ The echo time TE is the duration between the 90° pulse and the echo measurement | Vrai.
++ The repetition time is the duration between two consecutive 90° pulses | Vrai.
++ A short TR gives a T1-weighted image | Vrai. (Avec un TE court.)
+- A long TR and a short TE give a T2-weighted image | Faux. Ils donnent une pondération en densité de protons ; le T2 demande un TR long ET un TE long.
+- All items are false | Faux.
+Q Concernant la TDM :
++ La TDM est un appareil qui sert à mesurer l'atténuation des tissus du corps humain | Vrai.
++ Les mesures se font en unités Hounsfield | Vrai.
+- L'eau a une valeur de 0 UH ; elle apparaîtra « noire » sur les coupes | Faux. 0 UH apparaît gris.
+- L'air a une valeur de 0 UH ; il apparaîtra « noir » | Faux. L'air vaut −1000 UH.
+- Les valeurs d'UH de la graisse sont supérieures à celles de l'eau | Faux. Graisse ≈ −100 UH.
+Q Les examens de médecine nucléaire reposent sur l'étude de la biodistribution d'un médicament radiopharmaceutique (MRP). Celui-ci :
++ Est défini par ses propriétés biologiques, qui permettent de cibler une molécule ou un processus caractéristique de la pathologie | Vrai.
+- Est injecté dans des quantités qui varient entre le mg et le g | Faux. Il est injecté à l'état de traces.
++ Est marqué par un radionucléide qui permet de le détecter | Vrai.
+- Possède souvent des effets secondaires parfois graves | Faux. Les doses sont infimes : les effets indésirables sont exceptionnels.
+- Nécessite plusieurs injections si on réalise plusieurs images au cours du temps | Faux. Une seule injection suffit pour suivre la cinétique.
+Q La biodistribution d'un médicament radiopharmaceutique :
+- Est par définition identique d'un sujet à l'autre | Faux. Elle varie selon la physiologie et la pathologie.
++ Représente les concentrations radioactives tissulaires dans l'ensemble de l'organisme après l'administration du MRP | Vrai.
++ Varie au cours du temps | Vrai.
+- Dépend du type de caméra utilisée | Faux. La caméra mesure la biodistribution, elle ne la modifie pas.
++ Dépend des propriétés biologiques du MRP | Vrai.
+Q For which of these imaging modalities do patients get irradiation during image acquisition and only during image acquisition?
++ Plain film radiography | Vrai.
+- Magnetic resonance | Faux. Pas de rayonnement ionisant.
++ CT | Vrai.
+- PET-scan | Faux. L'irradiation commence à l'injection et se prolonge après l'examen.
+- Ultrasound | Faux. Pas de rayonnement ionisant.
+Q À propos des ultrasons :
++ Les ombres acoustiques gênent l'exploration ultrasonore | Vrai.
++ Les ombres acoustiques peuvent être utiles au diagnostic | Vrai. Exemple : calcul.
+- Un cône d'ombre traduit obligatoirement la présence d'une calcification | Faux. Il peut aussi venir d'un effet de bord ou de l'air.
+- Un cône d'ombre est observé en arrière d'un kyste de l'ovaire | Faux. On observe un renforcement postérieur derrière un kyste.
+- Un cône d'ombre est observé en arrière d'une bulle d'air | Faux selon le corrigé : l'air donne plutôt des artéfacts de réverbération (queue de comète).
+- Toutes les autres propositions sont fausses | Faux.
+Q Le rayonnement diffusé en médecine nucléaire :
+- N'existe qu'en scintigraphie monophotonique, d'où l'intérêt de la TEP | Faux. Il existe aussi en TEP.
+- Impose l'utilisation de collimateurs qui en éliminent environ 95 % | Faux.
++ Nécessite une analyse spectrométrique pour sélectionner la fenêtre en énergie | Vrai.
++ Est plus important chez les patients obèses | Vrai. Plus de tissu traversé.
++ Est responsable en partie d'une perte de contraste dans l'image | Vrai.
+Q Concernant l'injection de produit de contraste en TDM :
++ Elle génère des risques d'allergie | Vrai.
+- Elle génère des risques liés à la radioactivité | Faux. Les produits iodés ne sont pas radioactifs.
++ Elle génère des risques de toxicité pour les reins | Vrai. Néphrotoxicité.
++ C'est parce que l'iode a un numéro atomique élevé qu'il est intéressant de l'injecter en TDM | Vrai. Il atténue fortement les rayons X.
+- Les produits de contraste s'injectent en petite quantité et ne sont pas ressentis par les patients | Faux. Volumes importants, sensation de chaleur fréquente.
+Q* Pour les examens de médecine nucléaire, le choix de réaliser les images avec une gamma-caméra monophotonique ou une caméra à positons (TEP) dépend :
+- Du médecin responsable de l'examen | Faux.
+- De la disponibilité des machines | Faux.
+- De la nécessité de réaliser ou non des images tomographiques | Faux. Les deux caméras peuvent faire de la tomographie.
++ Du type de molécule (médicament radiopharmaceutique) utilisée | Vrai. Émetteur gamma simple ou émetteur de positons.
+- Du type de traitement informatique souhaité | Faux.
+Q* In order to obtain higher-energy X-rays, you need to change one (or several) factor(s):
+- Tube current (mA) | Faux. Il change la quantité de photons, pas leur énergie.
+- Exposure time (s) | Faux. Il change la quantité.
++ Tube voltage (kV) | Vrai. La tension détermine l'énergie des photons.
+- Filament voltage | Faux. Elle influe sur le courant (quantité).
+- Source to object distance | Faux.
+Q Concernant les différentes modalités d'imagerie :
+- Les patients claustrophobes préféreront l'IRM à la TDM | Faux. C'est l'inverse : le tunnel d'IRM est long et l'examen long.
++ Un appareil TDM acquiert uniquement des coupes axiales, alors qu'en échographie on acquiert des coupes dans n'importe quel plan | Vrai selon le corrigé (les autres plans sont des reconstructions).
++ Avec un appareil TDM, on peut faire des coupes et aussi des radiographies | Vrai. Le topogramme (scout view).
+- La résolution spatiale de la TEP est plutôt meilleure que celle de la TDM | Faux. Elle est bien moins bonne (quelques mm contre moins d'un mm).
++ La durée d'un examen TDM est plutôt plus courte que celle d'un examen IRM | Vrai.
+Q À propos des ultrasons :
+- Les calcifications sont hypoéchogènes avec un cône d'ombre postérieur | Faux. Elles sont hyperéchogènes avec un cône d'ombre.
++ Les bulles d'air entraînent des artéfacts en queue de comète | Vrai.
++ L'air gêne les explorations ultrasonores | Vrai.
++ Pour explorer la vésicule biliaire, le patient doit venir sans avoir mangé ni fumé | Vrai. Vésicule distendue.
+- Pour explorer le pelvis, le patient doit venir à jeun | Faux. Il faut une vessie pleine.
+Q S'agissant d'un appareil d'IRM courant, quelles propositions sont exactes ?
++ L'aimant génère un champ magnétique constant appelé champ magnétique principal | Vrai. B0.
++ Un gradient produit une variation linéaire de l'intensité du champ le long d'une direction de l'espace | Vrai.
++ Le quench est dû à la perte de supraconductivité de l'aimant, provoquant la vaporisation brutale des liquides cryogéniques | Vrai. Hélium liquide.
++ L'homogénéité du champ principal est indispensable pour réaliser le codage spatial | Vrai.
+- Tous les items sont faux | Faux.
+Q MRI contrast agents.
+- Iodine-based agents are commonly used in MRI | Faux. L'iode, c'est pour le scanner.
++ Gadolinium-based agents are commonly used in MRI | Vrai.
+- MRI contrast agents are always required in clinical practice | Faux.
++ MRI contrast agents shorten transversal dephasing | Vrai selon le corrigé (ils raccourcissent T1 et T2).
++ MRI contrast agents are paramagnetic | Vrai.
+Q Select the correct answers:
++ The signal-to-noise ratio of an MR image increases with slice thickness | Vrai. Plus de protons par voxel.
++ Diffusion imaging focuses on the random (Brownian) micromovements of water molecules inside voxels | Vrai.
++ Functional MRI is currently applied to localize motor and language areas before neurosurgical excision | Vrai.
++ In an MR angiography spin echo sequence, there is a complete vascular signal void if all the spins have moved out of the slice at time TE/2 | Vrai. Phénomène de « flow void ».
+- All items are false | Faux.

@@ -1,0 +1,45 @@
+# SQI
+Q Quelles techniques et analyses peuvent être réalisées sur un tissu fixé au formol et inclus en paraffine ?
+- Cytométrie en flux | Faux. Elle nécessite des cellules vivantes en suspension (tissu frais).
++ Immunohistochimie | Vrai.
+- Examen extemporané | Faux. Il se fait sur tissu frais congelé, pendant l'intervention.
++ Hybridation in situ | Vrai.
++ Coloration des mucines par PAS et bleu alcian | Vrai. Colorations spéciales.
+! Énoncé reconstitué à partir des notes du débrief 2023-2024 (biophy, pharmaco, anapath).
+Q Parmi les éléments suivants, lesquels sont des facteurs de mauvais pronostic d'une tumeur maligne ?
+- Adénocarcinome pT1N0 | Faux. Petite tumeur sans envahissement ganglionnaire.
+- Adénocarcinome bien différencié | Faux. Bas grade : plutôt bon pronostic.
++ Cancer anaplasique | Vrai. Indifférencié : très mauvais pronostic.
++ Adénocarcinome peu différencié | Vrai. Haut grade.
+- Adénocarcinome | Faux. Le type histologique seul ne dit rien : un adénocarcinome peut être petit et bien différencié.
+! Énoncé reconstitué à partir des notes du débrief 2023-2024.
+Q À propos du carcinome malpighien de l'œsophage :
++ Un carcinome pTis ne franchit pas la membrane basale | Vrai. Carcinome in situ.
+- Il existe des métastases ganglionnaires pour un pT1N0 | Faux. N0 = pas de métastase ganglionnaire.
++ Un pT4 est de moins bon pronostic qu'un pT1 | Vrai. Envahissement local plus étendu.
++ Un carcinome invasif expose à un risque de métastases ganglionnaires | Vrai. Il a franchi la membrane basale et peut atteindre les lymphatiques.
+- Un carcinome micro-invasif respecte la membrane basale | Faux. Il la franchit, de très peu.
+! Énoncé reconstitué à partir des notes du débrief 2023-2024.
+Q Quels éléments témoignent d'une différenciation épithéliale glandulaire d'une tumeur maligne ?
++ Une architecture glandulaire centrée par du mucus | Vrai.
+- L'expression du CD45 par les cellules tumorales | Faux. Le CD45 est un marqueur leucocytaire (lymphome).
++ L'expression de la cytokératine 7 | Vrai. Les cytokératines sont des marqueurs épithéliaux.
+- Du matériel intracytoplasmique coloré par le Perls | Faux. Le Perls colore le fer (hémosidérine).
+! Énoncé reconstitué à partir des notes du débrief 2023-2024.
+Q Parmi les éléments suivants, lesquels sont de bon pronostic pour une tumeur maligne ?
++ Une tumeur de petite taille | Vrai.
+- La présence de métastases | Faux.
++ Le respect de la membrane adjacente | Vrai. Pas d'invasion.
+- Un haut grade nucléaire | Faux. C'est un facteur de mauvais pronostic.
++ Un sous-type bien différencié | Vrai.
+! Énoncé reconstitué à partir des notes du débrief 2023-2024.
+Q À quoi sert l'immunohistochimie en anatomie pathologique ?
++ Elle aide à déterminer l'index de prolifération | Vrai. Marquage Ki-67.
++ Elle peut prédire la réponse à certaines thérapies ciblées | Vrai. Exemple : HER2 dans le cancer du sein.
++ Elle peut révéler la nature neuroendocrine d'une tumeur | Vrai. Chromogranine, synaptophysine.
+! Énoncé reconstitué à partir des notes du débrief 2023-2024.
+Q À propos de l'origine des tumeurs bénignes :
++ Un lipome est une tumeur d'adipocytes | Vrai.
++ Un angiome est une tumeur de cellules endothéliales | Vrai. Tumeur vasculaire bénigne.
++ Un papillome est une tumeur de cellules épithéliales | Vrai. Tumeur épithéliale bénigne (malpighienne ou urothéliale).
+! Énoncé reconstitué à partir des notes du débrief 2023-2024.

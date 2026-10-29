@@ -1,0 +1,121 @@
+# SQI
+Q Concerning muscarinic receptor agonists:
+- Atropine is a muscarinic receptor agonist | Faux. C'est un ANTAGONISTE des récepteurs muscariniques.
++ Atropine can be used by intravenous injection for the treatment of visceral cramps | Vrai. Effet antispasmodique (parasympatholytique).
+- Atropine can be used by intraocular administration for the treatment of Parkinson's disease | Faux. En collyre, elle sert à dilater la pupille (mydriase), pas à traiter la maladie de Parkinson.
++ All the propositions are wrong | Vrai selon le corrigé. Point discuté : cette proposition contredit la B, également validée.
+! Point discuté : le corrigé valide B et D, qui s'excluent logiquement. La réponse attendue sur le fond est B seule.
+Q Concerning the administration of a drug in pregnant women:
++ The benefit/risk ratio for the woman and the foetus must be systematically evaluated | Vrai.
+- Her glomerular filtration rate is decreased | Faux. Il AUGMENTE pendant la grossesse.
++ Dosing is likely to be increased during the third trimester | Vrai. Augmentation du volume de distribution et de la clairance rénale.
++ Isotretinoin (used for acne treatment) is a major teratogen | Vrai. Programme de prévention de la grossesse obligatoire. Point discuté : le corrigé 2022-2023 ne la comptait pas, le débrief 2023-2024 (même question) la valide.
+- All the propositions are wrong | Faux.
+! Point discuté : la proposition D, exacte sur le fond, est validée par le débrief 2023-2024 mais pas par celui de 2022-2023.
+Q Concerning drug-drug interactions:
++ The association of carbamazepine with tacrolimus (a cytochrome P450 substrate) leads to a pharmacokinetic interaction | Vrai. La carbamazépine est un inducteur enzymatique.
+- Co-medication of rifampicin with tacrolimus must be associated with a decrease of the dose of tacrolimus | Faux. La rifampicine est un inducteur : il faut AUGMENTER la dose de tacrolimus.
++ The co-administration of macrolides and dihydroergotamine is contraindicated | Vrai. Inhibition du CYP3A4 : risque d'ergotisme.
++ The association of ritonavir with tacrolimus induces a rapid (within 24 hours) rise of tacrolimus blood concentration | Vrai. L'inhibition enzymatique est rapide (l'induction, elle, demande plusieurs jours).
+- All the propositions are wrong | Faux.
+Q Concernant la pharmacogénétique, quelles sont les propositions exactes ?
++ Les variants génétiques peuvent correspondre à la variation d'un seul nucléotide de l'ADN | Vrai. Polymorphismes nucléotidiques (SNP).
+- Chez les patients hétérozygotes mutés pour le gène de la thiopurine méthyltransférase, la posologie d'azathioprine doit être d'emblée diminuée | Faux selon le corrigé. Point discuté : les recommandations proposent pourtant une réduction de dose chez les hétérozygotes.
++ Un polymorphisme génétique du CYP2D6 peut être à l'origine d'une toxicité majeure à la codéine | Vrai. Métaboliseurs ultrarapides : excès de morphine.
++ Le consentement signé du patient est obligatoire pour la réalisation d'analyses génétiques | Vrai.
+- Toutes les propositions sont fausses | Faux.
+Q Parmi les modifications pharmacocinétiques suivantes, quelles sont celles observées chez le nouveau-né ?
++ Augmentation de la fraction libre des médicaments | Vrai. Moins d'albumine, liaison moins forte.
++ Augmentation du volume de distribution des médicaments hydrophiles | Vrai. Eau totale plus importante.
++ Augmentation de la résorption cutanée des médicaments | Vrai. Peau fine, rapport surface/poids élevé.
+- Augmentation de la clairance rénale des médicaments | Faux. La fonction rénale est immature : la clairance est diminuée.
+- Toutes les propositions sont fausses | Faux.
+Q Parmi les médicaments suivants, lesquels sont indiqués dans le traitement de l'asthme ?
++ Les bêta-2 mimétiques | Vrai. Bronchodilatateurs.
+- Les agonistes muscariniques | Faux. Ils sont bronchoconstricteurs ; ce sont les ANTAGONISTES muscariniques qui sont utilisés.
++ Les glucocorticoïdes | Vrai. Traitement de fond anti-inflammatoire (inhalés).
+- Les benzodiazépines | Faux. Elles dépriment la respiration.
+- Toutes les propositions sont fausses | Faux.
+Q* Quelles sont les principales modifications pharmacocinétiques qui surviennent au cours de la grossesse, en l'absence de toute pathologie ?
+- Une diminution du volume de distribution des médicaments hydrophiles | Faux. Il augmente (augmentation du volume plasmatique et de l'eau totale).
+- Une diminution de la clairance rénale des médicaments | Faux. Elle augmente (débit de filtration glomérulaire augmenté).
+- Une augmentation de la clairance hépatique des médicaments | Faux selon le corrigé.
++ Une augmentation du volume de distribution des médicaments lipophiles | Vrai. Augmentation de la masse grasse.
+- Toutes les propositions sont fausses | Faux.
+# DP Chute du sujet âgé polymédiqué
+@ M. S est une personne âgée qui prend comme médicaments : aténolol, bromazépam, donépézil, oméprazole. Il chute chez lui et est ensuite hospitalisé au CHU de Grenoble.
+Q À propos de M. S :
++ Compte tenu de son âge et de son traitement, il est particulièrement exposé à l'iatrogénie médicamenteuse | Vrai. Âge et polymédication.
++ La clairance totale de ses médicaments est diminuée par rapport à celle d'un jeune adulte sans comorbidité | Vrai. Baisse des fonctions rénale et hépatique.
++ Chez M. S, le volume de distribution des médicaments lipophiles est plus élevé que chez un jeune adulte | Vrai. Masse grasse relativement augmentée.
++ Chez M. S, la demi-vie d'élimination des médicaments éliminés par le rein sous forme inchangée augmente | Vrai. Baisse du débit de filtration glomérulaire.
+Q* À propos du traitement de M. S :
++ L'aténolol est le traitement de l'HTA | Vrai.
+- Le bromazépam est le traitement du reflux gastro-œsophagien | Faux. C'est un anxiolytique (benzodiazépine).
+- Le donépézil est le traitement de l'anxiété | Faux. C'est un traitement de la maladie d'Alzheimer.
+- L'oméprazole est le traitement de la maladie d'Alzheimer débutante | Faux. C'est un inhibiteur de la pompe à protons (reflux).
+- Toutes les propositions sont fausses | Faux.
+Q* Dans le cas de M. S, l'aténolol est indiqué dans le traitement de l'HTA :
+- C'est un agoniste cardiosélectif des récepteurs bêta-1 adrénergiques | Faux. C'est un ANTAGONISTE.
+- C'est un inhibiteur réversible de l'acétylcholinestérase | Faux. C'est le mécanisme du donépézil.
+- C'est un inhibiteur de la pompe à protons | Faux. C'est l'oméprazole.
++ C'est un antagoniste des récepteurs bêta-adrénergiques | Vrai. Bêtabloquant cardiosélectif.
+- Toutes les propositions sont fausses | Faux.
+Q À propos des médicaments bêtabloquants :
+- Ils peuvent être indiqués dans le traitement de l'HTA | Faux selon le corrigé. Point discuté : les bêtabloquants ont pourtant l'AMM dans l'HTA (et M. S en prend pour cela).
++ Ils peuvent être indiqués dans le traitement de l'angor | Vrai. Ils réduisent la consommation d'oxygène du myocarde.
++ Ils peuvent être indiqués dans le traitement de l'insuffisance cardiaque | Vrai. Certains (bisoprolol, carvédilol…) dans l'insuffisance cardiaque à FE réduite.
+- Ils peuvent être indiqués dans le traitement de la maladie de Parkinson | Faux. (Le propranolol peut traiter le tremblement essentiel, pas la maladie de Parkinson.)
+- Toutes les propositions sont fausses | Faux.
+! Point discuté : le corrigé ne valide pas l'HTA, alors que la question précédente la donne comme indication de l'aténolol.
+Q Quels sont les effets indésirables susceptibles d'être induits par un bêtabloquant ?
++ Bradycardie | Vrai.
++ Bronchospasme | Vrai. Blocage bêta-2 (contre-indication dans l'asthme).
++ Hypotension | Vrai.
++ Inadaptabilité à l'effort | Vrai. La fréquence cardiaque ne peut plus accélérer.
+- Toutes les propositions sont fausses | Faux.
+Q Dans le cas de M. S, le bromazépam est indiqué dans le traitement de l'anxiété. À propos du bromazépam :
+- Il inhibe la recapture présynaptique de la noradrénaline | Faux. C'est le mécanisme de certains antidépresseurs.
++ Il augmente l'affinité du GABA pour le récepteur GABA-A | Vrai. Modulateur allostérique positif.
++ Il augmente la fréquence d'ouverture du canal chlore du récepteur GABA-A | Vrai. (Les barbituriques, eux, augmentent la durée d'ouverture.)
+- Il antagonise les récepteurs nicotiniques centraux | Faux.
+- Toutes les propositions sont fausses | Faux.
+Q Les principaux effets pharmacodynamiques des benzodiazépines sont :
++ Une myorelaxation | Vrai.
++ Une sédation | Vrai.
++ Une amnésie antérograde | Vrai.
+- Un myosis | Faux. C'est un effet des opioïdes.
+- Toutes les propositions sont fausses | Faux.
+Q Le donépézil est indiqué dans le traitement de la maladie d'Alzheimer. À propos des médicaments de la maladie d'Alzheimer :
++ Ce sont des inhibiteurs réversibles de l'acétylcholinestérase | Vrai.
+- Ce sont des agonistes des récepteurs muscariniques | Faux. Ils augmentent l'acétylcholine disponible, sans agir directement sur les récepteurs.
+- Ils sont très efficaces dans les formes modérées à sévères | Faux. Leur efficacité est modeste.
++ Ils sont susceptibles d'induire une bradycardie | Vrai. Effet cholinergique (vagal).
+- Toutes les propositions sont fausses | Faux.
+Q* Dans le cas de M. S, l'oméprazole est indiqué dans le traitement de son reflux gastro-œsophagien. À propos de l'oméprazole :
+- C'est un antagoniste des récepteurs H2 | Faux. Ce sont les « -tidines » (ranitidine…).
+- C'est un analogue de la PGE2 | Faux. C'est le misoprostol.
++ C'est un inhibiteur de la pompe à protons | Vrai.
+- C'est un antagoniste muscarinique | Faux.
+- Toutes les propositions sont fausses | Faux.
+Q À propos de la chute de M. S :
++ Elle peut avoir une cause iatrogène | Vrai.
++ Elle peut être due à une interaction pharmacodynamique entre le bromazépam et l'aténolol | Vrai. Sédation et myorelaxation plus hypotension et bradycardie.
+- Elle peut être due à une interaction pharmacodynamique entre le donépézil et l'oméprazole | Faux. Pas d'effet pharmacodynamique commun.
+- Toutes les propositions sont fausses | Faux.
+Q* Lors de son hospitalisation, M. S contracte une infection à staphylocoques avec une fièvre à 39 °C, nécessitant de la vancomycine (glycopeptide) par voie intraveineuse. Son volume de distribution est de 50 L et sa clairance totale de 30 L/24 h. Quelle dose de charge faut-il administrer pour atteindre d'emblée une concentration plasmatique de 20 mg/L ?
++ 1 g | Vrai. Dose de charge = concentration cible × volume de distribution = 20 mg/L × 50 L = 1 000 mg.
+- 2 g | Faux.
+- 400 mg | Faux.
+- 600 mg | Faux. C'est la dose d'entretien sur 24 h.
+Q* Quelle dose d'entretien faut-il ensuite administrer au pousse-seringue électrique sur 24 heures pour maintenir une concentration à l'équilibre de 20 mg/L ?
+- 1 g | Faux. C'est la dose de charge.
+- 2 g | Faux.
+- 400 mg | Faux.
++ 600 mg | Vrai. Dose d'entretien = concentration cible × clairance = 20 mg/L × 30 L/24 h = 600 mg/24 h.
+Q* Pour vérifier que la concentration de 20 mg/L a bien été atteinte avec l'administration continue au pousse-seringue, vous prescrivez :
+- Un génotypage | Faux. Sans intérêt pour la vancomycine.
+- Une concentration résiduelle de vancomycine | Faux. En perfusion continue, il n'y a pas de « résiduelle ».
++ Une concentration de vancomycine mesurée à n'importe quel moment | Vrai. En perfusion continue à l'équilibre, la concentration est constante.
+- Un ionogramme | Faux. Il ne mesure pas la vancomycine.
+- Toutes les propositions sont fausses | Faux.

@@ -1,0 +1,150 @@
+# SQI
+Q* The X-ray beam is attenuated in human tissues. Select the correct order of decreasing absorption (from the most to the least absorbing):
+- Metal - bone - fat - soft tissue - air | Faux. La graisse absorbe moins que les tissus mous.
+- Metal - fat - soft tissue - bone - air | Faux. L'os absorbe bien plus que la graisse et les tissus mous.
+- Metal - bone - soft tissue - air - fat | Faux. L'air est le moins absorbant.
++ Metal - bone - soft tissue - fat - air | Vrai. L'absorption suit la densité et le numéro atomique.
+- Air - fat - soft tissue - bone - metal | Faux. C'est l'ordre croissant, pas décroissant.
+Q À propos d'une séquence classique en écho de spin, donner les propositions exactes :
++ Le TE est le temps entre l'impulsion de 90° et le recueil de l'écho de spin | Vrai. Temps d'écho.
++ Le TR est le temps qui sépare deux impulsions de 90° | Vrai. Temps de répétition.
++ Un TR long et un TE court donnent une image pondérée en densité de protons, peu influencée par le T1 comme par le T2 | Vrai.
++ TR et TE longs déterminent une pondération T2 | Vrai.
+- Toutes les propositions précédentes sont fausses | Faux.
+Q For which of these imaging modalities do patients get irradiation during image acquisition and only during image acquisition?
++ CT (scanner) | Vrai. Rayons X émis uniquement pendant l'acquisition.
+- Ultrasound | Faux. Pas de rayonnement ionisant.
+- PET-scan | Faux. Le patient est irradié dès l'injection du traceur radioactif, et après l'examen.
+- Magnetic resonance | Faux. Pas de rayonnement ionisant.
++ Plain film radiography | Vrai. Rayons X émis uniquement pendant le cliché.
+Q Concerning MR imaging methods, select the correct item(s):
+- MRI is always safe | Faux. Contre-indications : certains dispositifs métalliques, corps étrangers ferromagnétiques…
+- MRI, as CT scanners do, produces ionizations in biological tissues | Faux. Seul le scanner est ionisant.
++ A standard clinical MRI examination gathers several sequences | Vrai.
++ MRI is based on the analysis of the relaxation properties of hydrogen nuclei | Vrai.
+- MRI and CT scanners provide the same type of information on bones and soft tissues | Faux. L'IRM excelle pour les tissus mous, le scanner pour l'os.
+- The items A, B, C, D and E are wrong | Faux.
+Q* La nature des informations apportées par un examen scintigraphique dépend :
+- Du modèle de caméra utilisé | Faux. La caméra influe sur la qualité de l'image, pas sur la nature de l'information.
++ Du médicament radiopharmaceutique injecté | Vrai. C'est lui qui détermine ce qu'on explore (fonction, métabolisme).
+- Du poids du patient | Faux. (Le poids influe sur la qualité en IRM et en échographie.)
+- De l'état clinique du patient | Faux.
+- De l'algorithme de reconstruction des images | Faux. Il influe sur l'aspect, pas sur la nature de l'information.
+Q Pour pouvoir explorer une coupe du corps humain par TDM (scanner), on a besoin de :
+- Disposer d'une source radioactive | Faux. Le scanner utilise un tube à rayons X ; la source radioactive, c'est la médecine nucléaire.
++ Faire traverser la coupe par une multitude de rayons X selon une multitude de directions différentes | Vrai.
+- Mesurer le temps de parcours des rayons X dans cette coupe | Faux. On mesure leur atténuation.
++ Utiliser un algorithme de calcul pour déterminer la valeur de chaque voxel de la coupe | Vrai. Reconstruction (rétroprojection filtrée, méthodes itératives).
++ Appliquer le fenêtrage choisi par le radiologue pour transformer la valeur mesurée en niveau de gris | Vrai.
+Q Image post-processing:
++ Occurs after image acquisition | Vrai.
++ Is performed on digital images | Vrai.
++ Includes brightness and contrast level | Vrai.
++ Includes 3D rendering and tractography | Vrai.
++ Depends on the vendor's software | Vrai.
+Q Le rayonnement diffusé dans les scintigraphies en médecine nucléaire :
+- Est dû à la géométrie du collimateur | Faux.
++ Provient essentiellement de phénomènes Compton à l'intérieur du patient | Vrai.
+- N'existe qu'en imagerie monophotonique | Faux. Il existe aussi en TEP.
+- Peut être diminué en augmentant l'activité injectée | Faux. Plus d'activité donne plus de photons diffusés (proportion inchangée).
++ Ne peut pas être éliminé en totalité des images | Vrai. La fenêtre en énergie n'en retire qu'une partie.
+R What physical property of tissue in the human body is measured by computed tomography?
+= Atténuation ; Attenuation ; Atténuation des rayons X ; Coefficient d'atténuation ; Densité
+! Le scanner mesure l'atténuation des rayons X, exprimée en unités Hounsfield.
+Q Sur une coupe IRM transverse de l'encéphale pondérée en T2 :
++ Le liquide cérébrospinal apparaît en hypersignal | Vrai. L'eau libre a un T2 long : elle est blanche en T2.
++ Le ruban cortical périphérique présente un temps de relaxation T2 plus long que celui de la substance blanche | Vrai. La substance grise apparaît plus claire que la blanche en T2.
++ L'eau des ventricules est libre par rapport à l'eau liée de la substance grise ou blanche, et ses temps T1 et T2 sont plus longs | Vrai.
+- Le liquide cérébrospinal présente un T2 plus court | Faux. Il a un T2 long.
++ Les os du crâne apparaissent en hyposignal car ils sont pauvres en eau | Vrai.
+! Question posée à l'examen avec une image ; elle reste faisable sans.
+Q MR contrast agent:
++ Is paramagnetic | Vrai.
++ Is based on gadolinium | Vrai.
+- Is contraindicated in diabetes mellitus | Faux. La prudence concerne l'insuffisance rénale sévère.
+- Is always needed for tissular imaging | Faux.
+- Is always needed for vascular imaging | Faux. Certaines angiographies IRM se font sans injection (temps de vol).
+Q* À propos des ultrasons :
+- En échographie, pour explorer en profondeur, il faut utiliser une sonde de 12 MHz | Faux. Haute fréquence = faible pénétration ; en profondeur, on prend une basse fréquence (3,5 MHz).
+- L'exploration ultrasonore d'un nouveau-né nécessite une anesthésie générale | Faux.
+- L'échographie est la mesure de la différence de fréquence entre deux tissus | Faux. Elle repose sur la différence d'impédance acoustique.
+- Les phénomènes de diffusion de l'onde US décrivent les contours d'un organe | Faux. La réflexion dessine les contours ; la diffusion renseigne sur la structure interne.
++ Le coefficient de réflexion de l'onde US entre deux tissus est proportionnel à la différence des impédances | Vrai.
+Q À propos des ultrasons :
++ La résolution en profondeur (axiale) permet de distinguer deux cibles proches dans l'axe de tir | Vrai.
+- Plus la fréquence est élevée, plus la longueur d'onde est petite et meilleure est la résolution en profondeur | Faux selon le corrigé.
++ La résolution latérale est directement liée à la focalisation du faisceau ultrasonore | Vrai.
+- L'échographie est un compromis entre une fréquence basse, souhaitable pour une bonne résolution, et une fréquence élevée, pour une bonne exploration en profondeur | Faux. C'est l'inverse : fréquence élevée pour la résolution, basse pour la profondeur.
++ La qualité de l'examen US dépend du patient et de l'opérateur | Vrai.
+Q* À propos des ultrasons :
+- Les côtes et l'air digestif favorisent la propagation de l'onde US | Faux. Ils la bloquent (réflexion quasi totale).
++ Un cône d'ombre peut faire évoquer une calcification ou un effet de bord (diffraction du faisceau) | Vrai.
+- Les artéfacts en miroir sont dus à la réverbération multiple du faisceau sur des bulles d'air | Faux. Ils sont dus à la réflexion sur une interface très réfléchissante (diaphragme).
+- La prostate doit être explorée vessie pleine par voie sus-pubienne puis vide par voie endorectale | Faux. La vessie reste remplie.
+- L'air digestif moule les organes pleins, permettant une bonne exploration de leur contour | Faux. L'air gêne l'exploration.
+Q En médecine nucléaire, l'information est portée par les photons émis à l'intérieur du patient. Leur nombre est limité et le nombre d'événements détectés obéit à la loi de Poisson. Ceci a pour conséquence(s) :
++ Un bruit statistique important | Vrai.
++ La nécessité de limiter l'échantillonnage (pixels relativement grands) | Vrai. Pour avoir assez de coups par pixel.
++ Une résolution spatiale limitée (de l'ordre de 6 à 8 mm) | Vrai.
++ La nécessité d'acquisitions longues (plusieurs minutes à plusieurs dizaines de minutes) | Vrai.
+- L'impossibilité de réaliser des études dynamiques | Faux. Les études dynamiques sont possibles (scintigraphie rénale, cardiaque…).
+Q Quelle(s) est (sont) la (les) réponse(s) correcte(s) concernant l'interaction Compton entre rayons X et matière ?
+- Elle produit un neutron diffusé | Faux.
++ Elle produit un photon diffusé | Vrai.
++ Elle produit un ion positif | Vrai. Un électron est éjecté.
++ Elle est proportionnelle à l'énergie des photons incidents | Vrai selon le corrigé (elle prédomine aux énergies plus élevées que l'effet photoélectrique).
+- Toutes les propositions précédentes sont fausses | Faux.
+Q Quelle(s) est (sont) la (les) réponse(s) correcte(s) concernant le rayonnement X diffusé ?
+- Il est majoritairement lié à l'effet photoélectrique | Faux. Il est dû surtout à l'effet Compton.
++ Il est négligeable pour un rayonnement X d'énergie inférieure à 30 kV | Vrai. L'effet photoélectrique domine à basse énergie.
++ Il est dirigé dans tous les plans de l'espace | Vrai.
++ Il dégrade le contraste de l'image | Vrai.
++ Il est responsable de l'irradiation des personnels au contact du patient | Vrai.
+Q Au sujet de différentes séquences d'IRM :
++ L'imagerie de diffusion explore les micromouvements de l'eau à l'extérieur des cellules | Vrai selon le corrigé.
++ C'est principalement l'eau extracellulaire qui est explorée en imagerie de diffusion | Vrai.
++ En IRM de perfusion, la différenciation des tissus perfusés et non perfusés repose sur un marqueur intravasculaire exogène ou endogène | Vrai. Gadolinium ou marquage de spins artériels.
++ L'IRM de perfusion a un intérêt dans les accidents vasculaires ischémiques | Vrai. Zone de pénombre.
+- Toutes les propositions précédentes sont fausses | Faux.
+Q À propos de la conversion analogique-numérique, quelles sont les propositions exactes ?
++ Numériser une image peut aboutir à une perte d'information | Vrai.
++ La fréquence d'échantillonnage doit être adaptée au signal ; trop basse, on peut perdre de l'information | Vrai.
++ La fréquence d'échantillonnage est l'inverse de la période d'échantillonnage | Vrai.
++ Le théorème de Shannon donne les conditions dans lesquelles on peut numériser un signal sans perte d'information | Vrai. Échantillonner à au moins deux fois la fréquence maximale du signal.
+- Les propositions A, B, C et D sont fausses | Faux.
+Q MRI interpretation relies on:
++ Technical knowledge | Vrai.
++ Medical knowledge | Vrai.
++ Anatomical knowledge | Vrai.
++ Postprocessing knowledge | Vrai.
++ Pathophysiological knowledge | Vrai.
+Q* Select the correct answer(s):
+- MRI should be avoided in patients with prosthetic material > 1996 | Faux. La prudence concerne surtout les matériels anciens (avant 1986).
+- MRI has the same safety limitations as ultrasonography | Faux. L'IRM a des contraintes propres (champ magnétique, échauffement).
++ MRI may elicit dizziness | Vrai. Vertiges liés au champ magnétique.
+- MRI is not permitted during pregnancy | Faux. Elle est possible, sans gadolinium de préférence.
+- MRI technicians are under radiation monitoring | Faux. L'IRM n'est pas ionisante.
+Q À propos des ultrasons :
++ Le gel adaptateur d'impédance sert à éliminer le film d'air entre la peau et la sonde | Vrai.
+- Les impédances de l'air et d'un tissu biologique sont proches | Faux. Air ≈ 0,0004, tissus ≈ 1,5, os ≈ 4 à 7 (×10⁶ kg/m²/s).
+- Pour une sonde de 5 MHz, l'exploration en profondeur est de l'ordre de 20 cm | Faux. Une sonde de 3,5 MHz explore à plus de 15 cm ; une sonde de 12 MHz, à 3 cm.
+- Si la fréquence de la sonde décroît, l'atténuation croît | Faux. L'atténuation augmente avec la fréquence.
++ L'atténuation des faisceaux US obéit à une loi exponentielle | Vrai.
+Q* Parmi les classements ci-dessous, lequel correspond au classement des tissus par valeurs croissantes d'unités Hounsfield ?
+- Os < graisse < eau < air | Faux. C'est presque l'ordre inverse.
+- Air < eau < graisse < os | Faux. La graisse (−100) est en dessous de l'eau (0).
+- Graisse < air < os < eau | Faux.
+- Os < eau < graisse < air | Faux.
++ Air < graisse < eau < os | Vrai. Air −1000, graisse ≈ −100, eau 0, os > +100.
+Q Dans une image scintigraphique, le contraste recherché est la traduction :
+- Du contour des organes | Faux.
++ Des variations de concentrations radioactives dans les tissus | Vrai.
++ De la biodistribution du médicament radiopharmaceutique injecté | Vrai.
+- Des activités enzymatiques | Faux selon le corrigé.
+- Du métabolisme des cellules | Faux selon le corrigé (le contraste traduit la fixation du traceur, qui peut refléter un métabolisme selon le traceur utilisé).
+Q Quelles sont les propositions exactes ?
++ Les hautes fréquences spatiales sont fondamentales pour définir les contours et les détails des images | Vrai.
+- Les basses fréquences spatiales permettent de représenter les fortes variations de tonalité | Faux. Elles représentent le contraste global, les variations lentes.
++ En IRM, on acquiert les signaux dans l'espace réciproque ou espace K | Vrai.
++ Les gradients de codage en phase et en fréquence permettent d'échantillonner l'espace K | Vrai.
++ Une transformée de Fourier inverse est nécessaire pour obtenir l'image à partir de l'espace K | Vrai.
