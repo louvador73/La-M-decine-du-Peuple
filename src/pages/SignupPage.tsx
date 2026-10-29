@@ -86,6 +86,10 @@ export function SignupPage() {
                   onChange={(e) => set({ last_name: e.target.value })} />
               </label>
             </div>
+            <small className="muted">
+              Indique ton vrai prénom et ton vrai nom : ils servent à vérifier que tu fais bien partie de la promo, et à
+              te contacter si tu gagnes un lot. Ils ne sont pas affichés dans le classement, seul ton pseudo l'est.
+            </small>
             <label className="field">
               <span>Adresse e-mail</span>
               <input className="input" type="email" value={form.email} required maxLength={200} autoComplete="email"
@@ -118,8 +122,8 @@ export function SignupPage() {
             <label className="check consent">
               <input type="checkbox" checked={form.consent} onChange={(e) => set({ consent: e.target.checked })} />
               <span>
-                J'accepte que mon prénom, mon nom et mon e-mail soient conservés pour gérer mon compte et me contacter
-                (par exemple si je gagne un lot). Ils ne sont visibles que par l'administrateur, jamais partagés, et je
+                J'accepte que mon prénom, mon nom et mon e-mail soient conservés pour gérer mon compte, vérifier que je
+                fais partie de la promo et me contacter (par exemple si je gagne un lot). Ils ne sont visibles que par l'administrateur, jamais partagés, et je
                 peux demander leur suppression à tout moment.
               </span>
             </label>
