@@ -87,8 +87,8 @@ export function SignupPage() {
               </label>
             </div>
             <small className="muted">
-              Indique ton vrai prénom et ton vrai nom : ils servent à vérifier que tu fais bien partie de la promo, et à
-              te contacter si tu gagnes un lot. Ils ne sont pas affichés dans le classement, seul ton pseudo l'est.
+              Ton prénom et ton nom servent à vérifier que tu fais bien partie de la promo, et à te contacter si tu
+              gagnes un lot. Ils ne sont pas affichés dans le classement, seul ton pseudo l'est.
             </small>
             <label className="field">
               <span>Adresse e-mail</span>
