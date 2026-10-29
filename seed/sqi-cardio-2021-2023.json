@@ -1,4 +1,756 @@
 {
+ "2021": {
+  "dossiers": {
+   "2021-DP1": {
+    "titre": "Angor d'effort du sujet âgé",
+    "enonce": "M. Ayoub, 75 ans, vous consulte en tant que médecin traitant."
+   }
+  },
+  "qcm": [
+   {
+    "numero": 1,
+    "dossier": "2021-DP1",
+    "type": "multiple",
+    "enonce": "Ce patient présente depuis deux semaines des sensations de malaise thoracique survenant à l'effort, décrites comme une sensation de brûlure localisée à l'épigastre, irradiant dans le dos, et sans dyspnée. Il vous précise que la douleur est intense et qu'il est obligé d'arrêter de marcher. Il vous déclare par contre ne jamais avoir eu ces symptômes au repos. Il n'a pas eu de vertiges ni de syncope. Parmi les signes décrits, lesquels vous orientent vers un syndrome d'angor d'effort ?",
+    "propositions": {
+     "A": "La localisation épigastrique",
+     "B": "La douleur à type de brûlure",
+     "C": "L'irradiation dans le dos",
+     "D": "La survenue à l'effort",
+     "E": "L'intensité de la douleur"
+    },
+    "reponses": [
+     "D",
+     "E"
+    ],
+    "explications": {
+     "A": "Faux. L'angor typique est rétrosternal ; une localisation épigastrique est possible mais atypique.",
+     "B": "Faux. La douleur angineuse est typiquement constrictive (en étau).",
+     "C": "Faux. L'angor irradie vers les mâchoires et les bras ; le dos évoque plutôt une dissection aortique.",
+     "D": "Vrai. C'est le caractère le plus évocateur, avec la cession à l'arrêt de l'effort.",
+     "E": "Vrai selon le corrigé : douleur intense obligeant à arrêter la marche."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 2,
+    "dossier": "2021-DP1",
+    "type": "multiple",
+    "enonce": "Vous consultez son dossier médical informatisé. Vous notez que ce patient de 75 ans a des antécédents de diabète de type 2, de goutte, d'hypertension artérielle, de dyslipidémie et d'insomnie. Il n'avait aucune maladie coronarienne connue, ni d'antécédents familiaux de maladie coronaire. Ses médicaments étaient de l'aspirine, du ramipril, de l'atorvastatine, de l'allopurinol et de la metformine. Il n'a jamais fumé. Une échocardiographie avait été réalisée 3 ans auparavant, qui avait révélé une hypertrophie modérée du ventricule gauche avec une insuffisance mitrale centrovalvulaire cotée 1/4. Parmi les éléments de son anamnèse, en plus de la dyslipidémie, lequel (lesquels) considérez-vous comme un (des) facteur(s) de risque cardiovasculaire ?",
+    "propositions": {
+     "A": "Le diabète de type 2",
+     "B": "La goutte",
+     "C": "L'hypertension artérielle",
+     "D": "L'âge",
+     "E": "L'insomnie"
+    },
+    "reponses": [
+     "A",
+     "C",
+     "D"
+    ],
+    "explications": {
+     "A": "Vrai.",
+     "B": "Faux. Ce n'est pas un facteur de risque cardiovasculaire classique.",
+     "C": "Vrai.",
+     "D": "Vrai. Homme de plus de 50 ans.",
+     "E": "Faux. Ce n'est pas un facteur de risque cardiovasculaire classique."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 3,
+    "dossier": "2021-DP1",
+    "type": "multiple",
+    "enonce": "Vous recevez le bilan des marqueurs cardiaques : troponine T indosable (normale du laboratoire < 0,03 ng/mL) ; NT-proBNP 15 352 pg/mL (normale pour l'âge < 900). Les concentrations de NT-proBNP sont très élevées, mais pas celles de la troponine T. Comment expliquer cette discordance ?",
+    "propositions": {
+     "A": "Le BNP et le NT-proBNP sont sécrétés par les hépatocytes",
+     "B": "Le BNP et le NT-proBNP sont sécrétés en réponse à une élévation de la précharge ventriculaire",
+     "C": "La troponine T est sécrétée dans le plasma en réponse à une distension ventriculaire sans nécrose",
+     "D": "La troponine T est un biomarqueur d'insuffisance cardiaque",
+     "E": "Le BNP et le NT-proBNP sont des biomarqueurs de nécrose myocardique"
+    },
+    "reponses": [
+     "B"
+    ],
+    "explications": {
+     "A": "Faux. Ils sont sécrétés par les cardiomyocytes ventriculaires.",
+     "B": "Vrai. L'étirement des cardiomyocytes déclenche leur sécrétion.",
+     "C": "Faux. La troponine est libérée par les cardiomyocytes lésés.",
+     "D": "Faux. C'est un marqueur de nécrose (ou de souffrance) myocardique.",
+     "E": "Faux. Ce sont des marqueurs de dysfonction et de surcharge."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 4,
+    "dossier": "2021-DP1",
+    "type": "multiple",
+    "enonce": "Le bêtabloquant va permettre de diminuer la fréquence cardiaque et l'inotropisme, d'où une diminution de la consommation d'oxygène myocardique. La présence d'une artériopathie des membres inférieurs n'est pas une contre-indication formelle, d'autant plus qu'elle est asymptomatique. Vous savez cependant que les bêtabloquants diffèrent par leurs propriétés. Lesquelles ?",
+    "propositions": {
+     "A": "Leur cardiosélectivité",
+     "B": "Leur sélectivité pour les récepteurs bêta-1 adrénergiques",
+     "C": "La présence ou non d'une activité sympathomimétique intrinsèque",
+     "D": "La présence ou non d'une activité stabilisante de membrane (anti-arythmique)",
+     "E": "La présence ou non d'une activité natriurétique"
+    },
+    "reponses": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "explications": {
+     "A": "Vrai. Les cardiosélectifs (bisoprolol, nébivolol…) agissent surtout sur les récepteurs β1.",
+     "B": "Vrai. C'est la même notion que la cardiosélectivité.",
+     "C": "Vrai. Agonisme partiel (pindolol, acébutolol).",
+     "D": "Vrai. Effet de classe I (propranolol).",
+     "E": "Faux. Ce n'est pas une propriété des bêtabloquants."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 5,
+    "dossier": "2021-DP1",
+    "type": "multiple",
+    "enonce": "Pendant l'examen clinique de M. Ayoub, vous ne percevez pas les pouls pédieux et tibiaux postérieurs. L'index de pression systolique des membres inférieurs est de 0,9 à droite et 0,6 à gauche. Cette diminution de l'index de pression systolique à gauche :",
+    "propositions": {
+     "A": "Est la conséquence d'une perte de charge",
+     "B": "Est la conséquence d'une sténose artérielle avec le maintien d'un flux laminaire en aval",
+     "C": "Est responsable d'une chute du débit dans les mêmes proportions que la chute de pression",
+     "D": "Est associée à une augmentation des résistances vasculaires périphériques en aval de la sténose",
+     "E": "Peut être compensée par la présence de collatérales"
+    },
+    "reponses": [
+     "A",
+     "E"
+    ],
+    "explications": {
+     "A": "Vrai. La sténose fait chuter la pression en aval.",
+     "B": "Faux. Une sténose significative rend le flux turbulent en aval.",
+     "C": "Faux. Le débit est longtemps maintenu au repos (vasodilatation d'aval, collatérales).",
+     "D": "Faux. Les résistances d'aval diminuent (vasodilatation compensatrice).",
+     "E": "Vrai. La circulation collatérale limite la perte de charge."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 6,
+    "dossier": "2021-DP1",
+    "type": "multiple",
+    "enonce": "M. Ayoub a bénéficié d'une angioplastie avec pose d'endoprothèse coronaire. Il vous présente son ordonnance actuelle : aspirine, clopidogrel, ramipril, pravastatine, bisoprolol, allopurinol, metformine. Il vous demande pendant la consultation : « Bon docteur, merci beaucoup pour tout, maintenant qu'on m'a débouché le tuyau, je vais pouvoir arrêter mes cachets car j'en avale tellement que je n'ai même plus faim pendant les repas. »",
+    "propositions": {
+     "A": "L'athérosclérose est une maladie évolutive",
+     "B": "L'athérosclérose est une maladie multifocale",
+     "C": "L'aspirine est donnée ici à faibles doses",
+     "D": "Le traitement médicamenteux par aspirine plus clopidogrel expose à un risque thrombotique",
+     "E": "Les infarctus du myocarde surviennent presque exclusivement sur des lésions serrées de type fibroathérome (type V de Stary)"
+    },
+    "reponses": [
+     "A",
+     "B",
+     "C"
+    ],
+    "explications": {
+     "A": "Vrai. Le stent traite une lésion, pas la maladie : le traitement de fond reste indispensable.",
+     "B": "Vrai. D'autres territoires peuvent être atteints (ici les membres inférieurs).",
+     "C": "Vrai. 75 à 160 mg/jour, dose antiagrégante.",
+     "D": "Faux. La double antiagrégation expose à un risque HÉMORRAGIQUE ; c'est son arrêt qui expose à la thrombose de stent.",
+     "E": "Faux. La majorité survient sur des plaques vulnérables peu serrées, riches en lipides, peu fibreuses."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 7,
+    "dossier": "2021-DP1",
+    "type": "unique",
+    "enonce": "M. Ayoub : « Mais docteur, maintenant je ne risque plus de faire un infarctus ! » Vous allez donc lui expliquer en termes compréhensibles que l'athérosclérose est une maladie multifocale, évolutive, et que la majorité des infarctus surviennent sur des plaques athéromateuses vulnérables peu fibreuses. Mais au fait, quelle est la définition de l'infarctus du myocarde ?",
+    "propositions": {
+     "A": "Une douleur thoracique typique associée à une élévation du segment ST sur l'électrocardiogramme",
+     "B": "Une cinétique significativement ascendante ou descendante de troponine avec au moins une valeur anormale sur au moins deux prélèvements sanguins successifs",
+     "C": "Une cinétique significativement ascendante ou descendante de troponine avec au moins une valeur anormale sur au moins deux prélèvements sanguins successifs, associée à au moins un critère (clinique, ECG, imagerie ou visualisation directe du thrombus) d'ischémie myocardique aiguë",
+     "D": "Une valeur anormale de troponine sur un prélèvement sanguin associée à une élévation du segment ST sur l'électrocardiogramme",
+     "E": "L'association de plusieurs critères (clinique, ECG, imagerie ou visualisation directe du thrombus) d'ischémie myocardique aiguë"
+    },
+    "reponses": [
+     "C"
+    ],
+    "explications": {
+     "A": "Faux. C'est un SCA ST+, la définition de l'infarctus demande une preuve biologique de nécrose.",
+     "B": "Faux. Il manque le contexte d'ischémie myocardique aiguë (sinon, c'est une simple lésion myocardique).",
+     "C": "Vrai. C'est la définition universelle de l'infarctus.",
+     "D": "Faux. Une valeur unique ne suffit pas : il faut une cinétique.",
+     "E": "Faux. Sans élévation de troponine, on ne parle pas d'infarctus."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 8,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "À propos des structures figurant sur les illustrations ci-dessous :",
+    "propositions": {
+     "A": "Les capillaires situés en A sont retrouvés dans les glandes endocrines",
+     "B": "Les capillaires situés en B sont retrouvés dans les barrières sang-tissu",
+     "C": "Les capillaires situés en C sont retrouvés dans les tissus lymphoïdes",
+     "D": "Le glomérule du corpuscule rénal est un exemple de système indiqué en D",
+     "E": "On retrouve un système indiqué en E dans l'adénohypophyse"
+    },
+    "reponses": [
+     "B",
+     "D",
+     "E"
+    ],
+    "explications": {
+     "A": "Faux. A est un capillaire continu (muscles, tissu nerveux, poumons…) ; les glandes endocrines ont des capillaires fenêtrés.",
+     "B": "Vrai selon le corrigé.",
+     "C": "Faux. C est un capillaire discontinu (sinusoïde), retrouvé dans le foie, la rate, la moelle osseuse et certaines glandes endocrines.",
+     "D": "Vrai. Système porte artériel : artériole afférente → capillaire → artériole efférente → capillaire.",
+     "E": "Vrai. Système porte veineux hypothalamo-hypophysaire."
+    },
+    "explication": null,
+    "image": "2021-sqi-q1.jpg"
+   },
+   {
+    "numero": 9,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Les œdèmes des membres inférieurs et le reflux hépato-jugulaire font partie des signes d'insuffisance cardiaque droite. Parmi les phénomènes suivants, lequel (lesquels) explique(nt) ces deux symptômes d'insuffisance cardiaque droite ?",
+    "propositions": {
+     "A": "L'augmentation des pressions veineuses",
+     "B": "L'augmentation de la perméabilité capillaire",
+     "C": "La diminution de la perfusion tissulaire cutanée",
+     "D": "La transmission en amont des poumons de l'augmentation des pressions capillaires pulmonaires",
+     "E": "La sécrétion par les cardiomyocytes de peptides natriurétiques"
+    },
+    "reponses": [
+     "A",
+     "D"
+    ],
+    "explications": {
+     "A": "Vrai. Elle explique la turgescence jugulaire et la fuite d'eau vers l'interstitium.",
+     "B": "Faux. C'est le mécanisme des œdèmes inflammatoires.",
+     "C": "Faux. Elle n'explique pas ces signes congestifs.",
+     "D": "Vrai. L'insuffisance cardiaque gauche se répercute sur le cœur droit puis sur les veines systémiques.",
+     "E": "Faux. Ils ont au contraire un effet natriurétique et vasodilatateur."
+    },
+    "explication": "Question issue d'un mini-DCP de cardiologie, présente dans le dossier des annales 2021.",
+    "image": null
+   },
+   {
+    "numero": 10,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "À propos des vaisseaux du cou :",
+    "propositions": {
+     "A": "La gaine vasculaire du cou contient l'artère carotide commune et la veine céphalique",
+     "B": "L'artère carotide commune se divise en deux branches",
+     "C": "L'artère carotide interne donne une branche thyroïdienne supérieure",
+     "D": "Les troncs veineux brachiocéphaliques gauche et droit convergent pour former la veine cave crâniale",
+     "E": "Le nerf vague chemine au contact de l'artère carotide commune"
+    },
+    "reponses": [
+     "B",
+     "D",
+     "E"
+    ],
+    "explications": {
+     "A": "Faux. Elle contient l'artère carotide commune, la veine jugulaire interne et le nerf vague.",
+     "B": "Vrai. Carotides interne et externe.",
+     "C": "Faux. L'artère thyroïdienne supérieure naît de la carotide EXTERNE ; la carotide interne ne donne pas de branche au cou.",
+     "D": "Vrai. Veine cave supérieure.",
+     "E": "Vrai. Dans la gaine vasculaire."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 11,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Concerning the roles of the kidneys in blood volume regulation, which are the correct items?",
+    "propositions": {
+     "A": "The antidiuretic hormone (ADH) induces a water retention",
+     "B": "The natriuretic atrial factor (NAF) increases the glomerular filtration rate (GFR)",
+     "C": "Renin is a peptide released from the liver",
+     "D": "There are many voloreceptors in the juxtaglomerular apparatus of the kidneys",
+     "E": "All the other propositions are false"
+    },
+    "reponses": [
+     "A",
+     "B"
+    ],
+    "explications": {
+     "A": "Vrai. Réabsorption d'eau par les aquaporines du tube collecteur.",
+     "B": "Vrai. Vasodilatation de l'artériole afférente.",
+     "C": "Faux. La rénine est sécrétée par l'appareil juxtaglomérulaire du rein ; le foie produit l'angiotensinogène.",
+     "D": "Faux selon le corrigé ; l'appareil juxtaglomérulaire contient surtout des barorécepteurs et la macula densa.",
+     "E": "Faux. A et B sont exactes."
+    },
+    "explication": "Question posée en anglais à l'examen.",
+    "image": null
+   },
+   {
+    "numero": 12,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Vous suspectez une embolie pulmonaire (EP) chez un patient. Quelle(s) est (sont) la (les) réponse(s) correcte(s) concernant le scanner ?",
+    "propositions": {
+     "A": "Cet examen est indiqué quelle que soit la probabilité clinique d'embolie pulmonaire",
+     "B": "Un dosage préalable de la créatininémie est nécessaire",
+     "C": "Une injection de produit de contraste à base de gadolinium est nécessaire",
+     "D": "Le signe direct majeur en faveur d'une EP est une lacune endovasculaire",
+     "E": "Le signe direct majeur en faveur d'une EP est un défect de perfusion"
+    },
+    "reponses": [
+     "B",
+     "D"
+    ],
+    "explications": {
+     "A": "Faux. En probabilité faible ou intermédiaire, on dose d'abord les D-dimères.",
+     "B": "Vrai. Injection de produit de contraste iodé.",
+     "C": "Faux. Le gadolinium est utilisé en IRM ; le scanner utilise un produit iodé.",
+     "D": "Vrai. Défect endoluminal dans une artère pulmonaire.",
+     "E": "Faux. C'est un signe de la scintigraphie, ou un signe indirect."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 13,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Les inhibiteurs de l'enzyme de conversion de l'angiotensine 2 :",
+    "propositions": {
+     "A": "Sont des antihypertenseurs",
+     "B": "Sont des médicaments de l'insuffisance cardiaque",
+     "C": "Sont des anti-arythmiques",
+     "D": "Peuvent entraîner une toux",
+     "E": "Peuvent altérer la fonction rénale"
+    },
+    "reponses": [
+     "A",
+     "B",
+     "D",
+     "E"
+    ],
+    "explications": {
+     "A": "Vrai.",
+     "B": "Vrai. Ils améliorent la survie dans l'insuffisance cardiaque à FE réduite.",
+     "C": "Faux.",
+     "D": "Vrai. Toux sèche par accumulation de bradykinine.",
+     "E": "Vrai. Insuffisance rénale fonctionnelle."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 14,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Concernant les médicaments anticoagulants :",
+    "propositions": {
+     "A": "Les héparines de bas poids moléculaire s'accumulent en cas d'insuffisance rénale",
+     "B": "L'héparine non fractionnée nécessite des contrôles biologiques",
+     "C": "Les antivitamines K sont source de nombreuses interactions médicamenteuses et de multiples interactions avec l'alimentation",
+     "D": "Les anticoagulants oraux directs comme le rivaroxaban nécessitent des contrôles biologiques d'activité anticoagulante",
+     "E": "Tous les médicaments anticoagulants exposent au risque d'hémorragie"
+    },
+    "reponses": [
+     "A",
+     "B",
+     "C",
+     "E"
+    ],
+    "explications": {
+     "A": "Vrai. Élimination rénale.",
+     "B": "Vrai. TCA ou activité anti-Xa, et plaquettes.",
+     "C": "Vrai. Vitamine K alimentaire, inducteurs et inhibiteurs enzymatiques.",
+     "D": "Faux. Pas de surveillance biologique de routine.",
+     "E": "Vrai."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 15,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "À propos des localisations de l'athérosclérose, quelles sont les propositions exactes ?",
+    "propositions": {
+     "A": "L'athérosclérose touche les artères de petit et moyen calibres",
+     "B": "L'aorte abdominale est une localisation préférentielle",
+     "C": "Les artères des membres inférieurs ne sont pas touchées",
+     "D": "Les artères coronaires proximales sont un siège préférentiel",
+     "E": "Les artères carotides et sous-clavières ne sont pas atteintes"
+    },
+    "reponses": [
+     "B",
+     "D"
+    ],
+    "explications": {
+     "A": "Faux. Elle touche les artères de gros et moyen calibre.",
+     "B": "Vrai.",
+     "C": "Faux. L'AOMI est une localisation classique.",
+     "D": "Vrai.",
+     "E": "Faux. La bifurcation carotidienne est une localisation fréquente."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 16,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "À propos de l'athérosclérose :",
+    "propositions": {
+     "A": "Les stries lipidiques correspondent à des lésions évoluées",
+     "B": "Les lésions débutent dans la média des artères",
+     "C": "Les lésions intéressent surtout l'intima des grosses veines",
+     "D": "Les artères et les veines sont atteintes",
+     "E": "Les lésions prédominent au niveau de l'intima des artères de gros et moyen calibre"
+    },
+    "reponses": [
+     "E"
+    ],
+    "explications": {
+     "A": "Faux. Ce sont des lésions précoces.",
+     "B": "Faux. Elles débutent dans l'intima.",
+     "C": "Faux. Les veines ne sont pas touchées.",
+     "D": "Faux. Seules les artères sont atteintes.",
+     "E": "Vrai."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 17,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Quelles sont les caractéristiques du souffle de sténose aortique ?",
+    "propositions": {
+     "A": "Temps : mésosystolique",
+     "B": "Irradiations : carotides",
+     "C": "Tonalité : basse fréquence",
+     "D": "Forme : il augmente jusqu'à un pic puis diminue (forme en losange)",
+     "E": "Localisation : foyer mitral"
+    },
+    "reponses": [
+     "A",
+     "B",
+     "D"
+    ],
+    "explications": {
+     "A": "Vrai. Souffle éjectionnel.",
+     "B": "Vrai.",
+     "C": "Faux selon le corrigé : souffle rude, râpeux.",
+     "D": "Vrai. Crescendo-decrescendo.",
+     "E": "Faux. Il est maximal au foyer aortique (2e espace intercostal droit)."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 18,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Une sténose coronaire est significative :",
+    "propositions": {
+     "A": "Si elle entraîne une diminution du flux coronaire à l'effort",
+     "B": "Si la sténose est évaluée à 20 %",
+     "C": "Si la scintigraphie montre une hypoperfusion dans ce territoire à l'effort",
+     "D": "Si l'échographie montre un trouble contractile dans ce territoire à l'effort",
+     "E": "Si elle est très calcifiée"
+    },
+    "reponses": [
+     "A",
+     "C",
+     "D"
+    ],
+    "explications": {
+     "A": "Vrai. C'est la définition fonctionnelle.",
+     "B": "Faux. On parle de sténose significative à partir de 50 à 70 %.",
+     "C": "Vrai. Preuve d'ischémie.",
+     "D": "Vrai. Échographie de stress positive.",
+     "E": "Faux. La calcification ne dit rien du retentissement."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 19,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "La douleur d'angor spastique de Prinzmetal a les caractéristiques suivantes :",
+    "propositions": {
+     "A": "C'est une douleur de repos",
+     "B": "C'est une douleur d'effort",
+     "C": "Les coronaires sont toujours angiographiquement normales",
+     "D": "Le traitement est basé sur les calcium-bloquants",
+     "E": "Il y a une dysfonction endothéliale"
+    },
+    "reponses": [
+     "A",
+     "D",
+     "E"
+    ],
+    "explications": {
+     "A": "Vrai. Souvent nocturne ou au petit matin.",
+     "B": "Faux.",
+     "C": "Faux. Le spasme peut survenir sur une artère athéromateuse.",
+     "D": "Vrai. Les bêtabloquants sont à éviter.",
+     "E": "Vrai."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 20,
+    "dossier": null,
+    "type": "unique",
+    "enonce": "Quelle(s) proposition(s) s'applique(nt) à l'interprétation de ce tracé ECG ?",
+    "propositions": {
+     "A": "Bloc sino-atrial",
+     "B": "Bloc atrio-ventriculaire du 1er degré",
+     "C": "Bloc atrio-ventriculaire du 2e degré de type Luciani-Wenckebach",
+     "D": "Bloc atrio-ventriculaire du 2e degré de type Mobitz II",
+     "E": "Bloc atrio-ventriculaire du 3e degré"
+    },
+    "reponses": [
+     "C"
+    ],
+    "explications": {
+     "A": "Faux.",
+     "B": "Faux. Il ne donne pas d'onde P bloquée.",
+     "C": "Vrai. Allongement progressif du PR jusqu'à une onde P bloquée.",
+     "D": "Faux. Dans le Mobitz II, le PR est fixe.",
+     "E": "Faux. Il donne une dissociation complète."
+    },
+    "explication": null,
+    "image": "2023-sqi-q4.png"
+   },
+   {
+    "numero": 21,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Quelle(s) proposition(s) concernant l'électrocardiogramme de l'infarctus du myocarde est (sont) exacte(s) ?",
+    "propositions": {
+     "A": "Le premier signe à apparaître est une augmentation d'amplitude de l'onde T",
+     "B": "La phase aiguë est caractérisée par un sus-décalage du segment ST dans le territoire de la nécrose",
+     "C": "Un sous-décalage en miroir dans les dérivations opposées à celle de la nécrose est un signe spécifique d'infarctus",
+     "D": "L'onde Q de nécrose disparaît dans les 3 mois suivant l'infarctus",
+     "E": "La présence d'un bloc de branche gauche est pathognomonique d'un infarctus du myocarde"
+    },
+    "reponses": [
+     "A",
+     "B",
+     "C"
+    ],
+    "explications": {
+     "A": "Vrai. Onde T ample, pointue et symétrique (ischémie sous-endocardique hyperaiguë).",
+     "B": "Vrai. Onde de Pardee.",
+     "C": "Vrai.",
+     "D": "Faux. Elle persiste le plus souvent définitivement.",
+     "E": "Faux. Un BBG nouveau dans un contexte de douleur est un équivalent de ST+, mais il n'est pas pathognomonique."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 22,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Les insuffisances cardiaques à fraction d'éjection diminuée pourront être d'origine ischémique, dilatée primitive ou liées à des surcharges en volume, mais pas le rétrécissement aortique ni les cardiopathies hypertensives ou hypertrophiques. Dans le cas du rétrécissement aortique, le mécanisme est très différent et explique des particularités. Lesquelles ?",
+    "propositions": {
+     "A": "Le myocarde présente une hypertrophie concentrique",
+     "B": "La fraction d'éjection est diminuée très précocement dans l'évolution de la maladie",
+     "C": "Le ventricule gauche est peu ou pas dilaté",
+     "D": "Le changement de la valve aortique sera curatif",
+     "E": "L'épaisseur du myocarde est fine"
+    },
+    "reponses": [
+     "A",
+     "C",
+     "D"
+    ],
+    "explications": {
+     "A": "Vrai. Adaptation à la surcharge de pression.",
+     "B": "Faux. Elle reste longtemps conservée.",
+     "C": "Vrai.",
+     "D": "Vrai. Il supprime l'obstacle.",
+     "E": "Faux. Elle est augmentée (hypertrophie)."
+    },
+    "explication": "Le début de l'énoncé, coupé sur la photo, a été reconstitué.",
+    "image": null
+   },
+   {
+    "numero": 23,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Quelle(s) proposition(s) est (sont) exacte(s) concernant l'interprétation de cette coupe d'échocardiographie transthoracique en incidence parasternale grand axe longitudinal ?",
+    "propositions": {
+     "A": "L'image est prise en systole",
+     "B": "1 représente l'aorte ascendante",
+     "C": "2 représente l'oreillette droite",
+     "D": "3 représente la cavité ventriculaire gauche",
+     "E": "4 représente la paroi postérieure du ventricule gauche"
+    },
+    "reponses": [
+     "B",
+     "D"
+    ],
+    "explications": {
+     "A": "Faux selon le corrigé.",
+     "B": "Vrai.",
+     "C": "Faux. En parasternale grand axe, c'est l'oreillette gauche qui est visible derrière l'aorte.",
+     "D": "Vrai.",
+     "E": "Faux selon le corrigé."
+    },
+    "explication": null,
+    "image": "2021-sqi-q18.jpg"
+   },
+   {
+    "numero": 24,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Concernant les marqueurs de nécrose myocardique :",
+    "propositions": {
+     "A": "Un bon marqueur de nécrose myocardique doit avant tout être spécifique",
+     "B": "La CK-MB n'est pas une protéine du complexe actine-myosine dans le cœur",
+     "C": "La troponine cardiaque est un marqueur de nécrose myocardique avec une forte valeur prédictive négative",
+     "D": "Le suivi en cinétique de la myoglobine améliore sa spécificité pour un événement de nécrose myocardique",
+     "E": "Il n'existe aucun marqueur prédictif du risque de nécrose myocardique"
+    },
+    "reponses": [
+     "B",
+     "C"
+    ],
+    "explications": {
+     "A": "Faux selon le corrigé : il doit avant tout être sensible.",
+     "B": "Vrai. C'est une enzyme ; la troponine, elle, appartient à l'appareil contractile.",
+     "C": "Vrai.",
+     "D": "Faux. La myoglobine n'est pas spécifique du cœur.",
+     "E": "Faux."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 25,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Qu'est-ce que la précharge ?",
+    "propositions": {
+     "A": "La précharge correspond au degré de tension du muscle cardiaque au moment où il va se contracter",
+     "B": "La précharge peut être assimilée à la pression télédiastolique du ventricule gauche",
+     "C": "La précharge peut être assimilée à la pression artérielle systolique",
+     "D": "En clinique, la précharge peut être estimée par la mesure des pressions capillaires pulmonaires",
+     "E": "La précharge dépend de la compliance du ventricule"
+    },
+    "reponses": [
+     "A",
+     "B",
+     "D",
+     "E"
+    ],
+    "explications": {
+     "A": "Vrai. Étirement des fibres en fin de diastole.",
+     "B": "Vrai.",
+     "C": "Faux. C'est plutôt la postcharge.",
+     "D": "Vrai. Cathétérisme droit.",
+     "E": "Vrai. Relation pression-volume diastolique."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 26,
+    "dossier": null,
+    "type": "unique",
+    "enonce": "L'index de pression systolique (IPS) :",
+    "propositions": {
+     "A": "Est le ratio de la pression systolique de bras sur la pression systolique fémorale",
+     "B": "Est le ratio de la pression de l'artère tibiale postérieure sur la pression carotidienne",
+     "C": "Est le ratio de la pression de l'artère tibiale postérieure sur la pression de bras",
+     "D": "Nécessite un échographe",
+     "E": "Permet de définir la coronaropathie"
+    },
+    "reponses": [
+     "C"
+    ],
+    "explications": {
+     "A": "Faux. C'est l'inverse, et à la cheville.",
+     "B": "Faux. Le dénominateur est la pression humérale.",
+     "C": "Vrai. Pression de cheville / pression humérale ; < 0,9 définit l'AOMI.",
+     "D": "Faux. Un doppler de poche et un brassard suffisent.",
+     "E": "Faux. Il définit l'artériopathie des membres inférieurs."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 27,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Le stade clinique II de la classification de Leriche et Fontaine de l'artériopathie des membres inférieurs se caractérise par :",
+    "propositions": {
+     "A": "Une claudication du mollet à l'effort",
+     "B": "Une douleur de décubitus",
+     "C": "Un IPS < 0,9",
+     "D": "Une dyspnée",
+     "E": "Une douleur thoracique rétrosternale"
+    },
+    "reponses": [
+     "A",
+     "C"
+    ],
+    "explications": {
+     "A": "Vrai. Stade II = claudication intermittente.",
+     "B": "Faux. C'est le stade III.",
+     "C": "Vrai selon le corrigé (le stade IIb est une claudication d'effort avec IPS < 0,9).",
+     "D": "Faux.",
+     "E": "Faux."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 28,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "The following questions are related to the structure shown in the light micrograph below:",
+    "propositions": {
+     "A": "The tunica media of this vessel contains multiple concentric fenestrated elastic laminae",
+     "B": "The tunica adventitia of this vessel contains collagen fibres",
+     "C": "This type of vessel is part of the low pressure system",
+     "D": "This type of vessel conducts blood from the heart",
+     "E": "The tunica adventitia of this vessel contains adipose tissue"
+    },
+    "reponses": [
+     "A",
+     "B",
+     "D",
+     "E"
+    ],
+    "explications": {
+     "A": "Vrai. Artère élastique (type aorte).",
+     "B": "Vrai.",
+     "C": "Faux. Les artères élastiques font partie du système à haute pression.",
+     "D": "Vrai.",
+     "E": "Vrai. Tissu adipeux visible en périphérie."
+    },
+    "explication": "Question posée en anglais à l'examen.",
+    "image": "2021-sqi-q24.jpg"
+   }
+  ]
+ },
  "2022": {
   "dossiers": {
    "2022-DP1": {
