@@ -12,7 +12,8 @@ type Seen = "all" | "new" | "failed";
 type Order = "source" | "random";
 
 interface Config {
-  bankId: string;
+  ueId: string;
+  sourceId: string;
   tagIds: string[];
   type: QuestionType | "all";
   seen: Seen;
@@ -22,9 +23,14 @@ interface Config {
 }
 
 const DEFAULTS: Record<"libre" | "colle", Config> = {
-  libre: { bankId: "all", tagIds: [], type: "all", seen: "all", order: "source", count: 0, timed: false },
-  colle: { bankId: "all", tagIds: [], type: "all", seen: "all", order: "random", count: 20, timed: true },
+  libre: { ueId: "all", sourceId: "all", tagIds: [], type: "all", seen: "all", order: "source", count: 0, timed: false },
+  colle: { ueId: "all", sourceId: "all", tagIds: [], type: "all", seen: "all", order: "random", count: 20, timed: true },
 };
+
+// Rangement : d'abord l'UE, puis l'origine des QCM (IA ou annales), puis les autres tags.
+const SOURCE_LABEL: Record<string, string> = { Claude: "Générés par IA (Claude)", "Faculté": "Annales des profs" };
+const SOURCE_ORDER = ["Claude", "Faculté"];
+const rank = (name: string) => (SOURCE_ORDER.includes(name) ? SOURCE_ORDER.indexOf(name) : SOURCE_ORDER.length);
 
 const INTRO = {
   libre: "Fais défiler les QCM à ton rythme, avec la correction après chaque question. Les QCM ratés partent en ancrage.",
@@ -40,10 +46,18 @@ export function StudyPage({ mode }: { mode: "libre" | "colle" }) {
   // Les questions des dossiers progressifs se font en bloc, dans l'onglet Dossiers.
   const single = useMemo(() => lib?.questions.filter((q) => !q.case_id) ?? [], [lib]);
 
+  const ues = useMemo(() => lib?.tags.filter((t) => t.category === "UE") ?? [], [lib]);
+  const sources = useMemo(() => (lib?.tags.filter((t) => t.category === "Source") ?? [])
+    .sort((a, b) => rank(a.name) - rank(b.name)), [lib]);
+  const otherTags = useMemo(() => lib?.tags.filter((t) => t.category !== "UE" && t.category !== "Source") ?? [], [lib]);
+
+  const inUe = useMemo(() => single.filter((q) => cfg.ueId === "all" || q.tag_ids.includes(cfg.ueId)), [single, cfg.ueId]);
+  const inSource = useMemo(() => inUe.filter((q) => cfg.sourceId === "all" || q.tag_ids.includes(cfg.sourceId)),
+    [inUe, cfg.sourceId]);
+
   const pool = useMemo(() => {
-    if (!lib || !progress) return [];
-    return single.filter((q) => {
-      if (cfg.bankId !== "all" && q.bank_id !== cfg.bankId) return false;
+    if (!progress) return [];
+    return inSource.filter((q) => {
       if (cfg.tagIds.length && !q.tag_ids.some((t) => cfg.tagIds.includes(t))) return false;
       if (cfg.type !== "all" && q.type !== cfg.type) return false;
       const last = progress.lastByQuestion.get(q.id);
@@ -51,24 +65,16 @@ export function StudyPage({ mode }: { mode: "libre" | "colle" }) {
       if (cfg.seen === "failed" && (!last || last.score === 1)) return false;
       return true;
     });
-  }, [lib, single, progress, cfg]);
+  }, [inSource, progress, cfg]);
 
-  // Nombre de QCM par banque, pour les dossiers de banques.
-  const bankCounts = useMemo(() => {
-    const m = new Map<string, number>();
-    single.forEach((q) => { if (q.bank_id) m.set(q.bank_id, (m.get(q.bank_id) ?? 0) + 1); });
-    return m;
-  }, [single]);
+  const countWith = (qs: Question[], id: string) => qs.filter((q) => q.tag_ids.includes(id)).length;
 
-  // Nombre de QCM disponibles par tag avec les autres filtres.
+  // Nombre de QCM disponibles par tag dans l'UE et l'origine choisies.
   const tagCounts = useMemo(() => {
     const m = new Map<string, number>();
-    single.forEach((q) => {
-      if (cfg.bankId !== "all" && q.bank_id !== cfg.bankId) return;
-      q.tag_ids.forEach((t) => m.set(t, (m.get(t) ?? 0) + 1));
-    });
+    inSource.forEach((q) => q.tag_ids.forEach((t) => m.set(t, (m.get(t) ?? 0) + 1)));
     return m;
-  }, [single, cfg.bankId]);
+  }, [inSource]);
 
   if (e1 || e2) return <ErrorBox message={(e1 || e2)!} />;
   if (!lib || !progress) return <Spinner />;
@@ -97,23 +103,21 @@ export function StudyPage({ mode }: { mode: "libre" | "colle" }) {
       <p className="muted">{INTRO[mode]}</p>
 
       <section className="card">
-        <h3><span className="step">1</span> Banque</h3>
-        <div className="folders">
-          {[["all", "Toutes les banques", single.length] as const,
-            ...lib.banks.map((b) => [b.id, b.name, bankCounts.get(b.id) ?? 0] as const)].map(([id, name, n]) => (
-            <button type="button" key={id} className={"folder bank-tile" + (cfg.bankId === id ? " on" : "")}
-              aria-pressed={cfg.bankId === id} onClick={() => set({ bankId: id })}>
-              {FOLDER_ICON}
-              <span className="folder-name">{name}</span>
-              <span className="muted small">{plural(n, "QCM")}</span>
-            </button>
-          ))}
-        </div>
+        <h3><span className="step">1</span> UE</h3>
+        <FolderTiles
+          items={[["all", "Toutes les UE", single.length], ...ues.map((t) => [t.id, t.name, countWith(single, t.id)] as const)]}
+          value={cfg.ueId} onChange={(ueId) => set({ ueId, sourceId: "all", tagIds: [] })} />
 
-        <h3><span className="step">2</span> Tags <span className="muted small">(facultatif)</span></h3>
-        <TagFolders tags={lib.tags} selected={cfg.tagIds} onChange={(tagIds) => set({ tagIds })} counts={tagCounts} />
+        <h3><span className="step">2</span> Origine des QCM</h3>
+        <FolderTiles
+          items={[["all", "Toutes", inUe.length],
+            ...sources.map((t) => [t.id, SOURCE_LABEL[t.name] ?? t.name, countWith(inUe, t.id)] as const)]}
+          value={cfg.sourceId} onChange={(sourceId) => set({ sourceId, tagIds: [] })} />
 
-        <h3><span className="step">3</span> Réglages</h3>
+        <h3><span className="step">3</span> Tags <span className="muted small">(facultatif)</span></h3>
+        <TagFolders tags={otherTags} selected={cfg.tagIds} onChange={(tagIds) => set({ tagIds })} counts={tagCounts} />
+
+        <h3><span className="step">4</span> Réglages</h3>
         <div className="settings">
         <div className="setting-label">Type de question</div>
         <Chips value={cfg.type} onChange={(type) => set({ type })} options={[
@@ -145,5 +149,23 @@ export function StudyPage({ mode }: { mode: "libre" | "colle" }) {
         </div>
       </section>
     </>
+  );
+}
+
+// Une rangée de dossiers à choix unique (UE, origine). Les dossiers vides sont masqués, sauf celui choisi.
+function FolderTiles({ items, value, onChange }: {
+  items: (readonly [string, string, number])[]; value: string; onChange: (id: string) => void;
+}) {
+  return (
+    <div className="folders">
+      {items.filter(([id, , n]) => n > 0 || id === value || id === "all").map(([id, name, n]) => (
+        <button type="button" key={id} className={"folder bank-tile" + (value === id ? " on" : "")}
+          aria-pressed={value === id} onClick={() => onChange(id)}>
+          {FOLDER_ICON}
+          <span className="folder-name">{name}</span>
+          <span className="muted small">{plural(n, "QCM")}</span>
+        </button>
+      ))}
+    </div>
   );
 }
