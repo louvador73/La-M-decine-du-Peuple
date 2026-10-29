@@ -1881,6 +1881,7 @@
     "image": null
    },
    {
+    "numero": 7,
     "dossier": "2023-DP2",
     "type": "multiple",
     "enonce": "Parmi les signes suivants, lesquels sont en faveur d'une douleur angineuse ?",
@@ -1903,10 +1904,10 @@
      "E": "Faux selon le corrigé ; la douleur angineuse est typiquement constrictive (en étau)."
     },
     "explication": null,
-    "image": null,
-    "numero": 7
+    "image": null
    },
    {
+    "numero": 8,
     "dossier": "2023-DP2",
     "type": "multiple",
     "enonce": "Le médecin du SAMU s'active. Il vous tend l'électrocardiogramme et vous demande : « Qu'en penses-tu ? » Vous transpirez à votre tour.",
@@ -1928,10 +1929,10 @@
      "E": "Faux selon le corrigé."
     },
     "explication": null,
-    "image": "2023-dp2-ecg-uness.jpg",
-    "numero": 8
+    "image": "2023-dp2-ecg-uness.jpg"
    },
    {
+    "numero": 9,
     "dossier": "2023-DP2",
     "type": "multiple",
     "enonce": "Le médecin demande l'administration immédiate d'atropine, de morphine, la mise sous oxygène, la prise d'aspirine et de prasugrel et l'injection d'énoxaparine. Que connaissez-vous de ces traitements ?",
@@ -1953,10 +1954,10 @@
      "E": "Faux. C'est un parasympatholytique, donné contre la bradycardie et l'hypotension vagales, fréquentes dans l'infarctus inférieur."
     },
     "explication": null,
-    "image": null,
-    "numero": 9
+    "image": null
    },
    {
+    "numero": 10,
     "dossier": "2023-DP2",
     "type": "multiple",
     "enonce": "Pendant le trajet retour, la patiente est stabilisée. Le médecin vous regarde, goguenard : « On file en salle d'angiographie, j'espère que tu connais ton anatomie coronaire. » Vérifions les propositions justes concernant ce schéma vu de face.",
@@ -1980,10 +1981,10 @@
      "E": "Faux. f est une artère marginale (branche latérale de la circonflexe) ; les septales naissent de l'IVA et plongent dans le septum."
     },
     "explication": null,
-    "image": "2023-dp2-schema-coronaires.png",
-    "numero": 10
+    "image": "2023-dp2-schema-coronaires.png"
    },
    {
+    "numero": 11,
     "dossier": "2023-DP2",
     "type": "multiple",
     "enonce": "Parmi ses antécédents, quels sont les facteurs de risque cardiovasculaire de cette patiente ?",
@@ -2007,10 +2008,10 @@
      "E": "Vrai."
     },
     "explication": "Point discuté : le corrigé officiel (UNESS) valide « abcès dentaires », que le débrief étudiant comptait faux.",
-    "image": null,
-    "numero": 11
+    "image": null
    },
    {
+    "numero": 12,
     "dossier": "2023-DP2",
     "type": "multiple",
     "enonce": "Vous avez la chance d'assister à la coronarographie, mais n'osez pas dire un mot. Comment interpréter cette image radiologique vue de face ?",
@@ -2033,10 +2034,10 @@
      "E": "Faux. La coronarographie se fait par voie ARTÉRIELLE (radiale ou fémorale)."
     },
     "explication": null,
-    "image": "2023-dp2-corono-uness.jpg",
-    "numero": 12
+    "image": "2023-dp2-corono-uness.jpg"
    },
    {
+    "numero": 13,
     "dossier": "2023-DP2",
     "type": "multiple",
     "enonce": "Quelles sont les conséquences hémodynamiques de la sténose coronaire droite très serrée ?",
@@ -2060,34 +2061,33 @@
      "E": "Vrai. Le débit se conserve dans une section réduite : la vitesse augmente (base du doppler)."
     },
     "explication": null,
-    "image": null,
-    "numero": 13
+    "image": null
    },
    {
     "numero": 14,
     "dossier": null,
     "type": "multiple",
-    "enonce": "Concernant les marqueurs de nécrose myocardique :",
+    "enonce": "À propos de cette vue latérale droite d'une coupe sagittale passant par l'aorte abdominale :",
     "propositions": {
-     "A": "La troponine cardiaque est un marqueur de nécrose myocardique avec une forte valeur prédictive négative",
-     "B": "Un bon marqueur de nécrose myocardique doit avant tout être spécifique",
-     "C": "À l'admission d'un patient dont la troponine cardiaque est inférieure au seuil, vous pouvez exclure l'infarctus du myocarde",
-     "D": "Le suivi en cinétique de la troponine cardiaque améliore sa spécificité pour un évènement de nécrose myocardique",
-     "E": "L'élévation des troponines cardiaques est prédictive de mortalité après un syndrome coronarien aigu"
+     "A": "La naissance de l'artère rénale droite est visible sur ce dessin",
+     "B": "L'artère fléchée en 3 est l'artère mésentérique supérieure",
+     "C": "L'artère fléchée en 2 est l'artère ombilicale",
+     "D": "La vertèbre pointée en 1 est T12",
+     "E": "Toutes les autres propositions sont fausses"
     },
     "reponses": [
      "A",
-     "E"
+     "D"
     ],
     "explications": {
-     "A": "Vrai.",
-     "B": "Faux selon le corrigé : il doit avant tout être sensible (ne pas rater un infarctus).",
-     "C": "Faux. Il faut une cinétique (2e dosage), sauf douleur très ancienne.",
-     "D": "Faux selon le corrigé. Point discuté : la cinétique permet de distinguer une élévation aiguë d'une élévation chronique.",
-     "E": "Vrai. Marqueur pronostique."
+     "A": "Vrai. Elle naît de la face latérale droite de l'aorte et passe derrière la veine cave inférieure.",
+     "B": "Faux. L'artère mésentérique supérieure naît juste sous le tronc cœliaque, en avant, et descend devant le duodénum ; ce n'est pas l'artère 3.",
+     "C": "Faux. L'artère ombilicale est une branche de l'iliaque interne (oblitérée chez l'adulte), elle ne naît pas de l'aorte abdominale.",
+     "D": "Vrai. Le tronc cœliaque naît en regard de T12, au passage de l'aorte sous le diaphragme.",
+     "E": "Faux. A et D sont exactes."
     },
-    "explication": "Point discuté : la proposition D est comptée fausse, alors que la cinétique de troponine aide à affirmer le caractère aigu de la nécrose.",
-    "image": null
+    "explication": null,
+    "image": "2023u-q1-aorte.jpg"
    },
    {
     "numero": 15,
@@ -2118,54 +2118,30 @@
     "numero": 16,
     "dossier": null,
     "type": "multiple",
-    "enonce": "Quel(s) est (sont) le(s) site(s) de pouls utilisé(s) pour l'auscultation vasculaire au stéthoscope ?",
+    "enonce": "Concernant les marqueurs de nécrose myocardique :",
     "propositions": {
-     "A": "Le pouls radial",
-     "B": "Le pouls de la veine cave inférieure",
-     "C": "Le pouls fémoral",
-     "D": "Le pouls tibial postérieur",
-     "E": "Le pouls jugulaire"
+     "A": "La troponine cardiaque est un marqueur de nécrose myocardique avec une forte valeur prédictive négative",
+     "B": "Un bon marqueur de nécrose myocardique doit avant tout être spécifique",
+     "C": "À l'admission d'un patient dont la troponine cardiaque est inférieure au seuil, vous pouvez exclure l'infarctus du myocarde",
+     "D": "Le suivi en cinétique de la troponine cardiaque améliore sa spécificité pour un évènement de nécrose myocardique",
+     "E": "L'élévation des troponines cardiaques est prédictive de mortalité après un syndrome coronarien aigu"
     },
     "reponses": [
-     "C"
+     "A",
+     "E"
     ],
     "explications": {
-     "A": "Faux. Il se palpe, il ne s'ausculte pas en routine.",
-     "B": "Faux. Ce n'est pas un site d'auscultation.",
-     "C": "Vrai. Recherche d'un souffle fémoral (sténose iliaque ou fémorale).",
-     "D": "Faux. Il se palpe.",
-     "E": "Faux. Il s'inspecte (turgescence jugulaire)."
+     "A": "Vrai.",
+     "B": "Faux selon le corrigé : il doit avant tout être sensible (ne pas rater un infarctus).",
+     "C": "Faux. Il faut une cinétique (2e dosage), sauf douleur très ancienne.",
+     "D": "Faux selon le corrigé. Point discuté : la cinétique permet de distinguer une élévation aiguë d'une élévation chronique.",
+     "E": "Vrai. Marqueur pronostique."
     },
-    "explication": null,
+    "explication": "Point discuté : la proposition D est comptée fausse, alors que la cinétique de troponine aide à affirmer le caractère aigu de la nécrose.",
     "image": null
    },
    {
     "numero": 17,
-    "dossier": null,
-    "type": "multiple",
-    "enonce": "Concernant ce tracé ECG :",
-    "propositions": {
-     "A": "Bloc sino-atrial",
-     "B": "Bloc atrio-ventriculaire du 1er degré",
-     "C": "Bloc atrio-ventriculaire du 2e degré de type Luciani-Wenckebach",
-     "D": "Bloc atrio-ventriculaire du 2e degré de type Mobitz II",
-     "E": "Bloc atrio-ventriculaire du 3e degré"
-    },
-    "reponses": [
-     "C"
-    ],
-    "explications": {
-     "A": "Faux.",
-     "B": "Faux. Il ne donne pas d'onde P bloquée.",
-     "C": "Vrai. Allongement progressif du PR jusqu'à une onde P bloquée.",
-     "D": "Faux. Dans le Mobitz II, le PR est fixe avant l'onde P bloquée.",
-     "E": "Faux. Il donne une dissociation complète entre ondes P et QRS."
-    },
-    "explication": null,
-    "image": "2023-sqi-q4.png"
-   },
-   {
-    "numero": 18,
     "dossier": null,
     "type": "multiple",
     "enonce": "Concernant cet ECG :",
@@ -2188,36 +2164,139 @@
      "E": "Faux. A et D sont exactes."
     },
     "explication": null,
-    "image": "2023-sqi-q5.png"
+    "image": "2023u-q4-ecg.jpg"
+   },
+   {
+    "numero": 18,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Quel(s) est (sont) le(s) site(s) de pouls utilisé(s) pour l'auscultation vasculaire au stéthoscope ?",
+    "propositions": {
+     "A": "Le pouls radial",
+     "B": "Le pouls de la veine cave inférieure",
+     "C": "Le pouls fémoral",
+     "D": "Le pouls tibial postérieur",
+     "E": "Le pouls jugulaire"
+    },
+    "reponses": [
+     "C"
+    ],
+    "explications": {
+     "A": "Faux. Il se palpe, il ne s'ausculte pas en routine.",
+     "B": "Faux. Commentaire du prof : la veine cave inférieure est une veine, sans transmission d'onde de pouls.",
+     "C": "Vrai. Recherche d'un souffle fémoral (sténose iliaque ou fémorale).",
+     "D": "Faux. Il se palpe.",
+     "E": "Faux. Commentaire du prof : la jugulaire est une veine, sans transmission d'onde de pouls."
+    },
+    "explication": null,
+    "image": null
    },
    {
     "numero": 19,
     "dossier": null,
     "type": "multiple",
-    "enonce": "Anatomie pathologique :",
+    "enonce": "Concernant les médicaments anti-arythmiques :",
     "propositions": {
-     "A": "Une ischémie est une diminution ou abolition de l'apport sanguin artériel dans un tissu",
-     "B": "Une ischémie est toujours complète, prolongée et irréversible",
-     "C": "Un infarctus blanc se produit dans le rein et le cerveau",
-     "D": "Un infarctus rouge se produit dans le cœur et la rate",
-     "E": "Un infarcissement se produit dans les poumons et l'intestin grêle"
+     "A": "La flécaïne est indiquée chez l'insuffisant cardiaque",
+     "B": "L'amiodarone peut induire des hyperthyroïdies",
+     "C": "L'amiodarone peut induire des hypothyroïdies",
+     "D": "La lidocaïne agit uniquement à l'étage auriculaire",
+     "E": "L'amiodarone est contre-indiquée en post-infarctus du myocarde"
     },
     "reponses": [
-     "A",
+     "B",
      "C"
     ],
     "explications": {
-     "A": "Vrai. C'est la définition.",
-     "B": "Faux. Elle peut être partielle, brève et réversible.",
-     "C": "Vrai. Organes à circulation terminale (comme le cœur et la rate).",
-     "D": "Faux. L'infarctus rouge (hémorragique) touche le poumon et l'intestin (double circulation).",
-     "E": "Faux selon le corrigé."
+     "A": "Faux. Les anti-arythmiques de classe Ic sont contre-indiqués en cas d'insuffisance cardiaque ou de cardiopathie ischémique (surmortalité, étude CAST).",
+     "B": "Vrai. Molécule très riche en iode.",
+     "C": "Vrai. Les deux dysthyroïdies sont possibles : surveiller la TSH.",
+     "D": "Faux. C'est un anti-arythmique de classe Ib, actif surtout sur les arythmies VENTRICULAIRES.",
+     "E": "Faux. Elle est utilisable après un infarctus ; ce sont les classes Ic (flécaïne) qui sont contre-indiquées."
     },
     "explication": null,
     "image": null
    },
    {
     "numero": 20,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Quelle(s) proposition(s) concernant l'interprétation de cet ECG est (sont) exacte(s) ?",
+    "propositions": {
+     "A": "Rythme sinusal",
+     "B": "Fibrillation atriale",
+     "C": "Flutter atrial",
+     "D": "Rotation axiale gauche de QRS dans le plan frontal",
+     "E": "Toutes les autres propositions sont fausses"
+    },
+    "reponses": [
+     "C",
+     "D"
+    ],
+    "explications": {
+     "A": "Faux. Pas d'onde P sinusale : l'activité atriale est faite d'ondes F.",
+     "B": "Faux. L'activité atriale est organisée et régulière (ondes F en dents de scie), ce n'est pas une fibrillation.",
+     "C": "Vrai. Ondes F en dents de scie, bien visibles en D2, D3 et aVF.",
+     "D": "Vrai. QRS positifs en D1 et aVL, négatifs en D2, D3 et aVF : axe dévié à gauche.",
+     "E": "Faux. C et D sont exactes."
+    },
+    "explication": null,
+    "image": "2023u-q7-ecg.jpg"
+   },
+   {
+    "numero": 21,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Les inhibiteurs de l'enzyme de conversion peuvent induire :",
+    "propositions": {
+     "A": "Une hypotension orthostatique",
+     "B": "Une hyperuricémie",
+     "C": "Une insuffisance rénale aiguë",
+     "D": "Une hypokaliémie",
+     "E": "Une fœtotoxicité"
+    },
+    "reponses": [
+     "A",
+     "C",
+     "E"
+    ],
+    "explications": {
+     "A": "Vrai. Surtout à l'introduction.",
+     "B": "Faux. C'est un effet des diurétiques thiazidiques.",
+     "C": "Vrai. Fonctionnelle, surtout en cas de sténose des artères rénales ou de déshydratation.",
+     "D": "Faux. Ils donnent une HYPERkaliémie (baisse de l'aldostérone).",
+     "E": "Vrai. Contre-indiqués aux 2e et 3e trimestres."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 22,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Concernant ce tracé ECG :",
+    "propositions": {
+     "A": "Bloc sino-atrial",
+     "B": "Bloc atrio-ventriculaire du 1er degré",
+     "C": "Bloc atrio-ventriculaire du 2e degré de type Luciani-Wenckebach",
+     "D": "Bloc atrio-ventriculaire du 2e degré de type Mobitz II",
+     "E": "Bloc atrio-ventriculaire du 3e degré"
+    },
+    "reponses": [
+     "C"
+    ],
+    "explications": {
+     "A": "Faux.",
+     "B": "Faux. Il ne donne pas d'onde P bloquée.",
+     "C": "Vrai. Allongement progressif du PR jusqu'à une onde P bloquée.",
+     "D": "Faux. Dans le Mobitz II, le PR est fixe avant l'onde P bloquée.",
+     "E": "Faux. Il donne une dissociation complète entre ondes P et QRS."
+    },
+    "explication": null,
+    "image": "2023u-q9-ecg.jpg"
+   },
+   {
+    "numero": 23,
     "dossier": null,
     "type": "multiple",
     "enonce": "La caractérisation clinique de l'artériopathie des membres inférieurs repose sur :",
@@ -2232,44 +2311,17 @@
      "C"
     ],
     "explications": {
-     "A": "Faux. Score de probabilité de thrombose veineuse ou d'embolie pulmonaire.",
-     "B": "Faux. Classification de la maladie veineuse chronique.",
+     "A": "Faux. Commentaire du prof : le score de Wells s'applique au diagnostic de la thrombose veineuse profonde et de l'embolie pulmonaire.",
+     "B": "Faux. Commentaire du prof : la classification CEAP est une classification de l'insuffisance veineuse.",
      "C": "Vrai. Stades I à IV de l'AOMI.",
-     "D": "Faux. Score pronostique de l'embolie pulmonaire.",
-     "E": "Faux. C'est un examen paraclinique, pas une caractérisation clinique."
+     "D": "Faux. Commentaire du prof : le score sPESI est un score de gravité de l'embolie pulmonaire.",
+     "E": "Faux. Commentaire du prof : c'est un examen complémentaire (non clinique) qui permet d'évaluer les lésions."
     },
     "explication": null,
     "image": null
    },
    {
-    "numero": 21,
-    "dossier": null,
-    "type": "multiple",
-    "enonce": "À propos de cette coupe histologique de vaisseau :",
-    "propositions": {
-     "A": "La média contient des noyaux de cellules musculaires lisses",
-     "B": "La média contient de nombreuses lames élastiques",
-     "C": "L'adventice n'est pas visible",
-     "D": "Ce type de vaisseau est localisé près du cœur",
-     "E": "Toutes les autres propositions sont fausses"
-    },
-    "reponses": [
-     "A",
-     "B",
-     "D"
-    ],
-    "explications": {
-     "A": "Vrai.",
-     "B": "Vrai. Artère élastique.",
-     "C": "Faux. Elle est visible en périphérie.",
-     "D": "Vrai. Les artères élastiques (aorte, gros troncs) sont proches du cœur.",
-     "E": "Faux. A, B et D sont exactes."
-    },
-    "explication": null,
-    "image": "2023-sqi-q8.png"
-   },
-   {
-    "numero": 22,
+    "numero": 24,
     "dossier": null,
     "type": "multiple",
     "enonce": "À propos de cette image d'échocardiographie :",
@@ -2293,10 +2345,196 @@
      "E": "Faux. Ils correspondent à la systole (rapprochement des parois)."
     },
     "explication": null,
-    "image": "2023-sqi-q9.png"
+    "image": "2023u-q11-tm.jpg"
    },
    {
-    "numero": 23,
+    "numero": 25,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "À propos de la structure figurant sur la micrographie ci-dessous :",
+    "propositions": {
+     "A": "La média contient des noyaux de cellules musculaires lisses",
+     "B": "La média contient de nombreuses lames élastiques",
+     "C": "L'adventice n'est pas visible",
+     "D": "Ce type de vaisseau est localisé près du cœur",
+     "E": "Toutes les autres propositions sont fausses"
+    },
+    "reponses": [
+     "A",
+     "B",
+     "D"
+    ],
+    "explications": {
+     "A": "Vrai.",
+     "B": "Vrai. Artère élastique.",
+     "C": "Faux. Commentaire du prof : les fibres conjonctives de l'adventice sont bien visibles grâce à leur coloration en orange par le safran.",
+     "D": "Vrai. Les artères élastiques (aorte, gros troncs) sont proches du cœur.",
+     "E": "Faux. A, B et D sont exactes."
+    },
+    "explication": null,
+    "image": "2023u-q12-histo.jpg"
+   },
+   {
+    "numero": 26,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "The following questions are related to the illustrations below:",
+    "propositions": {
+     "A": "The structure designated by the letter A is found in areas with a blood-tissue barrier",
+     "B": "The structure designated by the letter B contains endothelial cells surrounded by a basal lamina and pericytes",
+     "C": "The structure designated by the letter C is found in endocrine tissues",
+     "D": "These three structures represent together more than 90% of all blood vessels",
+     "E": "None of the other answers is true"
+    },
+    "reponses": [
+     "B",
+     "D"
+    ],
+    "explications": {
+     "A": "Faux. Commentaire du prof : A = capillaire fenêtré ; les barrières sang-tissu sont formées de capillaires continus.",
+     "B": "Vrai. B = capillaire continu.",
+     "C": "Faux. Commentaire du prof : C = capillaire sinusoïde (foie, rate, moelle osseuse) ; les glandes endocrines ont des capillaires fenêtrés.",
+     "D": "Vrai. Les capillaires sont de loin les vaisseaux les plus nombreux.",
+     "E": "Faux. B et D sont exactes."
+    },
+    "explication": null,
+    "image": "2023u-q13-capillaires.jpg"
+   },
+   {
+    "numero": 27,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "La syncope est une perte de connaissance :",
+    "propositions": {
+     "A": "Transitoire",
+     "B": "Spontanée",
+     "C": "De durée supérieure à 5 min",
+     "D": "Avec présence de prodromes",
+     "E": "Sans symptômes après sa résolution"
+    },
+    "reponses": [
+     "A",
+     "B",
+     "E"
+    ],
+    "explications": {
+     "A": "Vrai.",
+     "B": "Vrai.",
+     "C": "Faux. Elle est brève (en général moins d'une minute).",
+     "D": "Faux. Les prodromes sont possibles mais ne font pas partie de la définition (syncope souvent brutale).",
+     "E": "Vrai. Récupération rapide et complète, sans confusion post-critique."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 28,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Le souffle du rétrécissement aortique :",
+    "propositions": {
+     "A": "Est mésosystolique",
+     "B": "Est « râpeux »",
+     "C": "Est holodiastolique",
+     "D": "Irradie aux carotides",
+     "E": "S'écoute au deuxième espace intercostal à la gauche du sternum"
+    },
+    "reponses": [
+     "A",
+     "B",
+     "D"
+    ],
+    "explications": {
+     "A": "Vrai. Souffle éjectionnel, en losange.",
+     "B": "Vrai.",
+     "C": "Faux. Le souffle diastolique aortique est celui de l'insuffisance aortique (protodiastolique).",
+     "D": "Vrai.",
+     "E": "Faux. Le foyer aortique est au 2e espace intercostal à DROITE du sternum ; à gauche, c'est le foyer pulmonaire."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 29,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "La douleur d'angine de poitrine a les caractéristiques suivantes :",
+    "propositions": {
+     "A": "Médio-sternale constrictive",
+     "B": "Irradiation brachiale gauche",
+     "C": "Irradiation épaule droite",
+     "D": "Épigastrique",
+     "E": "Augmente à l'inspiration profonde"
+    },
+    "reponses": [
+     "A",
+     "B"
+    ],
+    "explications": {
+     "A": "Vrai. Douleur rétrosternale en étau.",
+     "B": "Vrai. Irradiation classique au bras gauche, aux mâchoires.",
+     "C": "Faux selon le corrigé ; ce n'est pas l'irradiation typique.",
+     "D": "Faux. Localisation possible mais atypique.",
+     "E": "Faux. Une douleur majorée par l'inspiration évoque une péricardite ou une origine pleurale."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 30,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Sélectionnez la ou les réponses correctes concernant la radio-anatomie :",
+    "propositions": {
+     "A": "1 est l'aorte ascendante",
+     "B": "2 est la veine pulmonaire supérieure droite",
+     "C": "3 est l'artère pulmonaire gauche",
+     "D": "4 est la veine pulmonaire supérieure gauche",
+     "E": "5 est la veine cave supérieure"
+    },
+    "reponses": [
+     "A",
+     "C",
+     "D"
+    ],
+    "explications": {
+     "A": "Vrai.",
+     "B": "Faux. 2 est la veine cave supérieure, à droite de l'aorte ascendante.",
+     "C": "Vrai.",
+     "D": "Vrai.",
+     "E": "Faux. La veine cave supérieure est en 2 ; 5 est un vaisseau hilaire droit (veine pulmonaire supérieure droite)."
+    },
+    "explication": null,
+    "image": "2023u-q17-scanner.jpg"
+   },
+   {
+    "numero": 31,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Quelle(s) est (sont) la (les) réponse(s) correcte(s) concernant cette image chez un patient suspect cliniquement de décompensation cardiaque ?",
+    "propositions": {
+     "A": "Cardiomégalie",
+     "B": "Chambre de chimiothérapie",
+     "C": "Opacités parenchymateuses péri-hilaires bilatérales",
+     "D": "Épanchement pleural droit",
+     "E": "Lignes septales bi-apicales"
+    },
+    "reponses": [
+     "A",
+     "C"
+    ],
+    "explications": {
+     "A": "Vrai. Index cardio-thoracique > 0,5.",
+     "B": "Faux. Le boîtier sous-claviculaire gauche avec ses sondes endocavitaires est un stimulateur cardiaque (pacemaker).",
+     "C": "Vrai. Œdème pulmonaire.",
+     "D": "Faux selon le corrigé.",
+     "E": "Faux. Les lignes de Kerley B siègent aux bases."
+    },
+    "explication": null,
+    "image": "2023u-q18-radio.jpg"
+   },
+   {
+    "numero": 32,
     "dossier": null,
     "type": "multiple",
     "enonce": "À propos de ces coupes de scanner thoracique :",
@@ -2320,10 +2558,10 @@
      "E": "Faux. Non évaluable sans injection."
     },
     "explication": null,
-    "image": "2023-sqi-q10.jpg"
+    "image": "2023u-q19-scanner.jpg"
    },
    {
-    "numero": 24,
+    "numero": 33,
     "dossier": null,
     "type": "multiple",
     "enonce": "À propos de ces images :",
@@ -2346,10 +2584,37 @@
      "E": "Vrai. Atteinte de l'aorte ascendante : urgence chirurgicale."
     },
     "explication": null,
-    "image": "2023-sqi-q11.png"
+    "image": "2023u-q20-dissection.jpg"
    },
    {
-    "numero": 25,
+    "numero": 34,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Anatomie pathologique :",
+    "propositions": {
+     "A": "Une ischémie est une diminution ou abolition de l'apport sanguin artériel dans un tissu",
+     "B": "Une ischémie est toujours complète, prolongée et irréversible",
+     "C": "Un infarctus blanc se produit dans le rein et le cerveau",
+     "D": "Un infarctus rouge se produit dans le cœur et la rate",
+     "E": "Un infarcissement se produit dans les poumons et l'intestin grêle"
+    },
+    "reponses": [
+     "A",
+     "C",
+     "E"
+    ],
+    "explications": {
+     "A": "Vrai. C'est la définition.",
+     "B": "Faux. Elle peut être partielle, brève et réversible.",
+     "C": "Vrai. Organes à circulation terminale (comme le cœur et la rate).",
+     "D": "Faux. L'infarctus rouge (hémorragique) touche le poumon et l'intestin (double circulation ou circulation collatérale).",
+     "E": "Vrai. Infarctus hémorragique des organes à double circulation. Point discuté : le corrigé officiel compte 3 bonnes réponses, alors que le débrief étudiant ne retenait que A et C."
+    },
+    "explication": "Point discuté : le débrief étudiant donnait A et C ; le corrigé officiel UNESS compte trois bonnes réponses, la troisième étant E.",
+    "image": null
+   },
+   {
+    "numero": 35,
     "dossier": null,
     "type": "multiple",
     "enonce": "Cette coupe histologique montre :",
@@ -2374,7 +2639,7 @@
     "image": "2023-sqi-q12.png"
    },
    {
-    "numero": 26,
+    "numero": 36,
     "dossier": null,
     "type": "multiple",
     "enonce": "Le cathétérisme cardiaque droit permet :",
