@@ -1,0 +1,44 @@
+# CMV — Virologie : CMV et grossesse
+@ Madame XX, sage-femme, est enceinte de 8 SA et décide de se faire dépister pour le CMV.
+Q Quelle(s) est (sont) la (les) proposition(s) juste(s) ?
+- La séroprévalence du CMV chez les femmes en âge de procréer en France est > 90 %
++ En raison de sa profession, Madame XX est plus exposée au virus CMV que la population générale
++ L'infection congénitale à CMV est l'étiologie principale des infections congénitales en France avec 0,5-1 % de nouveau-nés infectés par an en France
++ La prévention primaire de l'infection congénitale à CMV repose actuellement sur le respect des règles d'hygiène en lien avec les modes de transmission du CMV
++ La prévention primaire s'adresse aux femmes séropositives et séronégatives pour le CMV
+! En France, la séroprévalence du CMV chez les femmes en âge de procréer est d'environ 50 %, pas > 90 %.
+Q* Les résultats de la sérologie de Mme XX montrent des IgG et des IgM positives pour le CMV à 8 SA. Quelle analyse supplémentaire à réaliser sur ce sérum est vivement recommandée pour interpréter ce résultat ?
+- PCR CMV sur sang total
+- Sérologie parvovirus B19
++ Avidité des IgG anti-CMV
+- Sérologie VIH
+- Western-blot
+! Des IgM positives ne suffisent pas à dater l'infection : l'avidité des IgG permet de distinguer une primo-infection récente (avidité faible) d'une infection ancienne.
+Q En l'absence de sérums antérieurs disponibles, une avidité des IgG anti-CMV est réalisée sur le sérum prélevé à 8 SA et est rendue dans la journée. Quelle(s) est (sont) la (les) proposition(s) juste(s) ?
++ Une avidité faible est associée à une primo-infection récente
+- Une avidité forte exclut le risque d'infection congénitale
++ Le risque de transmission du CMV au fœtus varie en fonction du résultat de l'avidité
+- Le risque de maladie congénitale à CMV varie en fonction du résultat de l'avidité
++ Une primo-infection à CMV acquise en début de grossesse est associée à un risque de séquelles plus important chez l'enfant qu'une infection acquise en fin de grossesse
+! Une avidité forte n'exclut pas une infection congénitale : réactivation ou réinfection restent possibles (avidité forte dans ces cas).
+Q Les résultats complémentaires sur le sérum prélevé à 8 SA montrent une avidité des IgG anti-CMV faible, égale à 15 %. Quelle(s) est (sont) la (les) proposition(s) juste(s) ?
++ Le risque de transmission materno-fœtale est élevé
+- En cas de consentement maternel, une amniocentèse est pratiquée aussi rapidement que possible (à 8 SA) à la recherche du CMV dans le liquide amniotique
++ Cette femme est éligible à un traitement par valaciclovir pour diminuer le risque de transmission du CMV au fœtus (après avis concerté et pluridisciplinaire)
+- Le risque de maladie congénitale est plus grave en cas d'infection congénitale acquise après une primo-infection CMV maternelle plutôt qu'en cas de réinfection maternelle à CMV
+- Les infections congénitales à CMV conduisent fréquemment à une maladie congénitale
+! L'amniocentèse se fait après 20-21 SA (diurèse fœtale suffisante) et au moins 6 à 8 semaines après l'infection maternelle.
+Q La PCR CMV sur liquide amniotique pratiquée à 21 SA revient positive avec une charge virale élevée égale à 4,5 log copies CMV/mL. Le suivi échographique effectué tout au long de la grossesse ne décèle pas d'anomalies particulières. La grossesse est menée à terme et le nouveau-né est asymptomatique à la naissance.
++ Cet enfant est né avec une infection congénitale à CMV
++ Cet enfant est à risque de développer des séquelles neurosensorielles (surdité)
+- Cet enfant doit être traité par ganciclovir
++ Cet enfant excrète du CMV dans les urines et la salive à sa naissance
++ Cet enfant bénéficie d'un test audiométrique à la naissance et d'une surveillance clinique jusqu'à l'âge de 6 ans
+! On ne traite que les nouveau-nés symptomatiques à la naissance. Les enfants asymptomatiques sont surveillés, notamment l'audition, pendant plusieurs années.
+Q Deux années plus tard, Madame XX est enceinte de son 2e enfant. Au moment de sa déclaration de grossesse (6 SA), elle demande spécifiquement à son médecin une sérologie de dépistage pour le parvovirus B19 en raison du contexte épidémique. La sérologie parvovirus B19 revient positive en IgG et en IgM.
+- Madame XX est immunisée contre le parvovirus B19 et son fœtus est protégé vis-à-vis d'une infection à parvovirus B19
++ Le parvovirus B19 a un tropisme pour les progéniteurs érythroïdes
+- Dans les cas d'infections congénitales à parvovirus B19, une vitesse diminuée du flux sanguin dans l'artère cérébrale moyenne est un signe d'anémie fœtale
++ Dans les cas d'infections congénitales à parvovirus B19, le risque de mort fœtale in utero est augmenté si l'infection maternelle survient au 1er trimestre
++ Les infections à parvovirus B19 sont rarement associées à des malformations congénitales
+! Point discuté : la proposition A était notée « Valide » le jour de l'examen, puis corrigée en FAUX par l'enseignant (item non compté). Des IgM positives évoquent une infection récente, donc pas une protection. L'anémie fœtale se traduit par une vitesse AUGMENTÉE du flux dans l'artère cérébrale moyenne.

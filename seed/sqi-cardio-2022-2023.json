@@ -1,0 +1,1573 @@
+{
+ "2022": {
+  "dossiers": {
+   "2022-DP1": {
+    "titre": "AOMI et insuffisance cardiaque",
+    "enonce": "Habitant un petit village de Maurienne et amoureux de ses montagnes, monsieur M., 69 ans, hypertendu de longue date, fumeur depuis l'âge de 30 ans, supporte très mal d'être de plus en plus limité à la marche. Après avoir parcouru une distance de 800 mètres environ, une douleur, toujours la même, à type de crampe, lui bloque le mollet gauche et l'empêche d'avancer pendant cinq bonnes minutes et lui impose l'arrêt de la marche. Après ce repos forcé, dans les dix minutes, il peut reprendre son chemin pour une distance à peu près identique. Il a également remarqué que lorsqu'il fait froid, ou lorsqu'il marche vite, ou encore si le chemin monte, la douleur arrive plus vite. De plus, il se sent de plus en plus essoufflé pendant ses balades."
+   },
+   "2022-DP2": {
+    "titre": "Douleur thoracique du fumeur",
+    "enonce": "Monsieur S., 49 ans, vous consulte car il présente une douleur thoracique depuis ce matin. Dans ses antécédents, vous notez la notion d'un tabagisme. L'examen clinique retrouve une TA à 90/70 mmHg et une fréquence cardiaque à 110 bpm. Les bruits du cœur sont réguliers, sans souffle ni signe d'insuffisance cardiaque droite ou gauche. Les pouls périphériques sont présents et symétriques."
+   }
+  },
+  "qcm": [
+   {
+    "numero": 1,
+    "dossier": "2022-DP1",
+    "type": "unique",
+    "enonce": "Quel nom donne-t-on au syndrome que présente ce patient à l'interrogatoire ?",
+    "propositions": {
+     "A": "Artériopathie oblitérante du membre inférieur",
+     "B": "Athérosclérose du membre inférieur",
+     "C": "Boiterie d'effort",
+     "D": "Claudication intermittente du membre inférieur",
+     "E": "Douleur aiguë du membre inférieur"
+    },
+    "reponses": [
+     "D"
+    ],
+    "explications": {
+     "A": "Faux. C'est la maladie suspectée, pas le nom du syndrome décrit à l'interrogatoire.",
+     "B": "Faux. C'est le mécanisme lésionnel, pas un syndrome clinique.",
+     "C": "Faux. Ce n'est pas le terme sémiologique consacré.",
+     "D": "Vrai. Douleur à type de crampe à la marche, toujours au même périmètre, cédant à l'arrêt en quelques minutes : claudication intermittente.",
+     "E": "Faux. La douleur est d'effort et chronique, reproductible, pas aiguë."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 2,
+    "dossier": "2022-DP1",
+    "type": "multiple",
+    "enonce": "Quels critères sémiologiques de claudication intermittente du membre inférieur sont compatibles avec une artériopathie des membres inférieurs ?",
+    "propositions": {
+     "A": "La douleur est déclenchée par la marche rapide",
+     "B": "La douleur irradie dans la face dorsale de la jambe",
+     "C": "La douleur oblige à l'arrêt de la marche",
+     "D": "La douleur disparaît au repos en moins de 10 min",
+     "E": "La douleur s'accentue lors de la position penchée en avant"
+    },
+    "reponses": [
+     "A",
+     "C",
+     "D"
+    ],
+    "explications": {
+     "A": "Vrai. L'augmentation de la demande (marche rapide, pente, froid) raccourcit le périmètre de marche.",
+     "B": "Faux. Une irradiation à la face postérieure évoque plutôt une origine radiculaire (sciatique).",
+     "C": "Vrai. C'est la définition de la claudication artérielle.",
+     "D": "Vrai. Elle cède rapidement à l'arrêt, sans changement de position.",
+     "E": "Faux. Une douleur soulagée ou modifiée par la position du rachis évoque une claudication neurogène (canal lombaire étroit)."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 3,
+    "dossier": "2022-DP1",
+    "type": "multiple",
+    "enonce": "Chez monsieur M., l'index de pression systolique :",
+    "propositions": {
+     "A": "Sera mesuré sur chaque membre inférieur",
+     "B": "Correspond au rapport des pressions artérielles diastoliques des membres inférieurs sur les pressions artérielles diastoliques des membres supérieurs",
+     "C": "Permet de définir l'existence d'une artériopathie des membres inférieurs lorsqu'il est inférieur à 0,9",
+     "D": "Nécessite de mesurer la pression artérielle des deux artères brachiales",
+     "E": "Doit être mesuré en position assise"
+    },
+    "reponses": [
+     "A",
+     "C",
+     "D"
+    ],
+    "explications": {
+     "A": "Vrai. L'IPS se calcule pour chaque membre inférieur.",
+     "B": "Faux. Ce sont les pressions SYSTOLIQUES (cheville / bras).",
+     "C": "Vrai. IPS < 0,90 = AOMI.",
+     "D": "Vrai. On retient la pression brachiale la plus élevée des deux bras.",
+     "E": "Faux. La mesure se fait en décubitus dorsal, après quelques minutes de repos."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 4,
+    "dossier": "2022-DP1",
+    "type": "multiple",
+    "enonce": "M. M. présente une artériopathie des membres inférieurs bilatérale. Votre prise en charge fait appel à un programme d'entraînement à la marche supervisé. De plus, vous prescrivez simvastatine 20 mg/jour et clopidogrel 75 mg/jour. Qu'est-ce que le clopidogrel ?",
+    "propositions": {
+     "A": "Un antiagrégant plaquettaire",
+     "B": "Un anticoagulant",
+     "C": "Un antagoniste des récepteurs GPIIb/IIIa plaquettaires",
+     "D": "Un antagoniste des récepteurs P2Y12 plaquettaires",
+     "E": "Un inhibiteur de cyclo-oxygénase"
+    },
+    "reponses": [
+     "A",
+     "D"
+    ],
+    "explications": {
+     "A": "Vrai. C'est une thiénopyridine antiagrégante.",
+     "B": "Faux. Il agit sur les plaquettes, pas sur la coagulation.",
+     "C": "Faux. Les anti-GPIIb/IIIa (abciximab, eptifibatide, tirofiban) sont injectables et réservés à la coronarographie.",
+     "D": "Vrai. Il bloque de façon irréversible le récepteur P2Y12 de l'ADP.",
+     "E": "Faux. C'est le mécanisme de l'aspirine."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 5,
+    "dossier": "2022-DP1",
+    "type": "unique",
+    "enonce": "Le clopidogrel est un antiagrégant plaquettaire inhibiteur des récepteurs P2Y12. Quel est le principal effet indésirable redouté de cette classe thérapeutique ?",
+    "propositions": {
+     "A": "Insuffisance rénale",
+     "B": "Toxidermie médicamenteuse",
+     "C": "Thrombopénies",
+     "D": "Accidents hémorragiques",
+     "E": "Thromboses paradoxales"
+    },
+    "reponses": [
+     "D"
+    ],
+    "explications": {
+     "A": "Faux. Ce n'est pas un effet indésirable principal des anti-P2Y12.",
+     "B": "Faux. Possible mais rare.",
+     "C": "Faux. Rares (le purpura thrombotique thrombocytopénique est exceptionnel).",
+     "D": "Vrai. Le risque hémorragique est l'effet indésirable majeur de tous les antiagrégants.",
+     "E": "Faux. Ce n'est pas un effet attendu des anti-P2Y12."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 6,
+    "dossier": "2022-DP1",
+    "type": "multiple",
+    "enonce": "M. M. décrit également une dyspnée d'effort qui tend à s'aggraver. Parmi les signes suivants, lesquels correspondent à des signes d'insuffisance cardiaque gauche ?",
+    "propositions": {
+     "A": "Orthopnée",
+     "B": "Tachycardie",
+     "C": "Râles crépitants",
+     "D": "Reflux hépato-jugulaire",
+     "E": "Œdème des membres inférieurs"
+    },
+    "reponses": [
+     "A",
+     "B",
+     "C"
+    ],
+    "explications": {
+     "A": "Vrai. Dyspnée de décubitus, signe de congestion pulmonaire.",
+     "B": "Vrai. Mécanisme compensateur fréquent dans l'insuffisance cardiaque gauche.",
+     "C": "Vrai. Signe d'œdème pulmonaire.",
+     "D": "Faux. Signe d'insuffisance cardiaque droite.",
+     "E": "Faux. Signe d'insuffisance cardiaque droite (congestion systémique)."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 7,
+    "dossier": "2022-DP1",
+    "type": "multiple",
+    "enonce": "M. M. présente une insuffisance cardiaque gauche modérée. Quelles étiologies sont possibles ?",
+    "propositions": {
+     "A": "Séquelle d'infarctus du myocarde",
+     "B": "Cardiopathie hypertensive",
+     "C": "Rétrécissement aortique",
+     "D": "Séquelle d'embolie pulmonaire",
+     "E": "Conséquence cardiaque d'une broncho-pneumopathie chronique obstructive"
+    },
+    "reponses": [
+     "A",
+     "B",
+     "C"
+    ],
+    "explications": {
+     "A": "Vrai. Patient athéromateux : la cardiopathie ischémique est la première cause d'insuffisance cardiaque.",
+     "B": "Vrai. HTA ancienne : hypertrophie puis dysfonction du VG.",
+     "C": "Vrai. Valvulopathie fréquente chez le sujet âgé athéromateux, cause d'insuffisance cardiaque gauche.",
+     "D": "Faux. Elle donne une hypertension pulmonaire et une insuffisance cardiaque DROITE.",
+     "E": "Faux. Le cœur pulmonaire chronique est une insuffisance cardiaque DROITE."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 8,
+    "dossier": "2022-DP2",
+    "type": "unique",
+    "enonce": "Quel test diagnostique réalisez-vous en première intention ?",
+    "propositions": {
+     "A": "ECG",
+     "B": "Radiographie du thorax",
+     "C": "Échocardiographie",
+     "D": "Coronarographie",
+     "E": "Scanner thoracique"
+    },
+    "reponses": [
+     "A"
+    ],
+    "explications": {
+     "A": "Vrai. Toute douleur thoracique impose un ECG dans les 10 minutes.",
+     "B": "Faux. Utile ensuite, mais pas en première intention.",
+     "C": "Faux. Examen de seconde intention.",
+     "D": "Faux. Elle découle de l'ECG (SCA ST+), elle ne se fait pas en premier.",
+     "E": "Faux. Pas en première intention."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 9,
+    "dossier": "2022-DP2",
+    "type": "multiple",
+    "enonce": "Vous réalisez un électrocardiogramme. Qu'observez-vous dans les dérivations V2, V3, V4 ?",
+    "propositions": {
+     "A": "Un courant de lésion sous-épicardique",
+     "B": "Un courant de lésion sous-endocardique",
+     "C": "Une onde de Pardee",
+     "D": "Une ischémie sous-épicardique",
+     "E": "Un sous-décalage du segment ST"
+    },
+    "reponses": [
+     "A",
+     "C"
+    ],
+    "explications": {
+     "A": "Vrai. Sus-décalage du segment ST convexe vers le haut.",
+     "B": "Faux. Il se traduirait par un sous-décalage du ST.",
+     "C": "Vrai. Le sus-décalage englobe l'onde T.",
+     "D": "Faux. Elle donnerait des ondes T négatives, pas un sus-décalage du ST.",
+     "E": "Faux. Le ST est sus-décalé dans le territoire antérieur."
+    },
+    "explication": null,
+    "image": "2022-dp2-q2.jpg"
+   },
+   {
+    "numero": 10,
+    "dossier": "2022-DP2",
+    "type": "multiple",
+    "enonce": "L'ECG retrouve, dans le territoire antérieur, un courant de lésion sous-épicardique englobant l'onde T, que l'on appelle l'onde de Pardee. Vous réalisez une échocardiographie : quelles sont les anomalies que vous pouvez retrouver, compatibles avec l'hypothèse d'une cardiopathie ischémique aiguë ?",
+    "propositions": {
+     "A": "Akinésie inférieure",
+     "B": "Diminution de la fraction d'éjection ventriculaire gauche",
+     "C": "Rétrécissement aortique serré",
+     "D": "Hypokinésie antérieure",
+     "E": "Sténose mitrale serrée"
+    },
+    "reponses": [
+     "B",
+     "D"
+    ],
+    "explications": {
+     "A": "Faux. Le territoire touché est antérieur, pas inférieur.",
+     "B": "Vrai. La nécrose réduit la contractilité globale.",
+     "C": "Faux. Valvulopathie sans lien avec un infarctus aigu.",
+     "D": "Vrai. Trouble de cinétique segmentaire dans le territoire de l'IVA.",
+     "E": "Faux. Valvulopathie sans lien avec l'ischémie aiguë."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 11,
+    "dossier": "2022-DP2",
+    "type": "unique",
+    "enonce": "La présentation clinique correspond à un syndrome coronarien aigu avec élévation du segment ST. De quel élément supplémentaire aurez-vous besoin ultérieurement pour définir l'infarctus du myocarde ?",
+    "propositions": {
+     "A": "Une cinétique ascendante ou descendante de troponine sur au moins deux prélèvements consécutifs, avec au moins une valeur supérieure à la normale",
+     "B": "Un dosage unique de troponine supérieur à la normale",
+     "C": "La démonstration d'un thrombus en angiographie coronaire",
+     "D": "Un dosage unique de NT-proBNP supérieur à la normale",
+     "E": "Une anomalie de contractilité en échocardiographie"
+    },
+    "reponses": [
+     "A"
+    ],
+    "explications": {
+     "A": "Vrai. C'est la définition biologique de l'infarctus (dans un contexte clinique d'ischémie).",
+     "B": "Faux. Une valeur isolée ne prouve pas une nécrose aiguë.",
+     "C": "Faux. Utile mais ne fait pas partie de la définition de l'infarctus.",
+     "D": "Faux. C'est un marqueur de dysfonction, pas de nécrose.",
+     "E": "Faux. Argument d'imagerie, mais pas l'élément biologique demandé."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 12,
+    "dossier": "2022-DP2",
+    "type": "multiple",
+    "enonce": "Le patient est revascularisé avec succès. Vous le revoyez à 3 mois après une rééducation cardiovasculaire. Il se dit encore essoufflé pour les efforts de la vie de tous les jours. La fraction d'éjection ventriculaire gauche était évaluée à 40 % en fin de rééducation. Quelles sont les anomalies biologiques explicables par l'insuffisance cardiaque ?",
+    "propositions": {
+     "A": "NT-proBNP augmenté",
+     "B": "Hyponatrémie",
+     "C": "Augmentation de la CRP",
+     "D": "Cytolyse hépatique",
+     "E": "Lipasémie augmentée"
+    },
+    "reponses": [
+     "A",
+     "B",
+     "D"
+    ],
+    "explications": {
+     "A": "Vrai. Marqueur de l'étirement des cardiomyocytes.",
+     "B": "Vrai. Hyponatrémie de dilution (activation neuro-hormonale, ADH).",
+     "C": "Faux. Ce n'est pas une anomalie attendue de l'insuffisance cardiaque.",
+     "D": "Vrai. Foie cardiaque (congestion ou bas débit).",
+     "E": "Faux. Sans lien avec l'insuffisance cardiaque."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 13,
+    "dossier": "2022-DP2",
+    "type": "multiple",
+    "enonce": "Dans le cadre de l'insuffisance cardiaque de ce patient, liée à une cardiopathie ischémique, quels phénomènes sont observables ?",
+    "propositions": {
+     "A": "La précharge augmente",
+     "B": "Les pressions capillaires pulmonaires diminuent",
+     "C": "Les pressions télédiastoliques ventriculaires augmentent",
+     "D": "La postcharge tend à diminuer",
+     "E": "La fréquence cardiaque diminue"
+    },
+    "reponses": [
+     "A",
+     "C",
+     "D"
+    ],
+    "explications": {
+     "A": "Vrai. La rétention hydrosodée augmente le volume télédiastolique.",
+     "B": "Faux. Elles augmentent (congestion pulmonaire).",
+     "C": "Vrai. Le ventricule défaillant se vide mal.",
+     "D": "Vrai selon le corrigé. Point discuté : la vasoconstriction neuro-hormonale tend plutôt à augmenter la postcharge.",
+     "E": "Faux. Elle augmente (activation sympathique)."
+    },
+    "explication": "Point discuté : la proposition D est validée par le corrigé, alors que l'insuffisance cardiaque s'accompagne classiquement d'une augmentation des résistances (postcharge).",
+    "image": null
+   },
+   {
+    "numero": 14,
+    "dossier": "2022-DP2",
+    "type": "multiple",
+    "enonce": "Parmi les traitements suivants, lesquels diminuent la rétention hydrosodée ?",
+    "propositions": {
+     "A": "Le furosémide",
+     "B": "La spironolactone",
+     "C": "Les digitaliques",
+     "D": "Les bêtabloquants",
+     "E": "Les dérivés nitrés"
+    },
+    "reponses": [
+     "A",
+     "B"
+    ],
+    "explications": {
+     "A": "Vrai. Diurétique de l'anse.",
+     "B": "Vrai. Antagoniste de l'aldostérone, natriurétique.",
+     "C": "Faux. Ils sont inotropes positifs et bradycardisants.",
+     "D": "Faux. Ils n'agissent pas directement sur la rétention hydrosodée.",
+     "E": "Faux. Ce sont des vasodilatateurs (surtout veineux)."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 15,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "À propos de cette coupe histologique de vaisseau :",
+    "propositions": {
+     "A": "La limitante élastique interne est bien visible",
+     "B": "Ce type de vaisseau est localisé très près du cœur",
+     "C": "L'intima est constituée par un endothélium et une couche sous-endothéliale",
+     "D": "La média ne contient pas de cellules musculaires lisses",
+     "E": "Toutes les autres propositions sont fausses"
+    },
+    "reponses": [
+     "A",
+     "C"
+    ],
+    "explications": {
+     "A": "Vrai. Ligne ondulée nette entre l'intima et la média.",
+     "B": "Faux. Média riche en cellules musculaires lisses : artère musculaire (distributrice), plus en périphérie.",
+     "C": "Vrai. C'est la composition de l'intima.",
+     "D": "Faux. Elle en est très riche (noyaux allongés).",
+     "E": "Faux. A et C sont exactes."
+    },
+    "explication": null,
+    "image": "2022-sqi-q1.jpg"
+   },
+   {
+    "numero": 16,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "À propos de ce schéma de la formation des vaisseaux :",
+    "propositions": {
+     "A": "L'étape figurant en 1 correspond à l'angiogenèse",
+     "B": "Les cellules indiquées en 4 sont des hémangioblastes",
+     "C": "L'étape figurant en 2 ne peut s'effectuer qu'à partir d'un vaisseau préexistant",
+     "D": "Les cellules indiquées en 3 sont d'origine mésodermique",
+     "E": "Toutes les autres propositions sont fausses"
+    },
+    "reponses": [
+     "B",
+     "C",
+     "D"
+    ],
+    "explications": {
+     "A": "Faux. L'étape 1 (vaisseaux formés à partir de cellules précurseurs) est la vasculogenèse.",
+     "B": "Vrai selon le corrigé.",
+     "C": "Vrai. C'est l'angiogenèse (bourgeonnement à partir de vaisseaux existants).",
+     "D": "Vrai. Les précurseurs vasculaires dérivent du mésoderme.",
+     "E": "Faux. B, C et D sont exactes."
+    },
+    "explication": null,
+    "image": "2022-sqi-q2.jpg"
+   },
+   {
+    "numero": 17,
+    "dossier": null,
+    "type": "unique",
+    "enonce": "Un homme âgé de 58 ans consulte pour une douleur du mollet gauche survenant à la marche. Vous évoquez une artériopathie des membres inférieurs. La tension artérielle mesurée au bras est de 160/90 mmHg. Les pressions au niveau des artères tibiales postérieures sont respectivement à 80 mmHg à droite et 60 mmHg à gauche. Quelle est la valeur de l'IPS pour le membre inférieur droit ?",
+    "propositions": {
+     "A": "1",
+     "B": "0,5",
+     "C": "2",
+     "D": "1,2",
+     "E": "0,4"
+    },
+    "reponses": [
+     "B"
+    ],
+    "explications": {
+     "A": "Faux. Il faudrait une pression de cheville égale à la pression brachiale.",
+     "B": "Vrai. IPS = pression systolique cheville / pression systolique bras = 80 / 160 = 0,5.",
+     "C": "Faux. C'est le rapport inversé (160 / 80).",
+     "D": "Faux. Calcul inexact.",
+     "E": "Faux. C'est approximativement la valeur du côté gauche (60 / 160 ≈ 0,38)."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 18,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Concernant l'anévrysme de l'aorte, quelle(s) est (sont) la (les) proposition(s) exacte(s) ?",
+    "propositions": {
+     "A": "L'anévrysme touche surtout l'aorte thoracique",
+     "B": "Il touche indifféremment les hommes et les femmes",
+     "C": "Le tabac est un facteur de risque",
+     "D": "Sa principale complication est la rupture",
+     "E": "Le seuil de prise en charge chirurgicale est de 30 mm"
+    },
+    "reponses": [
+     "C",
+     "D"
+    ],
+    "explications": {
+     "A": "Faux. Il touche surtout l'aorte abdominale sous-rénale.",
+     "B": "Faux. Nette prédominance masculine.",
+     "C": "Vrai. C'est le principal facteur de risque.",
+     "D": "Vrai. Complication grave, souvent mortelle.",
+     "E": "Faux. 30 mm est le seuil de définition ; on opère vers 55 mm chez l'homme (50 mm chez la femme) ou en cas de croissance rapide."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 19,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Concernant le diagnostic d'ischémie aiguë artérielle, quel(s) est (sont) le(s) signe(s) de gravité de cette ischémie ?",
+    "propositions": {
+     "A": "Douleur intense",
+     "B": "Déficit sensitivo-moteur",
+     "C": "Absence de pouls",
+     "D": "Survenue brutale",
+     "E": "Froideur de membre"
+    },
+    "reponses": [
+     "B"
+    ],
+    "explications": {
+     "A": "Faux. Fréquente mais ce n'est pas un critère de gravité.",
+     "B": "Vrai. Il signe une ischémie sévère avec menace de viabilité du membre.",
+     "C": "Faux. Elle fait partie du diagnostic, pas de la gravité.",
+     "D": "Faux. Elle caractérise le mode d'installation.",
+     "E": "Faux. Signe d'ischémie, pas de gravité."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 20,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "La connaissance de la correspondance entre dérivations enregistrées et territoires myocardiques est fondamentale :",
+    "propositions": {
+     "A": "V1-V2 explorent le territoire du septum interventriculaire",
+     "B": "V3-V4 explorent la paroi antérieure du ventricule gauche",
+     "C": "D2-D3-aVF explorent la paroi latérale haute du ventricule gauche",
+     "D": "V5-V6 explorent la paroi latérale du ventricule gauche",
+     "E": "aVR explore le ventricule droit"
+    },
+    "reponses": [
+     "A",
+     "B",
+     "D"
+    ],
+    "explications": {
+     "A": "Vrai. Territoire septal.",
+     "B": "Vrai. Territoire antérieur.",
+     "C": "Faux. Elles explorent la paroi inférieure ; la latérale haute, c'est D1-aVL.",
+     "D": "Vrai. Territoire latéral bas.",
+     "E": "Faux. Le ventricule droit s'explore avec V3R-V4R."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 21,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "À propos de ces quatre tracés ECG (A, B, C et D) :",
+    "propositions": {
+     "A": "Le tracé A montre un bloc sino-atrial",
+     "B": "Le tracé B montre un bloc atrio-ventriculaire complet",
+     "C": "Le tracé C montre un bloc atrio-ventriculaire du premier degré",
+     "D": "Le tracé D montre un bloc atrio-ventriculaire du second degré",
+     "E": "Toutes les autres propositions sont fausses"
+    },
+    "reponses": [
+     "C",
+     "D"
+    ],
+    "explications": {
+     "A": "Faux. Les ondes P sont présentes mais ne sont pas toutes suivies de QRS : c'est un bloc atrio-ventriculaire, pas sino-atrial.",
+     "B": "Faux. On voit une pause sans onde P ni QRS, pas une dissociation P-QRS.",
+     "C": "Vrai. Chaque P est suivie d'un QRS, avec un PR allongé (> 200 ms).",
+     "D": "Vrai. Certaines ondes P ne sont pas suivies de QRS.",
+     "E": "Faux. C et D sont exactes."
+    },
+    "explication": null,
+    "image": "2022-sqi-q7.jpg"
+   },
+   {
+    "numero": 22,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Parmi les propositions suivantes concernant les complexes QRS dans les dérivations précordiales (V1 à V6) sur un électrocardiogramme normal, laquelle (ou lesquelles) est (sont) exacte(s) ?",
+    "propositions": {
+     "A": "L'onde R progresse régulièrement de V1 à V4",
+     "B": "Le rapport des amplitudes R/S en V1 est supérieur à 1",
+     "C": "La zone de transition d'amplitude électrique (R = S) se situe en V3",
+     "D": "La somme des amplitudes de l'onde R en V2 et de l'onde S en V5 est supérieure à 35 mm",
+     "E": "Il existe une onde Q physiologique en V5 et V6"
+    },
+    "reponses": [
+     "A",
+     "C",
+     "E"
+    ],
+    "explications": {
+     "A": "Vrai. Croissance progressive de l'onde R.",
+     "B": "Faux. En V1, l'onde S prédomine (R/S < 1) ; R/S > 1 évoque une hypertrophie ventriculaire droite.",
+     "C": "Vrai. Transition habituelle en V3-V4.",
+     "D": "Faux. Un indice de Sokolow (S V1 ou V2 + R V5 ou V6) > 35 mm évoque une hypertrophie ventriculaire gauche.",
+     "E": "Vrai. Petite onde Q septale, fine et peu profonde."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 23,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Concernant les vascularites, quelle(s) est (sont) la (les) proposition(s) exacte(s) ?",
+    "propositions": {
+     "A": "L'artérite à cellules géantes, ou maladie de Horton, est une panartérite segmentaire et focale, touchant les artères de moyen et gros calibre",
+     "B": "L'artérite à cellules géantes est caractérisée histologiquement par une diminution de la lumière artérielle, un épaississement de l'intima, une inflammation de la média et une atteinte de la limitante élastique interne",
+     "C": "La périartérite noueuse est une vascularite touchant les artères de moyen et de petit calibre du rein, de la peau et des poumons",
+     "D": "Les vascularites à ANCA sont des vascularites nécrosantes touchant les vaisseaux de gros calibre",
+     "E": "La granulomatose éosinophilique avec polyangéite est une vascularite associée aux ANCA"
+    },
+    "reponses": [
+     "A",
+     "B",
+     "E"
+    ],
+    "explications": {
+     "A": "Vrai.",
+     "B": "Vrai. Avec des cellules géantes au contact de la limitante élastique fragmentée.",
+     "C": "Faux. La périartérite noueuse épargne classiquement les poumons.",
+     "D": "Faux. Elles touchent les vaisseaux de PETIT calibre.",
+     "E": "Vrai. Ex-syndrome de Churg et Strauss (énoncé tronqué dans le débrief, complété ici)."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 24,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Parmi les propositions suivantes, quelles sont celles pouvant être causées par une insuffisance cardiaque ?",
+    "propositions": {
+     "A": "Un transsudat",
+     "B": "Un exsudat",
+     "C": "Une congestion passive",
+     "D": "Une congestion active",
+     "E": "Une hémorragie"
+    },
+    "reponses": [
+     "A",
+     "C"
+    ],
+    "explications": {
+     "A": "Vrai. L'hyperpression hydrostatique donne un épanchement pauvre en protéines.",
+     "B": "Faux. L'exsudat est inflammatoire ou tumoral.",
+     "C": "Vrai. Stase sanguine d'amont.",
+     "D": "Faux. La congestion active (hyperhémie) est d'origine inflammatoire ou fonctionnelle.",
+     "E": "Faux. Pas une conséquence directe de l'insuffisance cardiaque."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 25,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "À propos de cette aortographie vue de face :",
+    "propositions": {
+     "A": "Les artères 1 et 2 sont des branches du segment IV de l'aorte",
+     "B": "L'artère pointée en 3 naît en regard du niveau vertébral L4",
+     "C": "Il y a deux artères rénales gauches",
+     "D": "L'artère sacrée moyenne est visible",
+     "E": "Toutes les autres propositions sont fausses"
+    },
+    "reponses": [
+     "A",
+     "C"
+    ],
+    "explications": {
+     "A": "Vrai selon le corrigé (aorte abdominale).",
+     "B": "Faux. L'artère mésentérique inférieure naît vers L3 ; L4 correspond à la bifurcation aortique.",
+     "C": "Vrai. Artère rénale gauche double (variante fréquente).",
+     "D": "Faux. Elle n'est pas visible sur ces images.",
+     "E": "Faux. A et C sont exactes."
+    },
+    "explication": null,
+    "image": "2022-sqi-q11.jpg"
+   },
+   {
+    "numero": 26,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "À propos de ces reconstructions du cœur et des artères coronaires :",
+    "propositions": {
+     "A": "À son origine, l'artère coronaire droite a un calibre plus fin que celui de l'origine de l'artère coronaire gauche",
+     "B": "L'artère interventriculaire antérieure est visible",
+     "C": "L'auricule gauche a été ôtée pour découvrir l'artère circonflexe",
+     "D": "On voit la naissance de l'artère du nœud atrioventriculaire",
+     "E": "Des artères diagonales du ventricule gauche sont visibles"
+    },
+    "reponses": [
+     "A",
+     "B",
+     "C",
+     "E"
+    ],
+    "explications": {
+     "A": "Vrai. Le tronc commun gauche est plus large.",
+     "B": "Vrai.",
+     "C": "Vrai.",
+     "D": "Faux. Elle n'est pas visible sur ces images.",
+     "E": "Vrai. Branches de l'IVA."
+    },
+    "explication": null,
+    "image": "2022-sqi-q12.jpg"
+   },
+   {
+    "numero": 27,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Dans l'insuffisance cardiaque, le système rénine-angiotensine (SRA) est activé. Quels items sont corrects ?",
+    "propositions": {
+     "A": "Cette activation du SRA implique les barorécepteurs de l'appareil juxtaglomérulaire",
+     "B": "Cette activation du SRA implique le système parasympathique",
+     "C": "La rénine transforme l'angiotensine I en angiotensine II",
+     "D": "L'angiotensine II provoque une constriction des artérioles afférentes de l'appareil juxtaglomérulaire",
+     "E": "L'activation du SRA provoque une augmentation de la réabsorption rénale de potassium"
+    },
+    "reponses": [
+     "A",
+     "D"
+    ],
+    "explications": {
+     "A": "Vrai. La baisse de perfusion rénale stimule la sécrétion de rénine.",
+     "B": "Faux. C'est le système SYMPATHIQUE (récepteurs β1).",
+     "C": "Faux. La rénine transforme l'angiotensinogène en angiotensine I ; c'est l'enzyme de conversion qui donne l'angiotensine II.",
+     "D": "Vrai selon le corrigé.",
+     "E": "Faux. L'aldostérone réabsorbe le sodium et fait excréter le potassium."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 28,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Concernant les peptides natriurétiques, quelle(s) est (sont) la (les) proposition(s) exacte(s) ?",
+    "propositions": {
+     "A": "Les peptides natriurétiques agissent sur des récepteurs à plusieurs endroits de l'organisme pour diminuer la charge cardiaque",
+     "B": "Le BNP diminue l'appétence au sel et le besoin en eau",
+     "C": "Le NT-proBNP agit sur les mêmes récepteurs que les autres peptides natriurétiques",
+     "D": "Le NT-proBNP est une protéine de taille plus grande que le proBNP",
+     "E": "Les seuils d'exclusion et d'inclusion du marqueur NT-proBNP dépendent du poids du patient"
+    },
+    "reponses": [
+     "A",
+     "B"
+    ],
+    "explications": {
+     "A": "Vrai. Rein, vaisseaux, surrénale, système nerveux central.",
+     "B": "Vrai. Action centrale.",
+     "C": "Faux. Le NT-proBNP est biologiquement inactif.",
+     "D": "Faux. C'est un fragment du proBNP, donc plus petit.",
+     "E": "Faux. Ils dépendent surtout de l'âge (et de la fonction rénale)."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 29,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Concernant la troponine cardiaque, quelle(s) est (sont) la (les) proposition(s) exacte(s) ?",
+    "propositions": {
+     "A": "La troponine cardiaque augmente dans le sang uniquement en cas de nécrose myocardique",
+     "B": "En cas de nécrose myocardique, la troponine cardiaque est synthétisée en excès pour réparer le tissu nécrosé",
+     "C": "La troponine cardiaque est un marqueur de nécrose myocardique avec une forte valeur prédictive négative",
+     "D": "La troponine cardiaque est un marqueur de nécrose myocardique dont la sensibilité ne cesse d'être améliorée par les entreprises du diagnostic",
+     "E": "Il est recommandé de refaire le dosage de la troponine cardiaque quelques heures après le premier pour améliorer la performance diagnostique"
+    },
+    "reponses": [
+     "C",
+     "D",
+     "E"
+    ],
+    "explications": {
+     "A": "Faux. Elle augmente aussi en cas de souffrance myocardique (myocardite, embolie pulmonaire, sepsis, insuffisance rénale…).",
+     "B": "Faux. Elle est libérée par les cardiomyocytes lésés.",
+     "C": "Vrai. Surtout avec les dosages hypersensibles.",
+     "D": "Vrai. Troponines ultrasensibles.",
+     "E": "Vrai. La cinétique est indispensable (algorithmes 0-1 h ou 0-3 h)."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 30,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Quels sont les signes d'insuffisance cardiaque gauche à l'examen clinique ?",
+    "propositions": {
+     "A": "Un bruit de galop B4 entendu à l'apex",
+     "B": "Un signe de Harzer",
+     "C": "Un reflux hépato-jugulaire",
+     "D": "Des râles crépitants bilatéraux des bases pulmonaires",
+     "E": "Des œdèmes des membres inférieurs"
+    },
+    "reponses": [
+     "A",
+     "D"
+    ],
+    "explications": {
+     "A": "Vrai. Galop présystolique gauche.",
+     "B": "Faux. Battement épigastrique du ventricule droit : insuffisance cardiaque droite.",
+     "C": "Faux. Signe d'insuffisance cardiaque droite.",
+     "D": "Vrai. Œdème pulmonaire.",
+     "E": "Faux. Signe d'insuffisance cardiaque droite."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 31,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Quels dosages sanguins permettent de quantifier l'étendue de l'infarctus myocardique ?",
+    "propositions": {
+     "A": "Troponine",
+     "B": "CPK-MB",
+     "C": "CPK",
+     "D": "NT-proBNP",
+     "E": "D-dimères"
+    },
+    "reponses": [
+     "A",
+     "B",
+     "C"
+    ],
+    "explications": {
+     "A": "Vrai. Le pic est corrélé à la taille de la nécrose.",
+     "B": "Vrai. Isoenzyme cardiaque, corrélée à l'étendue de la nécrose.",
+     "C": "Vrai. Le pic de CPK totales reflète la masse nécrosée.",
+     "D": "Faux. Marqueur de dysfonction, pas de nécrose.",
+     "E": "Faux. Marqueurs de fibrinolyse."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 32,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Quelles sont les propositions exactes pour le son B1 ?",
+    "propositions": {
+     "A": "Il correspond à la fermeture de la valve mitrale",
+     "B": "Il correspond à la fermeture de la valve tricuspide",
+     "C": "Il correspond à la fermeture de la valve aortique",
+     "D": "Le son B1 a une durée plus longue que le son B2",
+     "E": "Sa présence correspond à un signe d'insuffisance cardiaque"
+    },
+    "reponses": [
+     "A",
+     "B",
+     "D"
+    ],
+    "explications": {
+     "A": "Vrai.",
+     "B": "Vrai. B1 = fermeture des valves atrioventriculaires.",
+     "C": "Faux. C'est B2 (fermeture des valves aortique et pulmonaire).",
+     "D": "Vrai. B1 est plus long et plus grave.",
+     "E": "Faux. B1 est physiologique ; c'est un B3 ou un B4 (galop) qui oriente vers l'insuffisance cardiaque."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 33,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Les inhibiteurs de l'enzyme de conversion peuvent induire :",
+    "propositions": {
+     "A": "Une hypotension orthostatique",
+     "B": "Une hypocalcémie",
+     "C": "Une insuffisance rénale aiguë",
+     "D": "Une hyperkaliémie",
+     "E": "Une fœtotoxicité"
+    },
+    "reponses": [
+     "A",
+     "C",
+     "D",
+     "E"
+    ],
+    "explications": {
+     "A": "Vrai. Surtout à l'introduction.",
+     "B": "Faux. Pas d'effet sur la calcémie.",
+     "C": "Vrai. Fonctionnelle, surtout en cas de sténose des artères rénales ou de déshydratation.",
+     "D": "Vrai. Par baisse de l'aldostérone.",
+     "E": "Vrai. Contre-indiqués aux 2e et 3e trimestres."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 34,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "L'hydrochlorothiazide peut induire :",
+    "propositions": {
+     "A": "Une hyperglycémie",
+     "B": "Une hyperuricémie",
+     "C": "Une hypercalcémie",
+     "D": "Une hyperkaliémie",
+     "E": "Une cytolyse hépatique"
+    },
+    "reponses": [
+     "A",
+     "B",
+     "C"
+    ],
+    "explications": {
+     "A": "Vrai. Effet métabolique des thiazidiques.",
+     "B": "Vrai. Risque de crise de goutte.",
+     "C": "Vrai. Les thiazidiques diminuent la calciurie.",
+     "D": "Faux. Ils donnent une HYPOkaliémie.",
+     "E": "Faux. Ce n'est pas un effet indésirable classique."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 35,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "A 71-year-old man was hospitalized in the emergency room. Quelles anomalies observez-vous sur ces images ?",
+    "propositions": {
+     "A": "Enlargement of the heart",
+     "B": "Left pleural effusion",
+     "C": "Thickening of the interlobular septa in both lung bases (Kerley B lines)",
+     "D": "Bilateral pulmonary consolidation",
+     "E": "Enlargement of the aortic knob"
+    },
+    "reponses": [
+     "A",
+     "C"
+    ],
+    "explications": {
+     "A": "Vrai. Cardiomégalie.",
+     "B": "Faux. Pas d'épanchement pleural gauche.",
+     "C": "Vrai. Lignes de Kerley B : œdème interstitiel.",
+     "D": "Faux. Pas de condensation alvéolaire bilatérale.",
+     "E": "Faux. Le bouton aortique n'est pas élargi."
+    },
+    "explication": "Questions posées en anglais à l'examen (radiographies thoraciques et scanner).",
+    "image": "2022-sqi-q21.jpg"
+   },
+   {
+    "numero": 36,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "À propos de cette coupe de scanner thoracique :",
+    "propositions": {
+     "A": "Acquisition réalisée avec injection de produit de contraste",
+     "B": "Coupe passant par la carène",
+     "C": "Épanchement pleural droit",
+     "D": "Épanchement péricardique circonférentiel",
+     "E": "Embolie pulmonaire droite"
+    },
+    "reponses": [
+     "D"
+    ],
+    "explications": {
+     "A": "Faux. Les cavités cardiaques ne sont pas opacifiées : acquisition sans injection.",
+     "B": "Faux. La coupe passe par les cavités cardiaques, sous la carène.",
+     "C": "Faux.",
+     "D": "Vrai. Lame liquidienne tout autour du cœur.",
+     "E": "Faux. Impossible à affirmer sans injection."
+    },
+    "explication": null,
+    "image": "2022-sqi-q22.jpg"
+   }
+  ]
+ },
+ "2023": {
+  "dossiers": {
+   "2023-DP1": {
+    "titre": "Insuffisance cardiaque globale",
+    "enonce": "M. Mohab, âgé de 51 ans, consulte en raison d'un essoufflement progressif. Il se plaint de douleurs abdominales. Il a pris du poids, est très fatigué et ne peut plus faire ses activités de la vie courante. À l'examen clinique, la tension artérielle est à 90/60 mmHg, la fréquence cardiaque à 120 bpm. Vous retrouvez une auscultation pulmonaire avec des râles crépitants aux bases, mais le murmure vésiculaire à droite n'est pas perçu. Quand vous palpez l'hypochondre droit, vous déclenchez une douleur. Ses jambes sont gonflées. Les bruits du cœur sont réguliers, avec un souffle systolique et 3 bruits du cœur identifiés."
+   },
+   "2023-DP2": {
+    "titre": "Douleur thoracique au SAMU",
+    "enonce": "Externe au SAMU, vous vous rendez en intervention pour prendre en charge Mme Myst, 73 ans, pour une douleur thoracique aiguë. Lors de la prise en charge, la patiente est agitée, transpirante, sa tension artérielle est à 90/55 mmHg. Les bruits du cœur sont réguliers."
+   }
+  },
+  "qcm": [
+   {
+    "numero": 1,
+    "dossier": "2023-DP1",
+    "type": "multiple",
+    "enonce": "Parmi les signes décrits, lesquels sont des signes d'insuffisance cardiaque gauche ?",
+    "propositions": {
+     "A": "Galop à l'auscultation",
+     "B": "Reflux hépato-jugulaire",
+     "C": "Prise de poids",
+     "D": "Hépatalgie",
+     "E": "Hypotension artérielle"
+    },
+    "reponses": [
+     "A",
+     "E"
+    ],
+    "explications": {
+     "A": "Vrai. Le 3e bruit (galop protodiastolique) traduit la surcharge du ventricule gauche.",
+     "B": "Faux. Signe d'insuffisance cardiaque droite.",
+     "C": "Faux. Elle traduit la rétention hydrosodée globale, surtout la congestion droite.",
+     "D": "Faux. Foie cardiaque : signe d'insuffisance cardiaque droite.",
+     "E": "Vrai. Bas débit du ventricule gauche."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 2,
+    "dossier": "2023-DP1",
+    "type": "multiple",
+    "enonce": "Parmi les signes décrits, lesquels sont des signes d'insuffisance cardiaque droite ?",
+    "propositions": {
+     "A": "Tachycardie",
+     "B": "Reflux hépato-jugulaire",
+     "C": "Œdème des membres inférieurs",
+     "D": "Râles crépitants aux bases pulmonaires",
+     "E": "Galop à l'auscultation"
+    },
+    "reponses": [
+     "B",
+     "C"
+    ],
+    "explications": {
+     "A": "Faux. Non spécifique, compensatrice de toute insuffisance cardiaque.",
+     "B": "Vrai.",
+     "C": "Vrai. Congestion systémique.",
+     "D": "Faux. Signe d'insuffisance cardiaque gauche.",
+     "E": "Faux. Ici rattaché à l'insuffisance cardiaque gauche."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 3,
+    "dossier": "2023-DP1",
+    "type": "multiple",
+    "enonce": "Vous regardez sa radiographie pulmonaire. Quels signes sémiologiques radiologiques sont évocateurs d'insuffisance cardiaque droite ou gauche ?",
+    "propositions": {
+     "A": "Une redistribution vasculaire vers les sommets",
+     "B": "Un œdème interstitiel",
+     "C": "Des opacités alvéolaires confluentes avec aspect des plages pulmonaires en « aile de papillon »",
+     "D": "Un comblement des deux culs-de-sac pleuraux",
+     "E": "Une opacité isolée du lobe supérieur droit"
+    },
+    "reponses": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "explications": {
+     "A": "Vrai. Premier signe d'hypertension veineuse pulmonaire.",
+     "B": "Vrai. Lignes de Kerley, flou périhilaire.",
+     "C": "Vrai. Œdème alvéolaire.",
+     "D": "Vrai. Épanchements pleuraux (transsudats).",
+     "E": "Faux. Évoque une pneumopathie ou une tumeur."
+    },
+    "explication": null,
+    "image": "2023-dp1-q3.png"
+   },
+   {
+    "numero": 4,
+    "dossier": "2023-DP1",
+    "type": "unique",
+    "enonce": "Quelle est la définition de l'insuffisance cardiaque ?",
+    "propositions": {
+     "A": "Une dysfonction cardiaque associée à des signes congestifs",
+     "B": "Un syndrome complexe initié par une dysfonction cardiaque dont il résulte une inadéquation des conditions de charge du cœur, des phénomènes congestifs, des déficits énergétiques des tissus, et une mise en jeu excessive des mécanismes de régulation neuro-hormonaux de la volémie",
+     "C": "Un syndrome complexe caractérisé par la chute de la fraction d'éjection",
+     "D": "Un syndrome complexe caractérisé par une chute du débit cardiaque",
+     "E": "Un syndrome complexe caractérisé par l'association d'une chute de la fraction d'éjection et d'une élévation des concentrations de BNP ou NT-proBNP plasmatiques"
+    },
+    "reponses": [
+     "B"
+    ],
+    "explications": {
+     "A": "Faux. Définition incomplète.",
+     "B": "Vrai. C'est la définition du cours.",
+     "C": "Faux. L'insuffisance cardiaque peut être à FE préservée.",
+     "D": "Faux. Le débit peut être maintenu au repos.",
+     "E": "Faux. Même remarque : la FE peut être préservée."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 5,
+    "dossier": "2023-DP1",
+    "type": "multiple",
+    "enonce": "Lors de l'auscultation, vous notez un souffle. Quels éléments sont en faveur d'une insuffisance mitrale ?",
+    "propositions": {
+     "A": "Un souffle holodiastolique",
+     "B": "Un souffle maximal au foyer tricuspide",
+     "C": "La disparition du B2",
+     "D": "Un souffle de fréquence aiguë",
+     "E": "Une irradiation carotidienne"
+    },
+    "reponses": [
+     "D"
+    ],
+    "explications": {
+     "A": "Faux. Le souffle d'IM est holosystolique.",
+     "B": "Faux. Il est maximal à l'apex (foyer mitral).",
+     "C": "Faux. La disparition de B2 oriente vers un rétrécissement aortique serré.",
+     "D": "Vrai. Souffle en jet de vapeur, doux et aigu.",
+     "E": "Faux. Elle évoque un rétrécissement aortique ; l'IM irradie vers l'aisselle."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 6,
+    "dossier": "2023-DP1",
+    "type": "multiple",
+    "enonce": "Votre hypothèse est que le patient a présenté une cardiopathie dilatée responsable d'une insuffisance cardiaque globale. Parmi les modifications hémodynamiques suivantes, lesquelles sont compatibles ?",
+    "propositions": {
+     "A": "La diminution des résistances systémiques",
+     "B": "La diminution de l'inotropisme",
+     "C": "L'augmentation de la précharge",
+     "D": "La bradycardie",
+     "E": "L'augmentation supérieure à la normale du débit cardiaque"
+    },
+    "reponses": [
+     "B",
+     "C"
+    ],
+    "explications": {
+     "A": "Faux. La vasoconstriction neuro-hormonale les augmente.",
+     "B": "Vrai. C'est le mécanisme de la cardiopathie dilatée.",
+     "C": "Vrai. Rétention hydrosodée et dilatation.",
+     "D": "Faux. Tachycardie compensatrice (ici 120 bpm).",
+     "E": "Faux. Le débit est abaissé."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 7,
+    "dossier": "2023-DP2",
+    "type": "multiple",
+    "enonce": "Parmi les signes suivants, lesquels sont en faveur d'une douleur angineuse ?",
+    "propositions": {
+     "A": "La localisation rétrosternale",
+     "B": "L'intensité forte",
+     "C": "L'irradiation dorsale",
+     "D": "L'impossibilité d'inspirer profondément",
+     "E": "Une douleur à type de brûlure"
+    },
+    "reponses": [
+     "A",
+     "B"
+    ],
+    "explications": {
+     "A": "Vrai.",
+     "B": "Vrai selon le corrigé (douleur constrictive intense du SCA).",
+     "C": "Faux. Elle évoque plutôt une dissection aortique ; l'angor irradie vers les mâchoires et les bras.",
+     "D": "Faux. Douleur majorée par l'inspiration : péricardite ou origine pleurale.",
+     "E": "Faux selon le corrigé ; la douleur angineuse est typiquement constrictive (en étau)."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 8,
+    "dossier": "2023-DP2",
+    "type": "multiple",
+    "enonce": "Le médecin du SAMU s'active. Il vous tend l'électrocardiogramme et vous demande : « Qu'en penses-tu ? » Vous transpirez à votre tour.",
+    "propositions": {
+     "A": "Les ondes P sont bien visibles dans les dérivations frontales",
+     "B": "On observe une onde de Pardee",
+     "C": "L'axe est dévié à gauche",
+     "D": "L'ECG évoque un syndrome coronarien ST-",
+     "E": "La fréquence cardiaque est normale"
+    },
+    "reponses": [
+     "B"
+    ],
+    "explications": {
+     "A": "Faux selon le corrigé.",
+     "B": "Vrai. Sus-décalage du ST englobant l'onde T en D2, D3, aVF (territoire inférieur), avec miroir en D1-aVL.",
+     "C": "Faux.",
+     "D": "Faux. C'est un SCA avec sus-décalage du ST (ST+).",
+     "E": "Faux selon le corrigé."
+    },
+    "explication": null,
+    "image": "2023-dp2-q2.png"
+   },
+   {
+    "numero": 9,
+    "dossier": "2023-DP2",
+    "type": "multiple",
+    "enonce": "Parmi ses antécédents, quels sont les facteurs de risque cardiovasculaire de cette patiente ?",
+    "propositions": {
+     "A": "Abcès dentaires",
+     "B": "Diabète",
+     "C": "Rhumatisme articulaire",
+     "D": "Goutte",
+     "E": "Hypertension artérielle"
+    },
+    "reponses": [
+     "B",
+     "E"
+    ],
+    "explications": {
+     "A": "Faux. Porte d'entrée d'endocardite, pas un facteur de risque d'athérome.",
+     "B": "Vrai.",
+     "C": "Faux. Cause de valvulopathie, pas un facteur de risque d'athérome.",
+     "D": "Faux. Ce n'est pas un facteur de risque cardiovasculaire classique.",
+     "E": "Vrai."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 10,
+    "dossier": "2023-DP2",
+    "type": "multiple",
+    "enonce": "Vous avez la chance d'assister à la coronarographie, mais n'osez pas dire un mot. Comment interpréter cette image radiologique vue de face ?",
+    "propositions": {
+     "A": "On voit l'artère circonflexe",
+     "B": "On observe une sténose très serrée",
+     "C": "On observe une artère marginale droite",
+     "D": "Il existe une thrombose complète de l'artère coronaire gauche",
+     "E": "L'examen a été réalisé en montant un guide par une veine fémorale"
+    },
+    "reponses": [
+     "B",
+     "C"
+    ],
+    "explications": {
+     "A": "Faux. L'injection opacifie l'artère coronaire droite (territoire inférieur, cohérent avec l'ECG).",
+     "B": "Vrai.",
+     "C": "Vrai. Branche de la coronaire droite.",
+     "D": "Faux. C'est la coronaire droite qui est opacifiée, et elle reste perméable.",
+     "E": "Faux. La coronarographie se fait par voie ARTÉRIELLE (radiale ou fémorale)."
+    },
+    "explication": null,
+    "image": "2023-dp2-q4.png"
+   },
+   {
+    "numero": 11,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Concernant les marqueurs de nécrose myocardique :",
+    "propositions": {
+     "A": "La troponine cardiaque est un marqueur de nécrose myocardique avec une forte valeur prédictive négative",
+     "B": "Un bon marqueur de nécrose myocardique doit avant tout être spécifique",
+     "C": "À l'admission d'un patient dont la troponine cardiaque est inférieure au seuil, vous pouvez exclure l'infarctus du myocarde",
+     "D": "Le suivi en cinétique de la troponine cardiaque améliore sa spécificité pour un évènement de nécrose myocardique",
+     "E": "L'élévation des troponines cardiaques est prédictive de mortalité après un syndrome coronarien aigu"
+    },
+    "reponses": [
+     "A",
+     "E"
+    ],
+    "explications": {
+     "A": "Vrai.",
+     "B": "Faux selon le corrigé : il doit avant tout être sensible (ne pas rater un infarctus).",
+     "C": "Faux. Il faut une cinétique (2e dosage), sauf douleur très ancienne.",
+     "D": "Faux selon le corrigé. Point discuté : la cinétique permet de distinguer une élévation aiguë d'une élévation chronique.",
+     "E": "Vrai. Marqueur pronostique."
+    },
+    "explication": "Point discuté : la proposition D est comptée fausse, alors que la cinétique de troponine aide à affirmer le caractère aigu de la nécrose.",
+    "image": null
+   },
+   {
+    "numero": 12,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Concernant les marqueurs de dysfonction cardiaque :",
+    "propositions": {
+     "A": "Un bon marqueur de dysfonction cardiaque doit être très précoce (sensible)",
+     "B": "Les peptides natriurétiques agissent directement sur le cœur",
+     "C": "Dans le nom « NT-proBNP », le terme « NT » signifie « non terminé »",
+     "D": "Les seuils d'exclusion et d'inclusion du marqueur NT-proBNP dépendent essentiellement du poids du patient",
+     "E": "Le marqueur BNP est moins stable dans le sang que le NT-proBNP"
+    },
+    "reponses": [
+     "E"
+    ],
+    "explications": {
+     "A": "Faux selon le corrigé.",
+     "B": "Faux. Ils agissent surtout sur le rein, les vaisseaux et la surrénale.",
+     "C": "Faux. NT = N-terminal.",
+     "D": "Faux. Ils dépendent surtout de l'âge.",
+     "E": "Vrai. Demi-vie courte du BNP (environ 20 min) contre 1 à 2 h pour le NT-proBNP."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 13,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Quel(s) est (sont) le(s) site(s) de pouls utilisé(s) pour l'auscultation vasculaire au stéthoscope ?",
+    "propositions": {
+     "A": "Le pouls radial",
+     "B": "Le pouls de la veine cave inférieure",
+     "C": "Le pouls fémoral",
+     "D": "Le pouls tibial postérieur",
+     "E": "Le pouls jugulaire"
+    },
+    "reponses": [
+     "C"
+    ],
+    "explications": {
+     "A": "Faux. Il se palpe, il ne s'ausculte pas en routine.",
+     "B": "Faux. Ce n'est pas un site d'auscultation.",
+     "C": "Vrai. Recherche d'un souffle fémoral (sténose iliaque ou fémorale).",
+     "D": "Faux. Il se palpe.",
+     "E": "Faux. Il s'inspecte (turgescence jugulaire)."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 14,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Concernant ce tracé ECG :",
+    "propositions": {
+     "A": "Bloc sino-atrial",
+     "B": "Bloc atrio-ventriculaire du 1er degré",
+     "C": "Bloc atrio-ventriculaire du 2e degré de type Luciani-Wenckebach",
+     "D": "Bloc atrio-ventriculaire du 2e degré de type Mobitz II",
+     "E": "Bloc atrio-ventriculaire du 3e degré"
+    },
+    "reponses": [
+     "C"
+    ],
+    "explications": {
+     "A": "Faux.",
+     "B": "Faux. Il ne donne pas d'onde P bloquée.",
+     "C": "Vrai. Allongement progressif du PR jusqu'à une onde P bloquée.",
+     "D": "Faux. Dans le Mobitz II, le PR est fixe avant l'onde P bloquée.",
+     "E": "Faux. Il donne une dissociation complète entre ondes P et QRS."
+    },
+    "explication": null,
+    "image": "2023-sqi-q4.png"
+   },
+   {
+    "numero": 15,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Concernant cet ECG :",
+    "propositions": {
+     "A": "Le rythme est sinusal",
+     "B": "L'axe de QRS dans le plan frontal est normal",
+     "C": "Il existe un bloc de branche gauche complet",
+     "D": "Il existe un bloc de branche droit complet",
+     "E": "Toutes les autres propositions sont fausses"
+    },
+    "reponses": [
+     "A",
+     "D"
+    ],
+    "explications": {
+     "A": "Vrai. Chaque QRS est précédé d'une onde P.",
+     "B": "Faux selon le corrigé.",
+     "C": "Faux.",
+     "D": "Vrai. QRS larges avec aspect RSR' en V1.",
+     "E": "Faux. A et D sont exactes."
+    },
+    "explication": null,
+    "image": "2023-sqi-q5.png"
+   },
+   {
+    "numero": 16,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Anatomie pathologique :",
+    "propositions": {
+     "A": "Une ischémie est une diminution ou abolition de l'apport sanguin artériel dans un tissu",
+     "B": "Une ischémie est toujours complète, prolongée et irréversible",
+     "C": "Un infarctus blanc se produit dans le rein et le cerveau",
+     "D": "Un infarctus rouge se produit dans le cœur et la rate",
+     "E": "Un infarcissement se produit dans les poumons et l'intestin grêle"
+    },
+    "reponses": [
+     "A",
+     "C"
+    ],
+    "explications": {
+     "A": "Vrai. C'est la définition.",
+     "B": "Faux. Elle peut être partielle, brève et réversible.",
+     "C": "Vrai. Organes à circulation terminale (comme le cœur et la rate).",
+     "D": "Faux. L'infarctus rouge (hémorragique) touche le poumon et l'intestin (double circulation).",
+     "E": "Faux selon le corrigé."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 17,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "La caractérisation clinique de l'artériopathie des membres inférieurs repose sur :",
+    "propositions": {
+     "A": "La classification de Wells",
+     "B": "La classification CEAP",
+     "C": "La classification de Leriche et Fontaine",
+     "D": "Le score sPESI",
+     "E": "L'écho-doppler artériel"
+    },
+    "reponses": [
+     "C"
+    ],
+    "explications": {
+     "A": "Faux. Score de probabilité de thrombose veineuse ou d'embolie pulmonaire.",
+     "B": "Faux. Classification de la maladie veineuse chronique.",
+     "C": "Vrai. Stades I à IV de l'AOMI.",
+     "D": "Faux. Score pronostique de l'embolie pulmonaire.",
+     "E": "Faux. C'est un examen paraclinique, pas une caractérisation clinique."
+    },
+    "explication": null,
+    "image": null
+   },
+   {
+    "numero": 18,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "À propos de cette coupe histologique de vaisseau :",
+    "propositions": {
+     "A": "La média contient des noyaux de cellules musculaires lisses",
+     "B": "La média contient de nombreuses lames élastiques",
+     "C": "L'adventice n'est pas visible",
+     "D": "Ce type de vaisseau est localisé près du cœur",
+     "E": "Toutes les autres propositions sont fausses"
+    },
+    "reponses": [
+     "A",
+     "B",
+     "D"
+    ],
+    "explications": {
+     "A": "Vrai.",
+     "B": "Vrai. Artère élastique.",
+     "C": "Faux. Elle est visible en périphérie.",
+     "D": "Vrai. Les artères élastiques (aorte, gros troncs) sont proches du cœur.",
+     "E": "Faux. A, B et D sont exactes."
+    },
+    "explication": null,
+    "image": "2023-sqi-q8.png"
+   },
+   {
+    "numero": 19,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "À propos de cette image d'échocardiographie :",
+    "propositions": {
+     "A": "Il s'agit d'une échocardiographie en mode TM (temps-mouvement)",
+     "B": "« A » correspond au septum interventriculaire",
+     "C": "« B » correspond à la cavité atriale gauche",
+     "D": "« D » correspond au péricarde",
+     "E": "Les intervalles « E » indiquent la diastole ventriculaire"
+    },
+    "reponses": [
+     "A",
+     "B",
+     "D"
+    ],
+    "explications": {
+     "A": "Vrai.",
+     "B": "Vrai.",
+     "C": "Faux. B correspond à la cavité ventriculaire gauche.",
+     "D": "Vrai. Écho postérieur brillant.",
+     "E": "Faux. Ils correspondent à la systole (rapprochement des parois)."
+    },
+    "explication": null,
+    "image": "2023-sqi-q9.png"
+   },
+   {
+    "numero": 20,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "À propos de ces coupes de scanner thoracique :",
+    "propositions": {
+     "A": "Il s'agit d'un scanner sans injection",
+     "B": "Épanchement pleural gauche",
+     "C": "Épanchement péricardique liquidien",
+     "D": "Pneumothorax gauche",
+     "E": "Thrombose de l'artère coronaire gauche"
+    },
+    "reponses": [
+     "A",
+     "B",
+     "C"
+    ],
+    "explications": {
+     "A": "Vrai. Cavités cardiaques non opacifiées.",
+     "B": "Vrai.",
+     "C": "Vrai.",
+     "D": "Faux.",
+     "E": "Faux. Non évaluable sans injection."
+    },
+    "explication": null,
+    "image": "2023-sqi-q10.jpg"
+   },
+   {
+    "numero": 21,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "À propos de ces images :",
+    "propositions": {
+     "A": "La technique est une angio-IRM injectée",
+     "B": "Présence d'un hémopéricarde",
+     "C": "Dissection de type B",
+     "D": "Embolie pulmonaire droite",
+     "E": "Dissection de type A"
+    },
+    "reponses": [
+     "B",
+     "E"
+    ],
+    "explications": {
+     "A": "Faux. C'est un angioscanner.",
+     "B": "Vrai.",
+     "C": "Faux. L'aorte ascendante est atteinte.",
+     "D": "Faux.",
+     "E": "Vrai. Atteinte de l'aorte ascendante : urgence chirurgicale."
+    },
+    "explication": null,
+    "image": "2023-sqi-q11.png"
+   },
+   {
+    "numero": 22,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Cette coupe histologique montre :",
+    "propositions": {
+     "A": "Une embolie vasculaire",
+     "B": "Une artérite à cellules géantes",
+     "C": "Une thrombose veineuse",
+     "D": "Une plaque athéromateuse",
+     "E": "Un infarctus artériel"
+    },
+    "reponses": [
+     "B"
+    ],
+    "explications": {
+     "A": "Faux.",
+     "B": "Vrai. Infiltrat inflammatoire de la paroi artérielle avec cellules géantes.",
+     "C": "Faux.",
+     "D": "Faux.",
+     "E": "Faux."
+    },
+    "explication": null,
+    "image": "2023-sqi-q12.png"
+   },
+   {
+    "numero": 23,
+    "dossier": null,
+    "type": "multiple",
+    "enonce": "Le cathétérisme cardiaque droit permet :",
+    "propositions": {
+     "A": "De calculer le débit cardiaque",
+     "B": "De mesurer un gradient de pression de rétrécissement aortique",
+     "C": "De montrer des sténoses coronariennes",
+     "D": "De mettre en évidence une hypertension artérielle pulmonaire",
+     "E": "D'estimer la pression capillaire pulmonaire"
+    },
+    "reponses": [
+     "A",
+     "D",
+     "E"
+    ],
+    "explications": {
+     "A": "Vrai. Par thermodilution.",
+     "B": "Faux. Il faut un cathétérisme gauche.",
+     "C": "Faux. C'est la coronarographie (cathétérisme artériel).",
+     "D": "Vrai. C'est l'examen de référence.",
+     "E": "Vrai. Pression capillaire bloquée."
+    },
+    "explication": null,
+    "image": null
+   }
+  ]
+ }
+}

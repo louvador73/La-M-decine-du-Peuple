@@ -1,0 +1,43 @@
+# DP2 — Bactériologie : angine de l'enfant
+@ Un enfant de 5 ans se plaint d'un mal de gorge augmenté à la déglutition. Il présente 38,7 °C de fièvre. Ses parents l'amènent à votre consultation de pédiatrie. Vous remarquez à l'examen clinique des adénopathies cervicales douloureuses. Vous suspectez une angine à streptocoque A.
+Q Quelles sont les caractéristiques bactériologiques de Streptococcus pyogenes ?
+- Il s'agit d'un cocci à Gram positif en amas
++ Il est catalase négative
+- Il est coagulase positive
++ Il est bêta-hémolytique sur gélose au sang
+- Il est sensible à l'optochine
+! Streptococcus pyogenes : cocci à Gram positif en chaînettes, catalase négative, bêta-hémolytique sur gélose au sang. Les amas et la coagulase évoquent le staphylocoque doré ; l'optochine sert à identifier le pneumocoque.
+R Quel est l'examen biologique à réaliser ?
+= TDR ; Test de diagnostic rapide ; Streptatest ; TDR angine ; Test rapide
+! Le test de diagnostic rapide (Streptatest) se fait au cabinet sur un prélèvement de gorge.
+Q À propos du TDR, quelles sont les propositions vraies ?
++ Il s'agit d'un test immunochromatographique
+- Il est réalisé à partir d'un prélèvement sanguin
++ Il met en évidence le polyoside C (antigène de paroi) du streptocoque A
++ Le résultat est obtenu en 5 min
+- Il permet de dépister les patients porteurs de streptocoque A au niveau pharyngé
+! Le TDR est un test immunochromatographique qui détecte un antigène du streptocoque A sur un écouvillonnage pharyngé. Il ne sert pas au dépistage des porteurs asymptomatiques.
+R Le test de l'enfant est positif. Quel antibiotique allez-vous prescrire ?
+= Amoxicilline ; Pénicilline A ; Amoxicilline orale
+Q À propos de l'amoxicilline :
+- Il s'agit d'une pénicilline M
++ Il s'agit d'un antibiotique bactéricide temps-dépendant
++ C'est un antibiotique qui inhibe la synthèse du peptidoglycane
++ La prescription d'amoxicilline réduit le risque de dissémination dans l'entourage
++ La prescription d'amoxicilline prévient les complications de type syndrome post-streptococcique
+! L'amoxicilline est une pénicilline A (aminopénicilline). Les pénicillines M (oxacilline, cloxacilline) sont les anti-staphylococciques.
+Q Quelles peuvent être les autres manifestations cliniques d'une infection à Streptococcus pyogenes ?
++ Scarlatine
++ Impétigo
++ Érysipèle
++ Dermohypodermites et fasciites nécrosantes
++ Choc toxique
+R Pourriez-vous citer un autre streptocoque bêta-hémolytique ?
+= Streptococcus agalactiae ; Streptocoque B ; Streptocoque du groupe B ; S. agalactiae
+Q En cas de diagnostic par culture, quelle(s) technique(s) permettent communément d'identifier Streptococcus pyogenes ?
+- La PCR
++ La spectrométrie de masse
+- La catalase
++ Les galeries biochimiques d'identification
+- Le Western Blot
+! L'identification se fait aujourd'hui par spectrométrie de masse (MALDI-TOF) ; avant, par tests biochimiques (galeries). La catalase oriente (streptocoque vs staphylocoque) mais n'identifie pas l'espèce.

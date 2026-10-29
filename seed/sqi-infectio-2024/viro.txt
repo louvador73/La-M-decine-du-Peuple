@@ -1,0 +1,57 @@
+# VIRO — Virologie (questions isolées)
+Q À propos de l'épidémiologie du VIH en France :
++ Environ 150 000 personnes vivent avec le VIH en France (chiffre 2018)
+- La majorité des personnes vivant avec le VIH (PVVIH) se sont contaminées par voie homosexuelle
+- 10 % des personnes sont diagnostiquées à un stade avancé de la maladie (SIDA ou taux de LT CD4 < 200/mm³)
++ Un seul rapport non protégé peut suffire à transmettre l'infection
+- Toutes les réponses ci-dessus sont fausses
+! La voie de contamination la plus fréquente est hétérosexuelle.
+Q La transmission verticale du VIH de la mère à l'enfant (transmission materno-fœtale) :
+- Survient le plus souvent au premier trimestre de la grossesse
++ Un traitement prophylactique systématique du nouveau-né par antirétroviraux est prescrit après la naissance
++ L'allaitement maternel, proscrit jusqu'en 2024, est possible actuellement sous surveillance stricte et traitement de la mère et du nouveau-né
++ Tous les enfants nés de mères séropositives pour le VIH auront une sérologie VIH positive à la naissance
+- Toutes les réponses ci-dessus sont fausses
+! La transmission a lieu surtout en fin de grossesse et à l'accouchement. Le nouveau-né a une sérologie positive car il porte les anticorps maternels (IgG transmises par le placenta) : le diagnostic chez lui repose sur la PCR.
+Q Concernant les infections virales respiratoires :
++ Chaque année, 3 virus grippaux différents co-circulent et sont responsables des grippes dites saisonnières
+- Le diagnostic virologique des infections virales respiratoires repose sur la sérologie
++ Les premiers coronavirus humains découverts étaient responsables d'infections respiratoires hautes
++ Le MERS-coronavirus est capable d'entraîner des infections respiratoires basses graves
+- Toutes les réponses ci-dessus sont fausses
+! Les 3 virus grippaux saisonniers : A(H1N1), A(H3N2) et B. Le diagnostic repose sur la détection d'antigènes ou la PCR sur sécrétions respiratoires, pas sur la sérologie. MERS = Middle East respiratory syndrome coronavirus (10 à 30 % de mortalité) ; SARS-CoV en 2003, MERS-CoV en 2012, SARS-CoV-2 en 2019-2020.
+Q À propos des virus grippaux :
++ Ce sont des réassortiments génétiques entre virus qui sont responsables de grippes pandémiques
++ Les virus grippaux se transmettent principalement par des gouttelettes respiratoires
++ Un traitement antiviral contre la grippe agit en inhibant la neuraminidase du virus
+- Les vaccins antigrippaux utilisés en France sont des vaccins vivants atténués
+- Toutes les réponses ci-dessus sont fausses
+! Les vaccins antigrippaux utilisés en France sont des vaccins inactivés. Les inhibiteurs de la neuraminidase (oseltamivir) empêchent la libération des virions hors de la cellule infectée.
+Q À propos de la glycoprotéine d'enveloppe spike du SARS-CoV-2 :
++ C'est elle qui permet l'entrée du virus dans les cellules épithéliales
++ Les variations dans cette protéine peuvent augmenter la transmissibilité du virus
++ Les variations dans cette protéine peuvent rendre inefficaces les vaccins ou les anticorps neutralisants
+- C'est la principale cible des antiviraux actuels contre le SARS-CoV-2
+- Toutes les réponses ci-dessus sont fausses
+! La spike se fixe au récepteur ACE2. Les antiviraux actuels ciblent la protéase virale ou l'ARN polymérase, pas la spike (cible des vaccins et des anticorps).
+Q À propos des infections virales respiratoires à VRS (virus respiratoire syncytial) :
++ Le VRS est le principal virus responsable de bronchiolite chez le nourrisson
+- Le VRS ne donne pas d'infections graves chez l'adulte
++ Il existe des anticorps neutralisants monoclonaux qui peuvent prévenir la bronchiolite chez le nourrisson
+- Il n'existe pas de vaccin contre les infections à VRS
+- Toutes les réponses ci-dessus sont fausses
+! Il existe des vaccins contre le VRS (proposés notamment aux femmes enceintes et aux personnes âgées). Point discuté : sur la diapositive de correction, la proposition D n'était pas barrée, mais le débrief étudiant rappelle que le vaccin VRS est proposé aux femmes enceintes.
+Q Concernant les hépatites virales chroniques :
++ Elles sont le plus souvent asymptomatiques ou pauci-symptomatiques
+- L'hépatite B chez un nouveau-né d'une mère porteuse chronique du VHB devient chronique dans 10 % des cas
++ Sans traitement, une infection par le VHC chez un adulte devient chronique dans plus de 60 % des cas
++ Une hépatite E aiguë peut devenir chronique uniquement chez les patients immunodéprimés
+- Toutes les réponses ci-dessus sont fausses
+! Chez le nouveau-né, l'hépatite B passe à la chronicité dans environ 90 % des cas (contre moins de 10 % chez l'adulte).
+Q Quelle(s) est (sont) la (les) réponse(s) exacte(s) ?
++ Les infections sont responsables de 25 % de la mortalité mondiale
++ Le Mpox (agent de la variole simienne) peut se transmettre par voie sexuelle
++ Les arboviroses peuvent donner des syndromes neurologiques ou hémorragiques
+- Un virus enveloppé est plus résistant qu'un virus nu
+- Toutes les réponses ci-dessus sont fausses
+! C'est l'inverse : l'enveloppe lipidique est fragile (détergents, solvants, dessiccation), un virus nu est plus résistant dans l'environnement.

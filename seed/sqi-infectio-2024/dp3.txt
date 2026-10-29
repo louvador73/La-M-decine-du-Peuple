@@ -1,0 +1,42 @@
+# DP3 — Bactériologie : toux quinteuse
+@ Vous recevez en consultation une jeune femme de 27 ans qui vous dit tousser depuis 15 jours avec des accès de quintes mais sans fièvre. Elle ne porte pas de masque et n'a pas pris de précautions particulières. Elle est mariée et a un enfant de 2 ans qui présente lui aussi des accès de toux avec apparition de quintes depuis 2 jours. Vous suspectez un diagnostic de coqueluche.
+R Quelle est l'espèce bactérienne responsable de la coqueluche ?
+= Bordetella pertussis ; B. pertussis ; Bordetella
+! Réponse complète : Bordetella pertussis (« B. pertussis » valait la moitié des points le jour de l'examen).
+Q Quelles sont les propositions vraies concernant Bordetella pertussis ?
+- Il s'agit d'une bactérie intracellulaire stricte
+- Il s'agit d'un cocco-bacille à Gram positif
++ Il s'agit d'un cocco-bacille à Gram négatif
+- Il s'agit d'une bactérie non colorable par la coloration de Gram
+- Il s'agit d'une bactérie acido-alcoolo-résistante
+! Intracellulaire stricte signifie qu'on ne peut pas la cultiver sur milieux usuels (cultures cellulaires nécessaires), ce n'est pas le cas de B. pertussis, petit cocco-bacille à Gram négatif.
+Q Quelles sont les propositions vraies concernant la coqueluche ?
++ Il s'agit d'une pathologie très contagieuse
++ La transmission a lieu lors des accès de toux
++ La contamination est fréquemment intrafamiliale ou en collectivité
+- À la radiographie, on observe une pneumonie franche lobaire aiguë
+- Elle est associée à une mortalité importante chez les femmes enceintes
+! La mortalité est importante chez les nourrissons, pas chez la femme enceinte.
+R Quelle est la principale technique utilisée pour le diagnostic de la coqueluche au laboratoire ?
+= PCR ; Polymerase chain reaction ; PCR en temps réel
+! La sérologie n'est pas assez rapide (ni contributive) : le diagnostic repose sur la PCR sur prélèvement nasopharyngé.
+Q Quels sont les facteurs de virulence de la bactérie ?
++ La production de toxines
+- La présence d'une capsule
+- La production de bêta-lactamases
++ La présence d'adhésines
+- La présence d'un peptidoglycane épais
+! Les symptômes de la coqueluche sont liés aux toxines (toxine pertussique notamment), d'où l'absence de fièvre ; les adhésines permettent la fixation à l'épithélium respiratoire. Un peptidoglycane épais caractérise les bactéries à Gram positif.
+Q Quelles sont les propositions vraies concernant la coqueluche ?
+- La durée d'incubation de la maladie est de 2 à 3 jours
++ La phase catarrhale est très contagieuse
+- La phase des quintes est très contagieuse
++ Le traitement antibiotique permet de réduire la transmission
+- Il n'existe pas de vaccin contre la coqueluche
+! L'incubation est plus longue (7 à 10 jours en moyenne). La contagiosité est maximale pendant la phase catarrhale et diminue pendant la phase des quintes.
+Q* Vous décidez de mettre en place un traitement par azithromycine 500 mg par jour pendant 3 jours. À quelle famille d'antibiotiques appartient l'azithromycine ?
+- Aminosides
+- Tétracyclines
+- Fluoroquinolones
++ Macrolides
+- Glycopeptides

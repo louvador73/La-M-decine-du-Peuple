@@ -1,0 +1,104 @@
+# DP1 — Parasitologie : adolescent migrant prurigineux
+@ Vous recevez dans votre cabinet de médecine générale un jeune garçon âgé d'environ 14 ans. Il est accompagné d'un adulte membre d'une association d'aide aux migrants. En discutant avec l'accompagnant, vous apprenez qu'il a été pris en charge par cette association depuis 15 jours et qu'il vient d'Angola. Il a traversé l'Afrique sur plusieurs mois et il est arrivé en France en passant par l'Italie. Il a séjourné à plusieurs reprises dans des camps de migrants. Cet adolescent parle un peu l'anglais et vous arrivez à savoir qu'il présente un prurit depuis quelques semaines et des brûlures mictionnelles intermittentes depuis plusieurs années.
+Q Devant ce prurit, quelle parasitose devez-vous absolument évoquer chez ce patient ?
+- Leishmaniose cutanée
++ Gale
+- Dermatite cercarienne
+- Candidose
+- Dermatophytose
+! Précarité, prurit, promiscuité et lésions cutanées : il faut évoquer la gale.
+Q Vous évoquez une gale. Quelles sont les localisations préférentielles de la gale commune ?
++ Les poignets
+- L'anus
++ Les espaces interdigitaux
++ Le pénis
+- Les ongles
+! Les sillons siègent là où la peau est très fine : poignets, espaces interdigitaux, organes génitaux.
+Q Quels sont les éléments en faveur d'une gale ?
++ Le prurit nocturne
++ La présence de plusieurs cas simultanément au sein de la collectivité qui héberge cet adolescent
+- L'association d'un prurit cutané à un prurit des muqueuses
+- Des lésions de grattage localisées exclusivement au cuir chevelu
++ La présence de sillons scabieux au niveau des poignets
+! Le sillon scabieux est une lésion très caractéristique de la gale.
+Q Au cours de la consultation, vous réalisez une bandelette urinaire et retrouvez la présence d'une hématurie microscopique. Parmi les parasitoses et mycoses suivantes, laquelle évoquez-vous chez ce patient ?
+- Une ascaridiose
+- Une leishmaniose viscérale
+- Une candidose
++ Une bilharziose
+- Une trichomonose
+! BU devant les signes urinaires : l'hématurie associée oriente vers une bilharziose urinaire. La trichomonose est souvent asymptomatique chez l'homme et ne donne pas d'hématurie (plutôt une dysurie).
+Q Vous évoquez une bilharziose. Parmi les propositions suivantes concernant la bilharziose, laquelle (lesquelles) est (sont) exacte(s) ?
++ L'éosinophilie est un signe biologique évocateur à la phase d'invasion
++ Le granulome bilharzien est directement impliqué dans la physiopathologie
++ En l'absence de traitement, ce jeune patient pourrait présenter des complications rénales
++ La contamination est secondaire à la pénétration transcutanée des furcocercaires
+- La contamination se fait par l'ingestion des furcocercaires
+! Les œufs s'accumulent dans la paroi des vaisseaux et des organes : granulomes puis fibrose, d'où les complications. La contamination se fait lors d'une baignade en eau douce stagnante, par pénétration transcutanée des furcocercaires.
+Q Sur le bilan biologique prescrit en première intention, vous mettez en évidence une éosinophilie à 1,2 G/L. Le patient se plaint de troubles digestifs mineurs à type de ballonnements. Dans le contexte et devant les facteurs d'exposition multiples de ce patient, vous souhaitez éliminer une parasitose digestive. Concernant les nématodes potentiellement responsables de ces parasitoses digestives, quelles sont les affirmations exactes ?
++ Ils sont pour la majorité transmis par le péril fécal
++ Ils peuvent infecter leur hôte par voie transcutanée
+- Ils peuvent infecter leur hôte par transmission aérienne
+- Pour la plupart, ils infectent leur hôte par contact direct avec un autre hôte infecté (transmission interhumaine directe)
++ Sur le plan biologique, une anémie peut être associée selon la parasitose en cause
+! Les nématodes digestifs se transmettent par voie fécale (péril fécal) ou transcutanée (ankylostomes, anguillule).
+Q Vous prescrivez une recherche de parasites digestifs. Sur cette prescription, vous précisez :
+- Coproculture
++ Examen parasitologique des selles
+- À renouveler six fois
++ Associer une technique de Baermann pour recherche d'anguillulose
+- Recherche de parasitoses à l'écouvillonnage oropharyngé
+! La coproculture recherche des bactéries, pas des parasites. L'examen parasitologique des selles est à renouveler 3 fois sur une dizaine de jours.
+Q La recherche sur la première selle est négative mais la deuxième selle retrouve des œufs d'Ascaris lumbricoides, témoignant d'une ascaridiose digestive. Concernant cet Ascaris :
+- Il est souvent responsable de larva migrans cutanée
++ En phase d'invasion, il peut être responsable de syndrome de Löffler
+- Il engendre fréquemment des anémies car l'ascaris est hématophage
++ Chez les enfants, il peut être responsable de syndrome occlusif en cas d'infestation massive
++ Il s'agit d'un ver très dynamique qui peut remonter le tractus digestif et être expulsé dans un effort de vomissement
+! Le syndrome de Löffler traduit le passage pulmonaire des larves, ce qui est le cas de l'ascaris. L'ascaris donne des syndromes occlusifs, pas des anémies.
+Q L'analyse de la troisième selle d'aspect normal retrouve à nouveau la présence d'œufs d'Ascaris mais également la présence de kystes de l'amibe digestive Entamoeba histolytica. Que pensez-vous de ce résultat ?
++ Le kyste est la forme de résistance de ce protozoaire
++ Il s'agit probablement d'un portage asymptomatique car il n'y a pas de forme végétative hématophage et la selle est normale
++ Il faut rechercher à l'interrogatoire un épisode antérieur de diarrhée glairo-sanglante
+- Le patient est très probablement porteur d'un abcès tissulaire amibien
++ La sérologie amibe permettrait de rechercher une amoebose tissulaire
+! La forme végétative ne survit pas dans l'environnement, contrairement au kyste. Le portage de kystes n'implique pas d'abcès amibien ; la sérologie amibienne est l'examen de l'amoebose tissulaire (abcès).
+Q Finalement, le patient se voit prescrire un traitement antiparasitaire adapté ainsi qu'un traitement anti-amibien pour supprimer son portage de kystes d'amibes. De façon générale, afin de limiter l'infestation parasitaire (helminthoses et protozooses) en zone d'endémie :
++ Le port de chaussures est conseillé
+- Un examen parasitologique des selles est réalisé tous les 3 mois
++ Des programmes de déparasitage systématique des populations à risque sont mis en place dans les zones d'endémie
++ Des installations sanitaires sont nécessaires
+- De l'eau minérale en bouteille doit être distribuée très largement
+Q* Compte tenu de l'éosinophilie détectée, quelle parasitose devez-vous également rechercher parmi les suivantes ?
++ La toxocarose
+- La toxoplasmose
+- Le paludisme
+- La leishmaniose cutanée
+- La pédiculose
+! Toxoplasmose, paludisme et leishmaniose sont des protozooses : elles ne donnent pas d'éosinophilie. Parmi ces propositions, seule la toxocarose (helminthose) en donne une.
+Q* Quel examen prescrivez-vous pour faire le diagnostic d'une éventuelle toxocarose chez ce jeune patient ?
+- Un examen microscopique d'un grattage cornéen
++ Une sérologie spécifique
+- Un examen parasitologique des selles
+- Une PCR sur prélèvement cutané
+- Un ionogramme
+Q Vous revoyez ce jeune patient quelques jours plus tard. Il présente un accès fébrile modéré depuis 24 h. Vous évoquez un paludisme. Parmi les examens biologiques suivants, quels sont ceux que vous pouvez demander en urgence pour confirmer ce diagnostic ?
+- Une sérologie
+- Une coproculture
++ Un frottis mince
++ Une PCR spécifique
++ Une recherche d'antigènes circulants
+! Paludisme : jamais de sérologie pour le diagnostic. Goutte épaisse, frottis mince, PCR, et recherche d'antigènes circulants en complément des examens directs.
+Q Le biologiste de garde vous répond après lecture du frottis mince : présence de Plasmodium falciparum, parasitémie 0,05 %. Quelles sont les affirmations exactes ?
+- La contamination est liée à la piqûre de moustiques du genre Aedes
++ Le risque clinique majeur chez ce patient est le neuropaludisme
++ P. falciparum est l'espèce de Plasmodium à l'origine des formes cliniques les plus graves
+- D'après la parasitémie, il s'agit d'un paludisme grave
+! La transmission se fait par la piqûre d'un moustique anophèle. Une parasitémie ≥ 4 % est un critère de gravité ; mais tout paludisme à P. falciparum se prend en charge quelle que soit la parasitémie.
+Q Parmi ces pathologies parasitaires, en dehors du paludisme, laquelle ou lesquelles pouvez-vous évoquer devant ce tableau fébrile chez ce jeune migrant ?
+- Une ascaridiose à la phase d'état
++ Une leishmaniose viscérale
+- Une oxyurose
+- Une toxoplasmose congénitale
+- Une pédiculose
+! Fièvre au retour de zone d'endémie : la leishmaniose viscérale fait partie des diagnostics à évoquer.
