@@ -1881,7 +1881,6 @@
     "image": null
    },
    {
-    "numero": 7,
     "dossier": "2023-DP2",
     "type": "multiple",
     "enonce": "Parmi les signes suivants, lesquels sont en faveur d'une douleur angineuse ?",
@@ -1904,10 +1903,10 @@
      "E": "Faux selon le corrigé ; la douleur angineuse est typiquement constrictive (en étau)."
     },
     "explication": null,
-    "image": null
+    "image": null,
+    "numero": 7
    },
    {
-    "numero": 8,
     "dossier": "2023-DP2",
     "type": "multiple",
     "enonce": "Le médecin du SAMU s'active. Il vous tend l'électrocardiogramme et vous demande : « Qu'en penses-tu ? » Vous transpirez à votre tour.",
@@ -1929,10 +1928,62 @@
      "E": "Faux selon le corrigé."
     },
     "explication": null,
-    "image": "2023-dp2-q2.png"
+    "image": "2023-dp2-ecg-uness.jpg",
+    "numero": 8
    },
    {
-    "numero": 9,
+    "dossier": "2023-DP2",
+    "type": "multiple",
+    "enonce": "Le médecin demande l'administration immédiate d'atropine, de morphine, la mise sous oxygène, la prise d'aspirine et de prasugrel et l'injection d'énoxaparine. Que connaissez-vous de ces traitements ?",
+    "propositions": {
+     "A": "L'aspirine est administrée comme antalgique",
+     "B": "Le prasugrel est un antagoniste des récepteurs plaquettaires P2Y12",
+     "C": "L'énoxaparine est une héparine de synthèse",
+     "D": "L'association de tous ces traitements expose à un risque thrombotique",
+     "E": "L'atropine est un antiagrégant plaquettaire"
+    },
+    "reponses": [
+     "B"
+    ],
+    "explications": {
+     "A": "Faux. Elle est donnée comme antiagrégant plaquettaire (dose de charge) ; l'antalgique, c'est la morphine.",
+     "B": "Vrai. Thiénopyridine, comme le clopidogrel, plus puissante.",
+     "C": "Faux. C'est une héparine de bas poids moléculaire obtenue par dépolymérisation de l'héparine naturelle ; l'anticoagulant de synthèse, c'est le fondaparinux.",
+     "D": "Faux. Double antiagrégation et anticoagulation exposent à un risque HÉMORRAGIQUE.",
+     "E": "Faux. C'est un parasympatholytique, donné contre la bradycardie et l'hypotension vagales, fréquentes dans l'infarctus inférieur."
+    },
+    "explication": null,
+    "image": null,
+    "numero": 9
+   },
+   {
+    "dossier": "2023-DP2",
+    "type": "multiple",
+    "enonce": "Pendant le trajet retour, la patiente est stabilisée. Le médecin vous regarde, goguenard : « On file en salle d'angiographie, j'espère que tu connais ton anatomie coronaire. » Vérifions les propositions justes concernant ce schéma vu de face.",
+    "propositions": {
+     "A": "L'artère b a pour branche proximale l'artère du nœud sinu-atrial (= nœud sinusal)",
+     "B": "L'artère c vascularise les 2/3 antérieurs du septum interventriculaire",
+     "C": "L'artère d donne une branche destinée au nœud auriculo-ventriculaire",
+     "D": "L'artère h est l'artère interventriculaire postérieure",
+     "E": "L'artère f est une artère septale"
+    },
+    "reponses": [
+     "A",
+     "B",
+     "D"
+    ],
+    "explications": {
+     "A": "Vrai. b est la coronaire droite ; l'artère du nœud sinusal en naît dans environ 60 % des cas.",
+     "B": "Vrai. c est l'interventriculaire antérieure (IVA), qui donne les artères septales.",
+     "C": "Faux. Le nœud auriculo-ventriculaire est vascularisé le plus souvent par une branche de la coronaire droite, à la croix des sillons.",
+     "D": "Vrai. Elle chemine dans le sillon interventriculaire postérieur (dessinée en transparence).",
+     "E": "Faux. f est une artère marginale (branche latérale de la circonflexe) ; les septales naissent de l'IVA et plongent dans le septum."
+    },
+    "explication": null,
+    "image": "2023-dp2-schema-coronaires.png",
+    "numero": 10
+   },
+   {
     "dossier": "2023-DP2",
     "type": "multiple",
     "enonce": "Parmi ses antécédents, quels sont les facteurs de risque cardiovasculaire de cette patiente ?",
@@ -1944,21 +1995,22 @@
      "E": "Hypertension artérielle"
     },
     "reponses": [
+     "A",
      "B",
      "E"
     ],
     "explications": {
-     "A": "Faux. Porte d'entrée d'endocardite, pas un facteur de risque d'athérome.",
+     "A": "Vrai selon le corrigé UNESS. Point discuté : ce n'est pas un facteur de risque cardiovasculaire classique (le débrief étudiant le comptait faux) ; l'inflammation chronique, notamment parodontale, est toutefois associée à un surrisque cardiovasculaire.",
      "B": "Vrai.",
      "C": "Faux. Cause de valvulopathie, pas un facteur de risque d'athérome.",
      "D": "Faux. Ce n'est pas un facteur de risque cardiovasculaire classique.",
      "E": "Vrai."
     },
-    "explication": null,
-    "image": null
+    "explication": "Point discuté : le corrigé officiel (UNESS) valide « abcès dentaires », que le débrief étudiant comptait faux.",
+    "image": null,
+    "numero": 11
    },
    {
-    "numero": 10,
     "dossier": "2023-DP2",
     "type": "multiple",
     "enonce": "Vous avez la chance d'assister à la coronarographie, mais n'osez pas dire un mot. Comment interpréter cette image radiologique vue de face ?",
@@ -1981,10 +2033,38 @@
      "E": "Faux. La coronarographie se fait par voie ARTÉRIELLE (radiale ou fémorale)."
     },
     "explication": null,
-    "image": "2023-dp2-q4.png"
+    "image": "2023-dp2-corono-uness.jpg",
+    "numero": 12
    },
    {
-    "numero": 11,
+    "dossier": "2023-DP2",
+    "type": "multiple",
+    "enonce": "Quelles sont les conséquences hémodynamiques de la sténose coronaire droite très serrée ?",
+    "propositions": {
+     "A": "Une ischémie en aval",
+     "B": "Une chute de pression en aval",
+     "C": "Une augmentation des résistances vasculaires en aval",
+     "D": "Aucune, du fait de l'importance de la circulation collatérale coronaire",
+     "E": "Une augmentation des vitesses sanguines au sein de la sténose"
+    },
+    "reponses": [
+     "A",
+     "B",
+     "E"
+    ],
+    "explications": {
+     "A": "Vrai. Le débit d'aval devient insuffisant, surtout à l'effort.",
+     "B": "Vrai. Perte de charge à travers la sténose.",
+     "C": "Faux. Les artérioles d'aval se dilatent pour compenser : les résistances diminuent.",
+     "D": "Faux. Les collatérales coronaires sont le plus souvent insuffisantes, surtout en aigu.",
+     "E": "Vrai. Le débit se conserve dans une section réduite : la vitesse augmente (base du doppler)."
+    },
+    "explication": null,
+    "image": null,
+    "numero": 13
+   },
+   {
+    "numero": 14,
     "dossier": null,
     "type": "multiple",
     "enonce": "Concernant les marqueurs de nécrose myocardique :",
@@ -2010,7 +2090,7 @@
     "image": null
    },
    {
-    "numero": 12,
+    "numero": 15,
     "dossier": null,
     "type": "multiple",
     "enonce": "Concernant les marqueurs de dysfonction cardiaque :",
@@ -2035,7 +2115,7 @@
     "image": null
    },
    {
-    "numero": 13,
+    "numero": 16,
     "dossier": null,
     "type": "multiple",
     "enonce": "Quel(s) est (sont) le(s) site(s) de pouls utilisé(s) pour l'auscultation vasculaire au stéthoscope ?",
@@ -2060,7 +2140,7 @@
     "image": null
    },
    {
-    "numero": 14,
+    "numero": 17,
     "dossier": null,
     "type": "multiple",
     "enonce": "Concernant ce tracé ECG :",
@@ -2085,7 +2165,7 @@
     "image": "2023-sqi-q4.png"
    },
    {
-    "numero": 15,
+    "numero": 18,
     "dossier": null,
     "type": "multiple",
     "enonce": "Concernant cet ECG :",
@@ -2111,7 +2191,7 @@
     "image": "2023-sqi-q5.png"
    },
    {
-    "numero": 16,
+    "numero": 19,
     "dossier": null,
     "type": "multiple",
     "enonce": "Anatomie pathologique :",
@@ -2137,7 +2217,7 @@
     "image": null
    },
    {
-    "numero": 17,
+    "numero": 20,
     "dossier": null,
     "type": "multiple",
     "enonce": "La caractérisation clinique de l'artériopathie des membres inférieurs repose sur :",
@@ -2162,7 +2242,7 @@
     "image": null
    },
    {
-    "numero": 18,
+    "numero": 21,
     "dossier": null,
     "type": "multiple",
     "enonce": "À propos de cette coupe histologique de vaisseau :",
@@ -2189,7 +2269,7 @@
     "image": "2023-sqi-q8.png"
    },
    {
-    "numero": 19,
+    "numero": 22,
     "dossier": null,
     "type": "multiple",
     "enonce": "À propos de cette image d'échocardiographie :",
@@ -2216,7 +2296,7 @@
     "image": "2023-sqi-q9.png"
    },
    {
-    "numero": 20,
+    "numero": 23,
     "dossier": null,
     "type": "multiple",
     "enonce": "À propos de ces coupes de scanner thoracique :",
@@ -2243,7 +2323,7 @@
     "image": "2023-sqi-q10.jpg"
    },
    {
-    "numero": 21,
+    "numero": 24,
     "dossier": null,
     "type": "multiple",
     "enonce": "À propos de ces images :",
@@ -2269,7 +2349,7 @@
     "image": "2023-sqi-q11.png"
    },
    {
-    "numero": 22,
+    "numero": 25,
     "dossier": null,
     "type": "multiple",
     "enonce": "Cette coupe histologique montre :",
@@ -2294,7 +2374,7 @@
     "image": "2023-sqi-q12.png"
    },
    {
-    "numero": 23,
+    "numero": 26,
     "dossier": null,
     "type": "multiple",
     "enonce": "Le cathétérisme cardiaque droit permet :",
