@@ -54,7 +54,9 @@ export function ShopPage() {
     }
   }
 
-  const shown = items.filter((i) => i.kind === kind);
+  // Les articles programmés restent cachés jusqu'à leur date de mise en vente.
+  const now = Date.now();
+  const shown = items.filter((i) => i.kind === kind && (owned.has(i.id) || !i.available_from || Date.parse(i.available_from) <= now));
 
   return (
     <>

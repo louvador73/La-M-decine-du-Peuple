@@ -111,6 +111,104 @@ export const EMBLEMS: Record<string, ReactNode> = {
       <ellipse cx="22.5" cy="32.5" rx="2.4" ry="1.4" fill="#e11d48" opacity=".18" /><ellipse cx="41.5" cy="32.5" rx="2.4" ry="1.4" fill="#e11d48" opacity=".18" />
     </>
   ),
+  // La Barrière : prof d'âge moyen renfrogné, en costume cravate, devant une barrière rouge et blanche.
+  barriere: (
+    <>
+      <defs>
+        <radialGradient id="bar-bg" cx="50%" cy="30%" r="80%"><stop offset="0" stopColor="#fde68a"/><stop offset=".65" stopColor="#f59e0b"/><stop offset="1" stopColor="#b45309"/></radialGradient>
+        <linearGradient id="bar-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f6d3b8"/><stop offset="1" stopColor="#e8b996"/></linearGradient>
+      </defs>
+      <rect width="64" height="64" fill="url(#bar-bg)"/>
+      <g transform="rotate(-8 32 20)">
+        <rect x="-4" y="15" width="72" height="7" rx="1.5" fill="#fff" stroke={INK} strokeWidth="2"/>
+        <path d="M2 15h6l-5 7H-3zM16 15h6l-5 7h-6zM30 15h6l-5 7h-6zM44 15h6l-5 7h-6zM58 15h6l-5 7h-6z" fill="#dc2626"/>
+        <rect x="-4" y="15" width="72" height="7" rx="1.5" fill="none" stroke={INK} strokeWidth="2"/>
+      </g>
+      <path d="M2 66q1-14 18-18l12 5 12-5q17 4 18 18z" fill="#374151" stroke={INK} strokeWidth="2.6" strokeLinejoin="round"/>
+      <path d="M20 48l7.5 12-2.5 6M44 48l-7.5 12 2.5 6" fill="#4b5563" stroke={INK} strokeWidth="2" strokeLinejoin="round"/>
+      <path d="M24 47 32 61l8-14z" fill="#fff" stroke={INK} strokeWidth="1.6" strokeLinejoin="round"/>
+      <path d="M30 49.5h4l-1 2.6 1.8 10.4L32 65l-2.8-2.5L31 52.1z" fill="#9f1239" stroke={INK} strokeWidth="1.6" strokeLinejoin="round"/>
+      <path d="M11.5 57.5h6l-.8-2.8-1.6 1.6-1.2-2-1.2 2-1.6-1.4z" fill="#fff" stroke={INK} strokeWidth="1" strokeLinejoin="round"/>
+      
+      
+      <path d="M27 40h10v9q-5 2.5-10 0z" fill="#e8b996" stroke={INK} strokeWidth="2" strokeLinejoin="round"/>
+      <ellipse cx="17.8" cy="29" rx="3.4" ry="4.4" fill="url(#bar-skin)" stroke={INK} strokeWidth="2.3"/>
+      <ellipse cx="46.2" cy="29" rx="3.4" ry="4.4" fill="url(#bar-skin)" stroke={INK} strokeWidth="2.3"/>
+      <path d="M32 10c-8.6 0-14 6.4-14 15.4 0 6.2 1.6 11 4.6 14.2 2.7 2.9 5.9 4.2 9.4 4.2s6.7-1.3 9.4-4.2c3-3.2 4.6-8 4.6-14.2C46 16.4 40.6 10 32 10z" fill="url(#bar-skin)" stroke={INK} strokeWidth="2.2" strokeLinejoin="round"/>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      <path d="M17.6 26c-1.4-10 4.4-16.8 14.4-16.8S47.8 16 46.4 26c-.6-3-1.6-5.4-3.2-6.8-1.6 1.2-3.2 1.4-4.6.6-2 1.4-4.4 1.8-6.6 1-2.2.8-4.6.4-6.6-1-1.4.8-3 .6-4.6-.6-1.6 1.4-2.6 3.8-3.2 6.8z" fill="#6b7280" stroke={INK} strokeWidth="2.2" strokeLinejoin="round"/>
+      <path d="M21 17q2-3.4 5-4.6M43 17q-2-3.4-5-4.6M24 19.2q1.4-1.6 3-2.2M40 19.2q-1.4-1.6-3-2.2" stroke="#d1d5db" strokeWidth="1.4" fill="none" strokeLinecap="round"/>
+      <ellipse cx="32" cy="12.6" rx="6.4" ry="3" fill="#f6d3b8" stroke="#4b5563" strokeWidth="1.2"/>
+      <path d="M28.6 11.8q2.4-1.4 5.4-.8" stroke="#fff" strokeWidth="1.3" opacity=".7" fill="none" strokeLinecap="round"/>
+      <path d="M17.8 26.5q.2 2.4 1 3.6l1.2-.6q-.4-2 0-4.2zM46.2 26.5q-.2 2.4-1 3.6l-1.2-.6q.4-2 0-4.2z" fill="#6b7280"/>
+      <path d="M21.5 22.4q3.6-.6 7.6 2.4l-.6 1.4q-3.6-1.8-7.4-1.4zM42.5 22.4q-3.6-.6-7.6 2.4l.6 1.4q3.6-1.8 7.4-1.4z" fill="#4b5563" stroke={INK} strokeWidth="1.4" strokeLinejoin="round"/>
+      <path d="M31 25.5l1 1.5 1-1.5" stroke="#c99576" strokeWidth="1" fill="none" strokeLinecap="round"/>
+      <path d="M24.6 28.6q2-1.3 4.2 0M35.2 28.6q2-1.3 4.2 0" stroke={INK} strokeWidth="1.6" fill="none" strokeLinecap="round"/>
+      <circle cx="26.7" cy="29.6" r="1.3" fill={INK}/><circle cx="37.3" cy="29.6" r="1.3" fill={INK}/>
+      <rect x="22.6" y="30.6" width="8" height="4.2" rx="1.4" fill="#fff" fillOpacity=".25" stroke={INK} strokeWidth="1.6"/>
+      <rect x="33.4" y="30.6" width="8" height="4.2" rx="1.4" fill="#fff" fillOpacity=".25" stroke={INK} strokeWidth="1.6"/>
+      <path d="M30.6 32.4h2.8M22.6 31.6l-4-1.4M41.4 31.6l4-1.4" stroke={INK} strokeWidth="1.4" strokeLinecap="round"/>
+      <path d="M30.6 30.4q-.8 3.6 1.4 4.8 2.2-1.2 1.4-4.8" fill="#e3a989" stroke={INK} strokeWidth="1.2" strokeLinejoin="round"/>
+      
+      <path d="M27.6 37.4q4.4-1.2 8.8 0l-.6 1.3q-3.8-.8-7.6 0z" fill="#4b5563" stroke={INK} strokeWidth="1.2" strokeLinejoin="round"/>
+      <path d="M28.4 41.2q3.6-2.6 7.2 0" stroke={INK} strokeWidth="1.8" fill="none" strokeLinecap="round"/>
+      <ellipse cx="21.8" cy="36.4" rx="2" ry="1.2" fill="#e11d48" opacity=".14"/><ellipse cx="42.2" cy="36.4" rx="2" ry="1.2" fill="#e11d48" opacity=".14"/>
+      <path d="M49 5.5q2.5 1.5 2.5 4M55 4q-1.5 2.5-4 2.5M57.5 10q-2.5-1.5-2.5-4M51 12q1.5-2.5 4-2.5" stroke="#dc2626" strokeWidth="2.2" fill="none" strokeLinecap="round" transform="translate(-38 3)"/>
+    </>
+  ),
+  // Oussama : avatar barbu à lunettes, cheveux bouclés, devant la mer.
+  oussama: (
+    <>
+      <defs>
+        <linearGradient id="ous-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#bae6fd"/><stop offset=".45" stopColor="#7dd3fc"/><stop offset=".46" stopColor="#0369a1"/><stop offset="1" stopColor="#0c4a6e"/></linearGradient>
+        <linearGradient id="ous-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e7b48f"/><stop offset="1" stopColor="#d49a73"/></linearGradient>
+      </defs>
+      <rect width="64" height="64" fill="url(#ous-bg)"/>
+      <circle cx="53" cy="11" r="5" fill="#fde047" stroke={INK} strokeWidth="1.6"/>
+      <path d="M0 34q8-3 14 0t14 0M38 33q8-3 14 0t14 0" stroke="#fff" strokeWidth="1.2" opacity=".5" fill="none"/>
+      <path d="M0 44q5-6 12-5 4-5 10-3v28H0zM64 42q-6-5-12-3-5-4-10-1v26h22z" fill="#16a34a" stroke={INK} strokeWidth="1.6" strokeLinejoin="round"/>
+      <rect x="3" y="45" width="5" height="4" fill="#fde68a" stroke={INK} strokeWidth="1"/><path d="M2.5 45l3-2.5 3 2.5z" fill="#ea580c" stroke={INK} strokeWidth="1" strokeLinejoin="round"/>
+      <rect x="55" y="44" width="6" height="4" fill="#fef3c7" stroke={INK} strokeWidth="1"/><path d="M54.5 44l3.5-2.5 3.5 2.5z" fill="#ea580c" stroke={INK} strokeWidth="1" strokeLinejoin="round"/>
+      <path d="M2 66q1-14 18-18l12 4 12-4q17 4 18 18z" fill="#f8fafc" stroke={INK} strokeWidth="2.6" strokeLinejoin="round"/>
+      <path d="M24 48.5q8 5 16 0" stroke={INK} strokeWidth="2" fill="none" strokeLinecap="round"/>
+      <path d="M14 56q2 4 2 10M50 56q-2 4-2 10" stroke="#cbd5e1" strokeWidth="1.6" fill="none" strokeLinecap="round"/>
+      <path d="M26.5 40h11v9.5q-5.5 2.5-11 0z" fill="#d49a73" stroke={INK} strokeWidth="2" strokeLinejoin="round"/>
+      <ellipse cx="17.8" cy="29" rx="3.4" ry="4.4" fill="url(#ous-skin)" stroke={INK} strokeWidth="2.3"/>
+      <ellipse cx="46.2" cy="29" rx="3.4" ry="4.4" fill="url(#ous-skin)" stroke={INK} strokeWidth="2.3"/>
+      <path d="M32 10c-8.6 0-14 6.4-14 15.4 0 6.2 1.6 11 4.6 14.2 2.7 2.9 5.9 4.2 9.4 4.2s6.7-1.3 9.4-4.2c3-3.2 4.6-8 4.6-14.2C46 16.4 40.6 10 32 10z" fill="url(#ous-skin)" stroke={INK} strokeWidth="2.2" strokeLinejoin="round"/>
+      <path d="M18.4 27q.4 6.4 3.6 11.2c2.8 4 6.2 5.8 10 5.8s7.2-1.8 10-5.8q3.2-4.8 3.6-11.2-1.4 3-2.6 4.4-.8 4.2-3.8 5.8-2.6-1.6-7.2-1.6t-7.2 1.6q-3-1.6-3.8-5.8-1.2-1.4-2.6-4.4z" fill="#1c1917" stroke={INK} strokeWidth="1.8" strokeLinejoin="round"/>
+      <path d="M27 36.2q5-2.2 10 0-1.6 1.4-5 1.4t-5-1.4z" fill="#1c1917"/>
+      <ellipse cx="32" cy="39.4" rx="6" ry="3.6" fill="#1c1917"/>
+      <path d="M28.8 38.2q3.6 1.6 7.4-.8" stroke="#b45c4a" strokeWidth="1.6" fill="none" strokeLinecap="round"/>
+      
+      <g fill="#292524" opacity=".55"><circle cx="24" cy="39" r=".5"/><circle cx="40" cy="39" r=".5"/><circle cx="27" cy="41.5" r=".5"/><circle cx="37" cy="41.5" r=".5"/><circle cx="32" cy="42.6" r=".5"/></g>
+      <path d="M17.4 25.6q-2.4-6 0-10 0-4 4-6 2-3.6 6-3.2 2.4-2.4 6-1.4 3.6-1.4 6.2 1.4 4 .2 5.4 3.6 3.6 2 3 6.4 1.8 4.4-.8 9.2-.6-4-2.6-6.4-3.4 1.8-7.4.6-3.6 1.6-7.6 0-3.8 1.4-7.6-.4-2 2.2-2.6 6.2z" fill="#1c1917" stroke={INK} strokeWidth="2.2" strokeLinejoin="round"/>
+      <g fill="none" stroke="#57534e" strokeWidth="1.3" strokeLinecap="round"><path d="M21 13q1.6-1.8 3.4-.8M26 9.6q1.8-1.6 3.6-.4M32 8.4q2-1 3.6.6M38 9.8q2-.6 3.2 1.2M43 13.6q1.8.4 2 2.4M23.4 16.8q1.6-1.4 3.2-.2M30 15.4q1.6-1.2 3.2.2M36.6 15.8q1.8-.8 3 .8"/></g>
+      <path d="M23.2 23.2q2.9-1.6 6.1-.6M40.8 23.2q-2.9-1.6-6.1-.6" stroke="#1c1917" strokeWidth="2" fill="none" strokeLinecap="round"/>
+      <ellipse cx="26.6" cy="27.6" rx="2.3" ry="1.9" fill="#fff" stroke={INK} strokeWidth=".8"/>
+      <ellipse cx="37.4" cy="27.6" rx="2.3" ry="1.9" fill="#fff" stroke={INK} strokeWidth=".8"/>
+      <circle cx="26.8" cy="27.7" r="1.4" fill="#3b2314"/><circle cx="37.2" cy="27.7" r="1.4" fill="#3b2314"/>
+      <circle cx="27.3" cy="27.1" r=".5" fill="#fff"/><circle cx="37.7" cy="27.1" r=".5" fill="#fff"/>
+      <rect x="21.6" y="24.4" width="9.4" height="6.4" rx="2" fill="#fff" fillOpacity=".18" stroke="#78716c" strokeWidth="1.2"/>
+      <rect x="33" y="24.4" width="9.4" height="6.4" rx="2" fill="#fff" fillOpacity=".18" stroke="#78716c" strokeWidth="1.2"/>
+      <path d="M31 26.4q1-.8 2 0M21.6 26l-3.4-1.2M42.4 26l3.4-1.2" stroke="#78716c" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
+      <path d="M23 25.8l2-1.2M34.4 25.8l2-1.2" stroke="#fff" strokeWidth=".9" opacity=".8" strokeLinecap="round"/>
+      <path d="M32.4 28.6q.6 3.4-.6 4.6 1 .6 2 0" stroke="#9a5b3c" strokeWidth="1.1" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+      <ellipse cx="22.6" cy="32.4" rx="2" ry="1.1" fill="#e11d48" opacity=".14"/><ellipse cx="41.4" cy="32.4" rx="2" ry="1.1" fill="#e11d48" opacity=".14"/>
+    </>
+  ),
   // Pionnier : médaille d'or « OG » des inscrits d'avant la saison 1, rubans bleu et rouge.
   pionnier: (
     <>

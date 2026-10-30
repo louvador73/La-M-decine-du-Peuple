@@ -361,7 +361,7 @@ function createBackend() {
       const body = json() || {};
       if (p.endsWith("buy_item")) {
         const item = db.shop_items.find((i) => i.id === body.p_item);
-        if (!item || !item.available) return reply(400, { message: "Cet article n'est pas en vente" });
+        if (!item || !item.available || (item.available_from && Date.parse(item.available_from) > Date.now())) return reply(400, { message: "Cet article n'est pas en vente" });
         const mine = db.purchases.filter((x) => x.user_id === user.id);
         if (mine.some((x) => x.item_id === item.id)) return reply(400, { message: "Tu possèdes déjà cet article" });
         const earned = [...db.quest_claims, ...db.bonuses].filter((c) => c.user_id === user.id).reduce((n, c) => n + c.coins, 0);
