@@ -68,7 +68,9 @@ export function LeaderboardPage() {
           <select className="input" value={settings.promo_id ?? ""} disabled={saving}
             onChange={(e) => change(() => setMyPromo(e.target.value || null))}>
             <option value="">— Choisir —</option>
-            {promos.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+            {/* Les promos fermées ne sont proposées qu'à ceux qui y sont déjà. */}
+            {promos.filter((p) => p.open !== false || p.id === settings.promo_id)
+              .map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select>
         </label>
       </section>

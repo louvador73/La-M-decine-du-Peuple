@@ -382,7 +382,10 @@ function createBackend() {
       const me = user && db.profiles.find((x) => x.id === user.id);
       if (!me) return reply(401, { message: "JWT manquant" });
       const body = json() || {};
-      if (p.endsWith("set_my_promo")) { me.promo_id = body.p_promo; return reply(204, null); }
+      if (p.endsWith("set_my_promo")) {
+        if (body.p_promo && !db.promos.some((x) => x.id === body.p_promo && x.open !== false)) return reply(400, { message: "Cette promo n'est pas encore ouverte" });
+        me.promo_id = body.p_promo; return reply(204, null);
+      }
       if (p.endsWith("set_leaderboard_visible")) { me.leaderboard_visible = body.p_visible; return reply(204, null); }
       // Comme la fonction SQL leaderboard() : XP depuis lundi (ou depuis toujours), ma promo ou tout le site.
       const monday = new Date(); monday.setHours(0, 0, 0, 0); monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));

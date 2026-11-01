@@ -143,6 +143,7 @@ export interface Promo {
   id: string;
   name: string;
   level?: string | null;
+  open?: boolean;
 }
 
 export type LeaderboardScope = "promo" | "all";
