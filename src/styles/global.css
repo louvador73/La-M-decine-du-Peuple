@@ -593,6 +593,8 @@ button.folder { font: inherit; text-align: left; cursor: pointer; position: rela
 .emblem-corner { width: calc(var(--badge-size) * .7); height: calc(var(--badge-size) * .7); right: -24%; bottom: -18%; transform: rotate(10deg); }
 .emblem-top { width: calc(var(--badge-size) * .9); height: calc(var(--badge-size) * .9); left: 50%; top: -52%; transform: translateX(-50%) rotate(-10deg); }
 .badge-wrap:has(.emblem-top) { margin-top: calc(var(--badge-size) * .35); }
+.emblem-neck { width: calc(var(--badge-size) * 1.35); height: calc(var(--badge-size) * 1.35); left: 50%; top: 18%; transform: translateX(-50%); }
+.badge-wrap:has(.emblem-neck) { margin-bottom: calc(var(--badge-size) * .5); }
 .player-badge.avatar { overflow: hidden; background: var(--frame-a); }
 .badge-avatar { width: 100%; height: 100%; display: block; }
 .badge-level {

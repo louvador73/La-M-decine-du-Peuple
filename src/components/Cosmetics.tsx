@@ -15,7 +15,7 @@ export function LevelBadge({ level, frame, color, size = 64 }: {
   const avatar = frame?.style.emblemPos === "avatar";
   const cls = ["player-badge", frame && "framed", frame?.style.pulse && "pulse", avatar && "avatar"].filter(Boolean).join(" ");
   // L'emblème du cadre se pose sur le badge : en chapeau (faluche), en autocollant dans le coin,
-  // ou en avatar qui remplit le badge (le niveau passe alors dans une pastille en bas).
+  // autour du cou (stéthoscope), ou en avatar qui remplit le badge (le niveau passe alors dans une pastille en bas).
   if (avatar) {
     return (
       <div className="badge-wrap" style={{ "--badge-size": `${size}px` } as CSSProperties}>

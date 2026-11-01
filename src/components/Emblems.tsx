@@ -209,6 +209,20 @@ export const EMBLEMS: Record<string, ReactNode> = {
       <ellipse cx="22.6" cy="32.4" rx="2" ry="1.1" fill="#e11d48" opacity=".14"/><ellipse cx="41.4" cy="32.4" rx="2" ry="1.1" fill="#e11d48" opacity=".14"/>
     </>
   ),
+  // Stéthoscope : porté autour du cou, les embouts de part et d'autre du badge et le pavillon qui pend dessous.
+  stetho: (
+    <>
+      <path d="M6 14q0 30 26 30t26-30" fill="none" stroke={INK} strokeWidth="7" strokeLinecap="round" />
+      <path d="M6 14q0 30 26 30t26-30" fill="none" stroke="#cbd5e1" strokeWidth="3.2" strokeLinecap="round" />
+      <circle cx="6" cy="12" r="3.6" fill="#475569" stroke={INK} strokeWidth="2" />
+      <circle cx="58" cy="12" r="3.6" fill="#475569" stroke={INK} strokeWidth="2" />
+      <path d="M32 44v6" stroke={INK} strokeWidth="7" strokeLinecap="round" />
+      <path d="M32 44v6" stroke="#334155" strokeWidth="3.4" strokeLinecap="round" />
+      <circle cx="32" cy="55" r="7" fill="#e2e8f0" stroke={INK} strokeWidth="2.4" />
+      <circle cx="32" cy="55" r="4" fill="#94a3b8" stroke={INK} strokeWidth="1.6" />
+      <path d="M28.5 52q1.8-2 4.2-1.8" stroke="#fff" strokeWidth="1.4" opacity=".8" fill="none" strokeLinecap="round" />
+    </>
+  ),
   // Pionnier : médaille d'or « OG » des inscrits d'avant la saison 1, rubans bleu et rouge.
   pionnier: (
     <>
