@@ -5,7 +5,7 @@ import { parseImport, parseTag } from "./importFormat";
 import { gradeFor, normalize, scoreAnswer } from "./scoring";
 import { DAY, isDue, review, startOfDay, type Grade, type Schedule } from "./srs";
 import { levelFor, rankFor, seasonOf, streakFor, xpFor } from "./game";
-import { scopeLibrary } from "./levels";
+import { scopeLibrary, withoutReported } from "./levels";
 
 const T0 = new Date(2026, 9, 25, 10).getTime();
 
@@ -212,5 +212,12 @@ describe("espaces par année", () => {
     expect(s.questions.map((x) => x.id)).toEqual(["d1", "libre"]);
     expect(s.cases).toHaveLength(0);
     expect(scopeLibrary(raw, null).questions).toHaveLength(3);
+  });
+
+  it("les QCM signalés par le joueur sont mis de côté, avec tout leur dossier", () => {
+    const s = withoutReported(raw, new Set(["p2", "libre"]));
+    expect(s.questions.map((x) => x.id)).toEqual(["d1"]);
+    expect(s.cases).toHaveLength(0);
+    expect(withoutReported(raw, new Set())).toBe(raw);
   });
 });

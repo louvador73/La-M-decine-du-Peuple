@@ -29,6 +29,12 @@ export async function reportQuestion(questionId: string, reason: ReportReason, c
   if (error && error.code !== "23505") throw new Error(error.message);
 }
 
+// QCM signalés par ce joueur et pas encore traités (les rédacteurs voient tous les signalements : on filtre sur l'auteur).
+export async function myOpenReports(userId: string): Promise<Set<string>> {
+  const rows = must(await supabase.from("question_reports").select("question_id").eq("user_id", userId).eq("status", "ouvert")) as { question_id: string }[];
+  return new Set(rows.map((r) => r.question_id));
+}
+
 export async function listReports(status: ReportStatus = "ouvert"): Promise<QuestionReport[]> {
   return must(await supabase.from("question_reports").select("id, question_id, user_id, reason, comment, status, created_at")
     .eq("status", status).order("created_at", { ascending: false })) as QuestionReport[];

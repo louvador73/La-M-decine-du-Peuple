@@ -235,6 +235,9 @@ function check(cond, msg) {
     await page.waitForSelector("[data-quest=ancrage] .quest-count");
     const due = Number(await page.textContent("[data-quest=ancrage] .quest-count"));
     check(due > 0, `accueil : ${due} QCM à revoir`);
+    const lounisCards = backend.db.cards.filter((c) => c.user_id === backend.db.question_reports[0].user_id && c.state === "ancrage");
+    check(lounisCards.some((c) => c.question_id === backend.db.question_reports[0].question_id) && due === lounisCards.length - 1,
+      "le QCM signalé (non traité) est retiré de l'ancrage du joueur");
     check(await page.isVisible(".quest.advised[data-quest=ancrage]"), "l'accueil conseille l'ancrage quand des QCM sont dus");
     check(Number(await page.textContent(".player-badge")) >= 0, "niveau du joueur affiché");
     // Quêtes du jour : 14 réponses aujourd'hui → « Échauffement » (10 QCM) est terminée, pas « Petit boulot » (15).

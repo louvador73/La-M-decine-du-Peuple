@@ -27,3 +27,16 @@ export function scopeLibrary(raw: RawLibrary, level: string | null): RawLibrary 
     hiddenUeNames: new Set(hidden.map((t) => t.name)),
   };
 }
+
+// QCM que le joueur a signalés et qui ne sont pas encore traités : retirés de ses sessions et de son ancrage
+// le temps que les rédacteurs les corrigent (ils reviennent dès que le signalement est clos). Un QCM d'un dossier
+// progressif retire tout le dossier, qui n'aurait plus de sens avec une étape en moins.
+export function withoutReported<T extends RawLibrary>(raw: T, reported: Set<string>): T {
+  if (!reported.size) return raw;
+  const hiddenCases = new Set(raw.questions.filter((q) => reported.has(q.id) && q.case_id).map((q) => q.case_id));
+  return {
+    ...raw,
+    questions: raw.questions.filter((q) => !reported.has(q.id) && !(q.case_id && hiddenCases.has(q.case_id))),
+    cases: raw.cases.filter((c) => !hiddenCases.has(c.id)),
+  };
+}
