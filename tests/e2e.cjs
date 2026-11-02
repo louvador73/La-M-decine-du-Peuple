@@ -170,6 +170,15 @@ function check(cond, msg) {
     await page.waitForSelector(".feedback");
     check((await page.textContent(".feedback")).includes("demain"), "QCM raté → ancrage demain");
     await shot("07-libre-correction");
+    // Signaler un QCM : motif + précision, enregistré pour les rédacteurs
+    await page.click("text=Signaler ce QCM");
+    await page.click("button.chip:has-text('Information inexacte')");
+    await page.fill(".report-box textarea", "L'item B est faux d'après la diapo 12");
+    await shot("07b-signaler");
+    await page.click("text=Envoyer le signalement");
+    await page.waitForSelector("text=Merci, c'est noté");
+    check(backend.db.question_reports.length === 1 && backend.db.question_reports[0].reason === "inexact"
+      && backend.db.question_reports[0].comment.includes("diapo 12"), "QCM signalé avec motif et précision");
     await page.click("text=Question suivante");
     for (const l of ["A", "B", "C"]) await page.click(`.opt:has(.opt-l:text-is('${l}'))`);
     await page.click("button:has-text('Valider')");
@@ -415,6 +424,13 @@ function check(cond, msg) {
     await page.click(".actions >> text=Enregistrer");
     await page.waitForSelector("text=Banque de Karim");
     check(backend.db.banks.length === banks + 1, "un rédacteur peut ajouter du contenu");
+    await page.click(".tabs >> text=Signalements");
+    await page.waitForSelector(".report-item:has-text('Information inexacte · 1')");
+    check(await page.isVisible("text=« L'item B est faux d'après la diapo 12 »"), "le rédacteur voit le signalement et sa précision");
+    await shot("15b-admin-signalements");
+    await page.click("text=Marquer corrigé");
+    await page.waitForSelector("text=Aucun signalement à traiter");
+    check(backend.db.question_reports[0].status === "corrige", "signalement marqué corrigé");
     // Fiches de cours : envoi de deux PDF par un rédacteur, puis lecture
     const pdf = Buffer.from("%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[]/Count 0>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n");
     await page.click(".tabs >> text=Fiches");

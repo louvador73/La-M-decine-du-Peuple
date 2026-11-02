@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { AnswerValue, Result } from "../lib/scoring";
 import { TYPE_LABEL } from "../lib/format";
+import { ReportButton } from "./ReportButton";
 import type { Question, Tag } from "../types";
 
 interface Props {
@@ -11,9 +12,10 @@ interface Props {
   result?: Result | null;
   tags?: Map<string, Tag>;
   meta?: string;
+  reportable?: boolean; // affiche « Signaler ce QCM » (pas dans les aperçus de l'admin)
 }
 
-export function QuestionView({ question: q, answer, onChange, corrected, result, tags, meta }: Props) {
+export function QuestionView({ question: q, answer, onChange, corrected, result, tags, meta, reportable }: Props) {
   const [zoom, setZoom] = useState(false);
   const readOnly = corrected || !onChange;
 
@@ -97,6 +99,7 @@ export function QuestionView({ question: q, answer, onChange, corrected, result,
       )}
 
       {corrected && q.explanation && <div className="explanation">{q.explanation}</div>}
+      {reportable && corrected && <ReportButton key={q.id} questionId={q.id} />}
     </article>
   );
 }

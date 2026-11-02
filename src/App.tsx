@@ -8,6 +8,7 @@ import { QuestionEditor } from "./admin/QuestionEditor";
 import { PromosAdmin } from "./admin/PromosAdmin";
 import { QuestionsAdmin } from "./admin/QuestionsAdmin";
 import { SheetsAdmin } from "./admin/SheetsAdmin";
+import { ReportsAdmin } from "./admin/ReportsAdmin";
 import { TagsAdmin } from "./admin/TagsAdmin";
 import { UsersAdmin } from "./admin/UsersAdmin";
 import { AuthProvider, useAuth } from "./auth/AuthProvider";
@@ -83,6 +84,7 @@ export function App() {
                 <Route path="admin" element={<AdminLayout />}>
                   <Route index element={<QuestionsAdmin />} />
                   <Route path="qcm/:id" element={<QuestionEditor />} />
+                  <Route path="signalements" element={<ReportsAdmin />} />
                   <Route path="import" element={<ImportAdmin />} />
                   <Route path="dossiers" element={<CasesAdmin />} />
                   <Route path="tags" element={<TagsAdmin />} />

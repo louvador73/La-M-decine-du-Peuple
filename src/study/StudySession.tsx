@@ -171,6 +171,7 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
           result={slot.result}
           tags={tags}
           meta={[q.source, q.position ? `Q${q.position}` : null].filter(Boolean).join(" · ")}
+          reportable
         />
 
         {corrected && slot.result && (
@@ -345,7 +346,7 @@ function Summary({ mode, label, questions, slots, tags, duration, onExit }: {
             </button>
             {open === i && (
               <div className="res-body">
-                <QuestionView question={q} answer={s.answer} corrected result={s.result} tags={tags} />
+                <QuestionView question={q} answer={s.answer} corrected result={s.result} tags={tags} reportable />
               </div>
             )}
           </div>
