@@ -5,7 +5,7 @@
 const { randomUUID } = require("node:crypto");
 
 function createBackend() {
-  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], sheet_reads: [], quest_claims: [], bonuses: [],
+  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], ecg_cards: [], sheet_reads: [], quest_claims: [], bonuses: [],
     // Extrait du catalogue de la migration 20261025050000_shop.sql.
     shop_items: [
       { id: "cadre-pionnier", kind: "frame", name: "Pionnier", description: "Offert aux membres arrivés avant la saison 1.", price: 0, style: { a: "#ca8a04", b: "#fde68a", emblem: "pionnier", exclusive: true }, available: false, position: 0 },
@@ -106,7 +106,7 @@ function createBackend() {
     if (["quest_claims", "bonuses", "purchases", "equipment", "shop_items"].includes(table) && method !== "GET") {
       return [403, { message: `permission denied for table ${table}` }];
     }
-    const content = ["banks", "tags", "questions", "question_tags", "course_sheets", "case_files"].includes(table);
+    const content = ["banks", "tags", "questions", "question_tags", "course_sheets", "case_files", "ecg_cards"].includes(table);
     if (!user) return [401, { message: "JWT manquant" }];
     if (method !== "GET" && content && !canEdit) {
       return [403, { message: 'new row violates row-level security policy for table "' + table + '"' }];
@@ -159,7 +159,7 @@ function createBackend() {
         const row = { ...item };
         if (scoped) row.user_id = user.id;
         if (table === "attempts") row.id = attemptId++;
-        if (["banks", "tags", "questions", "course_sheets", "promos", "case_files"].includes(table)) row.id = row.id || randomUUID();
+        if (["banks", "tags", "questions", "course_sheets", "promos", "case_files", "ecg_cards"].includes(table)) row.id = row.id || randomUUID();
         if (table === "invite_links") Object.assign(row, { uses: 0, active: true, ...row });
         if (table === "questions") {
           const nCorrect = (row.options || []).filter((o) => o.correct).length;
