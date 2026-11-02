@@ -518,12 +518,29 @@ function check(cond, msg) {
     await page.waitForSelector("text=Bonjour Karim");
 
     // Largeur : pas de défilement horizontal sur mobile
-    for (const p of ["/", "/libre", "/colle", "/ancrage", "/fiches", "/progression", "/rangs", "/boutique", "/classement", "/dossiers", "/rejoindre/instagram"]) {
+    for (const p of ["/", "/libre", "/colle", "/ancrage", "/outils", "/outils/ecg", "/fiches", "/progression", "/rangs", "/boutique", "/classement", "/dossiers", "/rejoindre/instagram"]) {
       await page.goto(BASE + p);
       await page.waitForTimeout(400);
       const w = await page.evaluate(() => document.documentElement.scrollWidth);
       check(w <= 390, `pas de débordement horizontal sur ${p} (${w}px)`);
     }
+    // Atlas ECG : les tracés dessinés en révision, puis le mode « Devine »
+    await page.goto(`${BASE}/outils`);
+    await shot("29-outils");
+    await page.click("text=Atlas ECG");
+    await page.waitForSelector(".ecg-tile");
+    check(await page.locator(".ecg-tile").count() === 17, "atlas ECG : galerie de 17 tracés dessinés");
+    await shot("30-atlas-galerie");
+    await page.click(".ecg-tile:has-text('Flutter atrial')");
+    await page.waitForSelector("#ecg-flutter .ecg-signs");
+    check(await page.locator(".ecg-card").count() === 17, "atlas ECG : un clic ouvre le fil sur le tracé choisi");
+    await page.screenshot({ path: path.join(OUT, "30b-atlas-flutter.png") });
+    await page.click(".chip:has-text('Devine')");
+    await page.waitForSelector("text=Quel est ce tracé ?");
+    await page.locator(".ecg-card").first().locator(".ecg-choice").first().click();
+    await page.waitForSelector(".ecg-verdict");
+    check(await page.locator(".ecg-card").first().locator(".ecg-signs li").count() > 0, "atlas ECG : correction après le choix en mode Devine");
+    await shot("31-atlas-ecg-devine");
     await page.goto(`${BASE}/rangs`);
     await page.waitForSelector(".my-rank-name");
     check(await page.locator(".rank-tile").count() === 10 && await page.locator(".rank-tile.current").count() === 1,
