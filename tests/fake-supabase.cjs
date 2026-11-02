@@ -5,7 +5,7 @@
 const { randomUUID } = require("node:crypto");
 
 function createBackend() {
-  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], ecg_cards: [], sheet_reads: [], quest_claims: [], bonuses: [],
+  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], ecg_cards: [], question_reports: [], sheet_reads: [], quest_claims: [], bonuses: [],
     // Extrait du catalogue de la migration 20261025050000_shop.sql.
     shop_items: [
       { id: "cadre-pionnier", kind: "frame", name: "Pionnier", description: "Offert aux membres arrivés avant la saison 1.", price: 0, style: { a: "#ca8a04", b: "#fde68a", emblem: "pionnier", exclusive: true }, available: false, position: 0 },
@@ -112,6 +112,18 @@ function createBackend() {
       return [403, { message: 'new row violates row-level security policy for table "' + table + '"' }];
     }
 
+    // Signalements : chacun voit les siens, les rédacteurs voient et traitent tout ; un seul ouvert par joueur et par QCM.
+    if (table === "question_reports") {
+      if (method === "PATCH" && !canEdit) return [403, { message: "permission denied" }];
+      if (method === "POST") {
+        if (db.question_reports.some((x) => x.question_id === body.question_id && x.user_id === user.id && x.status === "ouvert")) {
+          return [409, { code: "23505", message: 'duplicate key value violates unique constraint "question_reports_open_once"' }];
+        }
+        db.question_reports.push({ id: randomUUID(), comment: null, ...body, user_id: user.id, status: "ouvert", created_at: new Date().toISOString() });
+        return [201, null];
+      }
+    }
+
     let rows = table === "questions_with_tags" ? view() : db[table];
     if (!rows) return [404, { message: `table ${table} inconnue` }];
     const filters = [];
@@ -127,6 +139,7 @@ function createBackend() {
     }
     if (scoped) filters.push((r) => r.user_id === user.id);
     if (table === "profiles" && profile?.role !== "admin") filters.push((r) => r.id === user.id);
+    if (table === "question_reports" && !canEdit) filters.push((r) => r.user_id === user.id);
     const match = (r) => filters.every((f) => f(r));
     const wantsObject = (headers.accept || "").includes("vnd.pgrst.object");
     const returning = (headers.prefer || "").includes("return=representation");

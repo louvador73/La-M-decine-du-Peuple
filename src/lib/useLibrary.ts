@@ -4,7 +4,8 @@ import { listBanks, listCases, listQuestions, listTags } from "../api/content";
 import { getMySettings, listPromos } from "../api/leaderboard";
 import { listAttempts, listCards } from "../api/progress";
 import type { Attempt, Bank, Card, CaseFile, Profile, Question, Tag } from "../types";
-import { DEFAULT_LEVEL, scopeLibrary } from "./levels";
+import { myOpenReports } from "../api/reports";
+import { DEFAULT_LEVEL, scopeLibrary, withoutReported } from "./levels";
 import { useAsync } from "./useAsync";
 
 export interface Library {
@@ -32,13 +33,14 @@ export async function hiddenUeNames(profile: Profile | null): Promise<Set<string
 }
 
 // Contenu de la banque (QCM, tags, banques, dossiers). Côté étudiant, limité à l'année de sa promo ;
-// les pages d'administration passent { all: true } pour tout voir.
+// les QCM qu'il a signalés (non traités) sont mis de côté. Les pages d'administration passent { all: true } pour tout voir.
 export function useLibrary({ all = false }: { all?: boolean } = {}) {
   const { profile } = useAuth();
   const res = useAsync(async () => {
-    const [questions, tags, banks, cases, level] = await Promise.all(
-      [listQuestions(), listTags(), listBanks(), listCases(), all ? null : myLevel(profile)] as const);
-    return scopeLibrary({ questions, tags, banks, cases }, level);
+    const [questions, tags, banks, cases, level, reported] = await Promise.all(
+      [listQuestions(), listTags(), listBanks(), listCases(), all ? null : myLevel(profile),
+        all || !profile ? new Set<string>() : myOpenReports(profile.id)] as const);
+    return withoutReported(scopeLibrary({ questions, tags, banks, cases }, level), reported);
   }, [all, profile?.id, profile?.role]);
   const lib = useMemo<Library | null>(() => res.data && {
     ...res.data,
