@@ -1,0 +1,118 @@
+# Format : « # DP Titre », « @ énoncé du dossier », « Q énoncé » (QRM) / « Q* » (QRU) / « R » (réponse courte),
+# « + » proposition juste / « - » fausse, « | » sépare l'explication, « = » réponses acceptées (séparées par ;), « ! » commentaire.
+# DP Allaitement maternel et développement cognitif (Quigley 2012)
+@ Lis l'article avant de commencer : Quigley MA et al. « Breastfeeding is associated with improved child cognitive development: a population-based cohort study ». J Pediatr 2012;160:25-32 (doi 10.1016/j.jpeds.2011.06.035), fourni pour le TD. En bref : enfants blancs, singletons, de la Millennium Cohort Study (Royaume-Uni), recrutés à 9 mois (visite 1) puis revus à 3 ans (visite 2) et 5 ans (visite 3). Durée d'allaitement recueillie auprès des mères aux visites 1 et 2 ; développement cognitif mesuré à 5 ans par trois sous-échelles de la British Ability Scales (BAS : vocabulaire, similarité d'images, construction de formes). Population éligible : 14 819 enfants à la visite 1, dont 11 951 revus à la visite 3. Analyse par régression linéaire, séparément chez les enfants nés à terme (n = 11 101) et prématurés (n = 778), avec un ajustement partiel puis complet.
+Q L'objectif principal de cette étude était :
+- de comparer le développement cognitif à l'âge de 5 ans en fonction de l'âge gestationnel | Faux. L'âge gestationnel sert à stratifier l'analyse (terme / prématurés), ce n'est pas l'exposition étudiée.
+- toutes les propositions précédentes sont fausses | Faux. La proposition sur l'allaitement maternel est juste.
++ de tester l'existence d'une association entre le développement cognitif à l'âge de 5 ans et l'allaitement maternel | Vrai. « To assess the association between breastfeeding and child cognitive development in term and preterm children. »
+- d'évaluer les performances diagnostiques de l'échelle anglaise de capacités (BAS) | Faux. La BAS est l'outil de mesure du critère de jugement ; ce n'est pas une étude diagnostique.
+- d'identifier les facteurs de risque du sevrage précoce de l'allaitement maternel | Faux. L'allaitement est l'exposition, pas le critère de jugement.
+Q Les caractéristiques méthodologiques s'appliquant à cette étude incluent :
+- étude randomisée | Faux. L'allaitement n'est pas attribué par tirage au sort : les auteurs le citent comme principale limite (« the study was not randomized »).
+- toutes les propositions précédentes sont fausses | Faux. L'étude est observationnelle.
+- étude transversale | Faux. Les enfants sont suivis de 9 mois à 5 ans : c'est une cohorte (étude longitudinale), pas une mesure à un seul moment.
+- étude descriptive | Faux. Elle teste une association exposition / critère de jugement : c'est une étude analytique (étiologique).
++ étude observationnelle | Vrai. Cohorte prospective en population (Millennium Cohort Study) : on observe l'allaitement sans intervenir.
+Q L'exposition d'intérêt étudiée était :
+- les scores de l'échelle anglaise de capacités (BAS) | Faux. Les scores BAS mesurent le critère de jugement (le développement cognitif).
+- toutes les propositions précédentes sont fausses | Faux. L'allaitement maternel est l'exposition.
+- les apprentissages pendant les premières années de vie | Faux. Ce sont des facteurs intermédiaires potentiels (variables de parentalité), utilisés pour l'ajustement complet.
+- la prématurité | Faux. C'est une variable de stratification (et un modificateur d'effet), pas l'exposition.
++ l'allaitement maternel | Vrai. Durée d'allaitement (partiel ou exclusif) en classes de 2 mois.
+Q Le développement cognitif à l'âge de 5 ans était :
+- un facteur de confusion potentiel | Faux. C'est la variable à expliquer.
++ toutes les propositions précédentes sont fausses | Vrai. Le développement cognitif à 5 ans est le critère de jugement (variable dépendante), aucune des autres propositions ne convient.
+- un critère d'exclusion | Faux. Il est mesuré chez tous les enfants inclus.
+- l'exposition d'intérêt | Faux. L'exposition est l'allaitement maternel.
+- un facteur intermédiaire | Faux. Un facteur intermédiaire se situe entre l'exposition et le critère de jugement ; ici c'est le critère de jugement lui-même.
+Q L'exposition d'intérêt étudiée était l'allaitement maternel. L'allaitement maternel a été évalué :
+- à l'âge de 9 mois (visite 1) et/ou de 5 ans (visite 3) | Faux. Il a été recueilli à 9 mois (visite 1) et à 3 ans (visite 2), pas à 5 ans.
++ sur données déclaratives maternelles | Vrai. Questions posées à la mère en entretien (« Did you ever try to breastfeed your baby? », âge au dernier lait maternel…).
+- toutes les propositions précédentes sont fausses | Faux.
+- uniquement chez les enfants avec un déficit cognitif à l'âge de 5 ans | Faux. Chez tous les enfants de la cohorte.
++ de manière rétrospective | Vrai. On demande à la mère, à 9 mois puis à 3 ans, l'âge de l'enfant à l'arrêt de l'allaitement : recueil rétrospectif, exposé au biais de mémorisation.
+Q Le développement cognitif à l'âge de 5 ans est le critère de jugement de l'étude. Le développement cognitif a été évalué :
+- de manière rétrospective | Faux. Il est mesuré directement chez l'enfant, au moment de la visite 3.
+- uniquement chez les enfants qui n'ont pas été allaités | Faux. Chez tous les enfants, allaités ou non.
+- toutes les propositions précédentes sont fausses | Faux.
++ à l'aide de trois scores de l'échelle anglaise de capacités (BAS) | Vrai. Vocabulaire (naming vocabulary), similarité d'images (picture similarities) et construction de formes (pattern construction).
+- sur données déclaratives maternelles | Faux. Les tests sont administrés à l'enfant par des enquêteurs formés.
+R Quel était le pourcentage d'enfants éligibles perdus de vue entre la visite 1 (à 9 mois) et la visite 3 (à 5 ans) ? (réponse en %, arrondie à l'unité)
+= 19; 19 %; 19%; 19,4; 19,4 %; 19.4
+! 14 819 enfants éligibles à la visite 1, dont 11 951 (81 %) revus à la visite 3 : 14 819 − 11 951 = 2 868 perdus de vue, soit 2 868 / 14 819 ≈ 19 %.
+Q Le pourcentage d'enfants perdus de vue entre la visite 1 et la visite 3 était de 19 %. Les conséquences potentielles de ces perdus de vue sur les résultats de l'étude incluaient :
++ une erreur systématique dans l'estimation des paramètres du modèle de régression linéaire | Vrai. Si les perdus de vue diffèrent des enfants suivis (allaitement et développement), c'est un biais de sélection : erreur systématique.
+- toutes les propositions précédentes sont fausses | Faux.
++ une diminution de la puissance statistique des tests | Vrai. Moins de sujets analysés, donc moins de puissance.
+- un biais de classement différentiel pour le type d'alimentation des enfants | Faux. Les perdus de vue entraînent un biais de sélection, pas une erreur de mesure (classement) de l'exposition.
++ une diminution de la précision des estimations des paramètres du modèle de régression linéaire | Vrai. Effectif réduit : intervalles de confiance plus larges (erreur aléatoire).
+Q Les stratégies mises en œuvre par les auteurs pour pallier les conséquences d'un potentiel biais de sélection lié aux enfants perdus de vue incluaient :
+- le test de l'interaction entre le sexe et le type d'alimentation | Faux. Ce test recherche une modification d'effet par le sexe, il ne corrige pas un biais de sélection.
++ toutes les propositions précédentes sont fausses | Vrai. La stratégie des auteurs est la pondération : estimations pondérées par les poids de la visite 3, qui tiennent compte de la non-réponse à toutes les visites. Elle ne figure pas dans les propositions.
+- la restriction de l'analyse au sous-groupe d'enfants nés à terme | Faux. L'analyse est stratifiée (terme et prématurés analysés séparément), pas restreinte, et cela ne concerne pas les perdus de vue.
+- l'utilisation d'équivalent-âges dérivés de la population de la cohorte Millenium (MCS) | Faux. Sert seulement à traduire les écarts de score en mois d'avance.
+- l'utilisation d'un modèle de régression linéaire complètement ajusté | Faux. L'ajustement contrôle les facteurs de confusion, pas le biais de sélection.
+Q Pour contrôler l'effet d'un potentiel biais de sélection lié aux enfants perdus de vue, il était possible :
+- d'accroître l'effectif d'enfants recrutés | Faux. Plus de sujets améliore la précision, pas le biais : la même proportion de perdus de vue sélectionnés produirait la même erreur systématique.
+- de conduire l'analyse en intention de traiter | Faux. L'intention de traiter concerne les essais randomisés (analyse selon le groupe attribué) ; il n'y a pas de groupe attribué ici.
+- de procéder à un appariement sur la durée d'allaitement maternel | Faux. On ne peut pas apparier sur l'exposition étudiée, et l'appariement vise la confusion, pas les perdus de vue.
+- d'allonger la durée de suivi des enfants | Faux. Un suivi plus long augmenterait plutôt le nombre de perdus de vue.
++ toutes les propositions précédentes sont fausses | Vrai. Les moyens adaptés sont de limiter les perdus de vue (relances) et de les prendre en compte à l'analyse (pondération, comparaison suivis / perdus de vue, imputation, analyse de sensibilité).
+Q Quelle information statistique manque-t-il dans le tableau 3 pour la comparaison du poids de naissance en fonction de la durée d'allaitement maternel ? (Tableau 3 : poids de naissance moyen en kg (écart-type) : jamais allaité 3,4 (0,6), n = 4 204 ; < 2,0 mois 3,4 (0,6), n = 3 200 ; 2,0-3,9 mois 3,4 (0,6), n = 1 123 ; ≥ 4,0 mois 3,5 (0,5), n = 3 352)
++ toutes les propositions précédentes sont fausses | Vrai. Il manque le résultat du test de comparaison (le degré de signification, p) : sans lui, on ne peut pas conclure à une différence de poids de naissance entre les groupes.
+- le poids de naissance médian | Faux. La moyenne et l'écart-type suffisent à décrire une variable quantitative ; la médiane n'est pas indispensable à la comparaison.
+- l'effectif de sujets | Faux. Les effectifs figurent en tête de chaque colonne.
+- l'intervalle de confiance à 95% du poids de naissance moyen | Faux. Il se déduit de la moyenne, de l'écart-type et de l'effectif ; ce n'est pas ce qui manque pour comparer les groupes.
+- la variance du poids de naissance | Faux. La variance est le carré de l'écart-type, qui est donné.
+Q Dans le modèle de régression linéaire complètement ajusté, la variable dépendante (à expliquer) était :
++ toutes les propositions précédentes sont fausses | Vrai. La variable dépendante est le score BAS à 5 ans (un modèle par sous-échelle).
+- la prématurité | Faux. Variable de stratification.
+- le sexe de l'enfant | Faux. Variable d'ajustement (explicative).
+- la durée d'allaitement maternel | Faux. C'est la variable explicative d'intérêt (l'exposition).
+- le poids de naissance | Faux. Variable d'ajustement.
+Q Après ajustement complet, le score de la sous-échelle de similarité d'image évalué à l'âge de 5 ans chez les enfants nés à terme était significativement associé à une durée d'allaitement partiel ou exclusif : (Tableau 1, similarité d'images, coefficients complètement ajustés (IC 95 %) par rapport à « jamais allaité » : < 2,0 mois 1,4 (0,7 à 2,1) ; 2,0-3,9 mois 0,9 (0 à 1,9) ; 4,0-5,9 mois 1,7 (0,8 à 2,7) ; 6,0-11,9 mois 1,9 (0,9 à 2,9) ; ≥ 12,0 mois 1,9 (0,9 à 2,8))
++ de 6,0 à 11,9 mois | Vrai. 1,9 (IC 95 % 0,9 à 2,9) : l'intervalle n'inclut pas 0.
++ de 4,0 à 5,9 mois | Vrai. 1,7 (IC 95 % 0,8 à 2,7) : l'intervalle n'inclut pas 0.
+- toutes les propositions précédentes sont fausses | Faux.
++ inférieure à 2,0 mois | Vrai. 1,4 (IC 95 % 0,7 à 2,1) : l'intervalle n'inclut pas 0.
++ supérieure ou égale à 12 mois | Vrai. 1,9 (IC 95 % 0,9 à 2,8) : l'intervalle n'inclut pas 0.
+! Seule la classe 2,0-3,9 mois n'est pas significative : son intervalle de confiance (0 à 1,9) contient 0, la valeur de non-effet d'un coefficient de régression linéaire.
+Q Quelle information numérique du tableau 1 suggère que le score de la sous-échelle de construction de forme évalué à 5 ans n'est pas indépendamment associé à une durée d'allaitement maternel partiel ou exclusif supérieure ou égale à 12 mois par comparaison à l'absence d'allaitement chez les enfants à terme ?
+- toutes les propositions précédentes sont fausses | Faux.
+- la moyenne (91,3) | Faux. Une moyenne brute de groupe ne dit rien de l'association ajustée.
+- le coefficient brut (5,9, intervalle de confiance à 95%, 4,3 à 7,6) | Faux. Il est significatif mais non ajusté : il ne renseigne pas sur une association indépendante des facteurs de confusion.
+- l'effectif d'enfants (888) | Faux. L'effectif ne renseigne pas sur l'association.
++ le coefficient complètement ajusté (1,0, intervalle de confiance à 95%, -0,6 à 2,6) | Vrai. « Indépendamment associé » = après ajustement ; l'IC à 95 % contient 0, donc pas d'association significative.
+Q Les caractéristiques maternelles susceptibles d'expliquer l'association observée entre le développement cognitif à l'âge de 5 ans et la durée d'allaitement maternel après ajustement complet incluaient :
+- l'âge maternel | Faux. L'âge maternel fait partie des variables d'ajustement : il ne peut plus expliquer l'association ajustée.
+- toutes les propositions précédentes sont fausses | Faux.
++ le quotient intellectuel (QI) maternel | Vrai. Facteur de confusion majeur non mesuré dans la MCS : les auteurs reconnaissent une confusion résiduelle possible due au QI maternel.
+- l'activité maternelle de lecture quotidienne avec l'enfant | Faux. Elle fait partie des variables de parentalité prises en compte dans l'ajustement complet.
+- le tabagisme maternel pendant la grossesse | Faux. Il fait partie des facteurs de confusion considérés pour l'ajustement.
+! Après ajustement complet, seule une confusion résiduelle, par des facteurs non mesurés comme le QI maternel, peut encore expliquer l'association. Point discuté : le tabagisme et la lecture ne sont retenus que dans certains modèles (selon la sous-échelle), mais ils ont bien été mesurés et pris en compte.
+Q Cette étude, comme les études antérieures, montre une association entre la durée d'allaitement maternel et le développement cognitif plus marquée chez les enfants prématurés que chez les enfants nés à terme. Quelle expression qualifie ce phénomène ?
+- un sur-ajustement | Faux. Le sur-ajustement consiste à ajuster sur un facteur intermédiaire, ce qui masque une partie de l'effet.
+- un biais | Faux. Un biais est une erreur systématique ; ici l'effet diffère réellement selon les sous-groupes.
++ une interaction | Vrai. L'effet de l'exposition varie selon une troisième variable (la prématurité) : interaction, ou modification d'effet.
+- un facteur de confusion | Faux. Un facteur de confusion déforme l'association globale ; il ne fait pas varier l'effet d'un sous-groupe à l'autre.
+- toutes les propositions précédentes sont fausses | Faux.
+Q Les arguments en faveur de la nature causale de l'association observée entre l'allaitement maternel et le développement cognitif à l'âge de 5 ans incluaient :
+- les modalités de recueil de l'information sur l'allaitement maternel | Faux. Recueil déclaratif et rétrospectif, sans distinction entre tétée et lait maternel donné au biberon : source d'erreur de classement, pas un argument de causalité.
+- toutes les propositions précédentes sont fausses | Faux.
++ la cohérence avec les résultats d'études antérieures | Vrai. « Our results are consistent with the findings of a meta-analysis » : critère de cohérence (Bradford Hill).
+- l'absence de facteurs de confusion résiduels potentiels | Faux. Les auteurs reconnaissent une confusion résiduelle probable (QI maternel, facteurs non mesurés).
++ l'existence de preuves expérimentales des bénéfices de l'allaitement maternel | Vrai (point discuté). L'introduction cite l'essai randomisé en grappes de Biélorussie (PROBIT) : la promotion de l'allaitement y est associée à un QI plus élevé, ce qui relève du critère « preuve expérimentale ». À vérifier avec le corrigé du TD.
+! Autres arguments de causalité présents dans l'article : la relation dose-effet (scores croissants avec la durée d'allaitement), la plausibilité biologique (acides gras, facteurs de croissance) et la force de l'effet chez les prématurés.
+Q Les hypothèses physiopathologiques avancées par les auteurs et susceptibles d'expliquer l'association observée entre l'allaitement maternel et le développement cognitif à l'âge de 5 ans incluaient :
++ une concentration élevée d'acides gras polyinsaturés essentiels à chaîne longue dans le lait maternel | Vrai. Essentiels au développement cérébral, surtout chez le prématuré.
++ la moindre incidence des maladies infectieuses infantiles chez les enfants allaités | Vrai. L'allaitement artificiel est associé aux infections infantiles et à des retards de développement.
++ l'interaction physique et sociale lors de la tétée | Vrai. Hypothèse citée par les auteurs (« physical or social interaction associated with breastfeeding »).
+- toutes les propositions précédentes sont fausses | Faux.
++ la présence de facteurs de croissance dans le lait maternel | Vrai. Facteurs de croissance et hormones absents du lait artificiel.
+Q En s'appuyant sur les résultats de cette étude, il est recommandé :
++ Toutes les propositions précédentes sont fausses. | Vrai. Une étude observationnelle seule ne permet pas ces recommandations ; les auteurs concluent au besoin de nouvelles recherches.
+- de promouvoir l'allaitement maternel pour les nouveau-nés prématurés uniquement | Faux. L'association existe aussi chez les enfants nés à terme ; « uniquement » est faux.
+- de proposer systématiquement un soutien du développement cognitif aux enfants qui n'ont jamais été allaités | Faux. Les écarts sont de quelques mois, sans signification clinique individuelle ; rien ne justifie une prise en charge systématique.
+- d'adapter la durée d'allaitement maternel en fonction du quotient intellectuel de la mère | Faux. Le QI maternel n'a pas été mesuré dans l'étude.
+- de sensibiliser les mères à l'intéret de l'utilisation de l'échelle anglaise de capacités (BAS) si elles n'ont pas allaité leur enfant | Faux. La BAS est un outil de recherche, pas un outil de dépistage destiné aux mères.
