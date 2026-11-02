@@ -1,0 +1,91 @@
+# Format : « # DP Titre », « @ énoncé du dossier », « Q énoncé » (QRM) / « Q* » (QRU) / « R » (réponse courte),
+# « + » proposition juste / « - » fausse, « | » sépare l'explication, « = » réponses acceptées (séparées par ;), « ! » commentaire.
+# DP Tabac, sexe, exposition professionnelle et fibrose pulmonaire (Ekström 2014)
+@ Lis l'article avant de commencer : Ekström M et al. « Effects of smoking, gender and occupational exposure on the risk of severe pulmonary fibrosis: a population-based case-control study ». BMJ Open 2014;4:e004018 (doi 10.1136/bmjopen-2013-004018, en accès libre). En bref : étude cas-témoins nationale suédoise. Cas : 171 patients ayant débuté une oxygénothérapie de longue durée pour fibrose pulmonaire (FP) entre février 1997 et avril 2000 (registre Swedevox), dont 137 FP idiopathiques (FPI) après revue des dossiers. Témoins : 719 sujets tirés au sort en population générale (1 000 tirés, 72 % de répondants). Expositions (tabac en paquets-années, expositions professionnelles) recueillies par questionnaire postal, jusqu'à 10 ans avant le diagnostic. Analyse de Mantel-Haenszel et régression logistique conditionnelle.
+Q La réalisation de cette étude est justifiée scientifiquement car :
+- toutes les propositions précédentes sont fausses | Faux.
++ le rôle du tabac et de l'exposition professionnelle dans l'acquisition de la fibrose pulmonaire idiopathique doit être confirmé | Vrai. « It is unclear whether smoking really is an aetiological factor for IPF » ; les interactions n'ont jamais été établies.
+- la majorité des fibroses pulmonaires sont d'étiologie inconnue | Faux. L'article dit que l'étiologie de la FPI reste inconnue, pas que la majorité des fibroses pulmonaires le sont ; et ce n'est pas ce qui justifie la question posée.
+- la fibrose pulmonaire a un mauvais pronostic | Faux. Le pronostic sombre souligne l'enjeu, mais ne justifie pas scientifiquement de rechercher ces facteurs de risque (il n'y a pas d'incertitude à lever).
++ des études antérieures sur les facteurs de risque de fibrose pulmonaire idiopathique ont montré des résultats discordants | Vrai. « Most case–control studies have suggested an association… although one study reported no such association. This inconsistency… »
+Q Il s'agit d'une étude :
+- transversale | Faux. Les sujets sont sélectionnés sur la maladie et on recherche les expositions passées : étude cas-témoins.
+- randomisée | Faux. L'exposition (tabac, métier) n'est pas attribuée par l'investigateur.
+- quasi-expérimentale | Faux. Aucune intervention n'est réalisée.
++ observationnelle | Vrai. Étude cas-témoins en population : observationnelle et analytique.
+- toutes les propositions précédentes sont fausses | Faux.
+Q Le choix d'une étude épidémiologique de type cas-témoin se justifiait par :
+- la fréquence de l'exposition au tabagisme en population générale | Faux. C'est la rareté de l'exposition qui ferait préférer une cohorte exposés / non-exposés ; une exposition fréquente ne justifie pas un cas-témoins.
+- toutes les propositions précédentes sont fausses | Faux.
++ le délai d'apparition de la fibrose pulmonaire après l'exposition au tabagisme | Vrai (point discuté). Long délai entre exposition et maladie : une cohorte devrait suivre les sujets des décennies, le cas-témoins remonte directement dans le passé.
++ la rareté relative de la fibrose pulmonaire en population générale | Vrai. Pour une maladie rare, partir des malades est beaucoup plus efficace que suivre une cohorte.
+- le recrutement des cas en milieu professionnel | Faux. Les cas viennent d'un registre national d'oxygénothérapie, pas du milieu professionnel.
+Q Dans cette étude, les sujets cas :
+- ne devaient pas avoir une étiologie identifiable de fibrose pulmonaire | Faux. Cette condition définit le sous-groupe FPI (137 cas) ; les 171 cas de FP incluent des fibroses de cause connue.
++ étaient les cas incidents de fibrose pulmonaire du registre Swedevox entre 1997 et 2000 | Vrai. Patients ayant débuté une oxygénothérapie pour FP entre février 1997 et avril 2000 : nouveaux cas de FP sévère sur la période.
+- étaient les cas prévalents de fibrose pulmonaire du registre Swedevox | Faux. Seuls les patients débutant l'oxygénothérapie sur la période sont inclus (cas incidents de FP oxygéno-dépendante).
+- toutes les propositions précédentes sont fausses | Faux.
+- avaient au moins une exposition (tabac et/ou exposition professionnelle) | Faux. Les cas sont définis par la maladie, jamais par l'exposition (30 % des cas n'avaient jamais fumé).
+Q Dans cette étude, les sujets témoins :
++ ont été sélectionnés par tirage au sort en population générale | Vrai. Échantillon aléatoire de 1 000 sujets de la population générale, de la même tranche d'âge.
+- étaient indemnes de fibrose pulmonaire | Faux (point discuté). L'absence de fibrose n'a pas été vérifiée chez les témoins : ils sont tirés au hasard en population (la maladie étant rare, le risque d'y inclure un malade est faible).
+- toutes les propositions précédentes sont fausses | Faux.
+- n'avaient pas subi d'exposition professionnelle | Faux. 55 % des témoins avaient une exposition professionnelle : on ne sélectionne jamais les témoins sur l'exposition.
+- étaient appariés sur l'âge aux cas | Faux. Pas d'appariement individuel : témoins de « la même tranche d'âge », l'âge étant pris en compte à l'analyse (stratification par année de naissance, ajustement). Ils sont d'ailleurs plus jeunes (64 contre 74 ans).
+Q Le tirage au sort des sujets témoins en population générale a conduit à :
++ s'affranchir d'un potentiel biais de sélection lié au recrutement hospitalier | Vrai. Des témoins hospitaliers sont plus souvent fumeurs ou exposés, ce qui biaise l'estimation ; les auteurs le soulignent.
+- sélectionner des témoins comparables aux cas | Faux. Les témoins sont plus jeunes et moins souvent des hommes : le tirage au sort en population ne les rend pas comparables, d'où l'ajustement.
++ sélectionner des témoins représentatifs de la population générale | Vrai. Les témoins doivent représenter la population dont sont issus les cas, pour estimer la fréquence de l'exposition chez les non-malades.
+- toutes les propositions précédentes sont fausses | Faux.
+- limiter les facteurs de confusion dans la comparaison entre les cas et les témoins | Faux. La confusion se contrôle par appariement, stratification ou ajustement, pas par le tirage au sort des témoins.
+Q Le recueil des informations par les enquêteurs :
+- était basé sur un entretien téléphonique en aveugle du statut cas ou témoin | Faux. Questionnaire postal, pas d'entretien.
++ était rétrospectif | Vrai. On interroge des sujets déjà malades (ou témoins) sur leurs expositions passées : recueil rétrospectif, exposé au biais de mémorisation.
++ était basé sur des questionnaires auto-administrés | Vrai. « Extensive postal questionnaire ».
+- toutes les propositions précédentes sont fausses | Faux.
+- était prospectif | Faux. Le registre Swedevox est prospectif, mais les expositions sont recueillies a posteriori.
+R D'après le tableau 1, l'effectif total de cas fumeurs actuels (« current smokers ») est de : (Tableau 1, fumeurs actuels : cas de FP (n = 171) 5 (3 %) ; cas de FPI (n = 137) 4 (3 %) ; témoins (n = 719) 124 (17 %))
+= 5
+! Point discuté : les 137 cas de FPI font partie des 171 cas de FP (« of these cases, 137 had probable IPF »). Il ne faut donc pas additionner 5 et 4 : il y a 5 cas fumeurs actuels. Les 124 sont des témoins. À vérifier avec le corrigé du TD.
+Q Le pourcentage de fumeurs actuels (« current smokers ») est significativement inférieur chez les cas comparativement aux témoins (3% vs 17%, p<0,001). Ce résultat paradoxal est susceptible de s'expliquer par :
+- l'existence d'un potentiel biais de classement | Faux (point discuté). Les auteurs n'évoquent pas d'erreur de mesure du statut tabagique pour expliquer ce résultat, mais deux mécanismes de sélection.
++ la nécessité de sevrage tabagique pour bénéficier de l'oxygénothérapie au long cours | Vrai. « Stopping smoking is a mandatory criterion for starting LTOT » : les cas ont dû arrêter de fumer.
+- toutes les propositions précédentes sont fausses | Faux.
++ le décès prématuré causé par d'autres pathologies liées au tabac, comme des cancers ou des maladies cardio-vasculaires | Vrai. Biais de survie : des fumeurs meurent d'autres maladies du tabac avant d'atteindre une FP sévère.
+- des fluctuations d'échantillonnage | Faux. p < 0,001 : le hasard est très peu probable ; l'explication est un biais, pas l'erreur aléatoire.
+Q Dans le tableau 2, l'odds ratio associé à la fibrose pulmonaire chez les hommes avec une exposition professionnelle est de 4,63 (intervalle de confiance à 95 % ; 2,08 - 10,33). La catégorie de référence pour cet odds ratio est :
+- l'absence d'exposition professionnelle | Faux. Le tableau 2 donne l'effet du tabac dans chaque strate sexe × exposition professionnelle.
+- la fibrose pulmonaire idiopathique | Faux. C'est une définition des cas, pas une catégorie d'exposition.
+- l'âge | Faux. Variable de contrôle.
++ toutes les propositions précédentes sont fausses | Vrai (point discuté). Légende du tableau 2 : « OR for the effect of smoking versus no smoking ». La référence est l'absence de tabagisme, chez les hommes exposés professionnellement. Attention, le résumé de l'article écrit « compared with non-exposed women », ce qui contredit le tableau.
+- le sexe féminin | Faux. D'après la légende du tableau, chaque OR compare fumeurs et non-fumeurs à l'intérieur d'une même strate.
+Q Dans le tableau 2, l'exposition professionnelle constitue dans la relation entre le tabagisme et la fibrose pulmonaire chez les hommes un facteur :
++ d'interaction | Vrai. L'effet du tabac chez les hommes varie selon l'exposition professionnelle (OR 1,97 sans exposition, 4,63 avec) : modification d'effet.
+- toute les propositions précédentes sont fausses | Faux.
+- de confusion | Faux. Un facteur de confusion fausse l'association globale ; ici on montre que l'effet du tabac diffère d'une strate à l'autre.
+- causal | Faux. Le tableau 2 étudie l'effet du tabac, pas l'exposition professionnelle comme cause.
+- intermédiaire | Faux. L'exposition professionnelle n'est pas une conséquence du tabagisme.
+Q Dans la relation entre le tabagisme et la fibrose pulmonaire, les facteurs d'interaction impliqués de manière significative incluent :
++ l'exposition professionnelle | Vrai. Interaction significative entre tabac, exposition professionnelle et sexe (test d'homogénéité, p = 0,028).
+- l'intensité du tabagisme chiffré en paquets-années | Faux. C'est la mesure de l'exposition elle-même (relation dose-effet), pas un facteur d'interaction.
+- l'âge au diagnostic | Faux. Variable de contrôle (stratification, ajustement), pas d'interaction testée.
+- toutes les propositions précédentes sont fausses | Faux.
++ le sexe | Vrai. Même test (p = 0,028) : l'effet du tabac est amplifié chez les hommes.
+Q En analyse multivariée (tableau 3), le tabagisme chiffré à plus de 20 paquets-années constitue un facteur de risque indépendamment associé à la fibrose pulmonaire car l'intervalle de confiance à 95 % (1,56 à 4,55) :
++ n'inclut pas la valeur 1 | Vrai. 1 est la valeur de non-effet d'un odds ratio.
+- n'inclut pas la valeur 0 | Faux. 0 est la valeur de non-effet d'une différence, pas d'un rapport.
+- chevauche l'intervalle de confiance (0,62 à 1,70) | Faux. Comparer à l'IC d'une autre catégorie (1-9 paquets-années) ne dit rien de l'association par rapport aux non-fumeurs ; d'ailleurs les deux IC ne se chevauchent pas.
+- toutes les propositions précédentes sont fausses | Faux.
+- inclut la valeur 2,66 | Faux. L'IC contient toujours l'estimation ponctuelle (2,66) : cela ne prouve rien.
+Q Les critères de causalité interne concernant le rôle de l'exposition tabagique dans la fibrose pulmonaire présents dans cette étude incluent :
+- l'ajustement sur l'âge en analyse multivariée | Faux. L'ajustement contrôle un facteur de confusion : c'est une condition de validité, pas un critère de causalité.
+- l'existence de modèles expérimentaux animaux | Faux. Critère externe (hors de l'étude), et non rapporté ici.
+- toutes les propositions précédentes sont fausses | Faux.
++ le respect de la séquence temporelle | Vrai. Seules les expositions antérieures de plus de 10 ans au diagnostic sont prises en compte, ce qui évite la causalité inverse.
++ la relation dose-effet | Vrai. OR croissants avec les paquets-années (1,03 ; 2,26 ; 2,66) et OR de 1,03 par paquet-année.
+Q Les points forts de l'étude incluent :
++ l'authentification du diagnostic de fibrose pulmonaire par une revue du dossier médical chez les cas | Vrai. Les diagnostics de FP et de FPI ont été vérifiés par des pneumologues sur les dossiers médicaux (imagerie, histologie).
++ le recueil des expositions présentes au moins 10 ans avant le diagnostic de fibrose pulmonaire | Vrai. Délai de 10 ans pour respecter le temps de latence et éviter la causalité inverse.
+- toutes les propositions précédentes sont fausses | Faux.
+- le recueil des expositions par auto-questionnaire | Faux. C'est une limite : déclaratif et rétrospectif, il expose au biais de mémorisation.
+- la sélection des cas à stade sévère de fibrose pulmonaire qui commençaient une oxygénothérapie au long cours | Faux. Cela limite l'extrapolation aux formes moins sévères et introduit les biais liés au sevrage tabagique exigé et à la survie.
