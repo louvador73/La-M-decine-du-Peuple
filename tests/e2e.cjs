@@ -534,12 +534,35 @@ function check(cond, msg) {
     await page.waitForSelector("text=Bonjour Karim");
 
     // Largeur : pas de défilement horizontal sur mobile
-    for (const p of ["/", "/libre", "/colle", "/ancrage", "/fiches", "/progression", "/rangs", "/boutique", "/classement", "/dossiers", "/rejoindre/instagram"]) {
+    for (const p of ["/", "/libre", "/colle", "/ancrage", "/outils", "/outils/ecg", "/fiches", "/progression", "/rangs", "/boutique", "/classement", "/dossiers", "/rejoindre/instagram"]) {
       await page.goto(BASE + p);
       await page.waitForTimeout(400);
       const w = await page.evaluate(() => document.documentElement.scrollWidth);
       check(w <= 390, `pas de débordement horizontal sur ${p} (${w}px)`);
     }
+    // Atlas ECG : les tracés dessinés en révision, puis le mode « Devine »
+    await page.goto(`${BASE}/outils`);
+    await shot("29-outils");
+    await page.click("text=Atlas ECG");
+    await page.waitForSelector(".ecg-slide");
+    check(await page.locator(".ecg-slide").count() === 33, "atlas ECG : 33 pathologies en diapos");
+    await shot("30-atlas-diapo");
+    await page.selectOption(".ecg-picker select", { label: "Flutter atrial" });
+    await page.waitForFunction(() => document.querySelector(".ecg-nav span")?.textContent?.startsWith("24 /"));
+    await page.waitForTimeout(600);
+    check(true, "atlas ECG : le menu amène à la pathologie choisie");
+    await page.screenshot({ path: path.join(OUT, "30b-atlas-flutter.png") });
+    await page.locator("#ecg-flutter .ecg-trace").click();
+    await page.waitForSelector(".ecg-zoom");
+    check(true, "atlas ECG : le tracé s'agrandit");
+    await page.screenshot({ path: path.join(OUT, "30c-atlas-zoom.png") });
+    await page.click(".ecg-zoom >> text=Fermer");
+    await page.click(".chip:has-text('Devine')");
+    await page.waitForSelector("text=Quel est ce tracé ?");
+    await page.locator(".ecg-card").first().locator(".ecg-choice").first().click();
+    await page.waitForSelector(".ecg-verdict");
+    check(await page.locator(".ecg-card").first().locator(".ecg-signs li").count() > 0, "atlas ECG : correction après le choix en mode Devine");
+    await shot("31-atlas-ecg-devine");
     await page.goto(`${BASE}/rangs`);
     await page.waitForSelector(".my-rank-name");
     check(await page.locator(".rank-tile").count() === 10 && await page.locator(".rank-tile.current").count() === 1,

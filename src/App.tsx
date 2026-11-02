@@ -9,6 +9,7 @@ import { PromosAdmin } from "./admin/PromosAdmin";
 import { QuestionsAdmin } from "./admin/QuestionsAdmin";
 import { SheetsAdmin } from "./admin/SheetsAdmin";
 import { ReportsAdmin } from "./admin/ReportsAdmin";
+import { EcgAdmin } from "./admin/EcgAdmin";
 import { TagsAdmin } from "./admin/TagsAdmin";
 import { UsersAdmin } from "./admin/UsersAdmin";
 import { AuthProvider, useAuth } from "./auth/AuthProvider";
@@ -16,6 +17,8 @@ import { Layout } from "./components/Layout";
 import { Spinner } from "./components/ui";
 import { isConfigured } from "./lib/supabase";
 import { AncragePage } from "./pages/AncragePage";
+import { EcgAtlasPage } from "./pages/EcgAtlasPage";
+import { ToolsPage } from "./pages/ToolsPage";
 import { CasesPage } from "./pages/CasesPage";
 import { HomePage } from "./pages/HomePage";
 import { LeaderboardPage } from "./pages/LeaderboardPage";
@@ -76,6 +79,8 @@ export function App() {
               <Route path="libre" element={<StudyPage key="libre" mode="libre" />} />
               <Route path="colle" element={<StudyPage key="colle" mode="colle" />} />
               <Route path="ancrage" element={<AncragePage />} />
+              <Route path="outils" element={<ToolsPage />} />
+              <Route path="outils/ecg" element={<EcgAtlasPage />} />
               <Route path="dossiers" element={<CasesPage />} />
               <Route path="fiches" element={<SheetsPage />} />
               <Route path="fiches/:id" element={<SheetView />} />
@@ -90,6 +95,7 @@ export function App() {
                   <Route path="tags" element={<TagsAdmin />} />
                   <Route path="banques" element={<BanksAdmin />} />
                   <Route path="fiches" element={<SheetsAdmin />} />
+                  <Route path="ecg" element={<EcgAdmin />} />
                   <Route element={<AdminOnly />}>
                     <Route path="comptes" element={<UsersAdmin />} />
                     <Route path="promos" element={<PromosAdmin />} />

@@ -7,6 +7,7 @@ const LINKS: [string, string][] = [
   ["/", "Accueil"],
   ["/libre", "S'entraîner"],
   ["/fiches", "Fiches de cours"],
+  ["/outils", "Outils"],
   ["/classement", "Communauté"],
   ["/boutique", "Boutique"],
 ];
@@ -31,7 +32,8 @@ export function Layout() {
           {LINKS.map(([to, label]) => (
             <NavLink key={to} to={to} end={to === "/"}
               className={({ isActive }) => (isActive || (to === "/libre" && TRAINING_PATHS.includes(pathname))
-                || (to === "/classement" && STANDINGS_PATHS.includes(pathname)) ? "active" : "")}>
+                || (to === "/classement" && STANDINGS_PATHS.includes(pathname))
+                || (to === "/outils" && pathname.startsWith("/outils")) ? "active" : "")}>
               {label}
             </NavLink>
           ))}
