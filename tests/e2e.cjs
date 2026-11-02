@@ -529,11 +529,11 @@ function check(cond, msg) {
     await shot("29-outils");
     await page.click("text=Atlas ECG");
     await page.waitForSelector(".ecg-tile");
-    check(await page.locator(".ecg-tile").count() === 17, "atlas ECG : galerie de 17 tracés dessinés");
+    check(await page.locator(".ecg-tile").count() === 33, "atlas ECG : galerie de 33 tracés dessinés");
     await shot("30-atlas-galerie");
     await page.click(".ecg-tile:has-text('Flutter atrial')");
     await page.waitForSelector("#ecg-flutter .ecg-signs");
-    check(await page.locator(".ecg-card").count() === 17, "atlas ECG : un clic ouvre le fil sur le tracé choisi");
+    check(await page.locator(".ecg-card").count() === 33, "atlas ECG : un clic ouvre le fil sur le tracé choisi");
     await page.screenshot({ path: path.join(OUT, "30b-atlas-flutter.png") });
     await page.click(".chip:has-text('Devine')");
     await page.waitForSelector("text=Quel est ce tracé ?");
