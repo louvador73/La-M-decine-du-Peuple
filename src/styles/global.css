@@ -641,7 +641,6 @@ button.folder { font: inherit; text-align: left; cursor: pointer; position: rela
 .signup-card .field small { font-size: 12px; }
 .consent { align-items: flex-start; padding: 0 0 12px; font-size: 13px; line-height: 1.45; }
 .consent input { margin-top: 3px; }
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .user-contact { display: block; }
 .prize-banner.warmup { border-style: dashed; }
 

@@ -25,7 +25,6 @@ export interface SignupInput {
   password: string;
   promo_id: string | null;
   consent: boolean;
-  website: string;
 }
 
 export const signup = (input: SignupInput) => call<{ username: string }>({ action: "signup", ...input });

@@ -12,7 +12,7 @@ export function SignupPage() {
   const navigate = useNavigate();
   const { data: invite, error: linkError } = useAsync(() => checkInvite(code), [code]);
   const [form, setForm] = useState({
-    username: "", first_name: "", last_name: "", email: "", password: "", confirm: "", promo_id: "", consent: false, website: "",
+    username: "", first_name: "", last_name: "", email: "", password: "", confirm: "", promo_id: "", consent: false,
   });
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -27,7 +27,7 @@ export function SignupPage() {
     try {
       const { username } = await signup({
         code, username: form.username, first_name: form.first_name, last_name: form.last_name, email: form.email,
-        password: form.password, promo_id: invite?.promo_id ?? (form.promo_id || null), consent: form.consent, website: form.website,
+        password: form.password, promo_id: invite?.promo_id ?? (form.promo_id || null), consent: form.consent,
       });
       await signIn(username, form.password);
       navigate("/", { replace: true });
@@ -116,9 +116,6 @@ export function SignupPage() {
                   onChange={(e) => set({ confirm: e.target.value })} />
               </label>
             </div>
-            {/* Piège à robots : invisible pour les humains. */}
-            <input className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" value={form.website}
-              onChange={(e) => set({ website: e.target.value })} />
             <label className="check consent">
               <input type="checkbox" checked={form.consent} onChange={(e) => set({ consent: e.target.checked })} />
               <span>
