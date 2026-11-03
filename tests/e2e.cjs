@@ -704,10 +704,16 @@ function check(cond, msg) {
     await page.click(".ecg-zoom >> text=Fermer");
     await page.click(".chip:has-text('Devine')");
     await page.waitForSelector("text=Quel est ce tracé ?");
-    await page.locator(".ecg-card").first().locator(".ecg-choice").first().click();
+    check(await page.locator(".ecg-card").count() === 1 && await page.isDisabled(".ecg-validate"), "atlas ECG Devine : un tracé à la fois, Valider grisé sans choix");
+    await page.locator(".ecg-choice").first().click();
+    check(await page.locator(".ecg-verdict").count() === 0, "atlas ECG Devine : pas de correction avant Valider");
+    await page.click(".ecg-validate");
     await page.waitForSelector(".ecg-verdict");
-    check(await page.locator(".ecg-card").first().locator(".ecg-signs li").count() > 0, "atlas ECG : correction après le choix en mode Devine");
+    check(await page.locator(".ecg-card .ecg-signs li").count() > 0, "atlas ECG : correction après validation en mode Devine");
     await shot("31-atlas-ecg-devine");
+    await page.click("button:has-text('Tracé suivant')");
+    await page.waitForSelector(".ecg-quiz-head >> text=2 /");
+    check(await page.locator(".ecg-verdict").count() === 0, "atlas ECG Devine : tracé suivant");
     await page.goto(`${BASE}/rangs`);
     await page.waitForSelector(".my-rank-name");
     check(await page.locator(".rank-tile").count() === 10 && await page.locator(".rank-tile.current").count() === 1,

@@ -39,7 +39,9 @@ function Trace({ card, showMarks }: { card: EcgCard; showMarks: boolean }) {
   );
 }
 
-function AtlasCard({ card, mode, all }: { card: EcgCard; mode: Mode; all: EcgCard[] }) {
+function AtlasCard({ card, mode, all, onValidate }: { card: EcgCard; mode: Mode; all: EcgCard[]; onValidate?: (ok: boolean) => void }) {
+  // Mode « Devine », comme un QCM : on sélectionne un diagnostic, puis on valide pour voir la correction.
+  const [selected, setSelected] = useState<string | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const choices = useMemo(() => choicesFor(card, all), [card, all]);
   const revealed = mode === "atlas" || picked !== null;
@@ -54,10 +56,14 @@ function AtlasCard({ card, mode, all }: { card: EcgCard; mode: Mode; all: EcgCar
       {mode === "devine" && (
         <div className="ecg-choices">
           {choices.map((c) => (
-            <button key={c} type="button" disabled={picked !== null}
-              className={`btn ecg-choice${picked !== null && c === card.title ? " ok" : ""}${picked === c && c !== card.title ? " bad" : ""}`}
-              onClick={() => setPicked(c)}>{c}</button>
+            <button key={c} type="button" disabled={picked !== null} aria-pressed={selected === c}
+              className={`btn ecg-choice${picked === null && selected === c ? " sel" : ""}${picked !== null && c === card.title ? " ok" : ""}${picked === c && c !== card.title ? " bad" : ""}`}
+              onClick={() => setSelected(c)}>{c}</button>
           ))}
+          {picked === null && (
+            <button type="button" className="btn primary ecg-validate" disabled={!selected}
+              onClick={() => { setPicked(selected); onValidate?.(selected === card.title); }}>Valider</button>
+          )}
         </div>
       )}
       {revealed && (
@@ -114,6 +120,41 @@ function Carousel({ cards, all }: { cards: EcgCard[]; all: EcgCard[] }) {
   );
 }
 
+// Mode « Devine » : un tracé à la fois, dans un ordre tiré au hasard à chaque partie, avec le score.
+function Quiz({ cards, all, onRestart }: { cards: EcgCard[]; all: EcgCard[]; onRestart: () => void }) {
+  const [i, setI] = useState(0);
+  const [score, setScore] = useState(0);
+  const [done, setDone] = useState(false); // tracé courant validé
+  const top = useRef<HTMLDivElement>(null);
+  if (!cards.length) return <p className="muted">Aucun tracé dans cette famille.</p>;
+  if (i >= cards.length) {
+    return (
+      <section className="card ecg-quiz-end">
+        <div className="big">{score} / {cards.length}</div>
+        <p className="muted">{score === cards.length ? "Sans faute 🔥" : "Recommence pour revoir les tracés ratés dans un autre ordre."}</p>
+        <button type="button" className="btn primary" onClick={onRestart}>Rejouer (nouvel ordre)</button>
+      </section>
+    );
+  }
+  return (
+    <div className="ecg-quiz" ref={top}>
+      <div className="ecg-quiz-head">
+        <span className="muted">{i + 1} / {cards.length}</span>
+        <span>Score {score}</span>
+      </div>
+      <AtlasCard key={cards[i].id} card={cards[i]} mode="devine" all={all}
+        onValidate={(ok) => { setDone(true); if (ok) setScore((n) => n + 1); }} />
+      {done && (
+        <div className="ecg-end">
+          <button type="button" className="btn primary" onClick={() => { setDone(false); setI(i + 1); top.current?.scrollIntoView({ block: "start" }); }}>
+            {i < cards.length - 1 ? "Tracé suivant" : "Voir mon score"}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 // Atlas ECG (onglet Outils) : chaque pathologie avec son ECG typique, en diapos à faire défiler ;
 // en mode « Devine », on choisit d'abord le diagnostic.
 export function EcgAtlasPage() {
@@ -143,15 +184,10 @@ export function EcgAtlasPage() {
       </div>
       <p className="muted small">
         {mode === "atlas" ? "Chaque pathologie avec son ECG typique : fais défiler, ou choisis-la dans le menu. Touche le tracé pour l'agrandir."
-          : "Regarde le tracé, choisis ton diagnostic, puis lis la correction."}
+          : "Comme un QCM : regarde le tracé, choisis ton diagnostic, valide, puis passe au suivant. Nouvel ordre à chaque partie."}
       </p>
       {mode === "atlas" ? <Carousel key={round} cards={shown} all={all} /> : (
-        <div className="ecg-feed" key={`${family}-${round}`}>
-          {shown.map((c) => <AtlasCard key={c.id} card={c} mode={mode} all={all} />)}
-          <div className="ecg-end">
-            <button type="button" className="btn primary" onClick={() => setRound((r) => r + 1)}>Recommencer avec d'autres tracés</button>
-          </div>
-        </div>
+        <Quiz key={`${family}-${round}`} cards={shown} all={all} onRestart={() => setRound((r) => r + 1)} />
       )}
     </>
   );

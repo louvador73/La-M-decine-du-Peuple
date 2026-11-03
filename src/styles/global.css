@@ -770,6 +770,11 @@ a.player-rank:hover { text-decoration: underline; }
 .ecg-choice:disabled { opacity: 1; }
 .ecg-choice.ok { border-color: #15803d; background: #e7f6ec; color: #14532d; }
 .ecg-choice.bad { border-color: #b91c1c; background: #fdeaea; color: #7f1d1d; }
+.ecg-choice.sel { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+.ecg-validate { grid-column: 1 / -1; justify-self: center; min-width: 200px; margin-top: 6px; }
+.ecg-quiz { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.ecg-quiz-head { display: flex; justify-content: space-between; font-weight: 600; }
+.ecg-quiz-end { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; margin-top: 12px; }
 .ecg-verdict { margin: 0; font-weight: 800; }
 .ecg-verdict.ok { color: #15803d; } .ecg-verdict.bad { color: #b91c1c; }
 .ecg-signs { margin: 0; padding-left: 20px; line-height: 1.5; }
