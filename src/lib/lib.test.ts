@@ -314,3 +314,34 @@ describe("ordre des QCM d'une session", () => {
     expect(draws.size).toBeGreaterThan(1);
   });
 });
+
+describe("atlas de radiologie", () => {
+  it("chaque coupe a des structures nommées une seule fois, avec une place pour le numéro", async () => {
+    const { RADIO_SLICES, anchor, labelLayout } = await import("./radio");
+    expect(RADIO_SLICES.length).toBeGreaterThanOrEqual(20);
+    expect(new Set(RADIO_SLICES.map((s) => s.id)).size).toBe(RADIO_SLICES.length);
+    for (const s of RADIO_SLICES) {
+      const names = s.structures.map((x) => x.name);
+      expect(new Set(names).size, s.id).toBe(names.length);
+      for (const st of s.structures) {
+        if (!st.shapes[0].e) expect(st.at, `${s.id} : ${st.name}`).toBeDefined();
+        const [x, y] = anchor(st);
+        expect(x > 0 && x < 400 && y > 0 && y < 300, `${s.id} : ${st.name}`).toBe(true);
+      }
+      expect(labelLayout(s)).toHaveLength(s.structures.length);
+      expect(s.signs.length).toBeGreaterThan(0);
+    }
+  });
+  it("propose 4 choix distincts dont la bonne réponse", async () => {
+    const { RADIO_SLICES, structureChoices, diagnosisChoices } = await import("./radio");
+    const { shuffle } = await import("./shuffle");
+    const a = RADIO_SLICES[0];
+    const c = structureChoices(a, a.structures[0].name, RADIO_SLICES, shuffle);
+    expect(new Set(c).size).toBe(4);
+    expect(c).toContain(a.structures[0].name);
+    const p = RADIO_SLICES.find((s) => s.group === "Sémiologie")!;
+    const d = diagnosisChoices(p, RADIO_SLICES, shuffle);
+    expect(new Set(d).size).toBe(4);
+    expect(d).toContain(p.title);
+  });
+});

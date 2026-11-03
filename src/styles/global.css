@@ -845,3 +845,17 @@ a.player-rank:hover { text-decoration: underline; }
 .tool-gram span { border-radius: 10px; color: #fff; font-weight: 800; text-align: center; padding: 14px 4px; }
 .tool-gram .pos { background: #6d28d9; }
 .tool-gram .neg { background: #db2777; }
+
+/* Atlas de radiologie */
+.radio-view { border-radius: 12px; overflow: hidden; background: #000; border: 1px solid #1f2937; }
+.ct-slice { display: block; width: 100%; height: auto; user-select: none; }
+.ct-pick, .ct-num { cursor: pointer; }
+.radio-exam { margin: 2px 0 0; }
+.radio-hide { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+.radio-current { margin: 0; padding: 10px 12px; border-radius: 10px; background: #fef9c3; color: #422006; font-size: 14px; }
+.radio-legend { margin: 0; padding-left: 26px; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 2px 14px; }
+.radio-legend button { background: none; border: 0; padding: 3px 4px; text-align: left; color: var(--text); font: inherit; font-size: 14px; cursor: pointer; border-radius: 6px; }
+.radio-legend button.on { background: #fef9c3; color: #422006; font-weight: 700; }
+.radio-note { margin: 0; }
+.tool-radio { border-color: #1f2937; background: #000; }
+.tool-radio svg { display: block; width: 100%; height: auto; }

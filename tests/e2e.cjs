@@ -468,6 +468,36 @@ function check(cond, msg) {
       await game.screenshot({ path: path.join(OUT, "17d-jeu-gram.png") });
       await game.close();
     }
+
+    // Atlas de radiologie : coupe numérotée, légende, quiz anatomie et quiz diagnostic
+    {
+      const rx = await ctx.newPage();
+      rx.on("pageerror", (e) => errors.push(e.message));
+      await rx.goto(`${BASE}/outils`);
+      await rx.click(".tool-card:has-text('Atlas de radiologie')");
+      await rx.waitForSelector(".radio-card .ct-slice");
+      await rx.selectOption(".ecg-picker select", { label: "Dissection aortique de type A" });
+      await rx.waitForSelector("[data-slice=dissection-a]");
+      await rx.click(".radio-legend button:has-text('Vrai chenal (aorte ascendante)')");
+      check(/plus petit/.test(await rx.textContent(".radio-current")), "radio : la légende nomme et explique la structure");
+      await rx.check(".radio-hide input");
+      check(await rx.locator(".radio-legend button:text-is('?')").count() > 3, "radio : « Cacher les noms » masque la légende");
+      await rx.screenshot({ path: path.join(OUT, "17e-radio-atlas.png") });
+      await rx.click(".chip:has-text('Quiz anatomie')");
+      await rx.click(".ecg-choice >> nth=0");
+      await rx.click(".ecg-validate");
+      await rx.waitForSelector(".ecg-verdict");
+      for (let i = 1; i < 15; i++) { await rx.click(".radio-next"); await rx.click(".ecg-choice >> nth=1"); await rx.click(".ecg-validate"); }
+      await rx.click(".radio-next");
+      check(/\d+ \/ 15/.test(await rx.textContent(".radio-end .big")), "radio : quiz anatomie sur 15");
+      await rx.click(".chip:has-text('Quiz diagnostic')");
+      check((await rx.textContent(".ecg-title")) === "Quel est le diagnostic ?", "radio : le diagnostic est caché avant la réponse");
+      await rx.click(".ecg-choice >> nth=0");
+      await rx.click(".ecg-validate");
+      await rx.waitForSelector(".ecg-verdict");
+      await rx.screenshot({ path: path.join(OUT, "17f-radio-quiz.png") });
+      await rx.close();
+    }
     delete dp.article_path;
     await page.click("button:has-text('Retour')");
     await page.click(".case-tile:has-text('Douleur thoracique')");
@@ -679,7 +709,7 @@ function check(cond, msg) {
     await page.waitForSelector("text=Bonjour Karim");
 
     // Largeur : pas de défilement horizontal sur mobile
-    for (const p of ["/", "/libre", "/colle", "/ancrage", "/outils", "/outils/ecg", "/fiches", "/progression", "/rangs", "/boutique", "/classement", "/dossiers", "/rejoindre/instagram"]) {
+    for (const p of ["/", "/libre", "/colle", "/ancrage", "/outils", "/outils/ecg", "/outils/radio", "/fiches", "/progression", "/rangs", "/boutique", "/classement", "/dossiers", "/rejoindre/instagram"]) {
       await page.goto(BASE + p);
       await page.waitForTimeout(400);
       const w = await page.evaluate(() => document.documentElement.scrollWidth);

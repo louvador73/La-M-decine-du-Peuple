@@ -15,6 +15,16 @@ export function ToolsPage() {
             <p className="muted small">{DRAWN_CARDS.length} tracés à reconnaître : rythme, conduction, ischémie. Clique sur un tracé pour voir les signes à repérer, ou teste-toi en mode « Devine ».</p>
           </div>
         </Link>
+        <Link to="/outils/radio" className="tool-card">
+          <div className="tool-visual tool-radio" aria-hidden="true">
+            <svg viewBox="0 0 400 140"><rect width="400" height="140" fill="#000" /><ellipse cx="200" cy="74" rx="150" ry="62" fill="#878787" /><ellipse cx="200" cy="76" rx="132" ry="50" fill="#050505" />
+              <path d="M150,40 C130,60 132,100 165,118 L250,120 C290,110 300,70 270,40 Z" fill="#2c2c2c" /><ellipse cx="180" cy="62" rx="14" ry="14" fill="#f6f6f6" /><ellipse cx="226" cy="54" rx="13" ry="11" fill="#f6f6f6" /><ellipse cx="234" cy="104" rx="11" ry="11" fill="#f6f6f6" /><ellipse cx="200" cy="124" rx="18" ry="12" fill="#ececec" /></svg>
+          </div>
+          <div>
+            <h2>Atlas de radiologie</h2>
+            <p className="muted small">Les coupes de scanner du SEPI 3 de cardio, étage par étage, et leur sémiologie (dissection, embolie, anévrisme…). Quiz anatomie et quiz diagnostic.</p>
+          </div>
+        </Link>
         <Link to="/outils/gram" className="tool-card">
           <div className="tool-visual tool-gram" aria-hidden="true"><span className="pos">Gram +</span><span className="neg">Gram −</span></div>
           <div>
