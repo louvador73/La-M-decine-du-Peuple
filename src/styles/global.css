@@ -605,6 +605,9 @@ button.folder { font: inherit; text-align: left; cursor: pointer; position: rela
 }
 
 /* Dossiers progressifs */
+.case-filter { margin: 4px 0 8px; }
+.case-group { margin-top: 18px; }
+.case-group-title { margin: 0 0 10px; font-size: 18px; }
 .case-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 .case-tile {
   display: flex; flex-direction: column; gap: 6px; padding: 16px; text-align: left; font: inherit; cursor: pointer;

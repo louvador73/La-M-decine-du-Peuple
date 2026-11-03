@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { caseQuestions } from "../api/content";
 import { TrainingHeader } from "../components/TrainingHeader";
-import { Empty, ErrorBox, Spinner } from "../components/ui";
+import { Chips, Empty, ErrorBox, Spinner } from "../components/ui";
 import { fmtScore, plural } from "../lib/format";
 import { useLibrary, useProgress } from "../lib/useLibrary";
 import { StudySession } from "../study/StudySession";
@@ -10,6 +10,8 @@ import type { CaseFile, Question } from "../types";
 type Correction = "each" | "exam";
 
 const CHOICE_KEY = "dossiers.correction";
+const OTHER = "Autres";
+const ALL = "Toutes";
 
 function lastChoice(): Correction {
   try {
@@ -26,6 +28,7 @@ export function CasesPage() {
   const [running, setRunning] = useState<{ file: CaseFile; questions: Question[]; correction: Correction } | null>(null);
   const [choosing, setChoosing] = useState<{ file: CaseFile; questions: Question[] } | null>(null);
   const [correction, setCorrection] = useState<Correction>(lastChoice);
+  const [subject, setSubject] = useState(ALL);
 
   if (e1 || e2) return <ErrorBox message={(e1 || e2)!} />;
   if (!lib || !progress) return <Spinner />;
@@ -82,9 +85,46 @@ export function CasesPage() {
   }
 
   const bankName = new Map(lib.banks.map((b) => [b.id, b.name]));
+  // Matière d'un dossier : le tag UE le plus fréquent parmi ses questions.
+  const ueOf = (questions: Question[]) => {
+    const n = new Map<string, number>();
+    questions.forEach((q) => q.tag_ids.forEach((id) => {
+      const t = lib.tagById.get(id);
+      if (t?.category === "UE") n.set(t.name, (n.get(t.name) ?? 0) + 1);
+    }));
+    return [...n].sort((a, b) => b[1] - a[1])[0]?.[0] ?? OTHER;
+  };
   const files = lib.cases
-    .map((file) => ({ file, questions: caseQuestions(lib.questions, file.id) }))
+    .map((file) => { const questions = caseQuestions(lib.questions, file.id); return { file, questions, ue: ueOf(questions) }; })
     .filter((c) => c.questions.length > 0);
+  const subjects = [...new Set(files.map((c) => c.ue))].sort((a, b) => (a === OTHER ? 1 : b === OTHER ? -1 : a.localeCompare(b, "fr")));
+  const shown = subjects.filter((u) => subject === ALL || u === subject);
+
+  const tile = ({ file, questions }: { file: CaseFile; questions: Question[] }) => {
+    const last = questions.map((q) => progress.lastByQuestion.get(q.id));
+    const done = last.filter(Boolean).length;
+    const score = last.reduce((n, a) => n + (a?.score ?? 0), 0);
+    return (
+      <button type="button" key={file.id} className="case-tile" onClick={() => setChoosing({ file, questions })}>
+        <span className="case-steps" aria-hidden="true">
+          {questions.map((q, i) => {
+            const a = last[i];
+            return <span key={q.id} className={"step-dot " + (!a ? "" : a.score === 1 ? "g" : a.score > 0 ? "o" : "r")} />;
+          })}
+        </span>
+        <span className="case-name">{file.title}</span>
+        <span className="muted small">
+          {[file.bank_id && bankName.get(file.bank_id), plural(questions.length, "question")].filter(Boolean).join(" · ")}
+        </span>
+        <span className="case-status">
+          {done === 0 ? "Jamais fait"
+            : done < questions.length ? `Commencé · ${done} / ${questions.length}`
+            : `Dernier score : ${fmtScore(score)} / ${questions.length}`}
+        </span>
+        <span className="btn primary small-btn case-go">{done ? "Refaire" : "Commencer"} ▸</span>
+      </button>
+    );
+  };
 
   return (
     <>
@@ -96,33 +136,23 @@ export function CasesPage() {
       {files.length === 0 ? (
         <Empty>Aucun dossier progressif pour l'instant. Un admin peut en importer depuis Admin → Importer.</Empty>
       ) : (
-        <div className="case-grid">
-          {files.map(({ file, questions }) => {
-            const last = questions.map((q) => progress.lastByQuestion.get(q.id));
-            const done = last.filter(Boolean).length;
-            const score = last.reduce((n, a) => n + (a?.score ?? 0), 0);
+        <>
+          {subjects.length > 1 && (
+            <div className="case-filter">
+              <Chips value={subject} onChange={setSubject}
+                options={[[ALL, "Toutes les matières"], ...subjects.map((u): [string, string] => [u, u])]} />
+            </div>
+          )}
+          {shown.map((u) => {
+            const list = files.filter((c) => c.ue === u);
             return (
-              <button type="button" key={file.id} className="case-tile" onClick={() => setChoosing({ file, questions })}>
-                <span className="case-steps" aria-hidden="true">
-                  {questions.map((q, i) => {
-                    const a = last[i];
-                    return <span key={q.id} className={"step-dot " + (!a ? "" : a.score === 1 ? "g" : a.score > 0 ? "o" : "r")} />;
-                  })}
-                </span>
-                <span className="case-name">{file.title}</span>
-                <span className="muted small">
-                  {[file.bank_id && bankName.get(file.bank_id), plural(questions.length, "question")].filter(Boolean).join(" · ")}
-                </span>
-                <span className="case-status">
-                  {done === 0 ? "Jamais fait"
-                    : done < questions.length ? `Commencé · ${done} / ${questions.length}`
-                    : `Dernier score : ${fmtScore(score)} / ${questions.length}`}
-                </span>
-                <span className="btn primary small-btn case-go">{done ? "Refaire" : "Commencer"} ▸</span>
-              </button>
+              <section key={u} className="case-group">
+                {subjects.length > 1 && <h2 className="case-group-title">{u} <span className="muted small">· {plural(list.length, "dossier")}</span></h2>}
+                <div className="case-grid">{list.map(tile)}</div>
+              </section>
             );
           })}
-        </div>
+        </>
       )}
     </>
   );

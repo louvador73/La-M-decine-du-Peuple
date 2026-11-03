@@ -335,8 +335,25 @@ function check(cond, msg) {
     lounis.leaderboard_visible = true;
 
     // Dossier progressif fait par Amine : questions débloquées une à une
+    // Dossiers rangés par matière : un second dossier, rattaché à une UE, fait apparaître le tri.
+    const ueCardio = backend.db.tags.find((t) => t.name === "UE 2 - Cardio" && t.category === "UE");
+    const model = backend.db.questions.find((q) => q.case_id);
+    const extraCase = { id: "dp-tri-matiere", bank_id: null, title: "Syncope à l'effort", intro: "Mme S., 70 ans.", image_url: null, source: null, created_at: new Date().toISOString() };
+    const extraQ = { ...model, id: "q-tri-matiere", case_id: extraCase.id, case_step: 1 };
+    backend.db.case_files.push(extraCase);
+    backend.db.questions.push(extraQ);
+    backend.db.question_tags.push({ question_id: extraQ.id, tag_id: ueCardio.id });
     await page.click(".nav >> text=S'entraîner");
     await page.click(".modes >> text=Dossiers");
+    await page.waitForSelector(".case-group-title:has-text('UE 2 - Cardio')");
+    check(await page.isVisible(".case-group-title:has-text('Autres')"), "dossiers rangés par matière (dossier sans UE dans « Autres »)");
+    await page.click(".case-filter button.chip:has-text('UE 2 - Cardio')");
+    check(await page.locator(".case-tile").count() === 1 && await page.isVisible(".case-tile:has-text('Syncope')"), "filtre des dossiers par matière");
+    await shot("17b-dossiers-matieres");
+    await page.click(".case-filter button.chip:has-text('Toutes les matières')");
+    backend.db.case_files = backend.db.case_files.filter((c) => c.id !== extraCase.id);
+    backend.db.questions = backend.db.questions.filter((q) => q.id !== extraQ.id);
+    backend.db.question_tags = backend.db.question_tags.filter((qt) => qt.question_id !== extraQ.id);
     await page.click(".case-tile:has-text('Douleur thoracique')");
     await page.waitForSelector("text=Comment veux-tu être corrigé ?");
     await page.click("button:has-text('Commencer le dossier')");
