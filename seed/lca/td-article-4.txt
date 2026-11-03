@@ -1,13 +1,13 @@
 # Format : « # DP Titre », « @ énoncé du dossier », « Q énoncé » (QRM) / « Q* » (QRU) / « R » (réponse courte),
 # « + » proposition juste / « - » fausse, « | » sépare l'explication, « = » réponses acceptées (séparées par ;), « ! » commentaire.
 # DP Copeptine et exclusion rapide de l'infarctus (Reichlin 2009)
-@ Lis l'article avant de commencer : Reichlin T et al. « Incremental Value of Copeptin for Rapid Rule Out of Acute Myocardial Infarction ». J Am Coll Cardiol 2009;54:60-8 (doi 10.1016/j.jacc.2009.01.076), fourni pour le TD. En bref : étude diagnostique prospective, monocentrique (urgences de Bâle). 492 patients consécutifs consultant pour une douleur évocatrice d'infarctus (IDM) de moins de 12 h ; 5 exclus faute de dosage, 487 analysés. Troponine T et copeptine dosées à l'admission (copeptine congelée puis dosée en aveugle). Diagnostic de référence établi par 2 cardiologues indépendants, en aveugle de la copeptine, à partir de tout le dossier, de l'admission à J60. IDM chez 81 patients (17 %), dont 30 avec sus-décalage du ST. Corrigé : questions 2 à 4 vérifiées sur le corrigé du TD ; les autres réponses sont établies par La Médecine du Peuple à partir de l'article, en attente du corrigé officiel : signale toute erreur.
+@ Lis l'article avant de commencer : Reichlin T et al. « Incremental Value of Copeptin for Rapid Rule Out of Acute Myocardial Infarction ». J Am Coll Cardiol 2009;54:60-8 (doi 10.1016/j.jacc.2009.01.076), fourni pour le TD. En bref : étude diagnostique prospective, monocentrique (urgences de Bâle). 492 patients consécutifs consultant pour une douleur évocatrice d'infarctus (IDM) de moins de 12 h ; 5 exclus faute de dosage, 487 analysés. Troponine T et copeptine dosées à l'admission (copeptine congelée puis dosée en aveugle). Diagnostic de référence établi par 2 cardiologues indépendants, en aveugle de la copeptine, à partir de tout le dossier, de l'admission à J60. IDM chez 81 patients (17 %), dont 30 avec sus-décalage du ST. Corrigé : vérifié sur le corrigé du TD.
 Q L'électrocardiogramme réalisé aux urgences chez un patient admis avec une douleur évocatrice d'infarctus du myocarde :
 - a une sensibilité proche de 1 (100%) pour le diagnostic d'infarctus du myocarde. | Faux. Un quart à un tiers des IDM se présentent sans modification ECG significative.
 - Toutes les propositions précédentes sont fausses. | Faux.
 - exclut le diagnostic d'infarctus en absence de signes électrocardiographiques d'ischémie myocardique. | Faux. Pour la même raison, un ECG normal ne permet pas d'exclure l'IDM (« ECG is of little help to rule out AMI »).
 - est l'examen de référence (gold standard) pour le diagnostic d'infarctus du myocarde. | Faux. Le diagnostic repose sur la nécrose (cinétique de la troponine) dans un contexte d'ischémie.
-+ doit déclencher sans délai une stratégie de reperfusion en cas de sus-décalage du segment ST. | Vrai. Un sus-décalage persistant du ST (STEMI) impose une reperfusion en urgence, sans attendre la biologie.
++ doit déclencher sans délai une stratégie de reperfusion en cas de sus-décalage du segment ST. | Vrai (corrigé du TD). STEMI : revascularisation en urgence (angioplastie primaire ou fibrinolyse). Un sus-décalage persistant du ST (STEMI) impose une reperfusion en urgence, sans attendre la biologie.
 Q Le dosage sanguin de la troponine T chez un patient admis aux urgences avec une douleur évocatrice d'infarctus du myocarde :
 - dépasse le seuil de 0,04 µg/L en présence d'un angor instable. | Faux (corrigé du TD). Dans l'étude, l'angor instable est défini par une troponine T normale : douleur thoracique, ECG normal ou non concluant, troponine normale.
 + Toutes les propositions précédentes sont fausses | Vrai. Aucune autre proposition n'est exacte.
@@ -65,8 +65,8 @@ Q L'estimation ponctuelle de la valeur prédictive négative du dosage sanguin c
 - une valeur de copeptine >=14 pmol/L ET une valeur de troponine T > 0,01 µg/L à l'admission. | Faux. Avec « ET », le test ne serait positif que si les deux marqueurs l'étaient : ce n'est pas la règle étudiée.
 - une valeur de copeptine > 14 pmol/L ET une valeur de troponine T < = 0,01 µg/L à l'admission. | Faux. Combinaison incohérente avec la règle de l'étude.
 - une valeur de copeptine < 14 pmol/L OU une valeur de troponine T < = 0,01 µg/L à l'admission. | Faux. L'IDM n'est exclu que si les DEUX marqueurs sont négatifs (copeptine < 14 ET troponine ≤ 0,01), pas l'un ou l'autre.
-+ une valeur de copeptine >= 14 pmol/L OU une valeur de troponine T > 0,01 µg/L à l'admission. | Vrai (point discuté). C'est la définition du test combiné positif : positif si l'un des deux marqueurs l'est. Sa VPN (probabilité de ne pas avoir d'IDM quand le test est négatif, c'est-à-dire copeptine < 14 ET troponine ≤ 0,01) vaut 99,7 %.
-- Toutes les propositions précédentes sont fausses. | Faux.
+- une valeur de copeptine >= 14 pmol/L OU une valeur de troponine T > 0,01 µg/L à l'admission. | Faux (corrigé du TD). C'est la définition d'un test combiné POSITIF ; la VPN de 99,7 % concerne les patients négatifs pour les deux marqueurs.
++ Toutes les propositions précédentes sont fausses. | Vrai (corrigé du TD). La bonne réponse est « copeptine < 14 pmol/L ET troponine T ≤ 0,01 µg/L à l'admission », qui ne figure pas parmi les propositions : l'IDM n'est exclu que si les deux marqueurs sont négatifs.
 R Quelle est l'estimation de l'aire sous la courbe ROC du dosage sanguin combiné de la troponine T et de la copeptine à l'admission pour le diagnostic d'infarctus du myocarde ?
 = 0,97; 0.97
 ! AUC 0,97 (IC 95 % 0,95 à 0,98), contre 0,86 (0,80 à 0,92) pour la troponine T seule et 0,75 (0,69 à 0,81) pour la copeptine seule.
@@ -90,9 +90,9 @@ Q Les précautions prises pour limiter les biais potentiels dans l'estimation de
 - Toutes les propositions précédentes sont fausses. | Faux.
 Q L'incorporation de la valeur de la troponine T mesurée à l'admission dans la stratégie de référence :
 + a pu atténuer la valeur ajoutée de la copeptine pour le diagnostic de l'infarctus du myocarde. | Vrai. Si la performance de la troponine est surestimée, le gain apporté par la copeptine paraît plus faible.
-- aurait pu être contournée en dosant la troponine I pour le diagnostic de référence. | Faux. Troponines I et T mesurent la même nécrose : le problème d'incorporation persisterait.
++ aurait pu être contournée en dosant la troponine I pour le diagnostic de référence. | Vrai (corrigé du TD). Utiliser un autre test (troponine I) pour le diagnostic de référence que celui évalué (troponine T) évite que le test évalué fasse partie de la référence.
 + a pu contribuer à surestimer la valeur diagnostique de la troponine T à l'admission. | Vrai. Biais d'incorporation : le test évalué fait partie de la référence, ce qui gonfle sa performance.
-+ se justifiait par le fait que la troponine constitue le test de référence de la nécrose myocardique. | Vrai (point discuté). La définition de l'IDM repose sur la cinétique de la troponine : l'incorporation est inévitable, même si elle biaise l'évaluation.
++ se justifiait par le fait que la troponine constitue le test de référence de la nécrose myocardique. | Vrai (corrigé du TD). La définition de l'IDM repose sur la cinétique de la troponine : l'incorporation est inévitable, même si elle biaise l'évaluation.
 - Toutes les propositions précédentes sont fausses. | Faux.
 Q Les arguments plaidant en faveur de la validité des résultats de cette étude incluaient :
 + un effectif d'exclusions limité. | Vrai. 5 exclus sur 492 (1 %).
@@ -115,6 +115,6 @@ Q Compte-tenu des résultats de cette étude, on ne peut pas utiliser en routine
 Q Compte-tenu des résultats de cette étude, on ne peut pas utiliser en routine le dosage sanguin combiné de la copeptine et de la troponine T pour exclure le diagnostic d'infarctus du myocarde en présence d'un sus-décalage du segment ST à l'électrocardiogramme car :
 - l'aire sous la courbe ROC était inférieure à 1,00. | Faux. Aucun test n'a une aire de 1 ; ce n'est pas l'argument.
 - la prévalence de l'infarctus du myocarde avec sus-décalage du segment ST était faible dans l'étude. | Faux. Les performances restent identiques sans les STEMI ; la raison est clinique, pas statistique.
-- le diagnostic de référence était l'infarctus du myocarde avec ou sans sus-décalage du segment ST. | Faux. Les STEMI font partie du diagnostic de référence ; ce n'est pas ce qui empêche l'usage.
++ le diagnostic de référence était l'infarctus du myocarde avec ou sans sus-décalage du segment ST. | Vrai (corrigé du TD). La performance est établie sur l'ensemble des IDM, sans permettre de conclure pour le seul sous-groupe des STEMI.
 + la décision de revascularisation en urgence ne doit pas être retardée par le dosage des marqueurs sanguins d'infarctus du myocarde. | Vrai. Un STEMI se prend en charge sur la clinique et l'ECG ; la biologie n'a pas sa place dans la décision.
 - Toutes les propositions précédentes sont fausses. | Faux.
