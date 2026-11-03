@@ -1,0 +1,52 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><title>LCA 3 · Tests diagnostiques</title></head><body>
+<header><span class="tag">Fiche LCA 3 / 5</span><h1>Évaluer un test diagnostique</h1><p>Se, Sp, rapports de vraisemblance, ROC, valeurs prédictives · 10 points critiques · STARD</p></header>
+
+<h2>1. Vocabulaire</h2>
+<div class="def"><b>Test diagnostique</b> : toute méthode qui apporte une information sur l'état de santé (interrogatoire, examen clinique, biologie, imagerie, épreuves fonctionnelles, anatomopathologie). Réponse <b>binaire</b>, <b>ordinale</b> ou <b>quantitative</b>. <b>Accuracy</b> : niveau d'accord entre le test évalué (test index) et la <b>méthode de référence</b>.</div>
+<table>
+<tr><th></th><th>Malades (M+)</th><th>Non malades (M−)</th></tr>
+<tr><td><b>Test +</b></td><td>Vrais positifs (VP)</td><td>Faux positifs (FP)</td></tr>
+<tr><td><b>Test −</b></td><td>Faux négatifs (FN)</td><td>Vrais négatifs (VN)</td></tr>
+</table>
+
+<h2>2. Caractéristiques intrinsèques (ne dépendent pas de la prévalence)</h2>
+<table>
+<tr><th>Indice</th><th>Définition</th><th>À retenir</th></tr>
+<tr><td><b>Sensibilité (Se)</b></td><td>P(test + | malade) = VP / (VP + FN)</td><td>Se = 1 : un test <b>négatif exclut</b> la maladie.</td></tr>
+<tr><td><b>Spécificité (Sp)</b></td><td>P(test − | non malade) = VN / (VN + FP)</td><td>On parle surtout du taux de faux positifs = 1 − Sp. Sp = 1 : un test <b>positif affirme</b> la maladie (pathognomonique).</td></tr>
+<tr><td><b>Indice de Youden</b></td><td>Se + Sp − 1</td><td>Mesure synthétique, sans sens probabiliste.</td></tr>
+<tr><td><b>RV du test positif</b></td><td>Se / (1 − Sp)</td><td>Combien de fois un test + est plus probable chez le malade. <b>&gt; 10 : informatif</b>.</td></tr>
+<tr><td><b>RV du test négatif</b></td><td>(1 − Se) / Sp, entre 0 et 1</td><td><b>&lt; 0,1 : informatif</b>. Permet de calculer la probabilité post-test (Bayes).</td></tr>
+</table>
+<p>Se et Sp ne dépendent pas de la prévalence, mais ne sont pas directement utilisables par le clinicien. Tous ces indices s'encadrent d'un <b>IC à 95 %</b>.</p>
+<h3>Courbe ROC (tests quantitatifs)</h3>
+<p>Sensibilité en fonction de 1 − Sp pour chaque seuil. <b>Aire sous la courbe (AUC)</b> : probabilité qu'un malade pris au hasard ait une valeur plus élevée qu'un non-malade pris au hasard. <b>AUC = 0,5 : hasard</b> ; AUC = 1 : discrimination parfaite. Sert à comparer des tests (avec IC).</p>
+<div class="trap">La valeur « neutre » d'une AUC est 0,5, pas 1 : une AUC de 0,97 est excellente, pas « trop proche de 1 » (TD 4).</div>
+
+<h2>3. Valeurs prédictives (dépendent de la prévalence)</h2>
+<table>
+<tr><th>VPP = P(malade | test +)</th><th>VPN = P(non malade | test −)</th></tr>
+<tr><td>Sert à <b>poser</b> le diagnostic.</td><td>Sert à <b>exclure</b> le diagnostic.</td></tr>
+</table>
+<p>Directement interprétables par le clinicien, mais varient fortement avec la <b>prévalence</b> (donc avec le contexte d'utilisation du test).</p>
+<div class="tip">Test combiné « positif si A <b>ou</b> B positif » : il exclut la maladie seulement si A <b>et</b> B sont négatifs. Sa VPN se rapporte aux sujets négatifs aux deux tests (TD 4 : copeptine &lt; 14 ET troponine ≤ 0,01).</div>
+
+<h2>4. Lecture critique en 3 étapes</h2>
+<p>1) Les résultats sont-ils <b>valides</b> (validité interne) ? 2) Le test <b>discrimine</b>-t-il malades et non malades (performances) ? 3) Est-il <b>applicable</b> à mes patients (validité externe : disponibilité, coût, impact réel sur les pratiques et les patients) ?</p>
+<h3>Les 10 points critiques de validité interne</h3>
+<table>
+<tr><th>Point</th><th>Biais si non respecté</th></tr>
+<tr><td>1. Spectre des patients représentatif de la pratique</td><td><b>Biais de spectre</b> (Se varie avec la sévérité, Sp avec les diagnostics différentiels). Éviter les schémas cas-témoins.</td></tr>
+<tr><td>2. Méthode de référence appropriée</td><td>Les références parfaites sont rares.</td></tr>
+<tr><td>3. Délai court entre test et référence</td><td>Guérison, traitement, progression ou apparition de la maladie entre les deux.</td></tr>
+<tr><td>4. Référence appliquée à <b>tous</b> les patients</td><td><b>Biais de vérification partielle</b></td></tr>
+<tr><td>5. Même référence pour tous, quel que soit le résultat du test</td><td><b>Biais de vérification différentielle</b></td></tr>
+<tr><td>6. Référence indépendante du test évalué</td><td><b>Biais d'incorporation</b> : surestime les performances du test (TD 4 : troponine incluse dans le diagnostic d'infarctus).</td></tr>
+<tr><td>7-8. Interprétations en <b>aveugle</b> (référence ↔ test)</td><td>Biais de révision</td></tr>
+<tr><td>9. Résultats ininterprétables rapportés</td><td>Conditionne l'utilité du test en routine.</td></tr>
+<tr><td>10. Retraits de l'étude décrits</td><td>Perdus de vue, sorties.</td></tr>
+</table>
+<p>Erreurs : <b>biais</b> (sur- ou sous-estimation des performances) et <b>imprécision</b> (hasard, petits effectifs). Recommandations <b>STARD</b> (2003, 25 items, diagramme de flux des patients).</p>
+
+<p class="src">Fiche rédigée par La Médecine du Peuple d'après le cours de LCA D1 (SEPI 1, chapitre 2) et le TD 4. Signale toute erreur sur le site.</p>
+</body></html>

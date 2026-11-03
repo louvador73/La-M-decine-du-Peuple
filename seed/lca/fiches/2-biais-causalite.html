@@ -1,0 +1,67 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><title>LCA 2 · Biais, confusion et causalité</title></head><body>
+<header><span class="tag">Fiche LCA 2 / 5</span><h1>Biais, confusion et causalité</h1><p>Erreur aléatoire · biais · facteurs de confusion · interaction · critères de Hill</p></header>
+
+<h2>1. Deux sources d'erreur</h2>
+<table>
+<tr><th>Erreur aléatoire (imprécision)</th><th>Biais (erreur systématique)</th></tr>
+<tr><td>Reflète les <b>fluctuations d'échantillonnage</b> ; les valeurs vont dans toutes les directions.<br>Réduite en <b>augmentant la taille de l'échantillon</b>, en stratifiant le plan d'échantillonnage, avec de meilleurs instruments.<br>Quantifiée par l'<b>intervalle de confiance</b> (précision = inverse de l'erreur standard).</td>
+<td>Fausse toutes les valeurs <b>dans une seule direction</b> (sur- ou sous-estimation).<br><b>Pas influencé par la taille de l'échantillon.</b><br>Sources et amplitude difficiles à évaluer. Peut créer une association qui n'existe pas, ou en masquer une qui existe.</td></tr>
+</table>
+<div class="trap">Augmenter l'effectif améliore la précision mais ne corrige pas un biais (ex. : biais de sélection dû aux perdus de vue).</div>
+<div class="def"><b>Validité interne</b> : absence de biais dans l'estimation d'un paramètre (biais de sélection, d'information, de confusion). <b>Validité externe</b> : résultats applicables à d'autres populations (caractère généralisable).</div>
+
+<h2>2. Les trois familles de biais</h2>
+<h3>Biais de sélection</h3>
+<p>Erreur systématique liée au mode de <b>sélection ou de suivi</b> des sujets.</p>
+<ul>
+<li>Cas-témoins : <b>biais de survie sélective</b> quand seuls des cas prévalents sont recrutés ; témoins hospitaliers non représentatifs (on préfère des témoins de la population générale).</li>
+<li>Cohorte : <b>attrition</b>, <b>perdus de vue</b>, sujets exclus pour données manquantes.</li>
+<li>Cadre : population cible → population source → échantillon (idéalement tiré au sort dans la population source). Écart échantillon / population : erreur aléatoire. Écart population source / cible : biais de sélection.</li>
+</ul>
+<h3>Biais d'information (de classement)</h3>
+<p>Erreur de <b>mesure ou de classification</b> : information non recueillie de la même façon chez les exposés et non exposés (cohorte) ou chez les cas et les témoins (cas-témoins). Ex. : biais de mémorisation des cas.</p>
+<table>
+<tr><th>Non différentiel</th><th>Différentiel</th></tr>
+<tr><td>L'erreur est la même dans les deux groupes (ex. : appareil mal réglé). Rapproche le RR / OR de la valeur neutre 1.</td><td>L'erreur diffère entre les groupes (ex. : mémorisation). Peut rapprocher le RR / OR de 1 ou l'en éloigner.</td></tr>
+</table>
+<h3>Biais de confusion</h3>
+<div class="def"><b>Facteur de confusion</b> : variable associée <b>à la fois</b> à l'exposition et à l'événement de santé. Ce n'est <b>pas</b> un facteur intermédiaire (situé sur le chemin causal entre l'exposition et la maladie).</div>
+<table>
+<tr><th>Méthode de contrôle</th><th>Principe</th><th>Limites</th></tr>
+<tr><td><b>Randomisation</b></td><td>S'affranchit des facteurs connus et inconnus</td><td>Seulement dans les essais</td></tr>
+<tr><td><b>Restriction</b></td><td>Exclure les sujets porteurs du facteur</td><td>↓ effectif, ↓ puissance, ↓ validité externe (↑ validité interne)</td></tr>
+<tr><td><b>Appariement</b></td><td>Chaque cas associé à un témoin semblable pour le facteur</td><td>Recrutement complexe ; l'association facteur–maladie ne peut plus être étudiée</td></tr>
+<tr><td><b>Stratification / ajustement</b></td><td>Mesure dans chaque strate (n facteurs → 2ⁿ strates), puis mesure ajustée = moyenne pondérée des strates</td><td>Limité à peu de facteurs</td></tr>
+<tr><td><b>Analyse multivariée</b></td><td>Régression logistique (OR ajustés, critère binaire), modèle de Cox (survie)</td><td>Ne corrige que les facteurs mesurés</td></tr>
+</table>
+<div class="tip">Si la mesure ajustée diffère de la mesure brute, il y a confusion : on retient la mesure <b>ajustée</b>. Un facteur non mesuré (ex. : QI maternel) laisse une <b>confusion résiduelle</b>.</div>
+
+<h2>3. Interaction (modification d'effet)</h2>
+<div class="def"><b>Interaction</b> : l'association entre l'exposition et la maladie <b>varie</b> (qualitativement ou quantitativement) selon la valeur d'un troisième facteur. Ex. du TD 3 : l'effet du tabac sur la fibrose est plus fort chez les hommes exposés professionnellement (OR 4,63) que chez les non exposés (OR 1,97).</div>
+<div class="trap">Confusion ≠ interaction : un facteur de confusion fausse l'estimation globale (on l'ajuste) ; un facteur d'interaction change l'effet d'une strate à l'autre (on présente les résultats par strate).</div>
+
+<h2>4. De l'association à la causalité</h2>
+<p><b>3 questions</b> : 1) L'association est-elle statistiquement significative ? 2) De quel type est-elle : <b>indirecte</b> (facteur de confusion), <b>factice</b> (biais ou hasard) ou <b>causale</b> ? 3) Quel est l'impact de l'exposition sur la fréquence de la maladie ?</p>
+<h3>Critères de Hill</h3>
+<div class="two">
+<ul>
+<li><b>Séquence temporelle</b> (l'exposition précède la maladie) : <b>indispensable</b></li>
+<li><b>Intensité</b> de l'association (RR ou OR élevé)</li>
+<li>Relation <b>dose-effet</b></li>
+<li><b>Réplicabilité</b> (reproductibilité dans les études antérieures)</li>
+<li><b>Spécificité</b> (remise en question)</li>
+</ul>
+<ul>
+<li><b>Plausibilité</b> biologique</li>
+<li><b>Cohérence</b> dans le temps et l'espace</li>
+<li><b>Analogie</b></li>
+<li><b>Preuve expérimentale</b></li>
+</ul>
+</div>
+<div class="tip">Critères <b>internes</b> à l'étude (ce que l'article démontre lui-même) : séquence temporelle, force de l'association, dose-effet, cohérence interne (prise en compte des biais et facteurs de confusion, ex. ajustement sur l'âge). Critères <b>externes</b> : cohérence avec les autres études, plausibilité biologique, modèles animaux.</div>
+<h3>Mesures d'impact</h3>
+<p><b>Fraction étiologique chez les exposés</b> = (RR − 1) / RR : proportion des cas exposés attribuable à l'exposition. <b>Fraction étiologique dans la population</b> (risque attribuable) : proportion des cas de la population attribuable à l'exposition.</p>
+<p>Recommandations <b>STROBE</b> (2007) : transparence des études observationnelles.</p>
+
+<p class="src">Fiche rédigée par La Médecine du Peuple d'après le cours de LCA D1 (SEPI 1) et les TD. Signale toute erreur sur le site.</p>
+</body></html>
