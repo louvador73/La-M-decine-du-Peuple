@@ -41,7 +41,12 @@ export async function deleteSheet(sheet: CourseSheet) {
 
 // Lien temporaire (1 h) vers le PDF.
 export async function sheetUrl(sheet: CourseSheet): Promise<string> {
-  const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(sheet.file_path, 3600);
+  return privateFileUrl(sheet.file_path);
+}
+
+// Lien temporaire (1 h) vers un PDF du bucket privé (fiche, article de TD).
+export async function privateFileUrl(path: string): Promise<string> {
+  const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(path, 3600);
   if (error || !data) throw new Error(error?.message ?? "Lien indisponible");
   return data.signedUrl;
 }

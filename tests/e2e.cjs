@@ -341,6 +341,9 @@ function check(cond, msg) {
     const extraCase = { id: "dp-tri-matiere", bank_id: null, title: "Syncope à l'effort", intro: "Mme S., 70 ans.", image_url: null, source: null, created_at: new Date().toISOString() };
     const extraQ = { ...model, id: "q-tri-matiere", case_id: extraCase.id, case_step: 1 };
     backend.db.case_files.push(extraCase);
+    // Lien vers l'article du TD (PDF privé, lien signé)
+    const dp = backend.db.case_files.find((c) => c.title.includes("Douleur thoracique"));
+    dp.article_path = "lca/td-article-test.pdf";
     backend.db.questions.push(extraQ);
     backend.db.question_tags.push({ question_id: extraQ.id, tag_id: ueCardio.id });
     await page.click(".nav >> text=S'entraîner");
@@ -354,6 +357,12 @@ function check(cond, msg) {
     backend.db.case_files = backend.db.case_files.filter((c) => c.id !== extraCase.id);
     backend.db.questions = backend.db.questions.filter((q) => q.id !== extraQ.id);
     backend.db.question_tags = backend.db.question_tags.filter((qt) => qt.question_id !== extraQ.id);
+    await page.click(".case-tile:has-text('Douleur thoracique')");
+    await page.waitForSelector("text=Comment veux-tu être corrigé ?");
+    await page.waitForSelector("a.article-link[href*='lca/td-article-test.pdf']");
+    check(true, "dossier de TD : lien vers le PDF de l'article");
+    delete dp.article_path;
+    await page.click("button:has-text('Retour')");
     await page.click(".case-tile:has-text('Douleur thoracique')");
     await page.waitForSelector("text=Comment veux-tu être corrigé ?");
     await page.click("button:has-text('Commencer le dossier')");

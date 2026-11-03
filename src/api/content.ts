@@ -161,7 +161,7 @@ export async function ensureBank(name: string, banks: Bank[]): Promise<Bank> {
 // ---------- Dossiers progressifs ----------
 
 export async function listCases(): Promise<CaseFile[]> {
-  return must(await supabase.from("case_files").select("id, bank_id, title, intro, image_url, source")
+  return must(await supabase.from("case_files").select("id, bank_id, title, intro, image_url, source, article_path")
     .order("created_at")) as CaseFile[];
 }
 

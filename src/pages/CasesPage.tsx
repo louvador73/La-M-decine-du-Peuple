@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { caseQuestions } from "../api/content";
+import { ArticleLink } from "../components/ArticleLink";
 import { TrainingHeader } from "../components/TrainingHeader";
 import { Chips, Empty, ErrorBox, Spinner } from "../components/ui";
 import { caseRuns, type CaseRun } from "../lib/caseRuns";
@@ -88,6 +89,7 @@ export function CasesPage() {
         <section className="card correction-choice">
           <div className="eyebrow">Dossier progressif · {plural(choosing.questions.length, "question")}</div>
           <h2>{choosing.file.title}</h2>
+          {choosing.file.article_path && <ArticleLink path={choosing.file.article_path} />}
           <p className="muted">Comment veux-tu être corrigé ?</p>
           <div className="choice-grid">
             <button type="button" className={"choice" + (correction === "each" ? " on" : "")} aria-pressed={correction === "each"}

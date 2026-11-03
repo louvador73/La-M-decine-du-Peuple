@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { listCards, nextSchedule, recordAnswer, toSchedule } from "../api/progress";
+import { ArticleLink } from "../components/ArticleLink";
 import { QuestionView } from "../components/QuestionView";
 import { Spinner } from "../components/ui";
 import { clock, fmtScore, plural, whenLabel } from "../lib/format";
@@ -291,6 +292,7 @@ function CaseIntro({ file, step }: { file: CaseFile; step?: number | null }) {
       <div className="eyebrow">Dossier progressif{step ? ` · question ${step}` : ""}</div>
       <h3 className="case-title">{file.title}</h3>
       <p className="case-text">{file.intro}</p>
+      {file.article_path && <ArticleLink path={file.article_path} />}
       {file.image_url && (
         <button type="button" className="q-img" onClick={() => setZoom(true)}>
           <img src={file.image_url} alt="Image du dossier" />

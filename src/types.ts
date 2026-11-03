@@ -174,6 +174,8 @@ export interface CaseFile {
   intro: string;
   image_url: string | null;
   source: string | null;
+  // PDF de l'article étudié (TD de LCA), dans le bucket privé « fiches ».
+  article_path?: string | null;
 }
 
 export interface InviteLink {
