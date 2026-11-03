@@ -238,3 +238,15 @@ describe("essais des dossiers progressifs", () => {
     expect(runs[1]).toMatchObject({ answered: 2, score: 2, exam: true });
   });
 });
+
+describe("glossaire du lecteur d'article", () => {
+  it("normalise ligatures, tirets typographiques et ponctuation", async () => {
+    const { normalizeWord, glossary, glossaryPhrase } = await import("./glossary");
+    expect(normalizeWord("ﬁbrosis,")).toBe("fibrosis");
+    expect(normalizeWord("case–control")).toBe("case-control");
+    expect(glossary("ﬁbrosis")).toBe("fibrose");
+    expect(glossary("Confounders")).toBe("facteurs de confusion");
+    expect(glossary("case–control")).toBe("cas-témoins");
+    expect(glossaryPhrase(["odds", "ratio", "was"])?.fr).toBe("odds ratio (rapport de cotes)");
+  });
+});

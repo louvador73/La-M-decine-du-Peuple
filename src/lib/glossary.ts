@@ -87,7 +87,8 @@ function variants(w: string): string[] {
 }
 
 export function normalizeWord(raw: string): string {
-  return raw.toLowerCase().replace(/[’]/g, "'").replace(/^[^a-z]+|[^a-z]+$/g, "");
+  // NFKC : ligatures « ﬁ », « ﬂ » → « fi », « fl » ; tirets typographiques → « - ».
+  return raw.normalize("NFKC").toLowerCase().replace(/[’]/g, "'").replace(/[\u2010\u2011\u2013]/g, "-").replace(/^[^a-z]+|[^a-z]+$/g, "");
 }
 
 export function glossary(word: string): string | null {

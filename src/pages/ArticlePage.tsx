@@ -6,7 +6,7 @@ import "pdfjs-dist/web/pdf_viewer.css";
 import { privateFileUrl } from "../api/sheets";
 import { addVocab, listVocab } from "../api/vocab";
 import { ErrorBox, Spinner } from "../components/ui";
-import { glossaryPhrase, normalizeWord } from "../lib/glossary";
+import { glossary, glossaryPhrase, normalizeWord } from "../lib/glossary";
 import { must, supabase } from "../lib/supabase";
 import { AUTO_ADD_AFTER, autoAddEnabled, countLookup, setAutoAdd, translateWord, type Translation } from "../lib/translate";
 
@@ -101,14 +101,19 @@ export function ArticlePage() {
   }, [caseId]);
 
   async function show(el: HTMLElement) {
-    const word = normalizeWord(el.textContent ?? "");
+    // Mot coupé en fin de ligne (« presenta- / tion ») : on lit le mot entier, et on surligne ses deux morceaux.
+    const parts = el.dataset.join ? [...pagesRef.current!.querySelectorAll<HTMLElement>(`span.w[data-join="${el.dataset.join}"]`)] : [el];
+    const hyph = el.dataset.hyph;
+    const word = normalizeWord(hyph && glossary(hyph) ? hyph : el.dataset.full ?? el.textContent ?? "");
     if (word.length < 2) return;
     current.current = word;
+    pagesRef.current!.querySelectorAll(".w.on").forEach((x) => x.classList.remove("on"));
+    parts.forEach((x) => x.classList.add("on"));
     const r = el.getBoundingClientRect();
     const below = r.top < 170;
-    const line = el.parentElement?.textContent ?? "";
-    const next: string[] = [];
-    for (let s = el.nextElementSibling; s && next.length < 2; s = s.nextElementSibling) if (s.classList.contains("w")) next.push(s.textContent ?? "");
+    const line = [...new Set(parts.map((x) => x.parentElement))].map((x) => x?.textContent ?? "").join(" ").replace(/[-\u00AD\u2010\u2011]\s+(?=[a-z])/g, "");
+    const all = [...pagesRef.current!.querySelectorAll<HTMLElement>("span.w")];
+    const next = all.slice(all.indexOf(parts[parts.length - 1]) + 1, all.indexOf(parts[parts.length - 1]) + 3).map((x) => x.textContent ?? "");
     const phrase = glossaryPhrase([word, ...next]);
     const count = countLookup(word);
     const x = Math.min(Math.max(r.left + r.width / 2, 140), window.innerWidth - 140);
@@ -116,7 +121,11 @@ export function ArticlePage() {
       result: null, error: null, phrase, count, saved: savedRef.current.has(word), auto: false };
     setPopup(base);
     try {
-      const result = await translateWord(word);
+      let result = await translateWord(word);
+      // Mot composé coupé en fin de ligne (« antibiotic- / treatment ») : non traduit en un seul mot → on essaie en deux.
+      if (hyph && result.from === "auto" && normalizeWord(result.fr) === word && normalizeWord(hyph) !== word) {
+        result = { ...(await translateWord(hyph.replace(/[-\u2010\u2011\u2013]/g, " "))), word };
+      }
       if (current.current !== word) return;
       let p = { ...base, result };
       if (autoRef.current && count >= AUTO_ADD_AFTER && !savedRef.current.has(word)) {
@@ -190,11 +199,12 @@ function splitWords(layer: HTMLElement) {
   for (const span of spans) {
     if (span.children.length) continue;
     const text = span.textContent ?? "";
-    if (!/[A-Za-z]{2}/.test(text)) continue;
+    if (!/[A-Za-z\uFB00-\uFB06]{2}/.test(text)) continue;
     const frag = document.createDocumentFragment();
-    for (const part of text.split(/([A-Za-z][A-Za-z'’-]*[A-Za-z]|[A-Za-z])/)) {
+    // Lettres + ligatures typographiques (ﬁ, ﬂ…) ; tirets et apostrophes internes gardés (« follow-up », « case–control »).
+    for (const part of text.split(/([A-Za-z\uFB00-\uFB06][A-Za-z\uFB00-\uFB06'’\u2010\u2011\u2013-]*[A-Za-z\uFB00-\uFB06]|[A-Za-z\uFB00-\uFB06])/)) {
       if (!part) continue;
-      if (/^[A-Za-z]/.test(part)) {
+      if (/^[A-Za-z\uFB00-\uFB06]/.test(part)) {
         const w = document.createElement("span");
         w.className = "w";
         w.textContent = part;
@@ -204,4 +214,48 @@ function splitWords(layer: HTMLElement) {
     span.textContent = "";
     span.append(frag);
   }
+  joinCutWords(layer);
+}
+
+// Recolle les morceaux d'un même mot :
+// - coupé par un tiret en fin de ligne (« myocar- » + « dial » → « myocardial ») ;
+// - découpé en blocs collés sur la même ligne (ligature « fi » + « brosis » → « fibrosis »).
+let joinId = 0;
+const DASH = /[-\u00AD\u2010\u2011\u2013]/;
+function joinCutWords(layer: HTMLElement) {
+  const words = [...layer.querySelectorAll<HTMLElement>("span.w")];
+  const range = document.createRange();
+  const glue = (a: HTMLElement, b: HTMLElement): "tiret" | "colle" | null => {
+    if (a.parentElement === b.parentElement) return null;
+    range.setStartAfter(a);
+    range.setEndBefore(b);
+    const between = range.toString();
+    if (/^[a-z\uFB00-\uFB06]/.test(b.textContent ?? "") && /^[ \t]*[-\u00AD\u2010\u2011][\s]*$/.test(between)) return "tiret";
+    if (between !== "") return null;
+    const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+    const h = Math.max(ra.height, 1);
+    return Math.abs(ra.bottom - rb.bottom) < h * 0.35 && rb.left - ra.right > -2 && rb.left - ra.right < h * 0.2 ? "colle" : null;
+  };
+  let group: HTMLElement[] = [];
+  let full = "", hyph = "";
+  const close = () => {
+    if (group.length > 1) {
+      const id = String(++joinId);
+      for (const w of group) { w.dataset.join = id; w.dataset.full = full; w.dataset.hyph = hyph; }
+    }
+  };
+  words.forEach((w, i) => {
+    const how = i > 0 ? glue(words[i - 1], w) : null;
+    const t = w.textContent ?? "";
+    if (how && group.length) {
+      // Mot déjà composé (« intention-to- / treat ») : on garde le tiret ; sinon coupure de syllabe.
+      full += how === "tiret" && DASH.test(group[group.length - 1].textContent ?? "") ? "-" + t : t;
+      hyph += (how === "tiret" ? "-" : "") + t;
+      group.push(w);
+    } else {
+      close();
+      group = [w]; full = t; hyph = t;
+    }
+  });
+  close();
 }

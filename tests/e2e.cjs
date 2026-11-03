@@ -365,7 +365,7 @@ function check(cond, msg) {
     // Lecteur d'article : PDF affiché, traduction au survol, liste de vocabulaire, export Anki
     {
       const maker = await browser.newPage();
-      await maker.setContent("<p style='font:20px Arial'>The adjusted odds ratio was striking for the banana cohort.</p>");
+      await maker.setContent("<p style='font:20px Arial'>The adjusted odds ratio was striking for the banana cohort.</p><p style='font:20px Arial'>Acute myocar-<br>dial infarction was ruled out.</p>");
       backend.files.set("fiches/lca/td-article-test.pdf", { data: await maker.pdf({ format: "A5" }), type: "application/pdf" });
       await maker.close();
       await ctx.route("https://api.mymemory.translated.net/**", (r) => r.fulfill({ status: 200, contentType: "application/json",
@@ -379,6 +379,11 @@ function check(cond, msg) {
       await reader.click(".textLayer span.w:text-is('odds')");
       await reader.waitForSelector(".word-pop .word-fr");
       check((await reader.textContent(".word-pop")).includes("odds ratio (rapport de cotes)"), "lecteur : glossaire LCA et expression « odds ratio »");
+      // Mot coupé en fin de ligne : les deux morceaux donnent le mot entier
+      await reader.click(".textLayer span.w:text-is('dial')");
+      await reader.waitForSelector(".word-pop .word-en:text-is('myocardial')");
+      check((await reader.textContent(".word-pop")).includes("myocardique") && await reader.locator(".textLayer span.w.on").count() === 2,
+        "lecteur : mot coupé par un retour à la ligne lu en entier");
       await reader.click(".textLayer span.w:text-is('banana')");
       await reader.waitForSelector(".word-pop .word-fr:text-is('banane')");
       await reader.click(".word-add");
