@@ -402,6 +402,15 @@ function check(cond, msg) {
     check(backend.db.attempts.length === before + 3 && (await page.textContent(".hero .big")).includes("3 / 3"),
       "mode examen : correction et enregistrement à la fin (3 / 3)");
     await page.click("button:has-text('Terminer')");
+    // Notes des essais précédents du dossier
+    await page.click(".case-tile:has-text('Douleur thoracique')");
+    await page.waitForSelector(".case-runs li");
+    const runs = await page.locator(".case-runs li").allTextContents();
+    check(runs.length === 2 && runs[0].includes("3 / 3") && runs[0].includes("Mode examen") && runs[1].includes("2 / 3"),
+      "historique des essais du dossier (le plus récent en premier)");
+    check(await page.isVisible(".case-runs h3:has-text('meilleure note 3 / 3')"), "meilleure note du dossier affichée");
+    await shot("20b-dossier-essais");
+    await page.click("button:has-text('Retour')");
 
     // Rédacteur : gère le contenu, pas les comptes
     await page.click("text=Déconnexion");

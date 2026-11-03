@@ -605,6 +605,12 @@ button.folder { font: inherit; text-align: left; cursor: pointer; position: rela
 }
 
 /* Dossiers progressifs */
+.case-runs { margin: 4px 0 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; }
+.case-runs h3 { margin: 0 0 8px; font-size: 15px; text-transform: none; letter-spacing: 0; color: var(--text); }
+.case-runs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }
+.case-runs li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 6px 8px; border-radius: 8px; background: var(--bg); }
+.case-runs li.best { outline: 2px solid var(--accent); }
+.case-run-score { font-weight: 800; }
 .case-filter { margin: 4px 0 8px; }
 .case-group { margin-top: 18px; }
 .case-group-title { margin: 0 0 10px; font-size: 18px; }
@@ -773,3 +779,4 @@ a.player-rank:hover { text-decoration: underline; }
 .tool-card h2 { margin: 0 0 4px; font-size: 19px; }
 .tool-visual { border-radius: 10px; overflow: hidden; border: 1px solid #f3c1cb; }
 .tool-visual .ecg-strip { min-width: 0; }
+.nowrap { white-space: nowrap; }

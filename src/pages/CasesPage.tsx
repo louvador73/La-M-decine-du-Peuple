@@ -2,6 +2,7 @@ import { useState } from "react";
 import { caseQuestions } from "../api/content";
 import { TrainingHeader } from "../components/TrainingHeader";
 import { Chips, Empty, ErrorBox, Spinner } from "../components/ui";
+import { caseRuns, type CaseRun } from "../lib/caseRuns";
 import { fmtScore, plural } from "../lib/format";
 import { useLibrary, useProgress } from "../lib/useLibrary";
 import { StudySession } from "../study/StudySession";
@@ -19,6 +20,31 @@ function lastChoice(): Correction {
   } catch {
     return "each";
   }
+}
+
+const runDate = (iso: string) => new Date(iso).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+
+// Notes des essais précédents d'un dossier, du plus récent au plus ancien.
+function RunHistory({ runs }: { runs: CaseRun[] }) {
+  if (!runs.length) return <p className="muted small">Pas encore d'essai sur ce dossier.</p>;
+  const done = runs.filter((r) => r.answered === r.total);
+  const best = done.length ? Math.max(...done.map((r) => r.score)) : null;
+  return (
+    <div className="case-runs">
+      <h3>Tes essais précédents{best !== null && <span className="muted small nowrap"> · meilleure note {fmtScore(best)} / {runs[0].total}</span>}</h3>
+      <ol>
+        {[...runs].reverse().map((r) => (
+          <li key={r.start} className={r.answered === r.total && r.score === best ? "best" : ""}>
+            <span className="muted small">{runDate(r.start)}</span>
+            <span className="case-run-score">
+              {r.answered === r.total ? `${fmtScore(r.score)} / ${r.total}` : `Interrompu · ${r.answered} / ${r.total} questions (${fmtScore(r.score)} pt)`}
+            </span>
+            <span className="muted small">{r.exam ? "Mode examen" : "Question après question"}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
 }
 
 // Dossiers progressifs : on choisit un dossier et la façon d'être corrigé, puis ses questions se débloquent une à une.
@@ -75,6 +101,7 @@ export function CasesPage() {
               <span className="muted small">Comme aux EDN : tes réponses sont figées à la validation, et toute la correction arrive à la fin du dossier.</span>
             </button>
           </div>
+          <RunHistory runs={caseRuns(choosing.questions, progress.attempts)} />
           <div className="actions">
             <button type="button" className="btn" onClick={() => setChoosing(null)}>Retour</button>
             <button type="button" className="btn primary" onClick={start}>Commencer le dossier</button>
@@ -104,6 +131,7 @@ export function CasesPage() {
     const last = questions.map((q) => progress.lastByQuestion.get(q.id));
     const done = last.filter(Boolean).length;
     const score = last.reduce((n, a) => n + (a?.score ?? 0), 0);
+    const runs = caseRuns(questions, progress.attempts);
     return (
       <button type="button" key={file.id} className="case-tile" onClick={() => setChoosing({ file, questions })}>
         <span className="case-steps" aria-hidden="true">
@@ -120,6 +148,7 @@ export function CasesPage() {
           {done === 0 ? "Jamais fait"
             : done < questions.length ? `Commencé · ${done} / ${questions.length}`
             : `Dernier score : ${fmtScore(score)} / ${questions.length}`}
+          {runs.length > 1 && <span className="muted small"> · {plural(runs.length, "essai")}</span>}
         </span>
         <span className="btn primary small-btn case-go">{done ? "Refaire" : "Commencer"} ▸</span>
       </button>

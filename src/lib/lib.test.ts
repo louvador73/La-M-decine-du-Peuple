@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import type { Question } from "../types";
+import type { Attempt, Question } from "../types";
+import { caseRuns } from "./caseRuns";
 import { parseImport, parseTag } from "./importFormat";
 import { gradeFor, normalize, scoreAnswer } from "./scoring";
 import { DAY, isDue, review, startOfDay, type Grade, type Schedule } from "./srs";
@@ -219,5 +220,21 @@ describe("espaces par année", () => {
     expect(s.questions.map((x) => x.id)).toEqual(["d1"]);
     expect(s.cases).toHaveLength(0);
     expect(withoutReported(raw, new Set())).toBe(raw);
+  });
+});
+
+describe("essais des dossiers progressifs", () => {
+  const qs = [1, 2, 3].map((n) => ({ id: `q${n}`, case_step: n }) as unknown as Question);
+  const at = (q: string, score: number, iso: string, mode: "libre" | "colle" = "libre") =>
+    ({ question_id: q, score, mode, discordances: 0, created_at: iso }) as Attempt;
+  it("sépare les essais quand on recommence le dossier, et note les essais incomplets", () => {
+    const runs = caseRuns(qs, [
+      at("q1", 1, "2026-11-01T10:00:00Z"), at("q2", 0.5, "2026-11-01T10:02:00Z"), at("q3", 1, "2026-11-01T10:04:00Z"),
+      at("q1", 1, "2026-11-02T09:00:00Z", "colle"), at("q2", 1, "2026-11-02T09:01:00Z", "colle"),
+      at("autre", 1, "2026-11-02T09:02:00Z"),
+    ]);
+    expect(runs).toHaveLength(2);
+    expect(runs[0]).toMatchObject({ answered: 3, total: 3, score: 2.5, exam: false });
+    expect(runs[1]).toMatchObject({ answered: 2, score: 2, exam: true });
   });
 });
