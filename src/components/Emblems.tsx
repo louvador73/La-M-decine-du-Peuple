@@ -209,37 +209,42 @@ export const EMBLEMS: Record<string, ReactNode> = {
       <ellipse cx="22.6" cy="32.4" rx="2" ry="1.1" fill="#e11d48" opacity=".14"/><ellipse cx="41.4" cy="32.4" rx="2" ry="1.1" fill="#e11d48" opacity=".14"/>
     </>
   ),
-  // Goggins : coureur de l'extrême en cartoon, crâne rasé, regard noir, en sueur, débardeur noir, sur fond de lever de soleil rouge.
+  // Goggins : coureur de l'extrême en cartoon, crâne rasé, torse nu et musclé, qui te parle droit dans les yeux,
+  // sur une pelouse sous un grand ciel bleu.
   goggins: (
     <>
       <defs>
-        <radialGradient id="gog-bg" cx="50%" cy="85%" r="90%"><stop offset="0" stopColor="#fde047"/><stop offset=".35" stopColor="#f97316"/><stop offset=".75" stopColor="#b91c1c"/><stop offset="1" stopColor="#450a0a"/></radialGradient>
-        <linearGradient id="gog-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8a5a3c"/><stop offset="1" stopColor="#6b4129"/></linearGradient>
+        <linearGradient id="gog-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3b82f6"/><stop offset=".55" stopColor="#93c5fd"/><stop offset=".56" stopColor="#4ade80"/><stop offset="1" stopColor="#15803d"/></linearGradient>
+        <linearGradient id="gog-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#b98260"/><stop offset="1" stopColor="#9c6a4a"/></linearGradient>
       </defs>
       <rect width="64" height="64" fill="url(#gog-bg)"/>
-      <path d="M0 52 10 47l8 3 9-6 7 4 8-5 9 5 13-4v20H0z" fill="#7f1d1d" opacity=".55"/>
-      <path d="M-2 66q0-13 13-17 4 3 9 3l12 3 12-3q5 0 9-3 13 4 13 17z" fill="url(#gog-skin)" stroke={INK} strokeWidth="2.4" strokeLinejoin="round"/>
-      <path d="M13 66q1-9 7-12l12 4 12-4q6 3 7 12z" fill="#111827" stroke={INK} strokeWidth="2.2" strokeLinejoin="round"/>
-      <path d="M20 54q-1 6 0 12M44 54q1 6 0 12" stroke="#374151" strokeWidth="1.4" fill="none"/>
-      <path d="M8 56q3-3 7-3M56 56q-3-3-7-3" stroke="#4a2c1a" strokeWidth="1.3" fill="none" strokeLinecap="round"/>
-      <path d="M25.5 40h13l1 10q-7.5 4-15 0z" fill="#6b4129" stroke={INK} strokeWidth="2.2" strokeLinejoin="round"/>
-      <path d="M27 46q5 2 10 0" stroke="#4a2c1a" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
-      <ellipse cx="17.6" cy="28.5" rx="3.3" ry="4.4" fill="url(#gog-skin)" stroke={INK} strokeWidth="2.3"/>
-      <ellipse cx="46.4" cy="28.5" rx="3.3" ry="4.4" fill="url(#gog-skin)" stroke={INK} strokeWidth="2.3"/>
-      <path d="M32 7.5c-9 0-14.6 6.6-14.6 16.2 0 6.4 1.6 11.4 4.8 14.8 2.8 3 6.1 4.4 9.8 4.4s7-1.4 9.8-4.4c3.2-3.4 4.8-8.4 4.8-14.8 0-9.6-5.6-16.2-14.6-16.2z" fill="url(#gog-skin)" stroke={INK} strokeWidth="2.2" strokeLinejoin="round"/>
-      <path d="M22 13.5q4-4.2 10-4.4M24.5 16q2.6-2.4 6-2.8" stroke="#c08a63" strokeWidth="1.8" fill="none" strokeLinecap="round" opacity=".9"/>
-      <path d="M21.4 33.5q1.6 5.4 5 7.4 2.6 1.6 5.6 1.6t5.6-1.6q3.4-2 5-7.4" stroke="#3f2416" strokeWidth="1.2" fill="none" strokeDasharray=".6 1.4" strokeLinecap="round"/>
-      <path d="M21 21.6l8.6 3.4-.6 1.8-8.6-2.6zM43 21.6l-8.6 3.4.6 1.8 8.6-2.6z" fill="#1c1917" stroke={INK} strokeWidth="1.2" strokeLinejoin="round"/>
-      <path d="M30.4 21.4q1.6 1.4 3.2 0M29.6 19.2q2.4 1.6 4.8 0M26 17.6q6-2 12 0" stroke="#4a2c1a" strokeWidth="1" fill="none" strokeLinecap="round"/>
-      <path d="M22.6 27.6q3.4-1.6 6.6.4-3.2 1.6-6.6-.4zM41.4 27.6q-3.4-1.6-6.6.4 3.2 1.6 6.6-.4z" fill="#fff" stroke={INK} strokeWidth="1.1" strokeLinejoin="round"/>
-      <circle cx="26.4" cy="27.7" r="1.2" fill="#1c1917"/><circle cx="37.6" cy="27.7" r="1.2" fill="#1c1917"/>
-      <path d="M31.2 27.4q-.6 3.4-1.6 4.6 1.4 1.4 4.8 0-1-1.2-1.6-4.6" fill="#5c3720" stroke={INK} strokeWidth="1.1" strokeLinejoin="round"/>
-      <path d="M26.4 35.6q5.6-1.6 11.2 0l-.8 3.2q-4.8 1.2-9.6 0z" fill="#fff" stroke={INK} strokeWidth="1.5" strokeLinejoin="round"/>
-      <path d="M26.8 37.2h10.4M29.6 35.2v3.6M32 35v4M34.4 35.2v3.6" stroke={INK} strokeWidth=".9" strokeLinecap="round"/>
-      <path d="M25 35.2q-1.2-1.2-1.4-2.6M39 35.2q1.2-1.2 1.4-2.6" stroke="#3f2416" strokeWidth="1.1" fill="none" strokeLinecap="round"/>
-      <path d="M44.6 15.6q1.8 2.6 0 4-1.8-1.4 0-4zM18.6 19q1.4 2.2 0 3.4-1.4-1.2 0-3.4zM45.8 33q1.4 2.2 0 3.4-1.4-1.2 0-3.4z" fill="#bae6fd" stroke={INK} strokeWidth=".9" strokeLinejoin="round"/>
-      <path d="M44.2 17.6l.6-.8" stroke="#fff" strokeWidth=".7" strokeLinecap="round"/>
-      <path d="M50 8l2.4-3.6M54 11l3.6-2M47 5.5l.4-3.6" stroke="#fde047" strokeWidth="2" strokeLinecap="round"/>
+      <path d="M44 10q2-3 6-2 3-3 7-1 4 0 4 3H44z" fill="#fff" opacity=".9"/>
+      <path d="M0 37q3-6 7-4 2-4 6-2v8H0zM52 36q3-5 7-3 3-2 5 1v8H52z" fill="#166534" stroke={INK} strokeWidth="1.2" strokeLinejoin="round"/>
+      <path d="M-2 66q0-12 12-16 6-2 10-1l12 2 12-2q4-1 10 1 12 4 12 16z" fill="url(#gog-skin)" stroke={INK} strokeWidth="2.4" strokeLinejoin="round"/>
+      <path d="M17 57q7-4 14 1M47 57q-7-4-14 1" stroke="#6e4630" strokeWidth="1.6" fill="none" strokeLinecap="round"/>
+      <path d="M32 56v10M8 58q3-4 8-5M56 58q-3-4-8-5" stroke="#6e4630" strokeWidth="1.3" fill="none" strokeLinecap="round"/>
+      <circle cx="23" cy="60" r=".9" fill="#5c3a26"/><circle cx="41" cy="60" r=".9" fill="#5c3a26"/>
+      <path d="M14 53q5-1.6 9-1M50 53q-5-1.6-9-1" stroke="#e2b394" strokeWidth="1.4" fill="none" strokeLinecap="round" opacity=".8"/>
+      <path d="M26 40h12l1.2 9.6q-7.2 3.6-14.4 0z" fill="#9c6a4a" stroke={INK} strokeWidth="2.2" strokeLinejoin="round"/>
+      <path d="M26.4 47q3-2.6 5.6-1M37.6 47q-3-2.6-5.6-1" stroke="#6e4630" strokeWidth="1.1" fill="none" strokeLinecap="round"/>
+      <ellipse cx="17.8" cy="28.5" rx="3.2" ry="4.4" fill="url(#gog-skin)" stroke={INK} strokeWidth="2.3"/>
+      <ellipse cx="46.2" cy="28.5" rx="3.2" ry="4.4" fill="url(#gog-skin)" stroke={INK} strokeWidth="2.3"/>
+      <path d="M32 6.5c-9 0-14.4 6.8-14.4 16.6 0 6.6 1.6 11.6 4.6 15 2.8 3.2 6.2 4.6 9.8 4.6s7-1.4 9.8-4.6c3-3.4 4.6-8.4 4.6-15C46.4 13.3 41 6.5 32 6.5z" fill="url(#gog-skin)" stroke={INK} strokeWidth="2.2" strokeLinejoin="round"/>
+      <path d="M22.4 12.6q4-4 10-4.2M25 15.2q2.6-2.4 6-2.8" stroke="#e7b896" strokeWidth="1.9" fill="none" strokeLinecap="round"/>
+      <path d="M25.6 16.8q6.4-1.6 12.8 0M26.8 19q5.2-1.2 10.4 0" stroke="#7a4f36" strokeWidth="1" fill="none" strokeLinecap="round"/>
+      <path d="M21.6 23.4q3.8-1.8 7.8.2l-.4 1.4q-3.6-1.2-7 .2zM42.4 23.4q-3.8-1.8-7.8.2l.4 1.4q3.6-1.2 7 .2z" fill="#2b1a10" stroke={INK} strokeWidth="1.1" strokeLinejoin="round"/>
+      <path d="M30.6 22.2q1.4 1.2 2.8 0" stroke="#7a4f36" strokeWidth="1" fill="none" strokeLinecap="round"/>
+      <ellipse cx="26.4" cy="27.2" rx="2.6" ry="1.9" fill="#fff" stroke={INK} strokeWidth="1"/>
+      <ellipse cx="37.6" cy="27.2" rx="2.6" ry="1.9" fill="#fff" stroke={INK} strokeWidth="1"/>
+      <circle cx="26.6" cy="27.3" r="1.3" fill="#2b1a10"/><circle cx="37.4" cy="27.3" r="1.3" fill="#2b1a10"/>
+      <circle cx="27" cy="26.8" r=".45" fill="#fff"/><circle cx="37.8" cy="26.8" r=".45" fill="#fff"/>
+      <path d="M23.8 29.6q2.6 1 5.2 0M34.9 29.6q2.6 1 5.2 0" stroke="#7a4f36" strokeWidth=".9" fill="none" strokeLinecap="round"/>
+      <path d="M31.2 27.6q-.4 3.2-1.8 4.6 1.4 1.4 2.6.8 1.2.6 2.6-.8-1.4-1.4-1.8-4.6" fill="#a87150" stroke={INK} strokeWidth="1.1" strokeLinejoin="round"/>
+      <path d="M26.2 31.4q.4 2.8 2 4.2M37.8 31.4q-.4 2.8-2 4.2" stroke="#7a4f36" strokeWidth="1" fill="none" strokeLinecap="round"/>
+      <path d="M28.6 35.8q3.4-.9 6.8 0-.3 3.6-3.4 3.8-3.1-.2-3.4-3.8z" fill="#5b1d1d" stroke={INK} strokeWidth="1.5" strokeLinejoin="round"/>
+      <path d="M29.2 36q2.8-.6 5.6 0l-.3 1q-2.5-.4-5 0z" fill="#fff"/>
+      <path d="M30.4 38.6q1.6.6 3.2 0" stroke="#e11d48" strokeWidth="1.1" fill="none" strokeLinecap="round" opacity=".7"/>
+      <path d="M46.6 14.6q1.6 2.4 0 3.6-1.6-1.2 0-3.6z" fill="#e0f2fe" stroke={INK} strokeWidth=".9" strokeLinejoin="round"/>
     </>
   ),
   // Stéthoscope : porté autour du cou, les embouts de part et d'autre du badge et le pavillon qui pend dessous.
