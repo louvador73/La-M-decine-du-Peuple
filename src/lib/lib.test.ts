@@ -268,3 +268,22 @@ describe("abréviations des articles", () => {
     expect(findAbbrev("The", found)).toBeNull();
   });
 });
+
+describe("traduction du lecteur d'article", () => {
+  it("dictionnaire relu des articles, puis choix prudent parmi les propositions de MyMemory", async () => {
+    const { dictionary, pickTranslation } = await import("./translate");
+    expect(dictionary("cornerstones")).toContain("pierres angulaires");
+    expect(dictionary("striking")).toContain("frappant");
+    expect(dictionary("enrolled")).toBeNull(); // dans le glossaire, pas dans le dictionnaire
+    const mm = (matches: object[]) => ({ top: "", matches: matches as never[] });
+    expect(pickTranslation("cornerstones", mm([
+      { segment: "cornerstones", translation: "Cornerstones Kumasi", quality: 80, "created-by": "Wikipedia" },
+      { segment: "cornerstones", translation: "pierres angulaires", quality: 70, "created-by": "MT!" },
+    ]))).toBe("pierres angulaires");
+    expect(pickTranslation("warrant", mm([
+      { segment: "warrant", translation: " reçu de marchandises, (déposées en douane)", quality: 74 },
+      { segment: "warrant", translation: "mandat", quality: 68 },
+      { segment: "warrant", translation: "e", quality: 74 },
+    ]))).toBe("mandat");
+  });
+});

@@ -369,7 +369,8 @@ function check(cond, msg) {
       backend.files.set("fiches/lca/td-article-test.pdf", { data: await maker.pdf({ format: "A5" }), type: "application/pdf" });
       await maker.close();
       await ctx.route("https://api.mymemory.translated.net/**", (r) => r.fulfill({ status: 200, contentType: "application/json",
-        headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ responseData: { translatedText: "banane" }, responseStatus: 200 }) }));
+        headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ responseData: { translatedText: "Banana Republic" }, responseStatus: 200,
+          matches: [{ segment: "banana", translation: "Banana Republic", quality: 80, "created-by": "Wikipedia" }, { segment: "banana", translation: "banane", quality: 70, "created-by": "MT!" }] }) }));
       const reader = await ctx.newPage();
       reader.on("pageerror", (e) => errors.push(e.message));
       await reader.goto(`${BASE}/lecture/${dp.id}`);
