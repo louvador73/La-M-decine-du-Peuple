@@ -707,6 +707,7 @@ function check(cond, msg) {
     check(await page.locator(".ecg-card").count() === 1 && await page.isDisabled(".ecg-validate"), "atlas ECG Devine : un tracé à la fois, Valider grisé sans choix");
     await page.locator(".ecg-choice").first().click();
     check(await page.locator(".ecg-verdict").count() === 0, "atlas ECG Devine : pas de correction avant Valider");
+    check((await page.textContent(".ecg-family")) === "Tracé à identifier", "atlas ECG Devine : famille cachée avant la validation");
     await page.click(".ecg-validate");
     await page.waitForSelector(".ecg-verdict");
     check(await page.locator(".ecg-card .ecg-signs li").count() > 0, "atlas ECG : correction après validation en mode Devine");

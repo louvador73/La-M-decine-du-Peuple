@@ -48,7 +48,8 @@ function AtlasCard({ card, mode, all, onValidate }: { card: EcgCard; mode: Mode;
   return (
     <article className="ecg-card" id={`ecg-${card.id}`}>
       <div className="ecg-head">
-        <span className="ecg-family">{card.family}</span>
+        {/* En mode « Devine », la famille donnerait un indice : on ne l'affiche qu'après la validation. */}
+        <span className="ecg-family">{revealed ? card.family : "Tracé à identifier"}</span>
         <h2 className="ecg-title">{revealed ? card.title : "Quel est ce tracé ?"}</h2>
       </div>
       <Trace card={card} showMarks={revealed} />
