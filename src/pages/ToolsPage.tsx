@@ -15,6 +15,13 @@ export function ToolsPage() {
             <p className="muted small">{DRAWN_CARDS.length} tracés à reconnaître : rythme, conduction, ischémie. Clique sur un tracé pour voir les signes à repérer, ou teste-toi en mode « Devine ».</p>
           </div>
         </Link>
+        <Link to="/outils/vocabulaire" className="tool-card">
+          <div className="tool-visual tool-emoji" aria-hidden="true">📒</div>
+          <div>
+            <h2>Mon vocabulaire</h2>
+            <p className="muted small">Les mots anglais gardés en lisant les articles de LCA, avec leur traduction. Télécharge-les en deck Anki pour les revoir.</p>
+          </div>
+        </Link>
       </div>
     </>
   );

@@ -359,8 +359,44 @@ function check(cond, msg) {
     backend.db.question_tags = backend.db.question_tags.filter((qt) => qt.question_id !== extraQ.id);
     await page.click(".case-tile:has-text('Douleur thoracique')");
     await page.waitForSelector("text=Comment veux-tu être corrigé ?");
-    await page.waitForSelector("a.article-link[href*='lca/td-article-test.pdf']");
-    check(true, "dossier de TD : lien vers le PDF de l'article");
+    await page.waitForSelector(`a.article-link[href='/lecture/${dp.id}']`);
+    check(true, "dossier de TD : lien vers l'article");
+
+    // Lecteur d'article : PDF affiché, traduction au survol, liste de vocabulaire, export Anki
+    {
+      const maker = await browser.newPage();
+      await maker.setContent("<p style='font:20px Arial'>The adjusted odds ratio was striking for the banana cohort.</p>");
+      backend.files.set("fiches/lca/td-article-test.pdf", { data: await maker.pdf({ format: "A5" }), type: "application/pdf" });
+      await maker.close();
+      await ctx.route("https://api.mymemory.translated.net/**", (r) => r.fulfill({ status: 200, contentType: "application/json",
+        headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ responseData: { translatedText: "banane" }, responseStatus: 200 }) }));
+      const reader = await ctx.newPage();
+      reader.on("pageerror", (e) => errors.push(e.message));
+      await reader.goto(`${BASE}/lecture/${dp.id}`);
+      await reader.waitForSelector(".article-page canvas");
+      await reader.waitForSelector(".textLayer span.w:text-is('banana')");
+      check(true, "lecteur : l'article s'affiche, découpé en mots");
+      await reader.click(".textLayer span.w:text-is('odds')");
+      await reader.waitForSelector(".word-pop .word-fr");
+      check((await reader.textContent(".word-pop")).includes("odds ratio (rapport de cotes)"), "lecteur : glossaire LCA et expression « odds ratio »");
+      await reader.click(".textLayer span.w:text-is('banana')");
+      await reader.waitForSelector(".word-pop .word-fr:text-is('banane')");
+      await reader.click(".word-add");
+      await reader.waitForSelector(".word-saved");
+      check(backend.db.vocab_words.some((w) => w.word === "banana" && w.translation === "banane"), "lecteur : « + Ma liste » enregistre le mot");
+      // Un mot cherché 2 fois (à plus d'une minute d'écart) est ajouté tout seul
+      await reader.evaluate(() => localStorage.setItem("lmdp-mots-cherches", JSON.stringify({ cohort: { n: 1, t: 0 } })));
+      await reader.click(".textLayer span.w:text-is('cohort')");
+      await reader.waitForSelector(".word-saved:has-text('tout seul')");
+      check(backend.db.vocab_words.some((w) => w.word === "cohort" && w.translation === "cohorte"), "lecteur : mot cherché 2 fois ajouté tout seul");
+      await reader.screenshot({ path: path.join(OUT, "17c-lecteur-article.png") });
+      await reader.goto(`${BASE}/outils/vocabulaire`);
+      await reader.waitForSelector(".vocab-list li:has-text('banana')");
+      const [dl] = await Promise.all([reader.waitForEvent("download"), reader.click(".vocab-export button")]);
+      const txt = fs.readFileSync(await dl.path(), "utf8");
+      check(txt.includes("#deck:La Médecine du Peuple::Vocabulaire anglais") && txt.includes("banana\tbanane"), "vocabulaire : export Anki");
+      await reader.close();
+    }
     delete dp.article_path;
     await page.click("button:has-text('Retour')");
     await page.click(".case-tile:has-text('Douleur thoracique')");

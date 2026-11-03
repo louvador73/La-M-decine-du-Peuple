@@ -292,7 +292,7 @@ function CaseIntro({ file, step }: { file: CaseFile; step?: number | null }) {
       <div className="eyebrow">Dossier progressif{step ? ` · question ${step}` : ""}</div>
       <h3 className="case-title">{file.title}</h3>
       <p className="case-text">{file.intro}</p>
-      {file.article_path && <ArticleLink path={file.article_path} />}
+      {file.article_path && <ArticleLink caseId={file.id} />}
       {file.image_url && (
         <button type="button" className="q-img" onClick={() => setZoom(true)}>
           <img src={file.image_url} alt="Image du dossier" />

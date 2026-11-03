@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { AdminLayout } from "./admin/AdminLayout";
 import { BanksAdmin } from "./admin/BanksAdmin";
@@ -18,6 +19,9 @@ import { Spinner } from "./components/ui";
 import { isConfigured } from "./lib/supabase";
 import { AncragePage } from "./pages/AncragePage";
 import { EcgAtlasPage } from "./pages/EcgAtlasPage";
+import { VocabPage } from "./pages/VocabPage";
+// Lecteur d'article chargé à part : pdf.js est lourd et ne sert qu'aux TD.
+const ArticlePage = lazy(() => import("./pages/ArticlePage").then((m) => ({ default: m.ArticlePage })));
 import { ToolsPage } from "./pages/ToolsPage";
 import { CasesPage } from "./pages/CasesPage";
 import { HomePage } from "./pages/HomePage";
@@ -81,6 +85,8 @@ export function App() {
               <Route path="ancrage" element={<AncragePage />} />
               <Route path="outils" element={<ToolsPage />} />
               <Route path="outils/ecg" element={<EcgAtlasPage />} />
+              <Route path="outils/vocabulaire" element={<VocabPage />} />
+              <Route path="lecture/:caseId" element={<Suspense fallback={<Spinner />}><ArticlePage /></Suspense>} />
               <Route path="dossiers" element={<CasesPage />} />
               <Route path="fiches" element={<SheetsPage />} />
               <Route path="fiches/:id" element={<SheetView />} />

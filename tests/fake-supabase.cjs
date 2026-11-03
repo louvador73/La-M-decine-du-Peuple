@@ -5,7 +5,7 @@
 const { randomUUID } = require("node:crypto");
 
 function createBackend() {
-  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], ecg_cards: [], question_reports: [], sheet_reads: [], quest_claims: [], bonuses: [],
+  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], ecg_cards: [], question_reports: [], vocab_words: [], sheet_reads: [], quest_claims: [], bonuses: [],
     // Extrait du catalogue de la migration 20261025050000_shop.sql.
     shop_items: [
       { id: "cadre-pionnier", kind: "frame", name: "Pionnier", description: "Offert aux membres arrivés avant la saison 1.", price: 0, style: { a: "#ca8a04", b: "#fde68a", emblem: "pionnier", exclusive: true }, available: false, position: 0 },
@@ -92,7 +92,7 @@ function createBackend() {
   function handleRest(method, table, params, headers, body, user) {
     const profile = user && db.profiles.find((p) => p.id === user.id);
     const canEdit = profile?.role === "admin" || profile?.role === "editor";
-    const scoped = ["cards", "attempts", "sheet_reads", "quest_claims", "bonuses", "purchases", "equipment"].includes(table);
+    const scoped = ["cards", "attempts", "vocab_words", "sheet_reads", "quest_claims", "bonuses", "purchases", "equipment"].includes(table);
     if (table === "invite_links" && profile?.role !== "admin") return [method === "GET" ? 200 : 403, method === "GET" ? [] : { message: "permission denied" }];
     if (table === "invite_links" && method === "POST" && db.invite_links.some((x) => x.code === body?.code)) {
       return [409, { message: 'duplicate key value violates unique constraint "invite_links_pkey"' }];
@@ -191,6 +191,12 @@ function createBackend() {
         if (upsert && table === "leaderboard_prizes") {
           const i = db.leaderboard_prizes.findIndex((x) => x.rank === row.rank);
           if (i >= 0) { db.leaderboard_prizes[i] = { ...db.leaderboard_prizes[i], ...row }; created.push(db.leaderboard_prizes[i]); continue; }
+        }
+        if (table === "vocab_words") {
+          if (db.vocab_words.some((x) => x.user_id === user.id && x.word === row.word)) {
+            return [409, { code: "23505", message: 'duplicate key value violates unique constraint "vocab_words_user_id_word_key"' }];
+          }
+          row.id = randomUUID();
         }
         if (upsert && table === "cards") {
           const i = db.cards.findIndex((c) => c.user_id === user.id && c.question_id === row.question_id);
@@ -448,7 +454,7 @@ function createBackend() {
     return reply(404, { message: `route inconnue ${p}` });
   }
 
-  return { db, addUser, route };
+  return { db, files, addUser, route };
 }
 
 module.exports = { createBackend };

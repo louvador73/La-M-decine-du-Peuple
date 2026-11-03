@@ -1,0 +1,207 @@
+import { useEffect, useRef, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import * as pdfjs from "pdfjs-dist";
+import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+import "pdfjs-dist/web/pdf_viewer.css";
+import { privateFileUrl } from "../api/sheets";
+import { addVocab, listVocab } from "../api/vocab";
+import { ErrorBox, Spinner } from "../components/ui";
+import { glossaryPhrase, normalizeWord } from "../lib/glossary";
+import { must, supabase } from "../lib/supabase";
+import { AUTO_ADD_AFTER, autoAddEnabled, countLookup, setAutoAdd, translateWord, type Translation } from "../lib/translate";
+
+pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+
+interface Popup {
+  x: number; y: number; below: boolean;
+  word: string; context: string;
+  result: Translation | null; error: string | null;
+  phrase: { phrase: string; fr: string } | null;
+  count: number; saved: boolean; auto: boolean;
+}
+
+// Lecteur d'article de TD : le PDF affiché tel quel, et la traduction de chaque mot au survol
+// (ou au toucher sur téléphone). Les mots peuvent être gardés dans « Mon vocabulaire » pour Anki.
+export function ArticlePage() {
+  const { caseId } = useParams();
+  const [title, setTitle] = useState("");
+  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [popup, setPopup] = useState<Popup | null>(null);
+  const [saved, setSaved] = useState<Set<string>>(new Set());
+  const [auto, setAuto] = useState(autoAddEnabled());
+  const pagesRef = useRef<HTMLDivElement>(null);
+  const hoverTimer = useRef<number | undefined>(undefined);
+  const current = useRef<string>("");
+  const savedRef = useRef(saved);
+  savedRef.current = saved;
+  const autoRef = useRef(auto);
+  autoRef.current = auto;
+
+  useEffect(() => {
+    const close = () => setPopup(null);
+    window.addEventListener("scroll", close, { passive: true });
+    return () => window.removeEventListener("scroll", close);
+  }, []);
+
+  useEffect(() => {
+    listVocab().then((l) => setSaved(new Set(l.map((w) => w.word)))).catch(() => {});
+  }, []);
+
+  // Chargement du dossier puis rendu du PDF : une toile (canvas) par page + calque de texte découpé en mots.
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const file = must(await supabase.from("case_files").select("id, title, article_path").eq("id", caseId!).single()) as
+          { title: string; article_path: string | null };
+        if (!file.article_path) throw new Error("Pas d'article pour ce dossier.");
+        setTitle(file.title);
+        const url = await privateFileUrl(file.article_path);
+        if (cancelled) return;
+        setPdfUrl(url);
+        const bytes = await fetch(url).then((r) => { if (!r.ok) throw new Error("Article introuvable"); return r.arrayBuffer(); });
+        const doc = await pdfjs.getDocument({ data: new Uint8Array(bytes) }).promise;
+        const box = pagesRef.current!;
+        box.innerHTML = "";
+        setLoading(false);
+        const width = Math.min(box.clientWidth || 800, 900);
+        for (let n = 1; n <= doc.numPages && !cancelled; n++) {
+          const page = await doc.getPage(n);
+          const base = page.getViewport({ scale: 1 });
+          const viewport = page.getViewport({ scale: width / base.width });
+          const wrap = document.createElement("div");
+          wrap.className = "article-page";
+          wrap.style.width = `${viewport.width}px`;
+          wrap.style.height = `${viewport.height}px`;
+          wrap.style.setProperty("--scale-factor", String(viewport.scale));
+          wrap.style.setProperty("--user-unit", "1");
+          wrap.style.setProperty("--total-scale-factor", String(viewport.scale));
+          const canvas = document.createElement("canvas");
+          const ratio = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.floor(viewport.width * ratio);
+          canvas.height = Math.floor(viewport.height * ratio);
+          canvas.style.width = `${viewport.width}px`;
+          canvas.style.height = `${viewport.height}px`;
+          const text = document.createElement("div");
+          text.className = "textLayer";
+          wrap.append(canvas, text);
+          box.append(wrap);
+          await page.render({ canvas, canvasContext: canvas.getContext("2d")!, viewport,
+            transform: ratio !== 1 ? [ratio, 0, 0, ratio, 0, 0] : undefined }).promise;
+          await new pdfjs.TextLayer({ textContentSource: page.streamTextContent(), container: text, viewport }).render();
+          splitWords(text);
+        }
+      } catch (e) {
+        if (!cancelled) { setError((e as Error).message); setLoading(false); }
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [caseId]);
+
+  async function show(el: HTMLElement) {
+    const word = normalizeWord(el.textContent ?? "");
+    if (word.length < 2) return;
+    current.current = word;
+    const r = el.getBoundingClientRect();
+    const below = r.top < 170;
+    const line = el.parentElement?.textContent ?? "";
+    const next: string[] = [];
+    for (let s = el.nextElementSibling; s && next.length < 2; s = s.nextElementSibling) if (s.classList.contains("w")) next.push(s.textContent ?? "");
+    const phrase = glossaryPhrase([word, ...next]);
+    const count = countLookup(word);
+    const x = Math.min(Math.max(r.left + r.width / 2, 140), window.innerWidth - 140);
+    const base: Popup = { x, y: below ? r.bottom : r.top, below, word, context: line.trim().slice(0, 280),
+      result: null, error: null, phrase, count, saved: savedRef.current.has(word), auto: false };
+    setPopup(base);
+    try {
+      const result = await translateWord(word);
+      if (current.current !== word) return;
+      let p = { ...base, result };
+      if (autoRef.current && count >= AUTO_ADD_AFTER && !savedRef.current.has(word)) {
+        await save(word, result.fr, base.context);
+        p = { ...p, saved: true, auto: true };
+      }
+      setPopup(p);
+    } catch (e) {
+      if (current.current === word) setPopup({ ...base, error: (e as Error).message });
+    }
+  }
+
+  async function save(word: string, fr: string, context: string) {
+    await addVocab({ word, translation: fr, context: context || null, source: title || null });
+    setSaved((s) => new Set(s).add(word));
+  }
+
+  function wordOf(e: React.SyntheticEvent): HTMLElement | null {
+    const t = e.target as HTMLElement;
+    return t.classList?.contains("w") ? t : null;
+  }
+
+  return (
+    <div className="article-reader">
+      <div className="article-bar">
+        <div>
+          <div className="eyebrow">Lecture de l'article · traduction au survol</div>
+          <h1 className="page-title" style={{ margin: 0 }}>{title || "Article"}</h1>
+        </div>
+        <div className="article-actions">
+          <label className="article-toggle">
+            <input type="checkbox" checked={auto} onChange={(e) => { setAuto(e.target.checked); setAutoAdd(e.target.checked); }} />
+            Ajouter tout seul les mots cherchés {AUTO_ADD_AFTER} fois
+          </label>
+          <Link className="btn" to="/outils/vocabulaire" target="_blank">📒 Mon vocabulaire ({saved.size})</Link>
+          {pdfUrl && <a className="btn" href={pdfUrl} target="_blank" rel="noreferrer">PDF original</a>}
+        </div>
+      </div>
+      <p className="muted small">Passe la souris sur un mot (ou touche-le sur téléphone) pour voir sa traduction.</p>
+      {error && <ErrorBox message={error} />}
+      {loading && !error && <Spinner />}
+      <div className="article-pages" ref={pagesRef}
+        onMouseOver={(e) => { const w = wordOf(e); if (!w) return; window.clearTimeout(hoverTimer.current); hoverTimer.current = window.setTimeout(() => show(w), 280); }}
+        onMouseOut={() => window.clearTimeout(hoverTimer.current)}
+        onClick={(e) => { const w = wordOf(e); if (w) { window.clearTimeout(hoverTimer.current); show(w); } else setPopup(null); }} />
+      {popup && (
+        <div className={"word-pop" + (popup.below ? " below" : "")} style={{ left: popup.x, top: popup.y }} role="dialog" aria-label={`Traduction de ${popup.word}`}>
+          <button type="button" className="word-close" aria-label="Fermer" onClick={() => setPopup(null)}>×</button>
+          <div className="word-en">{popup.word}</div>
+          {popup.result ? <div className="word-fr">{popup.result.fr}</div>
+            : popup.error ? <div className="word-err">{popup.error}</div>
+            : <div className="muted small">Traduction…</div>}
+          {popup.phrase && <div className="word-phrase">« {popup.phrase.phrase} » : {popup.phrase.fr}</div>}
+          {popup.result?.from === "glossaire" && <div className="word-tag">Glossaire LCA</div>}
+          {popup.count > 1 && <div className="muted small">Cherché {popup.count} fois</div>}
+          {popup.result && (popup.saved
+            ? <div className="word-saved">✓ {popup.auto ? "Ajouté tout seul à ta liste" : "Dans ta liste"}</div>
+            : <button type="button" className="btn primary word-add"
+                onClick={async () => { await save(popup.word, popup.result!.fr, popup.context); setPopup({ ...popup, saved: true }); }}>
+                + Ma liste
+              </button>)}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Découpe le texte de chaque bloc du calque en mots survolables, sans changer sa mise en page.
+function splitWords(layer: HTMLElement) {
+  const spans = layer.querySelectorAll<HTMLSpanElement>("span:not(.markedContent)");
+  for (const span of spans) {
+    if (span.children.length) continue;
+    const text = span.textContent ?? "";
+    if (!/[A-Za-z]{2}/.test(text)) continue;
+    const frag = document.createDocumentFragment();
+    for (const part of text.split(/([A-Za-z][A-Za-z'’-]*[A-Za-z]|[A-Za-z])/)) {
+      if (!part) continue;
+      if (/^[A-Za-z]/.test(part)) {
+        const w = document.createElement("span");
+        w.className = "w";
+        w.textContent = part;
+        frag.append(w);
+      } else frag.append(part);
+    }
+    span.textContent = "";
+    span.append(frag);
+  }
+}
