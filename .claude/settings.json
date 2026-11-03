@@ -4,7 +4,8 @@
       "Bash(curl * https://api.supabase.com/*)",
       "Bash(curl https://api.supabase.com/*)",
       "Bash(npx supabase functions deploy *)",
-      "Bash(npm run import *)"
+      "Bash(npm run import *)",
+      "mcp__Metricool_Social_Media_Management"
     ]
   }
 }
