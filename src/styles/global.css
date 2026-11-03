@@ -734,8 +734,8 @@ a.player-rank:hover { text-decoration: underline; }
 @media (max-width: 520px) { .modes.modes-3 { grid-template-columns: repeat(3, 1fr); } .modes-3 .mode-hint { display: none; } }
 
 /* Signaler un QCM */
-.report-link.report-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; padding: 8px 14px; font-size: 14px; font-weight: 700; color: var(--bad); border: 1.5px solid var(--bad); border-radius: 10px; background: var(--surface); }
-.report-link.report-link:hover { background: color-mix(in srgb, var(--bad) 8%, var(--surface)); }
+.report-link.report-link { display: flex; width: fit-content; margin: 22px 0 0 auto; padding: 4px 10px; font-size: 12px; font-weight: 500; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; opacity: .8; }
+.report-link.report-link:hover { opacity: 1; color: var(--text); border-color: var(--muted); }
 .report-box { margin-top: 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); display: flex; flex-direction: column; gap: 10px; }
 .report-title { margin: 0; font-weight: 700; }
 .report-done { margin: 12px 0 0; font-size: 14px; color: var(--accent); font-weight: 600; }

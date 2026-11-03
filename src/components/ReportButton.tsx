@@ -10,7 +10,7 @@ export function ReportButton({ questionId }: { questionId: string }) {
   const [error, setError] = useState<string | null>(null);
 
   if (state === "sent") return <p className="report-done">Merci, c'est noté : un rédacteur va vérifier ce QCM. Il est retiré de tes prochaines sessions et de ton ancrage le temps de le corriger.</p>;
-  if (!open) return <button type="button" className="link report-link" onClick={() => setOpen(true)}>🚩 Signaler ce QCM (erreur, flou…)</button>;
+  if (!open) return <button type="button" className="link report-link" onClick={() => setOpen(true)}>⚑ Signaler ce QCM</button>;
 
   async function send() {
     if (!reason) { setError("Choisis un motif."); return; }
