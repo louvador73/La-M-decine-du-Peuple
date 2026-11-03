@@ -20,6 +20,7 @@ import { isConfigured } from "./lib/supabase";
 import { AncragePage } from "./pages/AncragePage";
 import { EcgAtlasPage } from "./pages/EcgAtlasPage";
 import { VocabPage } from "./pages/VocabPage";
+import { GramGamePage } from "./pages/GramGamePage";
 // Lecteur d'article chargé à part : pdf.js est lourd et ne sert qu'aux TD.
 const ArticlePage = lazy(() => import("./pages/ArticlePage").then((m) => ({ default: m.ArticlePage })));
 import { ToolsPage } from "./pages/ToolsPage";
@@ -86,6 +87,7 @@ export function App() {
               <Route path="outils" element={<ToolsPage />} />
               <Route path="outils/ecg" element={<EcgAtlasPage />} />
               <Route path="outils/vocabulaire" element={<VocabPage />} />
+              <Route path="outils/gram" element={<GramGamePage />} />
               <Route path="lecture/:caseId" element={<Suspense fallback={<Spinner />}><ArticlePage /></Suspense>} />
               <Route path="dossiers" element={<CasesPage />} />
               <Route path="fiches" element={<SheetsPage />} />

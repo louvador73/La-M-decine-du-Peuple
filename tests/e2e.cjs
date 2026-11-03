@@ -448,6 +448,24 @@ function check(cond, msg) {
       check(txt.includes("#deck:La Médecine du Peuple::Vocabulaire anglais") && txt.includes("banana\tbanane"), "vocabulaire : export Anki");
       await reader.close();
     }
+
+    // Jeu Gram + / Gram − : 20 germes, correction à chaque réponse, score final
+    {
+      const game = await ctx.newPage();
+      game.on("pageerror", (e) => errors.push(e.message));
+      await game.goto(`${BASE}/outils`);
+      await game.click(".tool-card:has-text('Gram + ou Gram')");
+      await game.waitForSelector(".gram-name");
+      await game.click(".gram-btn.pos");
+      await game.waitForSelector(".gram-feedback");
+      check(/Gram [+−]/.test(await game.textContent(".gram-feedback")), "jeu Gram : correction après la réponse");
+      await game.click(".gram-next");
+      for (let i = 1; i < 20; i++) { await game.click(".gram-btn.neg"); await game.click(".gram-next"); }
+      await game.waitForSelector(".gram-end");
+      check(/\d+ \/ 20/.test(await game.textContent(".gram-end .big")), "jeu Gram : score sur 20 en fin de partie");
+      await game.screenshot({ path: path.join(OUT, "17d-jeu-gram.png") });
+      await game.close();
+    }
     delete dp.article_path;
     await page.click("button:has-text('Retour')");
     await page.click(".case-tile:has-text('Douleur thoracique')");

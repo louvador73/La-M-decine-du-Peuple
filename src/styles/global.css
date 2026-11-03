@@ -817,3 +817,26 @@ a.player-rank:hover { text-decoration: underline; }
 .vocab-en { font-weight: 800; min-width: 120px; }
 .vocab-fr { flex: 1; min-width: 160px; }
 .vocab-ctx { margin: 6px 0 0; }
+
+/* Jeu Gram + / Gram − : violet (cristal violet) et rose (safranine), comme la vraie coloration */
+.gram-game { max-width: 620px; margin: 0 auto; }
+.gram-card { display: flex; flex-direction: column; gap: 16px; align-items: stretch; text-align: center; }
+.gram-head { display: flex; justify-content: space-between; font-weight: 600; }
+.gram-name { font-size: clamp(26px, 6vw, 38px); font-weight: 800; padding: 28px 8px; line-height: 1.2; }
+.gram-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.gram-btn { border: 0; border-radius: 14px; padding: 22px 10px; font-size: 22px; font-weight: 800; color: #fff; cursor: pointer; }
+.gram-btn.pos { background: #6d28d9; }
+.gram-btn.neg { background: #db2777; }
+.gram-btn:hover { filter: brightness(1.08); }
+.gram-feedback { border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+.gram-feedback.ok { background: color-mix(in srgb, var(--good, #15803d) 14%, var(--surface)); }
+.gram-feedback.ko { background: color-mix(in srgb, var(--bad) 14%, var(--surface)); }
+.gram-next { align-self: center; min-width: 200px; }
+.gram-end { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.gram-misses { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.gram-pos-t { color: #6d28d9; }
+.gram-neg-t { color: #db2777; }
+.tool-gram { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 18px 12px; }
+.tool-gram span { border-radius: 10px; color: #fff; font-weight: 800; text-align: center; padding: 14px 4px; }
+.tool-gram .pos { background: #6d28d9; }
+.tool-gram .neg { background: #db2777; }

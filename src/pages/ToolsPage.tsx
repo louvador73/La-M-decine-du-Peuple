@@ -15,6 +15,13 @@ export function ToolsPage() {
             <p className="muted small">{DRAWN_CARDS.length} tracés à reconnaître : rythme, conduction, ischémie. Clique sur un tracé pour voir les signes à repérer, ou teste-toi en mode « Devine ».</p>
           </div>
         </Link>
+        <Link to="/outils/gram" className="tool-card">
+          <div className="tool-visual tool-gram" aria-hidden="true"><span className="pos">Gram +</span><span className="neg">Gram −</span></div>
+          <div>
+            <h2>Gram + ou Gram − ?</h2>
+            <p className="muted small">Un nom de bactérie, deux boutons : 20 germes par partie, avec la forme de chacun et ton record.</p>
+          </div>
+        </Link>
         <Link to="/outils/vocabulaire" className="tool-card">
           <div className="tool-visual tool-emoji" aria-hidden="true">📒</div>
           <div>
