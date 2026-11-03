@@ -6,6 +6,7 @@ import "pdfjs-dist/web/pdf_viewer.css";
 import { privateFileUrl } from "../api/sheets";
 import { addVocab, listVocab } from "../api/vocab";
 import { ErrorBox, Spinner } from "../components/ui";
+import { extractAbbreviations, findAbbrev, type Abbrev } from "../lib/abbrev";
 import { glossary, glossaryPhrase, normalizeWord } from "../lib/glossary";
 import { must, supabase } from "../lib/supabase";
 import { AUTO_ADD_AFTER, autoAddEnabled, countLookup, setAutoAdd, translateWord, type Translation } from "../lib/translate";
@@ -18,6 +19,7 @@ interface Popup {
   result: Translation | null; error: string | null;
   phrase: { phrase: string; fr: string } | null;
   count: number; saved: boolean; auto: boolean;
+  abbr: Abbrev | null;
 }
 
 // Lecteur d'article de TD : le PDF affiché tel quel, et la traduction de chaque mot au survol
@@ -34,6 +36,8 @@ export function ArticlePage() {
   const pagesRef = useRef<HTMLDivElement>(null);
   const hoverTimer = useRef<number | undefined>(undefined);
   const current = useRef<string>("");
+  // Abréviations définies dans l'article (« pulmonary fibrosis (PF) »), relevées page après page.
+  const abbrevs = useRef<Record<string, string>>({});
   const savedRef = useRef(saved);
   savedRef.current = saved;
   const autoRef = useRef(auto);
@@ -92,6 +96,8 @@ export function ArticlePage() {
             transform: ratio !== 1 ? [ratio, 0, 0, ratio, 0, 0] : undefined }).promise;
           await new pdfjs.TextLayer({ textContentSource: page.streamTextContent(), container: text, viewport }).render();
           splitWords(text);
+          const found = extractAbbreviations(layerText(text));
+          for (const [k, v] of Object.entries(found)) abbrevs.current[k] ??= v;
         }
       } catch (e) {
         if (!cancelled) { setError((e as Error).message); setLoading(false); }
@@ -104,7 +110,9 @@ export function ArticlePage() {
     // Mot coupé en fin de ligne (« presenta- / tion ») : on lit le mot entier, et on surligne ses deux morceaux.
     const parts = el.dataset.join ? [...pagesRef.current!.querySelectorAll<HTMLElement>(`span.w[data-join="${el.dataset.join}"]`)] : [el];
     const hyph = el.dataset.hyph;
-    const word = normalizeWord(hyph && glossary(hyph) ? hyph : el.dataset.full ?? el.textContent ?? "");
+    const raw = el.dataset.full ?? el.textContent ?? "";
+    const abbr = findAbbrev(raw, abbrevs.current);
+    const word = abbr ? raw.normalize("NFKC").replace(/^[^A-Za-z]+|[^A-Za-z0-9]+$/g, "") : normalizeWord(hyph && glossary(hyph) ? hyph : raw);
     if (word.length < 2) return;
     current.current = word;
     pagesRef.current!.querySelectorAll(".w.on").forEach((x) => x.classList.remove("on"));
@@ -114,22 +122,27 @@ export function ArticlePage() {
     const line = [...new Set(parts.map((x) => x.parentElement))].map((x) => x?.textContent ?? "").join(" ").replace(/[-\u00AD\u2010\u2011]\s+(?=[a-z])/g, "");
     const all = [...pagesRef.current!.querySelectorAll<HTMLElement>("span.w")];
     const next = all.slice(all.indexOf(parts[parts.length - 1]) + 1, all.indexOf(parts[parts.length - 1]) + 3).map((x) => x.textContent ?? "");
-    const phrase = glossaryPhrase([word, ...next]);
+    const phrase = abbr ? null : glossaryPhrase([word, ...next]);
     const count = countLookup(word);
     const x = Math.min(Math.max(r.left + r.width / 2, 140), window.innerWidth - 140);
     const base: Popup = { x, y: below ? r.bottom : r.top, below, word, context: line.trim().slice(0, 280),
-      result: null, error: null, phrase, count, saved: savedRef.current.has(word), auto: false };
+      result: null, error: null, phrase, count, saved: savedRef.current.has(word), auto: false, abbr };
     setPopup(base);
     try {
-      let result = await translateWord(word);
+      let result: Translation;
+      if (abbr) {
+        // Abréviation : forme longue + sa traduction (liste courante, glossaire, sinon traduction automatique).
+        const fr = abbr.fr ?? glossary(abbr.long) ?? (await translateWord(abbr.long)).fr;
+        result = { word, fr, from: abbr.fr || glossary(abbr.long) ? "glossaire" : "auto" };
+      } else result = await translateWord(word);
       // Mot composé coupé en fin de ligne (« antibiotic- / treatment ») : non traduit en un seul mot → on essaie en deux.
-      if (hyph && result.from === "auto" && normalizeWord(result.fr) === word && normalizeWord(hyph) !== word) {
+      if (!abbr && hyph && result.from === "auto" && normalizeWord(result.fr) === word && normalizeWord(hyph) !== word) {
         result = { ...(await translateWord(hyph.replace(/[-\u2010\u2011\u2013]/g, " "))), word };
       }
       if (current.current !== word) return;
       let p = { ...base, result };
       if (autoRef.current && count >= AUTO_ADD_AFTER && !savedRef.current.has(word)) {
-        await save(word, result.fr, base.context);
+        await save(word, vocabText(abbr, result.fr), base.context);
         p = { ...p, saved: true, auto: true };
       }
       setPopup(p);
@@ -175,16 +188,18 @@ export function ArticlePage() {
         <div className={"word-pop" + (popup.below ? " below" : "")} style={{ left: popup.x, top: popup.y }} role="dialog" aria-label={`Traduction de ${popup.word}`}>
           <button type="button" className="word-close" aria-label="Fermer" onClick={() => setPopup(null)}>×</button>
           <div className="word-en">{popup.word}</div>
+          {popup.abbr && <div className="word-long">= {popup.abbr.long}</div>}
           {popup.result ? <div className="word-fr">{popup.result.fr}</div>
             : popup.error ? <div className="word-err">{popup.error}</div>
             : <div className="muted small">Traduction…</div>}
           {popup.phrase && <div className="word-phrase">« {popup.phrase.phrase} » : {popup.phrase.fr}</div>}
-          {popup.result?.from === "glossaire" && <div className="word-tag">Glossaire LCA</div>}
+          {popup.abbr ? <div className="word-tag">{popup.abbr.from === "article" ? "Abréviation définie dans l'article" : "Abréviation courante"}</div>
+            : popup.result?.from === "glossaire" && <div className="word-tag">Glossaire LCA</div>}
           {popup.count > 1 && <div className="muted small">Cherché {popup.count} fois</div>}
           {popup.result && (popup.saved
             ? <div className="word-saved">✓ {popup.auto ? "Ajouté tout seul à ta liste" : "Dans ta liste"}</div>
             : <button type="button" className="btn primary word-add"
-                onClick={async () => { await save(popup.word, popup.result!.fr, popup.context); setPopup({ ...popup, saved: true }); }}>
+                onClick={async () => { await save(popup.word, vocabText(popup.abbr, popup.result!.fr), popup.context); setPopup({ ...popup, saved: true }); }}>
                 + Ma liste
               </button>)}
         </div>
@@ -258,4 +273,32 @@ function joinCutWords(layer: HTMLElement) {
     }
   });
   close();
+}
+
+// Ce qu'on garde dans « Mon vocabulaire » pour une abréviation : forme longue et traduction.
+function vocabText(abbr: Abbrev | null, fr: string): string {
+  return abbr ? `${abbr.long} (${fr})` : fr;
+}
+
+// Texte d'une page, mots coupés recollés : sert à relever les abréviations définies dans l'article.
+function layerText(layer: HTMLElement): string {
+  let out = "";
+  const seen = new Set<string>();
+  for (const span of layer.querySelectorAll<HTMLElement>("span:not(.markedContent):not(.w)")) {
+    for (const node of span.childNodes) {
+      const el = node as HTMLElement;
+      if (el.classList?.contains("w")) {
+        const id = el.dataset.join;
+        if (id) { if (!seen.has(id)) { seen.add(id); out += el.dataset.full; } continue; }
+        out += el.textContent;
+      } else {
+        const t = node.textContent ?? "";
+        const prev = node.previousSibling as HTMLElement | null;
+        if (prev?.dataset?.join && /^\s*[-\u00AD\u2010\u2011]\s*$/.test(t) && !/\s/.test(t[0])) continue;
+        out += t;
+      }
+    }
+    out += " ";
+  }
+  return out.normalize("NFKC").replace(/\s+/g, " ");
 }

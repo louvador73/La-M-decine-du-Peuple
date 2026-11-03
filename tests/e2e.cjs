@@ -365,7 +365,7 @@ function check(cond, msg) {
     // Lecteur d'article : PDF affiché, traduction au survol, liste de vocabulaire, export Anki
     {
       const maker = await browser.newPage();
-      await maker.setContent("<p style='font:20px Arial'>The adjusted odds ratio was striking for the banana cohort.</p><p style='font:20px Arial'>Acute myocar-<br>dial infarction was ruled out.</p>");
+      await maker.setContent("<p style='font:20px Arial'>The adjusted odds ratio was striking for the banana cohort.</p><p style='font:20px Arial'>Acute myocar-<br>dial infarction was ruled out.</p><p style='font:20px Arial'>Smoking increases severe pulmonary fibrosis (PF). PF risk was high (NPV 99%).</p>");
       backend.files.set("fiches/lca/td-article-test.pdf", { data: await maker.pdf({ format: "A5" }), type: "application/pdf" });
       await maker.close();
       await ctx.route("https://api.mymemory.translated.net/**", (r) => r.fulfill({ status: 200, contentType: "application/json",
@@ -384,6 +384,14 @@ function check(cond, msg) {
       await reader.waitForSelector(".word-pop .word-en:text-is('myocardial')");
       check((await reader.textContent(".word-pop")).includes("myocardique") && await reader.locator(".textLayer span.w.on").count() === 2,
         "lecteur : mot coupé par un retour à la ligne lu en entier");
+      // Abréviations : définie dans l'article (PF) ou courante (NPV)
+      await reader.click(".textLayer span.w:text-is('PF') >> nth=1");
+      await reader.waitForSelector(".word-pop .word-long");
+      const pf = await reader.textContent(".word-pop");
+      await reader.click(".textLayer span.w:text-is('NPV')");
+      await reader.waitForSelector(".word-pop .word-long:has-text('negative predictive value')");
+      check(pf.includes("pulmonary fibrosis") && pf.includes("définie dans l'article") && (await reader.textContent(".word-pop")).includes("valeur prédictive négative"),
+        "lecteur : abréviations de l'article et abréviations courantes");
       await reader.click(".textLayer span.w:text-is('banana')");
       await reader.waitForSelector(".word-pop .word-fr:text-is('banane')");
       await reader.click(".word-add");

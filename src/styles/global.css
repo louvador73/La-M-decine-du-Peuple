@@ -803,6 +803,7 @@ a.player-rank:hover { text-decoration: underline; }
 .word-fr { font-size: 1.05rem; font-weight: 600; }
 .word-err { color: var(--bad); font-size: .9rem; }
 .word-phrase { font-size: .85rem; }
+.word-long { font-size: .9rem; font-style: italic; color: var(--muted); }
 .word-tag { align-self: flex-start; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--accent); background: rgba(15,118,110,.1); border-radius: 99px; padding: 2px 8px; }
 .word-saved { color: var(--good, #15803d); font-weight: 700; font-size: .9rem; }
 .word-add { margin-top: 4px; padding: 6px 12px; }

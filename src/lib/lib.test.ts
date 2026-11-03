@@ -250,3 +250,21 @@ describe("glossaire du lecteur d'article", () => {
     expect(glossaryPhrase(["odds", "ratio", "was"])?.fr).toBe("odds ratio (rapport de cotes)");
   });
 });
+
+describe("abréviations des articles", () => {
+  it("trouve les définitions « forme longue (ABR) » et la liste courante", async () => {
+    const { extractAbbreviations, findAbbrev } = await import("./abbrev");
+    const text = "Smoking is a risk factor for developing severe pulmonary fibrosis (PF), including idiopathic pulmonary fibrosis (IPF). "
+      + "Patients with acute myocardial infarction (AMI) were included, and long-term oxygen therapy (LTOT) was recorded. The area (95% CI 0.95 to 0.98).";
+    const found = extractAbbreviations(text);
+    expect(found.PF).toBe("pulmonary fibrosis");
+    expect(found.IPF).toBe("idiopathic pulmonary fibrosis");
+    expect(found.AMI).toBe("acute myocardial infarction");
+    expect(found.LTOT).toBe("long-term oxygen therapy");
+    expect(found.CI).toBeUndefined();
+    expect(findAbbrev("PF),", found)).toMatchObject({ long: "pulmonary fibrosis", from: "article", fr: "fibrose pulmonaire" });
+    expect(findAbbrev("IPF", { PF: "pulmonary fibrosis", IPF: "idiopathic PF" })?.long).toBe("idiopathic pulmonary fibrosis");
+    expect(findAbbrev("NPV", found)).toMatchObject({ long: "negative predictive value", from: "courante" });
+    expect(findAbbrev("The", found)).toBeNull();
+  });
+});
