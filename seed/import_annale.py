@@ -58,6 +58,9 @@ with ins as (insert into questions(bank_id,type,stem,options,accepted_answers,ex
  select (select id from banks where name='Annales des profs'),imp.type,imp.stem,imp.options,imp.acc,imp.expl,{Q(src)},imp.pos,cmap.id,imp.step,imp.img from imp left join cmap on cmap.k=imp.k returning id)
 insert into question_tags(question_id,tag_id) select ins.id,t.id from ins cross join (select id from tags where (category='UE' and name={Q(ue)}) or (category='Source' and name='Faculté') or (category='Annales' and name={Q(annale)})) t;
 commit;""")
+import os
+if os.environ.get('SQL_OUT'):
+    open(os.environ['SQL_OUT'], 'w').write("\n".join(sql)); print('SQL écrit dans', os.environ['SQL_OUT']); sys.exit()
 body = json.dumps({'query': "\n".join(sql)})
 r = subprocess.run(['curl', '-sS', '-X', 'POST', 'https://api.supabase.com/v1/projects/hzkvshojykyidplzemsq/database/query', '-H', 'Content-Type: application/json', '--data-binary', '@-'], input=body, capture_output=True, text=True)
 print('import :', r.stdout[:300], r.stderr[:300])

@@ -1,7 +1,7 @@
 # Format : « # DP Titre », « @ énoncé du dossier », « Q énoncé » (QRM) / « Q* » (QRU) / « R » (réponse courte),
 # « + » proposition juste / « - » fausse, « | » sépare l'explication, « = » réponses acceptées (séparées par ;), « ! » commentaire.
 # DP Copeptine et exclusion rapide de l'infarctus (Reichlin 2009)
-@ Lis l'article avant de commencer : Reichlin T et al. « Incremental Value of Copeptin for Rapid Rule Out of Acute Myocardial Infarction ». J Am Coll Cardiol 2009;54:60-8 (doi 10.1016/j.jacc.2009.01.076), fourni pour le TD. En bref : étude diagnostique prospective, monocentrique (urgences de Bâle). 492 patients consécutifs consultant pour une douleur évocatrice d'infarctus (IDM) de moins de 12 h ; 5 exclus faute de dosage, 487 analysés. Troponine T et copeptine dosées à l'admission (copeptine congelée puis dosée en aveugle). Diagnostic de référence établi par 2 cardiologues indépendants, en aveugle de la copeptine, à partir de tout le dossier, de l'admission à J60. IDM chez 81 patients (17 %), dont 30 avec sus-décalage du ST.
+@ Lis l'article avant de commencer : Reichlin T et al. « Incremental Value of Copeptin for Rapid Rule Out of Acute Myocardial Infarction ». J Am Coll Cardiol 2009;54:60-8 (doi 10.1016/j.jacc.2009.01.076), fourni pour le TD. En bref : étude diagnostique prospective, monocentrique (urgences de Bâle). 492 patients consécutifs consultant pour une douleur évocatrice d'infarctus (IDM) de moins de 12 h ; 5 exclus faute de dosage, 487 analysés. Troponine T et copeptine dosées à l'admission (copeptine congelée puis dosée en aveugle). Diagnostic de référence établi par 2 cardiologues indépendants, en aveugle de la copeptine, à partir de tout le dossier, de l'admission à J60. IDM chez 81 patients (17 %), dont 30 avec sus-décalage du ST. Corrigé : questions 2 à 4 vérifiées sur le corrigé du TD ; les autres réponses sont établies par La Médecine du Peuple à partir de l'article, en attente du corrigé officiel : signale toute erreur.
 Q L'électrocardiogramme réalisé aux urgences chez un patient admis avec une douleur évocatrice d'infarctus du myocarde :
 - a une sensibilité proche de 1 (100%) pour le diagnostic d'infarctus du myocarde. | Faux. Un quart à un tiers des IDM se présentent sans modification ECG significative.
 - Toutes les propositions précédentes sont fausses. | Faux.
@@ -9,23 +9,25 @@ Q L'électrocardiogramme réalisé aux urgences chez un patient admis avec une d
 - est l'examen de référence (gold standard) pour le diagnostic d'infarctus du myocarde. | Faux. Le diagnostic repose sur la nécrose (cinétique de la troponine) dans un contexte d'ischémie.
 + doit déclencher sans délai une stratégie de reperfusion en cas de sus-décalage du segment ST. | Vrai. Un sus-décalage persistant du ST (STEMI) impose une reperfusion en urgence, sans attendre la biologie.
 Q Le dosage sanguin de la troponine T chez un patient admis aux urgences avec une douleur évocatrice d'infarctus du myocarde :
-- dépasse le seuil de 0,04 µg/L en présence d'un angor instable. | Faux. Dans l'étude, l'angor instable est défini par une troponine T normale.
+- dépasse le seuil de 0,04 µg/L en présence d'un angor instable. | Faux (corrigé du TD). Dans l'étude, l'angor instable est défini par une troponine T normale : douleur thoracique, ECG normal ou non concluant, troponine normale.
 + Toutes les propositions précédentes sont fausses | Vrai. Aucune autre proposition n'est exacte.
 - a une sensibilité proche de 1 (100%) pour le diagnostic d'infarctus du myocarde datant de moins de 3 heures. | Faux. C'est sa limite principale : élévation retardée, 25 % des IDM ont une troponine T ≤ 0,01 µg/L à l'admission.
 - est un marqueur du stress endogène. | Faux. C'est un marqueur de nécrose myocardique ; le marqueur de stress est la copeptine.
 - s'élève immédiatement en cas de nécrose myocardique. | Faux. Délai de plusieurs heures entre le début des symptômes et l'élévation.
 Q La copeptine :
-- est un marqueur de nécrose myocardique. | Faux. Marqueur du stress endogène aigu (système arginine-vasopressine).
+- est un marqueur de nécrose myocardique. | Faux (corrigé du TD). Marqueur du stress endogène aigu : « The arginine-vasopressin system plays a crucial role in the regulation of the individual endogenous stress response. »
 - Toutes les propositions précédentes sont fausses. | Faux.
 - est sécrétée par l'oreillette droite. | Faux. Sécrétée par la neurohypophyse, avec la vasopressine.
-+ forme l'extrémité C-terminale de la provasopressine. | Vrai. « The c-terminal part of the vasopressin prohormone. »
-- a une demi-vie comprise entre 5 et 15 minutes. | Faux. Cette demi-vie courte est celle de la vasopressine ; la copeptine est beaucoup plus stable, d'où son intérêt.
++ forme l'extrémité C-terminale de la provasopressine. | Vrai (corrigé du TD). « Copeptin, the c-terminal part of the vasopressin prohormone. »
+- a une demi-vie comprise entre 5 et 15 minutes. | Faux (corrigé du TD). « Arginine-vasopressin is unstable (half-life: 5 to 15 min)… Copeptin… is much more stable. »
+! Au TD, 72 % de la promo a coché la bonne réponse (C-terminale de la provasopressine) ; 13 % ont coché « demi-vie de 5 à 15 minutes », qui est celle de la vasopressine.
 Q Le rationnel de l'étude considère que le dosage sanguin de la copeptine :
 - a une sensibilité limitée pour le diagnostic d'infarctus du myocarde au moment de l'admission. | Faux. Cette limite est celle de la troponine ; la copeptine est justement attendue précocement.
 - Toutes les propositions précédentes sont fausses. | Faux.
-- a une valeur diagnostique étayée par de nombreuses publications pour l'infarctus du myocarde. | Faux. « Nothing is known about the diagnostic value of copeptin in AMI. »
-+ atteint des valeurs élevées en présence d'un infarctus du myocarde. | Vrai. Une étude antérieure montrait une copeptine très élevée après un IDM.
+- a une valeur diagnostique étayée par de nombreuses publications pour l'infarctus du myocarde. | Faux (corrigé du TD). « Nothing is known about the diagnostic value of copeptin in AMI. »
++ atteint des valeurs élevées en présence d'un infarctus du myocarde. | Vrai (corrigé du TD). « In a recent study, copeptin was markedly elevated in patients after AMI. »
 - nécessite d'être répété 6 à 9 heures après l'admission pour exclure le diagnostic d'infarctus du myocarde. | Faux. C'est la contrainte actuelle de la troponine que l'étude veut éviter.
+! Au TD, 74 % de la promo a coché « valeurs élevées en cas d'infarctus », mais 25 % ont aussi coché « sensibilité limitée à l'admission », qui décrit en réalité la troponine.
 Q Dans cette étude, les auteurs font l'hypothèse que des valeurs normales du dosage sanguin combiné de la troponine T et de la copeptine au moment de l'admission aux urgences :
 + rendrait la répétition du dosage de la troponine T 6 à 9 heures après l'admission inutile. | Vrai. « Without serial blood sampling. »
 - rendrait la réalisation d'un électrocardiogramme à l'admission superflue. | Faux. L'ECG reste indispensable (sus-décalage du ST).
