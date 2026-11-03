@@ -173,7 +173,7 @@ export function CasesPage() {
             </div>
           )}
           {shown.map((u) => {
-            const list = files.filter((c) => c.ue === u);
+            const list = files.filter((c) => c.ue === u).sort((a, b) => a.file.title.localeCompare(b.file.title, "fr", { numeric: true }));
             return (
               <section key={u} className="case-group">
                 {subjects.length > 1 && <h2 className="case-group-title">{u} <span className="muted small">· {plural(list.length, "dossier")}</span></h2>}
