@@ -1,0 +1,29 @@
+# SQI
+Q À propos de Trichomonas vaginalis, quelles sont les propositions exactes ?
++ C'est un protozoaire flagellé très mobile | Vrai : mobilité utile au diagnostic.
++ Il n'existe que sous forme végétative (trophozoïte), sans forme kystique | Vrai : d'où une survie brève hors de l'hôte.
++ La trichomonose est une maladie strictement humaine | Vrai : pas de réservoir animal.
+- Il possède une forme kystique très résistante dans l'environnement | Faux : il n'a pas de forme kystique.
+- Trichomonas tenax, de la bouche, est l'agent de la trichomonose urogénitale | Faux : T. tenax est un commensal buccal non pathogène.
+! T. vaginalis : flagellé mobile, trophozoïte seulement, strictement humain.
+Q Une femme de 26 ans consulte pour des pertes vaginales abondantes, mousseuses, jaune-verdâtre et malodorantes, avec un prurit vulvaire et une dyspareunie. Quelles sont les propositions exactes ?
++ Une trichomonose urogénitale est probable | Vrai : vulvo-vaginite à leucorrhées spumeuses malodorantes.
++ Le diagnostic repose sur un examen microscopique direct et immédiat du prélèvement vaginal | Vrai : on observe la mobilité du parasite.
++ La PCR est plus sensible que l'examen direct | Vrai : utile en cas de faible charge ou de délai avant analyse.
++ Une candidose vulvo-vaginale associée est fréquente | Vrai : co-infection classique.
+- Le prélèvement peut attendre plusieurs heures avant l'examen microscopique sans perte d'information | Faux : la mobilité, critère majeur, s'estompe vite ; l'examen doit être extemporané.
+! Leucorrhées spumeuses malodorantes : trichomonose ; examen direct extemporané (mobilité) ou PCR.
+Q Concernant le traitement de la trichomonose, quelles sont les propositions exactes ?
++ Il repose sur un nitro-imidazolé par voie orale (métronidazole ou tinidazole) | Vrai : traitement de référence.
++ Tous les partenaires sexuels doivent être traités en même temps, même sans symptôme | Vrai : pour éviter les réinfestations en « ping-pong ».
++ Un dépistage des autres IST doit être proposé | Vrai : la trichomonose est un marqueur d'exposition à risque.
+- Un antifongique azolé local est le traitement de première intention | Faux : c'est le traitement de la candidose vaginale.
+- L'homme n'a pas à être traité car il est le plus souvent asymptomatique | Faux : son portage silencieux en fait justement un vecteur, il doit être traité.
+! Métronidazole ou tinidazole oral, traitement simultané des partenaires, dépistage des IST.
+Q Concernant la trichomonose, quelles sont les propositions exactes ?
++ C'est une des IST les plus fréquentes dans le monde | Vrai : répartition ubiquitaire.
++ Chez l'homme, elle est le plus souvent asymptomatique | Vrai : sinon urétrite peu bruyante.
++ C'est un facteur de risque d'acquisition du VIH | Vrai : reconnu.
++ Les formes asymptomatiques sont fréquentes chez la femme aussi | Vrai : diffusion silencieuse.
+- Elle se transmet surtout par les piscines et les toilettes | Faux : la transmission est quasi exclusivement sexuelle (pas de forme kystique).
+! IST fréquente, souvent asymptomatique, facteur de risque de VIH.

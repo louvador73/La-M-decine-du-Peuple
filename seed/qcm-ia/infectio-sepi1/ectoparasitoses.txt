@@ -1,0 +1,88 @@
+# DP Gale en EHPAD
+@ Mme L., 84 ans, vit en EHPAD. Elle présente depuis un mois un prurit généralisé, plus intense le soir et la nuit. Plusieurs résidents et deux aides-soignantes de l'étage se plaignent aussi de démangeaisons. À l'examen, vous notez des lésions de grattage des poignets et des espaces interdigitaux, et des mains très épaissies, croûteuses, hyperkératosiques.
+Q Quels éléments de ce tableau orientent vers une gale ?
++ Le prurit à recrudescence vespérale et nocturne | Vrai : c'est le prurit caractéristique de la gale.
++ Les cas groupés chez des résidents et des soignants | Vrai : la gale est contagieuse et donne des épidémies en collectivité (EHPAD, hôpital).
++ L'atteinte des espaces interdigitaux et des poignets | Vrai : ce sont des sièges classiques de l'éruption chez l'adulte.
+- L'absence de lésion du visage | Faux : chez l'adulte, le visage est habituellement épargné ; son absence d'atteinte n'est pas un argument en soi.
+- L'âge de la patiente | Faux : la gale touche tous les âges ; l'âge oriente seulement vers une forme particulière.
+! Prurit nocturne, cas groupés en collectivité et topographie typique : gale jusqu'à preuve du contraire.
+Q* L'hyperkératose croûteuse des mains de cette patiente âgée doit faire évoquer :
+- Une gale du nourrisson | Faux : c'est une forme de l'enfant, avec atteinte des paumes, plantes, visage et cuir chevelu.
++ Une gale croûtée (hyperkératosique, dite « norvégienne ») | Vrai : forme du sujet âgé ou immunodéprimé, très riche en parasites.
+- Des nodules post-scabieux | Faux : ce sont des nodules prurigineux persistants, surtout génitaux, pas une hyperkératose.
+- Une impétiginisation | Faux : c'est une surinfection bactérienne des lésions de grattage.
+- Une pédiculose corporelle | Faux : le pou de corps donne des papules et lésions de grattage, pas une hyperkératose.
+! Gale croûtée : sujet âgé ou immunodéprimé, hyperkératose hébergeant des milliers de parasites, hautement contagieuse.
+Q Concernant la gale croûtée, quelles sont les propositions exactes ?
++ Elle héberge des milliers de parasites | Vrai : l'hyperkératose est très riche en sarcoptes.
++ Elle est hautement contagieuse | Vrai : c'est la forme la plus contaminante.
++ Elle est à l'origine de la majorité des épidémies en collectivité | Vrai : c'est le point de départ habituel des épidémies en institution.
+- Elle survient surtout chez le jeune adulte immunocompétent | Faux : elle survient chez le sujet âgé ou immunodéprimé.
+- Elle n'est pas transmissible par le linge | Faux : la transmission indirecte par le linge est possible, a fortiori dans une forme si riche en parasites.
+! La gale croûtée est le moteur des épidémies en EHPAD et à l'hôpital.
+Q Comment confirmer le diagnostic de gale ?
++ Par un grattage cutané au vaccinostyle suivi d'un examen microscopique | Vrai : c'est le diagnostic de certitude (examen parasitologique).
++ En mettant en évidence l'acarien adulte, ses œufs ou ses déjections (scybales) | Vrai : ce sont les éléments recherchés au microscope.
++ La dermoscopie peut orienter rapidement en montrant une image en « delta-wing jet » | Vrai : c'est un diagnostic présomptif qui guide le site de prélèvement.
+- Par une sérologie | Faux : il n'y a pas de sérologie dans le diagnostic de la gale.
+- Par une coproculture | Faux : examen sans rapport avec une ectoparasitose.
+! Certitude : grattage + microscope (sarcopte, œufs, scybales). Orientation : dermoscopie (delta-wing jet).
+Q Quelles mesures de prise en charge faut-il mettre en place ?
++ Traiter la patiente | Vrai : premier des trois volets du traitement.
++ Dépister et traiter en même temps les sujets contacts (résidents, soignants) | Vrai : traitement simultané des contacts pour éviter les réinfestations.
++ Désinfecter le linge et la literie (lavage à 60 °C ou insecticide en poudre ou aérosol) | Vrai : troisième volet systématique.
++ L'ivermectine orale en deux prises à J0 et J10 est une option | Vrai : traitement oral possible chez l'adulte (plus de 15 kg et plus de 2 ans).
+- Traiter uniquement les personnes qui ont des symptômes | Faux : les contacts proches doivent être traités en même temps, même sans symptôme.
+! Trois volets simultanés : patient, contacts, linge. Ivermectine J0 et J10, ou topique (perméthrine, benzoate de benzyle) à J0 et J8.
+
+# SQI
+Q À propos de Sarcoptes scabiei var. hominis, quelles sont les propositions exactes ?
++ C'est un acarien, de la classe des arachnides | Vrai : acarien à 8 pattes.
++ C'est un parasite humain obligatoire, l'homme est son réservoir | Vrai : pas de réservoir animal.
++ La femelle creuse des sillons dans la couche cornée de l'épiderme, où elle pond | Vrai : c'est le sillon scabieux.
+- C'est un insecte à 6 pattes | Faux : les insectes ont 6 pattes ; le sarcopte, acarien, en a 8.
+- Le sarcopte adulte survit plusieurs semaines hors de l'homme | Faux : il survit 1 à 2 jours hors de l'hôte (les œufs une dizaine de jours).
+! Sarcopte : acarien (8 pattes), parasite humain obligatoire, femelle dans les sillons de l'épiderme.
+Q Concernant la transmission de la gale, quelles sont les propositions exactes ?
++ Elle se fait surtout par contact direct peau à peau | Vrai : mode de transmission très largement majoritaire.
++ Une transmission sexuelle est possible | Vrai : contact cutané prolongé.
++ Une transmission indirecte par le linge est rare mais possible | Vrai : par le linge de lit ou les vêtements infestés.
+- Elle est surtout due aux mâles | Faux : la contamination se fait essentiellement par les femelles fécondées.
+- C'est une maladie à déclaration obligatoire | Faux : sa déclaration n'est pas obligatoire, d'où une fréquence mal connue.
+! Transmission surtout directe (peau à peau), par les femelles fécondées.
+Q* Un nourrisson de 6 mois présente un prurit avec des lésions des plantes des pieds et du cuir chevelu ; ses parents se grattent depuis 3 semaines. Quelle est l'hypothèse la plus probable ?
++ Une gale du nourrisson | Vrai : chez le nourrisson, la gale touche volontiers paumes, plantes, visage et cuir chevelu, épargnés chez l'adulte.
+- Une pédiculose du cuir chevelu | Faux : le pou de tête n'explique pas l'atteinte plantaire.
+- Une gale croûtée | Faux : forme du sujet âgé ou immunodéprimé.
+- Une piqûre de punaise de lit | Faux : macules ou papules à point central hémorragique, pas cette topographie familiale.
+- Une candidose du siège | Faux : elle touche le siège, pas les plantes et le cuir chevelu.
+! Nourrisson : la gale atteint paumes, plantes, visage et cuir chevelu.
+Q Concernant les poux, quelles sont les propositions exactes ?
++ Ce sont des insectes hématophages, ectoparasites obligatoires de l'homme | Vrai : chaque espèce est inféodée à l'homme et à une région du corps.
++ Le pou de corps (Pediculus humanus corporis) vit dans les vêtements et la literie | Vrai : on le cherche sur les vêtements.
++ Le pou de corps est vecteur de la fièvre des tranchées, du typhus épidémique et de la fièvre récurrente | Vrai : Bartonella quintana, Rickettsia prowazekii, Borrelia recurrentis.
+- Le pou de tête est un vecteur avéré de maladies infectieuses | Faux : il n'est pas connu comme vecteur.
+- Le pou du pubis se transmet surtout par les objets | Faux : transmission essentiellement sexuelle, avec recherche des autres IST.
+! Pou de tête : enfants, pas vecteur. Pou de corps : précarité, vecteur. Phtirius : IST.
+Q Un patient consulte pour un prurit pubien. Vous découvrez des poux et des lentes accrochés aux poils pubiens. Quelles sont les propositions exactes ?
++ Il s'agit probablement de Phtirius pubis (morpion) | Vrai : pou au corps trapu, en forme de crabe, des poils pubiens.
++ Il faut rechercher d'autres infections sexuellement transmissibles | Vrai : la transmission est essentiellement sexuelle.
++ Ce pou peut aussi atteindre les cils et donner une blépharite | Vrai : y compris chez l'enfant.
+- Le diagnostic repose sur une sérologie | Faux : il repose sur la mise en évidence des poux adultes et des lentes.
+- Aucune recherche d'IST n'est utile car une transmission familiale est possible | Faux : la transmission non sexuelle existe mais reste minoritaire ; le dépistage des IST s'impose.
+! Phtirius pubis : IST, rechercher les autres IST ; atteinte possible des cils.
+Q Concernant le traitement des pédiculoses, quelles sont les propositions exactes ?
++ Les lotions insecticides sont le traitement de première intention | Vrai : traitement de référence.
++ La diméticone agit en asphyxiant le parasite | Vrai : agent physique, appliqué à J0 et J8.
++ Le peignage à l'humide permet de retirer mécaniquement les lentes | Vrai : « wet combing ».
++ Le dépistage familial et en collectivité est systématique | Vrai : associé au traitement.
+- Une seule application de diméticone suffit toujours | Faux : deux applications à 7 jours d'intervalle.
+! Pédiculose : insecticide ou diméticone (J0 et J8), peignage, dépistage de l'entourage, linge lavé à chaud.
+Q Un couple rentre d'un séjour à l'hôtel et présente au réveil des papules érythémateuses prurigineuses avec un point central hémorragique. Quelles sont les propositions exactes ?
++ Une infestation par des punaises de lit (Cimex lectularius) est probable | Vrai : macules ou papules de 5 mm à 2 cm, point central hémorragique, épidémies en milieu hôtelier.
++ Le prurit à recrudescence matinale est évocateur | Vrai : la punaise pique la nuit.
++ Le traitement repose surtout sur la désinfection insecticide de l'environnement | Vrai : literie et chambre, avec lutte physique.
+- La punaise de lit vit en permanence sur son hôte | Faux : ectoparasite non permanent, il vient se nourrir puis se cache.
+- Le diagnostic est toujours évident | Faux : il n'est pas toujours évident sans voir l'insecte.
+! Punaise de lit : piqûres nocturnes à point central hémorragique, prurit matinal, traitement de l'environnement.

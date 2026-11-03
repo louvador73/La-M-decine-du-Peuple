@@ -1,0 +1,57 @@
+# SQI
+Q À propos de Candida albicans, quelles sont les propositions exactes ?
++ C'est une levure commensale des muqueuses digestives et génitales | Vrai : il fait partie de la flore normale (bouche, tube digestif, vagin).
++ Il ne devient pathogène qu'en présence de facteurs favorisants | Vrai : son pouvoir pathogène est conditionnel.
++ La présence de filaments (pseudo-filaments, hyphes) à l'examen direct signe l'état pathogène | Vrai : la filamentation accroît le pouvoir invasif.
+- C'est un champignon filamenteux kératinophile | Faux : c'est la définition des dermatophytes ; Candida est une levure.
+- Son isolement sur une muqueuse suffit à affirmer une infection | Faux : commensal, il faut interpréter selon le site, l'espèce et les facteurs de risque.
+! Candida : levure commensale, pathogène sur terrain favorisant ; filaments = forme pathogène.
+Q Parmi les facteurs suivants, lesquels favorisent une candidose cutanéo-muqueuse ?
++ Le diabète sucré | Vrai : facteur général classique.
++ La grossesse | Vrai : facteur général.
++ Une antibiothérapie à large spectre | Vrai : elle déséquilibre la flore et favorise la levure.
++ La macération | Vrai : facteur local majeur.
+- L'hypertension artérielle | Faux : ce n'est pas un facteur de risque de candidose.
+! Facteurs locaux (macération, irritation, corticoïde local) et généraux (diabète, grossesse, obésité, âges extrêmes, déficit immunitaire, antibiotiques).
+Q Une cuisinière de 45 ans, diabétique, consulte pour une lésion de l'espace interdigital de la main, rouge, suintante, avec une macération blanchâtre et une fissure au fond du pli. Quelles sont les propositions exactes ?
++ Il s'agit probablement d'un intertrigo candidosique | Vrai : érythème suintant et macération blanchâtre au fond d'un petit pli.
++ Sa profession est un facteur de risque | Vrai : les professions de bouche et les travaux ménagers exposent à l'humidité.
++ Des lésions satellites sur la peau voisine sont évocatrices de Candida | Vrai : signe classique de l'intertrigo candidosique.
+- Le traitement de première intention est un antifongique par voie générale | Faux : on traite par antifongique topique 2 à 4 semaines, avec correction des facteurs favorisants.
+- Le diabète n'a pas de rôle | Faux : c'est un facteur général favorisant à équilibrer.
+! Intertrigo candidosique : pli macéré, lésions satellites ; antifongique local + correction des facteurs de risque.
+Q Concernant l'atteinte unguéale à Candida, quelles sont les propositions exactes ?
++ Le périonyxis précède classiquement l'onyxis | Vrai : l'inflammation du bourrelet péri-unguéal précède l'atteinte de la tablette.
++ Les ongles des mains sont plus souvent atteints que ceux des pieds | Vrai : à l'inverse des dermatophytes.
++ Elle touche plus souvent les femmes | Vrai : contact prolongé avec l'eau, produits d'entretien, manucure.
+- Elle débute au bord libre distal de l'ongle, sans périonyxis | Faux : c'est la description de l'onyxis à dermatophyte.
+- Elle est surtout favorisée par la marche pieds nus dans les piscines | Faux : c'est un facteur des dermatophytoses du pied.
+! Candida : mains, femmes, périonyxis puis onyxis. Dermatophyte : pieds, bord libre, pas de périonyxis.
+Q Un patient séropositif pour le VIH présente des dépôts blanchâtres crémeux, en « lait caillé », sur la langue et la face interne des joues, avec des brûlures et une gêne à la déglutition. Quelles sont les propositions exactes ?
++ Il s'agit d'une candidose oropharyngée pseudomembraneuse (muguet) | Vrai : aspect typique en « caillé de lait ».
++ Une dysphagie importante doit faire évoquer une œsophagite candidosique | Vrai : elle survient dans un contexte d'immunodépression sévère, en particulier le sida.
++ Le traitement repose sur des antifongiques locaux pendant 10 à 15 jours | Vrai : nystatine, amphotéricine B, miconazole, jusqu'à 3 semaines.
+- La forme érythémateuse est la plus facile à reconnaître | Faux : sans dépôts blancs, elle est plus discrète et plus difficile à diagnostiquer.
+- Le muguet ne touche jamais le nourrisson | Faux : il est fréquent chez le nourrisson, souvent avec perlèche.
+! Muguet : dépôts blancs en caillé de lait ; dysphagie chez l'immunodéprimé = penser œsophagite.
+Q* Une femme de 28 ans, enceinte, consulte pour un prurit vulvaire, des brûlures et des pertes blanches grumeleuses « en lait caillé ». Quel traitement proposez-vous en première intention ?
++ Un antifongique azolé local (ovule ou capsule vaginale) en cure courte de 3 jours | Vrai : traitement de la vaginite candidosique, avec mesures d'hygiène.
+- Du métronidazole par voie orale | Faux : c'est le traitement de la trichomonose.
+- Une amphotéricine B intraveineuse | Faux : réservée aux formes invasives.
+- Aucun traitement, car Candida est commensal | Faux : la vulvovaginite symptomatique se traite.
+- Un antifongique local pendant 6 mois | Faux : cure courte de 3 jours pour la vaginite (2 à 4 semaines pour vulvite et balanite).
+! Vulvovaginite candidosique : azolé local en cure courte, savon alcalin, correction des facteurs de risque.
+Q Parmi les situations suivantes, lesquelles exposent à une candidose invasive (disséminée) ?
++ Une neutropénie prolongée au-delà de 7 jours | Vrai : facteur de risque majeur.
++ Un cathéter intraveineux prolongé | Vrai : porte d'entrée, souvent nosocomiale.
++ Une nutrition parentérale | Vrai : facteur classique.
++ Un séjour en réanimation après une chirurgie | Vrai : patients de réanimation en post-chirurgical.
+- Un intertrigo des grands plis chez un patient sans autre facteur de risque | Faux : c'est une candidose superficielle sans risque d'invasion en soi.
+! Candidose invasive : grave, souvent nosocomiale ; neutropénie, cathéter, nutrition parentérale, réanimation, antibiotiques, brûlures, nouveau-nés.
+Q Concernant le diagnostic mycologique des candidoses, quelles sont les propositions exactes ?
++ L'examen direct montre des levures bourgeonnantes (blastospores) avec ou sans filaments | Vrai : examen rapide.
++ La culture donne en 24 à 48 heures des colonies blanches à crème, lisses et bombées | Vrai : aspect classique.
++ L'interprétation tient compte du site du prélèvement, de l'espèce et des facteurs de risque | Vrai : un site normalement stérile n'a pas la même valeur qu'une muqueuse.
++ L'identification peut se faire par spectrométrie de masse (MALDI-TOF) | Vrai : avec galeries biochimiques, milieux spécifiques, agglutination.
+- La culture de Candida demande plusieurs semaines | Faux : 24 à 48 heures (c'est la culture des dermatophytes qui est lente).
+! Levures en 24-48 h ; interprétation selon le site, l'espèce et le terrain.

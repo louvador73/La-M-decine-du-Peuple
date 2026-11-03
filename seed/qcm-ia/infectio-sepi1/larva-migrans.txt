@@ -1,0 +1,43 @@
+# SQI
+Q À propos des syndromes de larva migrans, quelles sont les propositions exactes ?
++ Ils sont dus à des larves de nématodes parasites d'animaux | Vrai : vers ronds du chien, du chat…
++ L'homme est une impasse parasitaire | Vrai : la larve ne peut pas devenir adulte chez l'homme.
++ On distingue des formes viscérales et des formes cutanées | Vrai : selon le trajet de la larve.
+- L'homme transmet ensuite le parasite à son entourage | Faux : impasse, il ne participe pas à la transmission.
+- Ce sont des infections dues à des protozoaires | Faux : ce sont des helminthes (nématodes).
+! Larva migrans : larves de nématodes animaux, homme = impasse parasitaire.
+Q Une fillette de 4 ans, qui joue souvent dans un bac à sable fréquenté par des chiens, a une hyperéosinophilie découverte sur une prise de sang, avec une toux sifflante. Quelles sont les propositions exactes ?
++ Une toxocarose (larva migrans viscérale) est probable | Vrai : enfant, chien, terre souillée, hyperéosinophilie, signes pulmonaires.
++ La contamination se fait par ingestion d'œufs de Toxocara présents dans un sol souillé | Vrai : geste main-bouche du jeune enfant.
++ Le diagnostic associe hyperéosinophilie et sérologie anti-Toxocara positive | Vrai : dans un contexte évocateur.
++ Le traitement de référence est l'albendazole | Vrai : Zentel®.
+- L'examen parasitologique des selles confirme le diagnostic | Faux : les larves sont dans les tissus, pas dans les selles.
+! Toxocarose : enfant, chien, sol souillé ; hyperéosinophilie + sérologie ; albendazole.
+Q Concernant la toxocarose, quelles sont les propositions exactes ?
++ Toxocara canis, parasite du chien, est l'agent le plus fréquent | Vrai : T. cati (chat) plus rarement.
++ Elle peut se limiter à une hyperéosinophilie isolée asymptomatique | Vrai : souvent découverte fortuitement.
++ Une atteinte oculaire peut mimer un rétinoblastome chez l'enfant | Vrai : forme sévère rare.
++ La prévention passe par la vermifugation des chiens et le lavage des mains | Vrai : avec l'entretien des bacs à sable.
+- C'est une parasitose limitée aux pays tropicaux | Faux : elle est ubiquitaire.
+! Toxocarose : ubiquitaire, enfant ; formes oculaires rares ; prévention : vermifuger les chiens, laver les mains.
+Q Au retour d'un séjour au Brésil, un homme qui a marché pieds nus sur la plage présente sur le dos du pied un trajet érythémateux, sinueux, surélevé, très prurigineux, qui avance de quelques millimètres à quelques centimètres par jour. Quelles sont les propositions exactes ?
++ Il s'agit d'un larbish (larva migrans cutanée) | Vrai : « creeping eruption » après contact avec un sable souillé.
++ Il est dû à des larves d'ankylostomes du chien ou du chat (Ancylostoma) | Vrai : la larve reste dans le derme.
++ Le diagnostic est clinique | Vrai : contexte et trajet typique suffisent.
++ Le traitement de référence est l'ivermectine | Vrai : Stromectol®.
+- Il faut une biopsie cutanée pour confirmer le diagnostic | Faux : aucun examen n'est en général nécessaire.
+! Larbish : trajet serpigineux prurigineux lent après plage tropicale ; diagnostic clinique ; ivermectine.
+Q* Quel élément distingue la larva currens du larbish ?
++ Sa progression très rapide (plusieurs centimètres par heure) et sa disparition en quelques heures | Vrai : éruption fugace, sur l'abdomen et les fesses.
+- Son caractère prurigineux | Faux : les deux sont prurigineux.
+- Son mode de contamination par ingestion d'œufs | Faux : c'est la toxocarose.
+- Sa localisation exclusive au visage | Faux : elle touche plutôt l'abdomen et les fesses.
+- Son traitement par albendazole | Faux : la larva currens (Strongyloides) se traite par ivermectine.
+! Larva currens = Strongyloides stercoralis : éruption très rapide et fugace, abdomen et fesses.
+Q Concernant la dermatite du baigneur, quelles sont les propositions exactes ?
++ Elle est due à la pénétration cutanée de larves de schistosomes d'oiseaux | Vrai : bilharziose du canard.
++ Elle survient après une baignade en lac ou en étang | Vrai : eau douce infestée.
++ Elle donne une éruption prurigineuse | Vrai : lésions cutanées prurigineuses.
+- Elle évolue vers une bilharziose viscérale chronique | Faux : impasse, sans chronicité ni atteinte viscérale.
+- Elle est due à Strongyloides stercoralis | Faux : c'est l'agent de la larva currens.
+! Dermatite du baigneur : schistosomes d'oiseaux, impasse, éruption prurigineuse sans atteinte viscérale.

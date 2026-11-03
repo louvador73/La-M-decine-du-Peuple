@@ -1,0 +1,57 @@
+# SQI
+Q À propos des leishmanioses, quelles sont les propositions exactes ?
++ Elles sont dues à des protozoaires flagellés du genre Leishmania | Vrai : parasites unicellulaires.
++ Elles sont transmises par la piqûre du phlébotome femelle | Vrai : lors de son repas sanguin.
++ Chez l'homme, le parasite est sous forme amastigote, dans les macrophages | Vrai : forme ovoïde, immobile, sans flagelle libre.
+- La forme promastigote est la forme retrouvée dans les tissus humains | Faux : elle est retrouvée chez le phlébotome et en culture.
+- Le vecteur est le moustique anophèle | Faux : c'est le vecteur du paludisme.
+! Leishmania : amastigote dans les macrophages de l'hôte, promastigote chez le phlébotome et en culture.
+Q Concernant la leishmaniose viscérale méditerranéenne (kala-azar), quelles sont les propositions exactes ?
++ Elle est due à Leishmania infantum | Vrai : présent en Corse et dans le sud de la France.
++ Le chien en est le réservoir principal | Vrai : zoonose.
++ Les formes classiques touchent surtout l'enfant | Vrai : avec l'immunodéprimé (VIH, greffe), chez qui elle est opportuniste.
++ L'incubation est de 3 à 6 mois en moyenne | Vrai : l'infection peut aussi rester asymptomatique.
+- C'est une maladie bénigne qui guérit seule | Faux : grave et fatale sans traitement.
+! Kala-azar méditerranéen : L. infantum, réservoir canin, enfant et immunodéprimé, fatal sans traitement.
+Q Un enfant de 4 ans, vivant en Corse, présente depuis un mois une fièvre irrégulière à pics anarchiques, une pâleur et un abdomen distendu par une volumineuse splénomégalie. Quelles anomalies biologiques attendez-vous si l'on évoque une leishmaniose viscérale ?
++ Une anémie | Vrai : élément d'orientation.
++ Une leucopénie | Vrai : pancytopénie.
++ Une thrombopénie | Vrai : pancytopénie.
++ Une hypergammaglobulinémie polyclonale | Vrai : stimulation immunitaire diffuse.
+- Une hyperéosinophilie majeure | Faux : la leishmaniose est une protozoose, elle n'est pas une cause d'éosinophilie.
+! Fièvre folle, pâleur, splénomégalie, pancytopénie, hypergammaglobulinémie polyclonale : leishmaniose viscérale.
+Q Chez cet enfant, quels examens permettent de confirmer le diagnostic de leishmaniose viscérale ?
++ Une sérologie anti-Leishmania | Vrai : examen de confirmation.
++ Un myélogramme avec recherche d'amastigotes à l'examen microscopique | Vrai : complété par une culture et/ou une PCR.
++ Une PCR, qui peut être faite sur sang total chez l'immunodéprimé | Vrai : plus sensible dans ce contexte.
+- Un examen parasitologique des selles | Faux : sans intérêt dans la leishmaniose viscérale.
+- Une goutte épaisse | Faux : examen du paludisme.
+! Confirmation : sérologie, myélogramme (amastigotes, culture, PCR), PCR sanguine chez l'immunodéprimé.
+Q* Quel est le traitement de référence de la leishmaniose viscérale ?
++ L'amphotéricine B liposomale | Vrai : traitement de première intention (AmBisome®).
+- L'albendazole | Faux : antihelminthique.
+- Le métronidazole | Faux : traitement de l'amoebose, de la giardiose et de la trichomonose.
+- L'ivermectine | Faux : traitement de la gale, du larbish et de l'anguillulose.
+- Le praziquantel | Faux : traitement de la bilharziose et du téniasis.
+! Leishmaniose viscérale : amphotéricine B liposomale ; alternative historique : antimoniés pentavalents.
+Q Un homme de 35 ans revient du Maghreb avec une lésion unique de la joue, nodulaire, recouverte d'une croûte, indolore, apparue un mois après le séjour, sans fièvre ni adénopathie. Quelles sont les propositions exactes ?
++ Une leishmaniose cutanée de l'Ancien Monde (« bouton d'Orient ») est probable | Vrai : lésion des zones exposées, indolore, sans fièvre ni adénopathie.
++ Le prélèvement se fait par grattage de la bordure interne active de la lésion | Vrai : c'est là que la charge parasitaire est la plus forte.
++ L'examen direct d'un frottis coloré au MGG recherche les amastigotes | Vrai : examen clé, rapide.
++ La PCR est plus sensible et identifie l'espèce | Vrai : utile au pronostic et au choix du traitement.
+- Le prélèvement doit être fait au centre de la lésion | Faux : le centre, souvent nécrotique, est pauvre en parasites.
+! Bouton d'Orient : indolore, sans fièvre ni adénopathie ; grattage de la bordure active, MGG, PCR.
+Q Concernant les formes cliniques de la leishmaniose cutanée, quelles sont les propositions exactes ?
++ La forme sèche ou urbaine est due à L. tropica, de réservoir canin | Vrai : lésion souvent unique, croûteuse.
++ La forme humide ou rurale est due à L. major, de réservoir rongeur | Vrai : lésion ulcérée inflammatoire.
++ Dans l'Ancien Monde, l'évolution est globalement bénigne mais laisse des cicatrices | Vrai : le problème est surtout esthétique.
++ L. braziliensis expose à une atteinte secondaire des muqueuses, parfois des années après | Vrai : leishmaniose cutanéo-muqueuse mutilante.
+- L. guyanensis est l'espèce de la forme sèche urbaine du Maghreb | Faux : elle est retrouvée en Guyane française (forêt).
+! Ancien Monde : L. tropica (sèche, chien), L. major (humide, rongeurs). Nouveau Monde : L. braziliensis = risque muqueux.
+Q Concernant le traitement de la leishmaniose cutanée, quelles sont les propositions exactes ?
++ Une lésion unique se traite localement par antimoniés pentavalents (Glucantime®) intralésionnels | Vrai : injections péri- et intralésionnelles.
++ La cryothérapie peut être associée au traitement local | Vrai : azote liquide.
++ Des lésions multiples ou une forme cutanéo-muqueuse justifient un traitement par voie générale | Vrai : décision pluridisciplinaire.
+- Un traitement par voie générale est toujours nécessaire, même pour une lésion unique | Faux : le traitement local est privilégié.
+- La forme cutanéo-muqueuse ne nécessite aucune surveillance | Faux : surveillance prolongée du fait du risque muqueux tardif.
+! Lésion unique : local (Glucantime® ± cryothérapie, paromomycine). Lésions multiples ou muqueuses : général.

@@ -1,0 +1,57 @@
+# SQI
+Q À propos des géohelminthiases (helminthes transmis par le sol), quelles sont les propositions exactes ?
++ Elles regroupent Ascaris lumbricoides, Trichuris trichiura, les ankylostomes et Strongyloides stercoralis | Vrai : les quatre grands nématodes intestinaux.
++ Un séjour dans le sol est nécessaire pour que les œufs ou les larves deviennent infestants | Vrai : pas de contamination par des selles fraîches.
++ Il n'y a pas de transmission directe de personne à personne | Vrai : la réinfestation passe par l'environnement.
+- Les vers adultes se multiplient chez l'hôte humain | Faux : ils ne se multiplient pas chez l'hôte (sauf le cycle particulier de Strongyloides).
+- Elles touchent moins de 1 % de la population mondiale | Faux : environ 1,5 milliard de personnes, soit 24 %.
+! Géohelminthes : passage obligatoire par le sol, pas de transmission interhumaine directe.
+Q Concernant les modes de contamination des nématodes intestinaux, quelles sont les associations exactes ?
++ Ascaris : ingestion d'œufs embryonnés | Vrai : crudités, eau, terre.
++ Trichocéphale : ingestion d'œufs | Vrai : voie digestive directe.
++ Ankylostomes : pénétration cutanée active des larves | Vrai : marche pieds nus sur un sol souillé.
++ Strongyloides : pénétration cutanée des larves | Vrai : avec possibilité d'auto-infestation.
+- Ankylostomes : ingestion de viande mal cuite | Faux : c'est la trichinellose ou le téniasis.
+! Ingestion d'œufs : ascaris, trichocéphale. Pénétration cutanée : ankylostomes, Strongyloides.
+Q* Une femme originaire d'Afrique subsaharienne présente une anémie ferriprive chronique sans saignement extériorisé. Parmi ces nématodes, lequel est classiquement responsable d'une anémie par spoliation sanguine ?
++ Les ankylostomes (Necator americanus, Ancylostoma duodenale) | Vrai : perte sanguine intestinale chronique au point de fixation.
+- Ascaris lumbricoides | Faux : il entre en compétition pour la vitamine A et peut donner une occlusion.
+- Toxocara canis | Faux : larva migrans viscérale, impasse chez l'homme.
+- Trichinella spiralis | Faux : parasitose musculaire après ingestion de viande.
+- Enterobius vermicularis | Faux : responsable de l'oxyurose (prurit anal).
+! Ankylostomes = anémie ferriprive par spoliation sanguine.
+Q Concernant le syndrome de Löffler, quelles sont les propositions exactes ?
++ Il correspond au passage transitoire de larves d'helminthes dans les poumons | Vrai : infiltrats pulmonaires à éosinophiles.
++ Il est observé principalement avec l'ascaris | Vrai : plus rarement avec Strongyloides et les ankylostomes.
++ Il associe toux, dyspnée, sibilants et hyperéosinophilie | Vrai : avec infiltrats bilatéraux transitoires.
++ À ce stade, les œufs ne sont pas encore détectables dans les selles | Vrai : le ver n'est pas encore adulte.
+- Il est dû à des protozoaires comme Giardia | Faux : c'est un syndrome des helminthes à passage pulmonaire.
+! Löffler : larves d'ascaris dans le poumon, éosinophilie, infiltrats transitoires, selles encore négatives.
+Q Un homme de 60 ans, originaire des Antilles, doit débuter une corticothérapie au long cours. Pourquoi faut-il rechercher une anguillulose (Strongyloides stercoralis) avant de la commencer ?
++ Parce que l'auto-infestation permet une infection chronique durant des dizaines d'années | Vrai : la larve devient infestante chez le même hôte.
++ Parce que la corticothérapie, même courte, expose à un syndrome d'hyperinfestation | Vrai : dissémination potentiellement mortelle, surtout pulmonaire.
++ Parce que l'infection peut être totalement méconnue | Vrai : chronique et souvent pauci-symptomatique.
+- Parce que la corticothérapie fait disparaître l'éosinophilie, ce qui guérit l'infection | Faux : elle favorise au contraire la dissémination.
+- Parce que l'anguillulose est transmise par la viande de porc | Faux : contamination par pénétration cutanée des larves.
+! Avant corticoïdes ou immunosuppresseurs chez un sujet ayant vécu en zone d'endémie : rechercher et traiter une anguillulose.
+Q Concernant le diagnostic des nématodes intestinaux, quelles sont les propositions exactes ?
++ Il faut prescrire un examen parasitologique des selles, et non une coproculture | Vrai : la coproculture cherche des bactéries.
++ Il faut examiner au moins trois échantillons, avec un examen direct et une technique de concentration | Vrai : l'émission est intermittente (concentration de Bailenger).
++ La méthode de Baermann est spécifique de Strongyloides | Vrai : elle exploite la migration des larves vers l'eau tiède.
++ La sérologie est particulièrement utile pour Strongyloides | Vrai : avec la PCR.
+- Un seul échantillon de selles suffit toujours | Faux : au moins trois.
+! EPS × 3, direct + concentration ; Baermann et sérologie pour l'anguillulose.
+Q Concernant le traitement des géohelminthiases, quelles sont les propositions exactes ?
++ L'albendazole 400 mg en prise unique traite tous les géohelminthes sauf Strongyloides | Vrai : recommandation de l'OMS.
++ L'ivermectine est le traitement de choix de l'anguillulose | Vrai : Strongyloides stercoralis.
++ L'OMS recommande un déparasitage périodique des populations à risque sans diagnostic préalable | Vrai : une à deux fois par an, notamment à l'école.
+- L'albendazole est le traitement de choix de Strongyloides | Faux : c'est l'ivermectine.
+- Le déparasitage de masse nécessite un examen des selles préalable chez chaque enfant | Faux : il est donné sans diagnostic préalable.
+! Albendazole 400 mg dose unique pour les STH ; ivermectine pour Strongyloides.
+Q Plusieurs membres d'une famille de chasseurs présentent, deux semaines après un repas de viande de sanglier peu cuite, des myalgies, une fièvre et un œdème du visage et des paupières. Quelles sont les propositions exactes ?
++ Une trichinellose est probable | Vrai : viande de gibier mal cuite, myalgies, œdème périorbitaire.
++ On attend une hyperéosinophilie et une élévation des CPK | Vrai : avec une sérologie spécifique (Western Blot).
++ Le traitement associe albendazole et, dans les formes sévères, corticoïdes | Vrai : à débuter le plus vite possible.
++ Une enquête épidémiologique est nécessaire | Vrai : sujets contacts, aliment suspect.
+- La congélation de la viande protège toujours de la trichinellose | Faux : elle peut être insuffisante, notamment pour les espèces du gibier.
+! Trichinellose : viande mal cuite, myalgies, œdème périorbitaire, éosinophilie, CPK ↑ ; albendazole ± corticoïdes.

@@ -1,0 +1,57 @@
+# SQI
+Q À propos des dermatophytes, quelles sont les propositions exactes ?
++ Ce sont des champignons filamenteux kératinophiles | Vrai : affinité pour la kératine (couche cornée, ongles, cheveux, poils).
++ Ils appartiennent à trois genres : Epidermophyton, Microsporum et Trichophyton | Vrai : environ 40 espèces.
++ Leur culture sur milieu de Sabouraud est facile mais lente | Vrai : croissance lente.
+- Le genre Microsporum est le seul capable d'infecter l'ongle | Faux : c'est Trichophyton.
+- Epidermophyton atteint les cheveux | Faux : il ne donne que des infections cutanées.
+! Trois genres ; seul Trichophyton atteint l'ongle ; Epidermophyton seulement la peau.
+Q Concernant l'origine de la contamination par les dermatophytes, quelles sont les associations exactes ?
++ Trichophyton rubrum : espèce anthropophile | Vrai : transmission interhumaine, espèce la plus fréquente.
++ Microsporum canis : espèce zoophile, transmise surtout par le chat | Vrai : contact avec un animal infesté.
++ Microsporum gypseum : espèce géophile | Vrai : réservoir tellurique.
+- Trichophyton verrucosum : espèce anthropophile | Faux : zoophile (bovins, cheval).
+- Trichophyton tonsurans : espèce géophile | Faux : anthropophile.
+! Anthropophiles (T. rubrum, T. tonsurans, M. audouinii), zoophiles (M. canis, T. verrucosum, T. mentagrophytes), géophiles (M. gypseum).
+Q Un enfant de 7 ans, qui joue avec le chaton de la famille, présente une grande plaque alopécique arrondie du cuir chevelu, squameuse et grisâtre, faite de cheveux cassés courts. Quelles sont les propositions exactes ?
++ Il s'agit probablement d'une teigne microsporique | Vrai : petit nombre de grandes plaques alopéciques.
++ L'examen en lumière de Wood est positif | Vrai : fluorescence des teignes microsporiques.
++ Microsporum canis est l'agent probable | Vrai : espèce zoophile transmise par le chat.
++ Le traitement associe un antifongique systémique et un antifongique local | Vrai : itraconazole si le poids dépasse 10 kg, plus un topique.
+- Un traitement local seul suffit | Faux : une teigne du cuir chevelu impose un traitement systémique.
+! Teigne microsporique : grandes plaques, Wood +, ectoendothrix (M. canis, M. audouinii), traitement systémique + local.
+Q Concernant la teigne trichophytique, quelles sont les propositions exactes ?
++ Elle se présente comme de nombreuses petites plaques alopéciques de 1 à 2 cm | Vrai : cheveux cassés à l'émergence.
++ L'examen en lumière de Wood est négatif | Vrai : à la différence de la teigne microsporique.
++ La transmission est interhumaine | Vrai : espèces anthropophiles (T. tonsurans, T. violaceum).
++ Le parasitisme pilaire est de type endothrix | Vrai : le champignon reste dans le cheveu.
+- Elle est due à des espèces zoophiles transmises par le chat | Faux : c'est la teigne microsporique à M. canis.
+! Teigne trichophytique : petites plaques nombreuses, Wood −, endothrix, anthropophile ; terbinafine 4 semaines + local.
+Q* Un éleveur de bovins présente une lésion très inflammatoire du menton, pustuleuse, avec des orifices purulents d'où sortent les poils. Quel est le diagnostic le plus probable ?
++ Un sycosis de la barbe (teigne inflammatoire) à Trichophyton verrucosum | Vrai : teigne inflammatoire due surtout à des espèces zoophiles.
+- Une teigne microsporique | Faux : teigne non inflammatoire du cuir chevelu.
+- Un intertrigo candidosique | Faux : il touche les plis.
+- Une gale croûtée | Faux : hyperkératose du sujet âgé, sans pustules folliculaires.
+- Un herpès circiné | Faux : lésion annulaire de la peau glabre, peu inflammatoire.
+! Teigne inflammatoire (kérion, sycosis) : surtout zoophiles (T. mentagrophytes, T. verrucosum), risque d'alopécie définitive ; diagnostic différentiel : pyodermite.
+Q Concernant les dermatophytoses de la peau glabre, quelles sont les propositions exactes ?
++ Le tinea corporis réalise une lésion annulaire à bordure active et centre plus clair | Vrai : c'est l'« herpès circiné », par croissance centrifuge du champignon.
++ Il est plus fréquent chez l'enfant que chez l'adulte | Vrai : touche les parties exposées.
++ Le pied d'athlète (tinea pedis) est un intertrigo dermatophytique des petits plis | Vrai : intertrigo inter-orteils.
++ Le traitement repose sur des antifongiques topiques pendant 2 à 4 semaines | Vrai : après prélèvement de squames pour culture.
+- Le tinea cruris est une teigne du cuir chevelu | Faux : c'est un intertrigo inguinal.
+! Herpès circiné : bordure active, centre clair ; intertrigos (tinea cruris, tinea pedis) ; topiques 2 à 4 semaines.
+Q Un marathonien de 52 ans consulte pour des ongles d'orteils épaissis, jaunâtres et friables depuis des années, sans inflammation du pourtour de l'ongle, avec une desquamation entre les orteils. Quelles sont les propositions exactes ?
++ Une onychomycose à dermatophyte est probable | Vrai : ongles des orteils, épaissis, friables, sans périonyxis.
++ L'agent le plus probable est Trichophyton rubrum | Vrai : espèce anthropophile la plus fréquente.
++ L'association à un tinea pedis est fréquente | Vrai : intertrigo inter-orteils associé.
++ Les traumatismes répétés liés au sport sont un facteur favorisant | Vrai : marathon, sports de combat, sports aquatiques.
+- La présence d'un périonyxis serait un argument pour un dermatophyte | Faux : le périonyxis oriente vers Candida.
+! Onychomycose dermatophytique : orteils, bord libre, pas de périonyxis, T. rubrum ; terbinafine 6 mois si étendue.
+Q Concernant le diagnostic mycologique des dermatophytoses, quelles sont les propositions exactes ?
++ L'examen en lumière de Wood oriente le diagnostic et le suivi | Vrai : fluorescence de certaines espèces (Microsporum, type favique).
++ La culture permet d'identifier l'espèce et donc l'origine de la contamination | Vrai : utile pour la prophylaxie (animal, entourage, sol).
++ L'examen direct du prélèvement oriente le traitement | Vrai : première phase avec la clinique et la lumière de Wood.
+- La culture donne un résultat en 24 heures | Faux : la croissance des dermatophytes est lente.
+- L'identification de l'espèce n'a aucun intérêt pratique | Faux : elle oriente vers la source (chat, entourage, sol) et les mesures de prévention.
+! Phase 1 : clinique, Wood, examen direct. Phase 2 : culture et identification de l'espèce, puis prophylaxie.

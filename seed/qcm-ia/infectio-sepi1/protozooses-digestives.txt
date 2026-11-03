@@ -1,0 +1,74 @@
+# DP Abcès du foie au retour du Mexique
+@ M. R., 38 ans, consulte pour une fièvre à 39,5 °C, une altération de l'état général et une douleur de l'hypochondre droit depuis 10 jours. Il est rentré il y a 3 semaines d'un séjour de 2 mois au Mexique, pendant lequel il a eu un épisode de diarrhée glairo-sanglante sans fièvre, non traité. Il n'a plus de diarrhée aujourd'hui.
+Q* Quel diagnostic évoquez-vous en premier ?
++ Un abcès amibien du foie | Vrai : fièvre, douleur de l'hypochondre droit, homme jeune, antécédent récent de dysenterie en zone d'endémie.
+- Une giardiose chronique | Faux : elle donne une diarrhée graisseuse et une malabsorption, pas d'abcès hépatique.
+- Une colite amibienne simple | Faux : il n'a plus de diarrhée, et la colite simple est classiquement sans fièvre.
+- Une toxocarose | Faux : contexte d'enfant et de terre souillée, avec hyperéosinophilie.
+- Une bilharziose intestinale | Faux : complication hépatique chronique (hypertension portale), pas d'abcès fébrile aigu.
+! Fièvre + douleur de l'hypochondre droit + dysenterie récente en zone d'endémie : abcès amibien du foie.
+Q Concernant l'abcès amibien du foie, quelles sont les propositions exactes ?
++ Il survient très majoritairement chez l'adulte, avec une nette prédominance masculine | Vrai : environ 10 fois plus fréquent chez l'homme.
++ Il n'y a habituellement plus de colite au moment du diagnostic | Vrai : mais souvent un antécédent de dysenterie de moins d'un an.
++ La fièvre est présente dans 85 à 90 % des cas | Vrai : fièvre élevée.
++ Le diagnostic différentiel comprend l'abcès à pyogènes et le kyste hydatique | Vrai : avec l'hépatome nécrosé.
+- Il complique la majorité des amoeboses intestinales | Faux : environ 5 % des amoeboses intestinales symptomatiques.
+! Abcès amibien : homme jeune, fièvre, hypochondre droit, souvent sans colite actuelle.
+Q Quels examens sont utiles au diagnostic de cet abcès amibien du foie ?
++ La sérologie antiamibienne | Vrai : positive dans environ 99 % des cas, parfois négative les 7 à 10 premiers jours.
++ L'échographie abdominale | Vrai : lésion ronde, unique, hypoéchogène, souvent du lobe droit.
++ Le scanner abdominal injecté | Vrai : lésion arrondie hypodense à paroi rehaussée.
+- Une ponction systématique de l'abcès | Faux : réservée à un abcès volumineux, à un risque de rupture ou à un échec du traitement.
+- L'examen parasitologique des selles est indispensable pour poser le diagnostic | Faux : il n'y a souvent plus de colite ; la sérologie et l'imagerie font le diagnostic.
+! Abcès amibien : sérologie (≈ 99 %, sauf tout début) + imagerie ; ponction seulement dans des cas précis (liquide « pâte d'anchois »).
+Q Quel traitement proposez-vous ?
++ Du métronidazole | Vrai : actif sur les trophozoïtes invasifs, 7 à 10 jours.
++ Suivi d'un amoebicide de contact | Vrai : contre les kystes intraluminaux, pour éviter rechutes et excrétion.
++ Un drainage seulement en cas d'échec après 5 jours ou de risque de rupture | Vrai : ou d'abcès du lobe gauche de plus de 10 cm.
+- Une corticothérapie pour diminuer l'inflammation | Faux : les corticoïdes aggravent une amoebose.
+- Un drainage chirurgical systématique | Faux : le traitement est médical en première intention.
+! Métronidazole puis amoebicide de contact ; drainage dans des situations précises.
+
+# SQI
+Q À propos d'Entamoeba histolytica, quelles sont les propositions exactes ?
++ C'est la seule espèce du genre Entamoeba pathogène pour l'homme | Vrai : E. dispar est un commensal.
++ La forme infestante est le kyste, ingéré avec l'eau ou les aliments souillés | Vrai : transmission féco-orale.
++ La majorité des infections sont asymptomatiques | Vrai : environ 10 % des sujets infectés font une forme invasive.
++ E. histolytica et E. dispar sont indiscernables au microscope | Vrai : seuls l'antigène spécifique ou la biologie moléculaire les distinguent.
+- Le trophozoïte survit longtemps dans le milieu extérieur | Faux : c'est le kyste, forme de résistance.
+! E. histolytica pathogène, E. dispar commensal identique au microscope ; kyste = forme infestante.
+Q Un patient présente une diarrhée glairo-sanglante avec plus de 10 selles par jour, des crampes abdominales et un ténesme, sans fièvre, au retour d'Asie du Sud-Est. Quelles sont les propositions exactes ?
++ Une colite amibienne est probable | Vrai : dysenterie sans fièvre.
++ L'examen de référence est l'examen microscopique direct de selles fraîchement émises | Vrai : à la recherche de trophozoïtes hématophages.
++ Trois échantillons de selles sont recommandés | Vrai : la sensibilité passe de 40 % à 85-95 %.
++ La présence d'une fièvre orienterait plutôt vers une colite bactérienne (Campylobacter, Yersinia, E. coli invasif) | Vrai : la colite amibienne simple est classiquement apyrétique.
+- Il faut prescrire une coproculture pour chercher l'amibe | Faux : on prescrit un examen parasitologique des selles.
+! Colite amibienne : dysenterie sans fièvre ; EPS sur selles fraîches × 3, trophozoïtes hématophages.
+Q Concernant la colite amibienne chronique, quelles sont les propositions exactes ?
++ Elle peut mimer une maladie inflammatoire chronique de l'intestin | Vrai : maladie de Crohn, rectocolite hémorragique.
++ Il faut éliminer une amoebose avant toute corticothérapie | Vrai : les corticoïdes aggravent une amoebose méconnue.
++ Une endoscopie peut être utile en cas de doute | Vrai : à faire avant la mise sous corticoïdes.
+- Elle s'accompagne toujours d'une fièvre élevée | Faux : elle évolue à bas bruit.
+- Elle ne nécessite pas de traitement | Faux : elle se traite comme une colite amibienne.
+! Avant de mettre sous corticoïdes une « MICI », penser à éliminer une amoebose.
+Q* Chez un porteur asymptomatique d'Entamoeba dispar découvert fortuitement, quelle est la conduite à tenir ?
++ Aucun traitement n'est nécessaire | Vrai : simple portage commensal sans potentiel pathogène.
+- Métronidazole puis amoebicide de contact | Faux : réservé à E. histolytica.
+- Sérologie antiamibienne de contrôle tous les mois | Faux : inutile pour un commensal.
+- Échographie hépatique | Faux : E. dispar ne donne pas d'abcès.
+- Éviction de la collectivité | Faux : sans objet pour un commensal.
+! E. dispar asymptomatique : pas de traitement.
+Q À propos de Giardia intestinalis, quelles sont les propositions exactes ?
++ C'est le protozoaire entéropathogène le plus fréquent chez l'homme dans le monde | Vrai : prévalence élevée chez l'enfant.
++ C'est un protozoaire flagellé qui colonise le duodénum | Vrai : le trophozoïte se fixe à la muqueuse.
++ La transmission est féco-orale directe, sans hôte intermédiaire | Vrai : de personne à personne ou par l'eau et les aliments.
++ Il est fréquent chez les enfants en crèche et le personnel qui s'en occupe | Vrai : dans les pays industrialisés.
+- Il donne typiquement une diarrhée glairo-sanglante avec abcès du foie | Faux : c'est l'amoebose.
+! Giardia : flagellé du duodénum, transmission féco-orale directe, crèches.
+Q Un enfant de 3 ans gardé en crèche a depuis un mois une diarrhée malodorante et graisseuse, des ballonnements, et une stagnation pondérale. Quelles sont les propositions exactes ?
++ Une giardiose est probable | Vrai : diarrhée graisseuse (stéatorrhée), malabsorption, collectivité.
++ Le diagnostic repose sur l'examen parasitologique de trois échantillons de selles | Vrai : l'excrétion est intermittente.
++ La recherche d'antigènes dans les selles améliore la sensibilité | Vrai : test rapide immunochromatographique.
++ Le métronidazole est le traitement de référence | Vrai : guérison dans 85 à 90 % des cas.
+- Les sujets contacts n'ont pas besoin d'être examinés | Faux : ils doivent être examinés et traités s'ils sont infectés.
+! Giardiose : stéatorrhée, malabsorption, retard de croissance ; EPS × 3 + antigène ; métronidazole ; examiner l'entourage.

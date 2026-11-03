@@ -1,0 +1,50 @@
+# SQI
+Q À propos du téniasis et de la cysticercose, quelles sont les propositions exactes ?
++ Le téniasis est l'infection intestinale par le ver adulte | Vrai : Taenia saginata ou Taenia solium.
++ La cysticercose est l'infection des tissus par la forme larvaire de Taenia solium | Vrai : le cysticerque.
++ L'homme est l'hôte définitif des deux ténias | Vrai : il héberge le ver adulte.
++ La cysticercose humaine est due à l'ingestion d'œufs de T. solium | Vrai : auto-infestation ou contamination féco-orale.
+- Le téniasis à T. saginata s'acquiert en mangeant du porc mal cuit | Faux : T. saginata est le ténia du bœuf.
+! Téniasis = ver adulte (viande mal cuite) ; cysticercose = larves de T. solium (ingestion d'œufs).
+Q Un patient découvre dans ses selles et dans son linge de petits anneaux blanchâtres et mobiles. Il consomme régulièrement du steak tartare. Quelles sont les propositions exactes ?
++ Un téniasis à Taenia saginata est probable | Vrai : proglottis mobiles qui peuvent migrer à travers l'anus.
++ Le scotch-test peut retrouver des œufs | Vrai : bande adhésive près de l'anus.
++ L'analyse morphologique des proglottis permet de distinguer les espèces | Vrai : les œufs des deux espèces sont identiques.
++ Le traitement de première intention est le praziquantel en prise unique | Vrai : alternative : niclosamide.
+- L'aspect des œufs au microscope permet de distinguer T. saginata de T. solium | Faux : ils sont strictement identiques.
+! Proglottis mobiles + viande de bœuf crue : T. saginata ; espèce identifiée sur les anneaux ; praziquantel.
+Q Concernant la neurocysticercose, quelles sont les propositions exactes ?
++ C'est la principale cause d'épilepsie dans les pays à faible revenu | Vrai : Afrique, Asie, Amérique latine.
++ Elle peut rester asymptomatique pendant des années | Vrai : symptômes selon le nombre, la taille et la localisation des cysticerques.
++ Le diagnostic associe imagerie cérébrale et sérologie | Vrai : scanner ou IRM, sérologie sur sérum ou LCR.
++ La sérologie peut donner des réactions croisées | Vrai : interprétation prudente.
+- Elle est due à Taenia saginata | Faux : seul T. solium donne une cysticercose.
+! Neurocysticercose (T. solium) : 1re cause d'épilepsie des pays à faible revenu ; imagerie + sérologie.
+Q* Quel traitement est proposé dans une neurocysticercose symptomatique ?
++ Albendazole et/ou praziquantel en cures prolongées, avec corticoïdes et/ou antiépileptiques | Vrai : chirurgie en cas d'hydrocéphalie ou de localisation oculaire ou intraventriculaire.
+- Ivermectine en prise unique | Faux : traitement de l'anguillulose, de la gale et du larbish.
+- Métronidazole 7 jours | Faux : traitement des protozooses digestives et de la trichomonose.
+- Aucun traitement, quelle que soit la situation | Faux : seuls les formes asymptomatiques et les cysticerques calcifiés ne nécessitent en général pas de traitement.
+- Amphotéricine B liposomale | Faux : traitement de la leishmaniose viscérale.
+! Neurocysticercose : albendazole ± praziquantel prolongés + corticoïdes/antiépileptiques ± chirurgie.
+Q À propos des échinococcoses, quelles sont les propositions exactes ?
++ L'échinococcose kystique (hydatidose) est due à Echinococcus granulosus | Vrai : cycle chien–mouton–chien.
++ L'échinococcose alvéolaire est due à Echinococcus multilocularis | Vrai : cycle sauvage renard–rongeur ; en France, surtout dans l'Est.
++ L'homme est un hôte intermédiaire accidentel, impasse parasitaire | Vrai : il ne transmet pas la maladie.
++ L'homme se contamine en ingérant les œufs du parasite | Vrai : stade infestant.
+- L'homme se contamine en mangeant de la viande de mouton | Faux : il ingère les œufs (mains, légumes souillés par des déjections de chien ou de renard).
+! Échinococcoses : E. granulosus (kystique, chien–mouton), E. multilocularis (alvéolaire, renard–rongeur) ; homme = impasse.
+Q Un éleveur de moutons de 50 ans, propriétaire de chiens, présente une masse kystique hépatique avec des vésicules filles au scanner. Quelles sont les propositions exactes ?
++ Une échinococcose kystique (kyste hydatique) est probable | Vrai : kyste mère avec vésicules filles.
++ La sérologie (dépistage puis confirmation) est utile au diagnostic et au suivi | Vrai : aussi pour détecter les récidives.
++ La chirurgie radicale est le traitement de référence | Vrai : alternative mini-invasive : PAIR ; albendazole en complément.
+- Une ponction-biopsie guidée doit être faite pour confirmer le diagnostic | Faux : formellement contre-indiquée (choc anaphylactique, essaimage).
+- L'hyperéosinophilie est constante | Faux : elle n'est présente que dans environ 25 % des cas.
+! Kyste hydatique : imagerie + sérologie ; JAMAIS de ponction diagnostique ; chirurgie, PAIR, albendazole.
+Q Concernant l'échinococcose alvéolaire, quelles sont les propositions exactes ?
++ Sa période prépatente est très longue, de 5 à 15 ans | Vrai : évolution lente.
++ La lésion hépatique est pseudo-tumorale et peut mimer un carcinome | Vrai : lésion hétérogène nécrotique et calcifiée.
++ Elle peut donner des métastases larvaires (rate, poumons, cerveau) | Vrai : comportement « tumoral ».
++ Sans traitement, l'évolution est progressivement fatale | Vrai : traitement par chirurgie carcinologique et albendazole.
+- Elle se contrôle facilement par l'abattage des renards | Faux : l'abattage s'est révélé peu efficace ; le cycle sauvage rend le contrôle complexe.
+! Échinococcose alvéolaire : pseudo-tumeur hépatique de l'Est de la France, fatale sans traitement.

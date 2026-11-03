@@ -1,0 +1,50 @@
+# SQI
+Q À propos des schistosomes, quelles sont les propositions exactes ?
++ Ce sont des helminthes de la classe des trématodes | Vrai : vers plats.
++ Ce sont des vers à sexes séparés, vivant accouplés | Vrai : la femelle est logée dans le canal gynécophore du mâle.
++ Ce sont les œufs, et non les vers adultes, qui sont responsables de la pathogénicité | Vrai : bloqués dans les tissus, ils induisent des granulomes.
+- Les adultes de S. haematobium vivent dans les veines mésentériques inférieures | Faux : ils vivent dans le plexus veineux de la vessie (S. mansoni dans les veines mésentériques).
+- Les schistosomes adultes ont une durée de vie de quelques jours | Faux : environ 10 ans.
+! Trématodes à sexes séparés ; les œufs et leurs granulomes font la maladie.
+Q Concernant le cycle des schistosomes, quelles sont les propositions exactes ?
++ Il nécessite obligatoirement un mollusque d'eau douce, hôte intermédiaire spécifique | Vrai : Bulinus pour S. haematobium, Biomphalaria pour S. mansoni.
++ L'œuf éclot dans l'eau douce et libère un miracidium | Vrai : larve ciliée qui pénètre le mollusque.
++ La furcocercaire pénètre activement la peau de l'homme | Vrai : lors d'un contact avec une eau douce contaminée.
+- L'homme se contamine en buvant de l'eau contaminée | Faux : la contamination est transcutanée.
+- L'homme est l'hôte intermédiaire | Faux : l'homme est l'hôte définitif (reproduction sexuée) ; le mollusque est l'hôte intermédiaire.
+! Œuf → miracidium → mollusque → furcocercaire → pénétration cutanée de l'homme (hôte définitif).
+Q Un jeune homme originaire du Mali, arrivé en France depuis un an, consulte pour une hématurie terminale récidivante, avec pollakiurie et dysurie. Il se baignait régulièrement dans le fleuve étant enfant. Quelles sont les propositions exactes ?
++ Une bilharziose uro-génitale à S. haematobium est probable | Vrai : hématurie, zone d'endémie, contact avec l'eau douce.
++ Le diagnostic direct repose sur la recherche d'œufs dans les urines | Vrai : œuf à éperon terminal.
++ Une sérologie peut aider au diagnostic | Vrai : utile en phase précoce ou chez les sujets peu infestés.
++ Le traitement de référence est le praziquantel | Vrai : Biltricide®, actif sur toutes les espèces.
+- Il faut rechercher les œufs dans une coproculture | Faux : pour S. haematobium, les œufs sont dans les urines.
+! Bilharziose uro-génitale : hématurie, œufs à éperon terminal dans les urines, praziquantel.
+Q Quelles sont les complications possibles d'une bilharziose uro-génitale chronique ?
++ Une fibrose de la vessie et des uretères avec hydronéphrose | Vrai : par obstacle à l'écoulement des urines.
++ Un cancer de la vessie | Vrai : facteur de risque reconnu.
++ Une vessie calcifiée (« porcelaine ») | Vrai : complication tardive visible à la radiographie.
++ Chez la femme, un risque accru de transmission du VIH | Vrai : lésions génitales.
+- Une hypertension portale | Faux : c'est une complication de la bilharziose intestinale (S. mansoni).
+! Uro-génitale : fibrose, hydronéphrose, cancer de vessie, infertilité, VIH. Intestinale : atteinte hépatique et hypertension portale.
+Q* Chez un patient infesté par S. mansoni, quelle est la complication caractéristique ?
++ Une hypertension portale par bilharziose hépatique | Vrai : accumulation d'œufs et de granulomes dans le foie, cirrhose, hypersplénisme.
+- Une hématurie terminale | Faux : signe de S. haematobium.
+- Un cancer de la vessie | Faux : complication de S. haematobium.
+- Un syndrome de Löffler | Faux : il est lié surtout au passage pulmonaire des larves d'ascaris.
+- Une neurocysticercose | Faux : complication de Taenia solium.
+! S. mansoni : bilharziose intestinale puis hépatique (cirrhose, hypertension portale).
+Q Concernant la phase d'invasion de la bilharziose, quelles sont les propositions exactes ?
++ Elle correspond à la migration et à la maturation des schistosomules | Vrai : après la pénétration cutanée.
++ Elle peut associer fièvre, toux, arthralgies, myalgies et prurit | Vrai : signes généraux et allergiques.
++ L'hyperéosinophilie y est marquée | Vrai : elle diminue ensuite.
+- Les œufs sont déjà présents dans les urines ou les selles | Faux : à ce stade les vers ne sont pas adultes ; la sérologie est plus utile.
+- Elle est toujours très symptomatique | Faux : son intensité est très variable d'un sujet à l'autre.
+! Phase d'invasion : fièvre, signes allergiques, hyperéosinophilie marquée, pas encore d'œufs.
+Q Concernant la prévention de la bilharziose, quelles sont les propositions exactes ?
++ En zone d'endémie, il faut éviter de se baigner dans une eau douce stagnante | Vrai : mesure individuelle principale.
++ La baignade en mer ne présente pas de risque | Vrai : l'hôte intermédiaire vit en eau douce.
++ La lutte collective associe traitement de masse, lutte contre les mollusques et assainissement | Vrai : avec l'éducation sanitaire.
++ Un foyer de transmission autochtone a été décrit en Corse en 2013-2014 | Vrai : rivière du Cavu, S. haematobium.
+- Les piscines chlorées sont un mode classique de contamination | Faux : elles ne présentent aucun risque.
+! Éviter l'eau douce stagnante ; mer et piscines chlorées sans risque ; foyer autochtone corse en 2013-2014.

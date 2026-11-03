@@ -1,0 +1,73 @@
+# Import de QCM générés par l'IA (voir seed/qcm-ia/GUIDE.md), au format texte de seed/import_annale.py.
+# Usage : python3 import_qcm_ia.py fichier.txt "UE" "Matière" "SEPI" "Chapitre" [--json] > fichier.sql (ou .json pour la fonction qcm-import)
+# Vérifie chaque question (explication par proposition, « Vrai » ⇔ bonne réponse, QRU à une seule bonne réponse,
+# réponses acceptées pour les QROC), puis écrit le SQL : questions sans banque, source « <UE> · <Chapitre> »,
+# tags UE, Matière, SEPI, Chapitre et Source « Claude » ; dossiers progressifs pour les blocs « # DP ».
+import json, sys
+f, ue, matiere, sepi, chapitre = sys.argv[1:6]
+blocks, cur, q = [], None, None
+for l in (l.rstrip('\n') for l in open(f)):
+    if not l.strip(): continue
+    if l.startswith('# '):
+        t = l[2:].strip(); t = t[3:] if t.startswith('DP ') else t
+        cur = {'title': None if t == 'SQI' else t, 'intro': None, 'qs': []}; blocks.append(cur)
+    elif l.startswith('@ '): cur['intro'] = l[2:]
+    elif l[:2] in ('Q ', 'Q*', 'R '):
+        q = {'kind': l[0], 'single': l[1] == '*', 'stem': l[2:].strip(), 'opts': [], 'acc': [], 'expl': None}; cur['qs'].append(q)
+    elif l[:2] in ('+ ', '- '):
+        t, _, e = l[2:].partition(' | '); q['opts'].append((t.strip(), l[0] == '+', e.strip()))
+    elif l.startswith('= '): q['acc'] = [a.strip() for a in l[2:].split(';') if a.strip()]
+    elif l.startswith('! '): q['expl'] = l[2:]
+    else: sys.exit('ligne non reconnue : ' + l[:80])
+n = 0
+for b in blocks:
+    if b['title']: assert b['intro'], ('dossier sans énoncé', b['title'])
+    for x in b['qs']:
+        n += 1
+        assert x['expl'], (n, 'commentaire manquant', x['stem'][:50])
+        if x['kind'] == 'R': assert x['acc'], (n, 'QROC sans réponse'); continue
+        assert 4 <= len(x['opts']) <= 5, (n, 'nombre de propositions', len(x['opts']))
+        good = [o for o in x['opts'] if o[1]]
+        assert good, (n, 'aucune bonne réponse')
+        if x['single']: assert len(good) == 1, (n, 'QRU à plusieurs réponses')
+        for o in x['opts']:
+            assert o[2] and o[2].startswith('Vrai' if o[1] else 'Faux'), (n, 'explication', o[0][:40])
+if '--json' in sys.argv:
+    qs, cs, pos = [], [], 0
+    for bi, b in enumerate(blocks):
+        if b['title']: cs.append({'key': str(bi), 'title': chapitre + ' · ' + b['title'], 'intro': b['intro']})
+        for si, x in enumerate(b['qs'], 1):
+            pos += 1
+            typ = 'qroc' if x['kind'] == 'R' else ('single' if x['single'] else 'multiple')
+            o = [] if typ == 'qroc' else [{'key': 'ABCDE'[j], 'text': t, 'correct': c, 'explanation': e} for j, (t, c, e) in enumerate(x['opts'])]
+            qs.append({'case_key': str(bi) if b['title'] else None, 'step': si if b['title'] else None, 'position': pos, 'type': typ,
+                       'stem': x['stem'], 'options': o, 'accepted_answers': x['acc'], 'explanation': x['expl']})
+    print(json.dumps({'ue': ue, 'matiere': matiere, 'sepi': sepi, 'chapitre': chapitre, 'cases': cs, 'questions': qs}, ensure_ascii=False))
+    print(f'-- {n} questions, {len(cs)} dossiers : vérifié', file=sys.stderr)
+    sys.exit()
+Q = lambda s: 'null' if s is None else "'" + s.replace("'", "''") + "'"
+src = f'{ue} · {chapitre}'
+sql = ["begin;"]
+for cat, name in (('Matière', matiere), ('SEPI', sepi), ('Chapitre', chapitre), ('Source', 'Claude')):
+    sql.append(f"insert into tags(category,name) select {Q(cat)},{Q(name)} where not exists (select 1 from tags where category={Q(cat)} and name={Q(name)});")
+sql.append("create temp table imp(k int, step int, pos int, type text, stem text, options jsonb, acc text[], expl text) on commit drop;")
+sql.append("create temp table cs(k int, id uuid, title text, intro text) on commit drop;")
+rows, cases, pos = [], [], 0
+for bi, b in enumerate(blocks):
+    if b['title']: cases.append(f"({bi},gen_random_uuid(),{Q(chapitre + ' · ' + b['title'])},{Q(b['intro'])})")
+    for si, x in enumerate(b['qs'], 1):
+        pos += 1
+        typ = 'qroc' if x['kind'] == 'R' else ('single' if x['single'] else 'multiple')
+        o = [] if typ == 'qroc' else [{'key': 'ABCDE'[j], 'text': t, 'correct': c, 'explanation': e} for j, (t, c, e) in enumerate(x['opts'])]
+        acc = 'array[' + ','.join(Q(a) for a in x['acc']) + ']::text[]' if x['acc'] else "'{}'"
+        rows.append(f"({bi if b['title'] else 'null'},{si if b['title'] else 'null'},{pos},{Q(typ)},{Q(x['stem'])},{Q(json.dumps(o, ensure_ascii=False))}::jsonb,{acc},{Q(x['expl'])})")
+if cases: sql.append("insert into cs values " + ",".join(cases) + ";")
+sql.append("insert into imp values " + ",\n".join(rows) + ";")
+sql.append(f"""insert into case_files(id,bank_id,title,intro,source) select id,null,title,intro,{Q(src)} from cs;
+with ins as (insert into questions(bank_id,type,stem,options,accepted_answers,explanation,source,position,case_id,case_step)
+ select null,imp.type,imp.stem,imp.options,imp.acc,imp.expl,{Q(src)},imp.pos,cs.id,imp.step from imp left join cs on cs.k=imp.k returning id)
+insert into question_tags(question_id,tag_id) select ins.id,t.id from ins cross join (select id from tags where (category='UE' and name={Q(ue)})
+ or (category='Matière' and name={Q(matiere)}) or (category='SEPI' and name={Q(sepi)}) or (category='Chapitre' and name={Q(chapitre)}) or (category='Source' and name='Claude')) t;
+commit;""")
+print("\n".join(sql))
+print(f'-- {n} questions, {len(cases)} dossiers : vérifié', file=sys.stderr)
