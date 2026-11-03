@@ -214,6 +214,26 @@ function check(cond, msg) {
       await page.click("button:has-text('Terminer')");
     }
 
+    // « Fin de la session » (mode libre) : arrêt en cours de route, bilan des QCM déjà corrigés
+    {
+      const before = backend.db.attempts.length;
+      // La suite du parcours compte les réponses du jour : on remet l'état d'avant après ce test.
+      const savedCards = JSON.parse(JSON.stringify(backend.db.cards));
+      await page.click(".nav >> text=S'entraîner");
+      await page.click("button:has-text('Commencer (')");
+      await page.waitForSelector(".session-head");
+      await page.click(".opt >> nth=0");
+      await page.click("button:has-text('Valider')");
+      await page.waitForSelector(".feedback");
+      await page.click("button.end-btn");
+      await page.waitForSelector("text=Mode libre terminée");
+      check(backend.db.attempts.length === before + 1 && (await page.textContent(".hero .big")).trim().endsWith("/ 1"),
+        "fin de la session : bilan des seuls QCM corrigés, réponse enregistrée");
+      await page.click("button:has-text('Terminer')");
+      backend.db.attempts.length = before;
+      backend.db.cards = savedCards;
+    }
+
     // QROC : tolérance aux accents et majuscules
     await page.click(".nav >> text=S'entraîner");
     await page.click("text=Effacer la sélection");
@@ -227,6 +247,7 @@ function check(cond, msg) {
     await page.click("button:has-text('Terminer')");
 
     // Colle de 10 QCM, corrigée à la fin
+    const attemptsBeforeColle = backend.db.attempts.length;
     await page.click(".nav >> text=S'entraîner");
     await page.click(".modes >> text=Colle");
     await page.click("button.chip:text-is('Réponses multiples')");
@@ -242,7 +263,7 @@ function check(cond, msg) {
     await page.waitForSelector("text=Colle terminée", { timeout: 15000 });
     await page.click(".res-head >> nth=0");
     await shot("11-colle-resultats");
-    check(backend.db.attempts.length === 14, "10 réponses de colle enregistrées");
+    check(backend.db.attempts.length === attemptsBeforeColle + 10, "10 réponses de colle enregistrées");
     await page.click("button:has-text('Terminer')");
 
     // Ancrage : on avance le temps en rendant toutes les cartes dues

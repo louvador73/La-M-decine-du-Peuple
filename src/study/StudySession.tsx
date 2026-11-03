@@ -109,6 +109,18 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
     else await finish(idx);
   }
 
+  // Mode libre : arrêter avant la fin et voir le bilan des QCM déjà corrigés (les autres ne comptent pas).
+  async function endSession() {
+    setError(null);
+    try {
+      await commit(idx);
+    } catch (e) {
+      setError(`Réponse non enregistrée : ${(e as Error).message}`);
+      return;
+    }
+    await finish();
+  }
+
   function validate() {
     patch(idx, { result: scoreAnswer(q, slot.answer) });
   }
@@ -159,7 +171,13 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
         <span className="badge">{label ?? MODE_LABEL[mode]}</span>
         <span className="muted">{idx + 1} / {questions.length}</span>
         {timed && <span className="timer">{clock(now - startedAt)}</span>}
-        <button type="button" className="link push" onClick={() => {
+        {mode === "libre" && !sequential && (
+          <button type="button" className="btn end-btn push" disabled={saving} onClick={endSession}
+            title="Arrêter ici et voir le bilan des QCM déjà corrigés">
+            Fin de la session
+          </button>
+        )}
+        <button type="button" className={"link" + (mode === "libre" && !sequential ? "" : " push")} onClick={() => {
           const leave = exam ? confirm("Quitter le dossier ? En mode examen, tes réponses ne seront pas enregistrées.")
             : isColle ? confirm("Quitter la colle ? Tes réponses ne seront pas enregistrées.")
             : sequential && !allDone ? confirm("Un dossier se fait d'une traite. Quitter quand même ? Tes réponses déjà validées sont gardées.")
