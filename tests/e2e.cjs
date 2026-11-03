@@ -198,6 +198,22 @@ function check(cond, msg) {
     check(backend.db.cards.filter((c) => c.state === "ancrage").length === 3, "3 QCM en ancrage");
     await page.click("button:has-text('Terminer')");
 
+    // « Passer » : un QCM laissé de côté n'est pas enregistré (ni réponse fausse, ni XP)
+    {
+      const before = backend.db.attempts.length;
+      await page.click(".nav >> text=S'entraîner");
+      await page.click("button:has-text('Commencer (')"); // sélection ECG gardée
+      await page.waitForSelector(".session-head");
+      const n = Number((await page.textContent(".session-head .muted")).split("/")[1]);
+      await page.click("button.skip-btn");
+      check(n === 1 || await page.isVisible(".strip-n.s"), "passer : le QCM passé est marqué dans la barre");
+      for (let i = 1; i < n; i++) await page.click("button.skip-btn");
+      await page.waitForSelector("text=Mode libre terminée");
+      check(backend.db.attempts.length === before && (await page.textContent(".hero")).includes("passé"),
+        "passer : aucun QCM passé n'est enregistré");
+      await page.click("button:has-text('Terminer')");
+    }
+
     // QROC : tolérance aux accents et majuscules
     await page.click(".nav >> text=S'entraîner");
     await page.click("text=Effacer la sélection");

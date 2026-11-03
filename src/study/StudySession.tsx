@@ -30,6 +30,7 @@ interface Slot {
   committed: boolean;      // réponse enregistrée en base
   locked?: boolean;        // mode examen : réponse validée, plus modifiable, corrigée à la fin
   saved: Schedule | null;  // état d'ancrage après enregistrement
+  skipped?: boolean;       // passé sans répondre : rien n'est enregistré (ni XP, ni ancrage)
 }
 
 const MODE_LABEL: Record<StudyMode, string> = { libre: "Mode libre", colle: "Colle", ancrage: "Ancrage" };
@@ -100,23 +101,34 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
     }
   }
 
+  // « Passer » : on laisse ce QCM de côté sans répondre, plutôt que de cocher au hasard.
+  // Rien n'est enregistré : pas de mauvaise réponse dans les statistiques, et en ancrage il reste à revoir.
+  async function skip() {
+    patch(idx, { skipped: true, answer: emptyAnswer(), result: null });
+    if (idx < questions.length - 1) await go(idx + 1);
+    else await finish(idx);
+  }
+
   function validate() {
     patch(idx, { result: scoreAnswer(q, slot.answer) });
   }
 
-  async function finish() {
+  async function finish(skippedNow?: number) {
     setSaving(true);
     setError(null);
     try {
       if (isColle) {
-        const scored = slots.map((s, i) => ({ ...s, result: scoreAnswer(questions[i], s.answer) }));
+        const scored = slots.map((s, i) => (s.skipped || i === skippedNow
+          ? { ...s, skipped: true, result: null }
+          : { ...s, result: scoreAnswer(questions[i], s.answer) }));
         setSlots(scored);
         // Enregistrement en série pour que chaque QCM parte de l'état d'ancrage à jour.
         let map = new Map(schedules!);
         const done: Slot[] = [];
         for (let i = 0; i < scored.length; i++) {
           const question = questions[i];
-          const saved = await recordAnswer(question, map.get(question.id) ?? null, scored[i].answer, scored[i].result, null, mode);
+          if (!scored[i].result) { done.push(scored[i]); continue; }
+          const saved = await recordAnswer(question, map.get(question.id) ?? null, scored[i].answer, scored[i].result!, null, mode);
           if (saved) map = new Map(map).set(question.id, saved);
           done.push({ ...scored[i], committed: true, saved });
         }
@@ -140,7 +152,6 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
   }
 
   const corrected = !isColle && slot.result !== null;
-  const answeredCount = slots.filter((s, i) => isAnswered(questions[i], s.answer)).length;
 
   return (
     <div className="session" ref={topRef}>
@@ -167,7 +178,7 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
         <QuestionView
           question={q}
           answer={slot.answer}
-          onChange={slot.locked ? undefined : (a) => patch(idx, { answer: a })}
+          onChange={slot.locked ? undefined : (a) => patch(idx, { answer: a, skipped: false })}
           corrected={corrected}
           result={slot.result}
           tags={tags}
@@ -189,11 +200,17 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
           />
         )}
 
+        {slot.skipped && !corrected && <div className="alert">QCM passé : il ne compte pas. Tu peux encore y répondre si tu veux.</div>}
         {exam && slot.locked && <div className="alert">Réponse validée. La correction sera donnée à la fin du dossier.</div>}
         {error && <div className="alert bad">{error}</div>}
 
         <div className="actions">
           {idx > 0 && <button type="button" className="btn" onClick={() => go(idx - 1)}>Précédente</button>}
+          {!sequential && !corrected && (
+            <button type="button" className="btn skip-btn" onClick={skip} disabled={saving} title="Passer ce QCM sans répondre : il ne compte pas">
+              Passer ⏭
+            </button>
+          )}
           {exam ? (
             !slot.locked
               ? <button type="button" className="btn primary" onClick={() => patch(idx, { locked: true })} disabled={!isAnswered(q, slot.answer)}>
@@ -201,14 +218,14 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
               </button>
               : idx < questions.length - 1
                 ? <button type="button" className="btn primary" onClick={() => go(idx + 1)}>Question suivante</button>
-                : <button type="button" className="btn primary" disabled={saving} onClick={finish}>
+                : <button type="button" className="btn primary" disabled={saving} onClick={() => finish()}>
                   {saving ? "Correction…" : "Terminer et voir la correction"}
                 </button>
           ) : isColle ? (
             idx < questions.length - 1
               ? <button type="button" className="btn primary" onClick={() => go(idx + 1)}>Suivante</button>
               : <button type="button" className="btn primary" disabled={saving} onClick={() => {
-                const missing = questions.length - answeredCount;
+                const missing = slots.filter((s, i) => !s.skipped && !isAnswered(questions[i], s.answer)).length;
                 if (!missing || confirm(`${plural(missing, "QCM")} sans réponse. Terminer quand même ?`)) finish();
               }}>{saving ? "Correction…" : "Terminer la colle"}</button>
           ) : corrected ? (
@@ -227,7 +244,7 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
         {questions.map((qq, i) => {
           const s = slots[i];
           const state = !isColle && s.result ? (s.result.correct ? "g" : s.result.score > 0 ? "o" : "r")
-            : isAnswered(qq, s.answer) ? "a" : "";
+            : isAnswered(qq, s.answer) ? "a" : s.skipped ? "s" : "";
           const locked = sequential && i > unlocked;
           return (
             <button type="button" key={qq.id} className={`strip-n ${state}${i === idx ? " cur" : ""}${locked ? " locked" : ""}`}
@@ -321,6 +338,7 @@ function Summary({ mode, label, questions, slots, tags, duration, onExit }: {
   const total = done.reduce((sum, x) => sum + x.s.result!.score, 0);
   const perfect = done.filter((x) => x.s.result!.correct).length;
   const toAncrage = done.filter((x) => x.s.saved?.state === "ancrage").length;
+  const skipped = slots.filter((s) => s.skipped && !s.result).length;
   const [open, setOpen] = useState<number | null>(null);
 
   return (
@@ -331,6 +349,7 @@ function Summary({ mode, label, questions, slots, tags, duration, onExit }: {
           <div className="big">{fmtScore(total)} / {done.length}</div>
           <div className="muted">
             {perfect} sans faute · {plural(toAncrage, "QCM")} {mode === "ancrage" ? "encore en ancrage" : "envoyé" + (toAncrage > 1 ? "s" : "") + " en ancrage"}
+            {skipped ? ` · ${plural(skipped, "QCM")} passé${skipped > 1 ? "s" : ""}` : ""}
             {duration ? ` · ${clock(duration)}` : ""}
           </div>
         </div>
