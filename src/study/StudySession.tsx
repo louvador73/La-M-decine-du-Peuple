@@ -202,6 +202,8 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
           tags={tags}
           meta={[q.source, q.position ? `Q${q.position}` : null].filter(Boolean).join(" · ")}
           reportable
+          onSkip={!sequential && !corrected ? skip : undefined}
+          skipDisabled={saving}
         />
 
         {corrected && slot.result && (
@@ -224,11 +226,6 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
 
         <div className="actions">
           {idx > 0 && <button type="button" className="btn" onClick={() => go(idx - 1)}>Précédente</button>}
-          {!sequential && !corrected && (
-            <button type="button" className="btn skip-btn" onClick={skip} disabled={saving} title="Passer ce QCM sans répondre : il ne compte pas">
-              Passer ⏭
-            </button>
-          )}
           {exam ? (
             !slot.locked
               ? <button type="button" className="btn primary" onClick={() => patch(idx, { locked: true })} disabled={!isAnswered(q, slot.answer)}>

@@ -297,7 +297,7 @@ textarea.input { resize: vertical; }
 .strip-n.cur { border-color: var(--accent); border-width: 2px; font-weight: 700; }
 .strip-n.a { background: var(--accent-soft); }
 .strip-n.s { border-style: dashed; color: var(--muted); text-decoration: line-through; }
-.skip-btn { color: var(--muted); }
+.skip-btn { color: var(--muted); margin-left: auto; padding: 4px 10px; font-size: 13px; }
 .strip-n.g { background: var(--ok-soft); color: var(--ok); }
 .strip-n.o { background: var(--warn-soft); color: var(--warn); }
 .strip-n.r { background: var(--bad-soft); color: var(--bad); }

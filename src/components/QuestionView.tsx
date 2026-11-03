@@ -13,9 +13,11 @@ interface Props {
   tags?: Map<string, Tag>;
   meta?: string;
   reportable?: boolean; // affiche « Signaler ce QCM » (pas dans les aperçus de l'admin)
+  onSkip?: () => void;  // affiche « Passer » en haut à droite, à côté des tags
+  skipDisabled?: boolean;
 }
 
-export function QuestionView({ question: q, answer, onChange, corrected, result, tags, meta, reportable }: Props) {
+export function QuestionView({ question: q, answer, onChange, corrected, result, tags, meta, reportable, onSkip, skipDisabled }: Props) {
   const [zoom, setZoom] = useState(false);
   const readOnly = corrected || !onChange;
 
@@ -36,6 +38,12 @@ export function QuestionView({ question: q, answer, onChange, corrected, result,
         <span>{meta ?? q.source}</span>
         <span className="q-type">{TYPE_LABEL[q.type]}</span>
         {qTags.map((t) => <span key={t.id} className="tag" style={tagStyle(t)}>{t.name}</span>)}
+        {onSkip && (
+          <button type="button" className="btn skip-btn" onClick={onSkip} disabled={skipDisabled}
+            title="Passer ce QCM sans répondre : il ne compte pas">
+            Passer ⏭
+          </button>
+        )}
       </div>
       <h2 className="stem">{q.stem}</h2>
 
