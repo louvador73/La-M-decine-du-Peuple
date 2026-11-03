@@ -63,3 +63,7 @@ Reste à faire :
 4. Prochaine étape demandée par Lounis (27/10) : importer les annales UNESS (plateforme de la fac) dans le site, sur le modèle des annales des profs (banque, tags Source/Annale, explications par proposition). UNESS demande une connexion : Lounis doit fournir les annales (export, captures ou PDF).
 
 La clé `service_role` (récupérée via `GET /v1/projects/{ref}/api-keys?reveal=true`) ne doit jamais être écrite dans Git.
+
+## Idées futures
+
+- Proposer le site à d'autres filières (idée de Lounis, 03/11) : une fois le site de médecine abouti, proposer à la fac de pharmacie, de kiné, etc. une version identique contre rémunération. Atout : la confiance déjà acquise et un résultat concret à montrer (inscrits, QCM faits, classement, retours des étudiants). Pour s'y préparer : garder des chiffres d'usage et des témoignages, et rendre le contenu (matières, tags, années) facile à adapter à une autre filière.
