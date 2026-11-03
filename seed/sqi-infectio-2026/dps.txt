@@ -1,0 +1,194 @@
+# DP Parasitologie : fièvre au retour d'Afghanistan
+@ Une enfant de 5 ans est amenée aux urgences par son père pour une fièvre depuis une semaine. Depuis 2 jours, elle ne joue plus et ne s'alimente plus, et présente des vomissements et des selles liquides. Les parents et l'enfant sont arrivés il y a 2 mois d'Afghanistan avec le statut de réfugiés. Ils sont restés dans l'Hexagone depuis.
+Q* Lequel de ces diagnostics faut-il évoquer en priorité devant ce tableau ?
+- Gastro-entérite à rotavirus | Faux : les signes digestifs sont fréquents au cours du paludisme ; devant une fièvre au retour d'une zone d'endémie, on évoque d'abord le paludisme.
+- Amoebose digestive | Faux : possible au retour de voyage, mais ce n'est pas l'urgence à éliminer en premier devant une fièvre.
+- Appendicite aiguë | Faux : rien dans l'énoncé (douleur localisée, défense) n'oriente vers une appendicite.
+- Hépatite A | Faux : diagnostic possible, mais la priorité est d'éliminer le paludisme, potentiellement mortel.
++ Paludisme | Vrai : toute fièvre au retour d'une zone d'endémie (ici l'Afghanistan, il y a 2 mois) est un paludisme jusqu'à preuve du contraire.
+! Fièvre au retour d'une zone d'endémie : paludisme jusqu'à preuve du contraire, même si les signes digestifs dominent.
+Q Vous suspectez un paludisme. Quelles techniques peuvent être utilisées pour faire le diagnostic biologique de l'accès palustre ?
++ La PCR | Vrai : la PCR détecte l'ADN plasmodial avec une très bonne sensibilité.
++ La microscopie | Vrai : goutte épaisse et frottis mince, examens de référence en urgence.
+- La sérologie | Faux : la sérologie n'a jamais sa place dans le diagnostic de l'accès palustre (anticorps tardifs).
+- La culture | Faux : on ne cultive pas Plasmodium en routine pour le diagnostic.
++ La recherche d'antigènes | Vrai : les tests de diagnostic rapide détectent des antigènes plasmodiaux circulants (HRP2, pLDH), en complément de l'examen direct.
+! Diagnostic de l'accès palustre : goutte épaisse et frottis mince, PCR, recherche d'antigènes circulants. Jamais de sérologie.
+Q Le laboratoire vous informe que la recherche de paludisme est positive. Concernant le cycle de Plasmodium, quelles sont les propositions justes ?
+- L'infection se transmet par piqûre de moustiques du genre Aedes | Faux : le vecteur est l'anophèle femelle (Aedes transmet dengue, chikungunya, Zika).
++ Les hématies parasitées par Plasmodium falciparum peuvent adhérer à l'endothélium vasculaire des petits capillaires | Vrai : c'est la cytoadhérence, qui obstrue les petits capillaires et explique le neuropaludisme.
+- Une fois acquise, l'immunité persiste à vie | Faux : la prémunition est partielle et se perd en quelques années hors zone d'endémie.
+- Les symptômes de l'accès palustre surviennent au cours du cycle hépatocytaire | Faux : le cycle hépatique est asymptomatique ; les symptômes viennent du cycle érythrocytaire.
+- L'anémie observée au cours du paludisme est liée à l'effet du parasite sur l'érythropoïèse | Faux : l'anémie est due surtout à la lyse des hématies parasitées (hémolyse), pas à une atteinte de l'érythropoïèse.
+! Seul l'item B est juste : la cytoadhérence des hématies parasitées par P. falciparum bouche les petits capillaires.
+Q Pour laquelle (lesquelles) de ces espèces y a-t-il un risque de rechute du fait de la persistance d'hypnozoïtes intra-hépatiques ?
+- Plasmodium falciparum | Faux : pas d'hypnozoïtes chez P. falciparum.
+- Plasmodium malariae | Faux : P. malariae peut donner des recrudescences tardives, mais par persistance sanguine, pas par hypnozoïtes.
++ Plasmodium vivax | Vrai : P. vivax forme des hypnozoïtes hépatiques responsables de rechutes.
+- Plasmodium knowlesi | Faux : pas d'hypnozoïtes chez P. knowlesi.
++ Plasmodium ovale | Vrai : P. ovale forme aussi des hypnozoïtes hépatiques.
+! Hypnozoïtes = P. vivax et P. ovale : il faut un traitement en plus pour éviter les rechutes.
+Q Parmi ces propositions, lesquelles constituent des critères de gravité du paludisme ?
+- Fièvre > 40 °C | Faux : l'intensité de la fièvre n'est pas un critère de gravité.
+- Thrombopénie < 50 G/L | Faux : la thrombopénie est fréquente mais n'est pas un critère de gravité (l'anémie profonde en est un).
++ Convulsions répétées | Vrai : critère neurologique de gravité.
+- Vomissements répétés | Faux : ils gênent le traitement oral mais ne font pas partie des critères de gravité.
++ Glycémie < 2,2 mmol/L | Vrai : l'hypoglycémie est un critère de gravité.
+! Critères de gravité retenus : convulsions répétées et hypoglycémie. Thrombopénie fréquente mais non grave ; l'anémie, elle, est un critère.
+Q Le compte-rendu du laboratoire précise qu'il s'agit d'un accès palustre à P. vivax. À l'issue du traitement antipaludique bien conduit, les vomissements et les selles liquides persistent. Quel(s) argument(s) vous feront évoquer une nématodose digestive ?
+- CRP élevée | Faux : l'inflammation n'est pas spécifique.
++ Éosinophilie | Vrai : l'éosinophilie oriente vers une helminthose, dont les nématodoses.
+- Fièvre | Faux : la fièvre n'est pas spécifique.
+- Hépato-splénomégalie | Faux : non spécifique, et attendue après un paludisme.
+- Selles glairo-sanglantes | Faux : elles orientent vers une infection bactérienne invasive ou une amoebose (protozoaire), pas vers un nématode.
+! Éosinophilie = helminthe. Les selles glairo-sanglantes orientent vers une bactérie invasive ou une amoebose.
+Q Quels arguments vous feront évoquer une amoebose intestinale compliquée d'une amoebose tissulaire ?
++ Sérologie amibe (Entamoeba histolytica) positive | Vrai : la sérologie est positive dans l'amoebose tissulaire (abcès hépatique).
+- Éosinophilie | Faux : l'amoebose est une protozoose, elle ne donne pas d'éosinophilie.
++ Douleur à la percussion du foie | Vrai : évoque un abcès amibien du foie.
++ Selles glairo-sanglantes | Vrai : syndrome dysentérique de l'amoebose intestinale.
+- Éruption serpigineuse cutanée | Faux : évoque une larva migrans (ankylostomes animaux) ou une anguillulose (larva currens).
+! Amoebose tissulaire : abcès hépatique (douleur à l'ébranlement du foie) et sérologie positive ; pas d'éosinophilie.
+Q L'examen parasitologique des selles montre de nombreuses formes végétatives de Giardia intestinalis. Concernant cette parasitose, quelle(s) est (sont) la (les) proposition(s) exacte(s) ?
++ G. intestinalis peut exister sous forme kystique | Vrai : forme végétative (trophozoïte) et forme kystique, qui est la forme de résistance et de transmission.
+- Le cycle de G. intestinalis implique les bovidés | Faux : le cycle est direct, sans hôte intermédiaire obligatoire.
+- G. intestinalis peut être responsable d'un syndrome de Löffler | Faux : le syndrome de Löffler est dû aux helminthes à passage pulmonaire (ascaris), pas à un protozoaire.
++ G. intestinalis peut être responsable d'un syndrome de malabsorption | Vrai : surtout chez l'enfant (diarrhée graisseuse, retard de croissance).
++ Il existe des porteurs asymptomatiques de G. intestinalis | Vrai : le portage asymptomatique est fréquent.
+! Löffler = helminthes. Giardia : kystes, malabsorption, portage asymptomatique fréquent.
+
+# DP Parasitologie-mycologie : prurit anal de l'enfant
+@ Vous recevez en consultation Mia, 5 ans, accompagnée par son père (Monsieur Jacques B) pour un prurit anal nocturne apparu depuis une dizaine de jours, responsable de réveils fréquents. Le père explique avoir remarqué, à plusieurs reprises, de petits éléments blanchâtres mobiles dans les selles. Intrigué, il en a recueilli quelques-uns dans un pot qu'il vous apporte pour identification.
+R À la surface des selles, vous observez de petits vers blancs mobiles. Quel diagnostic évoquez-vous ?
+= Oxyurose ; Oxyure ; Oxyures ; Enterobius vermicularis ; Enterobius ; Oxyurose à Enterobius vermicularis
+! Prurit anal nocturne de l'enfant et petits vers blancs mobiles dans les selles : oxyurose (Enterobius vermicularis).
+Q Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant l'oxyurose ?
++ Elle touche principalement les enfants | Vrai : parasitose très fréquente chez l'enfant, en collectivité.
++ Elle se traduit par un prurit anal vespéral | Vrai : les femelles pondent sur la marge anale le soir et la nuit.
++ Elle nécessite le traitement du patient et de l'entourage | Vrai : traitement de toute la famille, à renouveler, avec mesures d'hygiène.
++ Elle est une parasitose strictement humaine | Vrai : l'homme est le seul hôte.
++ L'émission d'œufs embryonnés à la ponte explique l'auto-infestation | Vrai : les œufs sont infestants presque immédiatement, d'où l'auto-réinfestation par le grattage.
+! Toutes les propositions sont justes.
+Q Monsieur Jacques B profite de la consultation de sa fille pour demander votre avis sur les lésions qu'il présente au niveau des pieds. L'atteinte de l'ongle évolue depuis plusieurs années, l'atteinte du pli est plus récente. Comment nomme-t-on ces lésions ?
++ Un onyxis | Vrai : atteinte de l'ongle (terme plus général qu'onychomycose).
++ Un intertrigo | Vrai : atteinte du pli (ici inter-orteils).
+- Une teigne | Faux : la teigne est une atteinte du cuir chevelu.
+- Une candidose | Faux : au pied, l'agent n'est pas Candida mais un dermatophyte.
+- Une épidermophytie | Faux : terme désignant une dermatophytie de la peau glabre, ce n'est pas le nom de ces lésions.
+! Ongle = onyxis, pli = intertrigo. Au pied, penser dermatophyte et non Candida.
+Q Quels sont les agents pathogènes très fréquemment responsables de ces lésions ?
++ Dermatophyte | Vrai : au pied, les dermatophytes sont de loin les plus fréquents.
+- Candida sp. | Faux : Candida atteint plutôt les ongles des mains et les grands plis.
+- Staphylococcus aureus | Faux : ce n'est pas l'agent d'un onyxis évoluant depuis des années.
++ Trichophyton rubrum | Vrai : dermatophyte anthropophile, le plus fréquent dans les onyxis et intertrigos du pied.
+- Microsporum canis | Faux : dermatophyte zoophile (chat), responsable de teignes et d'atteintes de la peau glabre.
+! Onyxis et intertrigo du pied : dermatophyte, surtout Trichophyton rubrum.
+Q Concernant les onychomycoses à dermatophytes, quelles sont les affirmations exactes ?
++ Le dermatophyte majoritairement responsable est une espèce anthropophile | Vrai : Trichophyton rubrum, anthropophile.
+- Les patients atteints d'onychomycoses à dermatophytes présentent fréquemment une teigne associée | Faux : la teigne (cuir chevelu) n'est pas l'association habituelle.
++ Les patients atteints d'onychomycoses à dermatophytes présentent fréquemment un pied d'athlète associé | Vrai : l'intertrigo inter-orteils est souvent associé.
+- Ces lésions sont diagnostiquées majoritairement au niveau des ongles des mains | Faux : elles siègent surtout aux ongles des pieds.
++ Le traitement est à adapter en fonction de l'atteinte matricielle de l'ongle | Vrai : une atteinte matricielle impose un traitement systémique.
+! Onychomycose à dermatophyte : pied, T. rubrum, pied d'athlète associé, traitement selon l'atteinte de la matrice.
+Q Un an plus tard, Mia et sa maman vous consultent car Mia, âgée maintenant de 6 ans, présente depuis quelques semaines une fatigue et des douleurs abdominales diffuses, évoluant par épisodes résolutifs et récurrents. Mia vit avec ses parents dans un pavillon en périphérie de Grenoble, avec un grand jardin où vivent trois chiens de la famille. Elle joue quotidiennement à l'extérieur, aide à entretenir le potager et s'occupe régulièrement des chiots sans toujours se laver les mains ensuite. À l'examen, Mia est apyrétique et l'état général est conservé. Face à la persistance des douleurs abdominales, à l'asthénie et au contexte d'exposition aux animaux, une NFS est demandée : éosinophilie à 3 G/L. Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant l'éosinophilie ?
+- L'éosinophilie correspond à une diminution du taux de polynucléaires éosinophiles dans le sang | Faux : c'est une augmentation (> 0,5 G/L).
+- Les protozooses sont parmi les principales étiologies parasitaires d'éosinophilie | Faux : les protozooses (toxoplasmose, paludisme, leishmaniose) ne donnent pas d'éosinophilie.
++ Les helminthoses sont parmi les principales étiologies parasitaires d'éosinophilie | Vrai : éosinophilie = helminthe.
++ La toxocarose peut être responsable d'une éosinophilie | Vrai : souvent importante.
+- La leishmaniose viscérale peut être responsable d'une éosinophilie | Faux : protozoose, pas d'éosinophilie.
+! Éosinophilie parasitaire = helminthose (ici toxocarose). Les protozooses n'en donnent pas.
+Q Vous suspectez une toxocarose. Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant Toxocara canis et la toxocarose chez l'humain ?
+- Toxocara canis peut être responsable d'une larva currens | Faux : la larva currens est le signe de l'anguillulose ; Toxocara donne un syndrome de larva migrans viscérale.
++ Dans le cycle de Toxocara canis, l'humain est une impasse parasitaire | Vrai : la larve ne devient pas adulte chez l'homme.
++ La toxocarose est transmise par des aliments souillés ou les mains sales | Vrai : ingestion d'œufs présents dans la terre souillée par les déjections de chiens.
+- L'examen parasitologique des selles (EPS) permet de poser un diagnostic de certitude de toxocarose | Faux : les larves sont dans les tissus, pas dans les selles ; le diagnostic repose sur la sérologie.
++ La toxocarose est une maladie parasitaire cosmopolite, surtout chez les enfants (en jouant dans les bacs à sable, par exemple) | Vrai : géophagie et mains sales chez l'enfant.
+! Toxocara : impasse chez l'homme, larves dans les tissus (pas dans les selles), diagnostic par sérologie.
+
+# DP Bactériologie : infections bactériennes et grossesse
+@ Mme G, 25 ans, consulte son gynécologue pour le suivi de sa grossesse. Elle est à 10 SA.
+R Lors de la grossesse, un certain nombre de maladies infectieuses font l'objet d'un dépistage obligatoire. Quelle maladie bactérienne est concernée par ce dépistage obligatoire en début de grossesse ?
+= Syphilis ; La syphilis ; Sérologie syphilis
+! La sérologie de la syphilis est obligatoire au premier trimestre.
+Q L'incidence des infections néonatales a nettement diminué depuis l'instauration d'un dépistage et de mesures de prévention adaptées autour de l'accouchement. Quelles recommandations prodiguez-vous à Mme G pour prévenir une contamination par Listeria pendant sa grossesse ?
++ Nettoyer régulièrement le réfrigérateur à l'eau javellisée car Listeria se multiplie à 4 °C | Vrai : Listeria est psychrotrophe, elle se multiplie au froid.
++ Bien laver les légumes avant de les consommer | Vrai : Listeria est présente dans l'environnement, dont la terre.
++ Éviter de consommer des fromages au lait cru | Vrai : aliments à risque.
++ Éviter de consommer des charcuteries (rillettes, pâtés…) | Vrai : aliments à risque.
+- Manger préférentiellement des poissons fumés, crus, et des coquillages | Faux : ce sont au contraire des aliments à éviter.
+! Listeria : bactérie de l'environnement qui se multiplie au froid ; éviter lait cru, charcuteries, poissons fumés et crus, coquillages crus.
+Q À propos de Listeria monocytogenes, quelles sont les propositions vraies ?
++ C'est une bactérie ubiquitaire largement répandue dans l'environnement | Vrai : sol, végétaux, eau, aliments.
+- C'est un bacille à Gram négatif | Faux : bacille à Gram positif.
++ Sur gélose au sang, les colonies sont bêta-hémolytiques | Vrai : petite zone de bêta-hémolyse.
++ La transmission in utero de la mère à son fœtus est transplacentaire, faisant suite à une bactériémie maternelle | Vrai : listériose materno-fœtale par voie hématogène.
+- Listeria est sensible aux céphalosporines de 3e génération (C3G) | Faux : Listeria est naturellement résistante aux céphalosporines ; on traite par amoxicilline.
+! Listeria : bacille Gram +, bêta-hémolytique, transmission transplacentaire, résistance naturelle aux céphalosporines.
+Q À propos de la mesure de dépistage du streptocoque B, quelles sont les propositions vraies ?
++ Le dépistage du portage vaginal chez la femme enceinte est recommandé entre la 34e et la 38e semaine d'aménorrhée | Vrai : en fin de grossesse.
+- Le dépistage est basé sur une sérologie | Faux : il repose sur un prélèvement local.
++ Le dépistage est basé sur la réalisation d'un écouvillonnage vaginal | Vrai : prélèvement vaginal mis en culture.
++ Il existe des techniques de biologie moléculaire pour détecter le streptocoque B en urgence au moment de l'accouchement (per-partum) | Vrai : PCR rapide en salle de naissance.
+- En cas de dépistage positif, une bêta-lactamine sera administrée à la femme enceinte une semaine avant l'accouchement | Faux : l'antibioprophylaxie est faite au moment de l'accouchement (per-partum), pas avant.
+! Streptocoque B : écouvillonnage vaginal à 34-38 SA, antibioprophylaxie au moment de l'accouchement.
+Q À propos de Streptococcus agalactiae, quelles sont les propositions vraies ?
++ C'est un cocci à Gram positif en chaînettes, bêta-hémolytique | Vrai : streptocoque bêta-hémolytique.
+- Il appartient au groupe D de la classification de Lancefield | Faux : il appartient au groupe B.
++ Il pousse sur gélose au sang et sur gélose chromogène de type CPSE | Vrai : milieux utilisés au laboratoire.
++ C'est une bactérie commensale du microbiote digestif, présente au niveau vaginal chez 10 à 30 % des femmes | Vrai : portage digestif et vaginal fréquent.
++ Il est sensible aux bêta-lactamines | Vrai : d'où l'antibioprophylaxie par pénicilline ou amoxicilline.
+! S. agalactiae = streptocoque du groupe B, commensal digestif et vaginal, sensible aux bêta-lactamines.
+R Classez les étiologies des infections bactériennes néonatales suivantes selon leur fréquence en France, de la plus à la moins fréquente : E. coli, L. monocytogenes et S. agalactiae.
+= S. agalactiae ; E. coli ; L. monocytogenes ; S. agalactiae, E. coli, L. monocytogenes ; S. agalactiae > E. coli > L. monocytogenes ; Streptococcus agalactiae, Escherichia coli, Listeria monocytogenes ; Streptocoque B, E. coli, Listeria
+! Ordre de fréquence : S. agalactiae (streptocoque B), puis E. coli, puis L. monocytogenes.
+Q À propos d'E. coli, quelles sont les propositions vraies ?
++ C'est un bacille à Gram négatif | Vrai : entérobactérie.
+- Sur gélose au sang, les colonies sont bêta-hémolytiques | Faux : ce n'est pas une caractéristique d'E. coli (certaines souches seulement sont hémolytiques).
++ C'est une bactérie lactose positif | Vrai : caractère classique d'E. coli.
++ La spectrométrie de masse de type MALDI-TOF n'est pas capable de différencier les E. coli des Shigella | Vrai : espèces très proches, confondues par le MALDI-TOF.
++ Les souches présentant l'antigène K1 sont préférentiellement impliquées dans des méningites néonatales | Vrai : E. coli K1, deuxième cause de méningite néonatale.
+! E. coli : bacille Gram −, lactose +, confondu avec Shigella par le MALDI-TOF, souches K1 dans les méningites néonatales.
+R À 24 SA, Mme G consulte aux urgences du service d'obstétrique du CHUGA pour une fièvre à 38,4 °C. Quel est le prélèvement le plus pertinent pour établir un diagnostic bactériologique ?
+= Hémocultures ; Hémoculture ; Des hémocultures
+! Fièvre chez la femme enceinte : hémocultures, à la recherche d'une listériose en priorité.
+
+# DP Bactériologie : fièvre chez un usager de drogues intraveineuses
+@ Un homme de 58 ans, consommateur d'héroïne par voie intraveineuse, consulte pour une fièvre persistante depuis une semaine, associée à une fatigue importante, des frissons et des sueurs nocturnes. À l'examen, vous notez des lésions cutanées inflammatoires dans les zones d'injection et un souffle systolique mitral. Des hémocultures sont prélevées et envoyées au laboratoire.
+Q Quelle(s) est (sont) la (les) proposition(s) vraie(s) concernant les hémocultures ?
+- Une paire d'hémocultures correspond à un flacon microaérophile et un flacon anaérobie | Faux : une paire = un flacon aérobie et un flacon anaérobie.
+- Un examen microscopique est réalisé dès la réception du flacon au laboratoire | Faux : l'examen direct n'est fait que lorsque le flacon est signalé positif.
++ Le repiquage sur milieu gélosé est réalisé lorsque le flacon est signalé positif par l'automate d'incubation | Vrai : examen direct et repiquage à la positivité.
+- Il est recommandé de prélever 4 paires d'hémocultures pour avoir une sensibilité optimale | Faux : 2 à 3 paires suffisent dans la plupart des situations.
+- Un flacon d'hémoculture adulte doit être rempli avec 3 mL de sang | Faux : environ 8 à 10 mL par flacon chez l'adulte ; le volume de sang conditionne la sensibilité.
+! Une paire = aérobie + anaérobie, 8 à 10 mL par flacon ; examen direct et repiquage quand l'automate signale le flacon positif.
+Q Trois paires d'hémocultures ont été envoyées au laboratoire. Un premier flacon se positive au bout de 14 h d'incubation. L'examen microscopique retrouve des cocci à Gram positif en amas. Quelle(s) est (sont) la (les) proposition(s) vraie(s) ?
+- Il peut s'agir d'une hémoculture positive à Streptococcus pneumoniae | Faux : le pneumocoque donne des diplocoques, pas des amas.
++ Il peut s'agir d'une hémoculture positive à Staphylococcus aureus | Vrai : cocci à Gram positif en amas = staphylocoque.
++ Il peut s'agir d'une contamination par un germe de la flore cutanée | Vrai : un staphylocoque à coagulase négative de la peau sur un seul flacon peut être un contaminant.
++ Il peut s'agir d'un flacon aérobie | Vrai : les staphylocoques sont aéro-anaérobies facultatifs.
++ Il peut s'agir d'un flacon anaérobie | Vrai : idem, ils poussent dans les deux flacons.
+! Cocci Gram + en amas = staphylocoque : S. aureus ou contaminant cutané ; pousse en aérobiose comme en anaérobiose.
+Q La culture identifie un Staphylococcus aureus sur 4 flacons positifs. Quelle(s) est (sont) la (les) proposition(s) vraie(s) ?
++ Il s'agit d'une bactérie bêta-hémolytique sur gélose au sang | Vrai : colonies bêta-hémolytiques.
+- Il s'agit d'une bactérie à catalase négative | Faux : les staphylocoques sont catalase positive.
+- Il s'agit d'une bactérie coagulase négative | Faux : S. aureus est coagulase positive.
+- Cette espèce est naturellement résistante à la méticilline | Faux : la résistance à la méticilline (SARM) est acquise.
+- Cette bactérie possède un peptidoglycane fin et une membrane externe | Faux : c'est la paroi des Gram négatifs ; les Gram positifs ont un peptidoglycane épais sans membrane externe.
+! S. aureus : catalase +, coagulase +, bêta-hémolytique, résistance à la méticilline acquise.
+R Au vu du tableau clinique et de la bactérie identifiée, quelle infection suspectez-vous chez ce patient ?
+= Endocardite ; Endocardite infectieuse ; Endocardite à Staphylococcus aureus ; Endocardite à S. aureus
+! Usager de drogues IV, fièvre, souffle et S. aureus sur plusieurs flacons : endocardite infectieuse (foyer intravasculaire).
+Q Un antibiogramme par diffusion est réalisé. Quelle(s) est (sont) la (les) proposition(s) vraie(s) ?
++ Un antibiogramme évalue l'activité bactériostatique des antibiotiques | Vrai : il mesure l'inhibition de la croissance.
+- Un antibiogramme évalue l'activité bactéricide des antibiotiques | Faux : la bactéricidie demande d'autres méthodes (CMB).
++ Le délai d'incubation de l'antibiogramme peut influencer son résultat | Vrai : les conditions techniques sont standardisées.
++ La température d'incubation de l'antibiogramme peut influencer son résultat | Vrai : idem.
++ L'atmosphère d'incubation de l'antibiogramme peut influencer son résultat | Vrai : idem.
+! L'antibiogramme mesure la bactériostase, dans des conditions standardisées (durée, température, atmosphère).
+Q La souche de S. aureus est résistante à la méticilline. Quelle(s) est (sont) la (les) proposition(s) vraie(s) ?
+- La méticilline est une céphalosporine | Faux : c'est une pénicilline M.
+- La résistance à la méticilline est due à la présence d'une bêta-lactamase | Faux : la pénicillinase n'hydrolyse pas les pénicillines M.
++ La résistance à la méticilline est due à l'acquisition d'une nouvelle PLP (protéine de liaison des pénicillines) | Vrai : PLP2a codée par le gène mecA.
+- La résistance à la méticilline est due à une mutation dans la cible des bêta-lactamines | Faux : ce n'est pas une mutation mais l'acquisition d'une nouvelle cible.
++ La méticilline est une pénicilline | Vrai : pénicilline M (comme l'oxacilline).
+! SARM : acquisition d'une nouvelle PLP (PLP2a, gène mecA), qui rend inactives presque toutes les bêta-lactamines.

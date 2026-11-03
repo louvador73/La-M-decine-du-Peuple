@@ -1,0 +1,122 @@
+# SQI
+Q* Quel est le facteur histopronostique le plus important pour évaluer la survie d'un patient atteint de mélanome cutané ?
+- Le score d'expression de PD-L1 par les cellules tumorales (TPS) | Faux : ce n'est pas un facteur histopronostique du mélanome.
+- La pigmentation des cellules tumorales | Faux : sans valeur pronostique.
++ L'épaisseur tumorale selon Breslow | Vrai : c'est le facteur histopronostique majeur.
+- La densité des plasmocytes en périphérie de la tumeur | Faux : sans valeur pronostique retenue.
+! Le Breslow est le premier facteur histopronostique du mélanome.
+Q* L'indice de Breslow correspond à :
++ La mesure de la profondeur d'invasion tumorale à partir de la couche granuleuse de l'épiderme jusqu'à la cellule tumorale la plus profonde | Vrai : c'est la définition de l'indice de Breslow, en millimètres.
+- La mesure de la prolifération tumorale selon le nombre de mitoses par mm² | Faux : c'est l'index mitotique, un autre facteur pronostique.
+- L'estimation de la croissance tumorale en fonction du type de régression | Faux : ce n'est pas le Breslow.
+- Le ratio entre les cellules tumorales et les cellules inflammatoires | Faux : ce n'est pas le Breslow.
+! Breslow = épaisseur, de la couche granuleuse à la cellule tumorale la plus profonde.
+Q* Parmi les éléments suivants, quel facteur histopronostique n'est pas utilisé dans l'évaluation du mélanome malin ?
+- Ulcération | Faux : l'ulcération est un facteur pronostique utilisé.
+- Profondeur d'invasion selon Clark | Faux : le niveau de Clark (structures anatomiques envahies) est utilisé.
+- Nombre de mitoses | Faux : l'index mitotique est utilisé.
++ Présence de cellules basophiles | Vrai : ce n'est pas un facteur histopronostique du mélanome.
+! Facteurs utilisés : Breslow, Clark, ulcération, mitoses. Les cellules basophiles n'en font pas partie.
+Q* Quel aspect histologique est caractéristique du carcinome épidermoïde ?
+- La présence de cellules basaloïdes avec une palissade périphérique | Faux : c'est l'aspect du carcinome basocellulaire.
++ La formation de globes cornés et de ponts d'union intercellulaires | Vrai : la tumeur reproduit l'épiderme et sa kératinisation.
+- La rétraction du stroma autour des cellules tumorales | Faux : artefact de rétraction typique du carcinome basocellulaire.
+- La présence de papilles dermiques élargies | Faux : pas caractéristique du carcinome épidermoïde.
+! Carcinome épidermoïde : la tumeur reproduit la structure de l'épiderme et la kératine (globes cornés, ponts d'union).
+Q* Parmi les descriptions suivantes, laquelle correspond au carcinome basocellulaire nodulaire ?
++ Cellules basaloïdes organisées en lobules avec agencement palissadique périphérique, artefacts de rétraction et connexion avec l'épiderme | Vrai : description typique du carcinome basocellulaire nodulaire.
+- Cellules squameuses avec kératinisation en forme de globes cornés | Faux : c'est le carcinome épidermoïde.
+- Prolifération cellulaire malpighienne avec infiltration du derme profond | Faux : évoque un carcinome épidermoïde infiltrant.
+- Cellules fusiformes sans structure glandulaire identifiable | Faux : ne correspond pas au carcinome basocellulaire.
+! Basocellulaire : lobules basaloïdes, palissade périphérique, rétraction du stroma, connexion à l'épiderme.
+Q Quelles sont les réponses exactes ?
+- La capside est un élément facultatif de la particule virale | Faux : la capside est constante ; c'est l'enveloppe qui est facultative.
+- Un virus enveloppé est en général plus résistant dans le milieu extérieur qu'un virus nu | Faux : c'est l'inverse, les virus nus sont plus résistants.
++ Les TROD peuvent détecter des antigènes ou des anticorps | Vrai : selon le test (ex. VIH : anticorps ; grippe, COVID : antigènes).
++ Un traitement anticipé (préemptif) peut être instauré chez un transplanté asymptomatique chez qui on détecte du CMV dans le sang | Vrai : c'est la stratégie préemptive.
+- Toutes les autres propositions sont fausses | Faux : C et D sont justes.
+! Capside toujours présente, enveloppe facultative ; virus nus plus résistants ; traitement préemptif du CMV chez le transplanté.
+Q La transcriptase inverse du VIH fait beaucoup d'erreurs lors de la rétrotranscription de l'ARN en ADN :
++ C'est une des explications de la variabilité du virus | Vrai : source majeure de variabilité génétique.
++ Cela peut aboutir à des tests de dépistage et de suivi faussement positifs | Vrai d'après le corrigé. Point discuté : la variabilité expose surtout à des tests faussement négatifs (variants mal reconnus) ; la formulation de l'énoncé retranscrit par les étudiants est peut-être inexacte.
++ Cela rend difficile l'élaboration d'un vaccin anti-VIH | Vrai : la variabilité gêne la mise au point d'un vaccin.
+- Cela augmente le risque de transmission materno-fœtale du VIH | Faux : sans lien avec la transmission materno-fœtale.
+- Toutes les propositions sont fausses | Faux : A, B et C sont retenues.
+! Les erreurs de la transcriptase inverse expliquent la variabilité du VIH, qui complique diagnostic et vaccin.
+Q À propos des objectifs 95-95-95 de l'ONUSIDA en vue de l'arrêt de la pandémie d'ici 2030, il faudrait en 2025 :
++ Que 95 % des personnes vivant avec le VIH dans le monde soient dépistées | Vrai : premier objectif.
++ Que 95 % des personnes dépistées pour le VIH soient traitées par antirétroviraux | Vrai : deuxième objectif.
+- Que 50 % des personnes traitées aient une charge virale indétectable | Faux : l'objectif est 95 %.
+- Que 50 % des personnes traitées aient des lymphocytes T4 au-dessus de 500/mm³ | Faux : ce n'est pas un objectif ONUSIDA.
+- Toutes les propositions sont fausses | Faux : A et B sont justes.
+! 95 % dépistés, 95 % des dépistés traités, 95 % des traités en charge virale indétectable.
+Q Concernant les méthodes de prévention du VIH :
+- Le traitement préexposition antirétroviral (PrEP) ne concerne que les homosexuels masculins | Faux : il concerne toute personne à haut risque d'exposition.
+- Le traitement préexposition antirétroviral ne dure que 1 mois | Faux : il se prend en continu ou à la demande tant que le risque persiste.
+- Le traitement post-exposition n'est prescrit qu'après un accident d'exposition au sang | Faux : aussi après une exposition sexuelle à risque.
+- Tous les nouveau-nés de mère séropositive sont traités par antirétroviraux à la naissance et pendant 1 an | Faux : la prophylaxie du nouveau-né dure quelques semaines.
++ Toutes les réponses sont fausses | Vrai : aucune des propositions A à D n'est exacte.
+! PrEP pour toute personne à risque, au long cours ; TPE aussi après exposition sexuelle ; prophylaxie néonatale de quelques semaines.
+Q Concernant les infections virales respiratoires :
++ Actuellement en France, 3 virus grippaux différents peuvent co-circuler et être responsables des grippes dites saisonnières | Vrai : A(H1N1), A(H3N2) et B.
+- Le diagnostic virologique des infections virales respiratoires repose sur la sérologie | Faux : il repose sur la PCR (ou les tests antigéniques) sur prélèvement respiratoire.
++ Les premiers coronavirus humains découverts étaient responsables d'infections respiratoires hautes bénignes | Vrai : coronavirus saisonniers (rhumes).
++ Les pandémies grippales sont liées à des réassortiments génétiques entre virus grippaux de type A | Vrai : cassure antigénique (shift).
+- Toutes les réponses sont fausses | Faux : A, C et D sont justes.
+! 3 virus grippaux saisonniers, diagnostic par PCR, pandémies par réassortiment des virus A.
+Q Concernant l'herpès génital :
++ La mise en évidence d'une infection initiale non primaire à HSV-2 chez un patient signifie que ce patient est également infecté par HSV-1 | Vrai : « initiale non primaire » = premier épisode à HSV-2 chez un sujet déjà immunisé contre HSV-1.
+- La détection des antigènes herpès dans les ulcérations ou les vésicules est le test le plus sensible pour confirmer le diagnostic | Faux : la PCR est le test le plus sensible.
+- Chez une femme enceinte, c'est la récurrence herpétique en début de grossesse qui est la plus à risque d'herpès néonatal | Faux : le risque maximal est la primo-infection proche du terme.
++ La thymidine kinase et l'ADN polymérase des virus herpès sont les deux gènes à séquencer en cas de suspicion de résistance de HSV au valaciclovir | Vrai : ce sont les cibles impliquées dans la résistance.
+- Toutes les réponses sont fausses | Faux : A et D sont justes.
+! Diagnostic par PCR ; risque néonatal maximal en cas de primo-infection en fin de grossesse ; résistance : thymidine kinase et ADN polymérase.
+Q À propos des infections respiratoires à VRS (virus respiratoire syncytial) :
++ Le VRS est le principal virus responsable des bronchiolites chez le nourrisson | Vrai : agent principal des bronchiolites.
++ Il existe des anticorps neutralisants monoclonaux ou un vaccin qui peuvent prévenir les bronchiolites à VRS du nourrisson | Vrai : nirsévimab chez le nourrisson, vaccin proposé à la femme enceinte.
++ Le VRS peut donner des infections respiratoires graves chez les sujets âgés | Vrai : population à risque.
+- Les inhibiteurs de la neuraminidase sont efficaces contre le VRS | Faux : ce sont des antigrippaux (oseltamivir).
+- Toutes les réponses sont fausses | Faux : A, B et C sont justes.
+! VRS : bronchiolite du nourrisson, sujets âgés ; prévention par anticorps monoclonal ou vaccin maternel.
+Q À propos du SARS-CoV-2 :
+- C'est la glycoprotéine d'enveloppe virale (Spike) qui permet la sortie du virus de la cellule infectée | Faux : Spike permet l'entrée du virus (liaison au récepteur ACE2).
++ Les mutations dans cette glycoprotéine peuvent augmenter la transmissibilité du virus | Vrai : variants plus transmissibles.
++ Les mutations dans cette protéine peuvent rendre inefficaces les anticorps neutralisants anti-SARS-CoV-2 | Vrai : échappement immunitaire.
++ Le principal antiviral contre ce virus cible une protéase cellulaire | Vrai d'après le corrigé. Point discuté : le nirmatrelvir (Paxlovid) cible la protéase virale 3CL (Mpro) ; la formulation de l'énoncé retranscrit par les étudiants est peut-être inexacte.
+- Toutes les réponses sont fausses | Faux : B, C et D sont retenues.
+! Spike = entrée du virus ; ses mutations augmentent la transmissibilité et l'échappement aux anticorps.
+Q À propos de l'infection par le virus de l'hépatite B (VHB) :
+- L'hépatite B chez un nouveau-né de mère porteuse chronique du VHB devient chronique dans 20 % des cas | Faux : elle devient chronique dans environ 90 % des cas.
++ Pour diminuer la transmission materno-fœtale de l'hépatite B, on peut être amené à traiter la femme enceinte | Vrai : antiviral (ténofovir) au 3e trimestre si la charge virale est élevée, en plus de la sérovaccination du nouveau-né.
+- Le profil sérologique Ag HBs négatif, Ac anti-HBs positif, Ac anti-HBc positif correspond à une hépatite B chronique | Faux : c'est le profil d'une hépatite B guérie.
+- Le traitement antiviral contre le virus de l'hépatite B permet l'éradication du virus de l'organisme | Faux : il contrôle la réplication sans éradiquer l'ADN viral (cccDNA).
+- Toutes les réponses sont fausses | Faux : B est juste.
+! Hépatite B du nouveau-né : chronique dans 90 % des cas ; Ag HBs − / anti-HBs + / anti-HBc + = guérison.
+Q Quelle(s) est (sont) la (les) réponse(s) exacte(s) ?
++ Les arboviroses peuvent donner des syndromes neurologiques ou hémorragiques | Vrai : ex. West Nile, dengue.
++ Le Mpox (agent de la variole simienne) peut se transmettre par voie sexuelle | Vrai : transmission par contacts étroits, dont sexuels.
++ En 2025, aux États-Unis, le virus de la grippe aviaire hautement pathogène H5N1 a infecté des mammifères (bovins) et des hommes | Vrai : épizootie chez les bovins laitiers et cas humains.
++ En cas de contamination d'une femme enceinte, le virus Zika peut entraîner des microcéphalies chez le fœtus | Vrai : complication congénitale connue.
+- Toutes les réponses sont fausses | Faux : A à D sont justes.
+! Toutes les propositions A à D sont exactes.
+Q Concernant les infections materno-fœtales virales :
+- L'infection congénitale à CMV du fœtus est prouvée par une avidité faible des IgG anti-CMV chez la mère | Faux : une avidité faible date une primo-infection maternelle récente, elle ne prouve pas l'infection du fœtus (il faut une amniocentèse).
++ Une primo-infection CMV chez une femme enceinte au premier trimestre peut être traitée par des antiviraux pour diminuer le risque de transmission au fœtus | Vrai : valaciclovir à forte dose.
++ Une varicelle chez une femme enceinte 5 jours avant l'accouchement doit aboutir à un traitement du nouveau-né par des immunoglobulines spécifiques anti-VZV et des antiviraux | Vrai : risque de varicelle néonatale grave.
+- Une primo-infection à parvovirus B19 asymptomatique chez une femme enceinte ne peut pas entraîner une anasarque fœto-placentaire | Faux : même asymptomatique, elle peut entraîner une anasarque.
+- Toutes les réponses sont fausses | Faux : B et C sont justes.
+! Avidité faible = primo-infection maternelle récente, pas preuve d'infection fœtale ; varicelle peu avant l'accouchement = risque néonatal grave.
+Q Concernant les tests de dépistage du VIH en France :
++ Les tests de dépistage du VIH-1 et 2 dépistent des anticorps contre le VIH-1 et 2 et l'antigène de capside du VIH-1 | Vrai : tests combinés de 4e génération (Ac + Ag p24).
++ Un test de dépistage positif chez un patient doit être confirmé sur un nouveau prélèvement pour éviter toute erreur d'identification | Vrai : règle du second prélèvement.
++ L'ARN du VIH (génome du VIH) est détectable par PCR dans le sang avant les anticorps | Vrai : l'ARN apparaît en premier, puis l'Ag p24, puis les anticorps.
++ Les TROD peuvent détecter les anticorps anti-VIH sur une goutte de sang prélevée au bout du doigt | Vrai : sang capillaire.
+- Toutes les réponses sont fausses | Faux : A à D sont justes.
+! Dépistage combiné Ac + Ag p24, confirmation sur un second prélèvement, ARN détectable en premier, TROD sur sang capillaire.
+Q Concernant les cancers associés aux agents infectieux :
+- 5 % des cancers chez l'homme sont associés à des agents infectieux | Faux : environ 13 à 15 % des cancers dans le monde.
++ Le virus d'Epstein-Barr (EBV) peut entraîner un syndrome lymphoprolifératif post-transplantation | Vrai : sous immunosuppression.
++ Le virus d'Epstein-Barr est associé au lymphome de Burkitt endémique de l'enfant d'Afrique subsaharienne | Vrai : forme endémique.
++ Les papillomavirus humains oncogènes sont associés à des cancers de l'oropharynx | Vrai : HPV 16 surtout.
+- Toutes les réponses sont fausses | Faux : B, C et D sont justes.
+! Environ 15 % des cancers sont d'origine infectieuse : EBV (Burkitt, lymphoproliférations), HPV (col, oropharynx)…
