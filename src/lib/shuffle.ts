@@ -6,3 +6,9 @@ export function shuffle<T>(arr: T[]): T[] {
   }
   return a;
 }
+
+// Ordre aléatoire, à refaire à chaque session, avec d'abord les QCM jamais faits.
+export function unseenFirst<T extends { id: string }>(items: T[], seen: (id: string) => boolean): T[] {
+  const mixed = shuffle(items);
+  return [...mixed.filter((q) => !seen(q.id)), ...mixed.filter((q) => seen(q.id))];
+}

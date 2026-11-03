@@ -163,6 +163,8 @@ function check(cond, msg) {
     await page.waitForSelector("text=Commencer (3 QCM)");
     check(true, "filtre par tag : 3 QCM ECG");
     await shot("06b-libre-dossiers");
+    check(await page.isVisible("button.chip.on:has-text('Aléatoire')"), "mode libre : ordre aléatoire par défaut");
+    await page.click("button.chip:has-text('Ordre des annales')"); // la suite du parcours suit l'ordre des annales
     await page.click("text=Commencer (3 QCM)");
     await page.waitForSelector(".session-head");
     await page.click(".opt >> text=Bloc atrio-ventriculaire du 1er degré");

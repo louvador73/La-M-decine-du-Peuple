@@ -299,3 +299,18 @@ describe("jeu Gram + / Gram −", () => {
     expect(GERMS.find((g) => g.name === "Staphylococcus aureus")?.gram).toBe("+");
   });
 });
+
+describe("ordre des QCM d'une session", () => {
+  it("aléatoire, jamais faits d'abord, nouveau tirage à chaque fois", async () => {
+    const { unseenFirst } = await import("./shuffle");
+    const qs = Array.from({ length: 30 }, (_, i) => ({ id: `q${i}` }));
+    const seen = new Set(qs.filter((_, i) => i % 3 === 0).map((q) => q.id)); // 10 déjà faits
+    const a = unseenFirst(qs, (id) => seen.has(id));
+    expect(a).toHaveLength(30);
+    expect(new Set(a.map((q) => q.id)).size).toBe(30);
+    expect(a.slice(0, 20).every((q) => !seen.has(q.id))).toBe(true);
+    expect(a.slice(20).every((q) => seen.has(q.id))).toBe(true);
+    const draws = new Set(Array.from({ length: 10 }, () => unseenFirst(qs, (id) => seen.has(id)).map((q) => q.id).join()));
+    expect(draws.size).toBeGreaterThan(1);
+  });
+});

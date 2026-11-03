@@ -3,7 +3,7 @@ import { TrainingHeader } from "../components/TrainingHeader";
 import { Chips, ErrorBox, Spinner } from "../components/ui";
 import { FOLDER_ICON, TagFolders } from "../components/TagFolders";
 import { plural } from "../lib/format";
-import { shuffle } from "../lib/shuffle";
+import { unseenFirst } from "../lib/shuffle";
 import { useLibrary, useProgress } from "../lib/useLibrary";
 import { StudySession } from "../study/StudySession";
 import type { Question, QuestionType } from "../types";
@@ -23,7 +23,7 @@ interface Config {
 }
 
 const DEFAULTS: Record<"libre" | "colle", Config> = {
-  libre: { ueId: "all", sourceId: "all", tagIds: [], type: "all", seen: "all", order: "source", count: 0, timed: false },
+  libre: { ueId: "all", sourceId: "all", tagIds: [], type: "all", seen: "all", order: "random", count: 0, timed: false },
   colle: { ueId: "all", sourceId: "all", tagIds: [], type: "all", seen: "all", order: "random", count: 20, timed: true },
 };
 
@@ -93,7 +93,8 @@ export function StudyPage({ mode }: { mode: "libre" | "colle" }) {
   const size = cfg.count ? Math.min(cfg.count, pool.length) : pool.length;
 
   function start() {
-    const ordered = cfg.order === "random" ? shuffle(pool) : pool;
+    // Aléatoire (par défaut) : nouveau tirage à chaque session, les QCM jamais faits passent devant.
+    const ordered = cfg.order === "random" ? unseenFirst(pool, (id) => progress!.lastByQuestion.has(id)) : pool;
     setRunning(cfg.count ? ordered.slice(0, cfg.count) : ordered);
   }
 
@@ -129,7 +130,7 @@ export function StudyPage({ mode }: { mode: "libre" | "colle" }) {
 
         <div className="setting-label">Ordre</div>
         <Chips value={cfg.order} onChange={(order) => set({ order })} options={[
-          ["source", "Ordre des annales"], ["random", "Aléatoire"]]} />
+          ["random", "Aléatoire (jamais faits d'abord)"], ["source", "Ordre des annales"]]} />
 
         {mode === "colle" && (
           <>
