@@ -57,6 +57,7 @@ export function GramGamePage() {
     <div className="gram-game">
       <div className="eyebrow"><Link to="/outils">Outils</Link></div>
       <h1 className="page-title">Gram + ou Gram − ?</h1>
+      <p className="muted small">Les {GERMS.length} bactéries citées dans tes cours d'infectio (SEPI 3, 6 et 12).</p>
 
       {done ? (
         <section className="card gram-end">
@@ -68,7 +69,7 @@ export function GramGamePage() {
               <h2>À revoir</h2>
               <ul className="gram-misses">
                 {misses.map((g) => (
-                  <li key={g.name}><i>{g.name}</i> : <b className={g.gram === "+" ? "gram-pos-t" : "gram-neg-t"}>Gram {g.gram === "+" ? "+" : "−"}</b> · {g.shape}</li>
+                  <li key={g.name}><i>{g.name}</i> : <b className={g.gram === "+" ? "gram-pos-t" : "gram-neg-t"}>Gram {g.gram === "+" ? "+" : "−"}</b> · {g.shape} <span className="muted small">({g.sepi})</span></li>
                 ))}
               </ul>
             </>
@@ -85,6 +86,7 @@ export function GramGamePage() {
           {answer && (
             <div className={"gram-feedback " + (answer === germ.gram ? "ok" : "ko")}>
               <b>{answer === germ.gram ? "✓ Bien joué" : "✗ Raté"}</b> : Gram {germ.gram === "+" ? "+" : "−"} · {germ.shape}
+              <span className="muted small"> · cours d'infectio, {germ.sepi}</span>
             </div>
           )}
           {!answer ? (

@@ -19,7 +19,7 @@ export function ToolsPage() {
           <div className="tool-visual tool-gram" aria-hidden="true"><span className="pos">Gram +</span><span className="neg">Gram −</span></div>
           <div>
             <h2>Gram + ou Gram − ?</h2>
-            <p className="muted small">Un nom de bactérie, deux boutons : 20 germes par partie, avec la forme de chacun et ton record.</p>
+            <p className="muted small">Un nom de bactérie de tes cours d'infectio, deux boutons : 20 germes par partie, avec la forme de chacun et ton record.</p>
           </div>
         </Link>
         <Link to="/outils/vocabulaire" className="tool-card">

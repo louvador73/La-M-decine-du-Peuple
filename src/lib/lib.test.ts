@@ -292,7 +292,7 @@ describe("jeu Gram + / Gram −", () => {
   it("chaque germe est unique et a une coloration et une forme", async () => {
     const { GERMS } = await import("./gram");
     expect(new Set(GERMS.map((g) => g.name)).size).toBe(GERMS.length);
-    expect(GERMS.every((g) => (g.gram === "+" || g.gram === "-") && g.shape.length > 3)).toBe(true);
+    expect(GERMS.every((g) => (g.gram === "+" || g.gram === "-") && g.shape.length > 3 && /^SEPI \d+$/.test(g.sepi))).toBe(true);
     expect(GERMS.filter((g) => g.gram === "+").length).toBeGreaterThanOrEqual(15);
     expect(GERMS.filter((g) => g.gram === "-").length).toBeGreaterThanOrEqual(15);
     expect(GERMS.find((g) => g.name === "Escherichia coli")?.gram).toBe("-");
