@@ -96,9 +96,10 @@ export const TRACES: Record<string, () => EcgTrace> = {
       [{ t0: rs[1] - 0.04 - 0.16, t1: rs[1] - 0.04, label: "PR < 0,20 s" }, { t0: rs[2], t1: rs[3], label: "RR régulier : 75/min" }], [{ t: 0, label: "D2" }]);
   },
   tachy_sinus: () => {
-    const rs = regular(0.44, 0.35);
-    return trace(rs.flatMap((r) => beatWaves({ r, pr: 0.13, tAmp: 0.25, tAt: 0.25 })),
-      [{ t0: rs[2], t1: rs[3], label: "RR court : 135/min" }, { t0: rs[5] - 0.17, t1: rs[5] - 0.04, label: "P avant chaque QRS" }], [{ t: 0, label: "D2" }]);
+    // QT et PR raccourcis par la fréquence (comme en vrai) : T finit avant la P suivante, qui reste bien visible.
+    const rs = regular(0.46, 0.35);
+    return trace(rs.flatMap((r) => beatWaves({ r, pr: 0.12, tAmp: 0.25, tAt: 0.19, tSigma: 0.032, p: [[0, 0.022, 0.16]] })),
+      [{ t0: rs[2], t1: rs[3], label: "RR court : 130/min" }, { t0: rs[5] - 0.16, t1: rs[5] - 0.04, label: "P avant chaque QRS" }], [{ t: 0, label: "D2" }]);
   },
   brady_sinus: () => {
     const rs = regular(1.45, 0.6);
