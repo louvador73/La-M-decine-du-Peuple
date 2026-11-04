@@ -22,7 +22,7 @@ export function ToolsPage() {
           </div>
           <div>
             <h2>Atlas de radiologie</h2>
-            <p className="muted small">Les coupes de scanner du SEPI 3 de cardio, étage par étage, et leur sémiologie (dissection, embolie, anévrisme…). Quiz anatomie et quiz diagnostic.</p>
+            <p className="muted small">Les coupes du SEPI 3 de cardio : schémas étage par étage, 121 images du cours avec leur légende, quiz anatomie et quiz diagnostic.</p>
           </div>
         </Link>
         <Link to="/outils/gram" className="tool-card">

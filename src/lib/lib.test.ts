@@ -345,3 +345,17 @@ describe("atlas de radiologie", () => {
     expect(d).toContain(p.title);
   });
 });
+
+describe("images du cours de radiologie", () => {
+  it("chaque image a un id unique, et chaque schéma renvoie à des images qui existent", async () => {
+    const { RADIO_IMAGES, RADIO_IMAGE_FAMILIES } = await import("./radioImages");
+    const { RADIO_SLICES } = await import("./radio");
+    const ids = new Set(RADIO_IMAGES.map((i) => i.id));
+    expect(ids.size).toBe(RADIO_IMAGES.length);
+    for (const im of RADIO_IMAGES) {
+      expect(RADIO_IMAGE_FAMILIES as readonly string[]).toContain(im.family);
+      expect(im.caption.length, im.id).toBeGreaterThan(20);
+    }
+    for (const s of RADIO_SLICES) for (const id of s.images ?? []) expect(ids.has(id), `${s.id} → ${id}`).toBe(true);
+  });
+});

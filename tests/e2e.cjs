@@ -482,7 +482,16 @@ function check(cond, msg) {
       check(/plus petit/.test(await rx.textContent(".radio-current")), "radio : la légende nomme et explique la structure");
       await rx.check(".radio-hide input");
       check(await rx.locator(".radio-legend button:text-is('?')").count() > 3, "radio : « Cacher les noms » masque la légende");
+      check(await rx.locator("[data-slice=dissection-a] .radio-thumb").count() >= 1, "radio : le schéma renvoie aux images du cours");
       await rx.screenshot({ path: path.join(OUT, "17e-radio-atlas.png") });
+      await rx.click(".chip:has-text('Images du cours')");
+      await rx.waitForSelector(".radio-img-card");
+      await rx.selectOption(".radio-family", { index: 2 });
+      await rx.waitForSelector(".radio-img-card .radio-caption");
+      check(await rx.locator(".radio-img-card").count() >= 5, "radio : images du cours rangées par thème, avec leur légende");
+      await rx.click(".radio-img-card .radio-img >> nth=0");
+      await rx.waitForSelector(".radio-zoom");
+      await rx.click(".radio-zoom .btn");
       await rx.click(".chip:has-text('Quiz anatomie')");
       await rx.click(".ecg-choice >> nth=0");
       await rx.click(".ecg-validate");
