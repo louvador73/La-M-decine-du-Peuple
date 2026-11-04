@@ -356,6 +356,10 @@ describe("images du cours de radiologie", () => {
       expect(RADIO_IMAGE_FAMILIES as readonly string[]).toContain(im.family);
       expect(im.caption.length, im.id).toBeGreaterThan(20);
     }
-    for (const s of RADIO_SLICES) for (const id of s.images ?? []) expect(ids.has(id), `${s.id} → ${id}`).toBe(true);
+    const slices = new Set(RADIO_SLICES.map((s) => s.id));
+    for (const im of RADIO_IMAGES) if (im.schema) expect(slices.has(im.schema), `${im.id} → ${im.schema}`).toBe(true);
+    expect(RADIO_IMAGES.filter((i) => i.diagnosis).length).toBeGreaterThanOrEqual(25);
+    const { quizMarks } = await import("./radioImages");
+    expect(RADIO_IMAGES.filter((i) => quizMarks(i).length >= 3).length).toBeGreaterThanOrEqual(10);
   });
 });

@@ -2,7 +2,11 @@
 // publiées avec l'accord de Lounis (04/11). Fichiers dans qcm-images/radio/ (envoyés par la fonction social-upload).
 // Généré depuis les PDF du dossier « SEPI 3 » du Drive d'Amine : légendes reprises des cours.
 
-export interface RadioImage { id: string; file: string; family: string; title: string; caption: string; legend?: [string, string][]; source: string; w: number; h: number }
+export interface RadioImage {
+  id: string; file: string; family: string; title: string; caption: string; legend?: [string, string][]; source: string; w: number; h: number;
+  diagnosis?: string; // réponse du quiz « Quel est le diagnostic ? »
+  schema?: string;    // schéma explicatif dessiné (id dans radio.ts), pour les cas importants
+}
 
 const BASE = "https://hzkvshojykyidplzemsq.supabase.co/storage/v1/object/public/qcm-images/radio/";
 export const radioImageUrl = (img: RadioImage) => BASE + img.file;
@@ -132,3 +136,39 @@ export const RADIO_IMAGES: RadioImage[] = [
   {"id": "interv-34", "file": "interv-34.jpg", "family": "Radiologie interventionnelle", "title": "Endoprothèse : angioscanner thoracique de contrôle", "caption": "Angioscanner thoracique de contrôle, coupes axiales étagées : l’endoprothèse aortique est visible (maillage métallique très dense, en blanc) dans l’aorte descendante ; le vrai chenal est bien opacifié et le faux chenal n’est plus perfusé.", "source": "Cours SEPI 3 : Radiologie interventionnelle vasculaire (F. Thony, M. Rodière, UGA)", "w": 1400, "h": 660},
   {"id": "interv-35", "file": "interv-35.jpg", "family": "Radiologie interventionnelle", "title": "Endoprothèse : angioscanner abdominal de contrôle", "caption": "Angioscanner abdominal de contrôle, coupes axiales étagées : aorte abdominale, tronc cœliaque, artère mésentérique supérieure et artères rénales perméables ; les deux reins se rehaussent de façon symétrique, ce qui témoigne de la correction de l’ischémie viscérale.", "source": "Cours SEPI 3 : Radiologie interventionnelle vasculaire (F. Thony, M. Rodière, UGA)", "w": 1400, "h": 733},
 ];
+
+// Quiz diagnostic : seulement les images où la réponse n'est pas écrite dessus.
+const DIAGNOSIS: Record<string, string> = {
+  "diseases-3": "Athérome des membres inférieurs (AOMI)", "diseases-5": "Calcifications athéromateuses aorto-iliaques",
+  "diseases-6": "Occlusion athéromateuse fémoro-poplitée", "diseases-9": "Anévrisme de l'aorte thoracique",
+  "diseases-10": "Anévrisme de l'aorte abdominale", "diseases-11": "Anévrisme de l'aorte abdominale",
+  "diseases-12": "Rupture d'anévrisme de l'aorte abdominale", "diseases-13": "Rupture d'anévrisme de l'aorte abdominale",
+  "diseases-16": "Traumatisme de l'aorte thoracique de grade 1", "diseases-18": "Dissection traumatique de l'artère rénale",
+  "diseases-19": "Dissection traumatique de l'artère rénale", "diseases-20": "Dissection traumatique de l'artère rénale",
+  "diseases-23": "Faux anévrisme de l'isthme aortique (grade 2)", "diseases-24": "Rupture sous-adventitielle d'une petite artère (grade 2)",
+  "diseases-26": "Rupture de l'isthme aortique (grade 3)", "diseases-27": "Extravasation active (saignement)",
+  "interv-17": "Extravasation active (saignement)", "diseases-28": "Maladie de Takayasu", "diseases-29": "Maladie de Takayasu",
+  "diseases-30": "Maladie de Takayasu", "diseases-31": "Maladie de Buerger", "diseases-32": "Syndrome du défilé thoraco-brachial",
+  "diseases-33": "Piège de l'artère poplitée", "diseases-34": "Piège de l'artère poplitée", "chest2-22": "Adénopathie médiastinale",
+  "interv-1": "Sténoses iliaques athéromateuses", "interv-7": "Occlusion iliaque", "interv-12": "Obstruction veineuse cervico-thoracique",
+  "interv-21": "Malformation artério-veineuse pulmonaire", "interv-22": "Malformation artério-veineuse pulmonaire",
+  "interv-25": "Anévrisme de l'artère splénique", "interv-27": "Dissection aortique",
+};
+
+// Schéma explicatif dessiné à côté de l'image, pour les cas importants.
+const SCHEMA: Record<string, string> = {
+  "chest2-5": "sous-crosse", "chest2-11": "4-cavites", "chest2-14": "epanchement", "diseases-9": "anevrisme-thoracique",
+  "diseases-10": "aaa", "diseases-12": "aaa-rompu", "diseases-23": "isthme", "interv-27": "dissection-a", "interv-28": "dissection-b",
+};
+
+for (const im of RADIO_IMAGES) {
+  if (DIAGNOSIS[im.id]) im.diagnosis = DIAGNOSIS[im.id];
+  if (SCHEMA[im.id]) im.schema = SCHEMA[im.id];
+}
+
+// Repères d'une image d'anatomie utilisables en quiz : un numéro ou un sigle écrit sur l'image.
+const NOT_A_MARK = /\/|^(Bleu|Gris|Rouge|Jaune|Orange|Flèche|Flèches|À gauche|À droite)/;
+export function quizMarks(img: RadioImage): [string, string][] {
+  if (img.family !== "Anatomie TDM du médiastin" || !img.legend) return [];
+  return img.legend.filter(([k]) => k.length <= 8 && !NOT_A_MARK.test(k));
+}

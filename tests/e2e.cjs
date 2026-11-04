@@ -469,42 +469,33 @@ function check(cond, msg) {
       await game.close();
     }
 
-    // Atlas de radiologie : coupe numérotée, légende, quiz anatomie et quiz diagnostic
+    // Atlas de radiologie : images du cours par thème, schéma explicatif pour les cas importants, quiz
     {
       const rx = await ctx.newPage();
       rx.on("pageerror", (e) => errors.push(e.message));
       await rx.goto(`${BASE}/outils`);
       await rx.click(".tool-card:has-text('Atlas de radiologie')");
-      await rx.waitForSelector(".radio-card .ct-slice");
-      await rx.selectOption(".ecg-picker select", { label: "Dissection aortique de type A" });
-      await rx.waitForSelector("[data-slice=dissection-a]");
-      await rx.click(".radio-legend button:has-text('Vrai chenal (aorte ascendante)')");
-      check(/plus petit/.test(await rx.textContent(".radio-current")), "radio : la légende nomme et explique la structure");
-      await rx.check(".radio-hide input");
-      check(await rx.locator(".radio-legend button:text-is('?')").count() > 3, "radio : « Cacher les noms » masque la légende");
-      check(await rx.locator("[data-slice=dissection-a] .radio-thumb").count() >= 1, "radio : le schéma renvoie aux images du cours");
-      await rx.screenshot({ path: path.join(OUT, "17e-radio-atlas.png") });
-      await rx.click(".chip:has-text('Images du cours')");
       await rx.waitForSelector(".radio-img-card");
-      await rx.selectOption(".radio-family", { index: 2 });
-      await rx.waitForSelector(".radio-img-card .radio-caption");
-      check(await rx.locator(".radio-img-card").count() >= 5, "radio : images du cours rangées par thème, avec leur légende");
-      await rx.click(".radio-img-card .radio-img >> nth=0");
-      await rx.waitForSelector(".radio-zoom");
-      await rx.click(".radio-zoom .btn");
-      await rx.click(".chip:has-text('Quiz anatomie')");
-      await rx.click(".ecg-choice >> nth=0");
-      await rx.click(".ecg-validate");
-      await rx.waitForSelector(".ecg-verdict");
-      for (let i = 1; i < 15; i++) { await rx.click(".radio-next"); await rx.click(".ecg-choice >> nth=1"); await rx.click(".ecg-validate"); }
-      await rx.click(".radio-next");
-      check(/\d+ \/ 15/.test(await rx.textContent(".radio-end .big")), "radio : quiz anatomie sur 15");
-      await rx.click(".chip:has-text('Quiz diagnostic')");
+      await rx.selectOption(".radio-family", { label: "Radiologie interventionnelle (35)" });
+      await rx.waitForSelector("[data-image=interv-27]");
+      await rx.click("[data-image=interv-27] .radio-schema-btn");
+      await rx.waitForSelector("[data-image=interv-27] .radio-schema .ct-slice");
+      await rx.click("[data-image=interv-27] .radio-legend button:has-text('Vrai chenal (aorte ascendante)')");
+      check(/plus petit/.test(await rx.textContent("[data-image=interv-27] .radio-current")), "radio : schéma explicatif à côté de l'image du cours");
+      await rx.screenshot({ path: path.join(OUT, "17e-radio-atlas.png") });
+      await rx.click(".chip:has-text('Quiz')");
+      await rx.click(".chip:has-text('Deviner la pathologie')");
       check((await rx.textContent(".ecg-title")) === "Quel est le diagnostic ?", "radio : le diagnostic est caché avant la réponse");
+      check(await rx.isDisabled(".ecg-validate"), "radio : Valider grisé sans choix");
       await rx.click(".ecg-choice >> nth=0");
       await rx.click(".ecg-validate");
       await rx.waitForSelector(".ecg-verdict");
       await rx.screenshot({ path: path.join(OUT, "17f-radio-quiz.png") });
+      await rx.click(".chip:has-text('Repérer une structure')");
+      check(/Que désigne le repère/.test(await rx.textContent(".ecg-title")), "radio : quiz « repérer une structure »");
+      const n = await rx.evaluate(() => Number(document.querySelector(".ecg-quiz-head .muted")?.textContent?.split("/ ")[1]));
+      for (let k = 0; k < n; k++) { await rx.click(".ecg-choice >> nth=1"); await rx.click(".ecg-validate"); await rx.click(".radio-next"); }
+      check(/\d+ \/ \d+/.test(await rx.textContent(".radio-end .big")), "radio : score en fin de partie");
       await rx.close();
     }
     delete dp.article_path;

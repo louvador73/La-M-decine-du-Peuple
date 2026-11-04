@@ -50,7 +50,6 @@ export interface RadioSlice {
   signs: string[];
   tip?: string;
   source: string;
-  images?: string[]; // ids des images du cours qui montrent la même chose (radioImages.ts)
 }
 
 export const RADIO_LEVELS = [
@@ -564,17 +563,6 @@ export const RADIO_SLICES: RadioSlice[] = [
     signs: ["Cardiomégalie : ICT > 55 %, cœur « en carafe »", "Lignes septales de Kerley (œdème des septa interlobulaires)", "Épanchements pleuraux bilatéraux", "Fils de sternotomie : opération récente"],
     tip: "Toujours comparer avec une radio antérieure.", source: SRC_SP2 },
 ];
-
-// Les vraies images du cours qui correspondent à chaque schéma.
-const SLICE_IMAGES: Record<string, string[]> = {
-  supra: ["chest2-2", "chest2-3"], "sous-crosse": ["chest2-5", "chest2-6"], "tronc-ap": ["chest2-7"], "ap-droite": ["chest2-8"],
-  racine: ["chest2-9", "chest2-17", "chest2-18"], "4-cavites": ["chest2-10", "chest2-11", "chest2-15"], basse: ["chest2-11", "chest2-16"],
-  retrocrural: ["chest2-20", "chest2-21"], "radio-normale": ["chest2-1"],
-  "dissection-a": ["interv-27"], "dissection-b": ["interv-27", "interv-28"], "anevrisme-thoracique": ["diseases-9"],
-  isthme: ["diseases-23", "diseases-26"], takayasu: ["diseases-28", "diseases-29"], epanchement: ["chest2-14"],
-  aaa: ["diseases-10", "diseases-11"], "aaa-rompu": ["diseases-12", "diseases-13"],
-};
-for (const s of RADIO_SLICES) if (SLICE_IMAGES[s.id]) s.images = SLICE_IMAGES[s.id];
 
 // Centre d'une structure, pour y poser son numéro.
 export function anchor(s: Structure): [number, number] {
