@@ -1,82 +1,82 @@
 # Format : « # DP Titre », « @ énoncé du dossier », « Q énoncé » (QRM) / « Q* » (QRU) / « R » (réponse courte),
 # « + » proposition juste / « - » fausse, « | » sépare l'explication, « = » réponses acceptées (séparées par ;), « ! » commentaire.
 # DP Antibiothérapie versus appendicectomie (Vons 2011)
-@ Lis l'article avant de commencer : Vons C et al. « Amoxicillin plus clavulanic acid versus appendicectomy for treatment of acute uncomplicated appendicitis: an open-label, non-inferiority, randomised controlled trial ». Lancet 2011;377:1573-79, fourni pour le TD. En bref : essai randomisé de non-infériorité, ouvert, dans 6 CHU d'Île-de-France. Adultes avec appendicite aiguë non compliquée au scanner, tirés au sort (1:1, blocs de 4, stratification par centre, enveloppes scellées) entre amoxicilline-acide clavulanique 8 à 15 jours et appendicectomie en urgence. Critère de jugement principal : péritonite post-interventionnelle dans les 30 jours. Non-infériorité si la borne supérieure de l'IC à 95 % de la différence est < 10 points. 243 patients randomisés, 239 analysés en intention de traiter (120 antibiotiques, 119 appendicectomie). Suivi à J8, J15, J30, J90, J180 et J360.
+@ Lis l'article avant de commencer : Vons C et al. « Amoxicillin plus clavulanic acid versus appendicectomy for treatment of acute uncomplicated appendicitis: an open-label, non-inferiority, randomised controlled trial ». Lancet 2011;377:1573-79, fourni pour le TD. En bref : essai randomisé de non-infériorité, ouvert, dans 6 CHU d'Île-de-France. Adultes avec appendicite aiguë non compliquée au scanner, tirés au sort (1:1, blocs de 4, stratification par centre, enveloppes scellées) entre amoxicilline-acide clavulanique 8 à 15 jours et appendicectomie en urgence. Critère de jugement principal : péritonite post-interventionnelle dans les 30 jours. Non-infériorité si la borne supérieure de l'IC à 95 % de la différence est < 10 points. 243 patients randomisés, 239 analysés en intention de traiter (120 antibiotiques, 119 appendicectomie). Suivi à J8, J15, J30, J90, J180 et J360. Corrigé : vérifié sur la correction UNESS du TD pour les questions 1 à 7 et 14 ; les questions 8 à 13 et 15 sont établies par La Médecine du Peuple d'après l'article : signale toute erreur.
 Q La randomisation de la modalité de traitement (« antibiothérapie » versus « appendicectomie ») visait à :
-- limiter les fluctuations d'échantillonnage | Faux. Les fluctuations d'échantillonnage (erreur aléatoire) diminuent avec la taille de l'échantillon, pas avec le tirage au sort.
-- toutes les propositions précédentes sont fausses | Faux.
 + constituer des groupes comparables pour les facteurs de confusion potentiels | Vrai. Le tirage au sort répartit au hasard les facteurs connus et inconnus : les groupes sont comparables à l'inclusion.
+- limiter les fluctuations d'échantillonnage | Faux. Les fluctuations d'échantillonnage (erreur aléatoire) diminuent avec la taille de l'échantillon, pas avec le tirage au sort.
 - augmenter la puissance statistique de l'étude | Faux. La puissance dépend surtout du nombre de sujets et de l'effet attendu.
 - maintenir les patients en aveugle du traitement durant la durée de l'étude | Faux. L'essai est ouvert (open-label) : l'aveugle est impossible entre une chirurgie et des antibiotiques.
+- toutes les propositions précédentes sont fausses | Faux.
 Q Les points forts des modalités de randomisation dans cette étude incluaient :
-- toutes les propositions précédentes sont fausses | Faux.
 - une procédure centralisée | Faux. Les enveloppes scellées étaient fournies à chaque centre et ouvertes sur place par un pharmacologue : la procédure n'était pas centralisée.
-- des blocs de taille fixe | Faux. Des blocs de 4 fixes, dans un essai ouvert, rendent la prochaine allocation prévisible : c'est une faiblesse (des blocs de taille variable sont préférables).
 + une stratification par centre | Vrai. Elle équilibre les groupes dans chaque centre, dont les pratiques peuvent différer.
-+ des listes de randomisation équilibrées | Vrai (point discuté). Allocation 1:1 par blocs : les effectifs des deux groupes restent équilibrés tout au long de l'inclusion.
-Q Le groupe « appendicectomie » de cette étude comportait :
-- les femmes enceintes avec une suspicion d'appendicite non-compliquée | Faux. La grossesse est un critère d'exclusion.
-- les patients avec un antécédent d'allergie aux béta-lactamines | Faux. Critère d'exclusion (pour les deux groupes, puisque le tirage au sort a lieu après l'inclusion).
++ des listes de randomisation équilibrées | Vrai (corrigé du TD). Allocation 1:1 par blocs : les effectifs des deux groupes restent équilibrés tout au long de l'inclusion.
+- des blocs de taille fixe | Faux. Des blocs de 4 fixes, dans un essai ouvert, rendent la prochaine allocation prévisible : c'est une faiblesse (des blocs de taille variable sont préférables).
 - toutes les propositions précédentes sont fausses | Faux.
-+ les patients éligibles alloués par tirage au sort à la stratégie d'appendicectomie | Vrai. C'est la définition d'un bras d'essai randomisé.
+Q Le groupe « appendicectomie » de cette étude comportait :
 - les patients avec une péritonite appendiculaire diagnostiquée à l'examen tomodensitométrique d'inclusion | Faux. Une appendicite compliquée au scanner (gaz extraluminal, liquide péri-appendiculaire ou intrapéritonéal) excluait de l'étude.
++ les patients éligibles alloués par tirage au sort à la stratégie d'appendicectomie | Vrai. C'est la définition d'un bras d'essai randomisé.
+- les patients avec un antécédent d'allergie aux béta-lactamines | Faux. Critère d'exclusion (pour les deux groupes, puisque le tirage au sort a lieu après l'inclusion).
+- les femmes enceintes avec une suspicion d'appendicite non-compliquée | Faux. La grossesse est un critère d'exclusion.
+- toutes les propositions précédentes sont fausses | Faux.
 Q Un patient du groupe « appendicectomie » remplissait le critère de jugement principal de l'étude en présence :
-- d'une péritonite chronique diagnostiquée à la consultation systématique du 90ème jour de suivi | Faux. Le critère porte sur les 30 premiers jours.
-+ d'une péritonite diagnostiquée 48 heures après l'appendicectomie et résolutive sous antibiothérapie | Vrai. Péritonite post-opératoire dans les 30 jours : c'est le cas des 2 événements du groupe appendicectomie (péritonites localisées traitées par antibiotiques).
 - d'une péritonite constatée par le chirurgien au cours de la procédure d'appendicectomie | Faux. Dans ce groupe, une appendicite compliquée découverte pendant l'intervention n'était pas un critère de jugement principal (tableau 2).
 + d'un abcès de la fosse iliaque droite diagnostiqué à la consultation systématique du 15ème jour de suivi | Vrai. Une collection (abcès) de la fosse iliaque droite au scanner définit une péritonite post-opératoire localisée, survenue avant J30.
++ d'une péritonite diagnostiquée 48 heures après l'appendicectomie et résolutive sous antibiothérapie | Vrai. Péritonite post-opératoire dans les 30 jours : c'est le cas des 2 événements du groupe appendicectomie (péritonites localisées traitées par antibiotiques).
+- d'une péritonite chronique diagnostiquée à la consultation systématique du 90ème jour de suivi | Faux. Le critère porte sur les 30 premiers jours.
 - toutes les propositions précédentes sont fausses | Faux.
 Q Un patient du groupe « antibiothérapie » remplissait le critère de jugement principal de l'étude en présence :
-- toutes les propositions précédentes sont fausses | Faux.
++ d'une péritonite constatée par le chirurgien au cours d'une appendicectomie réalisée 48 heures après le début de l'antibiothérapie | Vrai. Dans ce groupe, une appendicite compliquée de péritonite découverte au bloc dans les 30 jours compte (9 patients).
++ d'une péritonite post-opératoire survenant 21 jours après le début de l'antibiothérapie | Vrai. Deux patients du groupe antibiotiques ont eu une péritonite après une appendicectomie secondaire (tableau 2).
 + d'une péritonite diagnostiquée à la consultation systématique du 8ème jour de suivi dans un contexte de défaut d'observance de l'antibiothérapie | Vrai. En intention de traiter, le patient reste dans son groupe quelle que soit l'observance : la péritonite avant J30 compte.
 - d'une appendicectomie non-compliquée réalisée suite à la consultation systématique du 8ème jour de suivi | Faux. Une appendicectomie dans les 30 jours n'est un critère de jugement principal que si une péritonite est trouvée.
-+ d'une péritonite post-opératoire survenant 21 jours après le début de l'antibiothérapie | Vrai. Deux patients du groupe antibiotiques ont eu une péritonite après une appendicectomie secondaire (tableau 2).
-+ d'une péritonite constatée par le chirurgien au cours d'une appendicectomie réalisée 48 heures après le début de l'antibiothérapie | Vrai. Dans ce groupe, une appendicite compliquée de péritonite découverte au bloc dans les 30 jours compte (9 patients).
+- toutes les propositions précédentes sont fausses | Faux.
 Q Le critère de jugement principal de cette étude était :
+- évalué en aveugle du groupe d'étude | Faux. « Research assessors were also not masked. »
++ binaire | Vrai. « The primary binary endpoint » : péritonite oui / non dans les 30 jours.
 - identique pour les deux groupes d'étude | Faux. Une péritonite découverte pendant l'intervention compte dans le groupe antibiotiques mais pas dans le groupe appendicectomie : la définition diffère selon le groupe.
 - assigné par un comité d'adjudication indépendant | Faux. Aucun comité d'adjudication n'est décrit.
-+ binaire | Vrai. « The primary binary endpoint » : péritonite oui / non dans les 30 jours.
-- évalué en aveugle du groupe d'étude | Faux. « Research assessors were also not masked. »
 - toutes les propositions précédentes sont fausses | Faux.
 Q Le calcul du nombre de sujets nécessaire de cette étude était basé sur :
-+ une incidence cumulée attendue du critère de jugement principal égale à 2% dans le groupe « appendicectomie » | Vrai. Incidence attendue des péritonites à 30 jours après appendicectomie pour appendicite non compliquée : 2 %.
 + une puissance statistique de 80% | Vrai. 200 patients pour une puissance de 80 %, avec une marge de non-infériorité de 10 % et un risque alpha bilatéral de 5 %.
+- la durée de la période de recrutement | Faux. N'intervient pas dans le calcul (250 patients prévus pour anticiper les perdus de vue).
++ une incidence cumulée attendue du critère de jugement principal égale à 2% dans le groupe « appendicectomie » | Vrai. Incidence attendue des péritonites à 30 jours après appendicectomie pour appendicite non compliquée : 2 %.
 - les capacités de recrutement de chaque centre | Faux. Elles conditionnent la faisabilité, pas le calcul statistique.
 - toutes les propositions précédentes sont fausses | Faux.
-- la durée de la période de recrutement | Faux. N'intervient pas dans le calcul (250 patients prévus pour anticiper les perdus de vue).
 Q La prévalence significativement plus élevée à l'inclusion du signe de Blumberg (« rebound tenderness ») dans le groupe « appendicectomie » comparativement au groupe « antibiothérapie » (62% versus 48%, p = 0,03, Tableau 1) s'expliquait le plus vraisemblablement par :
-- toutes les propositions précédentes sont fausses | Faux.
 - un examen clinique plus attentif dans le groupe « appendicectomie » | Faux. L'examen est fait à l'admission, avant le tirage au sort : le groupe n'était pas encore connu.
 - l'assignation des patients avec une indication chirurgicale dans le groupe « appendicectomie » | Faux. Le groupe est attribué par tirage au sort, pas par le médecin.
 - le non-respect du groupe de randomisation initial par les investigateurs | Faux. Rien ne l'indique (enveloppes scellées ouvertes par un tiers) et l'analyse est en intention de traiter.
 + des fluctuations d'échantillonnage | Vrai. Avec beaucoup de variables comparées à l'inclusion, une différence significative au risque 5 % peut apparaître par hasard ; on ne fait d'ailleurs pas de tests à l'inclusion d'un essai randomisé.
+- toutes les propositions précédentes sont fausses | Faux.
 Q Les statistiques descriptives appropriées pour la durée d'invalidité (Tableau 3) incluaient :
 - l'écart-type | Faux. La distribution est très asymétrique (écart-type de 10,5 pour une moyenne de 9,8 jours) : moyenne et écart-type la décrivent mal.
-- toutes les propositions précédentes sont fausses | Faux.
 - le degré de signification (p-value) | Faux. Le p est un résultat de test, pas une statistique descriptive.
 - la moyenne | Faux. Inadaptée à une distribution asymétrique ; les auteurs utilisent d'ailleurs un test non paramétrique (Wilcoxon).
 + la médiane | Vrai. Médiane et intervalle interquartile décrivent une variable quantitative asymétrique (les auteurs parlent de « median duration » dans le texte).
+- toutes les propositions précédentes sont fausses | Faux.
 R En analyse en intention de traiter, l'estimation de la différence d'incidence cumulée du critère de jugement principal entre le groupe « antibiothérapie » et le groupe « appendicectomie » était de : (en points de pourcentage)
 = 5,8; 5.8; 5,8 %; 5,8%; 5,8 points
 ! 9/120 (7,5 %) dans le groupe antibiotiques contre 2/119 (1,7 %) dans le groupe appendicectomie : différence de 5,8 points de pourcentage (IC 95 % 0,3 à 12,1).
 Q La différence d'incidence cumulée du critère de jugement principal entre le groupe « antibiothérapie » et le groupe « appendicectomie » était de 5,8 (intervalle de confiance à 95%, 0,3 à 12,1) en analyse en intention de traiter. Les auteurs ont pu conclure à une incidence cumulée plus élevée du critère de jugement principal dans le groupe « antibiothérapie » en comparant les bornes de l'intervalle de confiance à 95% de la différence à la valeur :
 - 10,0 | Faux. 10 points est la marge de non-infériorité : la borne supérieure (12,1) la dépasse, donc la non-infériorité n'est pas démontrée. Elle ne sert pas à conclure à une différence.
-- toutes les propositions précédentes sont fausses | Faux.
 + 0,0 | Vrai. Pour une différence de risques, la valeur de non-effet est 0 ; l'IC (0,3 à 12,1) n'inclut pas 0 : différence significative.
 - 1,0 | Faux. 1 est la valeur de non-effet d'un rapport (RR, OR), pas d'une différence.
 - 2,0 | Faux. Aucun sens ici (2 % est l'incidence attendue dans le groupe appendicectomie).
+- toutes les propositions précédentes sont fausses | Faux.
 Q Cette étude a objectivé une incidence cumulée du critère de jugement principal significativement plus élevée dans le groupe « antibiothérapie » comparativement au groupe « appendicectomie ». Ce résultat est susceptible de s'expliquer par :
 - un défaut de puissance statistique | Faux. Un défaut de puissance empêche de mettre en évidence une différence ; ici la différence est significative.
 + une différence réelle d'efficacité entre l'antibiothérapie et l'appendicectomie | Vrai. C'est l'interprétation retenue par les auteurs.
-- toutes les propositions précédentes sont fausses | Faux.
 + le risque d'erreur statistique de première espèce (alpha) | Vrai. Tout résultat significatif peut être un faux positif, avec une probabilité alpha (5 %).
 - une différence dans les visites de suivi planifiées entre les deux groupes | Faux. Les consultations systématiques (J15, J30, J90, J180, J360) étaient les mêmes dans les deux groupes.
+- toutes les propositions précédentes sont fausses | Faux.
 Q Les causes potentielles d'échec du traitement chez un patient du groupe « antibiothérapie » de l'étude incluaient :
 - l'arrêt de l'antibiothérapie au 8ème jour en dépit de la persistance d'une hyperleucocytose | Faux (point discuté). Le protocole prévoyait de prolonger l'antibiothérapie de 8 jours en cas d'hyperleucocytose persistante : ce scénario ne correspond pas à l'étude.
 + un défaut d'observance de l'antibiothérapie par le patient | Vrai. Traitement poursuivi à domicile par voie orale : une mauvaise observance peut expliquer un échec.
 + la présence d'un stercolithe visualisable à l'examen tomodensitométrique | Vrai. Seul facteur associé à l'échec de l'antibiothérapie (tableau 6, p = 0,0072).
-- toutes les propositions précédentes sont fausses | Faux.
 + l'implication d'une souche d'Escherichia coli résistante à l'association amoxicilline plus acide clavulanique | Vrai. Hypothèse avancée par les auteurs : la résistance d'E. coli à cette association augmente.
+- toutes les propositions précédentes sont fausses | Faux.
 Q Les éléments en faveur de la nature causale de l'association entre la visualisation d'un stercolithe à l'examen tomodensitométrique initial et l'échec de l'antibiothérapie au cours des 30 premiers jours de suivi incluaient :
 + l'intensité de l'association | Vrai. Stercolithe chez 50 % des échecs contre 14 % des patients sans appendicectomie (odds ratio d'environ 6) : association forte.
 - la nature expérimentale de l'étude (essai contrôlé randomisé) | Faux. Le stercolithe n'est pas attribué par tirage au sort : pour ce facteur, l'analyse est observationnelle (post-hoc, dans un seul bras).
@@ -84,8 +84,8 @@ Q Les éléments en faveur de la nature causale de l'association entre la visual
 - l'ajustement sur les facteurs de confusion potentiels par un modèle de régression logistique | Faux. Les modèles de régression logistique étaient univariés : pas d'ajustement.
 - toutes les propositions précédentes sont fausses | Faux.
 Q Les résultats de cette étude suggèrent que, comparativement à la stratégie d'appendicectomie, l'antibiothérapie était associée à :
-+ une récidive de l'appendicite aiguë chez 25% des patients entre le 30ème jour et le terme de la première année de suivi | Vrai. 26 appendicites sur les 102 patients non opérés à 1 mois (25 % ; IC 95 % 18,0 à 34,7, tableau 4).
 - la guérison d'appendicites compliquées de péritonite au moment de l'inclusion | Faux. Une péritonite au scanner excluait de l'étude ; les auteurs évoquent seulement que des formes compliquées non vues au scanner ont pu guérir sous antibiotiques.
-- toutes les proposition précédentes sont fausses | Faux.
-- une diminution absolue de 10% de l'incidence cumulée de péritonites de diagnostic per- ou post-opératoire au terme des 30 premiers jours de suivi | Faux (point discuté). La différence de −10,1 points porte sur les péritonites découvertes au bloc, mais tous les patients du groupe appendicectomie sont explorés chirurgicalement, contre une minorité du groupe antibiotiques : la comparaison est biaisée (recherche différente de l'événement selon le groupe).
++ une récidive de l'appendicite aiguë chez 25% des patients entre le 30ème jour et le terme de la première année de suivi | Vrai. 26 appendicites sur les 102 patients non opérés à 1 mois (25 % ; IC 95 % 18,0 à 34,7, tableau 4).
 + une réduction absolue de 68% de l'effectif de patients ayant subi une appendicectomie pour appendicite aiguë au terme de la première année de suivi | Vrai. 81 patients sur 120 (68 %) du groupe antibiotiques n'ont pas eu d'appendicectomie pour appendicite aiguë à 1 an, alors que tous ceux du groupe appendicectomie ont été opérés.
+- une diminution absolue de 10% de l'incidence cumulée de péritonites de diagnostic per- ou post-opératoire au terme des 30 premiers jours de suivi | Faux (point discuté). La différence de −10,1 points porte sur les péritonites découvertes au bloc, mais tous les patients du groupe appendicectomie sont explorés chirurgicalement, contre une minorité du groupe antibiotiques : la comparaison est biaisée (recherche différente de l'événement selon le groupe).
+- toutes les proposition précédentes sont fausses | Faux.
