@@ -5,7 +5,7 @@ Quatre dossiers prêts à importer (corrigés établis à partir des articles, e
 | Fichier | Article | Corrigé (dans l'ordre des questions) |
 |---|---|---|
 | `td-article-1.txt` | Quigley, J Pediatr 2012 (cohorte, allaitement) | `B C D E AC A R ACD E E E E ABCD B B B C ABCD E` |
-| `td-article-2.txt` | Vons, Lancet 2011 (essai randomisé, appendicite) | `A BC B BC ABC B AC D D R B BC BCD AC BC` |
+| `td-article-2.txt` | Vons, Lancet 2011 (essai randomisé, appendicite) | `A BC B BC ABC B AC D D R B BCD BCD AC BC` |
 | `td-article-3.txt` | Ekström, BMJ Open 2014 (cas-témoins, fibrose) | `ABCD C AB E A BD CD R ABCD E C AB B ACD BD` |
 | `td-article-4.txt` | Reichlin, JACC 2009 (étude diagnostique, copeptine) | `C E B B BD D AC ABC ABC R E R CD BD AB ABCD ABD AD BCD CD` |
 
@@ -24,3 +24,4 @@ Correction du 05/11 (plainte d'un étudiant) : les propositions avaient été im
 ⚠️ TD 1 et TD 2 : mêmes fichiers issus de Moodle, donc ordre à refaire d'après le corrigé du prof avant tout import (« toutes les propositions précédentes » toujours en E).
 
 Import des TD 1 et 2 (05/11) : corrigé vérifié sur les captures de la correction UNESS envoyées par Lounis (ordre des propositions de ces captures, « toutes les propositions précédentes » en E). TD 1 : questions 2 à 19 confirmées sauf 3 et 15 (coches illisibles) ; une correction : Q17 « preuves expérimentales » est fausse (seule la cohérence avec les études antérieures est retenue). TD 2 : questions 1 à 7 et 14 confirmées, 8 à 13 et 15 établies d'après l'article (pas de capture). PDF reliés (lca/td-article-1.pdf et -2.pdf).
+Suite (05/11, nouvelles captures du TD 2) : questions 8 à 12 et 14 confirmées ; correction de la Q12, « une différence dans les visites de suivi planifiées » est vraie (visite systématique à J8 dans le seul groupe antibiothérapie). Q13 et Q15 : coches illisibles, réponses établies d'après l'article.
