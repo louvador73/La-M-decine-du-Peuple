@@ -1,0 +1,65 @@
+# DP Diarrhée sous antibiotiques
+@ Une patiente de 68 ans, hospitalisée en réanimation et traitée depuis une semaine par antibiotiques pour une pneumonie, présente une diarrhée liquide abondante, fébrile et douloureuse.
+Q* Quelle bactérie devez-vous rechercher en priorité ?
++ Clostridioides difficile | Vrai : 1re cause de diarrhée post-antibiotique à l'hôpital (dysmicrobisme).
+- Escherichia coli producteur de Shiga-toxine | Faux : lié au steak haché, pas à l'antibiothérapie hospitalière.
+- Salmonella non typhique | Faux : contexte de toxi-infection alimentaire, pas de diarrhée post-antibiotique.
+- Campylobacter jejuni | Faux : entérite d'origine alimentaire (volaille), pas post-antibiotique.
+! Diarrhée survenant sous/après antibiotiques à l'hôpital → Clostridioides difficile en priorité.
+Q À propos de Clostridioides difficile, quelles propositions sont exactes ?
++ C'est un bacille à Gram positif | Vrai : attention, bacille et non cocci.
++ C'est une bactérie anaérobie stricte | Vrai.
++ Il est sporulé | Vrai : les spores résistent dans l'environnement et au gel hydro-alcoolique.
++ Sa pathogénicité est liée à des toxines A et B | Vrai : toxine B (cytotoxine) la plus importante.
+- Il est responsable de syndrome hémolytique et urémique | Faux : le SHU relève des STEC et de Shigella.
+! C. difficile : bacille Gram +, anaérobie strict, sporulé, pathogénicité toxinique (A et B) ; pas de SHU.
+Q Comment affirmer le diagnostic d'une infection à C. difficile ?
++ On combine la recherche de la bactérie (GDH ou PCR) et la recherche des toxines dans les selles | Vrai : la présence de la bactérie seule ne suffit pas (portage).
++ La recherche des toxines A/B dans les selles confirme l'infection | Vrai : effet cytopathogène = référence.
+- La simple mise en évidence de la bactérie suffit au diagnostic | Faux : il existe un portage asymptomatique (3 % des adultes, davantage à l'hôpital).
+- La coproculture sur gélose au sang en aérobiose est la technique de choix | Faux : anaérobie strict ; la culture (milieu enrichi) sert surtout au typage.
+! Diagnostic de C. difficile : test bactérie (GDH/PCR) + toxines dans les selles ; la bactérie seule = portage possible.
+Q Quelles mesures prendre pour éviter des cas secondaires et limiter le risque ?
++ Isolement du patient (précautions contact) | Vrai.
++ Lavage des mains à l'eau et au savon | Vrai : les solutions hydro-alcooliques n'éliminent pas les spores.
++ Désinfection des locaux par un sporicide | Vrai.
++ Bon usage des antibiotiques (réduire spectre et durée) | Vrai : prévention du dysmicrobisme.
+- Vaccination du patient | Faux : il n'existe pas de vaccin contre C. difficile.
+! C. difficile : isolement, lavage des mains au savon (spores résistantes au gel), désinfection sporicide, bon usage des antibiotiques ; pas de vaccin.
+# DP Troubles visuels et paralysie flasque
+@ Une mère amène son fils de 12 ans pour une vision double, une difficulté d'élocution, une chute des paupières (ptosis) et une mydriase, sans fièvre. Sa sœur de 16 ans présente des symptômes semblables atténués. Vous évoquez un botulisme alimentaire.
+Q Quels arguments soutiennent le diagnostic de botulisme alimentaire ?
++ Le ptosis et la mydriase | Vrai : atteinte oculaire de la paralysie flasque.
++ La vision floue (troubles de l'accommodation) | Vrai.
++ L'absence de fièvre | Vrai : maladie purement toxinique (pas de multiplication bactérienne dans l'organisme).
++ Des symptômes similaires chez la sœur | Vrai : repas commun contaminé.
+- La présence d'un syndrome fébrile élevé | Faux : le botulisme est apyrétique.
+! Botulisme alimentaire : paralysie flasque descendante (ptosis, mydriase, diplopie), apyrétique, cas groupés (repas commun).
+Q Quelles complications redouter chez cet enfant ?
++ Des paralysies musculaires descendantes | Vrai : extension de la paralysie flasque.
++ Une asphyxie par paralysie respiratoire | Vrai : principale cause de décès.
+- Une bactériémie | Faux : dans le botulisme alimentaire, seule la toxine est en cause, pas de multiplication bactérienne.
+- Des localisations septiques secondaires | Faux : pas de dissémination bactérienne (maladie toxinique).
+! Botulisme : risque de paralysie descendante et d'asphyxie ; pas de bactériémie ni de foyers septiques (toxine seule).
+Q Concernant le mécanisme des neurotoxines et la distinction tétanos / botulisme, quelles propositions sont exactes ?
++ La toxine botulique bloque la libération d'acétylcholine | Vrai : d'où une paralysie flasque.
++ La toxine tétanique bloque les neurotransmetteurs inhibiteurs (glycine, GABA) | Vrai : d'où une paralysie spastique.
++ Le botulisme infantile est lié à l'ingestion de spores (miel avant 1 an) | Vrai : colonisation intestinale et production endogène de toxine.
+- Le tétanos donne une paralysie flasque | Faux : il donne une paralysie spastique (trismus, opisthotonos).
+- Le botulisme alimentaire s'accompagne d'une colonisation intestinale par la bactérie | Faux : c'est l'ingestion de toxine préformée (pas de colonisation) ; la colonisation caractérise le botulisme infantile.
+! Tétanos = paralysie spastique (glycine/GABA) ; botulisme = paralysie flasque (acétylcholine) ; botulisme infantile = spores (miel < 1 an).
+# SQI
+Q Concernant les caractères généraux du genre Clostridium, quelles propositions sont exactes ?
++ Ce sont des bacilles à Gram positif | Vrai.
++ Ce sont des anaérobies stricts | Vrai.
++ Ils sont sporulés | Vrai : la spore est une forme de survie très résistante.
++ Ils ont un réservoir tellurique (sol) | Vrai : anaérobies telluriques exogènes.
+- Leur transmission est principalement interhumaine | Faux : contamination par le sol (plaie) ou par ingestion de toxines, pas interhumaine (sauf exception).
+! Clostridium : bacilles Gram +, anaérobies stricts, sporulés, telluriques ; maladies surtout toxiniques.
+Q Concernant le prélèvement et la culture des bactéries anaérobies, quelles propositions sont exactes ?
++ L'écouvillon simple est à proscrire | Vrai : l'oxygène est toxique pour les anaérobies.
++ On privilégie une ponction à l'aiguille ou un milieu de transport anaérobie | Vrai : acheminement immédiat au laboratoire.
++ La flore de Veillon regroupe des anaérobies commensaux non sporulés | Vrai : Bacteroides, Fusobacterium, Prevotella…
+- Les anaérobies cultivent facilement en atmosphère aérobie | Faux : ils ne cultivent pas en aérobiose (incubation en atmosphère anoxique).
+- Les infections à anaérobies sont le plus souvent monomicrobiennes | Faux : elles sont surtout polymicrobiennes (mixtes aéro-anaérobies).
+! Anaérobies : pas d'écouvillon, transport anaérobie, culture en anoxie ; infections souvent polymicrobiennes ; flore de Veillon = commensaux non sporulés.

@@ -1,0 +1,45 @@
+# DP Suspicion de tuberculose
+@ Un homme de 24 ans, migrant récent d'Europe de l'Est, consulte pour une fièvre persistant depuis 3 semaines malgré une amoxicilline puis une azithromycine, avec amaigrissement et toux. La radiographie montre une caverne du sommet droit.
+Q Quels éléments sont en faveur d'une tuberculose pulmonaire ?
++ La fièvre prolongée résistant aux antibiotiques usuels | Vrai : la tuberculose ne répond pas aux bêta-lactamines ni aux macrolides.
++ L'amaigrissement et l'altération de l'état général | Vrai : signes généraux d'une infection chronique.
++ La caverne du sommet | Vrai : M. tuberculosis est aérobie strict et forme des cavernes dans les zones les mieux ventilées (sommets).
++ L'origine d'un pays de forte endémie | Vrai : facteur de risque majeur.
+- L'évolution suraiguë en 48 heures | Faux : la tuberculose évolue sur un mode chronique (division lente, une toutes les 20 h).
+! Tuberculose : fièvre chronique résistante aux antibiotiques usuels, amaigrissement, caverne des sommets, terrain à risque.
+Q Comment confirmer le diagnostic bactériologique direct ?
++ L'examen direct par coloration de Ziehl-Neelsen (BAAR) | Vrai : bacilles acido-alcoolo-résistants, roses sur fond bleu ; renseigne sur la contagiosité.
++ La culture sur milieu solide de Löwenstein-Jensen et en milieu liquide | Vrai : les deux milieux sont utilisés ; croissance lente (semaines).
++ Une PCR GeneXpert MTB/RIF | Vrai : détecte le complexe tuberculosis et la résistance à la rifampicine en moins de 2 heures.
+- La coloration de Gram | Faux : les mycobactéries ne sont pas colorables par le Gram (paroi riche en acides mycoliques).
+- Un seul prélèvement respiratoire suffit | Faux : on réalise 3 prélèvements, 3 jours de suite.
+! Direct : Ziehl-Neelsen (BAAR) ; culture solide + liquide (lente) ; GeneXpert MTB/RIF (rifampicine) ; jamais de Gram.
+Q Une interne a été exposée sans masque à ce patient. Comment rechercher chez elle une infection tuberculeuse récente (latente) ?
++ Une IDR à la tuberculine | Vrai : hypersensibilité retardée, lue à 72 h.
++ Un test IGRA (QuantiFERON) | Vrai : dosage de l'interféron gamma, non influencé par le BCG, à faire 8 à 12 semaines après le contact.
+- Une PCR sur ses expectorations | Faux : inutile chez un sujet contact asymptomatique, non malade.
+- Une radiographie prouvant à elle seule l'infection récente | Faux : la radiographie ne diagnostique pas une infection latente chez un contact asymptomatique.
+- Une sérologie de la tuberculose | Faux : il n'existe pas de sérologie fiable de la tuberculose.
+! IDR et IGRA explorent la tuberculose latente / l'enquête contact ; l'IGRA n'est pas faussé par le BCG. Ils prouvent une réponse immunitaire, pas une tuberculose maladie.
+Q Le patient a une tuberculose pulmonaire maladie. Quelles propositions concernant le traitement et la prévention sont exactes ?
++ Le schéma est une quadrithérapie 2 mois puis une bithérapie 4 mois | Vrai : isoniazide + rifampicine + pyrazinamide + éthambutol, puis isoniazide + rifampicine.
++ On associe plusieurs antibiotiques pour éviter la sélection de mutants résistants | Vrai : au moins deux antibiotiques actifs.
++ La tuberculose est une maladie à déclaration obligatoire | Vrai : avec enquête autour du cas.
++ Un isolement respiratoire est mis en place | Vrai : jusqu'à négativation des examens directs (2 à 4 semaines de traitement).
+- La multirésistance (MDR) désigne une résistance à l'éthambutol seul | Faux : la MDR est une résistance simultanée à l'isoniazide ET à la rifampicine.
+! Tuberculose : quadrithérapie 2 mois puis bithérapie 4 mois ; déclaration obligatoire ; isolement ; MDR = résistance isoniazide + rifampicine.
+# SQI
+Q Concernant les caractères généraux des mycobactéries, quelles propositions sont exactes ?
++ Elles ont une paroi riche en acides mycoliques | Vrai : d'où l'acido-alcoolo-résistance et la résistance aux antiseptiques.
++ Elles ne sont pas colorées par le Gram | Vrai : on utilise la coloration de Ziehl-Neelsen ou l'auramine.
++ M. tuberculosis a une croissance lente | Vrai : une division toutes les 20 heures, d'où la chronicité.
+- Elles sont sporulées | Faux : les mycobactéries ne sont ni sporulées ni capsulées.
+- Elles poussent en 24 à 48 heures sur gélose au sang | Faux : culture lente (semaines) sur milieux spéciaux (Löwenstein, MGIT).
+! Mycobactéries : acides mycoliques → BAAR, non colorables au Gram, croissance lente, non sporulées.
+Q Quelles espèces appartiennent au complexe Mycobacterium tuberculosis ?
++ Mycobacterium tuberculosis | Vrai : le bacille de Koch, le plus fréquent.
++ Mycobacterium bovis | Vrai : zoonose (lait cru) ; la souche BCG en dérive (M. bovis atténué).
++ Mycobacterium africanum | Vrai : réservoir humain, Afrique.
+- Mycobacterium leprae | Faux : agent de la lèpre, en dehors du complexe tuberculosis.
+- Mycobacterium avium | Faux : mycobactérie non tuberculeuse (atypique).
+! Complexe tuberculosis : M. tuberculosis, M. bovis (et BCG), M. africanum… M. leprae et les MNT en sont exclus.

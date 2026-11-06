@@ -1,0 +1,56 @@
+# DP Adénopathie fébrile chez un chasseur
+@ Un homme de 45 ans, chasseur de lièvres, consulte pour une fièvre et une adénopathie axillaire douloureuse, accompagnée d'une escarre cutanée (ulcération noirâtre) de la main. Vous évoquez une tularémie.
+Q Quels prélèvements réalisez-vous pour confirmer le diagnostic de cette zoonose ?
++ Des hémocultures | Vrai : à réaliser, surtout en contexte fébrile.
++ Une biopsie cutanée de l'escarre | Vrai : site d'inoculation.
++ Une biopsie ou ponction de l'adénopathie | Vrai : pour culture et PCR spécifique.
++ Une sérologie | Vrai : technique de choix de la tularémie (anticorps à 2-3 semaines).
+- Un ECBU (examen des urines) | Faux : les urines ne sont utiles que pour la leptospirose, pas pour la tularémie.
+! Zoonose avec escarre + adénopathie : hémocultures, biopsie de l'escarre et du ganglion, sérologie ; les urines ne servent que pour la leptospirose. Prévenir le laboratoire (Francisella = NSB3).
+Q L'examen direct de la biopsie est négatif. Qu'en déduisez-vous ?
++ Il peut s'agir d'une bactérie intracellulaire | Vrai : difficile à voir et à cultiver.
++ Il peut s'agir d'une bactérie non colorable au Gram | Vrai : leptospirose, tuberculose, Coxiella, Rickettsia…
+- Cela élimine une origine bactérienne | Faux : un direct négatif n'élimine pas une infection bactérienne.
+- Cela signifie que la culture sera forcément négative | Faux : la culture (ou la PCR) peut rester positive.
+! Un examen direct négatif oriente vers une bactérie intracellulaire ou non colorable au Gram ; il n'élimine ni l'infection ni une culture positive.
+Q Sur la biopsie d'adénopathie, on envisage une PCR 16S (panbactérienne). Quelles propositions sont exactes ?
++ Elle permet de détecter toutes les bactéries | Vrai : elle cible le gène de l'ARNr 16S (régions conservées + variables).
++ Elle nécessite une étape de séquençage | Vrai : pour identifier l'espèce.
+- Elle est plus sensible qu'une PCR spécifique | Faux : moins sensible qu'une PCR spécifique.
+- Elle donne un résultat rapide | Faux : plus lente (séquençage), ne convient pas à une infection polymicrobienne.
+! PCR 16S : détecte toutes les bactéries mais nécessite un séquençage, moins sensible qu'une PCR spécifique, pas rapide, limitée aux infections monomicrobiennes.
+Q Quelles mesures prenez-vous chez ce patient ?
++ Déclaration obligatoire | Vrai : la tularémie (comme la brucellose, le charbon) est à déclaration obligatoire.
++ Antibiothérapie | Vrai : cyclines, aminosides ou fluoroquinolones.
++ Exérèse de l'adénopathie si elle est suppurée | Vrai : geste utile sur une adénopathie suppurée.
+- Isolement du patient | Faux : pas de transmission interhumaine, donc pas d'isolement.
+! Zoonoses à agent virulent : déclaration obligatoire, antibiothérapie, exérèse si adénopathie suppurée ; pas d'isolement (pas de transmission interhumaine).
+# SQI
+Q Concernant les caractères généraux des agents de zoonoses, quelles propositions sont exactes ?
++ Ce sont souvent des bactéries intracellulaires | Vrai : d'où un isolement difficile (parfois culture cellulaire).
++ Elles sont souvent résistantes aux bêta-lactamines | Vrai : on utilise cyclines, macrolides, fluoroquinolones, aminosides.
++ Elles présentent un risque de contamination du personnel de laboratoire | Vrai : brucellose, tularémie, charbon manipulés en NSB3.
++ Beaucoup sont des maladies professionnelles et à déclaration obligatoire | Vrai.
+- Le diagnostic repose avant tout sur la coproculture | Faux : surtout sérologie (2-3 semaines), hémocultures pour la brucellose, PCR sur biopsie.
+! Agents de zoonoses : souvent intracellulaires, résistants aux bêta-lactamines, risque de laboratoire, maladies professionnelles / à déclaration obligatoire.
+Q Associez correctement chaque zoonose à son réservoir ou vecteur. Quelles propositions sont exactes ?
++ Brucellose : mouton, chèvre, bovins | Vrai : contage avec le bétail, lait cru.
++ Tularémie : lièvre et tiques | Vrai : maladie des chasseurs.
++ Maladie des griffes du chat : Bartonella henselae | Vrai : réservoir le chat (griffures, puces du chat).
++ Leptospirose : rongeurs (urine de rat, eau) | Vrai : égoutiers, loisirs aquatiques.
+- Psittacose : morsure de chien | Faux : la psittacose est liée aux oiseaux (perroquets, volailles), pas au chien.
+! Associations clés : brucellose = bétail, tularémie = lièvre/tiques, griffes du chat = Bartonella, leptospirose = rongeurs/eau, psittacose = oiseaux.
+Q Concernant la fièvre Q (Coxiella burnetii), quelle proposition est exacte ?
++ Les anticorps anti-phase II prédominent dans la forme aiguë | Vrai : la phase aiguë donne d'abord des anticorps anti-phase II.
++ Les anticorps anti-phase I apparaissent dans la forme chronique (endocardite) | Vrai.
++ C'est une bactérie intracellulaire non colorée par le Gram | Vrai : coloration de Gimenez, forme sporulée résistante.
++ La contamination est surtout aérienne (aérosols d'un environnement contaminé) | Vrai : réservoir ovins, bovins, caprins.
+- Les anticorps anti-phase I signent l'infection aiguë | Faux : c'est l'inverse (phase II = aiguë, phase I = chronique).
+! Fièvre Q : phase II = aiguë, phase I (+ II) = chronique (endocardite) ; contre-intuitif (« I » ne veut pas dire « initial »).
+Q Concernant la brucellose, quelles propositions sont exactes ?
++ Le diagnostic de certitude en phase aiguë repose sur les hémocultures | Vrai : il faut prévenir le laboratoire (manipulation en NSB3).
++ C'est un bacille à Gram négatif intracellulaire facultatif | Vrai : croissance lente.
++ La transmission se fait par contact avec le bétail ou par le lait cru | Vrai : éleveurs, vétérinaires.
+- C'est une maladie fréquente et autochtone en France | Faux : en France c'est une maladie d'importation (cheptel éradiqué).
+- La sérologie est l'examen de première intention de certitude | Faux : elle est un recours, moins fiable (faux négatifs, réactions croisées avec Yersinia O:9).
+! Brucellose : BGN intracellulaire, contage bétail/lait cru, hémocultures (NSB3) ; en France maladie d'importation.

@@ -1,0 +1,36 @@
+# SQI
+Q Un homme jeune consulte pour un écoulement urétral purulent avec brûlures, apparu 4 jours après un rapport non protégé. À propos de Neisseria gonorrhoeae, quelles propositions sont exactes ?
++ C'est un diplocoque à Gram négatif en « grains de café » | Vrai : les seuls cocci Gram négatif pathogènes sont les Neisseria.
++ C'est un pathogène strict, strictement humain | Vrai : son isolement signe l'infection (jamais commensal).
++ Il est fragile dans le milieu extérieur | Vrai : sensible à la dessiccation, au froid, aux antiseptiques → prélèvement acheminé vite.
++ Le traitement de référence est la ceftriaxone en dose unique | Vrai : ceftriaxone IM dose unique.
+- La ciprofloxacine est le traitement de première intention | Faux : à éviter (30 à 40 % de résistance en France).
+! Gonocoque : diplocoque Gram négatif en grains de café, pathogène strict humain, fragile ; ceftriaxone dose unique.
+Q Devant cette urétrite, quels prélèvements et techniques sont adaptés ?
++ Le premier jet d'urine pour la recherche de Chlamydia trachomatis par PCR | Vrai : la PCR sur premier jet est la technique de choix pour C. trachomatis.
++ Un prélèvement urétral pour la culture du gonocoque | Vrai : culture sur gélose chocolat enrichie + antibiogramme.
++ L'examen direct peut montrer des diplocoques Gram négatif intraleucocytaires | Vrai : avec de nombreux polynucléaires altérés.
+- La culture est la technique de choix pour Chlamydia trachomatis | Faux : C. trachomatis est intracellulaire obligatoire → PCR, pas de culture usuelle.
+- Le prélèvement de milieu de jet est recommandé pour les IST | Faux : pour les IST c'est le premier jet (le milieu de jet est pour l'ECBU).
+! IST : premier jet d'urine ; gonocoque en culture (gélose chocolat), Chlamydia en PCR.
+Q Pourquoi associe-t-on systématiquement un traitement anti-Chlamydia au traitement d'une urétrite gonococcique ?
++ Parce qu'une IST peut en cacher une autre (co-infection fréquente) | Vrai : on couvre gonocoque + Chlamydia.
++ On ajoute de l'azithromycine en dose unique (ou de la doxycycline) | Vrai : antibiotique à diffusion intracellulaire actif sur Chlamydia.
++ Il faut aussi traiter le ou les partenaires | Vrai : pour rompre la chaîne de transmission.
+- Chlamydia trachomatis est sensible à la ceftriaxone | Faux : la ceftriaxone ne couvre pas Chlamydia (intracellulaire, sans paroi cible classique).
+- Une seule IST est en cause dans la quasi-totalité des cas | Faux : les co-infections sont fréquentes, d'où le traitement couvrant les deux.
+! Toujours traiter gonocoque + Chlamydia et le(s) partenaire(s) : une IST peut en cacher une autre.
+Q Concernant Chlamydia trachomatis (sérotypes D à K), quelles propositions sont exactes ?
++ C'est une bactérie intracellulaire obligatoire | Vrai : elle se multiplie dans les cellules épithéliales (cycle corps élémentaire / corps réticulé).
++ L'infection est souvent asymptomatique, surtout chez la femme | Vrai : d'où le risque de diagnostic tardif.
++ Elle peut se compliquer de salpingite et de stérilité tubaire chez la femme | Vrai : avec risque de grossesse extra-utérine.
+- La sérologie est l'examen de choix des urétrites et cervicites | Faux : la sérologie n'a pas d'intérêt dans les IST basses (seulement dans les infections hautes).
+- Elle est sensible aux bêta-lactamines | Faux : on traite par azithromycine ou doxycycline (diffusion intracellulaire).
+! C. trachomatis D-K : intracellulaire obligatoire, souvent asymptomatique, complications tubaires ; PCR ; azithromycine/doxycycline.
+Q Concernant la syphilis et Treponema pallidum, quelles propositions sont exactes ?
++ T. pallidum est un spirochète non cultivable in vitro | Vrai : diagnostic direct par microscope à fond noir ou PCR, pas par culture.
++ Le chancre primaire est une ulcération unique, indolore, à base indurée | Vrai : avec adénopathie satellite indolore.
++ Le diagnostic repose principalement sur la sérologie (VDRL et TPHA) | Vrai : tests non tréponémique (VDRL) et tréponémique (TPHA).
++ Le traitement de référence est la pénicilline G retard | Vrai : benzathine benzylpénicilline ; aucune résistance connue.
+- Un VDRL positif avec TPHA négatif affirme une syphilis évolutive | Faux : évoque plutôt un faux positif du VDRL (lupus, grossesse…) ou une syphilis très récente → contrôle.
+! Syphilis : spirochète non cultivable, chancre indolore induré, sérologie VDRL/TPHA, pénicilline G retard.

@@ -1,0 +1,42 @@
+# DP Fièvre chez une femme enceinte
+@ Mme G., 25 ans, enceinte, est suivie pour sa grossesse. On s'intéresse aux infections bactériennes de la femme enceinte et du nouveau-né.
+Q* En début de grossesse, quelle infection bactérienne fait l'objet d'un dépistage obligatoire ?
++ La syphilis | Vrai : seul dépistage bactériologique obligatoire, au 1er examen prénatal (VDRL + TPHA).
+- La listériose | Faux : pas de dépistage, seulement des mesures de prévention alimentaire.
+- La toxoplasmose | Faux : c'est une parasitose (dépistée), pas une infection bactérienne.
+- L'infection à streptocoque B | Faux : dépistée mais plus tard (34-38 SA), pas en début de grossesse.
+! Sur les examens prénataux obligatoires, la seule obligation bactériologique est le dépistage de la syphilis au 1er examen.
+Q Quelles recommandations donnez-vous pour prévenir une listériose pendant la grossesse ?
++ Éviter les fromages au lait cru et les charcuteries type rillettes et pâtés | Vrai : aliments à risque de Listeria.
++ Éviter les poissons fumés et les graines germées | Vrai : également à risque.
++ Nettoyer régulièrement le réfrigérateur | Vrai : Listeria se multiplie à 4 °C (psychrophile).
++ Bien cuire les aliments d'origine animale | Vrai : la cuisson détruit Listeria.
+- Se faire vacciner contre la listériose | Faux : il n'existe pas de vaccin ni d'antibioprophylaxie contre Listeria.
+! Prévention de la listériose : hygiène alimentaire (éviter lait cru, charcuteries, poissons fumés), nettoyage du réfrigérateur ; pas de vaccin.
+Q À propos de Listeria monocytogenes, quelles propositions sont exactes ?
++ C'est un bacille à Gram positif | Vrai : le seul bacille Gram positif des infections néonatales de la liste.
++ Elle se multiplie à 4 °C | Vrai : bactérie psychrophile (réfrigérateur).
++ Elle présente une résistance naturelle aux céphalosporines de 3e génération | Vrai : piège majeur, la C3G probabiliste d'une méningite ne couvre pas Listeria.
++ Le traitement de référence est l'amoxicilline (+ gentamicine) | Vrai : du fait de la résistance aux C3G.
+- C'est un cocci à Gram négatif | Faux : c'est un bacille à Gram positif.
+! Listeria : bacille Gram +, psychrophile, résistance naturelle aux C3G → amoxicilline + gentamicine.
+Q À propos de Streptococcus agalactiae (streptocoque B), quelles propositions sont exactes ?
++ C'est la 1re cause d'infection néonatale précoce en France | Vrai : 30 à 50 % des infections bactériennes néonatales.
++ Le dépistage du portage se fait par écouvillonnage vaginal entre 34 et 38 SA | Vrai.
++ Un portage positif justifie une antibioprophylaxie per-partum par amoxicilline | Vrai : pendant le travail (macrolide si allergie).
+- C'est un bacille à Gram négatif | Faux : c'est un cocci à Gram positif en chaînettes, bêta-hémolytique, groupe B de Lancefield.
+- Le portage vaginal est stable durant toute la grossesse | Faux : il est inconstant (environ 18 % des femmes changent de statut entre le dépistage et l'accouchement).
+! Streptocoque B : 1re cause d'infection néonatale précoce ; dépistage vaginal 34-38 SA ; antibioprophylaxie per-partum par amoxicilline.
+R Classez par fréquence décroissante les étiologies des infections bactériennes néonatales en France.
+= S. agalactiae > E. coli > Listeria; streptocoque B > E. coli K1 > Listeria; S. agalactiae puis E. coli puis L. monocytogenes
+! Ordre à retenir : 1. S. agalactiae (streptocoque B) → 2. E. coli (K1) → 3. L. monocytogenes.
+Q À propos d'Escherichia coli dans les infections néonatales, quelles propositions sont exactes ?
++ C'est la 2e cause d'infection néonatale après le streptocoque B | Vrai.
++ Les souches à antigène capsulaire K1 sont responsables de la majorité des méningites néonatales à E. coli | Vrai : K1 (acide sialique) facilite le passage de la barrière hémato-encéphalique.
++ C'est un bacille à Gram négatif, lactose positif | Vrai : cultive sur milieux usuels ou sélectifs.
++ Chez la femme enceinte, toute bactériurie asymptomatique à E. coli doit être traitée | Vrai : pour prévenir la pyélonéphrite gravidique.
+- C'est un cocci à Gram positif | Faux : c'est un bacille à Gram négatif.
+! E. coli : 2e cause d'infection néonatale ; K1 = méningites néonatales ; bactériurie asymptomatique à traiter pendant la grossesse.
+R Mme G. consulte à 24 SA pour une fièvre à 38,4 °C. Quel est le prélèvement le plus pertinent pour un diagnostic bactériologique ?
+= Hémocultures; hémoculture; les hémocultures
+! Devant une fièvre chez la femme enceinte, les hémocultures sont le prélèvement clé (recherche d'une bactériémie, notamment à Listeria).

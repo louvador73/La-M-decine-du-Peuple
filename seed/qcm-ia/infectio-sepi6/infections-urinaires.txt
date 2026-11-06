@@ -1,0 +1,57 @@
+# DP ECBU chez une femme jeune
+@ Mme M., 30 ans, consulte pour des brûlures mictionnelles et une pollakiurie sans fièvre ni douleur lombaire. Vous suspectez une cystite aiguë simple.
+Q Concernant la stratégie diagnostique de cette cystite aiguë simple, quelle proposition est exacte ?
++ Une bandelette urinaire seule suffit | Vrai : dans la cystite aiguë simple, la BU seule est recommandée (forte valeur prédictive négative).
+- Un ECBU est systématique | Faux : l'ECBU n'est pas indiqué dans la cystite aiguë simple.
+- Des hémocultures sont nécessaires | Faux : pas de fièvre, pas de bactériémie ; hémocultures inutiles.
+- Une échographie rénale s'impose en urgence | Faux : aucun examen d'imagerie dans une cystite simple.
+! Cystite aiguë simple : bandelette urinaire seule. L'ECBU est réservé aux formes à risque de complication, aux pyélonéphrites et aux échecs.
+Q La bandelette revient positive aux leucocytes et aux nitrites. Que traduisent ces résultats ?
++ Les nitrites traduisent la présence d'une entérobactérie à nitrate réductase | Vrai : E. coli, Proteus… réduisent les nitrates en nitrites.
++ La leucocyte estérase traduit une leucocyturie | Vrai : marqueur de la réaction inflammatoire.
+- Des nitrites négatifs éliminent toujours une infection urinaire | Faux : certaines bactéries n'ont pas de nitrate réductase (entérocoques, P. aeruginosa, S. saprophyticus).
+- La bandelette identifie l'espèce bactérienne | Faux : elle oriente seulement ; l'identification nécessite la culture.
+! Nitrites = entérobactéries à nitrate réductase ; des nitrites négatifs n'éliminent pas une IU (entérocoque, P. aeruginosa, S. saprophyticus).
+Q Finalement un ECBU est prélevé. Quelles sont les bonnes conditions de prélèvement et de transport ?
++ Recueil des urines de milieu de jet après toilette | Vrai : on élimine le premier jet qui lave la flore de l'urètre antérieur.
++ Acheminement au laboratoire en moins de 2 heures à température ambiante | Vrai : au-delà, les bactéries se multiplient (sauf tube borate, conservation 48 h).
+- Prélèvement dans le sac collecteur chez un patient sondé | Faux : on ne prélève jamais dans le sac (bactéries multipliées) ; on pique sur la sonde après clampage.
+- Conservation plusieurs heures à température ambiante sans additif | Faux : au-delà de 2 heures la numération est faussée.
+- Premier jet d'urine pour une suspicion de cystite | Faux : le premier jet est réservé aux IST ; pour l'IU on recueille le milieu de jet.
+! ECBU : milieu de jet après toilette, acheminement < 2 h (ou tube borate) ; jamais dans le sac collecteur.
+Q Quels sont les seuils d'interprétation d'un ECBU ?
++ Leucocyturie significative à partir de 10^4/mL | Vrai : seuil de leucocyturie significative.
++ Bactériurie significative à partir de 10^3/mL pour E. coli | Vrai : E. coli et S. saprophyticus (groupe 1) sont significatifs dès 10^3/mL.
++ Au-delà de 3 espèces bactériennes, on évoque une contamination | Vrai : une infection urinaire est monomicrobienne.
+- La leucocyturie est contributive chez un patient sondé | Faux : sans intérêt chez le patient sondé.
+- Le seuil de bactériurie est identique quel que soit le germe et le sexe | Faux : il varie (groupe 1 à 10^3, groupe 2 à 10^3 chez l'homme / 10^4 chez la femme).
+! Seuils : leucocyturie ≥ 10^4/mL ; bactériurie ≥ 10^3 pour E. coli et S. saprophyticus ; IU monomicrobienne.
+Q Que peut rendre le laboratoire à J0, quelques heures après la réception de l'ECBU ?
++ La leucocyturie (cytologie) | Vrai : rendue dès J0.
++ L'examen direct après coloration de Gram | Vrai : disponible à J0.
+- La numération définitive de la bactériurie | Faux : elle demande 24 h d'incubation (J1).
+- L'identification de l'espèce | Faux : identification présomptive à J1, définitive à J2.
+- L'antibiogramme | Faux : rendu à J2.
+! J0 : cytologie + Gram ; J1 : numération + identification présomptive ; J2 : identification définitive + antibiogramme.
+# SQI
+Q Un homme de 24 ans polytraumatisé, porteur d'une sonde urinaire en réanimation, fait une infection urinaire. L'ECBU retrouve de nombreux bacilles à Gram négatif, oxydase positifs. Concernant Pseudomonas aeruginosa, quelles propositions sont exactes ?
++ C'est un bacille à Gram négatif oxydase positif | Vrai : contrairement aux entérobactéries (oxydase négative).
++ C'est une bactérie de l'environnement, aérobie stricte | Vrai : ce n'est ni une entérobactérie ni un commensal digestif.
++ Il est naturellement très résistant aux antibiotiques | Vrai : pathogène nosocomial redouté.
++ Il ne réduit pas les nitrates (nitrites négatifs à la bandelette) | Vrai : d'où une BU pouvant être faussement rassurante sur les nitrites.
+- C'est une entérobactérie lactose positive | Faux : P. aeruginosa n'est pas une entérobactérie.
+! P. aeruginosa : BGN environnemental, oxydase +, aérobie strict, très résistant, nosocomial ; nitrites négatifs.
+Q Une souche est qualifiée de BMR (bactérie multirésistante). Quelles associations sont exactes ?
++ SARM : résistance à toutes les bêta-lactamines (PLP2a) | Vrai : Staphylococcus aureus résistant à la méticilline.
++ Entérobactérie BLSE : résistance aux pénicillines et céphalosporines dont les C3G | Vrai : bêta-lactamase à spectre étendu, souvent plasmidique.
++ ERV : entérocoque résistant aux glycopeptides (vancomycine) | Vrai.
+- Une BMR ne nécessite aucune mesure particulière | Faux : précautions contact et isolement pour éviter la transmission.
+- Une BLSE est toujours sensible aux céphalosporines de 3e génération | Faux : la BLSE hydrolyse précisément les C3G.
+! BMR : SARM (PLP2a), entérobactérie BLSE (C3G), ERV (glycopeptides) ; précautions contact + isolement.
+Q Concernant la physiopathologie et l'épidémiologie des infections urinaires, quelles propositions sont exactes ?
++ La voie ascendante est la plus fréquente | Vrai : les bactéries d'origine digestive remontent l'urètre.
++ E. coli est la première cause d'infection urinaire communautaire | Vrai : 65 à 75 % des cas.
++ Toute cystite masculine est traitée comme une prostatite | Vrai : un homme n'a jamais d'infection urinaire « simple ».
+- La voie descendante (hématogène) est la plus fréquente | Faux : exceptionnelle (M. tuberculosis, Salmonella Typhi).
+- Les infections urinaires prédominent chez l'homme jeune | Faux : prédominance féminine (urètre plus court).
+! IU : voie ascendante +++, E. coli en tête, prédominance féminine ; cystite de l'homme = prostatite.

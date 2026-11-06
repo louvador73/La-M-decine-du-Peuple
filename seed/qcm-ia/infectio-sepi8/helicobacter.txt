@@ -1,0 +1,28 @@
+# SQI
+Q À propos d'Helicobacter pylori, quelles propositions sont exactes ?
++ C'est un bacille à Gram négatif incurvé | Vrai : en virgule / aile de mouette, mobile (flagelles polaires).
++ Il est microaérophile | Vrai : croissance lente sur milieu enrichi.
++ Il possède une uréase puissante | Vrai : urée → ammoniac → alcalinisation locale, survie à pH gastrique.
++ Il colonise principalement la muqueuse gastrique de l'homme | Vrai : réservoir humain.
+- C'est une bactérie anaérobie stricte sporulée | Faux : il est microaérophile et non sporulé.
+! H. pylori : BGN incurvé, microaérophile, uréase +, colonise l'estomac ; ni anaérobie strict ni sporulé.
+Q Quelles pathologies sont liées à Helicobacter pylori ?
++ L'ulcère gastro-duodénal idiopathique | Vrai : plus de 90 % des ulcères ; l'éradication guérit et prévient les rechutes.
++ L'adénocarcinome gastrique | Vrai : H. pylori est classé carcinogène de classe I (OMS).
++ Le lymphome du MALT | Vrai : à un stade précoce, l'éradication peut le guérir.
++ La gastrite chronique | Vrai : lit de l'atrophie et de l'adénocarcinome.
+- Le syndrome hémolytique et urémique | Faux : le SHU relève des STEC et de Shigella, pas d'H. pylori.
+! H. pylori : ulcère, gastrite chronique, adénocarcinome gastrique, lymphome du MALT ; carcinogène de classe I.
+Q Concernant le diagnostic d'une infection à Helicobacter pylori, quelles propositions sont exactes ?
++ L'histologie et le test rapide à l'uréase (CLO) se font sur biopsie | Vrai : tests invasifs lors de l'endoscopie.
++ Le test respiratoire à l'urée marquée est non invasif et sert au contrôle de l'éradication | Vrai : à distance du traitement (au moins 1 mois).
++ La culture sur biopsie permet l'antibiogramme | Vrai : utile en cas d'échec ; croissance lente, microaérophilie.
++ La PCR peut détecter la résistance aux macrolides | Vrai : mutation de l'ARNr 23S.
+- La sérologie permet de contrôler l'éradication | Faux : les anticorps persistent des années, elle ne date pas l'infection et ne contrôle pas l'éradication.
+! Contrôle d'éradication = test respiratoire (ou antigène fécal), jamais la sérologie (anticorps persistants).
+Q Concernant le traitement et les résistances d'Helicobacter pylori, quelles propositions sont exactes ?
++ Le traitement associe des antibiotiques à un inhibiteur de la pompe à protons | Vrai : amoxicilline, clarithromycine, métronidazole selon les schémas + IPP.
++ La résistance à la clarithromycine est fréquente (environ 20 à 30 %) | Vrai : par mutation de l'ARNr 23S.
++ En cas d'échec, on réalise une biopsie avec antibiogramme | Vrai : pour adapter le traitement.
+- H. pylori est naturellement sensible à toutes les bêta-lactamines et sans résistance acquise | Faux : les résistances acquises (clarithromycine) sont fréquentes et compromettent le traitement.
+! Traitement d'H. pylori : antibiotiques + IPP ; résistance à la clarithromycine 20-30 % (ARNr 23S) → antibiogramme si échec.

@@ -1,0 +1,73 @@
+# DP Pneumonie aiguë communautaire
+@ Mme D., 28 ans, fumeuse, sans antécédent, consulte pour une fièvre à 39,5 °C d'apparition brutale, une toux productive et une douleur thoracique gauche. Vous notez des crépitants et une matité de la base gauche, une hyperleucocytose à polynucléaires et une CRP à 140 mg/L. Pression artérielle 125/75 mmHg, fréquence cardiaque 95/min, fréquence respiratoire 20/min.
+Q Quels sont les arguments en faveur d'une pneumonie aiguë communautaire plutôt que d'une bronchite aiguë ?
++ La fièvre élevée d'apparition brutale | Vrai : la pneumonie associe un début brutal et une fièvre élevée.
++ Les crépitants et la matité en foyer | Vrai : ils traduisent une atteinte du parenchyme (condensation alvéolaire).
++ La CRP très élevée et l'hyperleucocytose à polynucléaires | Vrai : évocatrices d'une infection bactérienne du parenchyme.
+- La radiographie de thorax est toujours normale | Faux : la pneumonie donne une image radiologique, contrairement à la bronchite.
+- Une bronchite justifierait d'emblée une antibiothérapie | Faux : la bronchite aiguë est le plus souvent virale et ne nécessite pas d'antibiotique.
+! Pneumonie = atteinte du parenchyme (foyer clinique + image radiologique) ; la bronchite est le plus souvent virale, radiographie normale, sans antibiotique.
+Q Cette pneumonie n'a aucun signe de gravité. Quels examens microbiologiques réalisez-vous en première intention ?
+- Des hémocultures systématiques | Faux : les hémocultures ne sont pas systématiques dans une PAC sans signe de gravité.
+- Un ECBC (examen cytobactériologique des crachats) | Faux : aucun examen microbiologique n'est recommandé dans une PAC sans gravité.
+- Une antigénurie Legionella | Faux : réservée aux formes graves ou hospitalisées, pas à une PAC ambulatoire sans gravité.
+- Une PCR multiplexe respiratoire | Faux : coûteuse, non indiquée dans une PAC simple.
++ Aucun examen microbiologique : traitement probabiliste | Vrai : en l'absence de signe de gravité, on traite en probabiliste sans prélèvement (REMIC, SPILF).
+! Piège classique : PAC sans signe de gravité = aucun examen microbiologique, traitement probabiliste.
+Q L'image est une opacité homogène systématisée de la base gauche (pneumonie franche lobaire aiguë). Quelle(s) bactérie(s) évoquez-vous en priorité ?
++ Streptococcus pneumoniae | Vrai : le pneumocoque est la 1re cause de PFLA.
++ Haemophilus influenzae | Vrai : cause possible, surtout sur terrain bronchopathe.
+- Mycoplasma pneumoniae | Faux : il donne une pneumonie interstitielle, pas une PFLA.
+- Legionella pneumophila par transmission interhumaine | Faux : Legionella ne se transmet pas entre humains (aérosols d'eau).
+- Chlamydia psittaci chez un sujet sans contact aviaire | Faux : la psittacose suppose un contact avec des oiseaux.
+! PFLA (opacité homogène systématisée) → pneumocoque en premier, puis H. influenzae ; les pneumonies interstitielles évoquent les intracellulaires.
+Q* La culture est positive. Quel test différencie au laboratoire S. pneumoniae des autres streptocoques alpha-hémolytiques ?
++ Le disque d'optochine (pneumocoque sensible) | Vrai : le pneumocoque est sensible à l'optochine, les autres streptocoques alpha-hémolytiques (S. mitis…) sont résistants.
+- La catalase | Faux : tous les streptocoques sont catalase négative, elle ne distingue pas les espèces.
+- La coagulase | Faux : test du staphylocoque, pas des streptocoques.
+- La recherche de nitrates | Faux : sans rapport avec l'identification du pneumocoque.
+- La sensibilité à la bacitracine | Faux : oriente vers le streptocoque A, pas le pneumocoque.
+! La spectrométrie de masse confond S. pneumoniae et S. mitis/oralis : c'est l'optochine (pneumocoque sensible) qui les sépare.
+Q Le pneumocoque isolé est un PSDP (pneumocoque de sensibilité diminuée à la pénicilline). Quelles propositions sont exactes ?
++ La résistance est due à une modification des PLP (protéines de liaison aux pénicillines) | Vrai : par acquisition d'ADN exogène, pas par bêta-lactamase.
++ On traite malgré tout par une bêta-lactamine, éventuellement à dose augmentée | Vrai : amoxicilline dans la PAC, C3G dans la méningite.
++ Le dépistage au laboratoire se fait avec le disque d'oxacilline | Vrai : antibiotique jamais prescrit contre le pneumocoque, utilisé seulement comme marqueur.
+- La résistance est liée à une bêta-lactamase | Faux : c'est une modification des PLP, pas une enzyme.
+- Il faut recourir d'emblée à un carbapénème | Faux : la bêta-lactamine usuelle à dose adaptée reste le traitement.
+! PSDP = modification des PLP (pas de bêta-lactamase) ; on garde une bêta-lactamine à dose adaptée.
+# SQI
+Q À propos de Streptococcus pyogenes (streptocoque du groupe A), quelles propositions sont exactes ?
++ C'est un cocci à Gram positif en chaînettes | Vrai : morphologie caractéristique des streptocoques.
++ Il est catalase négative | Vrai : contrairement aux staphylocoques (catalase positive).
++ Il est bêta-hémolytique sur gélose au sang | Vrai : hémolyse totale (halo clair).
+- Il est coagulase positive | Faux : la coagulase est un caractère de Staphylococcus aureus.
+- Il est sensible à l'optochine | Faux : l'optochine caractérise le pneumocoque.
+! S. pyogenes : CG+ en chaînettes, catalase négative, bêta-hémolytique ; toujours sensible aux pénicillines.
+Q Un enfant de 6 ans a une angine érythémato-pultacée fébrile. Le test de diagnostic rapide (TDR) est positif. Quelles propositions sont exactes ?
++ Le TDR est un test immunochromatographique | Vrai : il met en évidence le polyoside C de paroi du streptocoque A.
++ Un TDR positif justifie une antibiothérapie par amoxicilline | Vrai : amoxicilline (pénicilline A) en première intention, macrolide si allergie.
++ L'amoxicilline prévient les complications post-streptococciques | Vrai : RAA, glomérulonéphrite.
+- Un TDR négatif impose une antibiothérapie systématique | Faux : TDR négatif → pas d'antibiotique (sauf facteur de risque de RAA → culture).
+- Le TDR sert à dépister les porteurs sains de streptocoque A | Faux : il ne sert pas au dépistage du portage.
+! TDR positif → amoxicilline ; TDR négatif → pas d'antibiotique (sauf risque de RAA). S. pyogenes est toujours sensible aux pénicillines.
+Q Une femme de 27 ans tousse depuis 15 jours par quintes, sans fièvre, avec reprise inspiratoire bruyante ; son nourrisson a des quintes depuis 2 jours. Concernant Bordetella pertussis et la coqueluche, quelles propositions sont exactes ?
++ Le diagnostic biologique repose sur la PCR | Vrai : PCR sur aspiration nasopharyngée ; la culture (Bordet-Gengou) est abandonnée.
++ Il faut évoquer la coqueluche devant une toux de plus de 7 jours, sans fièvre, en quintes | Vrai : toux nocturne, insomniante, avec contage.
++ Le traitement repose sur un macrolide (azithromycine) | Vrai : il réduit la contagiosité mais est inefficace sur les quintes déjà installées.
+- La coqueluche s'accompagne d'une fièvre élevée | Faux : la maladie est apyrétique (effet purement toxinique).
+- Il existe une transmission materno-fœtale de B. pertussis | Faux : pas de transmission materno-fœtale ; la vaccination de la femme enceinte protège le nourrisson (anticorps transmis).
+! Coqueluche : toux prolongée en quintes, apyrétique ; diagnostic par PCR ; azithromycine ; vaccination de la femme enceinte et cocooning.
+Q Concernant Legionella pneumophila et l'antigénurie Legionella, quelles propositions sont exactes ?
++ L'antigénurie ne détecte que L. pneumophila sérogroupe 1 | Vrai : soit environ 90 % des cas.
++ La culture se fait sur milieu spécifique BCYE au charbon | Vrai : ni gélose au sang ni gélose chocolat ne permettent la pousse.
++ Il n'y a pas de transmission interhumaine | Vrai : contamination par inhalation d'aérosols d'eau contaminée.
++ C'est une maladie à déclaration obligatoire | Vrai : avec enquête environnementale par l'ARS.
+- Le traitement de référence est une bêta-lactamine | Faux : Legionella est intracellulaire → macrolide ou fluoroquinolone.
+! Legionella : antigénurie sérogroupe 1 seulement, culture sur BCYE, pas de transmission interhumaine, traitement par antibiotique intracellulaire, déclaration obligatoire.
+Q Concernant Mycoplasma pneumoniae, quelles propositions sont exactes ?
++ Il est dépourvu de paroi | Vrai : d'où l'absence de coloration par le Gram.
++ Il est naturellement résistant aux bêta-lactamines | Vrai : pas de paroi = pas de cible pour les bêta-lactamines.
++ Il donne des pneumopathies atypiques du sujet jeune | Vrai : 2e cause de PAC après le pneumocoque.
++ Le diagnostic repose sur la PCR | Vrai : la culture est trop longue.
+- On le traite par amoxicilline | Faux : traitement par macrolides (ou cyclines, fluoroquinolones).
+! Mycoplasma : pas de paroi → non colorable au Gram, résistant aux bêta-lactamines ; PCR ; macrolides.

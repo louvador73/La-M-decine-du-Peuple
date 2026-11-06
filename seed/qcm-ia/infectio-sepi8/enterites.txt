@@ -1,0 +1,58 @@
+# DP Diarrhée fébrile après un repas
+@ Un homme de 72 ans consulte pour une diarrhée fébrile évoluant depuis 3 jours, apparue 24 heures après la consommation d'œufs mimosa. Fièvre à 38,8 °C, douleurs abdominales diffuses, déshydratation, hyperleucocytose à polynucléaires neutrophiles.
+Q Quels arguments orientent vers une entérite d'origine bactérienne à mécanisme invasif ?
++ La diarrhée fébrile | Vrai : la fièvre est le meilleur témoin d'un mécanisme invasif.
++ Les douleurs abdominales et l'hyperleucocytose à neutrophiles | Vrai : traduisent l'inflammation de la muqueuse.
++ La consommation d'œufs, aliment classiquement associé aux salmonelles non typhiques | Vrai : œufs, volaille.
+- L'incubation très courte de 2 à 6 heures avec vomissements isolés | Faux : cela évoquerait une intoxication toxinique pure (S. aureus), sans fièvre.
+- L'absence totale de fièvre | Faux : au contraire, la fièvre oriente vers un mécanisme invasif.
+! La fièvre signe un mécanisme invasif (Salmonella, Shigella, Campylobacter) ; la toxine seule (S. aureus, B. cereus) donne des vomissements précoces sans fièvre.
+Q Quelles sont les caractéristiques des salmonelles non typhiques ?
++ Ce sont des bacilles à Gram négatif (entérobactéries) | Vrai.
++ Leur réservoir est animal | Vrai : œufs, volaille, viande ; d'où les TIAC.
++ Elles sont la 1re cause de toxi-infection alimentaire en France | Vrai.
+- Ce sont des bacilles à Gram positif | Faux : ce sont des BGN.
+- Il existe un vaccin recommandé contre les salmonelles non typhiques | Faux : seul l'anti-Vi existe, dirigé contre S. Typhi (typhoïde).
+! Salmonelles non typhiques : BGN, réservoir animal (œufs, volaille), 1re cause de TIA en France ; pas de vaccin (l'anti-Vi est contre la typhoïde).
+Q Quels examens réalisez-vous pour confirmer le diagnostic ?
++ Une coproculture | Vrai : examen essentiel, mais peu sensible (environ 30 %) → à répéter.
++ Des hémocultures en raison de la fièvre | Vrai : indiquées chez le patient fébrile, surtout sur terrain fragile.
++ La culture de l'aliment incriminé en contexte de TIAC | Vrai : pour confirmer et typer.
+- Une sérologie, examen de référence d'une diarrhée | Faux : la sérologie n'a aucun intérêt pour une diarrhée (réactions croisées).
+- Aucun examen n'est utile, le traitement est toujours probabiliste | Faux : la coproculture oriente et donne l'antibiogramme.
+! Diarrhée bactérienne : coproculture (peu sensible, à répéter), hémocultures si fièvre ; la sérologie est inutile.
+Q* Quel est le milieu sélectif utilisé pour isoler les salmonelles et les shigelles ?
++ Le milieu de Hektoen | Vrai : colonies à centre noir pour Salmonella/Shigella.
+- Le milieu BCYE au charbon | Faux : c'est le milieu de Legionella.
+- Le milieu de Löwenstein-Jensen | Faux : c'est un milieu des mycobactéries.
+- La gélose chocolat | Faux : utilisée pour les bactéries exigeantes (Haemophilus, gonocoque).
+! Milieux sélectifs des entérites : Hektoen (Salmonella, Shigella), Skirrow (Campylobacter), CIN (Yersinia), TCBS (Vibrio).
+# SQI
+Q À propos de Campylobacter jejuni, quelles propositions sont exactes ?
++ C'est un bacille à Gram négatif incurvé | Vrai : aspect en « aile de mouette ».
++ Il est microaérophile | Vrai : culture sur milieu de Skirrow en microaérophilie.
++ C'est la 2e cause d'entérite bactérienne | Vrai : réservoir animal (volaille).
++ Il peut se compliquer de syndrome de Guillain-Barré et d'arthrites réactionnelles | Vrai.
+- Son réservoir est strictement humain | Faux : réservoir animal (volaille surtout).
+! Campylobacter : BGN incurvé microaérophile, 2e cause d'entérite, réservoir animal, complications Guillain-Barré et arthrites réactionnelles.
+Q Concernant les mécanismes des entérites bactériennes, quelles propositions sont exactes ?
++ Une intoxication toxinique pure (S. aureus, B. cereus) donne une incubation courte avec vomissements, sans fièvre | Vrai : toxine préformée dans l'aliment.
++ Un mécanisme invasif (Salmonella, Shigella, Campylobacter) donne un syndrome dysentérique fébrile | Vrai : glaires, sang, fièvre.
++ La diarrhée post-antibiotique relève surtout de Clostridioides difficile | Vrai : dysmicrobisme.
+- Le syndrome cholériforme s'accompagne d'une forte fièvre | Faux : diarrhée aqueuse sans fièvre (toxine cholérique).
+- La fièvre est présente dans les intoxications toxiniques pures | Faux : pas de fièvre (la toxine ne multiplie pas la bactérie dans l'organisme).
+! Toxinique pur = vomissements précoces sans fièvre ; cholériforme = diarrhée aqueuse sans fièvre ; invasif = dysenterie fébrile ; post-antibiotique = C. difficile.
+Q Le syndrome hémolytique et urémique (SHU) peut compliquer une entérite bactérienne. Quelles propositions sont exactes ?
++ Il est dû aux E. coli producteurs de Shiga-toxine (STEC/EHEC) | Vrai : vérotoxine, viande de bœuf mal cuite (steak haché).
++ Il peut aussi compliquer une shigellose | Vrai : Shiga-toxine de Shigella.
++ Les antibiotiques peuvent aggraver le SHU | Vrai : à éviter dans ces situations.
+- Il est dû à Clostridioides difficile | Faux : C. difficile ne donne pas de SHU.
+- Yersinia enterocolitica est la cause principale du SHU | Faux : Yersinia (psychrophile) donne des arthrites réactionnelles, pas le SHU.
+! SHU : STEC (steak haché) et Shigella (Shiga-toxine) ; les antibiotiques l'aggravent ; ni C. difficile ni Yersinia.
+Q À propos de Yersinia enterocolitica, quelles propositions sont exactes ?
++ C'est un bacille à Gram négatif (entérobactérie) | Vrai.
++ Il est psychrophile et se multiplie à 4 °C | Vrai : il échappe à la chaîne du froid.
++ Il peut donner des arthrites réactionnelles et un érythème noueux | Vrai.
+- Son réservoir principal est l'eau de mer | Faux : réservoir porc, laitages, soja.
+- C'est une cause très fréquente de diarrhée en France | Faux : cause relativement rare.
+! Yersinia enterocolitica : BGN psychrophile (4 °C), réservoir porc ; arthrites réactionnelles, érythème noueux ; cause rare.
