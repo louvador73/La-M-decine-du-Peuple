@@ -95,7 +95,7 @@ export function AncragePage() {
         <Chips value={tab} onChange={setTab} options={[["ancrage", `En ancrage (${inAncrage.length})`], ["ancre", `Ancrés (${anchored.length})`]]} />
         {list.length === 0 ? (
           <Empty>{tab === "ancrage"
-            ? "Aucun QCM en ancrage. Les QCM ratés en mode libre ou en colle arriveront ici."
+            ? "Aucun QCM en ancrage. Les QCM ratés (corrigés un par un ou en mode examen) arriveront ici."
             : "Aucun QCM ancré pour l'instant."}</Empty>
         ) : (
           <ul className="qlist">

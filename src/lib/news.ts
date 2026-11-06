@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-06", icon: "⏱️", title: "La colle devient le mode examen", to: "/libre",
+    text: "Avant chaque session de QCM, choisis la correction (directe ou à la fin), le nombre de QCM et le chrono." },
   { date: "2026-11-06", icon: "🔥", title: "Ta série de jours", to: "/boutique?onglet=gels",
     text: "Réponds à 1 QCM par jour pour faire grimper ta série. Un jour de repos ? Un gel de série (boutique) la protège." },
   { date: "2026-11-06", icon: "🩻", title: "Quiz de radio : plus de légendes", ue: "Cardiologie", to: "/outils/radio",

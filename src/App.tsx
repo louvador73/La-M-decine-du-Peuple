@@ -82,8 +82,8 @@ export function App() {
               <Route path="rangs" element={<RanksPage />} />
               <Route path="boutique" element={<ShopPage />} />
               <Route path="classement" element={<LeaderboardPage />} />
-              <Route path="libre" element={<StudyPage key="libre" mode="libre" />} />
-              <Route path="colle" element={<StudyPage key="colle" mode="colle" />} />
+              <Route path="libre" element={<StudyPage />} />
+              <Route path="colle" element={<Navigate to="/libre?examen=1" replace />} />
               <Route path="ancrage" element={<AncragePage />} />
               <Route path="outils" element={<ToolsPage />} />
               <Route path="outils/ecg" element={<EcgAtlasPage />} />

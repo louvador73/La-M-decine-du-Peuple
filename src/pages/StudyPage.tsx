@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { TrainingHeader } from "../components/TrainingHeader";
 import { Chips, ErrorBox, Spinner } from "../components/ui";
 import { FOLDER_ICON, TagFolders } from "../components/TagFolders";
@@ -20,27 +21,24 @@ interface Config {
   order: Order;
   count: number; // 0 = tous
   timed: boolean;
+  exam: boolean; // mode examen : correction à la fin (ex-« colle »)
 }
 
-const DEFAULTS: Record<"libre" | "colle", Config> = {
-  libre: { ueId: "all", sourceId: "all", tagIds: [], type: "all", seen: "all", order: "random", count: 0, timed: false },
-  colle: { ueId: "all", sourceId: "all", tagIds: [], type: "all", seen: "all", order: "random", count: 20, timed: true },
-};
+const DEFAULTS: Config = { ueId: "all", sourceId: "all", tagIds: [], type: "all", seen: "all", order: "random", count: 20, timed: false, exam: false };
 
 // Rangement : d'abord l'UE, puis l'origine des QCM (IA ou annales), puis les autres tags.
 const SOURCE_LABEL: Record<string, string> = { Claude: "Générés par IA (Claude)", "Faculté": "Annales des profs" };
 const SOURCE_ORDER = ["Claude", "Faculté"];
 const rank = (name: string) => (SOURCE_ORDER.includes(name) ? SOURCE_ORDER.indexOf(name) : SOURCE_ORDER.length);
 
-const INTRO = {
-  libre: "Fais défiler les QCM à ton rythme, avec la correction après chaque question. Les QCM ratés partent en ancrage.",
-  colle: "Une série de QCM sans correction avant la fin, comme en conditions réelles. Les QCM ratés partent en ancrage.",
-};
-
-export function StudyPage({ mode }: { mode: "libre" | "colle" }) {
+// Une seule page pour les QCM isolés : avant chaque session, on choisit la correction (après chaque question
+// ou en mode examen, à la fin), le nombre de QCM et le chronomètre. /libre?examen=1 arrive en mode examen chronométré.
+export function StudyPage() {
   const { lib, error: e1 } = useLibrary();
   const { progress, error: e2, reload } = useProgress();
-  const [cfg, setCfg] = useState<Config>(DEFAULTS[mode]);
+  const [params] = useSearchParams();
+  const [cfg, setCfg] = useState<Config>(() => (params.get("examen") ? { ...DEFAULTS, exam: true, timed: true } : DEFAULTS));
+  const mode = cfg.exam ? "colle" : "libre";
   const [running, setRunning] = useState<Question[] | null>(null);
 
   // Les questions des dossiers progressifs se font en bloc, dans l'onglet Dossiers.
@@ -101,7 +99,7 @@ export function StudyPage({ mode }: { mode: "libre" | "colle" }) {
   return (
     <>
       <TrainingHeader />
-      <p className="muted">{INTRO[mode]}</p>
+      <p className="muted">Choisis tes QCM, puis la façon de les faire : corrigés un par un, ou en mode examen comme le jour J. Les QCM ratés partent en ancrage.</p>
 
       <section className="card">
         <h3><span className="step">1</span> UE</h3>
@@ -132,15 +130,18 @@ export function StudyPage({ mode }: { mode: "libre" | "colle" }) {
         <Chips value={cfg.order} onChange={(order) => set({ order })} options={[
           ["random", "Aléatoire (jamais faits d'abord)"], ["source", "Ordre des annales"]]} />
 
-        {mode === "colle" && (
-          <>
-            <div className="setting-label">Nombre de QCM</div>
-            <Chips value={cfg.count} onChange={(count) => set({ count })} options={[
-              [10, "10"], [20, "20"], [40, "40"], [0, "Tous"]]} />
-            <div className="setting-label">Chronomètre</div>
-            <Chips value={cfg.timed ? 1 : 0} onChange={(v) => set({ timed: v === 1 })} options={[[1, "Oui"], [0, "Non"]]} />
-          </>
-        )}
+        </div>
+
+        <h3><span className="step">5</span> Ta session</h3>
+        <div className="settings">
+        <div className="setting-label">Correction</div>
+        <Chips value={cfg.exam ? 1 : 0} onChange={(v) => set({ exam: v === 1 })} options={[
+          [0, "Après chaque question"], [1, "Mode examen (à la fin)"]]} />
+        <div className="setting-label">Nombre de QCM</div>
+        <Chips value={cfg.count} onChange={(count) => set({ count })} options={[
+          [10, "10"], [20, "20"], [40, "40"], [0, "Tous"]]} />
+        <div className="setting-label">Chronomètre</div>
+        <Chips value={cfg.timed ? 1 : 0} onChange={(v) => set({ timed: v === 1 })} options={[[1, "Oui"], [0, "Non"]]} />
         </div>
 
         <div className="actions start-bar">

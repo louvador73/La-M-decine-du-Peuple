@@ -33,11 +33,13 @@ interface Slot {
   skipped?: boolean;       // passé sans répondre : rien n'est enregistré (ni XP, ni ancrage)
 }
 
-const MODE_LABEL: Record<StudyMode, string> = { libre: "Mode libre", colle: "Colle", ancrage: "Ancrage" };
+// « colle » est le mode examen (le nom est resté en base : attempts.mode, quête « Mode examen »).
+const MODE_LABEL: Record<StudyMode, string> = { libre: "Session", colle: "Mode examen", ancrage: "Ancrage" };
+const MODE_DONE: Record<StudyMode, string> = { libre: "Session terminée", colle: "Examen terminé", ancrage: "Ancrage terminé" };
 
 // Moteur commun aux trois modes :
 // - libre et ancrage : correction après chaque question, enregistrée en passant à la suivante ;
-// - colle : aucune correction avant la fin, tout est enregistré en terminant.
+// - colle (mode examen) : aucune correction avant la fin, tout est enregistré en terminant.
 export function StudySession({ mode, questions, tags, timed, sequential, exam, caseById, label, onExit }: Props) {
   const [schedules, setSchedules] = useState<Map<string, Schedule> | null>(null);
   const [slots, setSlots] = useState<Slot[]>(() =>
@@ -179,7 +181,7 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
         )}
         <button type="button" className={"link" + (mode === "libre" && !sequential ? "" : " push")} onClick={() => {
           const leave = exam ? confirm("Quitter le dossier ? En mode examen, tes réponses ne seront pas enregistrées.")
-            : isColle ? confirm("Quitter la colle ? Tes réponses ne seront pas enregistrées.")
+            : isColle ? confirm("Quitter l'examen ? Tes réponses ne seront pas enregistrées.")
             : sequential && !allDone ? confirm("Un dossier se fait d'une traite. Quitter quand même ? Tes réponses déjà validées sont gardées.")
             : true;
           if (leave) {
@@ -242,7 +244,7 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
               : <button type="button" className="btn primary" disabled={saving} onClick={() => {
                 const missing = slots.filter((s, i) => !s.skipped && !isAnswered(questions[i], s.answer)).length;
                 if (!missing || confirm(`${plural(missing, "QCM")} sans réponse. Terminer quand même ?`)) finish();
-              }}>{saving ? "Correction…" : "Terminer la colle"}</button>
+              }}>{saving ? "Correction…" : "Terminer l'examen"}</button>
           ) : corrected ? (
             <button type="button" className="btn primary" onClick={() => go(idx + 1)}>
               {idx < questions.length - 1 ? "Question suivante" : "Terminer"}
@@ -360,7 +362,7 @@ function Summary({ mode, label, questions, slots, tags, duration, onExit }: {
     <div className="session">
       <section className="card hero">
         <div>
-          <div className="eyebrow">{label ?? MODE_LABEL[mode]} terminé{label ? "" : "e"}</div>
+          <div className="eyebrow">{label ? `${label} terminé` : MODE_DONE[mode]}</div>
           <div className="big">{fmtScore(total)} / {done.length}</div>
           <div className="muted">
             {perfect} sans faute · {plural(toAncrage, "QCM")} {mode === "ancrage" ? "encore en ancrage" : "envoyé" + (toAncrage > 1 ? "s" : "") + " en ancrage"}

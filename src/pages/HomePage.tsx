@@ -78,7 +78,7 @@ export function HomePage() {
       pitch: "Enchaîne les questions, gagne de l'XP et repère ce qui coince.",
       icon: ICONS.qcm, count: fresh, countLabel: fresh > 1 ? "QCM jamais faits" : "QCM jamais fait",
       to: "/libre", cta: "S'entraîner",
-      extra: <Link className="quest-alt" to="/colle">ou passer une colle chronométrée</Link>,
+      extra: <Link className="quest-alt" to="/libre?examen=1">ou passer en mode examen chronométré</Link>,
     },
     {
       id: "ancrage", kind: "Ancrage", title: "Revoir ses erreurs",

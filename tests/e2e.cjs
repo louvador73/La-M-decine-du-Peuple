@@ -203,7 +203,7 @@ function check(cond, msg) {
     for (const l of ["A", "B"]) await page.click(`.opt:has(.opt-l:text-is('${l}'))`);
     await page.click("button:has-text('Valider')");
     await page.click("text=Terminer");
-    await page.waitForSelector("text=Mode libre terminée");
+    await page.waitForSelector("text=Session terminée");
     await shot("08-libre-resultats");
     check(backend.db.attempts.length === 3, "3 réponses enregistrées");
     check(backend.db.cards.filter((c) => c.state === "ancrage").length === 3, "3 QCM en ancrage");
@@ -219,7 +219,7 @@ function check(cond, msg) {
       await page.click("button.skip-btn");
       check(n === 1 || await page.isVisible(".strip-n.s"), "passer : le QCM passé est marqué dans la barre");
       for (let i = 1; i < n; i++) await page.click("button.skip-btn");
-      await page.waitForSelector("text=Mode libre terminée");
+      await page.waitForSelector("text=Session terminée");
       check(backend.db.attempts.length === before && (await page.textContent(".hero")).includes("passé"),
         "passer : aucun QCM passé n'est enregistré");
       await page.click("button:has-text('Terminer')");
@@ -237,7 +237,7 @@ function check(cond, msg) {
       await page.click("button:has-text('Valider')");
       await page.waitForSelector(".feedback");
       await page.click("button.end-btn");
-      await page.waitForSelector("text=Mode libre terminée");
+      await page.waitForSelector("text=Session terminée");
       check(backend.db.attempts.length === before + 1 && (await page.textContent(".hero .big")).trim().endsWith("/ 1"),
         "fin de la session : bilan des seuls QCM corrigés, réponse enregistrée");
       await page.click("button:has-text('Terminer')");
@@ -257,24 +257,26 @@ function check(cond, msg) {
     await page.click("text=Terminer");
     await page.click("button:has-text('Terminer')");
 
-    // Colle de 10 QCM, corrigée à la fin
+    // Mode examen (ex-colle) de 10 QCM, chronométré, corrigé à la fin : choisi avant la session
     const attemptsBeforeColle = backend.db.attempts.length;
     await page.click(".nav >> text=S'entraîner");
-    await page.click(".modes >> text=Colle");
+    check(await page.locator(".modes .mode-tab").count() === 3, "S'entraîner : QCM, Dossiers, Ancrage (plus d'onglet Colle)");
     await page.click("button.chip:text-is('Réponses multiples')");
+    await page.click("button.chip:text-is('Mode examen (à la fin)')");
     await page.click("button.chip:text-is('10')");
+    await page.click(".settings >> nth=1 >> button.chip:text-is('Oui')");
     await page.click("text=Commencer (10 QCM)");
     await page.waitForSelector(".session-head");
     check(await page.isVisible(".timer"), "chronomètre affiché");
-    check(!(await page.isVisible(".feedback")), "pas de correction pendant la colle");
+    check(!(await page.isVisible(".feedback")), "pas de correction pendant le mode examen");
     await page.click(".opt >> nth=0");
     await shot("10-colle");
     for (let i = 0; i < 9; i++) await page.click("button:has-text('Suivante')");
-    await page.click("text=Terminer la colle");
-    await page.waitForSelector("text=Colle terminée", { timeout: 15000 });
+    await page.click("text=Terminer l'examen");
+    await page.waitForSelector("text=Examen terminé", { timeout: 15000 });
     await page.click(".res-head >> nth=0");
     await shot("11-colle-resultats");
-    check(backend.db.attempts.length === attemptsBeforeColle + 10, "10 réponses de colle enregistrées");
+    check(backend.db.attempts.length === attemptsBeforeColle + 10 && backend.db.attempts.slice(-10).every((a) => a.mode === "colle"), "10 réponses du mode examen enregistrées");
     await page.click("button:has-text('Terminer')");
 
     // Ancrage : on avance le temps en rendant toutes les cartes dues
