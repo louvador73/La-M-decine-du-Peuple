@@ -150,6 +150,15 @@ function check(cond, msg) {
     await page.click("text=Créer le compte");
     await page.waitForSelector("text=Identifiants à transmettre");
     check(backend.db.profiles.some((p) => p.username === "karim" && p.role === "editor"), "compte rédacteur créé");
+    await page.click("text=Nouveau compte");
+    await page.fill("input[placeholder='prenom.nom']", "oubli");
+    await page.click("text=Créer le compte");
+    await page.waitForSelector("text=Identifiants à transmettre");
+    await page.fill(".users-search", "oubli");
+    await page.click(".qlist li:has-text('@oubli') >> text=Nouveau mot de passe");
+    await page.waitForSelector(".qlist li:has-text('@oubli') .reset-done code");
+    check(/^[a-z0-9]{10}$/.test(await page.textContent(".reset-done code")), "nouveau mot de passe affiché sous l'étudiant");
+    await page.fill(".users-search", "");
 
     // Tags
     await page.click(".tabs >> text=Tags");

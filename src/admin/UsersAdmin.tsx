@@ -23,6 +23,8 @@ export function UsersAdmin() {
   const [problem, setProblem] = useState<string | null>(null);
   const [created, setCreated] = useState<{ username: string; password: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [resetDone, setResetDone] = useState<{ id: string; username: string; password: string } | null>(null);
+  const [search, setSearch] = useState("");
 
   if (error) {
     return <ErrorBox message={`Impossible de charger les comptes (${error}). Vérifie que la fonction « admin-users » est déployée sur Supabase.`} />;
@@ -59,11 +61,15 @@ export function UsersAdmin() {
     if (!confirm(`Réinitialiser le mot de passe de ${u.username} ?`)) return;
     act(async () => {
       await updateUser(u.id, { password: pwd });
-      setCreated({ username: u.username, password: pwd });
+      // Affiché juste sous l'étudiant : la liste est longue, un bandeau en haut de page passait inaperçu.
+      setResetDone({ id: u.id, username: u.username, password: pwd });
     });
   }
 
   const admins = users.filter((u) => u.role === "admin").length;
+  const q = search.trim().toLowerCase();
+  const shown = q ? users.filter((u) => [u.username, u.display_name, u.first_name, u.last_name, u.contact_email]
+    .some((v) => v?.toLowerCase().includes(q))) : users;
 
   return (
     <>
@@ -127,8 +133,13 @@ export function UsersAdmin() {
       </section>
 
       <section className="card">
+        <label className="field">
+          <span>Rechercher un compte ({users.length})</span>
+          <input className="input users-search" type="search" value={search} placeholder="Pseudo, prénom, nom ou e-mail"
+            onChange={(e) => setSearch(e.target.value)} />
+        </label>
         <ul className="qlist">
-          {users.map((u) => {
+          {shown.map((u) => {
             const me = u.id === profile?.id;
             return (
               <li key={u.id}>
@@ -162,6 +173,15 @@ export function UsersAdmin() {
                     </button>
                   )}
                 </span>
+                {resetDone?.id === u.id && (
+                  <div className="alert ok reset-done">
+                    Nouveau mot de passe de <strong>{resetDone.username}</strong> : <code>{resetDone.password}</code>
+                    <button type="button" className="link" onClick={() =>
+                      navigator.clipboard.writeText(`Identifiant : ${resetDone.username}\nMot de passe : ${resetDone.password}\nSite : ${location.origin}\nLe site te demandera de choisir ton propre mot de passe à la connexion.`)}>
+                      Copier le message
+                    </button>
+                  </div>
+                )}
               </li>
             );
           })}

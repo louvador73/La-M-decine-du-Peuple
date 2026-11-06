@@ -877,3 +877,6 @@ a.player-rank:hover { text-decoration: underline; }
 .radio-zoom-box { width: 100%; max-width: 1200px; display: flex; flex-direction: column; gap: 10px; }
 .radio-zoom-box img { width: 100%; height: auto; border-radius: 10px; background: #000; }
 .radio-zoom-cap { margin: 0; color: #fff; font-size: 14px; line-height: 1.5; }
+
+.reset-done { flex-basis: 100%; margin-top: 8px; }
+.reset-done code { font-size: 16px; font-weight: 700; }
