@@ -764,6 +764,19 @@ function check(cond, msg) {
     check(await page.locator(".rank-tile").count() === 10 && await page.locator(".rank-tile.current").count() === 1,
       "page Rangs : les 10 grades, le mien mis en avant");
 
+    // Appli mobile (PWA) : manifeste et icônes servis, encart « Installe l'appli » sur téléphone
+    {
+      const man = await page.evaluate(() => fetch("/manifest.webmanifest").then((r) => r.json()));
+      const icon = await page.evaluate(() => fetch("/icons/icon-512.png").then((r) => r.status));
+      check(man.display === "standalone" && man.icons.length === 3 && icon === 200, "appli : manifeste et icônes en ligne");
+      await page.goto(BASE + "/");
+      await page.waitForSelector(".install-app");
+      await page.click(".install-app >> text=Plus tard");
+      await page.reload();
+      await page.waitForSelector(".player");
+      check(await page.locator(".install-app").count() === 0, "appli : l'encart d'installation se ferme");
+    }
+
     // Bandeau « Nouveautés » sous le bonjour : 3 annonces, les autres à déplier, masquable jusqu'à la prochaine
     await page.goto(BASE + "/");
     await page.waitForSelector(".news");

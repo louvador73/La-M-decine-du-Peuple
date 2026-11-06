@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-06", icon: "📱", title: "L'appli sur ton téléphone",
+    text: "Installe La Médecine du Peuple sur ton écran d'accueil : plein écran, icône, ouverture en un geste." },
   { date: "2026-11-06", icon: "⚔️", title: "Les duels arrivent", to: "/duels",
     text: "Ajoute tes amis et défie-les sur 10 QCM, ou envoie un lien de défi à n'importe qui. Le gagnant prend +30 XP." },
   { date: "2026-11-06", icon: "⏱️", title: "La colle devient le mode examen", to: "/libre",

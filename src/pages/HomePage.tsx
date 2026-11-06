@@ -6,6 +6,7 @@ import { getStreak } from "../api/streak";
 import { listSheets } from "../api/sheets";
 import { useAuth } from "../auth/AuthProvider";
 import { LevelBadge, TitleChip } from "../components/Cosmetics";
+import { InstallApp } from "../components/InstallApp";
 import { NewsBanner } from "../components/NewsBanner";
 import { StreakCard } from "../components/StreakCard";
 import { Emblem } from "../components/Emblems";
@@ -116,6 +117,8 @@ export function HomePage() {
       </section>
 
       <StreakCard s={streak} />
+
+      <InstallApp />
 
       <NewsBanner items={newsFor(new Set(lib.tags.filter((t) => t.category === "UE").map((t) => t.name)))} />
 
