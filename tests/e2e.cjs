@@ -759,6 +759,18 @@ function check(cond, msg) {
     check(await page.locator(".rank-tile").count() === 10 && await page.locator(".rank-tile.current").count() === 1,
       "page Rangs : les 10 grades, le mien mis en avant");
 
+    // Bandeau « Nouveautés » sous le bonjour : 3 annonces, les autres à déplier, masquable jusqu'à la prochaine
+    await page.goto(BASE + "/");
+    await page.waitForSelector(".news");
+    // Le faux serveur n'a pas les UE Cardiologie, Infectiologie ni LCA : seules les annonces générales s'affichent.
+    check(await page.locator(".news .news-item").count() === 3 && await page.locator(".news-more").count() === 0,
+      "nouveautés : seules les annonces des UE de l'étudiant, 3 au plus");
+    check(await page.locator(".news >> text=Atlas ECG").count() === 0, "nouveautés : pas d'annonce d'une UE que l'étudiant ne voit pas");
+    await page.click(".news >> text=Masquer");
+    await page.reload();
+    await page.waitForSelector(".player");
+    check(await page.locator(".news").count() === 0, "nouveautés : le bandeau masqué ne revient pas");
+
     // Welcome pack : 67 pièces et le cadre exclusif Pionnier, à équiper depuis l'accueil
     const karimId = backend.db.profiles.find((x) => x.username === "karim").id;
     backend.db.bonuses.push({ user_id: karimId, id: "welcome-pack", label: "Welcome pack", coins: 67, created_at: new Date().toISOString() });

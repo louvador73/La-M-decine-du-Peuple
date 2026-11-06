@@ -5,10 +5,12 @@ import { loadWallet } from "../api/shop";
 import { listSheets } from "../api/sheets";
 import { useAuth } from "../auth/AuthProvider";
 import { LevelBadge, TitleChip } from "../components/Cosmetics";
+import { NewsBanner } from "../components/NewsBanner";
 import { Emblem } from "../components/Emblems";
 import { ErrorBox, Spinner } from "../components/ui";
 import { plural } from "../lib/format";
 import { levelFor, rankFor, streakFor, xpFor } from "../lib/game";
+import { newsFor } from "../lib/news";
 import { isDue } from "../lib/srs";
 import { useAsync } from "../lib/useAsync";
 import { useLibrary, useProgress } from "../lib/useLibrary";
@@ -113,6 +115,8 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      <NewsBanner items={newsFor(new Set(lib.tags.filter((t) => t.category === "UE").map((t) => t.name)))} />
 
       {wallet.bonuses.includes("welcome-pack") && <WelcomePack equipped={equipped.frame?.id === "cadre-pionnier"} />}
 

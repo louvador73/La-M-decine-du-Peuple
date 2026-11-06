@@ -7,6 +7,7 @@ import { gradeFor, normalize, scoreAnswer } from "./scoring";
 import { DAY, isDue, review, startOfDay, type Grade, type Schedule } from "./srs";
 import { levelFor, rankFor, seasonOf, streakFor, xpFor } from "./game";
 import { scopeLibrary, withoutReported } from "./levels";
+import { NEWS, newsFor } from "./news";
 
 const T0 = new Date(2026, 9, 25, 10).getTime();
 
@@ -361,5 +362,16 @@ describe("images du cours de radiologie", () => {
     expect(RADIO_IMAGES.filter((i) => i.diagnosis).length).toBeGreaterThanOrEqual(25);
     const { quizMarks } = await import("./radioImages");
     expect(RADIO_IMAGES.filter((i) => quizMarks(i).length >= 3).length).toBeGreaterThanOrEqual(10);
+  });
+});
+
+describe("nouveautés", () => {
+  it("sont datées, de la plus récente à la plus ancienne, et filtrées par UE", () => {
+    for (const n of NEWS) expect(n.date, n.title).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(NEWS.map((n) => n.date)).toEqual([...NEWS.map((n) => n.date)].sort().reverse());
+    const p2 = newsFor(new Set(["Endocrinologie"]));
+    expect(p2.length).toBeGreaterThan(0);
+    expect(p2.every((n) => !n.ue)).toBe(true);
+    expect(newsFor(new Set(["Cardiologie", "Infectiologie", "LCA"])).length).toBe(NEWS.length);
   });
 });

@@ -1,0 +1,42 @@
+// Nouveautés du site affichées sur l'accueil, de la plus récente à la plus ancienne.
+// `ue` : nom du tag UE concerné ; l'annonce n'est montrée qu'aux étudiants qui voient cette UE.
+export interface NewsItem {
+  date: string; // AAAA-MM-JJ
+  icon: string;
+  title: string;
+  text: string;
+  to?: string;
+  ue?: string;
+}
+
+export const NEWS: NewsItem[] = [
+  { date: "2026-11-05", icon: "📄", title: "TD de LCA 1 à 4", ue: "LCA", to: "/dossiers",
+    text: "Les 4 TD en dossiers progressifs, avec le corrigé du prof et l'article en PDF." },
+  { date: "2026-11-04", icon: "🩻", title: "Atlas de radiologie", ue: "Cardiologie", to: "/outils/radio",
+    text: "121 images des cours du SEPI 3, et un quiz pour repérer les structures ou deviner la pathologie." },
+  { date: "2026-11-03", icon: "🦠", title: "Jeu « Gram + ou Gram − »", ue: "Infectiologie", to: "/outils/gram",
+    text: "20 bactéries des cours d'infectio : à toi de trouver leur Gram." },
+  { date: "2026-11-03", icon: "📝", title: "SQI infectio 2026 et SEPI 1", ue: "Infectiologie", to: "/libre",
+    text: "Les 47 questions de la SQI 2026 et 78 QCM sur le SEPI 1 de parasito-mycologie." },
+  { date: "2026-11-03", icon: "🔤", title: "Lecteur d'article et vocabulaire", ue: "LCA", to: "/outils/vocabulaire",
+    text: "Traduction des mots au survol dans les articles de TD, et ta liste de vocabulaire exportable dans Anki." },
+  { date: "2026-11-03", icon: "⏭", title: "Passer un QCM, finir une session", to: "/libre",
+    text: "Laisse un QCM de côté sans perdre de points, ou arrête quand tu veux et vois ton bilan." },
+  { date: "2026-11-02", icon: "❤️", title: "Atlas ECG", ue: "Cardiologie", to: "/outils/ecg",
+    text: "33 tracés calés sur le cours, et un mode « Devine » pour t'entraîner à les lire." },
+  { date: "2026-11-02", icon: "🚩", title: "Signaler un QCM",
+    text: "Une erreur ? Signale-la après la correction : le QCM est mis de côté le temps qu'on le vérifie." },
+  { date: "2026-11-02", icon: "🛍️", title: "Boutique de la saison 1", to: "/boutique",
+    text: "Avatars La Barrière et Oussama, cadre Stéthoscope. Goggins arrive le 9 novembre." },
+  { date: "2026-10-31", icon: "🔬", title: "Dermatologie (SEPI 2)", ue: "Infectiologie", to: "/libre",
+    text: "32 QCM, dont 9 sur photo." },
+  { date: "2026-10-29", icon: "💊", title: "L'infectiologie arrive", ue: "Infectiologie", to: "/libre",
+    text: "Des centaines de QCM par chapitre, la SQI 2024 et les fiches de cours." },
+  { date: "2026-10-29", icon: "📚", title: "Annales de cardio 2021 à 2024", ue: "Cardiologie", to: "/libre",
+    text: "Les SQI corrigées, avec une explication pour chaque proposition." },
+];
+
+// Annonces visibles pour un étudiant qui voit les UE `ueNames`.
+export function newsFor(ueNames: Set<string>, items: NewsItem[] = NEWS): NewsItem[] {
+  return items.filter((n) => !n.ue || ueNames.has(n.ue));
+}
