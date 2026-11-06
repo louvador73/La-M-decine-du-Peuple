@@ -1,0 +1,90 @@
+// Amis et duels (migration 20261106020000_friends_duels.sql). Les profils des autres joueurs ne sont pas
+// lisibles : tout passe par des fonctions du serveur, qui ne renvoient que le nom et la promo.
+import { must, supabase } from "../lib/supabase";
+
+export type FriendStatus = "ami" | "envoyée" | "reçue" | "aucun";
+
+export interface Player {
+  id: string;
+  name: string;
+  promo: string | null;
+  status: FriendStatus;
+}
+
+export interface Duel {
+  id: string;
+  code: string;
+  ue_name: string | null;
+  question_ids: string[];
+  i_am_challenger: boolean;
+  other_id: string | null;
+  other_name: string | null;
+  my_score: number | null;
+  my_seconds: number | null;
+  other_score: number | null; // caché tant que je n'ai pas joué
+  other_seconds: number | null;
+  won: boolean | null;
+  tie: boolean;
+  finished: boolean;
+  expired: boolean;
+  created_at: string;
+}
+
+export interface FeedItem {
+  winner_name: string;
+  loser_name: string;
+  tie: boolean;
+  ue_name: string | null;
+  winner_score: number;
+  loser_score: number;
+  finished_at: string;
+}
+
+export const DUEL_SIZE = 10;
+export const DUEL_WIN_XP = 30;
+
+export const duelLink = (code: string) => `${window.location.origin}/duel/${code}`;
+
+export async function searchPlayers(query: string): Promise<Player[]> {
+  return must(await supabase.rpc("search_players", { p_query: query })) as Player[];
+}
+
+export async function myFriends(): Promise<Player[]> {
+  return must(await supabase.rpc("my_friends")) as Player[];
+}
+
+export async function requestFriend(id: string): Promise<void> {
+  must(await supabase.rpc("request_friend", { p_user: id }));
+}
+
+export async function removeFriend(id: string): Promise<void> {
+  must(await supabase.rpc("remove_friend", { p_user: id }));
+}
+
+// Défie un ami (opponent) ou crée un défi ouvert à partager par lien (opponent null). ue null = toutes les UE.
+export async function createDuel(opponent: string | null, ue: string | null): Promise<{ id: string; code: string }> {
+  return must(await supabase.rpc("create_duel", { p_opponent: opponent, p_ue: ue })) as { id: string; code: string };
+}
+
+export async function joinDuel(code: string): Promise<{ id: string; code: string; question_ids: string[]; ue_name: string | null }> {
+  return must(await supabase.rpc("join_duel", { p_code: code })) as { id: string; code: string; question_ids: string[]; ue_name: string | null };
+}
+
+export async function submitDuel(id: string, score: number, seconds: number): Promise<void> {
+  must(await supabase.rpc("submit_duel", { p_duel: id, p_score: score, p_seconds: seconds }));
+}
+
+export async function myDuels(): Promise<Duel[]> {
+  const rows = must(await supabase.rpc("my_duels")) as Duel[];
+  const num = (v: number | null) => (v === null ? null : Number(v));
+  return rows.map((d) => ({ ...d, my_score: num(d.my_score), other_score: num(d.other_score) }));
+}
+
+export async function duelFeed(): Promise<FeedItem[]> {
+  const rows = must(await supabase.rpc("duel_feed")) as FeedItem[];
+  return rows.map((f) => ({ ...f, winner_score: Number(f.winner_score), loser_score: Number(f.loser_score) }));
+}
+
+export async function myDuelXp(): Promise<number> {
+  return Number(must(await supabase.rpc("my_duel_xp")));
+}

@@ -27,6 +27,8 @@ const ArticlePage = lazy(() => import("./pages/ArticlePage").then((m) => ({ defa
 import { ToolsPage } from "./pages/ToolsPage";
 import { CasesPage } from "./pages/CasesPage";
 import { HomePage } from "./pages/HomePage";
+import { DuelPlayPage } from "./pages/DuelPlayPage";
+import { DuelsPage } from "./pages/DuelsPage";
 import { LeaderboardPage } from "./pages/LeaderboardPage";
 import { ProgressPage } from "./pages/ProgressPage";
 import { RanksPage } from "./pages/RanksPage";
@@ -82,6 +84,8 @@ export function App() {
               <Route path="rangs" element={<RanksPage />} />
               <Route path="boutique" element={<ShopPage />} />
               <Route path="classement" element={<LeaderboardPage />} />
+              <Route path="duels" element={<DuelsPage />} />
+              <Route path="duel/:code" element={<DuelPlayPage />} />
               <Route path="libre" element={<StudyPage />} />
               <Route path="colle" element={<Navigate to="/libre?examen=1" replace />} />
               <Route path="ancrage" element={<AncragePage />} />

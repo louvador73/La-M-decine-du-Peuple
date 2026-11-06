@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { checkInvite, signup } from "../api/invites";
 import { useAuth } from "../auth/AuthProvider";
 import { Spinner } from "../components/ui";
@@ -10,6 +10,9 @@ export function SignupPage() {
   const { code = "" } = useParams();
   const { session, signIn } = useAuth();
   const navigate = useNavigate();
+  // ?suite=/duel/<code> : après l'inscription, on revient au défi qui a amené ici.
+  const [params] = useSearchParams();
+  const next = params.get("suite")?.startsWith("/duel/") ? params.get("suite")! : "/";
   const { data: invite, error: linkError } = useAsync(() => checkInvite(code), [code]);
   const [form, setForm] = useState({
     username: "", first_name: "", last_name: "", email: "", password: "", confirm: "", promo_id: "", consent: false,
@@ -30,7 +33,7 @@ export function SignupPage() {
         password: form.password, promo_id: invite?.promo_id ?? (form.promo_id || null), consent: form.consent,
       });
       await signIn(username, form.password);
-      navigate("/", { replace: true });
+      navigate(next, { replace: true });
     } catch (err) {
       setError((err as Error).message);
       setBusy(false);

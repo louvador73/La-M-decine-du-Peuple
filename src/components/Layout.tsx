@@ -32,7 +32,7 @@ export function Layout() {
           {LINKS.map(([to, label]) => (
             <NavLink key={to} to={to} end={to === "/"}
               className={({ isActive }) => (isActive || (to === "/libre" && TRAINING_PATHS.includes(pathname))
-                || (to === "/classement" && STANDINGS_PATHS.includes(pathname))
+                || (to === "/classement" && (STANDINGS_PATHS.includes(pathname) || pathname.startsWith("/duel/")))
                 || (to === "/outils" && pathname.startsWith("/outils")) ? "active" : "")}>
               {label}
             </NavLink>

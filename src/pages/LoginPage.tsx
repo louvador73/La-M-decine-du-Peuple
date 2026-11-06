@@ -7,6 +7,8 @@ export function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // Lien de défi (/duel/<code>) ouvert sans être connecté.
+  const duelCode = window.location.pathname.match(/^\/duel\/([\w-]+)/)?.[1];
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -25,7 +27,12 @@ export function LoginPage() {
     <div className="login">
       <form className="card login-card" onSubmit={submit}>
         <div className="brand big-brand"><img className="logo" src="/favicon.svg" alt="" />La Médecine du Peuple</div>
-        <p className="muted">Connecte-toi avec les identifiants qu'on t'a donnés.</p>
+        {duelCode ? (
+          <div className="alert ok duel-invite">
+            ⚔️ <strong>On te défie en duel de QCM !</strong> Connecte-toi pour relever le défi.<br />
+            Pas encore de compte ? <a href={`/rejoindre/instagram?suite=/duel/${duelCode}`}>Inscris-toi gratuitement</a>, le duel t'attendra.
+          </div>
+        ) : <p className="muted">Connecte-toi avec les identifiants qu'on t'a donnés.</p>}
         <label className="field">
           <span>Identifiant</span>
           <input className="input" value={username} onChange={(e) => setUsername(e.target.value)}

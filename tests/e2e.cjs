@@ -822,6 +822,70 @@ function check(cond, msg) {
       await shot("33-gels");
     }
 
+    // Duels : Karim ajoute Lounis en ami, le défie, chacun joue les mêmes 10 QCM ; puis un défi par lien
+    {
+      const playDuel = async (pg) => {
+        await pg.click("button:has-text(\"C'est parti\")");
+        await pg.waitForSelector(".session-head");
+        await pg.click(".opt >> nth=0");
+        for (let i = 0; i < 9; i++) await pg.click("button:has-text('Suivante')");
+        await pg.click("text=Terminer l'examen");
+        await pg.waitForSelector("text=Duel terminé", { timeout: 15000 });
+        await pg.click("button:has-text('Terminer')");
+        await pg.waitForSelector(".duel-result");
+      };
+      await page.goto(BASE + "/duels");
+      await page.fill(".friend-search input", "loun");
+      await page.click(".friend-search button");
+      await page.click(".friends .duel-row:has-text('Lounis') >> text=Ajouter");
+      await page.waitForSelector(".friends >> text=En attente de réponse : Lounis");
+      const lctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      await lctx.route("http://fake.supabase.test/**", backend.route);
+      const lp = await lctx.newPage();
+      lp.on("pageerror", (e) => errors.push(e.message));
+      lp.on("dialog", (d) => d.accept());
+      await lp.goto(BASE + "/duels");
+      await lp.fill("input[autocomplete=username]", "lounis");
+      await lp.fill("input[type=password]", "motdepasse1");
+      await lp.click("button:has-text('Se connecter')");
+      await lp.click(".friends >> button:has-text('Accepter')");
+      await lp.waitForSelector(".friends >> text=Amis (1)");
+      check(backend.db.friendships.length === 1 && backend.db.friendships[0].accepted, "amis : demande envoyée puis acceptée");
+      await page.reload();
+      await page.click(".duel-new button.chip:has-text('Lounis')");
+      await page.click(".duel-launch");
+      await page.waitForSelector(".duel-intro");
+      await playDuel(page);
+      check((await page.textContent(".duel-result")).includes("Au tour de Lounis"), "duel : score posé, en attente de l'adversaire");
+      await lp.reload();
+      await lp.click("text=Relever le défi");
+      await lp.waitForSelector(".duel-intro >> text=Karim te défie");
+      await playDuel(lp);
+      check(backend.db.duels[0].finished_at !== null && /Égalité|battu|l'emporte/.test(await lp.textContent(".duel-result")), "duel : les deux ont joué, résultat affiché");
+      await lp.goto(BASE + "/duels");
+      await lp.waitForSelector(".duel-feed-item");
+      check(/a battu .+ !!!|à égalité/.test(await lp.textContent(".duel-feed-item")), "duel : le fil annonce « X a battu Y »");
+      await lp.screenshot({ path: path.join(OUT, "34-duels.png"), fullPage: true });
+      // Défi par lien, relevé par un joueur qui n'est pas encore ami
+      await page.goto(BASE + "/duels");
+      await page.click(".duel-launch");
+      await playDuel(page);
+      const link = await page.textContent(".duel-url");
+      check(/\/duel\/code2$/.test(link), "duel par lien : lien à partager après avoir joué");
+      const gctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      await gctx.route("http://fake.supabase.test/**", backend.route);
+      const gp = await gctx.newPage();
+      await gp.goto(BASE + "/duel/code2");
+      await gp.waitForSelector(".duel-invite");
+      check(/rejoindre\/instagram\?suite=\/duel\/code2/.test(await gp.getAttribute(".duel-invite a", "href")), "duel par lien : invitation à s'inscrire si pas connecté");
+      await gctx.close();
+      backend.db.friendships = [];
+      await lp.goto(BASE + "/duel/code2");
+      await lp.waitForSelector(".duel-intro");
+      check(backend.db.duels[1].opponent && backend.db.friendships.some((f) => f.accepted), "duel par lien : relever le défi rend amis");
+      await lctx.close();
+    }
+
     // Bureau
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(`${BASE}/libre`);

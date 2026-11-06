@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-06", icon: "⚔️", title: "Les duels arrivent", to: "/duels",
+    text: "Ajoute tes amis et défie-les sur 10 QCM, ou envoie un lien de défi à n'importe qui. Le gagnant prend +30 XP." },
   { date: "2026-11-06", icon: "⏱️", title: "La colle devient le mode examen", to: "/libre",
     text: "Avant chaque session de QCM, choisis la correction (directe ou à la fin), le nombre de QCM et le chrono." },
   { date: "2026-11-06", icon: "🔥", title: "Ta série de jours", to: "/boutique?onglet=gels",

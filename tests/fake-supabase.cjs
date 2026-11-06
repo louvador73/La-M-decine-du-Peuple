@@ -5,7 +5,7 @@
 const { randomUUID } = require("node:crypto");
 
 function createBackend() {
-  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], ecg_cards: [], question_reports: [], vocab_words: [], sheet_reads: [], quest_claims: [], bonuses: [], streak_freezes: [],
+  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], ecg_cards: [], question_reports: [], vocab_words: [], sheet_reads: [], quest_claims: [], bonuses: [], streak_freezes: [], friendships: [], duels: [],
     // Extrait du catalogue de la migration 20261025050000_shop.sql.
     shop_items: [
       { id: "cadre-pionnier", kind: "frame", name: "Pionnier", description: "Offert aux membres arrivés avant la saison 1.", price: 0, style: { a: "#ca8a04", b: "#fde68a", emblem: "pionnier", exclusive: true }, available: false, position: 0 },
@@ -46,6 +46,79 @@ function createBackend() {
     const sum = (rows, k) => rows.filter((r) => r.user_id === uid).reduce((n, r) => n + r[k], 0);
     return sum(db.quest_claims, "coins") + sum(db.bonuses, "coins") - sum(db.purchases, "price") - sum(db.streak_freezes, "price");
   }
+  const nameOf = (id) => { const p = db.profiles.find((x) => x.id === id); return p ? (p.display_name || p.username) : null; };
+  const pair = (a, b) => (a < b ? [a, b] : [b, a]);
+  const friendship = (a, b) => { const [x, y] = pair(a, b); return db.friendships.find((f) => f.user_a === x && f.user_b === y); };
+  const promoOf = (id) => db.profiles.find((x) => x.id === id)?.promo_id ?? null;
+  const fail = (m) => { throw new Error(m); };
+  const DAY_MS = 86400000;
+  const SOCIAL = {
+    search_players: (me, b) => db.profiles.filter((p) => p.id !== me && p.leaderboard_visible !== false && (b.p_query || "").trim().length >= 2
+      && [p.username, p.display_name].some((n) => n && n.toLowerCase().includes(b.p_query.trim().toLowerCase())))
+      .slice(0, 10).map((p) => { const f = friendship(me, p.id);
+        return { id: p.id, name: nameOf(p.id), promo: null, status: f ? (f.accepted ? "ami" : f.requested_by === me ? "envoyée" : "reçue") : "aucun" }; }),
+    request_friend: (me, b) => {
+      if (b.p_user === me || !db.profiles.some((p) => p.id === b.p_user)) fail("Joueur introuvable");
+      const f = friendship(me, b.p_user);
+      if (!f) { const [x, y] = pair(me, b.p_user); db.friendships.push({ user_a: x, user_b: y, requested_by: me, accepted: false }); }
+      else if (!f.accepted && f.requested_by !== me) f.accepted = true;
+      return null;
+    },
+    remove_friend: (me, b) => { db.friendships = db.friendships.filter((f) => f !== friendship(me, b.p_user)); return null; },
+    my_friends: (me) => db.friendships.filter((f) => [f.user_a, f.user_b].includes(me)).map((f) => {
+      const o = f.user_a === me ? f.user_b : f.user_a;
+      return { id: o, name: nameOf(o), promo: null, status: f.accepted ? "ami" : f.requested_by === me ? "envoyée" : "reçue" };
+    }),
+    create_duel: (me, b) => {
+      if (b.p_opponent && !friendship(me, b.p_opponent)?.accepted) fail("Tu ne peux défier directement que tes amis (ou envoie un lien de défi)");
+      const ue = b.p_ue ? db.tags.find((t) => t.id === b.p_ue) : null;
+      const pool = db.questions.filter((q) => !q.case_id && (!ue || db.question_tags.some((qt) => qt.question_id === q.id && qt.tag_id === ue.id)));
+      if (pool.length < 10) fail("Pas assez de QCM pour un duel dans cette UE");
+      const d = { id: "duel-" + (db.duels.length + 1), code: "code" + (db.duels.length + 1), challenger: me, opponent: b.p_opponent || null,
+        ue_name: ue?.name ?? null, question_ids: pool.slice(0, 10).map((q) => q.id), challenger_score: null, challenger_seconds: null,
+        opponent_score: null, opponent_seconds: null, winner: null, created_at: new Date().toISOString(), finished_at: null };
+      db.duels.push(d);
+      return d;
+    },
+    join_duel: (me, b) => {
+      const d = db.duels.find((x) => x.code === b.p_code) || fail("Ce défi n'existe pas");
+      if (!d.opponent && d.challenger !== me) {
+        d.opponent = me;
+        const f = friendship(me, d.challenger);
+        if (f) f.accepted = true; else { const [x, y] = pair(me, d.challenger); db.friendships.push({ user_a: x, user_b: y, requested_by: d.challenger, accepted: true }); }
+      }
+      if (![d.challenger, d.opponent || d.challenger].includes(me)) fail("Ce défi a déjà été relevé par quelqu'un d'autre");
+      return d;
+    },
+    submit_duel: (me, b) => {
+      const d = db.duels.find((x) => x.id === b.p_duel && [x.challenger, x.opponent].includes(me)) || fail("Duel introuvable");
+      const side = d.challenger === me ? "challenger" : "opponent";
+      if (d[side + "_score"] !== null) fail("Tu as déjà joué ce duel");
+      d[side + "_score"] = Math.min(Math.max(b.p_score, 0), d.question_ids.length); d[side + "_seconds"] = b.p_seconds;
+      if (d.challenger_score !== null && d.opponent_score !== null) {
+        d.finished_at = new Date().toISOString();
+        d.winner = d.challenger_score > d.opponent_score ? d.challenger : d.opponent_score > d.challenger_score ? d.opponent
+          : d.challenger_seconds < d.opponent_seconds ? d.challenger : d.opponent_seconds < d.challenger_seconds ? d.opponent : null;
+      }
+      return d;
+    },
+    my_duels: (me) => db.duels.filter((d) => [d.challenger, d.opponent].includes(me)).reverse().map((d) => {
+      const mineC = d.challenger === me, my = mineC ? d.challenger_score : d.opponent_score;
+      return { id: d.id, code: d.code, ue_name: d.ue_name, question_ids: d.question_ids, i_am_challenger: mineC,
+        other_id: mineC ? d.opponent : d.challenger, other_name: nameOf(mineC ? d.opponent : d.challenger),
+        my_score: my, my_seconds: mineC ? d.challenger_seconds : d.opponent_seconds,
+        other_score: my === null ? null : mineC ? d.opponent_score : d.challenger_score,
+        other_seconds: my === null ? null : mineC ? d.opponent_seconds : d.challenger_seconds,
+        won: d.finished_at ? d.winner === me : null, tie: !!d.finished_at && !d.winner, finished: !!d.finished_at,
+        expired: !d.finished_at && Date.now() - Date.parse(d.created_at) > 7 * DAY_MS, created_at: d.created_at };
+    }),
+    duel_feed: (me) => db.duels.filter((d) => d.finished_at && [promoOf(d.challenger), promoOf(d.opponent)].includes(promoOf(me))).reverse().map((d) => {
+      const w = d.winner || d.challenger, l = w === d.challenger ? d.opponent : d.challenger;
+      return { winner_name: nameOf(w), loser_name: nameOf(l), tie: !d.winner, ue_name: d.ue_name,
+        winner_score: w === d.challenger ? d.challenger_score : d.opponent_score, loser_score: w === d.challenger ? d.opponent_score : d.challenger_score, finished_at: d.finished_at };
+    }),
+    my_duel_xp: (me) => db.duels.filter((d) => d.finished_at && [d.challenger, d.opponent].includes(me)).reduce((n, d) => n + (d.winner === me ? 30 : d.winner ? 0 : 10), 0),
+  };
   function streakStatus(uid) {
     const t = today();
     const active = new Set(db.attempts.filter((a) => a.user_id === uid).map((a) => parisDay(a.created_at)));
@@ -129,6 +202,7 @@ function createBackend() {
     const profile = user && db.profiles.find((p) => p.id === user.id);
     const canEdit = profile?.role === "admin" || profile?.role === "editor";
     const scoped = ["cards", "attempts", "vocab_words", "sheet_reads", "quest_claims", "bonuses", "purchases", "equipment", "streak_freezes"].includes(table);
+    if (["friendships", "duels"].includes(table)) return [403, { message: `permission denied for table ${table}` }];
     if (table === "invite_links" && profile?.role !== "admin") return [method === "GET" ? 200 : 403, method === "GET" ? [] : { message: "permission denied" }];
     if (table === "invite_links" && method === "POST" && db.invite_links.some((x) => x.code === body?.code)) {
       return [409, { message: 'duplicate key value violates unique constraint "invite_links_pkey"' }];
@@ -410,6 +484,11 @@ function createBackend() {
       const claim = { user_id: user.id, day: today(), quest_id: q.id, xp: q.xp, coins: q.coins, created_at: new Date().toISOString() };
       db.quest_claims.push(claim);
       return reply(200, claim);
+    }
+    // Amis et duels : mêmes règles que la migration 20261106020000_friends_duels.sql.
+    if (p.startsWith("/rest/v1/rpc/") && SOCIAL[p.slice(13)]) {
+      if (!user) return reply(401, { message: "JWT manquant" });
+      try { return reply(200, SOCIAL[p.slice(13)](user.id, json() || {})); } catch (e) { return reply(400, { message: e.message }); }
     }
     // Série et gels de série : même règle que streak_status() (migration 20261106000000_streak_freezes.sql).
     if (p === "/rest/v1/rpc/streak_status") {

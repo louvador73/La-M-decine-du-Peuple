@@ -20,6 +20,8 @@ interface Props {
   /** Énoncés des dossiers, affichés au-dessus de leurs questions (aussi en ancrage). */
   caseById?: Map<string, CaseFile>;
   label?: string;
+  /** Appelé une fois les réponses enregistrées (mode examen) : total sur le nombre de QCM et durée (duels). */
+  onFinish?: (score: number, ms: number) => Promise<void> | void;
   onExit: () => void;
 }
 
@@ -40,7 +42,7 @@ const MODE_DONE: Record<StudyMode, string> = { libre: "Session terminée", colle
 // Moteur commun aux trois modes :
 // - libre et ancrage : correction après chaque question, enregistrée en passant à la suivante ;
 // - colle (mode examen) : aucune correction avant la fin, tout est enregistré en terminant.
-export function StudySession({ mode, questions, tags, timed, sequential, exam, caseById, label, onExit }: Props) {
+export function StudySession({ mode, questions, tags, timed, sequential, exam, caseById, label, onFinish, onExit }: Props) {
   const [schedules, setSchedules] = useState<Map<string, Schedule> | null>(null);
   const [slots, setSlots] = useState<Slot[]>(() =>
     questions.map(() => ({ answer: emptyAnswer(), result: null, adjust: null, committed: false, saved: null })));
@@ -149,6 +151,7 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
         setSchedules(map);
         setSlots(done);
         setDuration(Date.now() - startedAt);
+        await onFinish?.(done.reduce((n, x) => n + (x.result?.score ?? 0), 0), Date.now() - startedAt);
       }
       setFinished(true);
       window.scrollTo(0, 0);
