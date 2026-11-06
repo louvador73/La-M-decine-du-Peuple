@@ -5,7 +5,7 @@
 const { randomUUID } = require("node:crypto");
 
 function createBackend() {
-  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], ecg_cards: [], question_reports: [], vocab_words: [], sheet_reads: [], quest_claims: [], bonuses: [],
+  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], ecg_cards: [], question_reports: [], vocab_words: [], sheet_reads: [], quest_claims: [], bonuses: [], streak_freezes: [],
     // Extrait du catalogue de la migration 20261025050000_shop.sql.
     shop_items: [
       { id: "cadre-pionnier", kind: "frame", name: "Pionnier", description: "Offert aux membres arrivés avant la saison 1.", price: 0, style: { a: "#ca8a04", b: "#fde68a", emblem: "pionnier", exclusive: true }, available: false, position: 0 },
@@ -40,6 +40,42 @@ function createBackend() {
     { id: "lecture-du-jour", title: "Lecture du jour", description: "Ouvre une fiche de cours", metric: "reads", target: 1, xp: 0, coins: 5 },
   ];
   const today = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
+  const parisDay = (iso) => new Date(iso).toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
+  const shiftDay = (day, n) => { const d = new Date(day + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  function balance(uid) {
+    const sum = (rows, k) => rows.filter((r) => r.user_id === uid).reduce((n, r) => n + r[k], 0);
+    return sum(db.quest_claims, "coins") + sum(db.bonuses, "coins") - sum(db.purchases, "price") - sum(db.streak_freezes, "price");
+  }
+  function streakStatus(uid) {
+    const t = today();
+    const active = new Set(db.attempts.filter((a) => a.user_id === uid).map((a) => parisDay(a.created_at)));
+    const mine = db.streak_freezes.filter((f) => f.user_id === uid);
+    const frozenOn = (d) => mine.some((f) => f.used_on === d);
+    let d = active.has(t) ? t : shiftDay(t, -1), n = 0;
+    for (let guard = 0; guard < 800; guard++) {
+      if (active.has(d)) { n++; d = shiftDay(d, -1); continue; }
+      if (frozenOn(d)) { d = shiftDay(d, -1); continue; }
+      if (![...active].some((a) => a < d)) break;
+      let len = 0, g = d;
+      while (!active.has(g) && !frozenOn(g)) { len++; g = shiftDay(g, -1); }
+      const first = shiftDay(d, 1 - len);
+      const usable = mine.filter((f) => !f.used_on && parisDay(f.bought_at) <= first).sort((a, b) => a.bought_at.localeCompare(b.bought_at));
+      if (usable.length < len) break;
+      for (let i = 0; i < len; i++) usable[i].used_on = shiftDay(d, -i);
+      d = shiftDay(d, -len);
+    }
+    const frozen = new Set(mine.filter((f) => f.used_on).map((f) => f.used_on));
+    let best = 0, run = 0, prev = null;
+    for (const x of [...new Set([...active, ...frozen])].sort()) {
+      run = (prev && x === shiftDay(prev, 1) ? run : 0) + (active.has(x) ? 1 : 0);
+      best = Math.max(best, run); prev = x;
+    }
+    const days = [6, 5, 4, 3, 2, 1, 0].map((i) => {
+      const day = shiftDay(t, -i);
+      return { day, state: active.has(day) ? "done" : frozen.has(day) ? "frozen" : day === t ? "today" : "missed" };
+    });
+    return { streak: n, today_done: active.has(t), best: Math.max(best, n), freezes: mine.filter((f) => !f.used_on).length, price: 40, days };
+  }
   function dailyQuests(userId) {
     const isToday = (r) => r.user_id === userId && new Date(r.created_at).toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" }) === today();
     const attempts = db.attempts.filter(isToday);
@@ -92,7 +128,7 @@ function createBackend() {
   function handleRest(method, table, params, headers, body, user) {
     const profile = user && db.profiles.find((p) => p.id === user.id);
     const canEdit = profile?.role === "admin" || profile?.role === "editor";
-    const scoped = ["cards", "attempts", "vocab_words", "sheet_reads", "quest_claims", "bonuses", "purchases", "equipment"].includes(table);
+    const scoped = ["cards", "attempts", "vocab_words", "sheet_reads", "quest_claims", "bonuses", "purchases", "equipment", "streak_freezes"].includes(table);
     if (table === "invite_links" && profile?.role !== "admin") return [method === "GET" ? 200 : 403, method === "GET" ? [] : { message: "permission denied" }];
     if (table === "invite_links" && method === "POST" && db.invite_links.some((x) => x.code === body?.code)) {
       return [409, { message: 'duplicate key value violates unique constraint "invite_links_pkey"' }];
@@ -103,7 +139,7 @@ function createBackend() {
     if (table === "promos" && method === "POST" && db.promos.some((x) => x.name === body?.name)) {
       return [409, { message: 'duplicate key value violates unique constraint "promos_name_key"' }];
     }
-    if (["quest_claims", "bonuses", "purchases", "equipment", "shop_items"].includes(table) && method !== "GET") {
+    if (["quest_claims", "bonuses", "purchases", "equipment", "shop_items", "streak_freezes"].includes(table) && method !== "GET") {
       return [403, { message: `permission denied for table ${table}` }];
     }
     const content = ["banks", "tags", "questions", "question_tags", "course_sheets", "case_files", "ecg_cards"].includes(table);
@@ -375,6 +411,19 @@ function createBackend() {
       db.quest_claims.push(claim);
       return reply(200, claim);
     }
+    // Série et gels de série : même règle que streak_status() (migration 20261106000000_streak_freezes.sql).
+    if (p === "/rest/v1/rpc/streak_status") {
+      if (!user) return reply(401, { message: "JWT manquant" });
+      return reply(200, streakStatus(user.id));
+    }
+    if (p === "/rest/v1/rpc/buy_streak_freeze") {
+      if (!user) return reply(401, { message: "JWT manquant" });
+      if (db.streak_freezes.filter((f) => f.user_id === user.id && !f.used_on).length >= 2) return reply(400, { message: "Tu as déjà 2 gels de série, le maximum" });
+      if (balance(user.id) < 40) return reply(400, { message: "Pas assez de pièces" });
+      const row = { id: db.streak_freezes.length + 1, user_id: user.id, price: 40, bought_at: new Date().toISOString(), used_on: null };
+      db.streak_freezes.push(row);
+      return reply(200, row);
+    }
     if (p === "/rest/v1/rpc/buy_item" || p === "/rest/v1/rpc/equip_item") {
       if (!user) return reply(401, { message: "JWT manquant" });
       const body = json() || {};
@@ -383,8 +432,7 @@ function createBackend() {
         if (!item || !item.available || (item.available_from && Date.parse(item.available_from) > Date.now())) return reply(400, { message: "Cet article n'est pas en vente" });
         const mine = db.purchases.filter((x) => x.user_id === user.id);
         if (mine.some((x) => x.item_id === item.id)) return reply(400, { message: "Tu possèdes déjà cet article" });
-        const earned = [...db.quest_claims, ...db.bonuses].filter((c) => c.user_id === user.id).reduce((n, c) => n + c.coins, 0);
-        if (earned - mine.reduce((n, x) => n + x.price, 0) < item.price) return reply(400, { message: "Pas assez de pièces" });
+        if (balance(user.id) < item.price) return reply(400, { message: "Pas assez de pièces" });
         const row = { user_id: user.id, item_id: item.id, price: item.price, created_at: new Date().toISOString() };
         db.purchases.push(row);
         return reply(200, row);

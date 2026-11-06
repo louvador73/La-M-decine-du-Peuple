@@ -2,14 +2,16 @@ import { useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { claimQuest, dailyQuests } from "../api/quests";
 import { loadWallet } from "../api/shop";
+import { getStreak } from "../api/streak";
 import { listSheets } from "../api/sheets";
 import { useAuth } from "../auth/AuthProvider";
 import { LevelBadge, TitleChip } from "../components/Cosmetics";
 import { NewsBanner } from "../components/NewsBanner";
+import { StreakCard } from "../components/StreakCard";
 import { Emblem } from "../components/Emblems";
 import { ErrorBox, Spinner } from "../components/ui";
 import { plural } from "../lib/format";
-import { levelFor, rankFor, streakFor, xpFor } from "../lib/game";
+import { levelFor, rankFor, xpFor } from "../lib/game";
 import { newsFor } from "../lib/news";
 import { isDue } from "../lib/srs";
 import { useAsync } from "../lib/useAsync";
@@ -47,13 +49,13 @@ export function HomePage() {
   const { progress, error: e2 } = useProgress();
   const { data: sheets, error: e3 } = useAsync(listSheets, []);
   const daily = useAsync(async () => {
-    const [quests, wallet] = await Promise.all([dailyQuests(), loadWallet()]);
-    return { quests, wallet };
+    const [quests, wallet, streak] = await Promise.all([dailyQuests(), loadWallet(), getStreak()]);
+    return { quests, wallet, streak };
   }, []);
   const e4 = daily.error;
   if (e1 || e2 || e3 || e4) return <ErrorBox message={(e1 || e2 || e3 || e4)!} />;
   if (!lib || !progress || !sheets || !daily.data) return <Spinner />;
-  const { quests: todayQuests, wallet } = daily.data;
+  const { quests: todayQuests, wallet, streak } = daily.data;
   const { coins, equipped } = wallet;
 
   const now = Date.now();
@@ -65,7 +67,6 @@ export function HomePage() {
 
   const xp = xpFor(progress.attempts) + wallet.earnedXp;
   const { level, into, needed } = levelFor(xp);
-  const streak = streakFor(progress.attempts, now);
   const name = profile?.display_name || profile?.username;
 
   // La quête conseillée : d'abord les erreurs à revoir, sinon de nouveaux QCM, sinon la lecture.
@@ -109,12 +110,12 @@ export function HomePage() {
             <Link className="coins" to="/boutique" title="Dépenser mes pièces dans la boutique">
               <span className="coin" aria-hidden="true" />{plural(coins, "pièce")}
             </Link>
-            <span className={streak ? "streak on" : "streak"}>
-              {streak ? `Série : ${plural(streak, "jour")}` : "Réponds à un QCM pour lancer ta série"}
-            </span>
+            <span className={streak.streak ? "streak on" : "streak"}>🔥 {plural(streak.streak, "jour")}</span>
           </div>
         </div>
       </section>
+
+      <StreakCard s={streak} />
 
       <NewsBanner items={newsFor(new Set(lib.tags.filter((t) => t.category === "UE").map((t) => t.name)))} />
 

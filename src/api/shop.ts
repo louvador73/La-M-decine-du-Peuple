@@ -3,6 +3,7 @@
 import { must, supabase } from "../lib/supabase";
 import type { Equipment, ItemKind, Purchase, ShopItem } from "../types";
 import { listClaims } from "./quests";
+import { listFreezePrices } from "./streak";
 
 export async function listItems(): Promise<ShopItem[]> {
   return must(await supabase.from("shop_items").select("*").order("kind").order("position")) as ShopItem[];
@@ -39,9 +40,9 @@ export interface Wallet {
   equipped: Partial<Record<ItemKind, ShopItem>>;
 }
 
-// Porte-monnaie du joueur : pièces gagnées et offertes moins pièces dépensées, articles possédés et équipés.
+// Porte-monnaie du joueur : pièces gagnées et offertes moins pièces dépensées (cosmétiques et gels de série), articles possédés et équipés.
 export async function loadWallet(): Promise<Wallet> {
-  const [claims, items, purchases, equipment, bonuses] = await Promise.all([listClaims(), listItems(), listPurchases(), getEquipment(), listBonuses()]);
+  const [claims, items, purchases, equipment, bonuses, freezes] = await Promise.all([listClaims(), listItems(), listPurchases(), getEquipment(), listBonuses(), listFreezePrices()]);
   const byId = new Map(items.map((i) => [i.id, i]));
   const equipped: Wallet["equipped"] = {};
   for (const [kind, id] of Object.entries(equipment) as [ItemKind, string | null][]) {
@@ -50,7 +51,7 @@ export async function loadWallet(): Promise<Wallet> {
   }
   return {
     coins: claims.reduce((n, c) => n + c.coins, 0) + bonuses.reduce((n, b) => n + b.coins, 0)
-      - purchases.reduce((n, p) => n + p.price, 0),
+      - purchases.reduce((n, p) => n + p.price, 0) - freezes.reduce((n, p) => n + p, 0),
     earnedXp: claims.reduce((n, c) => n + c.xp, 0),
     bonuses: bonuses.map((b) => b.id),
     items,

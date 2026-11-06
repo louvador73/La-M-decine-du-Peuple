@@ -790,6 +790,33 @@ function check(cond, msg) {
     await page.waitForSelector(".player");
     check(await page.locator(".welcome-pack").count() === 0, "welcome pack : la bannière fermée ne revient pas");
 
+    // Série façon Duolingo : un jour manqué est sauvé par un gel acheté avant, puis achat d'un gel en boutique
+    {
+      const day = (n) => new Date(Date.now() - n * 86400000 + 0).toISOString();
+      const qid = backend.db.questions[0].id;
+      backend.db.attempts = backend.db.attempts.filter((a) => a.user_id !== karimId);
+      for (const n of [0, 2, 3]) backend.db.attempts.push({ id: 900000 + n, user_id: karimId, question_id: qid, mode: "libre", score: 1, discordances: 0, answer: null, created_at: day(n) });
+      backend.db.streak_freezes.push({ id: 1, user_id: karimId, price: 40, bought_at: day(5), used_on: null });
+      await page.goto(BASE + "/");
+      await page.waitForSelector(".streak-card");
+      check((await page.textContent(".streak-count")).includes("3 jours de série") && await page.locator(".streak-day.frozen").count() === 1,
+        "série : le jour manqué d'hier est sauvé par le gel (3 jours, 1 jour gelé)");
+      check(backend.db.streak_freezes[0].used_on !== null && (await page.textContent(".streak-freezes")).includes("0/2"), "série : le gel est consommé");
+      await shot("32-serie");
+      backend.db.bonuses.push({ user_id: karimId, id: "test-gel", label: "Test", coins: 100, created_at: new Date().toISOString() });
+      await page.click(".streak-freezes");
+      await page.waitForSelector("[data-item=gel-serie]");
+      const before = Number((await page.textContent(".shop-wallet")).replace(/\D/g, ""));
+      await page.click("[data-item=gel-serie] .shop-buy");
+      await page.waitForSelector("[data-item=gel-serie] >> text=1/2");
+      const after = Number((await page.textContent(".shop-wallet")).replace(/\D/g, ""));
+      check(after === before - 40 && backend.db.streak_freezes.filter((f) => f.user_id === karimId && !f.used_on).length === 1, "boutique : gel de série acheté (40 pièces)");
+      await page.click("[data-item=gel-serie] .shop-buy");
+      await page.waitForSelector("[data-item=gel-serie] >> text=Stock plein");
+      check(backend.db.streak_freezes.filter((f) => f.user_id === karimId && !f.used_on).length === 2, "boutique : 2 gels au plus en stock");
+      await shot("33-gels");
+    }
+
     // Bureau
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(`${BASE}/libre`);

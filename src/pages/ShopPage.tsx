@@ -1,5 +1,7 @@
 import { useState, type CSSProperties } from "react";
+import { useSearchParams } from "react-router-dom";
 import { buyItem, equipItem, loadWallet } from "../api/shop";
+import { buyStreakFreeze, getStreak, MAX_FREEZES } from "../api/streak";
 import { useAuth } from "../auth/AuthProvider";
 import { LevelBadge, TitleChip } from "../components/Cosmetics";
 import { Chips, ErrorBox, Spinner } from "../components/ui";
@@ -7,11 +9,14 @@ import { plural } from "../lib/format";
 import { useAsync } from "../lib/useAsync";
 import type { ItemKind, ShopItem } from "../types";
 
-const KINDS: [ItemKind, string][] = [
+// « gels » : les gels de série, consommables, à côté des cosmétiques.
+type Tab = ItemKind | "gels";
+const KINDS: [Tab, string][] = [
   ["frame", "Cadres"],
   ["title", "Titres"],
   ["color", "Couleurs"],
   ["theme", "Thèmes"],
+  ["gels", "Gels de série"],
 ];
 
 // Aperçu d'un article : le badge ou le titre tel qu'il apparaîtra sur l'accueil.
@@ -26,14 +31,32 @@ function Preview({ item }: { item: ShopItem }) {
 
 export function ShopPage() {
   const { profile } = useAuth();
-  const { data: wallet, error, reload } = useAsync(loadWallet, []);
-  const [kind, setKind] = useState<ItemKind>("frame");
+  const { data, error, reload } = useAsync(async () => {
+    const [wallet, streak] = await Promise.all([loadWallet(), getStreak()]);
+    return { wallet, streak };
+  }, []);
+  const [params] = useSearchParams();
+  const [kind, setKind] = useState<Tab>(params.get("onglet") === "gels" ? "gels" : "frame");
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
 
   if (error) return <ErrorBox message={error} />;
-  if (!wallet) return <Spinner />;
+  if (!data) return <Spinner />;
+  const { wallet, streak } = data;
   const { coins, items, owned, equipped } = wallet;
+
+  async function buyFreeze() {
+    setBusy("gel");
+    try {
+      await buyStreakFreeze();
+      setMessage({ ok: true, text: "Gel de série acheté : ta série est protégée si tu rates un jour 🧊" });
+      reload();
+    } catch (e) {
+      setMessage({ ok: false, text: (e as Error).message });
+    } finally {
+      setBusy(null);
+    }
+  }
 
   async function act(item: ShopItem, action: "buy" | "equip" | "unequip") {
     setBusy(item.id);
@@ -74,9 +97,28 @@ export function ShopPage() {
         </div>
       </section>
 
-      <Chips value={kind} onChange={(k) => setKind(k as ItemKind)} options={KINDS} />
+      <Chips value={kind} onChange={setKind} options={KINDS} />
       {message && <div className={message.ok ? "daily-msg ok" : "daily-msg bad"} role="status">{message.text}</div>}
 
+      {kind === "gels" ? (
+        <div className="shop-grid">
+          <article className="shop-item shop-freeze" data-item="gel-serie">
+            <div className="shop-visual"><span className="freeze-icon" aria-hidden="true">🧊</span></div>
+            <h3 className="shop-name">Gel de série</h3>
+            <p className="muted small shop-desc">
+              Tu rates un jour ? Le gel protège ta série de {plural(streak.streak, "jour")} 🔥. Utilisé automatiquement, {MAX_FREEZES} au maximum en stock.
+            </p>
+            <div className="freeze-stock">En stock : <strong>{streak.freezes}/{MAX_FREEZES}</strong></div>
+            {streak.freezes >= MAX_FREEZES ? (
+              <span className="btn small-btn" aria-disabled="true">Stock plein</span>
+            ) : (
+              <button type="button" className="btn small-btn shop-buy" disabled={busy !== null || coins < streak.price} onClick={buyFreeze}>
+                <span className="coin" aria-hidden="true" />{streak.price}
+              </button>
+            )}
+          </article>
+        </div>
+      ) : (
       <div className="shop-grid">
         {shown.map((item) => {
           const has = owned.has(item.id);
@@ -103,6 +145,7 @@ export function ShopPage() {
           );
         })}
       </div>
+      )}
     </>
   );
 }

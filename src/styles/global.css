@@ -904,3 +904,31 @@ a.news-item:hover { background: var(--accent-soft); }
 .news-new { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; padding: 1px 8px; border-radius: 99px; background: var(--accent); color: var(--surface); }
 .news-date { flex: none; font-size: 12px; color: var(--muted); white-space: nowrap; padding-top: 2px; }
 .news-more { margin-top: 6px; }
+
+/* Série façon Duolingo (accueil) et gels de série (boutique) */
+.streak-card { display: flex; align-items: center; gap: 16px; padding: 14px 18px; }
+.streak-flame { flex: none; font-size: 44px; line-height: 1; filter: grayscale(1); opacity: .45; }
+.streak-card.lit .streak-flame { filter: none; opacity: 1; animation: streak-pop .6s ease-out; }
+@keyframes streak-pop { 0% { transform: scale(.6); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
+.streak-main { flex: 1; min-width: 0; }
+.streak-count { font-size: 18px; }
+.streak-count strong { font-size: 26px; color: var(--q-ancrage); }
+.streak-week { list-style: none; margin: 10px 0 0; padding: 0; display: flex; gap: 6px; }
+.streak-day { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; color: var(--muted); }
+.streak-dot {
+  width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 15px;
+  background: color-mix(in srgb, var(--text) 8%, transparent); border: 2px solid transparent;
+}
+.streak-day.done .streak-dot { background: color-mix(in srgb, var(--q-ancrage) 22%, var(--surface)); border-color: var(--q-ancrage); }
+.streak-day.frozen .streak-dot { background: #dbeafe; border-color: #60a5fa; }
+.streak-day.today .streak-dot { border: 2px dashed var(--q-ancrage); }
+.streak-day.today .streak-letter, .streak-day.done:last-child .streak-letter { font-weight: 800; color: var(--text); }
+.streak-side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-align: right; }
+.streak-freezes { font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 99px; background: #dbeafe; color: #1e40af; white-space: nowrap; }
+@media (max-width: 560px) {
+  .streak-card { flex-wrap: wrap; gap: 10px 14px; }
+  .streak-flame { font-size: 36px; }
+  .streak-side { flex-direction: row; width: 100%; justify-content: space-between; align-items: center; }
+}
+.freeze-icon { font-size: 52px; line-height: 1; }
+.freeze-stock { font-size: 14px; margin: 4px 0 8px; }
