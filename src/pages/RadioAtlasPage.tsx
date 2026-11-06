@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { CtSlice } from "../components/CtSlice";
 import { Chips } from "../components/ui";
 import { RADIO_SLICES, type RadioSlice } from "../lib/radio";
-import { quizMarks, RADIO_IMAGE_FAMILIES, RADIO_IMAGES, radioImageUrl, type RadioImage } from "../lib/radioImages";
+import { quizMarks, quizTarget, RADIO_IMAGE_FAMILIES, RADIO_IMAGES, radioImageUrl, radioQuizUrl, type RadioImage } from "../lib/radioImages";
 import { shuffle } from "../lib/shuffle";
 
 type Mode = "atlas" | "quiz";
@@ -35,6 +35,22 @@ function CourseImage({ img }: { img: RadioImage }) {
       </button>
       {zoom && <ImageZoom img={img} onClose={() => setZoom(false)} />}
     </>
+  );
+}
+
+// Quiz « Repérer une structure » : seulement la vue où se trouve le repère, légendes effacées,
+// et un « ? » à la place de la légende demandée.
+function MarkedImage({ img, mark }: { img: RadioImage; mark: string }) {
+  const t = quizTarget(img, mark)!;
+  const [px, py, pw, ph] = t.panel;
+  const [bx, by, bw, bh] = t.box;
+  const pct = (v: number, of: number) => `${(100 * v) / of}%`;
+  return (
+    <div className="radio-img radio-marked" style={{ aspectRatio: `${pw} / ${ph}` }}>
+      <img src={radioQuizUrl(img)} alt="Image de radiologie, légendes masquées"
+        style={{ width: pct(img.w, pw), left: pct(-px, pw), top: pct(-py, ph) }} />
+      <span className="radio-mark" style={{ left: pct(bx + bw / 2 - px, pw), top: pct(by + bh / 2 - py, ph) }} aria-label="Repère demandé">?</span>
+    </div>
   );
 }
 
@@ -179,9 +195,9 @@ function Quiz({ kind, onRestart }: { kind: QuizKind; onRestart: () => void }) {
       <article className="ecg-card radio-img-card" key={`${q.img.id}-${i}`} data-quiz={q.kind}>
         <div className="ecg-head">
           <span className="ecg-family">{q.kind === "anatomie" ? "Anatomie" : picked ? q.img.family : "Image à interpréter"}</span>
-          <h2 className="ecg-title">{q.kind === "anatomie" ? <>Que désigne le repère « {q.mark} » ?</> : picked ? q.img.title : "Quel est le diagnostic ?"}</h2>
+          <h2 className="ecg-title">{q.kind === "anatomie" ? (picked ? <>Le repère « {q.mark} »</> : "Que désigne le repère « ? » ?") : picked ? q.img.title : "Quel est le diagnostic ?"}</h2>
         </div>
-        <CourseImage img={q.img} />
+        {q.kind === "anatomie" ? <MarkedImage img={q.img} mark={q.mark!} /> : <CourseImage img={q.img} />}
         <div className="ecg-choices">
           {q.choices.map((c) => (
             <button key={c} type="button" disabled={picked !== null} aria-pressed={selected === c}
@@ -196,6 +212,7 @@ function Quiz({ kind, onRestart }: { kind: QuizKind; onRestart: () => void }) {
         {picked !== null && (
           <div className="ecg-body">
             <p className={ok ? "ecg-verdict ok" : "ecg-verdict bad"}>{ok ? "Bien vu !" : `Raté : c'était ${q.answer}.`}</p>
+            {q.kind === "anatomie" && <CourseImage img={q.img} />}
             <p className="radio-caption">{q.img.caption}</p>
             <Legend img={q.img} />
             {slice && <SchemaToggle slice={slice} />}

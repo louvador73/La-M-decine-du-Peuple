@@ -362,6 +362,20 @@ describe("images du cours de radiologie", () => {
     expect(RADIO_IMAGES.filter((i) => i.diagnosis).length).toBeGreaterThanOrEqual(25);
     const { quizMarks } = await import("./radioImages");
     expect(RADIO_IMAGES.filter((i) => quizMarks(i).length >= 3).length).toBeGreaterThanOrEqual(10);
+    // Quiz « repérer une structure » : chaque repère a sa vue et sa légende, et l'image sans légendes existe.
+    const { quizTarget } = await import("./radioImages");
+    const { existsSync } = await import("node:fs");
+    for (const im of RADIO_IMAGES) {
+      const marks = quizMarks(im);
+      if (marks.length < 3) continue;
+      expect(existsSync(`public/radio-quiz/${im.file}`), im.file).toBe(true);
+      for (const [k] of marks) {
+        const t = quizTarget(im, k)!;
+        const [px, py, pw, ph] = t.panel;
+        expect(px >= 0 && py >= 0 && px + pw <= im.w && py + ph <= im.h, `${im.id} : vue dans l'image`).toBe(true);
+        expect(t.box[0] + t.box[2] / 2 > px && t.box[1] + t.box[3] / 2 > py, `${im.id} ${k}`).toBe(true);
+      }
+    }
   });
 });
 

@@ -502,6 +502,9 @@ function check(cond, msg) {
       await rx.screenshot({ path: path.join(OUT, "17f-radio-quiz.png") });
       await rx.click(".chip:has-text('Repérer une structure')");
       check(/Que désigne le repère/.test(await rx.textContent(".ecg-title")), "radio : quiz « repérer une structure »");
+      check((await rx.textContent(".ecg-title")) === "Que désigne le repère « ? » ?" && await rx.isVisible(".radio-marked .radio-mark")
+        && /\/radio-quiz\//.test(await rx.getAttribute(".radio-marked img", "src")), "radio : repère sans sa légende, sur l'image aux légendes masquées");
+      await rx.screenshot({ path: path.join(OUT, "17g-radio-repere.png") });
       const n = await rx.evaluate(() => Number(document.querySelector(".ecg-quiz-head .muted")?.textContent?.split("/ ")[1]));
       for (let k = 0; k < n; k++) { await rx.click(".ecg-choice >> nth=1"); await rx.click(".ecg-validate"); await rx.click(".radio-next"); }
       check(/\d+ \/ \d+/.test(await rx.textContent(".radio-end .big")), "radio : score en fin de partie");

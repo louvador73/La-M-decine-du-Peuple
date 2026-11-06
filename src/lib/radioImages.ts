@@ -1,5 +1,7 @@
 // Images des cours du SEPI 3 de cardio (figures des cours d'Amine, d'après les diaporamas de la fac),
 // publiées avec l'accord de Lounis (04/11). Fichiers dans qcm-images/radio/ (envoyés par la fonction social-upload).
+import radioLabels from "./radioLabels.json";
+
 // Généré depuis les PDF du dossier « SEPI 3 » du Drive d'Amine : légendes reprises des cours.
 
 export interface RadioImage {
@@ -166,9 +168,29 @@ for (const im of RADIO_IMAGES) {
   if (SCHEMA[im.id]) im.schema = SCHEMA[im.id];
 }
 
-// Repères d'une image d'anatomie utilisables en quiz : un numéro ou un sigle écrit sur l'image.
+// Repères d'une image d'anatomie utilisables en quiz : un numéro ou un sigle écrit sur l'image,
+// dont on connaît l'emplacement (radioLabels.json) pour le cacher et le remplacer par un « ? ».
 const NOT_A_MARK = /\/|^(Bleu|Gris|Rouge|Jaune|Orange|Flèche|Flèches|À gauche|À droite)/;
 export function quizMarks(img: RadioImage): [string, string][] {
   if (img.family !== "Anatomie TDM du médiastin" || !img.legend) return [];
-  return img.legend.filter(([k]) => k.length <= 8 && !NOT_A_MARK.test(k));
+  return img.legend.filter(([k]) => k.length <= 8 && !NOT_A_MARK.test(k) && quizTarget(img, k));
+}
+
+type Box = [number, number, number, number];
+interface LabelSpec { panels: Box[]; labels: (string | number | null)[][] }
+const LABELS = radioLabels as unknown as Record<string, LabelSpec>;
+
+// Image du quiz sans ses légendes (public/radio-quiz, générée par seed/radio-quiz/mask.py).
+export const radioQuizUrl = (img: RadioImage) => `/radio-quiz/${img.file}`;
+
+// Pour un repère : la vue de l'image où il se trouve (premier cadre qui le contient) et l'emplacement de sa légende.
+export function quizTarget(img: RadioImage, mark: string): { panel: Box; box: Box } | null {
+  const spec = LABELS[img.id];
+  if (!spec) return null;
+  const boxes = spec.labels.filter((l) => l[0] === mark).map((l) => l.slice(1, 5) as Box);
+  for (const panel of spec.panels) {
+    const box = boxes.find(([x, y, w, h]) => x + w / 2 >= panel[0] && x + w / 2 <= panel[0] + panel[2] && y + h / 2 >= panel[1] && y + h / 2 <= panel[1] + panel[3]);
+    if (box) return { panel, box };
+  }
+  return null;
 }
