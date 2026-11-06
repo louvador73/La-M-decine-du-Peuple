@@ -18,7 +18,7 @@ Q Une interne a été exposée sans masque à ce patient. Comment rechercher che
 + Une IDR à la tuberculine | Vrai : hypersensibilité retardée, lue à 72 h.
 + Un test IGRA (QuantiFERON) | Vrai : dosage de l'interféron gamma, non influencé par le BCG, à faire 8 à 12 semaines après le contact.
 - Une PCR sur ses expectorations | Faux : inutile chez un sujet contact asymptomatique, non malade.
-- Une radiographie prouvant à elle seule l'infection récente | Faux : la radiographie ne diagnostique pas une infection latente chez un contact asymptomatique.
+- Une radiographie de thorax, qui suffirait à affirmer une infection récente | Faux : la radiographie ne diagnostique pas une infection latente chez un contact asymptomatique.
 - Une sérologie de la tuberculose | Faux : il n'existe pas de sérologie fiable de la tuberculose.
 ! IDR et IGRA explorent la tuberculose latente / l'enquête contact ; l'IGRA n'est pas faussé par le BCG. Ils prouvent une réponse immunitaire, pas une tuberculose maladie.
 Q Le patient a une tuberculose pulmonaire maladie. Quelles propositions concernant le traitement et la prévention sont exactes ?

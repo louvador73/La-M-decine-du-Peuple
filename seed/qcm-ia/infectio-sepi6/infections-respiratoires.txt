@@ -4,8 +4,8 @@ Q Quels sont les arguments en faveur d'une pneumonie aiguë communautaire plutô
 + La fièvre élevée d'apparition brutale | Vrai : la pneumonie associe un début brutal et une fièvre élevée.
 + Les crépitants et la matité en foyer | Vrai : ils traduisent une atteinte du parenchyme (condensation alvéolaire).
 + La CRP très élevée et l'hyperleucocytose à polynucléaires | Vrai : évocatrices d'une infection bactérienne du parenchyme.
-- La radiographie de thorax est toujours normale | Faux : la pneumonie donne une image radiologique, contrairement à la bronchite.
-- Une bronchite justifierait d'emblée une antibiothérapie | Faux : la bronchite aiguë est le plus souvent virale et ne nécessite pas d'antibiotique.
++ Une opacité à la radiographie de thorax confirmerait l'atteinte du parenchyme | Vrai : la pneumonie donne une image radiologique, la bronchite une radiographie normale.
+- La bronchite aiguë est le plus souvent d'origine bactérienne | Faux : elle est le plus souvent virale et ne nécessite pas d'antibiotique.
 ! Pneumonie = atteinte du parenchyme (foyer clinique + image radiologique) ; la bronchite est le plus souvent virale, radiographie normale, sans antibiotique.
 Q Cette pneumonie n'a aucun signe de gravité. Quels examens microbiologiques réalisez-vous en première intention ?
 - Des hémocultures systématiques | Faux : les hémocultures ne sont pas systématiques dans une PAC sans signe de gravité.
@@ -16,17 +16,17 @@ Q Cette pneumonie n'a aucun signe de gravité. Quels examens microbiologiques r�
 ! Piège classique : PAC sans signe de gravité = aucun examen microbiologique, traitement probabiliste.
 Q L'image est une opacité homogène systématisée de la base gauche (pneumonie franche lobaire aiguë). Quelle(s) bactérie(s) évoquez-vous en priorité ?
 + Streptococcus pneumoniae | Vrai : le pneumocoque est la 1re cause de PFLA.
-+ Haemophilus influenzae | Vrai : cause possible, surtout sur terrain bronchopathe.
++ Haemophilus influenzae | Vrai : cité par le cours parmi les bactéries des PFLA.
++ Staphylococcus aureus dans un contexte post-grippal | Vrai : cité par le cours parmi les bactéries des PFLA.
 - Mycoplasma pneumoniae | Faux : il donne une pneumonie interstitielle, pas une PFLA.
-- Legionella pneumophila par transmission interhumaine | Faux : Legionella ne se transmet pas entre humains (aérosols d'eau).
-- Chlamydia psittaci chez un sujet sans contact aviaire | Faux : la psittacose suppose un contact avec des oiseaux.
-! PFLA (opacité homogène systématisée) → pneumocoque en premier, puis H. influenzae ; les pneumonies interstitielles évoquent les intracellulaires.
+- Chlamydia pneumoniae | Faux : bactérie intracellulaire des pneumonies interstitielles.
+! PFLA (opacité homogène systématisée) → pneumocoque en premier, H. influenzae, S. aureus post-grippal ; les pneumonies interstitielles évoquent Mycoplasma, Chlamydia, Legionella.
 Q* La culture est positive. Quel test différencie au laboratoire S. pneumoniae des autres streptocoques alpha-hémolytiques ?
 + Le disque d'optochine (pneumocoque sensible) | Vrai : le pneumocoque est sensible à l'optochine, les autres streptocoques alpha-hémolytiques (S. mitis…) sont résistants.
 - La catalase | Faux : tous les streptocoques sont catalase négative, elle ne distingue pas les espèces.
 - La coagulase | Faux : test du staphylocoque, pas des streptocoques.
 - La recherche de nitrates | Faux : sans rapport avec l'identification du pneumocoque.
-- La sensibilité à la bacitracine | Faux : oriente vers le streptocoque A, pas le pneumocoque.
+- La spectrométrie de masse (MALDI-TOF) | Faux : elle confond S. pneumoniae et S. mitis/oralis.
 ! La spectrométrie de masse confond S. pneumoniae et S. mitis/oralis : c'est l'optochine (pneumocoque sensible) qui les sépare.
 Q Le pneumocoque isolé est un PSDP (pneumocoque de sensibilité diminuée à la pénicilline). Quelles propositions sont exactes ?
 + La résistance est due à une modification des PLP (protéines de liaison aux pénicillines) | Vrai : par acquisition d'ADN exogène, pas par bêta-lactamase.
@@ -55,7 +55,7 @@ Q Une femme de 27 ans tousse depuis 15 jours par quintes, sans fièvre, avec rep
 + Il faut évoquer la coqueluche devant une toux de plus de 7 jours, sans fièvre, en quintes | Vrai : toux nocturne, insomniante, avec contage.
 + Le traitement repose sur un macrolide (azithromycine) | Vrai : il réduit la contagiosité mais est inefficace sur les quintes déjà installées.
 - La coqueluche s'accompagne d'une fièvre élevée | Faux : la maladie est apyrétique (effet purement toxinique).
-- Il existe une transmission materno-fœtale de B. pertussis | Faux : pas de transmission materno-fœtale ; la vaccination de la femme enceinte protège le nourrisson (anticorps transmis).
+- Il existe une transmission materno-fœtale de B. pertussis | Faux : pas de transmission materno-fœtale ; on protège le nourrisson par le rappel vaccinal à chaque grossesse et le cocooning.
 ! Coqueluche : toux prolongée en quintes, apyrétique ; diagnostic par PCR ; azithromycine ; vaccination de la femme enceinte et cocooning.
 Q Concernant Legionella pneumophila et l'antigénurie Legionella, quelles propositions sont exactes ?
 + L'antigénurie ne détecte que L. pneumophila sérogroupe 1 | Vrai : soit environ 90 % des cas.

@@ -1,12 +1,12 @@
 # DP Diarrhée sous antibiotiques
 @ Une patiente de 68 ans, hospitalisée en réanimation et traitée depuis une semaine par antibiotiques pour une pneumonie, présente une diarrhée liquide abondante, fébrile et douloureuse.
 Q* Quelle bactérie devez-vous rechercher en priorité ?
-+ Clostridioides difficile | Vrai : 1re cause de diarrhée post-antibiotique à l'hôpital (dysmicrobisme).
++ Clostridium difficile | Vrai : 1re cause de diarrhée post-antibiotique à l'hôpital (dysmicrobisme).
 - Escherichia coli producteur de Shiga-toxine | Faux : lié au steak haché, pas à l'antibiothérapie hospitalière.
 - Salmonella non typhique | Faux : contexte de toxi-infection alimentaire, pas de diarrhée post-antibiotique.
 - Campylobacter jejuni | Faux : entérite d'origine alimentaire (volaille), pas post-antibiotique.
-! Diarrhée survenant sous/après antibiotiques à l'hôpital → Clostridioides difficile en priorité.
-Q À propos de Clostridioides difficile, quelles propositions sont exactes ?
+! Diarrhée survenant sous/après antibiotiques à l'hôpital → Clostridium difficile en priorité.
+Q À propos de Clostridium difficile, quelles propositions sont exactes ?
 + C'est un bacille à Gram positif | Vrai : attention, bacille et non cocci.
 + C'est une bactérie anaérobie stricte | Vrai.
 + Il est sporulé | Vrai : les spores résistent dans l'environnement et au gel hydro-alcoolique.

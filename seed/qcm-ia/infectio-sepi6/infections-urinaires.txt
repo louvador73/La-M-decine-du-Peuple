@@ -1,6 +1,6 @@
 # DP ECBU chez une femme jeune
 @ Mme M., 30 ans, consulte pour des brûlures mictionnelles et une pollakiurie sans fièvre ni douleur lombaire. Vous suspectez une cystite aiguë simple.
-Q Concernant la stratégie diagnostique de cette cystite aiguë simple, quelle proposition est exacte ?
+Q* Concernant la stratégie diagnostique de cette cystite aiguë simple, quelle proposition est exacte ?
 + Une bandelette urinaire seule suffit | Vrai : dans la cystite aiguë simple, la BU seule est recommandée (forte valeur prédictive négative).
 - Un ECBU est systématique | Faux : l'ECBU n'est pas indiqué dans la cystite aiguë simple.
 - Des hémocultures sont nécessaires | Faux : pas de fièvre, pas de bactériémie ; hémocultures inutiles.

@@ -27,8 +27,12 @@ Q À propos de Streptococcus agalactiae (streptocoque B), quelles propositions s
 - C'est un bacille à Gram négatif | Faux : c'est un cocci à Gram positif en chaînettes, bêta-hémolytique, groupe B de Lancefield.
 - Le portage vaginal est stable durant toute la grossesse | Faux : il est inconstant (environ 18 % des femmes changent de statut entre le dépistage et l'accouchement).
 ! Streptocoque B : 1re cause d'infection néonatale précoce ; dépistage vaginal 34-38 SA ; antibioprophylaxie per-partum par amoxicilline.
-R Classez par fréquence décroissante les étiologies des infections bactériennes néonatales en France.
-= S. agalactiae > E. coli > Listeria; streptocoque B > E. coli K1 > Listeria; S. agalactiae puis E. coli puis L. monocytogenes
+Q* Classez par fréquence décroissante les étiologies des infections bactériennes néonatales en France.
++ 1. S. agalactiae, 2. E. coli, 3. L. monocytogenes | Vrai : c'est l'ordre à retenir (streptocoque B en tête).
+- 1. E. coli, 2. S. agalactiae, 3. L. monocytogenes | Faux : E. coli est la 2e cause, derrière le streptocoque B.
+- 1. L. monocytogenes, 2. S. agalactiae, 3. E. coli | Faux : la listériose néonatale est la plus rare des trois.
+- 1. S. agalactiae, 2. L. monocytogenes, 3. E. coli | Faux : E. coli (K1) passe avant Listeria.
+- 1. E. coli, 2. L. monocytogenes, 3. S. agalactiae | Faux : ordre inversé, le streptocoque B est la 1re cause.
 ! Ordre à retenir : 1. S. agalactiae (streptocoque B) → 2. E. coli (K1) → 3. L. monocytogenes.
 Q À propos d'Escherichia coli dans les infections néonatales, quelles propositions sont exactes ?
 + C'est la 2e cause d'infection néonatale après le streptocoque B | Vrai.
@@ -38,5 +42,5 @@ Q À propos d'Escherichia coli dans les infections néonatales, quelles proposit
 - C'est un cocci à Gram positif | Faux : c'est un bacille à Gram négatif.
 ! E. coli : 2e cause d'infection néonatale ; K1 = méningites néonatales ; bactériurie asymptomatique à traiter pendant la grossesse.
 R Mme G. consulte à 24 SA pour une fièvre à 38,4 °C. Quel est le prélèvement le plus pertinent pour un diagnostic bactériologique ?
-= Hémocultures; hémoculture; les hémocultures
+= Hémocultures; hémoculture; les hémocultures; des hémocultures; une hémoculture; hémocultures maternelles
 ! Devant une fièvre chez la femme enceinte, les hémocultures sont le prélèvement clé (recherche d'une bactériémie, notamment à Listeria).

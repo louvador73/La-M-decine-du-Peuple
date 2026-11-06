@@ -19,7 +19,7 @@ Q Quels examens réalisez-vous pour confirmer le diagnostic ?
 + Des hémocultures en raison de la fièvre | Vrai : indiquées chez le patient fébrile, surtout sur terrain fragile.
 + La culture de l'aliment incriminé en contexte de TIAC | Vrai : pour confirmer et typer.
 - Une sérologie, examen de référence d'une diarrhée | Faux : la sérologie n'a aucun intérêt pour une diarrhée (réactions croisées).
-- Aucun examen n'est utile, le traitement est toujours probabiliste | Faux : la coproculture oriente et donne l'antibiogramme.
++ Une PCR multiplex sur les selles | Vrai : les PCR syndromiques sur selles sont utilisables pour rechercher les entéropathogènes.
 ! Diarrhée bactérienne : coproculture (peu sensible, à répéter), hémocultures si fièvre ; la sérologie est inutile.
 Q* Quel est le milieu sélectif utilisé pour isoler les salmonelles et les shigelles ?
 + Le milieu de Hektoen | Vrai : colonies à centre noir pour Salmonella/Shigella.
@@ -38,7 +38,7 @@ Q À propos de Campylobacter jejuni, quelles propositions sont exactes ?
 Q Concernant les mécanismes des entérites bactériennes, quelles propositions sont exactes ?
 + Une intoxication toxinique pure (S. aureus, B. cereus) donne une incubation courte avec vomissements, sans fièvre | Vrai : toxine préformée dans l'aliment.
 + Un mécanisme invasif (Salmonella, Shigella, Campylobacter) donne un syndrome dysentérique fébrile | Vrai : glaires, sang, fièvre.
-+ La diarrhée post-antibiotique relève surtout de Clostridioides difficile | Vrai : dysmicrobisme.
++ La diarrhée post-antibiotique relève surtout de Clostridium difficile | Vrai : dysmicrobisme.
 - Le syndrome cholériforme s'accompagne d'une forte fièvre | Faux : diarrhée aqueuse sans fièvre (toxine cholérique).
 - La fièvre est présente dans les intoxications toxiniques pures | Faux : pas de fièvre (la toxine ne multiplie pas la bactérie dans l'organisme).
 ! Toxinique pur = vomissements précoces sans fièvre ; cholériforme = diarrhée aqueuse sans fièvre ; invasif = dysenterie fébrile ; post-antibiotique = C. difficile.
@@ -46,7 +46,7 @@ Q Le syndrome hémolytique et urémique (SHU) peut compliquer une entérite bact
 + Il est dû aux E. coli producteurs de Shiga-toxine (STEC/EHEC) | Vrai : vérotoxine, viande de bœuf mal cuite (steak haché).
 + Il peut aussi compliquer une shigellose | Vrai : Shiga-toxine de Shigella.
 + Les antibiotiques peuvent aggraver le SHU | Vrai : à éviter dans ces situations.
-- Il est dû à Clostridioides difficile | Faux : C. difficile ne donne pas de SHU.
+- Il est dû à Clostridium difficile | Faux : C. difficile ne donne pas de SHU.
 - Yersinia enterocolitica est la cause principale du SHU | Faux : Yersinia (psychrophile) donne des arthrites réactionnelles, pas le SHU.
 ! SHU : STEC (steak haché) et Shigella (Shiga-toxine) ; les antibiotiques l'aggravent ; ni C. difficile ni Yersinia.
 Q À propos de Yersinia enterocolitica, quelles propositions sont exactes ?
