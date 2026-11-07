@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-07", icon: "⚖️", title: "Annales UNESS de LCA", ue: "LCA", to: "/libre",
+    text: "15 questions de médecine légale et déontologie (certificats, plaies, autopsie, secret, ordonnances), corrigées et expliquées." },
   { date: "2026-11-06", icon: "📱", title: "L'appli sur ton téléphone",
     text: "Installe La Médecine du Peuple sur ton écran d'accueil : plein écran, icône, ouverture en un geste." },
   { date: "2026-11-06", icon: "⚔️", title: "Les duels arrivent", to: "/duels",

@@ -1,0 +1,98 @@
+# Format : « # SQI » pour des questions isolées, « Q énoncé » (QRM), « + » proposition juste / « - » fausse, « | » sépare l'explication, « ! » commentaire.
+# « Annales UNESS » de LCA (médecine légale, déontologie, prescription) fournies par Lounis le 07/11, corrigé de la plateforme UNESS. Questions recopiées telles quelles (anglais et français).
+# SQI
+Q The aim(s) of the corpse examination is(are) :
+- to determine exactly the cause of the death | Faux. L'examen externe du corps (levée de corps) ne donne qu'une orientation : seule l'autopsie peut établir précisément la cause du décès.
++ to certify the death | Vrai. Le premier but de l'examen du corps est de constater et certifier le décès (certificat de décès).
++ to determine approximately the date of the death | Vrai. Les signes cadavériques (rigidité, lividités, température, putréfaction) permettent d'estimer approximativement le délai post mortem, jamais une heure exacte.
+- to always avoid an autopsy | Faux. L'examen du corps peut au contraire conduire à demander une autopsie (obstacle médico-légal, mort suspecte).
+- all others answers are wrong | Faux. Les propositions B et C sont justes.
+! Examen du corps (levée de corps) : certifier la mort, estimer le délai post mortem, rechercher des signes de violence et repérer un obstacle médico-légal. La cause exacte du décès relève de l'autopsie.
+Q a haematoma is
++ a blood accumulation in a recently formed cavity | Vrai. L'hématome est une collection de sang dans une néocavité créée par le traumatisme.
+- a blood infiltration in subcutaneous tissue | Faux. Une infiltration de sang dans les tissus sans cavité, c'est l'ecchymose.
++ the result of a blunt trauma | Vrai. Comme l'ecchymose, l'hématome est le plus souvent dû à un choc avec un objet contondant.
+- always associated with a loss skin | Faux. La peau est souvent intacte au-dessus d'un hématome ; une perte de substance cutanée n'est pas obligatoire.
+- all the others answers are wrong | Faux. Les propositions A et C sont justes.
+! Ecchymose = infiltration sanguine des tissus ; hématome = collection de sang dans une néocavité. Attention, la question 7 (en français) a un corrigé différent sur ce point.
+Q In case of injury by a knife, your examination can find :
++ clear margins | Vrai. Une plaie par arme blanche (couteau) a des berges nettes, régulières, sans pont tissulaire.
+- irregular margins | Faux. Des berges irrégulières évoquent une plaie contuse (objet contondant).
+- powder tattoing | Faux. Le tatouage de poudre se voit dans les plaies par arme à feu tirées à courte distance.
+- star shape and bridges | Faux. Une plaie étoilée avec ponts cutanés évoque une plaie contuse ou un tir à bout touchant, pas un couteau.
+- all the others answers are wrong | Faux. La proposition A est juste.
+! Arme blanche : berges nettes, angles aigus, pas de ponts. Objet contondant : berges irrégulières, ponts cutanés, ecchymose autour.
+Q In a certificate we can find :
++ the identification of the examinated person | Vrai. Le certificat identifie la personne examinée (nom, prénom, date de naissance).
++ the identification of the editor | Vrai. Le médecin rédacteur s'identifie (nom, qualité, adresse, signature).
+- the identification of the perpetrator of the blows | Faux. Le médecin ne nomme jamais l'auteur des faits : il rapporte les dires de la victime au conditionnel, sans accuser.
++ the date of the certificate | Vrai. Le certificat est daté (date de l'examen et de la rédaction).
+- all the others answers are wrong | Faux. Les propositions A, B et D sont justes.
+! Certificat : identité du médecin et de la personne examinée, dires rapportés entre guillemets, constatations objectives, ITT éventuelle, date et signature. Jamais le nom d'un auteur présumé.
+Q La déontologie
+- est synonyme d'éthique | Faux. L'éthique est une réflexion sur les valeurs ; la déontologie est l'ensemble des devoirs et règles d'une profession.
++ est prévue au code de déontologie | Vrai. Les devoirs des médecins sont rassemblés dans le code de déontologie médicale, intégré au code de la santé publique.
++ existait avant le code de déontologie | Vrai. Les règles déontologiques existaient avant leur codification (serment d'Hippocrate, usages professionnels).
++ donne des règles de bonne conduite vis à vis des autres professions de santé | Vrai. Le code règle aussi les relations avec les confrères et les autres professionnels de santé (confraternité, collaboration).
+- toutes les autres propositions sont fausses | Faux. Les propositions B, C et D sont justes.
+Q L'information donnée par le professionnel de santé au patient
+- n'est nécessaire qu'en cas de chirurgie | Faux. L'information est due pour tout acte, investigation, traitement ou prévention proposé.
++ est prévue au code de déontologie | Vrai. Le code de déontologie impose une information loyale, claire et appropriée (elle figure aussi dans la loi du 4 mars 2002).
+- doit être exhaustive | Faux. Elle doit être loyale, claire et appropriée, adaptée au patient, pas exhaustive.
++ est destinée à permettre le consentement du patient | Vrai. Sans information, pas de consentement libre et éclairé.
+- toutes les autres propositions sont fausses | Faux. Les propositions B et D sont justes.
+Q L'hématome
++ est synonyme d'ecchymose | Vrai selon le corrigé UNESS. Point discuté : classiquement, l'ecchymose est une infiltration de sang dans les tissus et l'hématome une collection dans une néocavité (voir la question 2, en anglais, où cette définition est retenue).
++ correspondent à une néocavité remplie de sang | Vrai. C'est la définition de l'hématome.
++ peut être cutané ou viscéral | Vrai. Il peut siéger sous la peau ou dans un organe (foie, rate, cerveau…).
++ est souvent la résultant d'un choc avec un objet contendant | Vrai. Le mécanisme habituel est un choc avec un objet contondant.
+- toutes les autres propositions sont fausses | Faux. Les propositions A, B, C et D sont justes selon le corrigé.
+Q L'examen d'une plaie par arme à feu
++ permet de proposer une distance de tir | Vrai. La présence ou non de tatouage de poudre, d'estompage ou de brûlure oriente vers un tir à bout touchant, à courte ou à longue distance.
++ permet de distinguer l'orifice d'entrée de l'orifice de sortie s'il existe | Vrai. L'orifice d'entrée a une collerette érosive ; l'orifice de sortie est souvent plus grand, irrégulier, éversé.
+- permet au médecin de déterminer le type d'arme | Faux. Le type d'arme relève de l'expertise balistique, pas de l'examen médical de la plaie.
+- permet de déterminer le temps de survie | Faux. L'examen de la plaie ne renseigne pas sur la durée de survie après le tir.
+- toutes les autres propositions sont fausses | Faux. Les propositions A et B sont justes.
+Q Les certificats de décès
+- parviennent sous forme anonyme à la mairie | Faux. La mairie reçoit le volet administratif, nominatif, pour l'état civil ; le volet médical reste fermé.
++ parviennent sous forme anonyme à l'INSERM mais avec les causes et circonstances de décès | Vrai. Le volet médical, anonymisé, est exploité par l'INSERM (CépiDc) pour la statistique des causes de décès.
++ parviennent sous forme anonyme à l'INSEE | Vrai selon le corrigé UNESS. Point discuté : l'INSEE reçoit les données d'état civil transmises par la mairie, sans les causes médicales du décès.
++ l'ARS s'intéresse aux causes de décès | Vrai. L'ARS est destinataire du volet médical pour la veille sanitaire (alerte, maladies à déclaration obligatoire).
+- toutes les autres propositions sont fausses | Faux. Les propositions B, C et D sont justes.
+Q Les brulures
+- de deuxième degré profondes sont hémorragiques | Faux selon le corrigé UNESS. Le 2e degré profond donne une peau blanchâtre ou rouge, peu sensible, mais pas une lésion hémorragique.
++ sont graves par leur surface | Vrai. La gravité dépend surtout de la surface brûlée (et de la profondeur, du siège, du terrain).
+- leur examen permet de déterminer le mécanisme de brulure | Faux selon le corrigé UNESS. Point discuté : l'aspect oriente (flamme, liquide, contact), mais l'examen seul ne suffit pas à affirmer le mécanisme.
++ les os peuvent être atteint en cas de carbonisation | Vrai. La carbonisation peut atteindre les plans profonds jusqu'à l'os.
+- toutes les autres propositions sont fausses | Faux. Les propositions B et D sont justes.
+Q A propos des ordonnances
+- elle concerne seulement de médicaments | Faux. Une ordonnance peut aussi prescrire des examens, des soins (kiné, infirmiers), des dispositifs médicaux, un transport…
++ la prescription en DCI est obligatoire | Vrai. Depuis 2015, les médicaments doivent être prescrits en dénomination commune internationale.
++ le RPPS du médecin prescripteur doit figurer sur l'ordonnance | Vrai. Le numéro RPPS identifie le prescripteur.
++ les ordonnances bizone permettent une prise en charge à 100% pour les affections longues durées | Vrai. La partie haute concerne l'ALD (prise en charge à 100 %), la partie basse les soins sans rapport avec l'ALD.
+- toutes les autres propositions sont fausses | Faux. Les propositions B, C et D sont justes.
+Q A propos des prescriptions de stupéfiants
+- toute prescription est interdite | Faux. Les stupéfiants peuvent être prescrits (morphine, méthadone…), avec des règles particulières.
++ la prescription en DCI est obligatoire | Vrai. Comme tout médicament, et le nom, le dosage et la posologie sont écrits en toutes lettres.
+- la règle des 7 jours est systématique | Faux. La durée maximale dépend du produit (7, 14 ou 28 jours selon les cas) : 7 jours n'est pas une règle générale.
++ les ordonnances doivent être sécurisées | Vrai. Les stupéfiants se prescrivent sur ordonnance sécurisée.
+- toutes les autres propositions sont fausses | Faux. Les propositions B et D sont justes.
+Q Le secret professionnel dans les professions médicales
+- ne s'impose qu'aux médecins | Faux. Il s'impose à tous les professionnels de santé et aux personnes qui interviennent dans le système de santé.
+- est prévue au code de déontologie | Faux selon le corrigé UNESS. Point discuté : le secret figure bien dans le code de déontologie (art. R.4127-4 du code de la santé publique), mais il est d'abord institué par la loi (code pénal et code de la santé publique).
++ permet quand même le signalement de violences à l'égard de personnes vulnérables | Vrai. La loi prévoit des dérogations : le médecin peut signaler des sévices sur un mineur ou une personne vulnérable.
++ est institué pour permettre au patient d'avoir confiance dans son ou ses praticien(s) | Vrai. Le secret protège le patient et fonde la relation de confiance.
+- toutes les autres propositions sont fausses | Faux. Les propositions C et D sont justes.
+Q Au sujet des plaies contuses
+- elles ne présentent pas de ponts cutanés | Faux. Les ponts tissulaires au fond de la plaie sont typiques des plaies contuses.
++ elle sont souvent provoquées pas un objet contendant | Vrai. La plaie contuse résulte d'un choc avec un objet contondant qui fait éclater la peau.
++ une ecchymose peut les accompagner | Vrai. Le choc provoque souvent une ecchymose autour de la plaie.
+- les berges ont souvent un bord net | Faux. Les berges sont irrégulières, contuses ; les berges nettes évoquent une arme blanche.
+- autres propositions sont fausses | Faux. Les propositions B et C sont justes.
+! Les propositions C et D contenaient sur UNESS des morceaux de texte d'une autre question (« engage la responsabilité du fabricant », « le prescripteur devra donner une information sur les EI… ») : ils ont été retirés.
+Q About forensic autopsy
++ it can explain the cause of the death | Vrai. C'est son but principal : établir la cause et les circonstances du décès.
+- it is necessary for deceeded in an hospital without a cause of his illness | Faux. Un décès à l'hôpital de cause inconnue relève de l'autopsie médicale (scientifique), pas de l'autopsie médico-légale, qui est ordonnée par la justice.
++ is possible if the patient during his life said his opposition to all kind of autopsy | Vrai. L'autopsie médico-légale est ordonnée par l'autorité judiciaire : l'opposition exprimée de son vivant ne s'y applique pas (elle vaut pour l'autopsie médicale).
++ must be practiced by a specialist with a specific diploma | Vrai. Elle est réalisée par un médecin légiste qualifié.
+- all others answers are wrong | Faux. Les propositions A, C et D sont justes.
