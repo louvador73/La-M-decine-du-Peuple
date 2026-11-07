@@ -1,0 +1,101 @@
+# Format : « # SQI » pour des questions isolées, « Q » (QRM, comme sur UNESS), « + » juste / « - » fausse, « | » explication, « ! » commentaire.
+# « SQI de LCA n°2 » (UNESS) fournie par Lounis le 07/11 : lecture critique, épidémiologie et hygiène hospitalière, corrigé de la plateforme. Commentaires des questions 6 à 10 repris de la fac.
+# SQI
+Q In a trial, children with acute diarrhea were randomly assigned to receive 10 mg or 20 mg of zinc sulfate for 14 days. The analysis of the primary outcome showed that the percentage of children with diarrhea for more than 5 days was 6.5% in the 20-mg group (95%CI: 5.3% - 7.9%), 7.7% in the 10-mg group (95%CI: 6.4% - 9.2%) and the difference between the 10-mg and 20-mg groups was 1.2 percentage points (upper boundary of the one-sided 95% confidence interval [CI], 3.6). The trial investigator defined a non-inferiority margin of 4 percentage points. This result shows that 10 mg of zinc sulfate is non-inferior to 20 mg because the upper boundary of the one-sided 95% confidence interval of the difference of the primary outcome between the 2 groups:
+- Is higher than 1 | Faux. Le seuil à comparer est la marge de non-infériorité (4 points), pas 1.
++ Is lower than 4 | Vrai. La borne supérieure de l'IC unilatéral à 95 % de la différence (3,6 points) est sous la marge de non-infériorité (4 points) : la perte d'efficacité maximale plausible reste acceptable, donc non-infériorité démontrée.
+- Is higher than 0 | Faux. Une borne au-dessus de 0 empêche seulement de conclure à la supériorité ; ce n'est pas ce qui démontre la non-infériorité.
+- Is lower than 5.3% | Faux. 5,3 % est la borne basse de l'IC du groupe 20 mg, sans rapport avec le critère de non-infériorité.
+- Is lower than 6.4% | Faux. 6,4 % est la borne basse de l'IC du groupe 10 mg, sans rapport avec le critère de non-infériorité.
+! Non-infériorité : on compare la borne de l'IC de la différence (du côté défavorable au nouveau traitement) à la marge Δ fixée à l'avance. Ici 3,6 < 4 : non-inférieur.
+Q In a trial conducted in India and Tanzania, 4500 children who were 6 to 59 months of age and had acute diarrhea were randomly assigned to receive 10 mg or 20 mg of zinc sulfate for 14 days. The primary outcome was a diarrhea duration of more than 5 days. All study tablets (10 and 20 mg) were identical in appearance, taste and smell and were packaged and distributed in identical blister packs. Clinical staff of the study did not know which treatment participants were receiving. Each pack was labelled with a unique subject identification number from a computer-generated randomization list. Exploratory subgroup analyses based on baseline characteristics were performed: study site (India/Tanzania), age (<12 months, >12 months), sex (male/female). The methodological strengths of this trial include:
++ The primary outcome based on a final outcome | Vrai. Une diarrhée de plus de 5 jours est un critère clinique qui compte pour le patient, pas un critère intermédiaire (biologique).
+- The assessment of the effect of zinc sulfate compared to a placebo group | Faux. Il n'y a pas de placebo : deux doses de zinc sont comparées entre elles.
++ A double blind trial | Vrai. Comprimés identiques (aspect, goût, odeur, blister) et équipe clinique en aveugle : les participants et les soignants ignorent le traitement reçu.
++ The use of a centralised randomisation | Vrai. Liste de randomisation générée par ordinateur et numéros uniques sur des boîtes identiques : l'allocation est cachée et ne dépend pas des investigateurs.
+- The realization of subgroups analyses | Faux. Des analyses en sous-groupes exploratoires ne sont pas une force : elles multiplient les tests (inflation du risque alpha) et ne servent qu'à générer des hypothèses.
+Q A randomized controlled trial was conducted to assess the efficacy of a vaccine with respect to HIV-1 acquisition in South Africa. During the first 24 months of follow-up, 138 HIV-1 infections occurred in the vaccine group and 133 in the placebo group, for an estimated incidence rate of 3.4 per 100 person-years (95% confidence interval [CI], 2.8 to 4.0) and 3.3 per 100 person-years (95% CI, 2.8 to 3.9), respectively (relative risk, 1.02; 95% CI, 0.81 to 1.30; P = 0.84). This result may be explained by:
+- the total absence of consideration of potential confounding factors | Faux. Dans un essai randomisé, le tirage au sort répartit les facteurs de confusion entre les groupes.
++ a lack of statistical power | Vrai selon le corrigé. Un résultat non significatif peut venir d'un manque de puissance. Point discuté : ici l'IC du RR (0,81 à 1,30) est assez étroit et centré sur 1, ce qui va surtout dans le sens d'une absence d'efficacité.
++ the lack of vaccine efficacy | Vrai. RR à 1,02, IC 0,81-1,30, p = 0,84 : aucune différence entre vaccin et placebo, compatible avec un vaccin inefficace.
+- an inflation of alpha risk | Faux. L'inflation du risque alpha (tests multiples) fait trouver à tort des différences significatives ; ici le résultat n'est pas significatif.
+- the observational nature of the study | Faux. C'est un essai randomisé contrôlé, pas une étude observationnelle.
+! Un résultat non significatif ne prouve pas l'équivalence : il faut regarder l'IC et la puissance prévue par le calcul du nombre de sujets.
+Q In a non-inferiority trial, the non-inferiority threshold is:
+- The probability to conclude to the non-inferiority of the experimental treatment over the control treatment, when no real difference of efficacy exists | Faux. Ce n'est pas une probabilité ; et conclure à tort à la non-infériorité, c'est le risque alpha.
+- The alpha error | Faux. Le risque alpha est un risque d'erreur, pas la marge de non-infériorité.
++ Necessary to conclude to the non-inferiority of the experimental treatment compared to the standard treatment | Vrai. Sans marge fixée à l'avance, on ne peut pas conclure : la borne de l'IC lui est comparée.
+- Defined by the statistical analysis of the trial | Faux. La marge est fixée a priori, au protocole, sur des arguments cliniques, pas par l'analyse des résultats.
++ The highest acceptable loss of efficacy of the experimental treatment, compared to the standard treatment | Vrai. C'est la perte d'efficacité maximale jugée cliniquement acceptable en échange des avantages du nouveau traitement.
+Q A randomized controlled trial was conducted to assess the effect of Vitamin D supplementation on fertility in women with polycystic ovary syndrome. The primary outcome was based on the dosage of the follicle-stimulating hormone (FSH). This outcome:
++ is a surrogate outcome | Vrai. Le dosage de la FSH est un critère intermédiaire (biologique) : ce n'est pas la fertilité elle-même (grossesse, naissance vivante).
+- directly corresponds to a therapeutic goal | Faux. Le but thérapeutique est d'obtenir une grossesse ; un taux d'hormone ne l'est pas.
+- implies the destruction of the initial comparability of the two groups | Faux. Le choix du critère n'altère pas la comparabilité obtenue par la randomisation.
+- is a composite outcome | Faux. Un critère composite réunit plusieurs événements ; ici il n'y a qu'un dosage.
+- is a final outcome | Faux. Un critère final serait la grossesse ou la naissance vivante.
+Q To prevent healthcare-associated infections related to central catheters, it is recommended:
+- to use an aqueous antiseptic for insertion | Faux. À la pose, l'antisepsie de la peau saine se fait avec un antiseptique alcoolique, pas aqueux.
+- to systematically change the dressing every day | Faux. Le pansement n'est pas refait tous les jours, mais toutes les 72 h, ou s'il est décollé ou souillé.
++ to perform a surveillance | Vrai. Surveiller ses taux d'infection permet de se comparer, de suivre l'évolution et d'évaluer les mesures de prévention.
++ to avoid femoral access site | Vrai. On privilégie la voie jugulaire interne ou sous-clavière.
++ to change the catheter in case of suspicion of an infection related to the catheter | Vrai. En cas de suspicion d'infection liée au cathéter, on le retire pour éliminer la source de l'infection.
+! Commentaire de la fac : la surveillance des infections associées aux soins est une mesure classique de prévention commune à tous les types d'infection. À la pose, antisepsie alcoolique ; voie jugulaire interne ou sous-clavière ; pansement toutes les 72 h (ou s'il est décollé ou souillé) ; en cas de suspicion d'infection sur cathéter, retrait du cathéter.
+Q What is the definition of asepsis?
+- Temporary destruction of pathogenic and other types of microorganisms on inert surfaces | Faux. C'est la désinfection (élimination temporaire sur des surfaces inertes).
+- Lasting destruction of pathogenic and other types of microorganisms on inert surfaces | Faux. C'est la stérilisation (élimination durable sur des surfaces inertes).
++ A set of measures that prevent contamination with microorganisms on biologic or inert surfaces | Vrai. L'asepsie est un ensemble de mesures pour empêcher la contamination, sur des surfaces biologiques ou inertes.
+- Temporary elimination of pathogenic and other types of microorganisms on living tissue | Faux. C'est l'antisepsie (élimination transitoire sur des tissus vivants).
+- Lasting elimination of pathogenic and other types of microorganisms on living tissue | Faux. On ne peut pas éliminer durablement les micro-organismes d'un tissu vivant ; l'antisepsie est transitoire.
+! Commentaire de la fac : asepsie = mesures qui préviennent la contamination ; désinfection = élimination temporaire sur surfaces inertes ; stérilisation = élimination persistante sur surfaces inertes ; antisepsie = élimination transitoire sur tissus vivants.
+Q Which of the following items correspond to standard precautions?
++ Hand hygiene | Vrai. Base des précautions standard, pour tout patient.
+- The use of a surgical mask for a patient with influenza | Faux. Le masque pour la grippe relève des précautions complémentaires « gouttelettes ».
++ The use of personal protective equipment when there is a risk of projection of biologic fluids | Vrai. Tablier, masque, lunettes en cas de risque de projection : précautions standard.
+- The systematic use of gloves when examining a patient | Faux. Les gants non stériles ne sont portés qu'en cas de risque de contact avec du sang ou des liquides biologiques, ou de matériel piquant ou coupant.
++ Prevention of blood-borne contamination | Vrai. La prévention des accidents d'exposition au sang fait partie des précautions standard.
+! Commentaire de la fac : hygiène des mains, équipements de protection en cas de projection et prévention des AES sont des précautions standard ; masque chirurgical pour la grippe = précautions complémentaires gouttelettes ; gants non systématiques.
+Q To prevent ventilator-associated pneumonia (VAP), it is recommended:
++ to use non-invasive ventilation whenever possible | Vrai. Première mesure : limiter les indications de la ventilation invasive.
+- to administrate an antibiotic prophylaxis before intubation | Faux. Une antibioprophylaxie n'est pas recommandée avant intubation.
++ to perform subglottic suctioning | Vrai. L'aspiration sous-glottique limite l'inhalation des sécrétions accumulées au-dessus du ballonnet.
++ to prevent inhalation in intubated patients | Vrai. Tête de lit surélevée, pression du ballonnet entre 20 et 30 cm H2O, aspiration sous-glottique, sédation limitée pour garder le réflexe de toux.
+- to avoid oral care with chlorhexidine | Faux. Les soins de bouche à la chlorhexidine réduisent la colonisation de l'oropharynx et sont recommandés.
+! Commentaire de la fac : limiter la ventilation invasive (VNI si possible), prévenir l'inhalation, réduire la colonisation (soins de bouche à la chlorhexidine) ; pas d'antibioprophylaxie avant intubation.
+Q Which are the most common pathogens identified in catheter-associated urinary tract infections?
+- Escherichia coli and Staphylococci | Faux. Les staphylocoques ne font pas partie des deux germes les plus fréquents des infections urinaires sur sonde.
+- Escherichia coli and Enterococcus faecalis | Faux selon le corrigé. E. faecalis est fréquent sur sonde, mais le duo le plus souvent en cause retenu par la fac est E. coli et P. aeruginosa.
+- Staphylococcus aureus and Pseudomonas aeruginosa | Faux. S. aureus n'est pas un germe majeur des infections urinaires associées aux soins.
++ Escherichia coli and Pseudomonas aeruginosa | Vrai. Ce sont les deux germes les plus souvent en cause dans les infections urinaires associées aux soins.
+- None of the above | Faux. La proposition D est juste.
+! Commentaire de la fac : dans les infections urinaires associées aux soins, E. coli et P. aeruginosa sont les plus fréquents ; P. aeruginosa est plus rare dans les infections urinaires communautaires.
+Q In comparative effectiveness study, which approach(es) is (are) appropriate for controlling imbalances in measured baseline characteristics?
++ Multivariable logistic regression analysis | Vrai. L'ajustement par régression multivariée tient compte des facteurs de confusion mesurés.
++ Propensity score matching | Vrai. L'appariement sur le score de propension compare des patients qui avaient la même probabilité de recevoir le traitement.
++ Restriction | Vrai. Restreindre l'inclusion à une catégorie (par exemple une tranche d'âge) supprime la confusion due à ce facteur.
++ Inverse probability of treatment weighting (IPTW) | Vrai. La pondération par l'inverse de la probabilité de traitement (score de propension) crée une population où les groupes sont comparables.
+- None of the other answers is true | Faux. Les propositions A à D sont justes.
+! Ces méthodes ne corrigent que les déséquilibres sur les facteurs MESURÉS ; seule la randomisation équilibre aussi les facteurs non mesurés.
+Q The case-control study design is appropriate for:
+- assessing the effects of new drugs on the natural course of cancers | Faux. Évaluer un nouveau médicament relève de l'essai randomisé.
+- detecting secular trends in the incidence rate of cancers | Faux. Une étude cas-témoins ne mesure pas d'incidence : on part de la maladie, pas de la population.
++ elucidating the risk factors for cancers | Vrai. On compare l'exposition passée des cas (malades) et des témoins : c'est le schéma idéal pour rechercher des facteurs de risque, surtout pour les maladies rares.
+- estimating 5-year survival for cancer patients | Faux. La survie se mesure par le suivi d'une cohorte de patients.
+- None of the other answers is true | Faux. La proposition C est juste.
+Q If not all patients undergo the same reference standard in a diagnostic accuracy study, there is a potential for:
+- incorporation bias | Faux. Le biais d'incorporation survient quand le test évalué fait partie du test de référence.
+- spectrum bias | Faux. Le biais de spectre vient d'une population non représentative (malades trop graves, témoins trop sains).
++ verification bias | Vrai. Quand tous les patients ne passent pas le même test de référence (ou pas du tout), c'est un biais de vérification.
+- attrition bias | Faux. Le biais d'attrition vient des perdus de vue.
+- None of the other answers is true | Faux. La proposition C est juste.
+Q Confounding of the relationship between the exposure and the outcome of interest should be suspected when adjusted odds ratio point estimate:
+- is close to 1.00 | Faux. Un OR ajusté proche de 1 signifie seulement l'absence d'association après ajustement ; c'est l'écart avec l'OR brut qui compte.
+- is equal to crude (unadjusted) odds ratio point estimate | Faux. Si l'OR ajusté est égal à l'OR brut, l'ajustement ne change rien : pas de confusion par ces facteurs.
+- cannot be computed | Faux. L'impossibilité de calculer l'OR ne renseigne pas sur la confusion.
+- lies between the lower and upper 95% confidence interval limits | Faux. L'estimation ponctuelle est toujours comprise dans son propre IC : cela ne dit rien de la confusion.
++ None of the other answers is true | Vrai. On suspecte une confusion quand l'OR ajusté s'écarte nettement de l'OR brut (classiquement de plus de 10 %).
+Q Which parameter(s) is (are) close to 1.00 (100%) for a diagnostic test intended to rule out the target condition?
+- Positive likelihood ratio | Faux. Le rapport de vraisemblance positif sert à confirmer un diagnostic ; un bon test a un RV+ élevé (supérieur à 10), pas proche de 1.
++ Sensitivity | Vrai. Un test très sensible a peu de faux négatifs : s'il est négatif, il élimine la maladie (« SnNout »).
+- Pretest probability | Faux. La probabilité pré-test dépend de la prévalence et du patient, pas du test.
+- Specificity | Faux. Une spécificité proche de 100 % sert à confirmer (« SpPin »), pas à éliminer.
+- None of the other answers is true | Faux. La proposition B est juste.
