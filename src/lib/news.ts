@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-07", icon: "🦠", title: "Annales UNESS d'infectio-dermato", ue: "Infectiologie", to: "/dossiers",
+    text: "60 questions : 4 dossiers progressifs (grossesse, pneumonie, labo de bactério, CMV) et 25 questions de viro, dermato avec photos et pharmaco." },
   { date: "2026-11-07", icon: "📊", title: "SQI de LCA n°2", ue: "LCA", to: "/libre",
     text: "15 questions : non-infériorité, biais, cas-témoins, tests diagnostiques et hygiène hospitalière, corrigées et expliquées." },
   { date: "2026-11-07", icon: "⚖️", title: "Annales UNESS de LCA", ue: "LCA", to: "/libre",
