@@ -1,7 +1,7 @@
 // Lecture et écriture du contenu : QCM, tags, banques.
 import { must, supabase } from "../lib/supabase";
 import type { TagRef } from "../lib/importFormat";
-import type { Bank, CaseFile, Question, QuestionOption, QuestionType, Tag } from "../types";
+import type { Bank, CaseFile, CaseRank, Question, QuestionOption, QuestionType, Tag } from "../types";
 
 const CHUNK = 100;
 
@@ -161,8 +161,13 @@ export async function ensureBank(name: string, banks: Bank[]): Promise<Bank> {
 // ---------- Dossiers progressifs ----------
 
 export async function listCases(): Promise<CaseFile[]> {
-  return must(await supabase.from("case_files").select("id, bank_id, title, intro, image_url, source, article_path")
+  return must(await supabase.from("case_files").select("id, bank_id, title, intro, image_url, source, article_path, available_from, available_until")
     .order("created_at")) as CaseFile[];
+}
+
+// Classement d'une épreuve : première tentative de chaque joueur, départage au temps.
+export async function caseRanking(caseId: string): Promise<CaseRank[]> {
+  return (must(await supabase.rpc("case_ranking", { p_case: caseId })) ?? []) as CaseRank[];
 }
 
 export async function saveCase(id: string, c: Pick<CaseFile, "title" | "intro">) {

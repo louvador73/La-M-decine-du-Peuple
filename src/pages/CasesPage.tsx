@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { caseQuestions } from "../api/content";
+import { useEffect, useState } from "react";
+import { caseQuestions, caseRanking } from "../api/content";
 import { ArticleLink } from "../components/ArticleLink";
 import { TrainingHeader } from "../components/TrainingHeader";
 import { Chips, Empty, ErrorBox, Spinner } from "../components/ui";
@@ -7,7 +7,7 @@ import { caseRuns, type CaseRun } from "../lib/caseRuns";
 import { fmtScore, plural } from "../lib/format";
 import { useLibrary, useProgress } from "../lib/useLibrary";
 import { StudySession } from "../study/StudySession";
-import type { CaseFile, Question } from "../types";
+import type { CaseFile, CaseRank, Question } from "../types";
 
 type Correction = "each" | "exam";
 
@@ -24,6 +24,41 @@ function lastChoice(): Correction {
 }
 
 const runDate = (iso: string) => new Date(iso).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+
+const openDate = (iso: string) => new Date(iso).toLocaleString("fr-FR", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+
+const mmss = (s: number) => `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, "0")} s`;
+
+// Classement d'une épreuve : chargé à la demande, la première tentative de chacun fait foi.
+function CaseRanking({ caseId }: { caseId: string }) {
+  const [rows, setRows] = useState<CaseRank[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    caseRanking(caseId).then((r) => alive && setRows(r)).catch((e) => alive && setError(String(e)));
+    return () => { alive = false; };
+  }, [caseId]);
+
+  if (error) return <p className="muted small">Classement indisponible pour l'instant.</p>;
+  if (!rows) return <p className="muted small">Chargement du classement…</p>;
+  if (!rows.length) return <p className="muted small">Personne n'a encore terminé l'épreuve. À toi d'ouvrir le classement 🏆</p>;
+  return (
+    <div className="case-runs">
+      <h3>Classement de l'épreuve <span className="muted small nowrap">· {plural(rows.length, "participant")}</span></h3>
+      <ol className="case-rank">
+        {rows.map((r, i) => (
+          <li key={r.username} className={i === 0 ? "best" : ""}>
+            <span className="case-rank-pos">{i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `${i + 1}.`}</span>
+            <span className="case-rank-name">{r.display_name}</span>
+            <span className="case-run-score">{fmtScore(r.score)} / {r.total}</span>
+            <span className="muted small nowrap">{mmss(r.seconds)}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
 
 // Notes des essais précédents d'un dossier, du plus récent au plus ancien.
 function RunHistory({ runs }: { runs: CaseRun[] }) {
@@ -65,6 +100,7 @@ export function CasesPage() {
       <StudySession
         key={running.file.id}
         mode={running.correction === "exam" ? "colle" : "libre"} exam={running.correction === "exam"}
+        timed={running.correction === "exam"}
         label={running.correction === "exam" ? "Dossier · mode examen" : "Dossier progressif"} sequential
         questions={running.questions} tags={lib.tagById} caseById={lib.caseById}
         onExit={() => { setRunning(null); reload(); }}
@@ -89,6 +125,18 @@ export function CasesPage() {
         <section className="card correction-choice">
           <div className="eyebrow">Dossier progressif · {plural(choosing.questions.length, "question")}</div>
           <h2>{choosing.file.title}</h2>
+          {choosing.file.available_from && (() => {
+            const until = choosing.file.available_until;
+            const over = !!until && new Date(until).getTime() < Date.now();
+            return (
+              <p className="muted small">
+                {over
+                  ? <>🏁 Épreuve terminée le {openDate(until!)} : le classement est figé, mais tu peux toujours t'entraîner sur ce dossier.</>
+                  : <>🏆 Épreuve chronométrée, ouverte {until ? <>jusqu'au <strong>{openDate(until)}</strong></> : <>depuis le {openDate(choosing.file.available_from!)}</>}.
+                    Choisis le <strong>mode examen</strong> : ta <strong>première tentative</strong> compte pour le classement, fais-la d'une traite.</>}
+              </p>
+            );
+          })()}
           {choosing.file.article_path && <ArticleLink caseId={choosing.file.id} />}
           <p className="muted">Comment veux-tu être corrigé ?</p>
           <div className="choice-grid">
@@ -104,6 +152,7 @@ export function CasesPage() {
             </button>
           </div>
           <RunHistory runs={caseRuns(choosing.questions, progress.attempts)} />
+          {choosing.file.available_from && <CaseRanking caseId={choosing.file.id} />}
           <div className="actions">
             <button type="button" className="btn" onClick={() => setChoosing(null)}>Retour</button>
             <button type="button" className="btn primary" onClick={start}>Commencer le dossier</button>

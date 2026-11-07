@@ -614,6 +614,9 @@ button.folder { font: inherit; text-align: left; cursor: pointer; position: rela
 .case-runs li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 6px 8px; border-radius: 8px; background: var(--bg); }
 .case-runs li.best { outline: 2px solid var(--accent); }
 .case-run-score { font-weight: 800; }
+.case-rank li { gap: 4px 10px; }
+.case-rank-pos { min-width: 28px; font-weight: 800; }
+.case-rank-name { flex: 1; min-width: 90px; font-weight: 600; }
 .case-filter { margin: 4px 0 8px; }
 .case-group { margin-top: 18px; }
 .case-group-title { margin: 0 0 10px; font-size: 18px; }

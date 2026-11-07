@@ -236,6 +236,15 @@ function createBackend() {
 
     let rows = table === "questions_with_tags" ? view() : db[table];
     if (!rows) return [404, { message: `table ${table} inconnue` }];
+    // Comme la RLS : un dossier programmé et ses questions restent invisibles tant que l'heure
+    // d'ouverture n'est pas passée (sauf rédacteurs et admins).
+    if (method === "GET" && profile?.role !== "admin" && profile?.role !== "editor") {
+      const closed = new Set(db.case_files.filter((c) => c.available_from && new Date(c.available_from) > new Date()).map((c) => c.id));
+      if (closed.size) {
+        if (table === "case_files") rows = rows.filter((r) => !closed.has(r.id));
+        else if (table === "questions" || table === "questions_with_tags") rows = rows.filter((r) => !closed.has(r.case_id));
+      }
+    }
     const filters = [];
     let order = [];
     let limit = null;
@@ -561,6 +570,39 @@ function createBackend() {
         };
       }).filter((r) => body.p_period !== "lastmonth" || r.xp > 0).sort((a, b) => b.xp - a.xp || a.name.localeCompare(b.name));
       rows.forEach((r, i) => { r.rank = i > 0 && rows[i - 1].xp === r.xp ? rows[i - 1].rank : i + 1; });
+      return reply(200, rows);
+    }
+    // Comme la fonction SQL case_ranking() : la première réponse de chaque joueur à chaque question
+    // du dossier fait foi, départage au temps entre la première et la dernière réponse.
+    if (p === "/rest/v1/rpc/case_ranking") {
+      const me = user && db.profiles.find((x) => x.id === user.id);
+      if (!me) return reply(401, { message: "JWT manquant" });
+      const qs = db.questions.filter((q) => q.case_id === json().p_case);
+      if (!qs.length) return reply(200, []);
+      const qids = new Set(qs.map((q) => q.id));
+      const cf = db.case_files.find((c) => c.id === json().p_case) || {};
+      const from = cf.available_from ? new Date(cf.available_from) : null;
+      const until = cf.available_until ? new Date(cf.available_until) : null;
+      const byUser = new Map();
+      for (const a of [...db.attempts].sort((x, y) => new Date(x.created_at) - new Date(y.created_at))) {
+        if (!qids.has(a.question_id)) continue;
+        const at = new Date(a.created_at);
+        if ((from && at < from) || (until && at > until)) continue;   // hors de la fenêtre de l'épreuve
+        let u = byUser.get(a.user_id);
+        if (!u) byUser.set(a.user_id, (u = { seen: new Set(), score: 0, first: a.created_at, last: a.created_at }));
+        if (u.seen.has(a.question_id)) continue;   // seule la première tentative compte
+        u.seen.add(a.question_id); u.score += a.score; u.last = a.created_at;
+      }
+      const rows = [];
+      for (const [uid, u] of byUser) {
+        const prof = db.profiles.find((x) => x.id === uid);
+        if (!prof || !prof.leaderboard_visible || u.seen.size !== qs.length) continue;
+        const promo = db.promos.find((x) => x.id === prof.promo_id);
+        rows.push({ username: prof.username, display_name: prof.display_name || prof.username,
+          promo: promo ? promo.name : null, score: u.score, total: qs.length,
+          seconds: Math.max(0, Math.round((new Date(u.last) - new Date(u.first)) / 1000)), finished_at: u.last });
+      }
+      rows.sort((a, b) => b.score - a.score || a.seconds - b.seconds || new Date(a.finished_at) - new Date(b.finished_at));
       return reply(200, rows);
     }
     if (p === "/rest/v1/rpc/password_changed") {

@@ -1,0 +1,118 @@
+# Format : « # DP Titre », « @ énoncé du dossier », « Q énoncé » (QRM) / « Q* » (QRU) / « R » (réponse courte),
+# « + » proposition juste / « - » fausse, « | » sépare l'explication, « = » réponses acceptées (séparées par ;), « ! » commentaire.
+# DP Épreuve blanche n° 1 — Alimentation et dépression (essai SMILES, Jacka 2017)
+@ Lis l'article avant de commencer (bouton « Lire l'article », traduction au survol) : Jacka FN et al. « A randomised controlled trial of dietary improvement for adults with major depression (the 'SMILES' trial) ». BMC Medicine 2017;15:23 (doi 10.1186/s12916-017-0791-y, accès libre, licence CC BY 4.0). 19 questions : 15 sur l'article, puis 4 questions de cours. Épreuve ouverte du dimanche 8 novembre 14 h au lundi 9 novembre 14 h : choisis le mode examen, ta première tentative compte pour le classement de la promo. Épreuve rédigée par La Médecine du Peuple : signale-nous toute erreur.
+Q La réalisation de cette étude est justifiée scientifiquement car :
++ l'effet thérapeutique d'une modification de l'alimentation sur une maladie mentale déjà installée est mal connu | Vrai. Les auteurs écrivent que cet impact est « largement inconnu » : c'est le vide de connaissance qui fonde l'étude.
++ la dépression est un trouble très fréquent | Vrai. Les auteurs insistent sur la prévalence élevée de ce trouble, ce qui donne une portée de santé publique au résultat.
++ une intervention diététique serait une stratégie accessible | Vrai. L'accessibilité du traitement fait partie de l'intérêt annoncé par les auteurs.
+- il est déjà démontré qu'améliorer son alimentation guérit la dépression | Faux. Si c'était démontré, l'essai n'aurait plus lieu d'être : c'est précisément l'hypothèse à tester.
+- toutes les propositions précédentes sont fausses | Faux.
+Q Il s'agit d'une étude :
++ interventionnelle | Vrai. Les investigateurs attribuent l'intervention (conseil diététique ou soutien social) : il y a intervention.
++ randomisée | Vrai. L'allocation du groupe se fait par tirage au sort.
++ contrôlée | Vrai. Le groupe intervention est comparé à un groupe contrôle recevant un soutien social.
++ en groupes parallèles | Vrai. Chaque sujet ne reçoit qu'une seule des deux prises en charge, contrairement à un plan croisé.
+- en double insu | Faux. L'essai est en simple insu : les participants ne peuvent pas être mis en insu d'un conseil diététique.
+Q Concernant les critères d'inclusion de cette étude :
++ les participants devaient remplir les critères diagnostiques d'un épisode dépressif caractérisé | Vrai. Critères du DSM-IV-TR.
++ les participants devaient avoir un score MADRS d'au moins 18 | Vrai. Ce seuil sélectionne des dépressions modérées à sévères.
++ les participants devaient avoir une alimentation de mauvaise qualité avant l'inclusion | Vrai. Score ≤ 75 sur 104 au Dietary Screening Tool : on ne peut améliorer que ce qui est améliorable.
++ un traitement antidépresseur en cours était autorisé s'il était stable depuis au moins 2 semaines | Vrai. L'intervention est étudiée en complément du traitement habituel, d'où le terme « adjuvant ».
+- toutes les propositions précédentes sont fausses | Faux.
+Q L'exigence d'une alimentation de mauvaise qualité à l'inclusion :
++ augmente la capacité de l'étude à montrer un effet | Vrai. Chez un sujet qui mange déjà bien, la marge d'amélioration serait faible : on maximise l'effet attendu.
++ limite la validité externe du résultat | Vrai. Le résultat ne peut pas être transposé aux patients déprimés ayant déjà une bonne alimentation.
+- constitue un biais de confusion | Faux. C'est un critère d'inclusion, donc un choix de population ; un facteur de confusion est une variable liée à la fois à l'exposition et au critère de jugement.
+- est un biais de classement | Faux. Le biais de classement concerne la mesure de l'exposition ou du critère de jugement, pas la sélection de la population.
+- toutes les propositions précédentes sont fausses | Faux.
+Q À propos du recrutement des participants :
++ il était communautaire, par annonces et par les médias | Vrai. Affiches, réseaux sociaux, radio, presse locale, médecins généralistes.
++ les annonces précisaient que l'étude portait sur l'alimentation | Vrai. Une exigence du comité d'éthique : les annonces mentionnaient un programme centré sur l'alimentation.
++ ce mode de recrutement expose à un biais de volontariat | Vrai. Les sujets qui répondent à une annonce sur l'alimentation sont probablement plus motivés et plus réceptifs que l'ensemble des patients déprimés.
+- les patients étaient inclus consécutivement lors d'une hospitalisation | Faux. Le recrutement est communautaire, pas hospitalier.
+- toutes les propositions précédentes sont fausses | Faux.
+Q Concernant la randomisation dans cette étude :
++ la séquence a été générée par ordinateur | Vrai. Séquence informatique produite par une personne indépendante de l'équipe d'évaluation.
++ elle a été réalisée par blocs | Vrai. Plan en blocs 2 × 2, ce qui garantit des effectifs équilibrés au fil des inclusions.
++ elle permet en théorie de répartir également les facteurs de confusion, connus comme inconnus | Vrai. C'est l'intérêt majeur du tirage au sort par rapport à une étude observationnelle.
++ l'assignation du groupe était révélée au participant après l'évaluation initiale | Vrai. La diététicienne ou le « befriender » informait le participant en fin de rendez-vous initial, pour préserver l'insu des évaluateurs.
+- elle garantit que les deux groupes sont strictement identiques à l'inclusion | Faux. Elle rend les différences dues au hasard, mais des déséquilibres résiduels restent possibles, surtout sur un petit effectif.
+Q Concernant l'insu (aveugle) dans cette étude :
++ les participants ne pouvaient pas être mis en insu de leur groupe | Vrai. On ne peut pas cacher à quelqu'un qu'il reçoit des conseils diététiques : c'est une limite inhérente à ce type d'intervention.
++ les évaluateurs du critère de jugement principal étaient en insu | Vrai. Les assistants de recherche réalisant les entretiens MADRS ignoraient l'allocation, ce qui protège le critère principal.
++ le statisticien était en insu de l'allocation | Vrai. Le codage des groupes ne lui était pas accessible.
++ l'absence d'insu des participants expose à un effet placebo différentiel | Vrai. Un patient qui se sait dans le bras « actif » peut rapporter une amélioration liée à l'attente, non au régime.
+- il s'agit d'un essai en double insu | Faux. Simple insu : seuls les évaluateurs le sont, pas les participants.
+Q Le choix d'un groupe contrôle recevant un protocole de « soutien social », avec le même nombre et la même durée de rendez-vous, vise à :
++ contrôler l'effet de l'attention reçue par le participant | Vrai. Sans cela, on ne saurait pas si l'amélioration vient du régime ou simplement du temps passé avec un soignant bienveillant.
++ rendre les deux groupes comparables en dehors de l'intervention étudiée | Vrai. C'est le principe même du groupe contrôle : ne faire varier que le facteur étudié.
++ renforcer la validité interne de l'essai | Vrai. On réduit le risque d'attribuer à tort l'effet à l'alimentation.
+- remplacer le traitement antidépresseur dans le groupe contrôle | Faux. Les deux groupes poursuivaient leur traitement habituel : l'intervention est adjuvante.
+- toutes les propositions précédentes sont fausses | Faux.
+Q Concernant le critère de jugement principal :
++ il s'agit de la variation du score MADRS entre l'inclusion et la 12e semaine | Vrai. Un seul critère principal, défini a priori.
++ le MADRS est une échelle remplie par un évaluateur, et non par le patient | Vrai. C'est un instrument d'hétéro-évaluation en 10 items, d'où l'importance de l'insu des évaluateurs.
++ un score plus élevé traduit des symptômes plus sévères | Vrai. Le score va de 0 à 60 dans le sens de la gravité.
++ il s'agit d'un critère subjectif, ce qui rend l'insu de l'évaluateur particulièrement important | Vrai. Le score repose sur un entretien et le jugement de l'évaluateur : sans insu, ses attentes pourraient influencer la cotation (biais de mesure).
+- il s'agit d'un critère composite | Faux. Un critère composite associe plusieurs événements distincts ; ici c'est une échelle unique.
+Q À propos du calcul du nombre de sujets nécessaires :
++ les auteurs avaient prévu 88 sujets par groupe | Vrai. Soit 176 au total, en tenant compte de 15 % de perdus de vue attendus.
++ le calcul reposait sur un test unilatéral | Vrai. Le risque alpha était fixé à 5 % en unilatéral, ce qui est contestable : cela revient à exclure d'emblée l'hypothèse que le régime puisse aggraver la dépression.
++ seuls 67 sujets ont finalement été randomisés | Vrai. Très loin des 176 prévus.
++ cette insuffisance de recrutement diminue la puissance de l'étude | Vrai. La puissance réelle est bien inférieure aux 80 % visés.
+- un effectif plus faible que prévu rend le résultat significatif plus facile à obtenir | Faux. C'est l'inverse : un petit effectif réduit la puissance, donc rend plus difficile l'obtention d'un résultat significatif. Un effet significatif malgré un petit effectif est en revanche souvent surestimé.
+Q Concernant les données manquantes à 12 semaines :
++ elles sont plus nombreuses dans le groupe contrôle que dans le groupe régime | Vrai. 25 sujets sur 34 dans le groupe contrôle contre 31 sur 33 dans le groupe régime.
++ cette différence entre les groupes expose à un biais d'attrition | Vrai. Si les sorties d'étude ne sont pas aléatoires et diffèrent entre les groupes, la comparaison finale est faussée.
++ les auteurs ont réalisé des analyses de sensibilité pour en évaluer l'impact | Vrai. Plusieurs hypothèses sur le devenir des sortis d'étude ont été testées, avec des résultats robustes.
++ une analyse en intention de traiter est préférable dans cette situation | Vrai. Elle conserve les sujets dans leur groupe de randomisation et donne une estimation plus conservatrice de l'effet.
+- les données manquantes sont sans conséquence puisque l'analyse est randomisée | Faux. La randomisation ne protège pas des sorties d'étude survenant après l'inclusion.
+Q Le résultat principal montre une différence moyenne de 7,1 points de MADRS entre les deux groupes (p < 0,001). On peut affirmer que :
++ la différence observée est statistiquement significative | Vrai. Le p est inférieur au seuil de 5 % fixé a priori.
++ la probabilité d'observer une telle différence, ou une différence plus grande, si le régime n'avait aucun effet, est inférieure à 1 pour 1000 | Vrai. C'est la définition du degré de signification p.
++ la taille d'effet rapportée est grande | Vrai. Un d de Cohen de −1,16 correspond à un effet de grande amplitude ; une valeur aussi élevée sur un si petit effectif doit toutefois rendre prudent.
+- le p < 0,001 indique que le résultat est cliniquement important | Faux. La significativité statistique ne dit rien de la pertinence clinique, qui s'apprécie sur l'ampleur de l'effet et sa signification pour le patient.
+- le p < 0,001 signifie que l'hypothèse nulle a moins de 1 chance sur 1000 d'être vraie | Faux. Le p est la probabilité des données sous l'hypothèse nulle, et non la probabilité que l'hypothèse nulle soit vraie.
+Q La rémission (MADRS < 10) concerne 32,3 % du groupe régime contre 8,0 % du groupe contrôle, avec un nombre de sujets à traiter (NNT) de 4,1 (IC 95 % : 2,3 à 27,8). On peut dire que :
++ il faudrait traiter environ 4 patients pour obtenir une rémission supplémentaire | Vrai. C'est la définition du NNT, et la valeur ponctuelle est très favorable.
++ l'intervalle de confiance du NNT est très large | Vrai. De 2,3 à 27,8 : l'estimation est très imprécise, conséquence directe du faible effectif.
++ cette imprécision doit rendre prudent sur l'ampleur réelle du bénéfice | Vrai. Le bénéfice pourrait n'être que de 1 rémission pour 28 patients traités.
+- l'intervalle de confiance contenant des valeurs élevées, le résultat n'est pas significatif | Faux. L'intervalle ne contient pas l'infini : la différence de rémission est significative (p = 0,028). Il est seulement imprécis.
+- un NNT de 4,1 signifie que 4,1 % des patients guérissent | Faux. Le NNT est un nombre de patients à traiter, pas un pourcentage.
+Q Parmi les limites méthodologiques de cet essai, on peut retenir :
++ l'absence d'insu des participants | Vrai. Inévitable ici, mais elle laisse place à un effet d'attente. Un commentaire publié en 2018 (Molendijk et al., BMC Medicine) attribue justement une partie de l'effet, jugé « remarquablement grand », à ce biais d'attente et à une perte d'insu.
++ un effectif très inférieur à celui prévu | Vrai. 67 sujets randomisés contre 176 prévus.
++ un nombre important de sorties d'étude, inégalement réparties | Vrai. Surtout dans le groupe contrôle.
++ une population très sélectionnée, recrutée sur annonce et à l'alimentation initialement médiocre | Vrai. Cela limite la transposabilité du résultat.
+- l'absence de groupe contrôle | Faux. Un groupe contrôle recevant un soutien social était bien prévu.
+Q Concernant la conclusion de cet essai :
++ les auteurs concluent qu'une amélioration de l'alimentation pourrait constituer une stratégie thérapeutique efficace | Vrai. Ils emploient une formulation prudente, au conditionnel.
++ cette conclusion ne vaut qu'en complément du traitement habituel | Vrai. L'intervention était adjuvante : l'essai ne compare pas le régime à un antidépresseur.
++ une réplication sur un effectif plus important est nécessaire | Vrai. C'est la conséquence logique du faible effectif et de la largeur des intervalles de confiance.
+- cet essai permet de recommander l'arrêt des antidépresseurs au profit d'un régime | Faux. Aucun élément de l'étude ne permet de l'affirmer : ce serait extrapoler très au-delà des données.
+- toutes les propositions précédentes sont fausses | Faux.
+Q Questions de cours. Concernant les biais en épidémiologie :
++ un biais de sélection résulte d'une différence systématique entre les sujets inclus et la population cible | Vrai. Il naît au moment du recrutement ou de la constitution des groupes.
++ un biais de classement concerne l'erreur de mesure de l'exposition ou du critère de jugement | Vrai. Il est dit différentiel lorsqu'il diffère entre les groupes comparés.
++ un facteur de confusion est associé à la fois à l'exposition et au critère de jugement, sans être sur le chemin causal | Vrai. C'est la définition classique du facteur de confusion.
++ la randomisation est le meilleur moyen de limiter les facteurs de confusion | Vrai. Elle répartit au hasard les facteurs connus et inconnus.
+- un biais peut être corrigé a posteriori par l'augmentation de l'effectif | Faux. Augmenter l'effectif réduit les fluctuations d'échantillonnage, donc l'imprécision, mais n'enlève rien à un biais, qui est une erreur systématique.
+Q Questions de cours. Concernant l'intervalle de confiance à 95 % d'une différence de moyennes :
++ s'il contient la valeur 0, la différence n'est pas significative au seuil de 5 % | Vrai. C'est l'équivalence entre intervalle de confiance et test d'hypothèse.
++ sa largeur diminue quand l'effectif augmente | Vrai. L'imprécision décroît avec la taille de l'échantillon.
++ il renseigne sur la précision de l'estimation | Vrai. C'est son intérêt principal par rapport au seul degré de signification p.
+- un intervalle de confiance à 99 % est plus étroit que l'intervalle à 95 % | Faux. Pour être plus sûr de contenir la vraie valeur, l'intervalle à 99 % doit être plus large.
+- il ne dépend pas de la variabilité des mesures | Faux. Il dépend directement de l'écart-type : plus les mesures sont dispersées, plus l'intervalle est large.
+Q Questions de cours. Concernant l'analyse en intention de traiter :
++ elle analyse chaque sujet dans le groupe où il a été randomisé | Vrai. Quel que soit le traitement réellement reçu.
++ elle préserve le bénéfice de la randomisation | Vrai. Exclure les sujets non observants reconstituerait des groupes non comparables.
++ elle donne en général une estimation plus conservatrice de l'efficacité | Vrai. Elle dilue l'effet avec les sujets non observants, ce qui la rend adaptée aux essais de supériorité.
+- elle est préférable à l'analyse per protocole dans un essai de non-infériorité | Faux. Dans la non-infériorité, l'intention de traiter tend à rapprocher les groupes, donc à conclure à tort à la non-infériorité : les deux analyses sont requises.
+- elle consiste à exclure les perdus de vue de l'analyse | Faux. C'est au contraire l'analyse per protocole qui restreint aux sujets ayant suivi le protocole.
+Q* Questions de cours. Un essai de supériorité ne met pas en évidence de différence significative entre deux traitements. Quelle est la conclusion correcte ?
++ On ne peut pas conclure à l'équivalence des deux traitements | Vrai. L'absence de preuve d'une différence n'est pas la preuve d'une absence de différence : le résultat peut traduire un manque de puissance.
+- Les deux traitements sont équivalents | Faux. Démontrer une équivalence demande un essai spécifiquement conçu pour cela, avec une marge définie a priori.
+- Le traitement étudié est inefficace | Faux. On n'a simplement pas pu mettre en évidence de différence.
+- L'hypothèse nulle est démontrée | Faux. Un test ne démontre jamais l'hypothèse nulle, il échoue seulement à la rejeter.
+- L'essai a forcément été mal conduit | Faux. Un essai bien conduit peut parfaitement aboutir à un résultat non significatif.

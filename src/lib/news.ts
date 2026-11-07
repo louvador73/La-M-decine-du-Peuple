@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-07", icon: "🏆", title: "Épreuve blanche de LCA", ue: "LCA", to: "/dossiers",
+    text: "Un article inédit, 19 questions, du dimanche 8 à 14 h au lundi 9 à 14 h. Mode examen chronométré et classement de la promo." },
   { date: "2026-11-07", icon: "🦠", title: "Annales UNESS d'infectio-dermato", ue: "Infectiologie", to: "/dossiers",
     text: "60 questions : 4 dossiers progressifs (grossesse, pneumonie, labo de bactério, CMV) et 25 questions de viro, dermato avec photos et pharmaco." },
   { date: "2026-11-07", icon: "📊", title: "SQI de LCA n°2", ue: "LCA", to: "/libre",

@@ -176,6 +176,21 @@ export interface CaseFile {
   source: string | null;
   // PDF de l'article étudié (TD de LCA), dans le bucket privé « fiches ».
   article_path?: string | null;
+  // Épreuve blanche : date d'ouverture. Avant elle, le dossier et ses questions sont invisibles (verrou RLS).
+  available_from?: string | null;
+  // Fin de l'épreuve : après elle, le classement est figé (le dossier reste disponible pour s'entraîner).
+  available_until?: string | null;
+}
+
+// Une ligne du classement d'une épreuve (fonction case_ranking).
+export interface CaseRank {
+  username: string;
+  display_name: string;
+  promo: string | null;
+  score: number;
+  total: number;
+  seconds: number;
+  finished_at: string;
 }
 
 export interface InviteLink {
