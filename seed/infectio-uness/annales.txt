@@ -1,0 +1,378 @@
+# Format : « # DP Titre » + « @ énoncé » pour un dossier progressif, « # SQI » pour des questions isolées, « Q » (QRM, comme sur UNESS), « + » juste / « - » fausse, « | » explication, « ! » commentaire, « % » image (public/annales-uness/).
+# « Annales UNESS » d'infectio-dermato fournies par Lounis le 07/11 (texte et photos), corrigé de la plateforme UNESS.
+# DP Grossesse : toxoplasmose, candidose et amoebose
+@ Vous recevez à votre cabinet Mme D, mariée, 31 ans, qui vient de découvrir qu'elle est enceinte. Elle est actuellement à 7 semaines d'aménorrhée et s'interroge car son entourage lui a dit qu'un parasite pouvait être la cause de malformations du fœtus. Elle est allée chercher des informations sur des forums en ligne et en est très inquiète. Cette jeune femme n'a pas d'antécédents médicaux particuliers, et l'examen clinique est parfaitement normal. Vous discutez avec elle des risques liés aux infections au cours de la grossesse.
+Q De quelle(s) parasitose(s) devez-vous discuter avec cette patiente pour en assurer la prévention dans le cadre d'une grossesse ?
+- La leishmaniose | Faux. Pas de risque fœtal particulier ni de prévention spécifique à la grossesse en France.
+- La toxocarose | Faux. Impasse parasitaire (larves de toxocara du chien et du chat), sans transmission materno-fœtale.
+- L'oxyurose | Faux. Parasitose digestive bénigne, sans risque pour le fœtus.
+- L'amoebose | Faux. Pas de transmission au fœtus ; pas de prévention propre à la grossesse.
++ La toxoplasmose | Vrai. Primo-infection pendant la grossesse : risque de toxoplasmose congénitale. Sérologie au début de la grossesse et prévention chez la femme non immunisée.
+Q Vous discutez de la prévention de la toxoplasmose. Quelle(s) analyse(s) biologique(s) allez-vous dans un premier temps prescrire à cette jeune femme pour savoir s'il existe ou non un risque potentiel de toxoplasmose congénitale ?
+- Une hémoculture | Faux. Le toxoplasme ne se cherche pas par hémoculture.
+- Une PCR Toxoplasma dans le sang périphérique | Faux. La PCR sert sur le liquide amniotique (diagnostic prénatal), pas pour savoir si la mère est immunisée.
++ Une sérologie toxoplasmose | Vrai. IgG et IgM : immunisée (IgG+ IgM−) ou non immunisée (IgG− IgM−), donc à risque et à surveiller.
+- Une recherche d'antigènes de Toxoplasma dans le sang périphérique | Faux. Ce n'est pas une analyse utilisée pour le dépistage chez la femme enceinte.
+- Une recherche de Toxoplasma dans le sang périphérique par examen direct | Faux. Le parasite n'est pas recherché au microscope dans le sang pour le dépistage.
+Q La sérologie pratiquée dans un laboratoire de référence montre une absence d'IgG et d'IgM anti-Toxoplasma. Concernant la prévention de la toxoplasmose congénitale pour l'enfant à naître de cette patiente, quelles sont les propositions exactes ?
+- Cette patiente n'a aucune mesure spécifique à respecter pour prévenir la toxoplasmose | Faux. Séronégative : elle n'est pas immunisée et doit suivre les règles d'hygiène alimentaire et de contact avec les chats.
++ Cette patiente devra bien laver les légumes avant de les manger crus | Vrai. Les oocystes du sol (déjections de chat) peuvent souiller les crudités.
++ Cette patiente devra éviter le contact avec la litière de chat | Vrai. Le chat élimine des oocystes dans ses selles : litière changée par un tiers, ou avec des gants.
++ Cette patiente devra éviter la consommation de viande peu cuite | Vrai. Les kystes présents dans la viande sont détruits par une cuisson à cœur.
+- Cette patiente devra éviter tout contact avec les chiens | Faux. Le chien n'est pas un hôte définitif du toxoplasme ; seul le chat (félidés) élimine des oocystes.
+Q Concernant la prévention de la toxoplasmose congénitale pour l'enfant à naître de cette patiente, quelle est la proposition exacte ?
+- Cette jeune femme va bénéficier d'un suivi sérologique trimestriel de la toxoplasmose | Faux. Le rythme est mensuel chez la femme non immunisée.
++ Cette jeune femme va bénéficier d'un suivi sérologique mensuel de la toxoplasmose | Vrai. Sérologie tous les mois jusqu'à l'accouchement (et un contrôle après) pour dépister une séroconversion.
+- Aucun suivi sérologique de la toxoplasmose ne sera nécessaire au cours de la grossesse de cette patiente | Faux. Le suivi est indispensable car elle n'est pas immunisée.
+- Cette jeune femme va bénéficier d'une seconde sérologie de la toxoplasmose uniquement au moment de l'accouchement | Faux. Le suivi est mensuel pendant toute la grossesse.
+- Cette jeune femme va bénéficier d'un suivi sérologique hebdomadaire de la toxoplasmose | Faux. Le rythme recommandé est mensuel.
+Q Au cours du suivi sérologique de cette patiente, une séroconversion toxoplasmique est diagnostiquée à 5 mois de grossesse. Quelles sont les propositions justes ?
+- L'infection de la mère au cours de la grossesse est symptomatique dans la majorité des cas | Faux. La primo-infection est asymptomatique dans la grande majorité des cas : d'où le dépistage sérologique.
+- Le risque de transmission au fœtus diminue avec le terme de la grossesse au moment de l'infection | Faux. Le risque de transmission AUGMENTE avec le terme (faible au 1er trimestre, élevé au 3e).
++ La gravité de l'atteinte fœtale diminue avec le terme de la grossesse au moment de l'infection | Vrai. Infection précoce : moins souvent transmise mais plus grave ; infection tardive : souvent transmise mais moins grave.
++ La toxoplasmose congénitale peut être asymptomatique à la naissance | Vrai. Les formes infracliniques sont fréquentes, avec un risque de choriorétinite plus tard : suivi de l'enfant.
++ Une amniocentèse est à prévoir pour savoir si le fœtus est infecté | Vrai. PCR Toxoplasma sur liquide amniotique, au moins 4 semaines après la séroconversion et après 18 SA.
+Q Trois semaines après cette consultation, vous recevez Mme D car elle présente une sensation de cuisson au niveau inter-fessier. Vous examinez la patiente (cf photographie). Quel diagnostic évoquez-vous devant cette lésion ?
+% infectio-candidose-pli.jpg
+- Leishmaniose cutanée | Faux. Lésion ulcérée ou croûteuse unique d'une zone découverte (piqûre de phlébotome), pas un intertrigo.
++ Candidose cutanée | Vrai. Intertrigo du pli inter-fessier : érythème vernissé, suintant, partant du fond du pli, avec bordure irrégulière et pustules satellites.
+- Impétigo | Faux. Croûtes mélicériques autour des orifices, d'origine bactérienne.
+- Candidose disséminée | Faux. Infection grave du patient immunodéprimé ou de réanimation (hémocultures), pas une lésion cutanée isolée.
+- Dermatophytie circinée | Faux. Lésion annulaire à bordure active et centre clair, plutôt sèche, ne partant pas du fond du pli.
+Q Concernant le diagnostic des candidoses cutanées, laquelle de ces propositions est exacte ?
++ Il repose sur l'examen clinique | Vrai. L'aspect est souvent typique ; un prélèvement mycologique se discute en cas de doute ou d'échec du traitement.
+- L'examen mycologique est systématique | Faux. Il n'est pas systématique pour une candidose cutanée typique.
+- L'examen radiologique est primordial | Faux. Aucun intérêt pour une atteinte cutanée.
+- La biopsie est le mode de prélèvement le plus fréquent | Faux. Si un prélèvement est fait, c'est par écouvillonnage ou grattage, pas par biopsie.
+- Il repose sur des méthodes indirectes (sérologie) | Faux. La sérologie n'a pas de place dans les candidoses cutanéo-muqueuses.
+Q Une candidose du pli inter-fessier est évoquée chez cette patiente, parmi les propositions suivantes lesquelles sont caractéristiques de cette mycose cutanée ?
++ L'érythème est suintant | Vrai. Intertrigo rouge, vernissé et suintant.
++ La lésion débute au fond du pli | Vrai. Au contraire des dermatophyties, la candidose part du fond du pli.
++ La lésion est à bords irréguliers avec des papules ou pustules satellites d'aspect « émietté » | Vrai. Bordure en collerette, irrégulière, avec des pustules satellites.
++ Cette mycose peut impliquer plusieurs plis, volontiers symétriques | Vrai. Les grands plis (inguinaux, sous-mammaires, inter-fessier) sont souvent touchés des deux côtés.
++ Le fond du pli est parfois recouvert d'un enduit blanchâtre | Vrai. Enduit crémeux blanchâtre, parfois une fissure au fond du pli.
+Q La patiente vous signale également un prurit et des brûlures vulvaires. Vous évoquez une candidose vulvo-vaginale et vous examinez la patiente. Parmi les propositions suivantes, lesquelles sont exactes ?
++ Les leucorrhées sont blanchâtres et grumeleuses « en lait caillé » | Vrai. Aspect typique de la candidose vulvo-vaginale.
++ L'évolution d'une candidose vulvo-vaginale est simple sous traitement dans 90% des cas | Vrai. Guérison habituelle sous antifongique local ; seules certaines formes récidivent.
+- Il faudrait craindre une candidose disséminée si cette patiente était enceinte | Faux. La grossesse favorise la candidose vaginale mais pas la candidose disséminée, qui touche des patients très immunodéprimés ou de réanimation.
+- Il s'agit d'une infection sexuellement transmissible | Faux. C'est une infection endogène (Candida du tube digestif), favorisée par la grossesse, les antibiotiques, le diabète.
++ Cette mycose est le plus souvent due à Candida albicans | Vrai. C. albicans dans la grande majorité des cas.
+Q Quels sont les facteurs de risque des candidoses cutanéo-muqueuses ?
++ La grossesse | Vrai. Les modifications hormonales favorisent la candidose vaginale.
++ Le diabète | Vrai. Le diabète déséquilibré favorise les candidoses.
++ Une antibiothérapie à large spectre | Vrai. Elle détruit la flore bactérienne protectrice et favorise la prolifération de Candida.
++ L'obésité | Vrai. Macération des grands plis.
++ Les âges extrêmes de la vie | Vrai. Nourrisson (muguet, érythème fessier) et sujet âgé.
+Q Quelques mois plus tard, vous revoyez la patiente à votre cabinet. L'interrogatoire vous apprend qu'elle et sa famille ont voyagé au Cameroun un mois et demi auparavant. Une consultation des voyages avait été programmée avant le départ. Sur place, elle a présenté un épisode furtif de diarrhée glairo-sanglante, spontanément résolutif. Une chimioprophylaxie contre le paludisme avait été prescrite et à priori prise convenablement, et les mesures de protection personnelle antivectorielle avaient été suivies. Elle présente une fièvre en plateau à 39°C et des douleurs à la palpation de l'hypochondre droit. Concernant le paludisme et les mesures préventives anti-palustres, quelles sont les propositions exactes ?
+- La prescription d'une chimioprophylaxie antipaludique suffit pour prévenir le paludisme en zone d'endémie | Faux. Aucune chimioprophylaxie n'est efficace à 100 % : elle s'associe toujours à la protection contre les piqûres.
+- Le paludisme peut être écarté à l'interrogatoire si le patient soutient qu'il a pris sa prophylaxie | Faux. Toute fièvre au retour d'une zone d'endémie est un paludisme jusqu'à preuve du contraire : frottis et goutte épaisse en urgence.
+- Pour un séjour de trois jours en Afrique tropicale, il n'est habituellement pas utile de prescrire une chimioprohylaxie | Faux. En Afrique subsaharienne, la chimioprophylaxie est recommandée même pour un séjour court.
++ Il est conseillé d'avoir recours à des mesures de protection mécanique contre les piqures de moustique. | Vrai. Moustiquaire imprégnée, vêtements couvrants, répulsifs : la protection antivectorielle est la première mesure.
++ La majorité des cas de paludisme d'importation en France métropolitaine provient du continent africain | Vrai. Plus de 95 % des cas, surtout d'Afrique subsaharienne (P. falciparum).
+Q Concernant l'épisode diarrhéique glairo-sanglante, quelles sont les propositions exactes ?
+- La parasitose à évoquer en priorité est la cryptosporidiose | Faux. Elle donne une diarrhée aqueuse, surtout grave chez l'immunodéprimé.
+- La parasitose à évoquer en priorité est l'ankylostomose | Faux. L'ankylostomose donne surtout une anémie ferriprive, pas une dysenterie.
++ La parasitose à évoquer en priorité est l'amoebose intestinale | Vrai. Syndrome dysentérique (glaires et sang) au retour des tropiques : amoebose à Entamoeba histolytica.
++ Une diarrhée bactérienne entéro-invasive est une hypothèse | Vrai. Shigella, Salmonella, Campylobacter, E. coli entéro-invasifs donnent aussi des selles glairo-sanglantes.
+- En cas d'amibiase intestinale, des formes végétatives de Giardia intestinalis doivent être recherchées | Faux. Il faut rechercher des formes végétatives hématophages d'Entamoeba histolytica, pas Giardia.
+Q Certains des conseils prodigués en consultation des voyages concernaient plus spécifiquement le risque de nématodoses. Concernant les nématodoses digestives des régions tropicales, quelles sont les propositions exactes ?
+- Une lymphopénie sanguine est fréquemment rencontrée à la phase invasive | Faux. La phase invasive des helminthoses donne une hyperéosinophilie, pas une lymphopénie.
++ Le port de chaussure peut prévenir le risque d'infection par des larves d'anguillule | Vrai. Les larves d'anguillule pénètrent par voie transcutanée, souvent par les pieds nus.
+- L'hygiène des mains peut prévenir le risque d'infection par des larves d'ankylostome | Faux. Les larves d'ankylostome pénètrent par la peau (pieds) : c'est le port de chaussures qui protège.
++ L'anguillulose est essentiellement une parasitose des régions tropicales | Vrai. Elle est liée aux sols chauds et humides des régions tropicales.
+- L'ankylostomose, par son cycle d'auto-infestation, peut disséminer chez certains patients à risque | Faux. C'est l'anguillulose qui a un cycle d'auto-infestation et peut se disséminer chez l'immunodéprimé (corticoïdes, HTLV-1).
+Q Une échographie abdominale est réalisée. Un abcès hypoéchogène du lobe hépatique droit est mis en évidence. Dans le contexte, vous suspectez une amoebose tissulaire. Concernant l'amoebose tissulaire, quelles sont les propositions exactes ?
++ C'est une complication peu fréquente de l'amoeobose intestinale | Vrai. Seule une minorité d'amoeboses intestinales se complique d'un abcès hépatique.
++ Le diagnostic repose principalement sur la sérologie de l'amoebose | Vrai. Devant un abcès hépatique au retour de zone d'endémie, la sérologie est l'examen clé ; l'examen des selles est souvent négatif.
+- La présence d'une fièvre n'est pas en faveur d'une atteinte tissulaire amibienne | Faux. Fièvre, douleur de l'hypochondre droit et hépatomégalie sont la triade typique de l'abcès amibien.
+- La ponction de l'abcès amibien est un geste thérapeutique fréquemment nécessaire | Faux. Le traitement est médical (métronidazole puis amoebicide de contact) ; la ponction est réservée aux abcès volumineux ou menaçant de se rompre.
++ L'absence d'épisode antérieur de diarrhée n'exclut pas le diagnostic d'amoebose tissulaire | Vrai. L'abcès peut survenir sans dysenterie préalable, parfois des mois après le séjour.
+Q L'évolution de la patiente est rapidement favorable sous traitement. Concernant les parasitoses digestives, quelles sont les propositions exactes ?
+- La giardiose n'est habituellement pas une parasitose des climats tempérés | Faux. La giardiose est cosmopolite, fréquente aussi en France (enfants en collectivité).
+- La téniase à Taenia solium est liée à la consommation de viande de bœuf | Faux. T. solium vient du porc ; c'est T. saginata qui vient du bœuf.
++ L'anguillulose digestive peut disséminer chez les patients immunodéprimés | Vrai. Anguillulose maligne (hyperinfestation) sous corticoïdes ou en cas d'infection par HTLV-1.
+- Leur diagnostic est essentiellement basé sur la sérologie | Faux. Il repose surtout sur l'examen parasitologique des selles ; la sérologie sert pour les formes tissulaires.
++ Sur le plan clinique, les parasitoses digestives peuvent être totalement silencieuses | Vrai. Beaucoup sont asymptomatiques et découvertes sur une hyperéosinophilie ou un examen des selles.
+# DP Pneumonie grave chez un homme de 79 ans
+@ Les pompiers sont contactés par l'infirmière d'un patient de 79 ans n'ouvrant pas la porte de son domicile pour recevoir ses soins habituels. Le patient est retrouvé dans son fauteuil avec une altération de la conscience, des frissons et une fièvre à 39,7°C. Il est transféré aux urgences puis en réanimation pour un tableau de choc septique. Sur le plan cardiaque, la fréquence cardiaque est à 150 bpm, les bruits du cœur sont réguliers et il n'y a pas de souffle. L'échographie trans-thoracique ne retrouve pas d'endocardite. Sur le plan respiratoire le patient est polypnéique avec une fréquence respiratoire à 42 cycles/min et présente une saturation à 92% sous 10L/min d'oxygène. L'auscultation met en évidence des crépitants du lobe moyen. La radiographie pulmonaire confirme un foyer lobaire moyen. Une antibiothérapie probabiliste par ceftriaxone + lévofloxacine est débutée. Devant la dégradation respiratoire du patient il est intubé et ventilé. Les résultats des examens biologiques retrouvent une hyperleucocytose (25000 leucocytes /mm3, 85% polynucléaires neutrophiles) associée à un syndrome inflammatoire important (CRP = 240 mg/l).
+Q Quel diagnostic suspectez-vous ?
+- Pneumonie interstitielle | Faux. La radiographie montre un foyer lobaire systématisé, pas un syndrome interstitiel.
+- Tuberculose | Faux. Début brutal, choc septique et foyer lobaire évoquent une pneumonie bactérienne aiguë, pas une tuberculose.
+- Coqueluche | Faux. Toux quinteuse prolongée, sans foyer lobaire ni choc septique.
++ Pneumonie aiguë communautaire | Vrai. Fièvre, foyer de crépitants et foyer radiologique lobaire chez un patient vivant à domicile.
+- Pneumonie acquise sous ventilation mécanique | Faux. Le patient est intubé APRÈS le diagnostic ; une PAVM survient après au moins 48 h de ventilation.
+Q Quelle(s) bactérie(s) parmi la (les) suivante(s) est (sont) potentiellement responsable(s) de ce tableau clinique et de cette aspect radiologique ?
++ Haemophilus influenzae | Vrai. Cause classique de pneumonie communautaire, surtout chez le sujet âgé ou BPCO.
++ Streptococcus pneumoniae | Vrai. Premier germe des pneumonies communautaires, typique d'une pneumonie lobaire grave.
+- Mycoplasma pneumoniae | Faux. Pneumonie « atypique » du sujet jeune, plutôt interstitielle et peu grave.
+- Candida albicans | Faux. Candida n'est pas une cause de pneumonie communautaire.
+- Mycobacterium tuberculosis | Faux. Pas de tableau aigu de choc septique avec foyer lobaire.
+Q Quel(s) examen(s) à visée bactériologique peut (peuvent) être réalisé(s) chez ce patient pour mettre en évidence la bactérie responsable de cette pneumonie ?
++ Hémoculture | Vrai. Systématiques dans une pneumonie grave ; positives dans une partie des pneumococcies.
+- Sérologie Haemophilus | Faux. Il n'existe pas de sérologie utile au diagnostic d'une infection à Haemophilus.
++ PCR sur le LBA | Vrai. PCR (dont les panels multiplex) sur le lavage broncho-alvéolaire chez le patient intubé.
++ Culture du LBA | Vrai. Prélèvement profond chez le patient intubé, avec culture quantitative.
+- Antigénurie Mycoplasma | Faux. Il n'existe pas d'antigénurie Mycoplasma ; les antigénuries disponibles sont pneumocoque et Legionella.
+Q Un LBA ainsi qu'une antigénurie Legionella sont envoyés au laboratoire de bactériologie. L'antigénurie Legionella réalisée :
+- Permet de détecter la présence de leucocytes dans les urines | Faux. C'est la cytologie urinaire (ECBU).
+- Permet de détecter la présence de Legionella viables dans les urines | Faux. Ce sont des antigènes solubles éliminés dans les urines, pas des bactéries vivantes.
++ Permet de détecter la présence d'antigènes de Legionella dans les urines | Vrai. Antigène soluble de L. pneumophila sérogroupe 1.
+- Permet de détecter la présence d'ADN de Legionella dans les urines | Faux. C'est la PCR qui détecte l'ADN (sur prélèvement respiratoire).
++ Est un test immunochromatographique | Vrai. Test rapide immunochromatographique (ou ELISA).
+Q Quelle(s) est (sont) la (les) propositions vraies concernant la culture de Legionella pneumophila ?
+- La croissance de L. pneumophila est possible sur gélose chocolat | Faux. Legionella exige un milieu spécial, la gélose BCYE (charbon, extrait de levure, cystéine, fer).
+- La croissance de L. pneumophila est réalisée sur milieu de Löwenstein Jensen | Faux. Le Löwenstein-Jensen est le milieu des mycobactéries.
++ Les géloses sont incubées à 37°C | Vrai. Incubation à 35-37 °C.
+- La croissance de L. pneumophila a lieu en 24h | Faux. La croissance est lente : 3 à 5 jours, voire plus.
+- L. pneumophila est une bactérie non cultivable | Faux. Elle est cultivable, sur milieu spécial.
+Q Cette patiente est également porteuse d'une sonde urinaire. Devant le tableau de fièvre avec frissons de la patiente un ECBU a également été envoyé au laboratoire. Il retrouve 50000 leucocytes/mL et une colonisation de la sonde par 10^3 colonies/mL de Pseudomonas aeruginosa. Quelle(s) est (sont) la (les) propositions vraies concernant Pseudomonas aeruginosa ?
++ Il s'agit d'un bacille à Gram négatif | Vrai. Bacille à Gram négatif non fermentant.
+- Il s'agit d'un bacille non colorable au Gram | Faux. Il se colore très bien (Gram négatif).
+- Il s'agit d'une entérobactérie | Faux. C'est un bacille non fermentant ; les entérobactéries sont oxydase négative.
+- Il s'agit d'une bactérie lactose positif | Faux. Il ne fermente pas le lactose.
++ Il s'agit d'une bactérie oxydase positive | Vrai. Oxydase positive, ce qui le distingue des entérobactéries.
+! L'énoncé passe de « patient » à « patiente » : c'est le texte d'origine.
+Q Après une semaine de traitement antibiotiques, la patiente n'est plus intubée et va mieux sur le plan respiratoire. Elle se plaint par contre de diarrhées. Quelle bactérie doit être recherchée en priorité dans ce contexte ?
+- Escherichia coli producteur de shiga-toxine | Faux. Diarrhée communautaire (aliments), pas liée aux antibiotiques.
+- Salmonella | Faux. Diarrhée communautaire d'origine alimentaire.
+- Campylobacter | Faux. Diarrhée communautaire d'origine alimentaire (volailles).
+- Yersinia enterocolitica | Faux. Diarrhée communautaire, pseudo-appendicite.
++ Clostridium difficile | Vrai. Diarrhée après antibiothérapie à l'hôpital : C. difficile en priorité.
+Q Quelle(s) est (sont) la(les) propositions vraies concernant Clostridium difficile ?
+- Il s'agit d'un cocci à Gram positif | Faux. C'est un bacille à Gram positif sporulé.
+- Son diagnostic est principalement réalisé par culture | Faux. Il repose sur la détection des toxines (et du gène de la toxine) dans les selles.
++ Sa pathogénicité est liée à la production de toxine | Vrai. Les toxines A et B sont responsables de la colite.
++ Il s'agit d'une bactérie anaérobie stricte | Vrai. Anaérobie strict, sporulé : les spores résistent dans l'environnement.
+- Elle est responsable de syndrome hémolytique et urémique | Faux. Le SHU est lié aux E. coli producteurs de shiga-toxine.
+# DP Stage au laboratoire de bactériologie
+@ Vous êtes en stage au laboratoire de bactériologie et participez à la prise en charge des prélèvements.
+Q Il est 15h, Hugo, votre collègue externe en maladies infectieuses, vous appelle pour avoir les résultats d'ECBU de Madame Martin prélevé et envoyé au laboratoire deux heures plus tôt. Que lui répondez-vous ?
++ Je vais te donner la cytologie et l'examen direct, mais le résultat définitif ne sera disponible que dans 48h en cas d'infection urinaire avérée. | Vrai. Cytologie (leucocytes, hématies) et examen direct se font en quelques heures ; la culture et l'antibiogramme demandent 24 à 48 h.
+- Il est beaucoup trop tôt, aucun résultat n'est disponible. Est-ce que tu peux rappeler demain ? | Faux. La cytologie et l'examen direct sont déjà disponibles et utiles.
+- Pas de souci, l'analyse est terminée, je vais te transmettre le résultat de la culture et l'antibiogramme. | Faux. En 2 h, la culture n'a pas encore poussé.
+- Je n'ai pas le résultat de l'ECBU, mais je peux te transmettre le résultat de la bandelette urinaire. | Faux. La bandelette se fait au lit du patient, pas au laboratoire ; le labo rend la cytologie et l'examen direct.
+- La leucocyturie, le résultat de la coloration de GRAM et le compte de bactérie (bactériurie) réalisé sur milieu chromogène sont disponibles. | Faux. La bactériurie se compte sur les colonies, après 18 à 24 h de culture.
+Q Le lendemain, le résultat définitif n'est pas encore disponible, mais le biologiste vous dit que la culture sur milieu chromogène permet de s'orienter vers un Escherichia coli. A propos du milieu chromogène, quelles sont les propositions justes ?
++ Un milieu chromogène est composé de substrats chromogènes permettant la coloration des colonies suite à la dégradation de ces substrats par des enzymes bactériennes | Vrai. Les enzymes propres à chaque espèce libèrent un chromogène qui colore les colonies.
+- Un milieu chromogène permet de détecter le caractère hémolytique des bactéries | Faux. L'hémolyse se lit sur gélose au sang.
+- Le milieu chromogène est un milieu sélectif permettant uniquement l'isolement des bactéries à Gram négatif | Faux. Le milieu chromogène des urines laisse pousser bacilles à Gram négatif et cocci à Gram positif (entérocoques, staphylocoques).
++ Le milieu chromogène permet d'obtenir une identification présomptive de la bactérie en fonction de la couleur des colonies | Vrai. Par exemple E. coli en rose ou rouge : orientation, à confirmer (MALDI-TOF).
+- Le milieu chromogène contient du lactose | Faux. Il repose sur des substrats chromogènes ; le lactose sert dans d'autres milieux (Drigalski, MacConkey).
+Q Vous participez à la lecture des examens directs des flacons déclarés positifs par l'automate d'hémoculture. En quoi consiste cet examen ?
+- A dénombrer le nombre de leucocytes dans les flacons d'hémoculture | Faux. On ne compte pas les leucocytes dans un flacon d'hémoculture.
+- A identifier les bactéries présentes dans les flacons d'hémoculture | Faux. L'examen direct oriente (forme, Gram) ; l'identification se fait ensuite (MALDI-TOF).
+- A réaliser un état frais à partir des flacons d'hémoculture | Faux. On fait un frottis coloré au Gram, pas un état frais.
++ A réaliser un frottis à partir des flacons positifs pour rechercher la présence de bactéries au microscope après coloration de GRAM | Vrai. La coloration de Gram donne en quelques minutes la forme et le Gram, à téléphoner au clinicien.
+- A décrire l'aspect macroscopique de l'hémoculture | Faux. Ce n'est pas l'objet de l'examen direct.
+Q Vous observez des Cocci à Gram positif sur une lame d'hémoculture. Vous réalisez une subculture des flacons d'hémoculture sur gélose au sang. A propos de cette gélose :
+- Il s'agit d'une gélose chromogène | Faux. C'est une gélose enrichie en sang, pas un milieu chromogène.
++ Elle est constituée de 5% de sang frais | Vrai. Gélose de base enrichie de 5 % de sang (de mouton).
++ Elle permet de mettre en évidence le caractère hémolytique des bactéries | Vrai. Hémolyse alpha, bêta ou absente : critère d'orientation (streptocoques).
+- C'est un milieu supplémenté en vitamines, utilisé pour la culture de bactéries exigeantes comme les Haemophilus | Faux. Ça, c'est la gélose chocolat supplémentée (sang cuit, facteurs X et V).
+- Elle permet de mettre en évidence le caractère lactose des bactéries | Faux. La fermentation du lactose se lit sur Drigalski ou MacConkey.
+Q Après 24H d'incubation à 37C, vous observez des colonies beta-hémolytiques sur la gélose au sang. Ce caractère est un critère d'identification de certaines bactéries. Lesquelles ?
+- Haemophilus influenzae | Faux. Il ne pousse pas sur gélose au sang ordinaire (il lui faut une gélose chocolat).
+- Staphylococcus epidermidis | Faux. Habituellement non hémolytique.
++ Streptococcus pyogenes | Vrai. Streptocoque du groupe A, bêta-hémolytique.
++ Staphylococcus aureus | Vrai. Colonies souvent entourées d'une bêta-hémolyse.
+- Escherichia coli | Faux. La bêta-hémolyse n'est pas un critère d'identification d'E. coli (bacille à Gram négatif, et ici on voit des cocci).
+Q Quelle(s) technique(s) allez-vous utiliser pour identifier rapidement (quelques minutes) la bactérie au genre et à l'espèce ?
+- La PCR | Faux. Elle demande plus de temps et cible des bactéries précises ; ce n'est pas l'identification de routine des colonies.
+- L'ELISA | Faux. Technique immunologique de détection d'antigènes ou d'anticorps, pas d'identification d'une colonie.
++ La spectrométrie de masse MALDI-TOF | Vrai. Identification au genre et à l'espèce en quelques minutes à partir d'une colonie.
+- La galerie API | Faux. Identification biochimique fiable mais lente (18 à 24 h).
+- La catalase | Faux. Simple test d'orientation (staphylocoque catalase + / streptocoque catalase −), pas une identification à l'espèce.
+Q Votre collègue Manon, en stage en orthopédie, vous appelle pour avoir votre avis sur l'antibiogramme du Staphylocoque doré isolé dans la ponction de genou de Monsieur Pin. L'antibiogramme rendu par le laboratoire est le suivant : Pénicilline G (28 mm) : S ; Cefoxitine (24 mm) : S ; Gentamicine (20 mm) : S ; Ciprofloxacine (25 mm) : Sensible à forte posologie ; Vancomycine (CMI = 0,125 mg/L) : S. Quel antibiotique lui conseilleriez-vous pour le traitement de Monsieur Pin ?
+- La pénicilline G, car c'est l'antibiotique qui présente le plus grand diamètre d'inhibition | Faux. On ne compare pas les diamètres entre antibiotiques : chacun a ses propres seuils.
+- La cefoxitine, car il s'agit de la pénicilline M de choix pour traiter les staphylocoques | Faux. La céfoxitine est une céphamycine qui sert de marqueur de résistance à la méticilline au laboratoire ; ce n'est pas une pénicilline M ni un traitement.
+- La vancomycine, car ce staphylocoque est peut-être résistant à la méticilline | Faux. Céfoxitine sensible : le staphylocoque est sensible à la méticilline (SASM), la vancomycine n'est pas indiquée.
+- La vancomycine, car c'est le seul antibiotique pour lequel le laboratoire a déterminé la CMI | Faux. Le fait d'avoir une CMI ne fait pas d'un antibiotique un meilleur choix.
++ L'oxacilline, car il s'agit du traitement de choix pour traiter les staphylocoques et on peut déduire sa sensibilité à partir de la cefoxitine | Vrai. Céfoxitine S = staphylocoque méti-S : pénicilline M (oxacilline, cloxacilline) en première intention.
+# DP Dépistage du CMV chez une femme enceinte
+@ Madame XX, sage-femme de profession, est enceinte de 8 SA et décide de se faire dépister pour le CMV.
+Q Quelle(s) est (sont) la (les) proposition(s) juste(s) ?
+- La séroprévalence du CMV chez les femmes en âge de procréer en France est > 90 %. | Faux. Elle est d'environ 50 % en France : la moitié des femmes enceintes ne sont pas immunisées.
+- Le dépistage du CMV chez la femme enceinte est obligatoire en France | Faux. Il n'est pas obligatoire.
++ L'infection congénitale à CMV est l'étiologie principale des infections congénitales en France avec 0,5-1 % de nouveau-nés infectés par an en France | Vrai. C'est l'infection congénitale la plus fréquente, première cause de surdité neurosensorielle non génétique.
++ La prévention primaire de l'infection congénitale à CMV repose actuellement sur le respect des règles d'hygiène en lien avec les modes de transmission du CMV | Vrai. Pas de vaccin : hygiène des mains et éviter le contact avec la salive et les urines des jeunes enfants.
++ La prévention primaire s'adresse aux femmes séropositives et séronégatives pour le CMV | Vrai. Les femmes déjà immunisées peuvent se réinfecter ou réactiver le virus : les règles d'hygiène valent pour toutes.
+Q Les résultats de la sérologie de Mme XX montrent des IgG et des IgM positives pour le CMV à 8 SA. Quelle analyse supplémentaire à réaliser sur ce sérum est vivement recommandée pour interpréter ce résultat ?
+- charge virale CMV | Faux. Elle ne permet pas de dater l'infection maternelle.
+- refaire une sérologie CMV et comparer les taux d'IgM entre les deux sérologies | Faux. Les IgM peuvent persister longtemps ou réapparaître : leur évolution ne date pas l'infection.
+- recherche de l'avidité des IgM Anti-CMV | Faux. On mesure l'avidité des IgG, pas des IgM.
+- rechercher un croisement sérologique au niveau de IgG | Faux. Ce n'est pas une analyse utilisée pour dater l'infection.
++ aucune des réponse ci dessus n'est exactes | Vrai. L'analyse recommandée est l'avidité des IgG anti-CMV sur ce même sérum : une avidité faible signe une primo-infection récente.
+Q En l'absence de sérums antérieurs disponibles, une avidité des IgG anti-CMV est réalisée sur le sérum prélevé à 8 SA et est rendue dans la journée. Quelle(s) est (sont) la (les) proposition(s) juste(s) ?
++ Une avidité faible est associée à une primo-infection récente. | Vrai. Les IgG d'une infection récente se lient encore faiblement à l'antigène.
+- Une avidité forte exclut le risque d'infection congénitale | Faux. Elle exclut une primo-infection récente, mais une réinfection ou une réactivation peut encore infecter le fœtus.
++ Le risque de transmission du CMV au fœtus varie en fonction du résultat de l'avidité | Vrai. Primo-infection (avidité faible) : transmission d'environ 30 à 40 % ; infection ancienne : risque bien plus faible.
+- Le risque de maladie congénitale à CMV varie en fonction du résultat de l'avidité | Faux selon le corrigé. La gravité dépend surtout du terme au moment de l'infection fœtale, pas du résultat de l'avidité.
++ Une primo-infection à CMV acquise en début de grossesse est associée à un risque de séquelles plus important chez l'enfant qu'une infection acquise en fin de grossesse. | Vrai. Les séquelles graves concernent surtout les infections du 1er trimestre.
+Q Les résultats complémentaires sur le sérum prélevé à 8 SA montrent une avidité des IgG anti-CMV faible, égale à 15%. Quelle(s) est (sont) la (les) proposition(s) juste(s) ?
++ Le risque de transmission materno-fœtale est élevé | Vrai. Primo-infection récente : environ 30 à 40 % de transmission.
+- En cas de consentement maternel, une amniocentèse est pratiquée aussi rapidement que possible (à 8 SA) à la recherche du CMV dans le liquide amniotique | Faux. L'amniocentèse se fait après 20-21 SA et au moins 6 à 8 semaines après l'infection maternelle, sinon elle peut être faussement négative.
++ Des échographies répétées sont recommandées pour détecter d'éventuelles anomalies fœtales | Vrai. Surveillance échographique rapprochée (cerveau, croissance, signes extracérébraux).
+- Le risque de maladie congénitale est plus grave en cas d'infection congénitale acquise après une primo-infection CMV maternelle plutôt qu'en cas de réinfection maternelle à CMV | Faux selon le corrigé. Une fois le fœtus infecté, la gravité semble comparable après primo-infection et après réinfection maternelle ; c'est le risque de transmission qui diffère.
+- Les infections congénitales à CMV conduisent fréquemment à une maladie congénitale | Faux. Environ 10 % des nouveau-nés infectés sont symptomatiques à la naissance ; la majorité sont asymptomatiques.
+Q La PCR CMV sur liquide amniotique pratiquée à 21 SA revient positive avec une charge virale élevée égale à 4,5 log copies CMV/ml. Le suivi échographique effectué tout au long de la grossesse ne décèle pas d'anomalies particulières. La grossesse est menée à terme et le nouveau-né est asymptomatique à la naissance.
++ Cet enfant est né avec une infection congénitale à CMV | Vrai. PCR positive dans le liquide amniotique : le fœtus est infecté.
++ Cet enfant est à risque de développement de séquelles neurosensorielles (surdité) | Vrai. Même asymptomatique à la naissance, il peut développer une surdité, parfois retardée : suivi audiologique prolongé.
+- Cet enfant doit être traité par ganciclovir | Faux. Le traitement antiviral (valganciclovir) est réservé aux formes symptomatiques ; pas chez un nouveau-né asymptomatique.
++ Cet enfant excrète du CMV dans les urines et la salive à sa naissance | Vrai. Le diagnostic d'infection congénitale se confirme par PCR CMV sur la salive ou les urines dans les premiers jours de vie.
++ Cet enfant bénéficie d'un test audiométrique à la naissance comme tous les enfants | Vrai. Le dépistage auditif néonatal est proposé à tous les nouveau-nés.
+# SQI
+Q What are the true statements regarding Campylobacter jejuni?
++ It is a curved, Gram-negative bacterium | Vrai. Bacille à Gram négatif incurvé, « en vol de mouette ».
+- Humans are the main reservoir for this bacterium | Faux. Le réservoir est animal, surtout les volailles.
++ It can cause enteritis | Vrai. C'est une des premières causes de diarrhée bactérienne.
++ It can cause reactive arthritis | Vrai. Arthrite réactionnelle possible après l'entérite ; aussi syndrome de Guillain-Barré.
+- Campylobacter jejuni enteritis is primarilly diagnosed by serology | Faux. Le diagnostic repose sur la coproculture (ou la PCR dans les selles).
+Q What are the true statements regarding Clostridium difficile?
++ It is an anaerobic bacterium | Vrai. Bacille à Gram positif anaérobie strict.
++ It is a spore-forming bacterium | Vrai. Les spores résistent dans l'environnement et à l'alcool : lavage des mains au savon et précautions contact.
+- It mainly colonizes the gastric mucosa of humans | Faux. Il colonise le côlon (c'est Helicobacter pylori qui colonise l'estomac).
++ It can cause pseudomembranous colitis | Vrai. Forme sévère de l'infection à C. difficile.
++ Detection of Clostridium difficile toxins in the stool strongly suggests infection with this bacterium. | Vrai. Les toxines libres dans les selles signent une infection active.
+Q Quelles sont les affirmations exactes concernant les infections émergentes :
++ le MERS coronavirus est une zoonose responsable de pneumopathie | Vrai. Réservoir : le dromadaire ; pneumopathies parfois graves au Moyen-Orient.
++ le virus responsable actuellement des cas de varioles du singe est transmissible par voie sexuelle | Vrai. L'épidémie de mpox de 2022 s'est surtout transmise lors de rapports sexuels (contacts étroits).
++ le virus de la variole peut constituer potentiellement un agent de « bioterrorisme » | Vrai. Maladie éradiquée, mais le virus est classé agent potentiel de bioterrorisme.
+- la pandémie COVID a permis une augmentation des dépistages HIV au niveau mondial | Faux. Elle a au contraire fait baisser le dépistage du VIH.
+- le virus de West Nile n'est actuellement pas présent aux USA | Faux. Il y circule depuis 1999 et y est endémique.
+Q A propos de l'importance des maladies infectieuses
++ elles représentent actuellement 25 % de la mortalité mondiale | Vrai selon le corrigé. Ordre de grandeur classique (environ un décès sur cinq à un sur quatre).
+- les causes infectieuses les plus importantes de mortalité dans le monde sont les infections digestives | Faux. Ce sont les infections respiratoires basses qui tuent le plus.
++ le virus Zika a entrainé des infections fœtales sévères | Vrai. Microcéphalies lors de l'épidémie au Brésil (2015-2016).
++ quinze pour cent des cancers sont liés à des infections | Vrai. HPV, VHB, VHC, H. pylori, EBV…
++ le Virus d'Epstein Barr est associé à des cancers développé aux dépends des lymphocyte B | Vrai. Lymphome de Burkitt, lymphomes de l'immunodéprimé, lymphome de Hodgkin.
+Q Quelles sont les affirmations exactes concernant les virus
++ ils peuvent être nus ou enveloppés. | Vrai. Les virus enveloppés sont plus fragiles dans l'environnement.
++ ils possèdent toujours une capside. | Vrai. La capside protège le génome de tout virus.
++ ce sont des parasites intracellulaires obligatoires. | Vrai. Ils ne se répliquent que dans une cellule hôte.
+- les glycoprotéines d'enveloppe permettent aux virus de pénétrer dans le noyau cellulaire. | Faux. Elles permettent l'attachement et l'entrée dans la cellule, pas dans le noyau.
++ les méthodes dites « directes » du diagnostic des infections virales reposent sur la recherche d'un des composants viral. | Vrai. Génome (PCR), antigène, particule virale ou culture ; les méthodes indirectes recherchent les anticorps.
+Q About the flu:
++ Seasonnal Flu epidemics are linked to different strains circulating in a same territory. | Vrai. Plusieurs souches (A H1N1, A H3N2, B) circulent chaque hiver.
+- Seasonal flu mortality is about 2%.. | Faux. La létalité de la grippe saisonnière est bien plus faible (de l'ordre de 0,1 %), surtout chez les sujets fragiles.
++ The virological diagnosis can be performed by rapid test for flu antigen detection in respiratory samples. | Vrai. Tests antigéniques rapides ou PCR sur prélèvement nasopharyngé.
+- The last pandemic flu occurred during the 20th century. | Faux. La dernière pandémie date de 2009 (A H1N1pdm09), au XXIe siècle.
+- The antiviral treatment of flu relies on entry inhibitors. | Faux. Il repose sur les inhibiteurs de la neuraminidase (oséltamivir).
+Q Concernant les coronavirus humains
++ Avant les virus SARS, on connaissait certains coronavirus humains responsables d'infections respiratoires hautes bénigne. | Vrai. Coronavirus saisonniers (229E, OC43, NL63, HKU1) : rhumes.
++ Un médicament inhibant la protéase du SARS Cov 2 est efficace dans la maladie Covid. | Vrai. Nirmatrelvir (associé au ritonavir, Paxlovid).
++ Des anticorps monoclonaux neutralisants anti spike font partie de l'arsenal thérapeutique anti covid . | Vrai. Leur efficacité dépend des variants en circulation.
+- les vaccins anti covid les plus souvent utilisés en France sont des vaccins vivants atténués | Faux. Ce sont des vaccins à ARN messager.
+- toutes les autres propositions sont fausses | Faux. Les propositions A, B et C sont justes.
+Q Quel(s) est/sont le(s) virus transmis principalement par voie féco-oral?
++ hépatite A | Vrai. Eau et aliments souillés, mains sales.
+- hépatite B | Faux. Transmission sanguine, sexuelle et materno-fœtale.
++ hépatite E | Vrai. Eau souillée (génotypes 1-2) et viande de porc peu cuite (génotype 3) : voie digestive.
++ Virus de la poliomyélite | Vrai. Entérovirus transmis par voie féco-orale.
++ norovirus | Vrai. Première cause de gastro-entérite épidémique, transmission féco-orale.
+Q Parmi les virus suivants, lesquels entrent dans la classification des arbovirus ?
++ Dengue | Vrai. Transmise par le moustique Aedes.
++ Chikungunia | Vrai. Transmis par Aedes.
++ West nile | Vrai. Transmis par le moustique Culex.
+- Rage | Faux. Transmise par morsure de mammifère, pas par un arthropode.
++ Zika | Vrai. Transmis par Aedes (et aussi par voie sexuelle et materno-fœtale).
+! Arbovirus = virus transmis par un arthropode (moustique, tique…).
+Q About the hepatitis B vaccine :
+- it is a live attenuated vaccine | Faux. C'est un vaccin inactivé, recombinant (antigène HBs).
+- it triggers the synthesis of HBc antibodies | Faux. Il induit des anticorps anti-HBs ; les anti-HBc signent un contact avec le virus.
++ it can be prescribed in new born | Vrai. Vaccination obligatoire du nourrisson, dès la naissance si la mère est AgHBs positive.
++ it protects against liver cancer | Vrai. En prévenant l'hépatite B chronique, il prévient le carcinome hépatocellulaire : premier vaccin « anticancer ».
++ it indirectly protects against the delta hepatitis virus | Vrai. Le virus delta a besoin du VHB pour se répliquer : sans VHB, pas d'hépatite delta.
+Q Concernant la protéase virale du VIH:
+- Cette enzyme agit au sein du noyau cellulaire | Faux. Elle agit lors du bourgeonnement et après, à l'extérieur du noyau, sur les virions qui viennent d'être produits.
++ Cette enzyme permet la maturation des virions nouvellement produits | Vrai. Elle clive les polyprotéines Gag et Gag-Pol pour rendre les nouvelles particules infectieuses.
+- Cette enzyme est la cible d'inhibiteurs de fusion | Faux. La protéase est la cible des inhibiteurs de protéase (« antiprotéases ») ; les inhibiteurs de fusion ciblent la gp41.
+- Cette enzyme est la cible d'inhibiteurs d'intégration | Faux. Les inhibiteurs d'intégrase ciblent l'intégrase, pas la protéase.
+- Cette enzyme favorise la traduction des ARN viraux | Faux. Elle agit après la traduction, sur la maturation des virions ; elle n'agit pas sur le cycle intracytoplasmique.
+! Sur UNESS, des phrases de correction étaient mêlées aux propositions : elles ont servi aux explications.
+Q La patiente dont la photographie est présentée ci-dessous est atteinte de psoriasis.
+% dermato-psoriasis.jpg
+- les lésions sont des macules dépigmentées | Faux. Ce sont des plaques rouges en relief, couvertes de squames, pas des macules dépigmentées.
+- les lésions blanchâtres sont des pustules | Faux. Les zones blanchâtres sont des squames épaisses, pas des pustules.
++ les lésions correspondent à des placards érythémato-squameux | Vrai. Lésion élémentaire du psoriasis : plaques et placards rouges, bien limités, couverts de squames blanches.
++ on distingue sur l'avant-bras droit des érosions probablement secondaires à l'élimination des zones blanchâtres par le patient | Vrai. Zones rouge vif à vif où les squames ont été arrachées.
+- on note la présence de quelques nodules | Faux. Pas de nodule : ce sont des plaques planes surélevées.
+Q Le patient dont deux photographies sont présentées ci-dessous est suivi pour une pathologie auto-immune cutanée. A l'examen clinique, il présente des lésions qui reposent sur des placards rouges s'effaçant à la vitropression. Quelle(s) est(sont) la(les) proposition(s) exacte(s) concernant les lésions de ce patient :
+% dermato-bulles.jpg
+- les placards rouges correspondent à du purpura | Faux. Le purpura ne s'efface pas à la vitropression ; ici les placards s'effacent : c'est un érythème.
++ on observe des lésions bulleuses | Vrai. Bulles tendues à contenu clair ou jaunâtre sur fond érythémateux (évoquant une pemphigoïde bulleuse).
+- on observe des zones d'hyperkératose | Faux. Pas d'épaississement corné sur ces photos.
+- on observe des pustules | Faux. Le contenu des lésions est clair, pas purulent.
++ il existe des érosions post-bulleuses et des croûtes | Vrai. Bulles rompues laissant des érosions, puis des croûtes.
+Q La patiente dont la photographie est représentée ci-dessous est suivie dans le service pour des métastases cutanées d'un mélanome. L'examen clinique retrouve :
+% dermato-melanome-metastases.jpg
++ des macules hyperpigmentées bleutées | Vrai. Taches bleu-noir planes (en haut) : métastases pigmentées intradermiques.
+- des placards érythémato-squameux | Faux. Pas de squames.
++ de multiples nodules tumoraux qui confluent en placard | Vrai. Nodules violacés en relief, regroupés en placard (en bas).
+- des macules hypopigmentées | Faux. Les macules sont hyperpigmentées (bleutées).
+- des zones de sclérose | Faux. Pas de peau indurée et rétractée.
+Q Quels sont les facteurs histopronostiques du mélanome ?
++ Epaisseur tumorale maximale selon Breslow | Vrai. Premier facteur pronostique : épaisseur en mm.
++ L'index mitotique | Vrai. Nombre de mitoses par mm².
++ Présence d'une ulcération | Vrai. L'ulcération aggrave le pronostic (classification AJCC).
+- Présence de globes cornés | Faux. Les globes cornés caractérisent le carcinome épidermoïde, pas le mélanome.
+Q Quelles sont les caractéristiques histologiques d'un carcinome basocellulaire ?
++ Présence d'artéfacts de rétraction | Vrai. Fentes de rétraction entre les lobules tumoraux et le stroma.
++ Agencement palissadique périphérique des cellules tumorales | Vrai. Cellules en palissade à la périphérie des lobules.
+- Présence d'une maturation neuroïde en profondeur | Faux. La maturation neuroïde se voit dans les nævus, pas dans le carcinome basocellulaire.
++ Présence de cellules basaloïdes | Vrai. Cellules ressemblant à celles de la couche basale de l'épiderme.
+Q Quelles sont les caractéristiques d'un carcinome épidermoïde?
++ Présence de globes cornés. | Vrai. Signe de différenciation kératinisante.
++ Présence de ponts d'unions inter-cellulaires | Vrai. Desmosomes visibles entre les cellules malpighiennes.
++ Expression des cytokératines 5/6 et de la P40 | Vrai. Marqueurs immunohistochimiques de différenciation malpighienne.
+- les cellules tumorales sont pigmentées | Faux. La pigmentation évoque une tumeur mélanocytaire.
+Q A propos de l'illustration ci dessous :
+% dermato-histo-epiderme.jpg
+- L'illustration pourrait provenir de la surface cutanée d'une aisselle | Faux. L'aisselle a une peau fine et pileuse ; ici la couche cornée est très épaisse et il n'y a pas de poil.
++ Cette illustration est glabre | Vrai. Aucun follicule pileux.
++ L'épiderme de l'illustration est constitué de 5 couches | Vrai. La peau épaisse a 5 couches : basale, spineuse, granuleuse, claire (lucidum) et cornée.
+- On observe sur cette illustration un corpuscule de Vater-Pacini | Faux. Pas de grand corpuscule lamellaire dans le derme visible.
++ L'illustration pourrait provenir d'une paume | Vrai. Peau épaisse, glabre, à couche cornée très épaisse : paume ou plante.
+Q A propos de l'illustration ci dessous :
+% dermato-histo-annexes.jpg
+- Les éléments fléchés en 1 correspondent à des terminiaisons nerveuses | Faux. Ce sont des follicules pileux (poils).
+- Les éléments fléchés en 2 produisent du sébum | Faux selon le corrigé : ce ne sont pas des glandes sébacées mais des glandes sudoripares.
++ Les éléments fléchés en 3 sont d'origine ectodermique | Vrai. Les glandes cutanées (annexes épidermiques) dérivent de l'ectoderme.
+- Les éléments fléchés en 4 produisent la sueur | Faux selon le corrigé. L'élément 4, accolé à un follicule près de la surface, n'est pas une glande sudoripare.
+- Les éléments fléchés en 3 sont des glandes sudoripares apocrines | Faux selon le corrigé. Les glandes apocrines ont une lumière large (comme en 2) ; en 3, ce sont des glandes sudoripares eccrines, plus petites et serrées.
+! Tous les annexes cutanés (poils, glandes sébacées et sudoripares) sont d'origine ectodermique.
+Q Concernant les médicaments antipaludiques
+- Ils détruisent le parasite lors de la phase d'infestation au stade de sporozoite | Faux. Ils agissent surtout sur les formes sanguines (et pour certains hépatiques), pas sur les sporozoïtes injectés.
++ Les dérivés de l'artémisinine allongent l'espace QT | Vrai selon le corrigé. L'allongement du QT est surtout décrit avec certains partenaires des combinaisons (pipéraquine, luméfantrine) : ECG avant traitement.
++ L'artésunate est le traitement de référence du paludisme grave à plasmodium falciparum en milieu de soin intensif | Vrai. Artésunate intraveineux en première intention.
+- L'association fixe proguanil-atovaquone s'administre par voie intraveineuse | Faux. Elle se prend par voie orale, au cours d'un repas.
++ La méfloquine induit des troubles neuropsychiatriques | Vrai. Anxiété, cauchemars, dépression, rarement troubles psychotiques : contre-indiquée en cas d'antécédents psychiatriques.
+Q Concernant la pharmacologie des mycoses profondes
+- L'amphotéricine B existe sous 3 formes galéniques équivalentes en terme de dose | Faux. Les formes lipidiques s'utilisent à des doses différentes de la forme conventionnelle.
+- L'amphotéricine B est en général bien tolérée | Faux. Néphrotoxicité, hypokaliémie, réactions à la perfusion.
++ La biodisponibilité de l'amphotéricine B est nulle | Vrai. Pas d'absorption digestive : voie intraveineuse pour les mycoses profondes.
++ Les triazolés sont responsables de multiples interactions médicamenteuses | Vrai. Inhibiteurs du CYP3A4 : nombreuses interactions.
+- Les échinocandines sont fréquemment responsables d'insuffisance rénale sévère | Faux. Elles sont bien tolérées, sans néphrotoxicité notable.
+Q La vancomycine
++ est un glycopeptide | Vrai. Glycopeptide actif sur les Gram positif (SARM).
+- présente une 1/2 vie longue de 100 h | Faux. La demi-vie est d'environ 6 h quand la fonction rénale est normale.
+- est éliminée par biotransformation hépatique | Faux. Elle est éliminée par le rein, sous forme inchangée.
++ nécessite un suivi thérapeutique pharmacologique en dosant la concentration résiduelle | Vrai. Dosages pour atteindre l'efficacité sans toxicité.
++ est néphrotoxique | Vrai. Surveillance de la créatininémie.
+Q L'azithromycine
+- est une fluoroquinolone | Faux. C'est un macrolide (azalide).
+- présente une 1/2 vie courte nécessitant 3 prises quotidiennes | Faux. Demi-vie très longue : une prise par jour, cures courtes.
++ est éliminée par biotransformation hépatique | Vrai. Élimination surtout hépatobiliaire.
+- est un puissant inhibiteur des CYT 3A4 responsable de multiples interactions pharmacodynamiques pertinentes en clinique | Faux. Contrairement à l'érythromycine et à la clarithromycine, l'azithromycine inhibe peu le CYP3A4 (et ce seraient des interactions pharmacocinétiques).
++ est un antibiotique en général bien toléré | Vrai. Surtout des troubles digestifs.
+Q Les antibiotiques dont l'efficacité est concentration-dépendante
+- nécessitent une concentration constante sur le nycthémère | Faux. C'est la caractéristique des antibiotiques temps-dépendants (bêtalactamines).
++ entrainent une bactéricidie rapide | Vrai. Aminosides, fluoroquinolones : bactéricidie d'autant plus rapide que la concentration est élevée.
++ présentent un effet post antibiotique | Vrai. L'effet persiste après la baisse de la concentration.
+- nécessitent des intervalles d'administration rapprochés | Faux. Au contraire : une dose forte, une fois par jour (aminosides).
+- ne présentent pas d'effet indésirables | Faux. Aminosides néphro- et ototoxiques, fluoroquinolones (tendinopathies…).
+Q Les pénicillines
+- comprennent les β-lactamines | Faux. C'est l'inverse : les bêtalactamines comprennent les pénicillines (et les céphalosporines, les carbapénèmes).
++ peuvent être associées à des inhibiteurs de β-lactamases | Vrai. Amoxicilline-acide clavulanique, pipéracilline-tazobactam.
++ sont responsables d'hypersensibilité immédiate | Vrai. Urticaire, œdème de Quincke, anaphylaxie.
++ peuvent donner des troubles digestifs | Vrai. Diarrhée, surtout avec l'acide clavulanique.
+- sont formellement contriniquées pendant la grossesse | Faux. Les pénicillines sont utilisables pendant la grossesse.

@@ -34,7 +34,8 @@ for i, (x, k) in enumerate(zip(allq, keys)):
     if x['single']: assert len(got) == 1, (i + 1, 'QRU')
 print(f'{len(allq)} questions, {sum(1 for b in blocks if b["title"])} dossiers : corrigé vérifié')
 if not go: sys.exit()
-IMG = 'https://hzkvshojykyidplzemsq.supabase.co/storage/v1/object/public/qcm-images/annales/'
+# IMG_BASE : autre emplacement des images (ex. /annales-uness/ pour des images servies par le site depuis public/).
+IMG = __import__('os').environ.get('IMG_BASE', 'https://hzkvshojykyidplzemsq.supabase.co/storage/v1/object/public/qcm-images/annales/')
 Q = lambda s: 'null' if s is None else "'" + s.replace("'", "''") + "'"
 sql = ["begin;",
  f"insert into tags(category,name,level) select 'UE',{Q(ue)},{Q(level)} where not exists (select 1 from tags where category='UE' and name={Q(ue)});",
