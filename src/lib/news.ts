@@ -18,6 +18,8 @@ export const NEWS: NewsItem[] = [
     text: "Avant chaque session de QCM, choisis la correction (directe ou à la fin), le nombre de QCM et le chrono." },
   { date: "2026-11-06", icon: "🔥", title: "Ta série de jours", to: "/boutique?onglet=gels",
     text: "Réponds à 1 QCM par jour pour faire grimper ta série. Un jour de repos ? Un gel de série (boutique) la protège." },
+  { date: "2026-11-06", icon: "🦠", title: "Infectio : SEPI 6 et 8", ue: "Infectiologie", to: "/libre",
+    text: "65 nouveaux QCM de bactério (respiratoire, tuberculose, urinaire, IST, zoonoses, H. pylori, anaérobies), dont 8 dossiers progressifs." },
   { date: "2026-11-06", icon: "🩻", title: "Quiz de radio : plus de légendes", ue: "Cardiologie", to: "/outils/radio",
     text: "En « Repérer une structure », les légendes sont cachées : seule la coupe utile s'affiche, avec un « ? » sur le repère." },
   { date: "2026-11-05", icon: "📄", title: "TD de LCA 1 à 4", ue: "LCA", to: "/dossiers",
