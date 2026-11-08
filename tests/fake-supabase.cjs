@@ -592,6 +592,8 @@ function createBackend() {
         if (!u) byUser.set(a.user_id, (u = { seen: new Set(), score: 0, first: a.created_at, last: a.created_at }));
         if (u.seen.has(a.question_id)) continue;   // seule la première tentative compte
         u.seen.add(a.question_id); u.score += a.score; u.last = a.created_at;
+        if (a.mode !== "colle") u.stepByStep = true;
+        const el = a.answer && a.answer.elapsed_ms; if (el != null) u.elapsed = Math.max(u.elapsed || 0, el);
       }
       const rows = [];
       for (const [uid, u] of byUser) {
@@ -600,9 +602,11 @@ function createBackend() {
         const promo = db.promos.find((x) => x.id === prof.promo_id);
         rows.push({ username: prof.username, display_name: prof.display_name || prof.username,
           promo: promo ? promo.name : null, score: u.score, total: qs.length,
-          seconds: Math.max(0, Math.round((new Date(u.last) - new Date(u.first)) / 1000)), finished_at: u.last });
+          seconds: u.stepByStep ? Math.max(0, Math.round((new Date(u.last) - new Date(u.first)) / 1000)) : (u.elapsed != null ? Math.round(u.elapsed / 1000) : null),
+          finished_at: u.last });
       }
-      rows.sort((a, b) => b.score - a.score || a.seconds - b.seconds || new Date(a.finished_at) - new Date(b.finished_at));
+      const sec = (x) => (x.seconds == null ? Infinity : x.seconds);
+      rows.sort((a, b) => b.score - a.score || sec(a) - sec(b) || new Date(a.finished_at) - new Date(b.finished_at));
       return reply(200, rows);
     }
     if (p === "/rest/v1/rpc/password_changed") {

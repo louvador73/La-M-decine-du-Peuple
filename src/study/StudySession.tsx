@@ -78,7 +78,7 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
   async function commit(i: number, s: Slot = slots[i]): Promise<void> {
     if (s.committed || !s.result || !schedules) return;
     const question = questions[i];
-    const saved = await recordAnswer(question, schedules.get(question.id) ?? null, s.answer, s.result, s.adjust, mode);
+    const saved = await recordAnswer(question, schedules.get(question.id) ?? null, s.answer, s.result, s.adjust, mode, Date.now() - startedAt);
     if (saved) setSchedules((m) => new Map(m!).set(question.id, saved));
     patch(i, { committed: true, saved });
   }
@@ -139,12 +139,13 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
           : { ...s, result: scoreAnswer(questions[i], s.answer) }));
         setSlots(scored);
         // Enregistrement en série pour que chaque QCM parte de l'état d'ancrage à jour.
+        const elapsed = Date.now() - startedAt;
         let map = new Map(schedules!);
         const done: Slot[] = [];
         for (let i = 0; i < scored.length; i++) {
           const question = questions[i];
           if (!scored[i].result) { done.push(scored[i]); continue; }
-          const saved = await recordAnswer(question, map.get(question.id) ?? null, scored[i].answer, scored[i].result!, null, mode);
+          const saved = await recordAnswer(question, map.get(question.id) ?? null, scored[i].answer, scored[i].result!, null, mode, elapsed);
           if (saved) map = new Map(map).set(question.id, saved);
           done.push({ ...scored[i], committed: true, saved });
         }

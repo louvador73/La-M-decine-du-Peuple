@@ -77,11 +77,14 @@ export function nextSchedule(
 
 export async function recordAnswer(
   q: Question, prev: Schedule | null, answer: AnswerValue, result: Result, adjust: Adjust, mode: StudyMode,
+  elapsedMs?: number,
 ): Promise<Schedule | null> {
   const next = nextSchedule(q, prev, result, adjust, mode);
   must(await supabase.from("attempts").insert({
     question_id: q.id, mode, score: result.score, discordances: result.discordances,
-    answer: { ...answer, adjust, overridden: result.overridden ?? false },
+    // elapsed_ms : temps écoulé depuis le début de la session au moment de la réponse. En mode examen, toutes les
+    // réponses sont enregistrées d'un coup à la fin : c'est la seule mesure fiable du temps (classement des épreuves).
+    answer: { ...answer, adjust, overridden: result.overridden ?? false, ...(elapsedMs != null ? { elapsed_ms: Math.round(elapsedMs) } : {}) },
   }));
   if (next) must(await supabase.from("cards").upsert(toRow(q.id, next)));
   return next;

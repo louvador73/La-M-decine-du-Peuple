@@ -189,7 +189,7 @@ export interface CaseRank {
   promo: string | null;
   score: number;
   total: number;
-  seconds: number;
+  seconds: number | null; // null : temps non mesuré (épreuve finie avant l'enregistrement du temps)
   finished_at: string;
 }
 

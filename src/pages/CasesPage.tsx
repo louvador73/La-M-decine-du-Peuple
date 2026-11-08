@@ -56,7 +56,7 @@ function CaseRanking({ caseId }: { caseId: string }) {
             <span className="case-rank-pos">{i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `${i + 1}.`}</span>
             <span className="case-rank-name">{r.display_name}</span>
             <span className="case-run-score">{fmtScore(r.score)} / {r.total}</span>
-            <span className="muted small nowrap">{mmss(r.seconds)}</span>
+            <span className="muted small nowrap">{r.seconds == null ? "temps non mesuré" : mmss(r.seconds)}</span>
           </li>
         ))}
       </ol>
