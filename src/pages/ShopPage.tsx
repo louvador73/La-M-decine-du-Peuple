@@ -1,11 +1,12 @@
 import { useState, type CSSProperties } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { buyItem, equipItem, loadWallet } from "../api/shop";
 import { buyStreakFreeze, getStreak, MAX_FREEZES } from "../api/streak";
 import { useAuth } from "../auth/AuthProvider";
 import { LevelBadge, TitleChip } from "../components/Cosmetics";
 import { Chips, ErrorBox, Spinner } from "../components/ui";
 import { plural } from "../lib/format";
+import { SUPPORT_FRAME } from "../lib/support";
 import { useAsync } from "../lib/useAsync";
 import type { ItemKind, ShopItem } from "../types";
 
@@ -132,6 +133,8 @@ export function ShopPage() {
                 <button type="button" className="btn small-btn" disabled={busy !== null} onClick={() => act(item, "unequip")}>Retirer</button>
               ) : has ? (
                 <button type="button" className="btn small-btn primary" disabled={busy !== null} onClick={() => act(item, "equip")}>Équiper</button>
+              ) : item.id === SUPPORT_FRAME ? (
+                <Link className="btn small-btn primary" to="/soutenir">💚 Soutenir</Link>
               ) : !item.available ? (
                 <span className="btn small-btn" aria-disabled="true">{item.style.exclusive ? "Exclusif" : "Bientôt"}</span>
               ) : (

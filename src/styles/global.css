@@ -970,3 +970,26 @@ a.news-item:hover { background: var(--accent-soft); }
 @media (display-mode: standalone) {
   body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
 }
+
+/* « Supportez-nous » (/soutenir) */
+.support-link { flex: none; font-size: 13px; font-weight: 700; color: var(--accent); text-decoration: none; white-space: nowrap; }
+.support-link.active { text-decoration: underline; }
+.support-hero { display: flex; gap: 16px; align-items: flex-start; background: var(--accent-soft); border-color: transparent; }
+.support-heart { font-size: 40px; line-height: 1; }
+.support-lead { margin: 0 0 12px; font-size: 16px; }
+.support-btn { display: inline-block; margin-bottom: 8px; font-size: 16px; }
+.support-h2 { margin: 24px 0 10px; font-size: 18px; }
+.support-costs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.support-cost h3 { margin: 6px 0 4px; font-size: 15px; }
+.support-cost p { margin: 0; }
+.support-icon { font-size: 26px; }
+.support-reward { display: flex; gap: 18px; align-items: center; margin-top: 16px; }
+.support-reward h2, .support-free h2 { margin: 0 0 6px; font-size: 17px; }
+.support-reward p { margin: 4px 0; }
+.support-free { margin-top: 16px; }
+.support-free ul { margin: 0; padding-left: 4px; list-style: none; display: grid; gap: 6px; }
+@media (max-width: 600px) {
+  .support-costs { grid-template-columns: 1fr; }
+  .support-hero, .support-reward { flex-direction: column; align-items: flex-start; }
+  .support-text { display: none; }
+}

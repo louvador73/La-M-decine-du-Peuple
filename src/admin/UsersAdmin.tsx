@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { setSupporter, supporterIds } from "../api/support";
 import { createUser, deleteUser, listUsers, updateUser } from "../api/users";
 import { useAuth } from "../auth/AuthProvider";
 import { Chips, ErrorBox, Spinner } from "../components/ui";
@@ -19,6 +20,7 @@ interface NewUser { username: string; display_name: string; password: string; ro
 export function UsersAdmin() {
   const { profile } = useAuth();
   const { data: users, error, reload } = useAsync(listUsers, []);
+  const { data: supporters, reload: reloadSupporters } = useAsync(supporterIds, []);
   const [form, setForm] = useState<NewUser | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [created, setCreated] = useState<{ username: string; password: string } | null>(null);
@@ -154,6 +156,7 @@ export function UsersAdmin() {
                   {u.role === "admin" && <span className="tag t-ok">Admin</span>}
                   {u.role === "editor" && <span className="tag">Rédacteur</span>}
                   {me && <span className="tag">Toi</span>}
+                  {supporters?.includes(u.id) && <span className="tag t-ok">💚 Soutien</span>}
                   <br />
                   <span className="muted small">
                     {u.last_sign_in_at ? `Dernière connexion le ${new Date(u.last_sign_in_at).toLocaleDateString("fr-FR")}` : "Jamais connecté"}
@@ -161,6 +164,14 @@ export function UsersAdmin() {
                 </span>
                 <span className="qx wrap-x">
                   <button type="button" className="link" onClick={() => resetPassword(u)}>Nouveau mot de passe</button>
+                  {supporters && (
+                    <button type="button" className="link" data-supporter={u.username} onClick={() => {
+                      const on = !supporters.includes(u.id);
+                      if (on || confirm(`Retirer le cadre « Soutien » de ${u.username} ?`)) act(() => setSupporter(u.id, on).then(reloadSupporters));
+                    }}>
+                      {supporters.includes(u.id) ? "Retirer le cadre Soutien" : "Offrir le cadre Soutien 💚"}
+                    </button>
+                  )}
                   {!me && ROLES.filter(([r]) => r !== u.role).map(([r, label]) => (
                     <button key={r} type="button" className="link" onClick={() => act(() => updateUser(u.id, { role: r }))}>
                       Passer {label.toLowerCase()}

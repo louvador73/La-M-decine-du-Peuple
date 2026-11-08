@@ -1,0 +1,78 @@
+import { Link } from "react-router-dom";
+import { LevelBadge } from "../components/Cosmetics";
+import { useAuth } from "../auth/AuthProvider";
+import { KOFI_URL, SUPPORT_FRAME } from "../lib/support";
+import type { ShopItem } from "../types";
+
+// Cadre offert aux personnes qui font un don (même style que la ligne `cadre-soutien` de shop_items).
+const FRAME: ShopItem = {
+  id: SUPPORT_FRAME, kind: "frame", name: "Soutien", description: "", price: 0,
+  style: { a: "#0f766e", b: "#5eead4", emblem: "soutien", exclusive: true }, available: false, position: 0,
+};
+
+const COSTS: [string, string, string][] = [
+  ["🖥️", "L'hébergement", "Le site, la base de données et les images des annales tournent sur des serveurs payants dès qu'on grandit."],
+  ["🤖", "L'IA", "Chaque banque de QCM générés (avec une explication par proposition) demande des heures de calcul."],
+  ["⏳", "Le temps", "Convertir une annale, vérifier le corrigé, dessiner un ECG : ce sont des soirées entières."],
+];
+
+// « Supportez-nous » : dons libres via Ko-fi, cadre « Soutien » offert en remerciement.
+export function SupportPage() {
+  const { profile } = useAuth();
+  const pseudo = profile?.username ?? "ton pseudo";
+  return (
+    <>
+      <h1 className="page-title">Supportez-nous</h1>
+      <section className="card support-hero">
+        <span className="support-heart" aria-hidden="true">💚</span>
+        <div>
+          <p className="support-lead">
+            La Médecine du Peuple est <strong>gratuite, sans pub</strong>, et le restera. Si le site t'aide à réviser,
+            tu peux nous aider à le faire durer avec un petit don, du montant que tu veux.
+          </p>
+          {KOFI_URL ? (
+            <a className="btn primary support-btn" href={KOFI_URL} target="_blank" rel="noopener noreferrer">☕ Nous offrir un café</a>
+          ) : (
+            <span className="btn support-btn" aria-disabled="true">☕ Page de dons bientôt en ligne</span>
+          )}
+          <p className="muted small">Paiement sécurisé par Ko-fi (carte bancaire ou PayPal). Aucun don n'est obligatoire : tout le site reste accessible.</p>
+        </div>
+      </section>
+
+      <h2 className="support-h2">À quoi sert ton don ?</h2>
+      <div className="support-costs">
+        {COSTS.map(([icon, title, text]) => (
+          <article key={title} className="card support-cost">
+            <span className="support-icon" aria-hidden="true">{icon}</span>
+            <h3>{title}</h3>
+            <p className="muted small">{text}</p>
+          </article>
+        ))}
+      </div>
+
+      <section className="card support-reward">
+        <LevelBadge level={profile ? "♥" : 1} frame={FRAME} size={72} />
+        <div>
+          <h2>Le cadre exclusif « Soutien »</h2>
+          <p className="muted small">
+            En remerciement, ton badge reçoit le cadre <strong className="ink">Soutien</strong>, visible au classement et en duel.
+            Il ne s'achète pas avec des pièces.
+          </p>
+          <p className="small">
+            👉 Pour le recevoir, écris ton pseudo <code>{pseudo}</code> dans le message du don. On te l'ajoute à la main,
+            puis tu l'équipes dans la <Link to="/boutique">boutique</Link>.
+          </p>
+        </div>
+      </section>
+
+      <section className="card support-free">
+        <h2>Pas de budget ? Tu peux quand même aider</h2>
+        <ul className="small">
+          <li>📤 Parle du site à ta promo et partage nos posts Instagram <strong>@la.medecine.du.peuple</strong>.</li>
+          <li>🚩 Signale les erreurs avec le bouton « Signaler ce QCM » après la correction.</li>
+          <li>⚔️ Défie tes amis en <Link to="/duels">duel</Link> : plus on est, plus c'est drôle.</li>
+        </ul>
+      </section>
+    </>
+  );
+}

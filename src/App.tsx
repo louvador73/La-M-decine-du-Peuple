@@ -36,6 +36,7 @@ import { LoginPage } from "./pages/LoginPage";
 import { FirstPasswordPage, PasswordPage } from "./pages/PasswordPage";
 import { SheetsPage, SheetView } from "./pages/SheetsPage";
 import { ShopPage } from "./pages/ShopPage";
+import { SupportPage } from "./pages/SupportPage";
 import { SignupPage } from "./pages/SignupPage";
 import { StudyPage } from "./pages/StudyPage";
 
@@ -99,6 +100,7 @@ export function App() {
               <Route path="fiches" element={<SheetsPage />} />
               <Route path="fiches/:id" element={<SheetView />} />
               <Route path="mot-de-passe" element={<PasswordPage />} />
+              <Route path="soutenir" element={<SupportPage />} />
               <Route element={<EditorOnly />}>
                 <Route path="admin" element={<AdminLayout />}>
                   <Route index element={<QuestionsAdmin />} />

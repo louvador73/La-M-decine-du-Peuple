@@ -22,6 +22,7 @@ export function Layout() {
         <div className="top-in">
           <NavLink to="/" className="brand"><img className="logo" src="/favicon.svg" alt="" /><span className="brand-name">La Médecine du Peuple</span></NavLink>
           <div className="user">
+            <NavLink to="/soutenir" className="support-link" title="Soutenir le site" aria-label="Soutenir le site">💚<span className="support-text"> Soutenir</span></NavLink>
             <NavLink to="/mot-de-passe" className="muted small" title="Changer mon mot de passe">
               {profile?.display_name || profile?.username}
             </NavLink>

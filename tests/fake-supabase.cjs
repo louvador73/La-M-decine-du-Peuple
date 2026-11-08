@@ -8,6 +8,7 @@ function createBackend() {
   const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], ecg_cards: [], question_reports: [], vocab_words: [], sheet_reads: [], quest_claims: [], bonuses: [], streak_freezes: [], friendships: [], duels: [],
     // Extrait du catalogue de la migration 20261025050000_shop.sql.
     shop_items: [
+      { id: "cadre-soutien", kind: "frame", name: "Soutien", description: "Offert aux personnes qui soutiennent le site par un don.", price: 0, style: { a: "#0f766e", b: "#5eead4", emblem: "soutien", exclusive: true }, available: false, position: 0 },
       { id: "cadre-pionnier", kind: "frame", name: "Pionnier", description: "Offert aux membres arrivés avant la saison 1.", price: 0, style: { a: "#ca8a04", b: "#fde68a", emblem: "pionnier", exclusive: true }, available: false, position: 0 },
       { id: "cadre-kylian", kind: "frame", name: "Kylian", description: "Avatar cartoon de l'attaquant en bleu, n° 10 dans le dos.", price: 120, style: { a: "#1e3a8a", b: "#fbbf24", emblem: "kylian", emblemPos: "avatar" }, available: true, position: 5 },
       { id: "cadre-president-ecg", kind: "frame", name: "Président de l'ECG", description: "Cadre rouge qui bat comme un cœur.", price: 80, style: { a: "#dc2626", b: "#fca5a5", pulse: true, emblem: "faluche", emblemPos: "top" }, available: true, position: 2 },
@@ -498,6 +499,18 @@ function createBackend() {
     if (p.startsWith("/rest/v1/rpc/") && SOCIAL[p.slice(13)]) {
       if (!user) return reply(401, { message: "JWT manquant" });
       try { return reply(200, SOCIAL[p.slice(13)](user.id, json() || {})); } catch (e) { return reply(400, { message: e.message }); }
+    }
+    // Cadre « Soutien » : même règle que la migration 20261108000000_supporters.sql (admins seulement).
+    if (p === "/rest/v1/rpc/supporter_ids" || p === "/rest/v1/rpc/set_supporter") {
+      if (!user) return reply(401, { message: "JWT manquant" });
+      const admin = db.profiles.find((x) => x.id === user.id)?.role === "admin";
+      if (p.endsWith("supporter_ids")) return reply(200, admin ? db.purchases.filter((x) => x.item_id === "cadre-soutien").map((x) => x.user_id) : []);
+      if (!admin) return reply(400, { message: "Réservé aux administrateurs" });
+      const b = json() || {};
+      db.purchases = db.purchases.filter((x) => !(x.user_id === b.p_user && x.item_id === "cadre-soutien"));
+      if (b.p_on) db.purchases.push({ user_id: b.p_user, item_id: "cadre-soutien", price: 0, created_at: new Date().toISOString() });
+      else db.equipment.forEach((e) => { if (e.user_id === b.p_user && e.frame === "cadre-soutien") e.frame = null; });
+      return reply(200, null);
     }
     // Série et gels de série : même règle que streak_status() (migration 20261106000000_streak_freezes.sql).
     if (p === "/rest/v1/rpc/streak_status") {

@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-08", icon: "💚", title: "Supportez-nous", to: "/soutenir",
+    text: "Le site reste gratuit et sans pub. Un petit don aide à le faire durer, et débloque le cadre exclusif « Soutien »." },
   { date: "2026-11-08", icon: "🦴", title: "Annales d'appareil locomoteur", ue: "Appareil locomoteur", to: "/libre",
     text: "123 questions des examens 2020 à 2025 (histo, rhumato, pharmaco, imagerie, genou, marche), dont un dossier progressif, avec les radios et une explication par proposition." },
   { date: "2026-11-08", icon: "🧪", title: "Annales d'endocrino et d'UE 2", ue: "Endocrinologie", to: "/libre",

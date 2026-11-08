@@ -140,6 +140,11 @@ function check(cond, msg) {
     await page.waitForSelector("text=Identifiants à transmettre");
     await shot("05-admin-comptes");
     check(backend.db.profiles.some((p) => p.username === "amine" && p.role === "user"), "compte étudiant créé");
+    // Cadre « Soutien » offert par l'admin à un donateur
+    await page.click("[data-supporter=amine]");
+    await page.waitForSelector("[data-supporter=amine]:has-text('Retirer le cadre Soutien')");
+    const amineId = backend.db.profiles.find((p) => p.username === "amine").id;
+    check(backend.db.purchases.some((x) => x.user_id === amineId && x.item_id === "cadre-soutien"), "soutien : cadre offert par l'admin");
 
     // Création d'un compte rédacteur
     await page.click("text=Nouveau compte");
@@ -703,7 +708,7 @@ function check(cond, msg) {
     await page.click("[data-item=titre-rat-bump] .shop-buy");
     await page.waitForSelector("text=Rat de la BUMP acheté et équipé");
     await page.waitForSelector(".shop-wallet:has-text('0 pièce')");
-    check(backend.db.purchases.length === 1, "achat d'un titre avec les pièces des quêtes");
+    check(backend.db.purchases.filter((x) => x.item_id !== "cadre-soutien").length === 1, "achat d'un titre avec les pièces des quêtes");
     check(await page.isVisible(".shop-preview .title-chip:has-text('Rat de la BUMP')"), "le titre acheté est équipé");
     await page.click(".chip:has-text('Thèmes')");
     check(await page.isVisible("[data-item=theme-crous] >> text=Bientôt"), "les thèmes sont annoncés pour bientôt");
@@ -855,6 +860,15 @@ function check(cond, msg) {
     await page.waitForSelector(".my-rank-name");
     check(await page.locator(".rank-tile").count() === 10 && await page.locator(".rank-tile.current").count() === 1,
       "page Rangs : les 10 grades, le mien mis en avant");
+
+    // « Supportez-nous » : lien dans l'en-tête, page de dons, cadre exclusif renvoyant vers la page depuis la boutique
+    await page.click(".support-link");
+    await page.waitForSelector(".support-hero");
+    check(await page.isVisible(".support-reward .badge-emblem") && /Soutien/.test(await page.textContent(".support-reward h2")), "soutien : page avec le cadre exclusif");
+    await page.screenshot({ path: path.join(OUT, "21-soutenir.png") });
+    await page.goto(`${BASE}/boutique`);
+    await page.waitForSelector("[data-item=cadre-soutien]");
+    check(await page.isVisible("[data-item=cadre-soutien] >> text=Soutenir"), "soutien : la boutique renvoie vers la page de dons");
 
     // Appli mobile (PWA) : manifeste et icônes servis, encart « Installe l'appli » sur téléphone
     {

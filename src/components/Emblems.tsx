@@ -336,6 +336,17 @@ export const EMBLEMS: Record<string, ReactNode> = {
       <path d="m51 22 1.2 2.6 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4z" fill="#fff" stroke={INK} strokeWidth="1.2" strokeLinejoin="round" />
     </>
   ),
+  // Soutien : cœur vert canard avec une tasse de café (dons Ko-fi), offert par un admin.
+  soutien: (
+    <>
+      <path d="M32 58C14 46 5 36 5 24 5 14 12 7 21 7c5 0 9 3 11 7 2-4 6-7 11-7 9 0 16 7 16 17 0 12-9 22-27 34z" fill="#14b8a6" {...line} />
+      <path d="M13 20c1-5 5-8 9-8" stroke="#fff" strokeWidth="3" opacity=".6" fill="none" strokeLinecap="round" />
+      <path d="M21 27h20v9q0 8-10 8t-10-8z" fill="#fff" stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+      <path d="M41 29.5h2.5q3.5 0 3.5 3.5t-3.5 3.5H40" fill="none" stroke={INK} strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M23.5 31h15" stroke="#7c4a2d" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M26 24q-1.5-2.5 0-5M31 23q-1.5-2.5 0-5M36 24q-1.5-2.5 0-5" stroke="#fff" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+    </>
+  ),
 };
 
 export function Emblem({ name, className }: { name: string; className?: string }) {
