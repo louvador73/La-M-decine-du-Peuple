@@ -180,6 +180,8 @@ export interface CaseFile {
   available_from?: string | null;
   // Fin de l'épreuve : après elle, le classement est figé (le dossier reste disponible pour s'entraîner).
   available_until?: string | null;
+  // Durée maximale de l'épreuve en minutes (compte à rebours, envoi automatique à la fin du temps).
+  time_limit_min?: number | null;
 }
 
 // Une ligne du classement d'une épreuve (fonction case_ranking).

@@ -20,6 +20,10 @@ interface Props {
   /** Énoncés des dossiers, affichés au-dessus de leurs questions (aussi en ancrage). */
   caseById?: Map<string, CaseFile>;
   label?: string;
+  /** Durée maximale (épreuves) : compte à rebours, puis envoi automatique des réponses à la fin du temps. */
+  timeLimitMs?: number;
+  /** Début réel de l'épreuve (mémorisé au premier lancement) : quitter puis revenir ne remet pas le chrono à zéro. */
+  startedAtMs?: number;
   /** Appelé une fois les réponses enregistrées (mode examen) : total sur le nombre de QCM et durée (duels). */
   onFinish?: (score: number, ms: number) => Promise<void> | void;
   onExit: () => void;
@@ -42,7 +46,7 @@ const MODE_DONE: Record<StudyMode, string> = { libre: "Session terminée", colle
 // Moteur commun aux trois modes :
 // - libre et ancrage : correction après chaque question, enregistrée en passant à la suivante ;
 // - colle (mode examen) : aucune correction avant la fin, tout est enregistré en terminant.
-export function StudySession({ mode, questions, tags, timed, sequential, exam, caseById, label, onFinish, onExit }: Props) {
+export function StudySession({ mode, questions, tags, timed, sequential, exam, caseById, label, timeLimitMs, startedAtMs, onFinish, onExit }: Props) {
   const [schedules, setSchedules] = useState<Map<string, Schedule> | null>(null);
   const [slots, setSlots] = useState<Slot[]>(() =>
     questions.map(() => ({ answer: emptyAnswer(), result: null, adjust: null, committed: false, saved: null })));
@@ -50,7 +54,8 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
   const [finished, setFinished] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [startedAt] = useState(Date.now());
+  const [startedAt] = useState(startedAtMs ?? Date.now());
+  const [timedOut, setTimedOut] = useState(false);
   const [now, setNow] = useState(Date.now());
   const [duration, setDuration] = useState<number | null>(null);
   const topRef = useRef<HTMLDivElement>(null);
@@ -62,10 +67,21 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
   }, []);
 
   useEffect(() => {
-    if (!timed || finished) return;
+    if ((!timed && !timeLimitMs) || finished) return;
     const h = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(h);
-  }, [timed, finished]);
+  }, [timed, timeLimitMs, finished]);
+
+  // Temps écoulé : les réponses sont envoyées telles quelles (une question sans réponse compte 0).
+  const finishRef = useRef<() => Promise<void>>(async () => undefined);
+  const autoSent = useRef(false);
+  const left = timeLimitMs ? timeLimitMs - (now - startedAt) : null;
+  useEffect(() => {
+    if (left === null || left > 0 || finished || saving || autoSent.current || !schedules) return;
+    autoSent.current = true;
+    setTimedOut(true);
+    finishRef.current().catch(() => undefined);
+  }, [left, finished, saving, schedules]);
 
   const q = questions[idx];
   const slot = slots[idx];
@@ -139,7 +155,7 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
           : { ...s, result: scoreAnswer(questions[i], s.answer) }));
         setSlots(scored);
         // Enregistrement en série pour que chaque QCM parte de l'état d'ancrage à jour.
-        const elapsed = Date.now() - startedAt;
+        const elapsed = timeLimitMs ? Math.min(Date.now() - startedAt, timeLimitMs) : Date.now() - startedAt;
         let map = new Map(schedules!);
         const done: Slot[] = [];
         for (let i = 0; i < scored.length; i++) {
@@ -163,10 +179,17 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
     }
   }
 
+  finishRef.current = () => finish();
+
   if (!schedules) return error ? <div className="alert bad">{error}</div> : <Spinner />;
 
   if (finished) {
-    return <Summary mode={mode} label={label} questions={questions} slots={slots} tags={tags} duration={duration} onExit={onExit} />;
+    return (
+      <>
+        {timedOut && <div className="alert">⏱️ Temps écoulé : tes réponses ont été envoyées automatiquement (une question sans réponse compte 0).</div>}
+        <Summary mode={mode} label={label} questions={questions} slots={slots} tags={tags} duration={duration} onExit={onExit} />
+      </>
+    );
   }
 
   const corrected = !isColle && slot.result !== null;
@@ -176,7 +199,9 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
       <div className="session-head">
         <span className="badge">{label ?? MODE_LABEL[mode]}</span>
         <span className="muted">{idx + 1} / {questions.length}</span>
-        {timed && <span className="timer">{clock(now - startedAt)}</span>}
+        {left !== null
+          ? <span className={"timer" + (left < 5 * 60000 ? " timer-low" : "")} title="Temps restant">⏳ {clock(Math.max(0, left))}</span>
+          : timed && <span className="timer">{clock(now - startedAt)}</span>}
         {mode === "libre" && !sequential && (
           <button type="button" className="btn end-btn push" disabled={saving} onClick={endSession}
             title="Arrêter ici et voir le bilan des QCM déjà corrigés">
@@ -184,7 +209,9 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
           </button>
         )}
         <button type="button" className={"link" + (mode === "libre" && !sequential ? "" : " push")} onClick={() => {
-          const leave = exam ? confirm("Quitter le dossier ? En mode examen, tes réponses ne seront pas enregistrées.")
+          const leave = exam ? confirm(timeLimitMs
+            ? "Quitter l'épreuve ? Tes réponses ne seront pas enregistrées, et le chrono continue de tourner si tu reviens."
+            : "Quitter le dossier ? En mode examen, tes réponses ne seront pas enregistrées.")
             : isColle ? confirm("Quitter l'examen ? Tes réponses ne seront pas enregistrées.")
             : sequential && !allDone ? confirm("Un dossier se fait d'une traite. Quitter quand même ? Tes réponses déjà validées sont gardées.")
             : true;

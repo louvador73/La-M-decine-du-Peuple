@@ -572,6 +572,39 @@ function check(cond, msg) {
     await shot("20b-dossier-essais");
     await page.click("button:has-text('Retour')");
 
+    // Épreuve classante : mode examen imposé, durée maximale, envoi automatique à la fin du temps, classement
+    {
+      // Les essais déjà faits sur ce dossier datent d'avant l'ouverture de l'épreuve.
+      for (const a of backend.db.attempts) if (dpQs.some((q) => q.id === a.question_id)) a.created_at = new Date(Date.parse(a.created_at) - 3600000).toISOString();
+      const t0 = Date.now();
+      dp.available_from = new Date(t0 - 1000).toISOString();
+      dp.available_until = new Date(t0 + 86400000).toISOString();
+      dp.time_limit_min = 90;
+      await page.reload();
+      await page.click(".modes >> text=Dossiers");
+      await page.click(".case-tile:has-text('Douleur thoracique')");
+      await page.waitForSelector("button:has-text(\"Commencer l'épreuve\")");
+      check(!(await page.isVisible("text=Comment veux-tu être corrigé ?")), "épreuve : seul le mode examen est proposé");
+      check(await page.isVisible("text=Durée maximale : 1 h 30"), "épreuve : durée maximale annoncée");
+      // Début mémorisé il y a 91 minutes : le temps est déjà écoulé, les réponses partent seules.
+      await page.evaluate(([id, t]) => localStorage.setItem(`epreuve.debut.${id}`, String(t)), [dp.id, t0 - 91 * 60000]);
+      const n0 = backend.db.attempts.length;
+      await page.click("button:has-text(\"Commencer l'épreuve\")");
+      await page.waitForSelector("text=Temps écoulé");
+      const sent = backend.db.attempts.slice(n0);
+      check(sent.length === 3 && sent.every((a) => a.mode === "colle" && a.answer.elapsed_ms === 90 * 60000),
+        "épreuve : réponses envoyées automatiquement à la fin du temps, durée plafonnée à 1 h 30");
+      await page.click("button:has-text('Terminer')");
+      await page.click(".case-tile:has-text('Douleur thoracique')");
+      await page.waitForSelector(".case-rank li");
+      const rankRow = await page.textContent(".case-rank li");
+      check(rankRow.includes("90 min 00 s"), "épreuve : classement avec le temps mesuré (" + rankRow + ")");
+      await shot("20c-epreuve-classement");
+      await page.click("button:has-text('Retour')");
+      delete dp.available_from; delete dp.available_until; delete dp.time_limit_min;
+      await page.evaluate((id) => localStorage.removeItem(`epreuve.debut.${id}`), dp.id);
+    }
+
     // Rédacteur : gère le contenu, pas les comptes
     await page.click("text=Déconnexion");
     await page.fill("input[autocomplete=username]", "karim");

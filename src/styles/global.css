@@ -232,6 +232,7 @@ textarea.input { resize: vertical; }
 .end-btn { padding: 6px 12px; font-size: 14px; }
 .badge { padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 13px; }
 .timer { font-variant-numeric: tabular-nums; font-weight: 700; }
+.timer-low { color: #dc2626; }
 .progress { height: 4px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
 .progress span { display: block; height: 100%; background: var(--accent); transition: width .2s; }
 

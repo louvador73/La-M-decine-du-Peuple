@@ -31,6 +31,8 @@ const openDate = (iso: string) => new Date(iso).toLocaleString("fr-FR", { weekda
 const examRunning = (f: CaseFile, now = Date.now()) =>
   !!f.available_from && new Date(f.available_from).getTime() <= now && (!f.available_until || now <= new Date(f.available_until).getTime());
 
+const fmtDuration = (min: number) => (min >= 60 ? `${Math.floor(min / 60)} h${min % 60 ? ` ${String(min % 60).padStart(2, "0")}` : ""}` : `${min} min`);
+
 const mmss = (s: number) => `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, "0")} s`;
 
 // Classement d'une épreuve : chargé à la demande, la première tentative de chacun fait foi.
@@ -91,7 +93,7 @@ function RunHistory({ runs }: { runs: CaseRun[] }) {
 export function CasesPage() {
   const { lib, error: e1 } = useLibrary();
   const { progress, error: e2, reload } = useProgress();
-  const [running, setRunning] = useState<{ file: CaseFile; questions: Question[]; correction: Correction } | null>(null);
+  const [running, setRunning] = useState<{ file: CaseFile; questions: Question[]; correction: Correction; limitMs?: number; startedAt?: number } | null>(null);
   const [choosing, setChoosing] = useState<{ file: CaseFile; questions: Question[] } | null>(null);
   const [correction, setCorrection] = useState<Correction>(lastChoice);
   const [subject, setSubject] = useState(ALL);
@@ -104,7 +106,7 @@ export function CasesPage() {
       <StudySession
         key={running.file.id}
         mode={running.correction === "exam" ? "colle" : "libre"} exam={running.correction === "exam"}
-        timed={running.correction === "exam"}
+        timed={running.correction === "exam"} timeLimitMs={running.limitMs} startedAtMs={running.startedAt}
         label={running.correction === "exam" ? "Dossier · mode examen" : "Dossier progressif"} sequential
         questions={running.questions} tags={lib.tagById} caseById={lib.caseById}
         onExit={() => { setRunning(null); reload(); }}
@@ -125,7 +127,17 @@ export function CasesPage() {
 
   function start() {
     if (examOnly(choosing!)) {
-      setRunning({ ...choosing!, correction: "exam" });
+      const f = choosing!.file;
+      // Début mémorisé au premier lancement : quitter puis revenir ne remet pas le chrono à zéro.
+      let startedAt = Date.now();
+      try {
+        const key = `epreuve.debut.${f.id}`;
+        const saved = Number(localStorage.getItem(key));
+        if (saved) startedAt = saved; else localStorage.setItem(key, String(startedAt));
+      } catch {
+        // Stockage indisponible : le chrono part de maintenant.
+      }
+      setRunning({ ...choosing!, correction: "exam", limitMs: f.time_limit_min ? f.time_limit_min * 60000 : undefined, startedAt });
       setChoosing(null);
       return;
     }
@@ -154,6 +166,7 @@ export function CasesPage() {
                   ? <>🏁 Épreuve terminée le {openDate(until!)} : le classement est figé, mais tu peux toujours t'entraîner sur ce dossier.</>
                   : <>🏆 Épreuve chronométrée, ouverte {until ? <>jusqu'au <strong>{openDate(until)}</strong></> : <>depuis le {openDate(choosing.file.available_from!)}</>}.
                     Elle se fait en <strong>mode examen</strong> : tes réponses sont figées et la correction arrive à la fin.
+                    {choosing.file.time_limit_min ? <> Durée maximale : <strong>{fmtDuration(choosing.file.time_limit_min)}</strong>, puis tes réponses sont envoyées automatiquement. Le chrono ne s'arrête pas si tu quittes.</> : null}
                     Ta <strong>première tentative</strong> compte pour le classement, fais-la d'une traite.</>}
               </p>
             );
