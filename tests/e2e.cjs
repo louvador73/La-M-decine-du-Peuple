@@ -600,6 +600,17 @@ function check(cond, msg) {
       const rankRow = await page.textContent(".case-rank li");
       check(rankRow.includes("90 min 00 s"), "épreuve : classement avec le temps mesuré (" + rankRow + ")");
       await shot("20c-epreuve-classement");
+      // Copie rendue : correction consultable, et le dossier se refait librement (plus de chrono qui renverrait une copie vide).
+      check(await page.isVisible("button:has-text('Voir ma correction')"), "épreuve rendue : bouton « Voir ma correction »");
+      check(await page.isVisible("button:has-text('Commencer le dossier')") && await page.isVisible("text=Comment veux-tu être corrigé ?"),
+        "épreuve rendue : le dossier se refait hors classement, au choix de correction");
+      await page.click("button:has-text('Voir ma correction')");
+      await page.waitForSelector("text=Correction de ta copie");
+      { const big = await page.textContent(".hero .big"); check(/\/ 3/.test(big), "correction de la copie : note de la copie classée (" + big + ")"); }
+      await page.click(".res-head >> nth=0");
+      await page.waitForSelector(".res-body");
+      await shot("20d-epreuve-correction");
+      await page.click("button:has-text('Retour')");
       await page.click("button:has-text('Retour')");
       delete dp.available_from; delete dp.available_until; delete dp.time_limit_min;
       await page.evaluate((id) => localStorage.removeItem(`epreuve.debut.${id}`), dp.id);

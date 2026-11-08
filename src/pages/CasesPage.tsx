@@ -1,13 +1,16 @@
 import { useEffect, useState } from "react";
 import { caseQuestions, caseRanking } from "../api/content";
+import { attemptsFor } from "../api/progress";
 import { ArticleLink } from "../components/ArticleLink";
+import { QuestionView } from "../components/QuestionView";
 import { TrainingHeader } from "../components/TrainingHeader";
 import { Chips, Empty, ErrorBox, Spinner } from "../components/ui";
 import { caseRuns, type CaseRun } from "../lib/caseRuns";
 import { fmtScore, plural } from "../lib/format";
+import { scoreAnswer, type AnswerValue, type Result } from "../lib/scoring";
 import { useLibrary, useProgress } from "../lib/useLibrary";
 import { StudySession } from "../study/StudySession";
-import type { CaseFile, CaseRank, Question } from "../types";
+import type { Attempt, CaseFile, CaseRank, Question, Tag } from "../types";
 
 type Correction = "each" | "exam";
 
@@ -30,6 +33,20 @@ const openDate = (iso: string) => new Date(iso).toLocaleString("fr-FR", { weekda
 // Épreuve classante en cours : seul le mode examen est proposé, sinon la correction après chaque question fausserait le classement.
 const examRunning = (f: CaseFile, now = Date.now()) =>
   !!f.available_from && new Date(f.available_from).getTime() <= now && (!f.available_until || now <= new Date(f.available_until).getTime());
+
+// Pendant la fenêtre d'une épreuve (ou à tout moment pour un dossier sans dates).
+const inWindow = (f: CaseFile, iso: string) => {
+  const t = new Date(iso).getTime();
+  return (!f.available_from || t >= new Date(f.available_from).getTime()) && (!f.available_until || t <= new Date(f.available_until).getTime());
+};
+
+// Épreuve rendue : une réponse à chacune de ses questions pendant la fenêtre (c'est la copie classée).
+const epreuveDone = (f: CaseFile, questions: Question[], attempts: Attempt[]) => {
+  if (!f.available_from) return false;
+  const ids = new Set(questions.map((q) => q.id));
+  const answered = new Set(attempts.filter((a) => ids.has(a.question_id) && inWindow(f, a.created_at)).map((a) => a.question_id));
+  return answered.size === ids.size;
+};
 
 const fmtDuration = (min: number) => (min >= 60 ? `${Math.floor(min / 60)} h${min % 60 ? ` ${String(min % 60).padStart(2, "0")}` : ""}` : `${min} min`);
 
@@ -66,6 +83,59 @@ function CaseRanking({ caseId }: { caseId: string }) {
   );
 }
 
+// Correction de la copie classée d'une épreuve : la première réponse à chaque question pendant la fenêtre,
+// corrigée avec le corrigé actuel (explication de chaque proposition).
+function CaseCorrection({ file, questions, tags, onExit }: { file: CaseFile; questions: Question[]; tags: Map<string, Tag>; onExit: () => void }) {
+  const [rows, setRows] = useState<{ q: Question; answer: AnswerValue; result: Result }[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [open, setOpen] = useState<number | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    attemptsFor(questions.map((q) => q.id)).then((list) => {
+      const first = new Map<string, AnswerValue>();
+      list.forEach((a) => { if (inWindow(file, a.created_at) && !first.has(a.question_id)) first.set(a.question_id, { selected: a.answer?.selected ?? [], text: a.answer?.text ?? "" }); });
+      const out = questions.filter((q) => first.has(q.id)).map((q) => ({ q, answer: first.get(q.id)!, result: scoreAnswer(q, first.get(q.id)!) }));
+      if (alive) setRows(out);
+    }).catch((e) => alive && setError(String(e)));
+    return () => { alive = false; };
+  }, [file, questions]);
+
+  if (error) return <ErrorBox message={error} />;
+  if (!rows) return <Spinner />;
+  const total = rows.reduce((n, r) => n + r.result.score, 0);
+  return (
+    <div className="session">
+      <section className="card hero">
+        <div>
+          <div className="eyebrow">Correction de ta copie · {file.title}</div>
+          <div className="big">{fmtScore(total)} / {questions.length}</div>
+          <div className="muted">{rows.filter((r) => r.result.correct).length} sans faute · tes réponses de l'épreuve, avec le corrigé et l'explication de chaque proposition</div>
+        </div>
+        <button type="button" className="btn primary" onClick={onExit}>Retour</button>
+      </section>
+      {file.article_path && <ArticleLink caseId={file.id} />}
+      <section className="card">
+        <h2>Correction</h2>
+        {rows.map(({ q, answer, result }, i) => (
+          <div key={q.id} className="res">
+            <button type="button" className="res-head" onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i}>
+              <span className={"dot " + (result.correct ? "g" : result.score > 0 ? "o" : "r")} />
+              <span className="res-title">{(q.case_step ?? i + 1)}. {q.stem}</span>
+              <span className="muted small">{fmtScore(result.score)}</span>
+            </button>
+            {open === i && (
+              <div className="res-body">
+                <QuestionView question={q} answer={answer} corrected result={result} tags={tags} reportable />
+              </div>
+            )}
+          </div>
+        ))}
+      </section>
+    </div>
+  );
+}
+
 // Notes des essais précédents d'un dossier, du plus récent au plus ancien.
 function RunHistory({ runs }: { runs: CaseRun[] }) {
   if (!runs.length) return <p className="muted small">Pas encore d'essai sur ce dossier.</p>;
@@ -97,6 +167,7 @@ export function CasesPage() {
   const [choosing, setChoosing] = useState<{ file: CaseFile; questions: Question[] } | null>(null);
   const [correction, setCorrection] = useState<Correction>(lastChoice);
   const [subject, setSubject] = useState(ALL);
+  const [review, setReview] = useState<{ file: CaseFile; questions: Question[] } | null>(null);
 
   if (e1 || e2) return <ErrorBox message={(e1 || e2)!} />;
   if (!lib || !progress) return <Spinner />;
@@ -114,10 +185,16 @@ export function CasesPage() {
     );
   }
 
+  if (review) {
+    return <CaseCorrection file={review.file} questions={review.questions} tags={lib.tagById} onExit={() => setReview(null)} />;
+  }
+
   // Pendant une épreuve classante : mode examen imposé, sauf pour qui l'avait déjà commencée avec la correction
   // pas à pas (avant que cette règle existe) : il la finit de la même façon.
   const examOnly = (c: { file: CaseFile; questions: Question[] }) => {
     if (!examRunning(c.file)) return false;
+    // Copie déjà rendue : on peut refaire le dossier librement (hors classement, sans chrono).
+    if (epreuveDone(c.file, c.questions, progress.attempts)) return false;
     const ids = new Set(c.questions.map((q) => q.id));
     const from = new Date(c.file.available_from!).getTime();
     const startedStepByStep = progress.attempts.some((a) =>
@@ -160,6 +237,12 @@ export function CasesPage() {
           {choosing.file.available_from && (() => {
             const until = choosing.file.available_until;
             const over = !!until && new Date(until).getTime() < Date.now();
+            if (epreuveDone(choosing.file, choosing.questions, progress.attempts)) return (
+              <div className="alert">
+                ✅ Tu as rendu ta copie : ta note compte au classement. Tu peux revoir ta correction, ou refaire le dossier pour t'entraîner (hors classement, sans chrono).
+                <div className="actions"><button type="button" className="btn primary" onClick={() => setReview(choosing)}>📖 Voir ma correction</button></div>
+              </div>
+            );
             return (
               <p className="muted small">
                 {over

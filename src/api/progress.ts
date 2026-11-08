@@ -26,6 +26,22 @@ export async function listAttempts(): Promise<Attempt[]> {
   return out;
 }
 
+// Réponses détaillées de l'utilisateur à une liste de QCM (correction d'une épreuve), de la plus ancienne à la plus récente.
+export interface DetailedAttempt {
+  question_id: string;
+  mode: StudyMode;
+  score: number;
+  created_at: string;
+  answer: AnswerValue & { overridden?: boolean };
+}
+
+export async function attemptsFor(questionIds: string[]): Promise<DetailedAttempt[]> {
+  const rows = must(await supabase.from("attempts")
+    .select("question_id, mode, score, created_at, answer")
+    .in("question_id", questionIds).order("created_at")) as DetailedAttempt[];
+  return rows.map((r) => ({ ...r, score: Number(r.score) }));
+}
+
 export async function dueCards(): Promise<Card[]> {
   const endOfToday = new Date(startOfDay(Date.now()) + DAY).toISOString();
   return must(await supabase.from("cards").select("*")
