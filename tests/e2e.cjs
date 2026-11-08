@@ -760,6 +760,54 @@ function check(cond, msg) {
     const sara = backend.db.profiles.find((x) => x.username === "sara.b");
     check(sara && sara.first_name === "Sara" && sara.contact_email === "sara@example.com" && sara.promo_id === backend.db.promos[0].id
       && backend.db.invite_links[0].uses === 1, "compte créé par le lien, connecté directement, dans la bonne promo");
+
+    // Espaces par année : le lien P2 range en P2, et chaque promo ne voit que les QCM et les outils de ses UE.
+    {
+      const now = new Date().toISOString();
+      for (const t of backend.db.tags) if (t.category === "UE") t.level = "D1";
+      backend.db.promos[0].level = "D1";
+      const promoP2 = { id: "promo-p2", name: "P2 2026-2027", level: "P2", open: true, created_at: now };
+      backend.db.promos.push(promoP2);
+      const ueP2 = { id: "ue-p2", name: "Endocrinologie", category: "UE", color: null, level: "P2" };
+      backend.db.tags.push(ueP2);
+      // UE de D1 des outils (atlas ECG et radio : cardio ; Gram : infectio ; vocabulaire : LCA).
+      for (const name of ["Cardiologie", "Infectiologie", "LCA"]) backend.db.tags.push({ id: `ue-${name}`, name, category: "UE", color: null, level: "D1" });
+      const ueD1 = backend.db.tags.find((t) => t.category === "UE" && t.level === "D1");
+      const modelQ = backend.db.questions.find((q) => !q.case_id);
+      const qP2 = { ...modelQ, id: "q-p2", stem: "Quelle hormone est sécrétée par la thyroïde (question P2) ?", case_id: null, case_step: null };
+      backend.db.questions.push(qP2);
+      backend.db.question_tags.push({ question_id: qP2.id, tag_id: ueP2.id });
+      backend.db.invite_links.push({ code: "p2-2026", label: "P2 2026-2027", promo_id: promoP2.id, max_uses: null, uses: 0, expires_at: null, active: true, created_at: now });
+      // Sara (D1) : ses UE, pas celles de P2.
+      await page.goto(`${BASE}/libre`);
+      await page.waitForSelector(`text=${ueD1.name}`);
+      check(!(await page.isVisible("text=Endocrinologie")), "D1 : les UE de P2 sont masquées");
+      await page.goto(`${BASE}/outils`);
+      await page.waitForSelector("text=Atlas ECG");
+      await page.click("text=Déconnexion");
+      await page.waitForSelector("button:has-text('Se connecter')");
+      await page.goto(`${BASE}/rejoindre/p2-2026`);
+      await page.waitForSelector("text=Crée ton compte gratuitement");
+      await page.fill(".signup-card input[autocomplete=username]", "lea.p2");
+      await page.fill("input[autocomplete=given-name]", "Léa");
+      await page.fill("input[autocomplete=family-name]", "Martin");
+      await page.fill("input[type=email]", "lea@example.com");
+      await page.fill("input[autocomplete=new-password] >> nth=0", "lea-secret12");
+      await page.fill("input[autocomplete=new-password] >> nth=1", "lea-secret12");
+      await page.check(".consent input");
+      await page.click("button:has-text('Créer mon compte')");
+      await page.waitForSelector("text=Bonjour lea.p2");
+      check(backend.db.profiles.find((x) => x.username === "lea.p2")?.promo_id === promoP2.id, "inscription par le lien P2 : compte rangé dans la promo P2");
+      await page.goto(`${BASE}/libre`);
+      await page.waitForSelector("text=Endocrinologie");
+      check(!(await page.isVisible(`text=${ueD1.name}`)), "P2 : seules les UE de P2 sont proposées");
+      await shot("21b-p2-entrainement");
+      await page.goto(`${BASE}/outils`);
+      await page.waitForSelector("text=Les outils de ton année arrivent bientôt");
+      check(!(await page.isVisible("text=Atlas ECG")), "P2 : les outils de D1 sont masqués");
+      // Le reste du parcours suppose que ces UE n'existent pas (annonces filtrées par UE).
+      for (const name of ["Cardiologie", "Infectiologie", "LCA"]) backend.db.tags.splice(backend.db.tags.findIndex((t) => t.id === `ue-${name}`), 1);
+    }
     await page.click("text=Déconnexion");
     await page.fill("input[autocomplete=username]", "karim");
     await page.fill("input[type=password]", "karim-perso2");

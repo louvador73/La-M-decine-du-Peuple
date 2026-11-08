@@ -1,21 +1,39 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { useAuth } from "../auth/AuthProvider";
 import { EcgStrip } from "../components/EcgStrip";
+import { Spinner } from "../components/ui";
 import { DRAWN_CARDS } from "../lib/ecgAtlas";
+import { hiddenUeNames } from "../lib/useLibrary";
+
+// UE de chaque outil : un étudiant ne voit que les outils des UE de son année (les P2 ne voient pas ceux de D1).
+const TOOL_UE = { ecg: "Cardiologie", radio: "Cardiologie", gram: "Infectiologie", vocab: "LCA" } as const;
 
 // Onglet « Outils » : les aides à la révision qui ne sont pas des QCM.
 export function ToolsPage() {
+  const { profile } = useAuth();
+  const [hidden, setHidden] = useState<Set<string> | null>(null);
+  useEffect(() => {
+    let alive = true;
+    hiddenUeNames(profile).then((h) => alive && setHidden(h)).catch(() => alive && setHidden(new Set()));
+    return () => { alive = false; };
+  }, [profile]);
+  if (!hidden) return <Spinner />;
+  const show = (k: keyof typeof TOOL_UE) => !hidden.has(TOOL_UE[k]);
+  const none = !(Object.keys(TOOL_UE) as (keyof typeof TOOL_UE)[]).some(show);
   return (
     <>
       <h1 className="page-title">Outils</h1>
+      {none && <p className="muted">Les outils de ton année arrivent bientôt : en attendant, entraîne-toi sur les QCM et les annales.</p>}
       <div className="tools-grid">
-        <Link to="/outils/ecg" className="tool-card">
+        {show("ecg") && <Link to="/outils/ecg" className="tool-card">
           <div className="tool-visual"><EcgStrip trace="fa" showMarks={false} /></div>
           <div>
             <h2>Atlas ECG</h2>
             <p className="muted small">{DRAWN_CARDS.length} tracés à reconnaître : rythme, conduction, ischémie. Clique sur un tracé pour voir les signes à repérer, ou teste-toi en mode « Devine ».</p>
           </div>
-        </Link>
-        <Link to="/outils/radio" className="tool-card">
+        </Link>}
+        {show("radio") && <Link to="/outils/radio" className="tool-card">
           <div className="tool-visual tool-radio" aria-hidden="true">
             <svg viewBox="0 0 400 140"><rect width="400" height="140" fill="#000" /><ellipse cx="200" cy="74" rx="150" ry="62" fill="#878787" /><ellipse cx="200" cy="76" rx="132" ry="50" fill="#050505" />
               <path d="M150,40 C130,60 132,100 165,118 L250,120 C290,110 300,70 270,40 Z" fill="#2c2c2c" /><ellipse cx="180" cy="62" rx="14" ry="14" fill="#f6f6f6" /><ellipse cx="226" cy="54" rx="13" ry="11" fill="#f6f6f6" /><ellipse cx="234" cy="104" rx="11" ry="11" fill="#f6f6f6" /><ellipse cx="200" cy="124" rx="18" ry="12" fill="#ececec" /></svg>
@@ -24,21 +42,21 @@ export function ToolsPage() {
             <h2>Atlas de radiologie</h2>
             <p className="muted small">Les 121 images des cours de radio du SEPI 3 de cardio, avec leur légende et un schéma explicatif pour les cas importants. Quiz : repère une structure ou devine la pathologie.</p>
           </div>
-        </Link>
-        <Link to="/outils/gram" className="tool-card">
+        </Link>}
+        {show("gram") && <Link to="/outils/gram" className="tool-card">
           <div className="tool-visual tool-gram" aria-hidden="true"><span className="pos">Gram +</span><span className="neg">Gram −</span></div>
           <div>
             <h2>Gram + ou Gram − ?</h2>
             <p className="muted small">Un nom de bactérie de tes cours d'infectio, deux boutons : 20 germes par partie, avec la forme de chacun et ton record.</p>
           </div>
-        </Link>
-        <Link to="/outils/vocabulaire" className="tool-card">
+        </Link>}
+        {show("vocab") && <Link to="/outils/vocabulaire" className="tool-card">
           <div className="tool-visual tool-emoji" aria-hidden="true">📒</div>
           <div>
             <h2>Mon vocabulaire</h2>
             <p className="muted small">Les mots anglais gardés en lisant les articles de LCA, avec leur traduction. Télécharge-les en deck Anki pour les revoir.</p>
           </div>
-        </Link>
+        </Link>}
       </div>
     </>
   );
