@@ -977,6 +977,7 @@ a.news-item:hover { background: var(--accent-soft); }
 .support-hero { display: flex; gap: 16px; align-items: flex-start; background: var(--accent-soft); border-color: transparent; }
 .support-heart { font-size: 40px; line-height: 1; }
 .support-lead { margin: 0 0 12px; font-size: 16px; }
+.support-joke { margin: 10px 0 6px; font-style: italic; color: var(--muted); }
 .support-btn { display: inline-block; margin-bottom: 8px; font-size: 16px; }
 .support-h2 { margin: 24px 0 10px; font-size: 18px; }
 .support-costs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }

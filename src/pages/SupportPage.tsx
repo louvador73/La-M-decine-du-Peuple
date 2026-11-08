@@ -35,6 +35,7 @@ export function SupportPage() {
           ) : (
             <span className="btn support-btn" aria-disabled="true">☕ Page de dons bientôt en ligne</span>
           )}
+          <p className="support-joke small">🪙 Soutenir le projet aujourd'hui, c'est comme investir dans le bitcoin en 2009… sauf qu'ici, le seul rendement garanti, c'est notre reconnaissance éternelle (et un cadre stylé).</p>
           <p className="muted small">Paiement sécurisé par Buy Me a Coffee (carte bancaire, Apple Pay ou Google Pay). Aucun don n'est obligatoire.</p>
         </div>
       </section>
