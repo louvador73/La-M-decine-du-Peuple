@@ -27,7 +27,7 @@ export function SupportPage() {
         <span className="support-heart" aria-hidden="true">💚</span>
         <div>
           <p className="support-lead">
-            La Médecine du Peuple est <strong>gratuite, sans pub</strong>, et le restera. Si le site t'aide à réviser,
+            La Médecine du Peuple est <strong>gratuite et sans pub</strong>. Si le site t'aide à réviser,
             tu peux nous aider à le faire durer avec un petit don, du montant que tu veux.
           </p>
           {DONATE_URL ? (
@@ -35,7 +35,7 @@ export function SupportPage() {
           ) : (
             <span className="btn support-btn" aria-disabled="true">☕ Page de dons bientôt en ligne</span>
           )}
-          <p className="muted small">Paiement sécurisé par Buy Me a Coffee (carte bancaire, Apple Pay ou Google Pay). Aucun don n'est obligatoire : tout le site reste accessible.</p>
+          <p className="muted small">Paiement sécurisé par Buy Me a Coffee (carte bancaire, Apple Pay ou Google Pay). Aucun don n'est obligatoire.</p>
         </div>
       </section>
 
