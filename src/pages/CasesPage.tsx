@@ -27,6 +27,10 @@ const runDate = (iso: string) => new Date(iso).toLocaleString("fr-FR", { day: "n
 
 const openDate = (iso: string) => new Date(iso).toLocaleString("fr-FR", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
 
+// Épreuve classante en cours : seul le mode examen est proposé, sinon la correction après chaque question fausserait le classement.
+const examRunning = (f: CaseFile, now = Date.now()) =>
+  !!f.available_from && new Date(f.available_from).getTime() <= now && (!f.available_until || now <= new Date(f.available_until).getTime());
+
 const mmss = (s: number) => `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, "0")} s`;
 
 // Classement d'une épreuve : chargé à la demande, la première tentative de chacun fait foi.
@@ -108,7 +112,23 @@ export function CasesPage() {
     );
   }
 
+  // Pendant une épreuve classante : mode examen imposé, sauf pour qui l'avait déjà commencée avec la correction
+  // pas à pas (avant que cette règle existe) : il la finit de la même façon.
+  const examOnly = (c: { file: CaseFile; questions: Question[] }) => {
+    if (!examRunning(c.file)) return false;
+    const ids = new Set(c.questions.map((q) => q.id));
+    const from = new Date(c.file.available_from!).getTime();
+    const startedStepByStep = progress.attempts.some((a) =>
+      a.mode !== "colle" && ids.has(a.question_id) && new Date(a.created_at).getTime() >= from);
+    return !startedStepByStep;
+  };
+
   function start() {
+    if (examOnly(choosing!)) {
+      setRunning({ ...choosing!, correction: "exam" });
+      setChoosing(null);
+      return;
+    }
     try {
       localStorage.setItem(CHOICE_KEY, correction);
     } catch {
@@ -133,11 +153,13 @@ export function CasesPage() {
                 {over
                   ? <>🏁 Épreuve terminée le {openDate(until!)} : le classement est figé, mais tu peux toujours t'entraîner sur ce dossier.</>
                   : <>🏆 Épreuve chronométrée, ouverte {until ? <>jusqu'au <strong>{openDate(until)}</strong></> : <>depuis le {openDate(choosing.file.available_from!)}</>}.
-                    Choisis le <strong>mode examen</strong> : ta <strong>première tentative</strong> compte pour le classement, fais-la d'une traite.</>}
+                    Elle se fait en <strong>mode examen</strong> : tes réponses sont figées et la correction arrive à la fin.
+                    Ta <strong>première tentative</strong> compte pour le classement, fais-la d'une traite.</>}
               </p>
             );
           })()}
           {choosing.file.article_path && <ArticleLink caseId={choosing.file.id} />}
+          {!examOnly(choosing) && <>
           <p className="muted">Comment veux-tu être corrigé ?</p>
           <div className="choice-grid">
             <button type="button" className={"choice" + (correction === "each" ? " on" : "")} aria-pressed={correction === "each"}
@@ -151,11 +173,12 @@ export function CasesPage() {
               <span className="muted small">Comme aux EDN : tes réponses sont figées à la validation, et toute la correction arrive à la fin du dossier.</span>
             </button>
           </div>
+          </>}
           <RunHistory runs={caseRuns(choosing.questions, progress.attempts)} />
           {choosing.file.available_from && <CaseRanking caseId={choosing.file.id} />}
           <div className="actions">
             <button type="button" className="btn" onClick={() => setChoosing(null)}>Retour</button>
-            <button type="button" className="btn primary" onClick={start}>Commencer le dossier</button>
+            <button type="button" className="btn primary" onClick={start}>{examOnly(choosing) ? "Commencer l'épreuve" : "Commencer le dossier"}</button>
           </div>
         </section>
       </>
