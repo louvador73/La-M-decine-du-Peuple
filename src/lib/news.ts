@@ -14,8 +14,6 @@ export const NEWS: NewsItem[] = [
     text: "Un petit don aide à faire vivre le site, et débloque le cadre exclusif « Soutien »." },
   { date: "2026-11-08", icon: "🦴", title: "Annales d'appareil locomoteur", ue: "Appareil locomoteur", to: "/libre",
     text: "123 questions des examens 2020 à 2025 (histo, rhumato, pharmaco, imagerie, genou, marche), dont un dossier progressif, avec les radios et une explication par proposition." },
-  { date: "2026-11-08", icon: "🧪", title: "Annales d'endocrino et d'UE 2", ue: "Endocrinologie", to: "/libre",
-    text: "121 questions d'endocrinologie (dont 10 dossiers progressifs) et 76 d'anapath, biophy et pharmaco, corrigées et expliquées." },
   { date: "2026-11-07", icon: "🏆", title: "Épreuve blanche de LCA", ue: "LCA", to: "/dossiers",
     text: "Un article inédit, 19 questions, du dimanche 8 à 14 h au lundi 9 à 14 h. Mode examen chronométré et classement de la promo." },
   { date: "2026-11-07", icon: "🦠", title: "Annales UNESS d'infectio-dermato", ue: "Infectiologie", to: "/dossiers",

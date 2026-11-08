@@ -44,7 +44,8 @@ export function StudyPage() {
   // Les questions des dossiers progressifs se font en bloc, dans l'onglet Dossiers.
   const single = useMemo(() => lib?.questions.filter((q) => !q.case_id) ?? [], [lib]);
 
-  const ues = useMemo(() => lib?.tags.filter((t) => t.category === "UE") ?? [], [lib]);
+  // UE ayant au moins un QCM isolé (une UE vidée, comme les annales retirées après les partiels, n'apparaît pas).
+  const ues = useMemo(() => lib?.tags.filter((t) => t.category === "UE" && single.some((q) => q.tag_ids.includes(t.id))) ?? [], [lib, single]);
   const sources = useMemo(() => (lib?.tags.filter((t) => t.category === "Source") ?? [])
     .sort((a, b) => rank(a.name) - rank(b.name)), [lib]);
   const otherTags = useMemo(() => lib?.tags.filter((t) => t.category !== "UE" && t.category !== "Source") ?? [], [lib]);

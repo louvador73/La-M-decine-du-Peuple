@@ -31,7 +31,7 @@ export function DuelsPage() {
   if (!data.data || !lib) return <Spinner />;
   const { friends, duels, feed } = data.data;
   const pals = friends.filter((f) => f.status === "ami");
-  const ues = lib.tags.filter((t) => t.category === "UE");
+  const ues = lib.tags.filter((t) => t.category === "UE" && lib.questions.some((q) => !q.case_id && q.tag_ids.includes(t.id)));
   const toPlay = duels.filter((d) => d.my_score === null && !d.expired);
   const played = duels.filter((d) => d.my_score !== null);
 
