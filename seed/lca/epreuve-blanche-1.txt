@@ -13,7 +13,7 @@ Q Il s'agit d'une étude :
 + randomisée | Vrai. L'allocation du groupe se fait par tirage au sort.
 + contrôlée | Vrai. Le groupe intervention est comparé à un groupe contrôle recevant un soutien social.
 + en groupes parallèles | Vrai. Chaque sujet ne reçoit qu'une seule des deux prises en charge, contrairement à un plan croisé.
-- en double insu | Faux. L'essai est en simple insu : les participants ne peuvent pas être mis en insu d'un conseil diététique.
+- en double aveugle | Faux. L'essai est en simple aveugle : les participants ne peuvent pas être mis en aveugle d'un conseil diététique.
 Q Concernant les critères d'inclusion de cette étude :
 + les participants devaient remplir les critères diagnostiques d'un épisode dépressif caractérisé | Vrai. Critères du DSM-IV-TR.
 + les participants devaient avoir un score MADRS d'au moins 18 | Vrai. Ce seuil sélectionne des dépressions modérées à sévères.
