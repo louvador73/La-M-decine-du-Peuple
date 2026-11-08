@@ -247,7 +247,7 @@ export const EMBLEMS: Record<string, ReactNode> = {
       <path d="M46.6 14.6q1.6 2.4 0 3.6-1.6-1.2 0-3.6z" fill="#e0f2fe" stroke={INK} strokeWidth=".9" strokeLinejoin="round"/>
     </>
   ),
-  // Madame La Baddie : femme d'une quarantaine d'années, blonde au brushing parfait, lunettes de soleil roses dans les cheveux,
+  // Mme Baddie : femme d'une quarantaine d'années, blonde au brushing parfait, lunettes de soleil roses dans les cheveux,
   // eye-liner, lèvres glossy, créoles dorées, ongles roses façon 💅, étoiles et « slayyyy » (demandée par Lounis le 08/11).
   baddie: (
     <>
