@@ -336,7 +336,7 @@ export const EMBLEMS: Record<string, ReactNode> = {
       <path d="m51 22 1.2 2.6 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4z" fill="#fff" stroke={INK} strokeWidth="1.2" strokeLinejoin="round" />
     </>
   ),
-  // Soutien : cœur vert canard avec une tasse de café (dons Ko-fi), offert par un admin.
+  // Soutien : cœur vert canard avec une tasse de café (dons Buy Me a Coffee), offert par un admin.
   soutien: (
     <>
       <path d="M32 58C14 46 5 36 5 24 5 14 12 7 21 7c5 0 9 3 11 7 2-4 6-7 11-7 9 0 16 7 16 17 0 12-9 22-27 34z" fill="#14b8a6" {...line} />

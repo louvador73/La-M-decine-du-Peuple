@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { LevelBadge } from "../components/Cosmetics";
 import { useAuth } from "../auth/AuthProvider";
-import { KOFI_URL, SUPPORT_FRAME } from "../lib/support";
+import { DONATE_URL, SUPPORT_FRAME } from "../lib/support";
 import type { ShopItem } from "../types";
 
 // Cadre offert aux personnes qui font un don (même style que la ligne `cadre-soutien` de shop_items).
@@ -16,7 +16,7 @@ const COSTS: [string, string, string][] = [
   ["⏳", "Le temps", "Convertir une annale, vérifier le corrigé, dessiner un ECG : ce sont des soirées entières."],
 ];
 
-// « Supportez-nous » : dons libres via Ko-fi, cadre « Soutien » offert en remerciement.
+// « Supportez-nous » : dons libres via Buy Me a Coffee, cadre « Soutien » offert en remerciement.
 export function SupportPage() {
   const { profile } = useAuth();
   const pseudo = profile?.username ?? "ton pseudo";
@@ -30,12 +30,12 @@ export function SupportPage() {
             La Médecine du Peuple est <strong>gratuite, sans pub</strong>, et le restera. Si le site t'aide à réviser,
             tu peux nous aider à le faire durer avec un petit don, du montant que tu veux.
           </p>
-          {KOFI_URL ? (
-            <a className="btn primary support-btn" href={KOFI_URL} target="_blank" rel="noopener noreferrer">☕ Nous offrir un café</a>
+          {DONATE_URL ? (
+            <a className="btn primary support-btn" href={DONATE_URL} target="_blank" rel="noopener noreferrer">☕ Nous offrir un café</a>
           ) : (
             <span className="btn support-btn" aria-disabled="true">☕ Page de dons bientôt en ligne</span>
           )}
-          <p className="muted small">Paiement sécurisé par Ko-fi (carte bancaire ou PayPal). Aucun don n'est obligatoire : tout le site reste accessible.</p>
+          <p className="muted small">Paiement sécurisé par Buy Me a Coffee (carte bancaire, Apple Pay ou Google Pay). Aucun don n'est obligatoire : tout le site reste accessible.</p>
         </div>
       </section>
 
