@@ -1,0 +1,91 @@
+# Format : voir seed/p2-endocrino/2025-2026.txt. Source : Drive P2 corpo, QCM/UE 3, « Retranscription Debriefing 2020-2021 UE 3 » (14 questions récupérées).
+# SQI
+Q Concernant la vitamine D :
++ Elle est une hormone | Vrai. Vitamine liposoluble à action hormonale (récepteur nucléaire VDR).
+- Est hydroxylée dans la peau | Faux. Elle est synthétisée dans la peau (UVB) ; les hydroxylations ont lieu dans le foie puis le rein.
++ Subit 2 hydroxylations consécutives, hépatique puis rénale, pour être active | Vrai. 25-hydroxylation hépatique puis 1-alpha-hydroxylation rénale (calcitriol).
+- Peut être synthétisée dans le foie | Faux. Le foie l'hydroxyle mais ne la synthétise pas : la synthèse est cutanée (ou l'apport alimentaire).
+- Expose à un risque d'hypocalcémie | Faux. Un excès de vitamine D expose à une hypercalcémie.
+Q Concernant l'allopurinol :
+- Est un inhibiteur d'HMG coA réductase | Faux. C'est un inhibiteur de la xanthine oxydase (les inhibiteurs d'HMG-CoA réductase sont les statines).
+- Est un traitement d'urgence de la goutte | Faux. C'est un traitement de fond hypouricémiant ; la crise se traite par colchicine ou AINS.
++ Expose à un risque rare mais grave de toxidermie | Vrai. DRESS, syndrome de Stevens-Johnson/Lyell : arrêt immédiat devant toute éruption.
+- Expose à un risque d'insuffisance hépatique | Faux selon le corrigé : l'hépatotoxicité est rare, ce n'est pas le risque retenu.
+- Présente des concentrations plasmatiques diminuées en cas d'insuffisance rénale | Faux. Elles sont augmentées (oxypurinol éliminé par le rein) : adapter la dose.
+Q Concernant cette image (remodelage osseux : A ostéoclaste, B progéniteur ostéoclastique, C RANKL, D sclérostine, E ostéoblaste) :
+% loco-2020-q03.jpg
+- L'inhibition du site E est le principal mode d'action des bisphosphonates | Faux. Les bisphosphonates inhibent l'ostéoclaste (résorption), pas l'ostéoblaste.
++ L'inhibition du site A est le principal mode d'action du raloxifène | Vrai selon le corrigé. Le raloxifène (modulateur sélectif des récepteurs aux œstrogènes) freine la résorption ostéoclastique.
+- L'inhibition du site B est le principal mode d'action du dénosumab | Faux. Le dénosumab est un anticorps anti-RANKL (site C).
+- L'activation du site B est le principal mode d'action du tériparatide | Faux. Le tériparatide (PTH 1-34) stimule l'ostéoblaste (site E) : c'est un ostéoformateur.
+- L'inhibition du site D peut promouvoir l'ostéoformation | Faux selon le corrigé. Point discuté : la sclérostine freine l'ostéoformation, et son inhibition (romosozumab) l'augmente.
+Q La colchicine est utilisée en première intention dans les crises de goutte. Il s'agit d'un médicament à marge thérapeutique étroite. Cocher les réponses vraies :
++ Elle est biotransformée par le cytochrome P450 3A4 | Vrai. D'où les interactions avec les inhibiteurs du CYP3A4.
+- Elle est totalement éliminée par excrétion rénale sous forme inchangée | Faux. Elimination biliaire et rénale, après une biotransformation partielle.
+- Les signes cutanés (rash maculo-papuleux) sont les premiers signes de toxicité | Faux. Ce sont les signes digestifs, surtout la diarrhée.
++ Les concentrations plasmatiques peuvent être augmentées par certains inhibiteurs calciques comme le vérapamil | Vrai. Le vérapamil inhibe le CYP3A4 et la P-gp.
++ Les concentrations plasmatiques peuvent être augmentées en cas d'insuffisance rénale | Vrai. Adapter la dose, voire contre-indiquer en insuffisance rénale sévère.
+Q Les bisphosphonates :
++ Peuvent être administrés par voie parentérale | Vrai. Exemple : acide zolédronique en perfusion IV annuelle.
++ Peuvent induire une œsophagite par toxicité de contact | Vrai. D'où la prise à jeun, avec un grand verre d'eau, en restant debout 30 minutes.
++ Peuvent induire une ostéonécrose mandibulaire | Vrai. Effet rare : bilan dentaire avant traitement.
++ Peuvent induire des fractures fémorales atypiques | Vrai. Effet rare des traitements prolongés.
++ Nécessitent impérativement la correction préalable d'une hypocalcémie | Vrai. Ils peuvent aggraver une hypocalcémie.
+Q The following questions are related to osteogenesis (histology):
++ Both forms of ossification (intramembranous and endochondral) first produce primary bone | Vrai. L'os primaire (réticulaire) est ensuite remplacé par de l'os secondaire (lamellaire).
++ Both forms of ossification (intramembranous and endochondral) can result in the formation of both spongy bone and compact bone | Vrai.
++ Primary ossification consists in the formation of immature bone from a non-bony support | Vrai. Support conjonctif (membrane) ou cartilagineux.
++ Osteoblasts entrapped in mineralized matrix become osteocytes | Vrai.
+- The periosteum is not vascularized | Faux. Le périoste est vascularisé et innervé.
+Q Concernant cette image (cartilage de croissance) :
+% loco-cartilage-croissance.jpg
++ The structure shown in 1 is the reserve zone | Vrai. Zones successives : 1 réserve, 2 prolifération, 3 maturation-hypertrophie, 4 calcification provisoire, 5 ossification.
+- The structure shown in 2 is the zone of provisional calcification | Faux. 2 est la zone de prolifération (chondrocytes en colonnes).
+- The structure shown in 3 is the ossification zone | Faux. 3 est la zone de maturation-hypertrophie.
+- The structure shown in 4 is the proliferative zone | Faux. 4 est la zone de calcification provisoire.
+- The structure shown in 5 is the zone of maturation and hypertrophy | Faux. 5 est la zone d'ossification.
+Q Concernant cette image (enthèse fibrocartilagineuse) :
+% loco-2020-q08.jpg
+- The structure shown in 1 is made of elastic cartilage | Faux. 1 est de l'os.
++ The structure shown in 2 provides a barrier against diffusion from blood vessels | Vrai. Le fibrocartilage calcifié fait barrière entre l'os et le tendon.
++ The structure shown in 2 provides a gradual transition of force transmission across the entire structure | Vrai. Transition progressive de rigidité entre tendon et os.
++ The structure shown in 3 is the calcification front | Vrai. Front de calcification (« tidemark »).
+- The structure shown in 4 is made of primary bone | Faux. 4 est le tendon (tissu conjonctif dense).
+Q Synovial joints:
++ Are freely moveable joints | Vrai. Ce sont les diarthroses.
++ The synovial fluid contains hyaluronic acid | Vrai. Il assure la viscosité et la lubrification.
+- The articular cartilage is made of elastic cartilage | Faux. Le cartilage articulaire est hyalin.
+- The synovial fluid increases friction between the articular cartilages | Faux. Il diminue les frottements.
++ The articular capsule surrounds the diarthrosis and unites the articulating bones | Vrai.
+Q Concernant cette coupe au microscope (cartilage et périchondre) :
+% loco-2020-q10.jpg
+- La structure fléchée en 2 est le périoste | Faux. C'est le périchondre, qui entoure le cartilage.
++ Les cellules fléchées en 4 sont différenciées | Vrai. Ce sont des chondrocytes dans leurs logettes.
++ La structure fléchée en 3 est riche en collagène de type 2 | Vrai. Matrice du cartilage hyalin.
+- La structure fléchée en 1 n'est pas vascularisée | Faux. Le tissu conjonctif périphérique est vascularisé ; c'est le cartilage qui ne l'est pas.
++ La structure fléchée en 3 est riche en eau | Vrai. La matrice cartilagineuse contient environ 70 à 80 % d'eau.
+Q À propos de la réparation de l'os après une fracture :
++ Des chondroblastes se forment à partir de cellules mésenchymateuses | Vrai. Ils forment le cal cartilagineux.
+- Le cal osseux est formé à partir de tissu osseux secondaire | Faux. Le cal osseux est d'abord de l'os primaire (réticulaire), remodelé ensuite.
++ Une pseudarthrose peut se former si le périoste et l'endoste sont détruits sur une trop grande surface | Vrai. Ils apportent les cellules ostéogéniques.
+- Le remplacement de la matrice cartilagineuse par la matrice osseuse s'effectue par ossification de membrane | Faux. Il se fait par ossification enchondrale.
++ Le remodelage du tissu osseux s'effectue en suivant la séquence activation/résorption/inversion/formation | Vrai. Puis quiescence.
+Q À propos des tendons et des ligaments :
++ Les tendons et les ligaments sont des tissus conjonctifs | Vrai. Tissu conjonctif dense régulier.
+- Les tendons sont composés majoritairement de tissu élastique | Faux. Ils sont surtout faits de collagène de type 1.
++ Lorsqu'ils sont lésés, les tendons contiennent des fibres de collagène discontinues et désorganisées | Vrai.
++ Au sein des articulations, les ligaments ont un rôle de stabilisation | Vrai. Stabilité passive.
++ Le collagène de type 1 est responsable de la résistance à la traction | Vrai.
+Q Concernant l'ostéogenèse :
++ La formation des ostéones s'effectue par apposition de lamelles osseuses concentriques autour de vaisseaux sanguins | Vrai. Autour du canal de Havers.
+- L'os spongieux est constitué d'os primaire | Faux. Chez l'adulte, l'os spongieux est de l'os secondaire (lamellaire).
++ L'ossification périostique est un cas particulier d'ossification de membrane | Vrai.
+- L'ossification de membrane s'effectue à partir d'une maquette de cartilage hyalin | Faux. C'est l'ossification enchondrale qui part d'une maquette cartilagineuse.
++ L'ossification primaire consiste en la formation d'un tissu osseux sur un support non osseux | Vrai.
+Q Concernant cette radiographie de profil du genou :
+% loco-2020-q14.jpg
++ L'os cortical est visible | Vrai. Il est très radio-opaque.
+- Le cartilage est visible | Faux. Le cartilage normal est radio-transparent : on ne voit que l'interligne.
+- Les ligaments sont visibles | Faux. Les parties molles ne se distinguent pas en radiographie standard.
++ Les trabécules d'os spongieux sont visibles | Vrai.
++ Les calcifications sont visibles | Vrai. Les calcifications sont radio-opaques.

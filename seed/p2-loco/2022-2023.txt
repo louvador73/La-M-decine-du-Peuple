@@ -1,0 +1,250 @@
+# Format : voir seed/p2-endocrino/2025-2026.txt. Source : Drive P2 corpo, QCM/UE 3, « Retranscription Debriefing 2022-2023 UE 3 » (SQI de 25 questions et un dossier progressif de 15).
+# SQI
+Q À propos de cette image (articulation synoviale) :
+% loco-2022-q01.jpg
+- The structure shown in 1 is made of fibrous cartilage | Faux. 1 est le cartilage articulaire, de type hyalin.
++ The structure shown in 2 contains a lubricating fluid | Vrai. 2 est la cavité articulaire, qui contient le liquide synovial.
++ The structure shown in 3 contains an inner synovial membrane | Vrai. 3 est la capsule, tapissée en dedans par la membrane synoviale.
+- The structure shown in 4 is a tendon | Faux selon le corrigé : 4 est un élément capsulo-ligamentaire, pas un tendon.
+- None of the answers is true | Faux.
+Q À propos de l'histologie de la réparation de l'os après une fracture :
+- L'os réticulaire du cal osseux n'est pas remodelé en os lamellaire secondaire | Faux. Il est remodelé en os lamellaire.
++ Une ossification enchondrale permet le remplacement du cal cartilagineux en cal osseux | Vrai.
+- La formation d'un tissu de granulation s'effectue après la formation d'un cal cartilagineux | Faux. Le tissu de granulation (après l'hématome) précède le cal cartilagineux.
++ Le cal cartilagineux est formé par des chondroblastes issus des cellules mésenchymateuses | Vrai.
+- Toutes les propositions sont fausses | Faux.
+Q À propos de l'histologie des tendons et des ligaments :
++ Les tendons et les ligaments sont des tissus conjonctifs | Vrai. Tissu conjonctif dense régulier.
+- Les fibres majoritaires dans les tendons sont des fibres d'élastine | Faux. Ce sont des fibres de collagène de type 1.
++ Le collagène de type 1 est responsable de la résistance à la traction | Vrai.
++ Au sein des articulations, les ligaments ont un rôle de stabilisation | Vrai.
+- Toutes les propositions sont fausses | Faux.
+Q À propos de l'histologie des enthèses :
++ Les enthèses sont des sites d'insertion | Vrai. Insertion d'un tendon, d'un ligament ou d'une capsule sur l'os.
++ Les enthèses recouvrent une surface variable sur l'os | Vrai.
++ Les enthèses sont des sites de concentration du stress mécanique | Vrai.
+- Les enthésopathies sont des maladies très rares | Faux. Elles sont fréquentes (tendinopathies d'insertion, spondyloarthrites…).
+- Toutes les propositions sont fausses | Faux.
+Q The following questions are related to the structure shown on the micrograph below (growth plate):
+% loco-cartilage-croissance.jpg
+- The structure shown in 3 is the reserve zone | Faux. La zone de réserve est en 1 ; 3 est la zone de maturation-hypertrophie.
+- The structure shown in 2 is the zone of provisional calcification | Faux. 2 est la zone de prolifération.
+- The structure shown in 4 is the proliferative zone | Faux. 4 est la zone de calcification provisoire.
+- The structure shown in 5 is the zone of hypertrophy and maturation | Faux. 5 est la zone d'ossification.
++ None of the answers is true | Vrai. Ordre des zones : 1 réserve, 2 prolifération, 3 hypertrophie, 4 calcification, 5 ossification.
+Q The following questions are related to the histology of ossification:
++ During endochondral ossification, a cartilage template is replaced by bone | Vrai.
++ Intramembranous ossification occurs in areas of mesenchyme | Vrai. Directement dans le mésenchyme (os plats du crâne).
+- During intramembranous ossification, the cartilage template is partially resorbed by osteoclasts | Faux. Il n'y a pas de maquette cartilagineuse dans l'ossification de membrane.
++ Both intramembranous and endochondral ossification can result in the formation of both spongy and compact bone | Vrai.
+- None of the answers is true | Faux.
+Q À propos de l'histologie de l'ostéogenèse :
++ La formation des ostéones s'effectue par apposition de lamelles osseuses concentriques autour de vaisseaux sanguins | Vrai.
+- L'os spongieux est constitué d'os primaire | Faux. Chez l'adulte, c'est de l'os secondaire (lamellaire).
++ L'ossification périostique est un cas particulier d'ossification de membrane | Vrai.
++ L'ossification primaire consiste en la formation d'un tissu osseux sur un support non osseux | Vrai.
+- Toutes les propositions sont fausses | Faux.
+Q À propos de cette image (enthèse fibrocartilagineuse) :
+% loco-2022-q08.jpg
+- The structure shown in 1 is made of elastic cartilage | Faux. 1 est de l'os.
++ The structure shown in 2 provides a barrier against diffusion from blood | Vrai. Le fibrocartilage calcifié fait barrière.
+- The structure shown in 4 is made of primary bone | Faux. 4 est le tendon.
++ The structure shown in 3 is the calcification front | Vrai. Front de calcification (« tidemark »).
+- None of the answers is true | Faux.
+Q What are signs of joint inflammation?
++ Redness | Vrai. Rougeur (rubor).
++ Heat | Vrai. Chaleur (calor).
++ Swelling | Vrai. Gonflement (tumor).
+- Disability | Faux selon le corrigé : l'impotence fonctionnelle n'est pas retenue parmi les signes cardinaux.
++ Pain | Vrai. Douleur (dolor).
+Q What are the classic causes of arthritis?
++ Crystals | Vrai. Goutte, chondrocalcinose.
++ Chronic inflammatory rheumatic diseases | Vrai. Polyarthrite rhumatoïde, spondyloarthrites…
+- Ageing | Faux. Le vieillissement est associé à l'arthrose, pas à l'arthrite.
++ Joint infection | Vrai. Arthrite septique.
+- None of the answers is true | Faux.
+Q* L'arthrose est une atteinte primitive :
++ Du cartilage | Vrai. L'arthrose est d'abord une maladie du cartilage.
+- De l'os | Faux. L'os sous-chondral est touché secondairement.
+- De la membrane synoviale | Faux. C'est l'atteinte primitive des arthrites (polyarthrite rhumatoïde).
+- De la capsule articulaire | Faux.
+- De l'enthèse | Faux. C'est la cible des spondyloarthrites.
+Q* Quelle est la structure histologique en cause dans la spondylarthrite ankylosante ?
+- La membrane synoviale | Faux. C'est la cible de la polyarthrite rhumatoïde.
++ L'enthèse | Vrai. La spondyloarthrite est une enthésopathie inflammatoire.
+- La capsule articulaire | Faux.
+- L'os sous-chondral | Faux.
+- Le cartilage | Faux. C'est la cible de l'arthrose.
+Q La masse osseuse :
++ Est estimée par la densité minérale osseuse | Vrai.
++ Augmente jusqu'à atteindre un pic vers 20 ans chez la femme | Vrai. Pic de masse osseuse en fin d'adolescence, début de l'âge adulte.
+- Augmente jusqu'à atteindre un pic vers 50 ans chez l'homme | Faux. Le pic est atteint vers 20-30 ans dans les deux sexes.
++ Diminue chez la femme au moment de la ménopause du fait de la chute de la production des œstrogènes | Vrai.
++ Est estimée par l'absorptiométrie biphotonique | Vrai. Ostéodensitométrie (DXA).
+Q La colchicine :
++ Est éliminée par voie rénale | Vrai. En partie (et par voie biliaire) : prudence en insuffisance rénale.
+- Est un médicament hypouricémiant | Faux. C'est un anti-inflammatoire de la crise ; les hypouricémiants sont l'allopurinol et le fébuxostat.
++ Est biotransformée par le CYP3A4 | Vrai.
++ Peut induire une atteinte hématologique à type d'agranulocytose, thrombopénie, anémie, ou pancytopénie | Vrai. En cas de surdosage.
+- Induit des nausées et vomissements à doses thérapeutiques | Faux selon le corrigé : les troubles digestifs (surtout la diarrhée) sont le premier signe de surdosage.
+Q Les bisphosphonates :
++ Peuvent être utilisés en perfusion intraveineuse annuelle | Vrai. Acide zolédronique.
+- Ont une excellente biodisponibilité per os | Faux. Elle est très faible (moins de 1 %) : prise à jeun avec de l'eau.
++ Peuvent induire rarement une fracture atypique de la diaphyse fémorale | Vrai.
+- Sont néphrotoxiques | Faux selon le corrigé. Point discuté : la forme IV peut altérer la fonction rénale, d'où la contre-indication en insuffisance rénale sévère.
+- Présentent une demi-vie d'élimination très courte, de l'ordre d'une heure | Faux. Ils se fixent sur l'os et y persistent des années.
+Q Les glucocorticoïdes peuvent induire :
++ Une HTA | Vrai. Par rétention hydrosodée.
+- Une hypoglycémie | Faux. Ils induisent une hyperglycémie.
++ Une atrophie cutanée | Vrai.
++ Une rétention hydrosodée | Vrai.
+- Une hyperkaliémie | Faux. Ils induisent une hypokaliémie.
+Q The NSAIDs (AINS):
++ Are a chemically heterogeneous class of drugs | Vrai. Classe pharmacologique (inhibition des COX) mais chimiquement hétérogène.
+- Can be used safely during pregnancy | Faux. Contre-indiqués à partir du 6e mois (au-delà de 24 SA), à éviter avant.
+- Are clinically used only as antipyretic drugs | Faux. Ils sont aussi antalgiques et anti-inflammatoires.
++ Are often responsible for gastritis | Vrai. Toxicité digestive fréquente.
+- Increase the renal glomerular filtration rate | Faux. Ils le diminuent (inhibition des prostaglandines rénales).
+Q Parmi ces tests, lesquels peuvent vous faire suspecter une lésion méniscale ?
++ Le Grinding test | Vrai.
++ Le test de McMurray | Vrai.
+- Le test de McMurray permet de rechercher un ressaut rotatoire | Faux. Le ressaut rotatoire (pivot shift) recherche une rupture du LCA.
++ Le test de McMurray et le Grinding test permettent tous les 2 de rechercher une lésion méniscale | Vrai.
++ Une douleur à la palpation de l'interligne articulaire fémoro-tibial peut faire évoquer une lésion méniscale | Vrai.
+Q À propos des ruptures du ligament croisé antérieur :
++ Le ligament croisé antérieur est un frein à la translation antérieure du tibia | Vrai.
++ Un arrêt mou au test de Lachman fera suspecter une rupture du ligament croisé antérieur | Vrai.
++ Un tiroir antérieur à 90° peut être observé dans les ruptures du ligament croisé antérieur | Vrai.
+- Un arrêt dur au test de Lachman fera suspecter une rupture du ligament croisé antérieur | Faux. Un arrêt dur est normal.
+- On peut observer un avalement de la TTA dans les ruptures du LCA | Faux. L'avalement de la TTA est un signe de rupture du LCP.
+Q À propos des ruptures du LCP :
+- Les ruptures du ligament croisé postérieur sont plus fréquentes que les ruptures du LCA | Faux. Elles sont nettement plus rares.
++ Les ruptures du LCP peuvent être observées dans les traumatismes par choc direct sur la face antérieure du tibia | Vrai. Exemple : choc du tableau de bord.
++ On peut observer un faux tiroir antérieur dans les ruptures du LCP | Vrai. Le tibia, reculé spontanément, revient en position neutre et mime un tiroir antérieur.
++ On peut observer un avalement de la TTA | Vrai.
+- Le ligament croisé postérieur est un frein à la translation antérieure du tibia | Faux. Il freine la translation postérieure.
+Q Chez un patient présentant une gonarthrose, on peut observer :
++ La survenue d'épisodes d'épanchement intra-articulaire | Vrai. Poussées congestives.
++ Une raideur d'apparition progressive | Vrai.
++ Une limitation du périmètre de marche | Vrai.
++ Des symptômes fluctuants évoluant par poussées | Vrai.
+- Des symptômes exclusivement d'horaire mécanique | Faux. Les poussées congestives donnent des douleurs d'horaire inflammatoire.
+Q Dans le cadre du bilan radiologique d'une gonarthrose :
+- Le bilan radiologique se limite à des clichés du genou de face, de profil et de défilés fémoro-patellaires | Faux. Il comprend aussi des clichés en charge (incidence en schuss).
++ On peut observer la présence d'ostéophytes et de géodes | Vrai.
+- On peut noter la présence d'un liseré d'ostéo-déminéralisation de l'os sous-chondral | Faux. On observe une ostéocondensation sous-chondrale.
++ Le pincement de l'interligne articulaire est l'un des 4 principaux signes radiologiques visibles lors d'une gonarthrose | Vrai. Avec ostéophytes, ostéocondensation et géodes.
++ Un arthroscanner ou une IRM peut être réalisé en cas de doute diagnostique | Vrai.
+Q Concernant l'anatomie des ménisques :
++ Le ménisque interne et le ménisque externe sont reliés en avant par un ligament inter-méniscal | Vrai. Ligament transverse du genou.
+- La vascularisation est dite centrifuge | Faux. Elle est centripète, de la périphérie vers le centre.
++ La vascularisation du ménisque est uniquement périphérique | Vrai. Le bord libre (zone blanche) est avasculaire.
++ Le ménisque externe est plus mobile que le ménisque interne | Vrai.
++ Le ménisque discoïde est une anomalie congénitale des ménisques | Vrai. Il touche surtout le ménisque externe.
+Q Le syndrome méniscal interne :
++ Peut être confondu avec une tendinopathie de la patte d'oie | Vrai. Les deux donnent une douleur de la face médiale du genou.
++ Se caractérise par une douleur à la palpation de l'interligne fémoro-tibial interne | Vrai.
+- Se caractérise par une laxité en valgus forcé | Faux. La laxité en valgus évoque une lésion du ligament collatéral médial.
++ Se caractérise par une douleur déclenchée au test de McMurray | Vrai.
+- Se caractérise par un tiroir antérieur | Faux. Le tiroir antérieur évoque une rupture du LCA.
+Q Une rupture du ligament croisé postérieur se caractérise par :
++ La présence d'un avalement de la TTA | Vrai.
+- Un tiroir antérieur | Faux. C'est un signe de rupture du LCA.
++ Un tiroir postérieur | Vrai.
+- Un test de Lachman positif | Faux. Le Lachman explore le LCA.
+- Un signe du rabot positif | Faux. Le signe du rabot explore l'articulation fémoro-patellaire.
+# DP Traumatisme du genou après une chute
+@ Une jeune femme de 22 ans se présente aux urgences en sautillant à cloche-pied sur le pied droit. Elle est soutenue sous les aisselles par 2 amis. Elle est étudiante en M2 de commerce.
+Q* Quel syndrome vous évoque sa présentation à l'accueil ?
+- Un syndrome grippal | Faux. Point discuté : le débrief étudiant indique A, sans doute une erreur de retranscription ; seule la D décrit la présentation.
+- Une fracture de la colonne vertébrale | Faux. Elle se tient debout et sautille.
+- Une intoxication alimentaire | Faux.
++ Une impotence fonctionnelle du membre inférieur gauche | Vrai. Elle ne pose pas le pied gauche et marche à cloche-pied sur le droit.
+- Une luxation d'épaule | Faux.
+Q Vous apprenez qu'elle a glissé depuis le haut d'une armoire lors d'une soirée festive. Comment orientez-vous le diagnostic ?
+- Vous demandez immédiatement un scanner du corps entier | Faux. L'examen clinique oriente d'abord les examens.
++ Vous lui demandez où se trouve sa douleur | Vrai.
++ Vous lui demandez si vous pouvez inspecter et examiner ses 2 membres inférieurs | Vrai. Examen comparatif.
++ Vous lui demandez si elle a ressenti un craquement | Vrai. Évoque une fracture ou une rupture ligamentaire.
+- Vous attendez que ses parents soient présents pour l'examiner | Faux. Elle est majeure.
+Q L'inspection montre une impossibilité d'étendre le genou gauche. Quels sont les organes locomoteurs qui ont pu être touchés ?
+- L'os coxal pourrait être fracturé | Faux. Une atteinte du bassin n'explique pas un défaut d'extension du genou.
++ Le fémur distal pourrait être fracturé | Vrai.
++ Les ligaments du genou pourraient être rompus | Vrai.
++ Le tibia proximal pourrait être fracturé | Vrai.
++ La rotule pourrait être fracturée | Vrai. L'appareil extenseur passe par la rotule.
+Q Vous n'arrivez pas à faire étendre le genou. Il vous semble qu'il y a du liquide à l'intérieur de l'articulation (choc rotulien). Quelle(s) est (sont) l'hypothèse(s) la (les) plus probable(s) concernant la nature de ce liquide ?
+- Un épanchement de synovie sur une crise arthrosique aiguë | Faux. Peu probable à 22 ans après un traumatisme.
+- Du pus associé à une arthrite septique | Faux. Pas de contexte infectieux.
+- Une réaction immuno-allergique inaugurale d'une arthrite inflammatoire diffuse | Faux.
++ Un épanchement sanguin post-traumatique | Vrai. Hémarthrose (fracture ou rupture ligamentaire).
+- Un phénomène normal à cet âge | Faux. Un choc rotulien n'est jamais normal.
+Q Vous arrivez à mobiliser passivement le genou. Quelle(s) est (sont) la (les) réponse(s) exacte(s) ?
++ L'extension du genou est normale si vous obtenez 0° en extension | Vrai.
+- La flexion du genou est anormalement limitée si vous obtenez 140° en flexion | Faux. 140° est une flexion normale.
+- L'abduction du genou est normale si vous obtenez 20° en valgus | Faux. Le genou n'a pas de mouvement de valgus normal en extension : un tel bâillement signe une laxité.
+- L'adduction du genou est normale si vous obtenez 20° en varus | Faux. Même raisonnement : c'est une laxité.
+- La translation du genou est normale si vous obtenez un tiroir antérieur genou fléchi à 30° (Lachman) | Faux. Un tiroir antérieur au Lachman évoque une rupture du LCA.
+Q* À ce stade, vous souhaitez proposer un bilan complémentaire. Quel est l'examen complémentaire à faire en urgence, c'est-à-dire immédiatement ?
+- Ponction échoguidée du genou | Faux. Pas en première intention dans ce contexte traumatique.
+- Une scintigraphie osseuse aux polynucléaires marqués | Faux. Examen de l'infection, pas du traumatisme.
+- Un écho-doppler des 2 membres inférieurs | Faux.
+- Une densitométrie osseuse | Faux. Ce n'est pas un examen d'urgence.
++ Une radio du genou | Vrai. Radiographies de face et de profil en première intention.
+Q Si vous suspectez une fracture pathologique, quelles sont les propositions ci-dessous qui peuvent vous faire déclencher un bilan étiologique ?
+- Fracture survenue lors d'un traumatisme à haute énergie | Faux. Une fracture à haute énergie s'explique par le traumatisme.
+- Fracture chez un adulte jeune | Faux. Ce n'est pas un argument en soi.
++ Fracture survenue lors d'un traumatisme à faible énergie chez un adulte jeune | Vrai. Disproportion entre le traumatisme et la lésion.
++ Fracture sans chute | Vrai.
+- Fracture survenue lors d'un traumatisme à haute énergie chez un adulte âgé de plus de 75 ans | Faux. Le traumatisme suffit à l'expliquer.
+Q La radiographie du genou est réalisée (image non disponible : radiographies de face et de profil, possible trait de fracture de l'épiphyse tibiale proximale sur le profil). Quelle est votre interprétation ?
+- La radio n'est pas interprétable | Faux.
+- Vous concluez à une lésion du LCA | Faux. Un ligament ne se voit pas en radiographie standard.
+- Vous visualisez une tumeur ostéolytique de la rotule | Faux.
++ Vous avez un doute sur un trait de fracture de l'épiphyse tibiale proximale, oblique, non déplacée | Vrai.
++ Vous ne concluez pas fermement et vous souhaitez un examen complémentaire | Vrai. Le scanner précisera la fracture.
+Q* Quel est l'examen paraclinique qui décrit le mieux les fractures osseuses ?
+- La densitométrie osseuse | Faux.
+- L'échographie | Faux.
+- L'IRM | Faux. Elle est plus sensible pour l'œdème osseux mais décrit moins bien le trait.
++ Le TDM | Vrai. Le scanner analyse le mieux l'os (traits, déplacements, enfoncements).
+- La scintigraphie osseuse précoce | Faux.
+Q* Quel est l'examen paraclinique qui décrit le mieux les lésions ligamentaires ?
+- TDM | Faux.
+- Échographie | Faux. Utile pour certains ligaments superficiels, pas pour les croisés.
++ IRM | Vrai. L'IRM analyse le mieux les parties molles.
+- Densitométrie osseuse | Faux.
+- La scintigraphie osseuse précoce | Faux.
+Q Quelles propositions exactes correspondent à cette image ?
+% loco-2022-dp11.jpg
+- Il s'agit d'une densitométrie osseuse | Faux.
++ Il s'agit d'une coupe TDM | Vrai. Scanner en fenêtre osseuse.
+- Il s'agit d'une IRM en T1 | Faux.
+- On voit une coupe sagittale | Faux.
++ On voit une coupe frontale ou coronale | Vrai.
+Q Quelles propositions exactes correspondent à cette image ?
+% loco-2022-dp12.jpg
+- Il s'agit d'une densitométrie osseuse | Faux.
++ Il s'agit d'une coupe TDM | Vrai.
+- Il s'agit d'une IRM en T2 | Faux.
++ On voit une coupe sagittale | Vrai selon le corrigé.
+- On voit une coupe frontale ou coronale | Faux selon le corrigé.
+Q À propos de cette image :
+% loco-2022-dp13.jpg
++ Le genou est vu de par son arrière | Vrai selon le corrigé (reconstruction 3D vue de dos).
++ Il y a une fracture peu déplacée de l'extrémité proximale du tibia | Vrai.
+- Le genou est luxé | Faux. Les surfaces articulaires restent en contact.
++ Le genou est en extension | Vrai.
++ La tête de la fibula présente aussi une fracture non déplacée de la pointe | Vrai.
+Q La patiente est très inquiète après son passage au scanner. Quels éléments de prise en charge pouvez-vous donner ?
++ Une immobilisation à but antalgique est nécessaire | Vrai.
+- Elle peut rentrer chez elle et consulter son médecin traitant | Faux. Une fracture articulaire relève d'un avis chirurgical.
+- D'autres examens d'imagerie sont nécessaires | Faux selon le corrigé : le scanner suffit à décrire la fracture.
++ Elle va devoir rencontrer un chirurgien pour discuter du traitement | Vrai.
+- Elle ne pourra plus jamais marcher normalement | Faux. Le pronostic est bon avec une prise en charge adaptée.
+Q Quelles peuvent être les différentes évolutions d'une fracture du tibia non traitée ?
++ Consolidation avec une angulation en varus | Vrai. Consolidation en mauvaise position.
++ Cal vicieux | Vrai.
++ Non consolidation avec pseudarthrose | Vrai.
++ Embolie pulmonaire | Vrai. Complication thrombo-embolique de l'immobilisation.
++ Douleur chronique | Vrai.

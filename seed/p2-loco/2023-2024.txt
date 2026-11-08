@@ -1,0 +1,246 @@
+# Format : voir seed/p2-endocrino/2025-2026.txt. Source : Drive P2 corpo, QCM/UE 3, « Retranscription Debriefing 2023-2024 UE 3 » (SQI de 40 questions).
+# SQI
+Q Please select correct answer(s) about Schober's test:
++ Schober's test detects limitations in forward flexion of the lumbar spine | Vrai. Il mesure la flexion antérieure du rachis lombaire.
+- Schober's test detects limitations in backward flexion of the lumbar spine | Faux. Il explore la flexion, pas l'extension.
++ Schober's test measure should increase from 10 cm to at least 15 cm | Vrai. Repères à 10 cm, distance d'au moins 15 cm en flexion (indice de Schober ≥ 5 cm).
++ Schober's test is measured as patient is instructed to flex forward as if attempting to touch his toes | Vrai.
+- Schober's test detects limitation of motion of the cervical spine | Faux. Il concerne le rachis lombaire.
+Q Parmi cette liste, lesquels ne sont pas des signes cardinaux de l'inflammation ?
+- La douleur | Faux. La douleur (dolor) est un signe cardinal.
++ L'impotence fonctionnelle | Vrai selon le corrigé : seuls les 4 signes de Celse (rougeur, chaleur, tuméfaction, douleur) sont retenus. Point discuté : la même question en 2024-2025 considère l'impotence comme un signe cardinal.
+- La rougeur | Faux. C'est un signe cardinal (rubor).
+- La tuméfaction | Faux. C'est un signe cardinal (tumor).
++ L'ankylose | Vrai. L'ankylose est une séquelle, pas un signe d'inflammation.
+Q Madame A, 85 ans, est hospitalisée pour une fracture vertébrale de L1 suite à une chute de sa hauteur. Elle présente comme antécédents une fracture du fémur il y a 2 ans et une hyperthyroïdie. À l'examen clinique, l'IMC est de 30 kg/m². Vous suspectez une fracture de nature ostéoporotique. Dans cette observation, quels facteurs de risque d'ostéoporose retenez-vous ?
++ Femme de 85 ans | Vrai. Âge et sexe féminin.
++ ATCD personnels de fracture | Vrai. Fracture de fragilité antérieure.
+- IMC à 30 kg/m² | Faux. C'est un IMC bas (< 19) qui est un facteur de risque ; le surpoids est plutôt protecteur.
++ ATCD d'hyperthyroïdie | Vrai. Accélère le remodelage osseux.
+- La patiente ne présente pas de facteurs de risque d'ostéoporose | Faux.
+Q Quelles sont les causes d'arthrite les plus fréquentes ?
++ Les causes microcristallines | Vrai. Goutte, chondrocalcinose.
++ Les causes infectieuses | Vrai. Arthrite septique.
++ Les rhumatismes inflammatoires | Vrai. Polyarthrite rhumatoïde, spondyloarthrites.
+- Le vieillissement | Faux. Il est associé à l'arthrose, pas à l'arthrite.
+- L'ostéoporose | Faux. Elle ne donne pas d'arthrite.
+Q Quels sont les signes radiologiques d'une arthrite chronique ?
++ Le pincement de l'interligne articulaire | Vrai. Destruction du cartilage.
++ L'apparition d'érosions | Vrai.
+- L'ostéocondensation sous-chondrale | Faux. C'est un signe d'arthrose.
++ L'apparition de géodes | Vrai.
++ La déminéralisation | Vrai. Déminéralisation en bande épiphysaire.
+Q Concernant les médicaments de l'ostéoporose :
+- Les glucocorticoïdes augmentent la masse osseuse | Faux. Ils la diminuent (ostéoporose cortisonique).
++ Les bisphosphonates sont disponibles sous forme orale et injectable | Vrai.
+- Les bisphosphonates présentent une biodisponibilité par voie orale de l'ordre de 70 % | Faux. Elle est inférieure à 1 %.
++ Le dénosumab (inhibiteur de RANK-L) peut induire des ostéonécroses mandibulaires | Vrai. Effet rare.
++ Le tériparatide représente la séquence active de la parathormone humaine | Vrai. PTH 1-34.
+Q Concernant les médicaments de la goutte :
++ La colchicine est biotransformée par le CYP3A4 | Vrai.
++ L'allopurinol est en partie éliminé par voie rénale | Vrai. Son métabolite actif (oxypurinol) est éliminé par le rein.
+- Les signes d'alerte d'un surdosage en allopurinol sont les diarrhées | Faux. La diarrhée est le signe d'alerte du surdosage en colchicine.
++ La colchicine peut être responsable d'une atteinte des lignées sanguines (telles que agranulocytose, thrombopénie) | Vrai.
++ L'allopurinol peut entraîner des crises de goutte en début de traitement | Vrai. D'où la colchicine préventive associée les premiers mois.
+Q* Concernant les médicaments anti-inflammatoires :
+- L'aspirine induit une inhibition réversible des cyclo-oxygénases | Faux. L'inhibition par l'aspirine est irréversible (acétylation).
+- Les anti-inflammatoires non stéroïdiens correspondent à une classe homogène de médicaments | Faux. Ils sont chimiquement hétérogènes.
++ Les anti-inflammatoires non stéroïdiens sélectifs de COX-2 induisent des hémorragies digestives | Vrai. Moins que les AINS non sélectifs, mais le risque existe.
+- Les anti-inflammatoires non stéroïdiens augmentent le débit de filtration glomérulaire | Faux. Ils le diminuent.
+- Les glucocorticoïdes sont hyperkaliémiants | Faux. Ils sont hypokaliémiants.
+Q Le paracétamol :
++ Est également appelé acétaminophène | Vrai.
+- Est éliminé par excrétion rénale | Faux selon le corrigé : il est surtout biotransformé par le foie (glucuro- et sulfoconjugaison) ; seuls ses métabolites sont éliminés par le rein.
+- Est hépatotoxique à dose thérapeutique | Faux. L'hépatotoxicité survient en cas de surdosage.
+- Est un anti-inflammatoire | Faux. Il n'a pas d'effet anti-inflammatoire.
++ Est un antipyrétique | Vrai. Antalgique et antipyrétique.
+Q Une patiente de 81 ans se présente aux urgences avec cette lésion de la jambe droite. Vous décrivez la radiographie.
+% loco-2023-q10.jpg
+- La fracture est située au tiers proximal des 2 os de la jambe | Faux. Elle siège au tiers distal.
++ Le trait de fracture du tibia est oblique court | Vrai.
++ Le déplacement dans le plan frontal est en varus | Vrai.
+- Le déplacement dans le plan sagittal est en flessum | Faux selon le corrigé.
+- Sur cette radiographie, on peut dire que la fracture est ouverte | Faux. L'ouverture cutanée est un diagnostic clinique.
+Q Quelles propositions correspondent à la description des articulations aux positions de repos ?
+- Les ligaments de la stabilité passive sont en tension | Faux. En position de repos, les ligaments sont détendus.
++ Les surfaces articulaires en contact et leur cartilage subissent peu de pression | Vrai.
+- Pour le genou, c'est la position en extension | Faux. C'est une légère flexion.
++ Pour la hanche, c'est la position en flexion | Vrai.
++ Pour l'ensemble du membre inférieur et la colonne lombaire, c'est la position que l'on adopte lorsque l'on est assis | Vrai.
+Q The following questions are related to the histology of enthesis:
++ Entheses are insertion sites | Vrai. Insertion d'un tendon ou d'un ligament sur l'os.
+- Fibrocartilaginous entheses are composed exclusively of dense connective tissue | Faux. Elles contiennent du fibrocartilage (non calcifié et calcifié).
++ Entheses are sites of mechanical stress concentration | Vrai.
+- Entheses diseases are very rare | Faux. Les enthésopathies sont fréquentes.
+- None of the answers is true | Faux.
+Q The following questions are related to the histology of osteogenesis:
+- Intramembranous ossification occurs in a preexisting cartilage model | Faux. C'est l'ossification enchondrale qui part d'une maquette cartilagineuse.
++ Intramembranous ossification allows the formation of flat bones of the cranium | Vrai.
++ Intramembranous ossification produces primary bone | Vrai. Os réticulaire, remodelé ensuite.
++ Secondary ossification starts from a preexisting bone template | Vrai. L'os secondaire remplace l'os primaire.
+- None of the answers is true | Faux.
+Q* The following questions are related to the histology of endochondral ossification (growth plate):
+% loco-cartilage-croissance.jpg
++ The part shown in 1 is the reserve zone | Vrai. Zones : 1 réserve, 2 prolifération, 3 hypertrophie, 4 calcification, 5 ossification.
+- The part shown in 2 is the ossification zone | Faux. 2 est la zone de prolifération.
+- The part shown in 4 is the proliferative zone | Faux. 4 est la zone de calcification provisoire.
+- The part shown in 5 is the zone of maturation and hypertrophy | Faux. 5 est la zone d'ossification.
+- None of the answers is true | Faux.
+Q À propos de la micrographie ci-dessous (enthèse fibrocartilagineuse) :
+% loco-2023-q15.jpg
++ The part shown in 1 is made of trabecular bone | Vrai.
+- The part shown in 2 is made of uncalcified fibrocartilage | Faux. 2 est du fibrocartilage calcifié (sous le front de calcification).
++ The part shown in 3 is the calcification front | Vrai. « Tidemark ».
+- The part shown in 4 is made of primary bone | Faux. 4 est le tendon.
+- None of the answers is true | Faux.
+Q À propos de l'ostéogenèse (histologie) :
+- L'ossification consiste en la formation d'os lamellaire | Faux. Elle forme d'abord de l'os primaire (réticulaire).
++ L'ossification primaire s'effectue à partir d'un support non osseux | Vrai.
+- L'ossification secondaire consiste en la formation d'os réticulaire | Faux. Elle forme de l'os lamellaire.
++ L'ossification enchondrale est un type d'ossification primaire | Vrai.
+- Toutes les autres propositions sont fausses | Faux.
+Q À propos de la micrographie ci-dessous :
+% loco-2023-q17.jpg
+- La structure fléchée en 1 sert de support à l'ossification enchondrale | Faux selon le corrigé.
++ Les structures fléchées en 3 sont des centres d'ossification primaire | Vrai.
++ Les structures fléchées en 3 formeront de l'os secondaire | Vrai. L'os primaire est ensuite remodelé en os secondaire.
+- Les cellules fléchées en 4 sont des chondroblastes | Faux selon le corrigé.
+- Toutes les autres propositions sont fausses | Faux.
+Q Au cours de la réparation de l'os après fracture (histologie) :
++ Le cal cartilagineux est formé par des chondroblastes issus de cellules mésenchymateuses | Vrai.
++ Le cal osseux est formé de tissu osseux primaire | Vrai. Os réticulaire, remodelé ensuite.
++ Le tissu de granulation est remplacé par du cartilage hyalin | Vrai. C'est le cal cartilagineux.
++ Le remodelage osseux s'effectue en suivant la séquence activation, résorption, inversion, formation (puis quiescence) | Vrai.
+- Toutes les autres propositions sont fausses | Faux.
+Q À propos de l'histologie de l'ossification périostique :
++ C'est un cas particulier d'ossification de membrane | Vrai.
++ Elle permet la croissance en épaisseur des os | Vrai.
++ Elle se fait par apposition successive | Vrai.
++ Elle est suivie par la formation d'os lamellaire compact | Vrai.
+- Toutes les autres propositions sont fausses | Faux.
+Q En radiologie standard, le cartilage normal est :
+- Visible | Faux.
++ Invisible | Vrai. On ne voit que l'interligne articulaire.
++ Radio-transparent | Vrai.
+- De même densité que l'os compact | Faux.
+- De même densité que l'os spongieux | Faux.
+Q Concernant les modalités d'imagerie TDM et IRM :
++ Il s'agit de modalités complémentaires | Vrai.
+- Le scanner analyse mieux les tissus mous | Faux. C'est l'IRM ; le scanner analyse mieux l'os.
+- Dans un contexte de traumatisme du rachis, l'IRM est à faire en première intention | Faux. Le scanner est l'examen de première intention.
+- Au scanner, plus la densité d'un tissu est élevée, plus ce tissu apparaît noir | Faux. Plus il est dense, plus il est blanc.
++ L'IRM est plus sensible pour rechercher l'œdème osseux | Vrai.
+Q Which of the following statements is/are true?
++ Normal walking requires an erect posture combined with the ability to ensure propulsion and navigation in the environment | Vrai.
+- The swing of the upper limbs is not involved in gait propulsion | Faux. Le balancement des bras participe à la marche.
++ The erector spinae muscles are part of the antigravity muscles | Vrai.
++ Vertical orientation disorders are usually caused by brain lesions | Vrai.
++ Navigating in the environment requires good neurocognitive skills (e.g. executive functions) | Vrai.
+Q Which of the following statements is/are true?
+- The skeletal deformity is not responsible for lameness | Faux. Une déformation (inégalité de longueur, désaxation) peut entraîner une boiterie.
+- Normal walking requires 30° of knee flexion | Faux. La marche nécessite environ 60° de flexion du genou (phase oscillante).
++ Muscle testing in the lower limbs at 4/5 may be sufficient for a limp-free walking | Vrai.
++ Cardiac or respiratory disease may be responsible for a gait disorder | Vrai. Limitation du périmètre de marche.
+- Normal walking may be painful | Faux. Une marche douloureuse n'est pas normale.
+Q Parmi les propositions suivantes, laquelle (lesquelles) est (sont) vraie(s) ?
+- La phase d'appui représente 20 % du cycle de marche | Faux. Elle en représente environ 60 %.
++ Le muscle tibial antérieur s'active lors de la phase oscillante | Vrai. Il relève le pied pour éviter qu'il accroche le sol.
+- Lors de la course, la phase de double appui représente 20 % du cycle | Faux. Il n'y a pas de double appui à la course (phase d'envol).
++ L'évaluation clinique de la marche comprend une analyse chronométrique | Vrai. Vitesse, cadence.
++ Une vitesse de marche normale est d'environ 1 m/s | Vrai.
+Q Parmi les propositions suivantes, laquelle (lesquelles) est (sont) vraie(s) ?
++ Parmi les troubles d'initiation de la marche, on trouve les troubles de la marche d'origine parkinsonienne | Vrai. Freezing, difficulté à démarrer.
+- La boiterie de Trendelenburg est un trouble de la marche qui s'exprime dans le plan sagittal | Faux. Elle s'exprime dans le plan frontal (bascule du bassin).
++ L'hémiplégie spastique peut être responsable d'un fauchage | Vrai.
+- La marche cérébelleuse a le plus souvent une trajectoire unidirectionnelle | Faux. La trajectoire est irrégulière, en zigzag.
++ L'analyse du tronc fait partie de l'évaluation de la marche | Vrai.
+Q Parmi ces tests, lesquels peuvent faire évoquer une lésion méniscale ?
++ Le Grinding test permet de rechercher une lésion méniscale | Vrai.
++ Le test de McMurray permet de rechercher une lésion méniscale | Vrai.
+- Le test de McMurray permet de rechercher un ressaut rotatoire | Faux. Le ressaut rotatoire (pivot shift) recherche une rupture du LCA.
++ Le test de McMurray et le Grinding test permettent tous les 2 de rechercher une lésion méniscale | Vrai.
++ Une douleur à la palpation de l'interligne fémoro-tibial peut faire évoquer une lésion méniscale | Vrai.
+Q À propos des ruptures du ligament croisé antérieur :
++ Le ligament croisé antérieur est un frein à la translation antérieure du tibia | Vrai.
++ Un arrêt mou au test de Lachman fera suspecter une rupture du ligament croisé antérieur | Vrai.
++ Un tiroir antérieur à 90° peut être observé dans les ruptures du ligament croisé antérieur | Vrai.
+- Un arrêt dur au test de Lachman fera craindre une rupture du ligament croisé antérieur | Faux. Un arrêt dur est normal.
+- On peut observer un avalement de la tubérosité tibiale antérieure dans les ruptures du ligament croisé antérieur | Faux. C'est un signe de rupture du LCP.
+Q À propos des ruptures du ligament croisé postérieur :
+- Les ruptures du ligament croisé postérieur sont plus fréquentes que les ruptures du LCA | Faux. Elles sont plus rares.
++ Les ruptures du LCP peuvent être observées dans les traumatismes par chocs directs sur la face antérieure du tibia | Vrai. Choc du tableau de bord.
++ On peut observer un faux tiroir antérieur dans les ruptures du LCP | Vrai. Le tibia reculé revient en position neutre.
++ On peut observer un avalement de la tubérosité tibiale antérieure | Vrai.
+- Le ligament croisé postérieur est un frein à la translation antérieure du tibia | Faux. Il freine la translation postérieure.
+Q Dans le cas d'un patient présentant une gonarthrose, on peut observer :
++ La survenue d'épisodes d'épanchement intra-articulaire | Vrai. Poussées congestives.
++ La survenue d'une raideur d'apparition progressive | Vrai.
++ La limitation du périmètre de marche | Vrai.
++ Des symptômes fluctuants évoluant par poussées | Vrai.
++ Des symptômes exclusivement d'horaire mécanique | Vrai selon le corrigé. Point discuté : la même question en 2022-2023 la compte fausse, à cause des poussées congestives d'horaire inflammatoire.
+Q Dans le cadre du bilan radiologique d'une gonarthrose :
+- Le bilan radiologique se limite à des clichés du genou de face, de profil et de défilés fémoro-patellaires | Faux. Il faut aussi des clichés en charge (schuss).
++ On peut observer la présence d'ostéophytes et de géodes | Vrai.
+- On peut noter la présence d'un liseré d'ostéo-déminéralisation de l'os sous-chondral | Faux. On observe une ostéocondensation.
++ Le pincement de l'interligne articulaire est l'un des 4 principaux signes radiologiques visibles lors d'une gonarthrose | Vrai.
++ Un arthroscanner ou une IRM peut être réalisé en cas de doute diagnostique | Vrai.
+Q Lors de l'interrogatoire d'un patient traumatisé du genou, il convient :
++ De préciser la date de survenue du traumatisme | Vrai.
++ De rechercher le mécanisme du traumatisme | Vrai.
++ De définir la localisation des douleurs | Vrai.
++ De rechercher des symptômes associés | Vrai.
++ De préciser la présence d'une impotence fonctionnelle dans les suites du traumatisme | Vrai.
+Q Dans les suites d'un traumatisme du genou, il convient de rechercher les signes cliniques suivants :
++ Un épanchement intra-articulaire | Vrai.
++ Un craquement audible ou ressenti par le patient lors du traumatisme | Vrai.
++ Une sensation de blocage | Vrai. Évoque une lésion méniscale.
++ Une sensation de dérobement ou d'instabilité | Vrai. Évoque une rupture du LCA.
++ Des arguments pour une luxation de la patella | Vrai.
+Q La survenue brutale d'un épanchement intra-articulaire dans les suites d'un traumatisme du genou peut vous faire suspecter :
++ Une rupture du ligament croisé antérieur | Vrai. Hémarthrose.
++ Une rupture du ligament croisé postérieur | Vrai.
+- Une gonarthrose | Faux. Pathologie chronique, sans lien avec un traumatisme aigu.
++ Un épisode de luxation de la patella | Vrai.
+- Une luxation du genou | Faux selon le corrigé.
+Q En cas de lésion du ligament collatéral médial, on peut observer :
++ Une laxité lors des contraintes en valgus | Vrai. Le valgus met en tension le LCM.
+- Une laxité lors des contraintes en varus | Faux. Le varus explore le ligament collatéral latéral.
++ Un test de Lachman positif en cas de rupture du LCA associée | Vrai.
+- Un tiroir postérieur | Faux. C'est un signe de rupture du LCP.
+- Des douleurs à la palpation du ligament collatéral latéral | Faux. La douleur siège sur le ligament lésé, ici médial.
+Q En cas de lésion du ligament collatéral latéral, on peut observer :
+- Une laxité lors des contraintes en valgus | Faux. Le valgus explore le LCM.
++ Une laxité lors des contraintes en varus | Vrai.
++ Un test de Lachman positif en cas de rupture du LCA associée | Vrai.
+- Un tiroir postérieur | Faux.
++ Des douleurs à la palpation du ligament collatéral latéral | Vrai.
+Q À propos de la sensibilité et la spécificité des tests suivants :
++ Le tiroir antérieur est un test peu sensible | Vrai. Les ischio-jambiers contractés le gênent.
++ La recherche d'un ressaut rotatoire (pivot shift test) est un test très spécifique | Vrai.
+- Le test de Lachman est un test peu spécifique | Faux. Il est à la fois sensible et spécifique.
++ La recherche de douleurs au niveau de l'interligne articulaire est peu spécifique dans le diagnostic de lésion méniscale | Vrai.
++ Le test de McMurray présente une bonne spécificité | Vrai.
+Q Les amplitudes articulaires normales de la hanche :
+- L'extension normale de la hanche est aux alentours de 120° | Faux. Elle est d'environ 20°.
+- La flexion normale est aux alentours de 15° | Faux. Elle est d'environ 120°.
++ L'abduction éloigne le membre inférieur du corps | Vrai.
++ L'abduction normale est d'environ 45° | Vrai.
++ La rotation interne est d'environ 35° | Vrai.
+Q Dans le cadre de la dysplasie de la hanche :
+- La dysplasie de hanche correspond à un excès de couverture de la tête fémorale | Faux. C'est un défaut de couverture.
++ Une hanche coxa valga se définit par un angle entre l'axe du col du fémur et de la diaphyse fémorale supérieur à 135° | Vrai.
+- Une hanche coxa valga se définit par un angle entre l'axe du col du fémur et de la diaphyse fémorale inférieur à 135° | Faux. C'est la définition de la coxa vara.
++ Un angle VCE (de Wiberg) inférieur à 25° témoigne d'un défaut de couverture | Vrai.
++ On peut observer une hypertrophie du labrum dans la dysplasie de hanche | Vrai. Le labrum compense le défaut de couverture.
+Q Concernant l'épiphysiolyse de la hanche :
+- Il s'agit d'une pathologie pédiatrique survenant chez l'enfant de 4 à 6 ans | Faux. Elle touche l'adolescent (10 à 16 ans) ; à 4-6 ans, il faut penser à l'ostéochondrite.
++ L'épiphysiolyse touche préférentiellement l'adolescent en surpoids ou obèse | Vrai.
++ Il s'agit d'une urgence car elle nécessite une prise en charge rapide | Vrai.
++ La prise en charge est chirurgicale avec la fixation de la tête fémorale pour éviter la majoration de la déformation | Vrai. Vissage in situ.
+- La prise en charge nécessite l'immobilisation dans un plâtre pelvi-pédieux | Faux. Le traitement est chirurgical.
+Q Concernant l'ostéonécrose de la tête fémorale :
++ Il s'agit d'un problème de vascularisation de la tête fémorale | Vrai.
++ Elle peut être favorisée par une corticothérapie au long cours | Vrai.
++ Elle peut être favorisée par la drépanocytose | Vrai.
++ Il en résulte une perte de la sphéricité et une évolution vers une coxarthrose | Vrai.
+- Le diagnostic est posé à la phase précoce par une échographie | Faux. C'est l'IRM qui fait le diagnostic précoce.

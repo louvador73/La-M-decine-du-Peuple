@@ -385,7 +385,10 @@ describe("nouveautés", () => {
     expect(NEWS.map((n) => n.date)).toEqual([...NEWS.map((n) => n.date)].sort().reverse());
     const p2 = newsFor(new Set(["Endocrinologie"]));
     expect(p2.length).toBeGreaterThan(0);
-    expect(p2.every((n) => !n.ue)).toBe(true);
-    expect(newsFor(new Set(["Cardiologie", "Infectiologie", "LCA"])).length).toBe(NEWS.length);
+    // Un P2 voit les annonces générales et celles de ses UE, jamais celles des UE de D1.
+    expect(p2.every((n) => !n.ue || n.ue === "Endocrinologie")).toBe(true);
+    const d1 = newsFor(new Set(["Cardiologie", "Infectiologie", "LCA"]));
+    expect(d1.every((n) => !n.ue || ["Cardiologie", "Infectiologie", "LCA"].includes(n.ue))).toBe(true);
+    expect(d1.some((n) => n.ue === "Appareil locomoteur")).toBe(false);
   });
 });

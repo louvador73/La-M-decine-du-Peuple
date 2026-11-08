@@ -1,0 +1,183 @@
+# Format : voir seed/p2-endocrino/2025-2026.txt. Source : Drive P2 corpo, QCM/UE 3, « Retranscription Debriefing 2024-2025 UE 3 » (29 questions corrigées ; les questions 30 à 32, sans correction du prof, sont écartées).
+# SQI
+Q Vous devez décrire des fractures sur cette radiographie. Quelles sont les propositions exactes ?
+% loco-2024-q01.jpg
+- Fracture des 2 os de la jambe gauche | Faux. Les clichés sont marqués « D » : c'est la jambe droite.
++ Fracture du tiers distal des 2 os de la jambe | Vrai.
++ Trait de fracture tibiale oblique court | Vrai.
++ Déplacement postérieur | Vrai. Le fragment proximal sert de référence : le fragment distal (côté pied) part en arrière.
+- Déplacement antérieur | Faux.
++ Déplacement en varus | Vrai.
+Q* Quelle est la définition d'une luxation ? Donnez la proposition exacte.
+- C'est l'impossibilité de bouger une articulation | Faux. C'est la définition d'une ankylose ou d'un blocage.
+- C'est une douleur incoercible d'une articulation | Faux.
+- C'est une instabilité chronique d'une articulation | Faux.
++ C'est une perte de contact permanente de 2 surfaces articulaires | Vrai. Une perte de contact partielle est une subluxation.
+- C'est une déformation congénitale d'une articulation | Faux.
+Q* Quelle est la position de repos de l'articulation coxo-fémorale ? Donnez la réponse exacte.
+- Debout en extension à 0° et en rotation externe à 0° | Faux.
+- Couché en extension à 0° | Faux.
+- Debout en rotation externe à 40° et abduction à 30° | Faux.
+- Assis en flexion à 140° | Faux. 140° n'est pas une position de repos.
++ Couché en flexion à 70° | Vrai selon le corrigé. En position de repos, la hanche est fléchie et les ligaments détendus.
+Q* Que pouvez-vous dire sur cette photographie des 2 membres inférieurs de face ? Donnez la réponse exacte.
+% loco-2024-q04.jpg
+- Les axes des membres inférieurs présentent une déformation dans le plan sagittal | Faux. Une photographie de face montre le plan frontal.
++ Les axes des membres inférieurs présentent une déformation dans le plan frontal | Vrai. Genu valgum (genoux rapprochés, chevilles écartées).
+- Les axes des membres inférieurs sont déformés en genu varum bilatéral | Faux. Ce sont des genoux en valgus.
+- Les axes des membres inférieurs sont déformés en recurvatum bilatéral | Faux. Le recurvatum se voit de profil.
+- Les axes des membres inférieurs sont normo-axés | Faux.
+Q Comment définit-on la présentation des traumatisés du membre inférieur ?
+- Le coude fléchi dans une écharpe | Faux. C'est l'attitude du traumatisé du membre supérieur.
++ La douleur à l'appui sur une partie du membre | Vrai.
++ La position couchée obligatoire | Vrai.
+- La position couchée à plat ventre | Faux.
+- L'impossibilité de fléchir le tronc | Faux.
+Q Il s'agit d'un patient de 42 ans qui a été opéré d'une fracture des 2 os de la jambe gauche : un clou a été mis en place. Vous interprétez la radiographie de la jambe gauche de face et de profil à 10 mois de la fracture initiale. Quelles sont les propositions exactes ?
+% loco-2024-q06.jpg
++ Le clou métallique est placé dans le canal médullaire de la diaphyse tibiale | Vrai. Enclouage centromédullaire.
+- Le tibia présente un déplacement en translation latérale dans le plan frontal | Faux selon le corrigé.
++ La fibula présente un déplacement en translation médiale dans le plan frontal | Vrai.
++ Il y a une interruption des corticales diaphysaires du tibia | Vrai. Le trait est encore visible.
++ Le tibia présente une pseudarthrose | Vrai. Absence de consolidation à 10 mois (au-delà de 6 mois).
+Q Vous décrivez cette radiographie. Quelles sont les propositions exactes ?
+% loco-2024-q07.jpg
++ Il s'agit d'une radiographie du genou de face | Vrai.
++ Le genou est déformé en valgus | Vrai.
+- Il y a une ostéolyse de l'extrémité distale du fémur | Faux.
+- Il y a une luxation fémoro-tibiale | Faux. Les surfaces restent en contact.
++ Il y a un pincement de l'interligne articulaire latéral | Vrai. Gonarthrose fémoro-tibiale latérale, associée au valgus.
+Q À propos de l'équilibre sagittal, quelles sont les propositions exactes ?
+% loco-2024-q08.jpg
++ L'oreille interne est idéalement à l'aplomb des hanches dans le plan sagittal | Vrai.
++ L'aplomb de la vertèbre C7 passe par le plateau sacré dans le plan frontal | Vrai selon le corrigé.
++ Le rachis cervical est en lordose | Vrai.
+- Le rachis thoracique est en lordose | Faux. Il est en cyphose.
++ Le rachis lombaire est en lordose | Vrai.
+Q Please select correct sentence(s) regarding Schober's test:
++ Schober's test detects limitation in forward flexion of the lumbar spine | Vrai.
+- Schober's test detects limitation in backward flexion of the lumbar spine | Faux.
++ Schober's test measure should increase from 10 cm to at least 15 cm | Vrai.
++ Schober's test is measured as patient is instructed to flex forward as if attempting to touch his/her toes | Vrai.
+- Schober's test detects limitation of motion of the cervical spine | Faux. Il concerne le rachis lombaire.
+Q* Le(s)quel(s) de ce(s) signe(s) ne fait (font) pas partie des signes cardinaux de l'inflammation ?
+- La douleur | Faux. Signe cardinal.
+- L'impotence fonctionnelle | Faux selon le corrigé de cette année. Point discuté : en 2023-2024, la même proposition était comptée juste (seuls les 4 signes de Celse).
+- La rougeur | Faux. Signe cardinal.
+- La tuméfaction | Faux. Signe cardinal.
++ L'ankylose | Vrai. C'est une séquelle, pas un signe d'inflammation.
+Q Mme A., 85 ans, est hospitalisée pour une fracture vertébrale de L1 suite à une chute de sa hauteur. Elle présente comme antécédents une fracture du col du fémur il y a 2 ans et une hyperthyroïdie. À l'examen clinique, l'IMC est de 30 kg/m². Vous suspectez une fracture vertébrale ostéoporotique. Dans cette observation, quels facteurs de risque d'ostéoporose retenez-vous ?
++ Femme de 85 ans | Vrai.
++ ATCD personnel de fracture | Vrai.
+- IMC à 30 kg/m² | Faux. C'est un IMC bas qui est un facteur de risque.
++ ATCD d'hyperthyroïdie | Vrai.
+- La patiente ne présente pas de facteurs de risque d'ostéoporose | Faux.
+Q* L'arthrose est une atteinte primitive :
++ Du cartilage | Vrai.
+- De l'os | Faux. L'os sous-chondral est touché secondairement.
+- De la membrane synoviale | Faux. Cible des arthrites.
+- De la capsule articulaire | Faux.
+- De l'enthèse | Faux. Cible des spondyloarthrites.
+Q* Quelle est la structure histologique en cause dans la spondylarthrite ankylosante ?
+- La membrane synoviale | Faux.
++ L'enthèse | Vrai. Enthésopathie inflammatoire.
+- La capsule articulaire | Faux.
+- L'os sous-chondral | Faux.
+- Le cartilage | Faux.
+Q La masse osseuse :
++ Est estimée par la densité minérale osseuse | Vrai.
++ Augmente jusqu'à atteindre un pic vers 20 ans chez la femme | Vrai.
+- Augmente jusqu'à atteindre un pic vers 50 ans chez l'homme | Faux. Le pic est atteint vers 20-30 ans.
++ Diminue chez la femme au moment de la ménopause du fait de la chute de la production des œstrogènes | Vrai.
++ Est estimée par absorptiométrie biphotonique | Vrai. DXA.
+Q What are the classic causes of arthritis?
++ Crystals | Vrai.
++ Chronic inflammatory rheumatic diseases | Vrai.
+- Ageing | Faux. Le vieillissement est associé à l'arthrose.
++ Joint infection | Vrai.
+- None of the answers are correct | Faux.
+Q La colchicine :
++ Est éliminée par voie rénale | Vrai. En partie : prudence en insuffisance rénale.
+- Est un médicament hypouricémiant | Faux. C'est un anti-inflammatoire de la crise de goutte.
++ Peut entraîner des effets indésirables en cas de coprescription d'érythromycine | Vrai. Point discuté : le débrief étudiant la compte fausse, mais les macrolides (inhibiteurs du CYP3A4) sont contre-indiqués avec la colchicine car ils exposent au surdosage.
++ Peut induire une atteinte hématologique à type d'agranulocytose, thrombopénie, anémie, ou pancytopénie | Vrai.
+- Induit des nausées et des vomissements comme premier signe de toxicité | Faux. Le premier signe de toxicité est la diarrhée.
+Q Les bisphosphonates :
++ Peuvent être utilisés en perfusion IV annuelle | Vrai. Acide zolédronique.
+- Doivent être pris avec du lait, du café ou du thé le matin | Faux. Point discuté : le débrief étudiant la compte juste, mais les bisphosphonates oraux se prennent à jeun avec de l'eau plate uniquement (le calcium du lait empêche leur absorption).
++ Peuvent induire rarement une ostéonécrose mandibulaire | Vrai.
+- Sont cardiotoxiques | Faux.
+- Présentent une demi-vie d'élimination très courte, de l'ordre d'une heure | Faux. Ils persistent des années dans l'os.
+Q Non-steroidal anti-inflammatory drugs:
+- Are a chemically homogeneous class of drugs | Faux. Ils sont chimiquement hétérogènes.
+- Can be used safely during pregnancy | Faux. Contre-indiqués à partir du 6e mois.
+- Are clinically used only as antipyretic drugs | Faux. Aussi antalgiques et anti-inflammatoires.
++ Are often responsible for gastritis | Vrai.
++ Decrease the renal glomerular filtration rate | Vrai. Inhibition des prostaglandines rénales.
+Q Les glucocorticoïdes peuvent induire :
++ Une insomnie | Vrai. Effets neuropsychiques.
++ Une hyperglycémie | Vrai.
++ Une ostéoporose | Vrai.
++ Une rétention hydrosodée | Vrai.
++ Une hypokaliémie | Vrai.
+Q Concernant les modalités d'imagerie TDM et IRM :
++ Il s'agit de modalités complémentaires | Vrai.
+- Le scanner analyse mieux les tissus mous | Faux. C'est l'IRM.
+- Dans un contexte de traumatisme du rachis, l'IRM est à faire en première intention | Faux. Le scanner est l'examen de première intention.
+- En scanner, plus la densité d'un tissu est élevée, plus ce tissu apparaît noir | Faux. Plus il est dense, plus il est blanc.
++ L'IRM est plus sensible pour chercher l'œdème osseux | Vrai.
+Q En radiologie standard, le cartilage normal est :
+- Visible | Faux.
++ Invisible | Vrai.
++ Radio-transparent | Vrai.
+- De même densité que l'os compact | Faux.
+- De même densité que l'os spongieux | Faux.
+Q Concernant ces 2 images :
+% loco-2024-q22.jpg
++ L'image A est une IRM, de pondération T2 | Vrai. Le liquide cérébro-spinal est en hypersignal.
+- L'image B est un scanner en fenêtre tissulaire | Faux. C'est un scanner en fenêtre osseuse.
+- La flèche blanche continue représente un disque intervertébral, en hypersignal | Faux selon le corrigé.
++ La flèche blanche en pointillés est une calcification hyperdense | Vrai.
+- La moelle épinière est isodense sur l'image A | Faux. L'image A est une IRM : on parle de signal, pas de densité (terme de scanner).
+Q Cocher les réponses justes :
+- La corticale osseuse est hyperdense en IRM | Faux. En IRM, la corticale est en hyposignal ; « hyperdense » est un terme de scanner.
+- Une fracture apparaît hypointense au scanner | Faux. Au scanner, on parle de densité (le trait est hypodense) ; « hypointense » est un terme d'IRM.
++ Le liquide articulaire est hyper T2 | Vrai.
+- La radiographie standard ne permet pas de statuer sur l'agressivité d'une tumeur osseuse | Faux. Elle analyse l'ostéolyse, ses limites et la réaction périostée.
++ Devant une suspicion d'arthrose fémoro-tibiale, la radiographie standard est l'examen de première intention | Vrai.
+Q Le ligament croisé antérieur :
++ S'insère dans l'aire intercondylaire ventrale | Vrai. Aire intercondylaire antérieure du tibia.
++ S'insère à proximité de la corne ventrale du ménisque médial | Vrai.
++ S'insère sur la face médiale du condyle latéral du fémur | Vrai.
+- Est mis sous tension lors du mouvement de tiroir postérieur | Faux. Il est tendu par le tiroir antérieur.
+- Toutes les autres propositions sont fausses | Faux.
+Q Le disque intervertébral :
++ Est présent entre chaque vertèbre de la colonne vertébrale mobile | Vrai selon le corrigé. Il n'y en a pas entre l'atlas et l'axis.
++ Est limité ventralement par le ligament longitudinal ventral | Vrai.
++ Est d'épaisseur croissante de l'étage cervical à l'étage lombaire | Vrai.
+- Est limité dorsalement par le ligament supra-épineux | Faux. Il est limité dorsalement par le ligament longitudinal dorsal.
+- Toutes les propositions sont fausses | Faux.
+Q À propos de la marche, quelles sont les propositions vraies ?
++ Elle nécessite un tonus antigravitaire satisfaisant | Vrai.
+- Une orientation verticale pathologique n'a pas d'incidence sur la marche | Faux.
+- Les troubles cognitifs n'ont pas d'impact sur les capacités de navigation | Faux. La navigation fait appel aux fonctions exécutives.
++ L'extension de cheville participe à la propulsion | Vrai. Flexion plantaire (triceps sural).
++ La posturographie permet d'évaluer la stabilité posturale | Vrai.
+Q Parmi les propositions suivantes, laquelle (lesquelles) est (sont) vraie(s) ?
++ La marche normale nécessite une extension complète du genou | Vrai. En phase d'appui.
++ L'anisomélie peut être responsable d'une boiterie | Vrai. Inégalité de longueur des membres inférieurs.
++ Un testing moteur des membres inférieurs à 2/5 est insuffisant pour une marche normale | Vrai.
+- Les pathologies cardiaques peuvent être responsables d'une boiterie | Faux selon le corrigé : elles limitent le périmètre de marche sans créer de boiterie.
++ La phase d'appui représente 60 % du cycle de marche | Vrai.
+Q Which of the following statements regarding gait assessment is (are) correct?
++ Ordinal scales for gait assessment are available | Vrai.
+- Patient questioning is not considered informative in gait evaluation | Faux. Point discuté : le débrief étudiant la compte juste (sans doute une erreur de retranscription), mais l'interrogatoire (plainte, périmètre de marche, chutes) fait partie de l'évaluation de la marche.
+- The normal walking velocity threshold is typically greater than 2 m/s | Faux. La vitesse normale est d'environ 1 m/s.
+- Cadence is not a factor typically evaluated during gait analysis | Faux. La cadence fait partie de l'analyse.
++ Balance evaluation is an integral component of the gait examination process | Vrai.
+Q* Which of the following lameness involves a deviation in gait trajectory?
+- Unilateral spastic gait | Faux. Elle donne un fauchage, sans déviation de trajectoire.
+- Foot drop gait | Faux. Elle donne un steppage.
+- Trendelenburg gait | Faux. Bascule du bassin dans le plan frontal.
++ Cerebellar gait | Vrai. Trajectoire déviée, en zigzag.
+- Antalgic gait | Faux. Raccourcissement de la phase d'appui.
