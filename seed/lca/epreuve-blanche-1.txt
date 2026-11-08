@@ -58,7 +58,7 @@ Q Concernant le critère de jugement principal :
 - il s'agit d'un critère composite | Faux. Un critère composite associe plusieurs événements distincts ; ici c'est une échelle unique.
 Q À propos du calcul du nombre de sujets nécessaires :
 + les auteurs avaient prévu 88 sujets par groupe | Vrai. Soit 176 au total, en tenant compte de 15 % de perdus de vue attendus.
-+ le calcul reposait sur un test unilatéral | Vrai. Le risque alpha était fixé à 5 % en unilatéral, ce qui est contestable : cela revient à exclure d'emblée l'hypothèse que le régime puisse aggraver la dépression.
++ le calcul reposait sur un test unilatéral | Vrai. L'article indique « a one-tailed analysis with type I error or alpha set at the .05 level » : « one-tailed » veut dire unilatéral. Le risque alpha était fixé à 5 % en unilatéral, ce qui est contestable : cela revient à exclure d'emblée l'hypothèse que le régime puisse aggraver la dépression.
 + seuls 67 sujets ont finalement été randomisés | Vrai. Très loin des 176 prévus.
 + cette insuffisance de recrutement diminue la puissance de l'étude | Vrai. La puissance réelle est bien inférieure aux 80 % visés.
 - un effectif plus faible que prévu rend le résultat significatif plus facile à obtenir | Faux. C'est l'inverse : un petit effectif réduit la puissance, donc rend plus difficile l'obtention d'un résultat significatif. Un effet significatif malgré un petit effectif est en revanche souvent surestimé.
