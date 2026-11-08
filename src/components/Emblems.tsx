@@ -288,12 +288,10 @@ export const EMBLEMS: Record<string, ReactNode> = {
       <circle cx="26.6" cy="27.9" r="1.3" fill="#1d4ed8"/><circle cx="37.4" cy="27.9" r="1.3" fill="#1d4ed8"/>
       <circle cx="26.6" cy="27.9" r=".6" fill={INK}/><circle cx="37.4" cy="27.9" r=".6" fill={INK}/>
       <circle cx="27.1" cy="27.4" r=".4" fill="#fff"/><circle cx="37.9" cy="27.4" r=".4" fill="#fff"/>
-      <path d="M23.6 27.4q2.8-2.2 5.8-.6l1.8-1.6M40.4 27.4q-2.8-2.2-5.8-.6l-1.8-1.6" stroke={INK} strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M24 26.4l-.8-1.2M25.4 25.8l-.4-1.3M41.2 26.4l.8-1.2M39.8 25.8l.4-1.3" stroke={INK} strokeWidth=".9" strokeLinecap="round"/>
+      <path d="M23.6 27.4q2.8-2.2 5.8-.6M40.4 27.4q-2.8-2.2-5.8-.6" stroke={INK} strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
       <path d="M31.6 29.4q-.4 2.6-1 3.4 1 .7 2.6.2" stroke="#c98a69" strokeWidth="1" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
       <ellipse cx="22.4" cy="33" rx="2.6" ry="1.4" fill="#f43f5e" opacity=".28"/>
       <ellipse cx="41.6" cy="33" rx="2.6" ry="1.4" fill="#f43f5e" opacity=".28"/>
-      <path d="M24.6 34.2q.6 1.6 1.8 2.4M39.4 34.2q-.6 1.6-1.8 2.4" stroke="#c98a69" strokeWidth=".8" fill="none" strokeLinecap="round" opacity=".7"/>
       <path d="M27.4 37q2.2-1.8 4.6-.6 2.4-1.2 4.6.6-1.4 3.4-4.6 3.4T27.4 37z" fill="#db2777" stroke={INK} strokeWidth="1.2" strokeLinejoin="round"/>
       <path d="M27.6 37.1q4.4 1.2 8.8 0" stroke="#831843" strokeWidth=".9" fill="none" strokeLinecap="round"/>
       <path d="M30 38.8q1.6.5 2.8 0" stroke="#fff" strokeWidth=".8" fill="none" strokeLinecap="round" opacity=".85"/>
