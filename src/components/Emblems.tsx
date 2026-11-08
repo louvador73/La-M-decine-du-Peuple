@@ -247,6 +247,67 @@ export const EMBLEMS: Record<string, ReactNode> = {
       <path d="M46.6 14.6q1.6 2.4 0 3.6-1.6-1.2 0-3.6z" fill="#e0f2fe" stroke={INK} strokeWidth=".9" strokeLinejoin="round"/>
     </>
   ),
+  // Madame La Baddie : femme d'une quarantaine d'années, blonde au brushing parfait, lunettes de soleil roses dans les cheveux,
+  // eye-liner, lèvres glossy, créoles dorées, ongles roses façon 💅, étoiles et « slayyyy » (demandée par Lounis le 08/11).
+  baddie: (
+    <>
+      <defs>
+        <linearGradient id="bad-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fdf2f8"/><stop offset=".5" stopColor="#f9a8d4"/><stop offset="1" stopColor="#ec4899"/></linearGradient>
+        <linearGradient id="bad-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f6cfb4"/><stop offset="1" stopColor="#e9b08f"/></linearGradient>
+        <linearGradient id="bad-hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fde68a"/><stop offset=".6" stopColor="#facc15"/><stop offset="1" stopColor="#eab308"/></linearGradient>
+      </defs>
+      <rect width="64" height="64" fill="url(#bad-bg)"/>
+      <g fill="#fff" stroke={INK} strokeWidth=".8" strokeLinejoin="round">
+        <path d="M9 10.5l1 2.8 2.8 1-2.8 1-1 2.8-1-2.8-2.8-1 2.8-1z"/>
+        <path d="M56 17l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>
+        <path d="M7.5 36l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z" fill="#fde047"/>
+        <path d="M57.5 31l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z" fill="#fde047"/>
+      </g>
+      <path d="M32 4.5c-12.4 0-19.6 8.2-20 19.4-.4 9.2-1.2 18-4 26.4 3.4 3.2 8.6 3.8 11.6 1.8L19 38h26l-.6 14.1c3 2 8.2 1.4 11.6-1.8-2.8-8.4-3.6-17.2-4-26.4C51.6 12.7 44.4 4.5 32 4.5z" fill="url(#bad-hair)" stroke={INK} strokeWidth="2.2" strokeLinejoin="round"/>
+      <path d="M2 66q1-14 18-18l12 4 12-4q17 4 18 18z" fill="#18181b" stroke={INK} strokeWidth="2.6" strokeLinejoin="round"/>
+      <path d="M26.5 40h11v9.5q-5.5 2.5-11 0z" fill="#e9b08f" stroke={INK} strokeWidth="2" strokeLinejoin="round"/>
+      <path d="M23.5 49.5q8.5 7 17 0" stroke="#fbbf24" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
+      <path d="M32 55.6l1.4 1.6-1.4 1.6-1.4-1.6z" fill="#fde047" stroke={INK} strokeWidth=".8" strokeLinejoin="round"/>
+      <path d="M32 10c-8.6 0-14 6.4-14 15.4 0 6.2 1.6 11 4.6 14.2 2.7 2.9 5.9 4.2 9.4 4.2s6.7-1.3 9.4-4.2c3-3.2 4.6-8 4.6-14.2C46 16.4 40.6 10 32 10z" fill="url(#bad-skin)" stroke={INK} strokeWidth="2.2" strokeLinejoin="round"/>
+      <path d="M17.2 28.5c-1.2-11.6 5-19.2 15.2-19.2 9.4 0 15 6.6 14.4 17.2-1.4-4.6-3.4-7.6-6.2-9.2-4.4 3-11.6 3.2-17.8-1.6-2.6 2.8-4.6 7.2-5.6 12.8z" fill="url(#bad-hair)" stroke={INK} strokeWidth="2" strokeLinejoin="round"/>
+      <path d="M17.6 24q-2.2 12-.4 22 1 3.4 3.4 5.2l-.4-10.4q-1.6-8.4-.6-15.2zM46.6 22q2.2 13 .2 24-1 3.4-3.4 5.2l.4-10.4q1.6-8.4.4-15.2z" fill="url(#bad-hair)" stroke={INK} strokeWidth="1.8" strokeLinejoin="round"/>
+      <circle cx="19.4" cy="39.6" r="3" fill="none" stroke={INK} strokeWidth="2.4"/><circle cx="19.4" cy="39.6" r="3" fill="none" stroke="#fbbf24" strokeWidth="1.2"/>
+      <circle cx="44.6" cy="39.6" r="3" fill="none" stroke={INK} strokeWidth="2.4"/><circle cx="44.6" cy="39.6" r="3" fill="none" stroke="#fbbf24" strokeWidth="1.2"/>
+      <path d="M24 13.4q5-2.6 11.4-1.8M21.2 18.6q2.4-3.4 6-4.6M38.8 13q3.8 1.4 5.6 4.6M18.6 33q-.6 5 .6 9.6M45.6 31q.6 5-.4 9.6" stroke="#fef9c3" strokeWidth="1.3" fill="none" strokeLinecap="round" opacity=".9"/>
+      <g stroke={INK} strokeWidth="1.4" strokeLinejoin="round">
+        <path d="M21.2 8.6q4.4-1 9 .2l-.4 3.2q-4 1.2-8.2-.4z" fill="#be185d"/>
+        <path d="M42.8 8.6q-4.4-1-9 .2l.4 3.2q4 1.2 8.2-.4z" fill="#be185d"/>
+        <path d="M30.2 9.2q1.8-.8 3.6 0" fill="none"/>
+      </g>
+      <path d="M22.6 9.8l2.2-.6M35.4 9.6l2.2-.4" stroke="#fff" strokeWidth=".9" opacity=".8" strokeLinecap="round"/>
+      <path d="M22.4 22.4q3.4-2.6 7.4-.6M41.6 22.4q-3.4-2.6-7.4-.6" stroke="#78350f" strokeWidth="1.6" fill="none" strokeLinecap="round"/>
+      <ellipse cx="26.4" cy="25.8" rx="3.6" ry="1.8" fill="#f472b6" opacity=".55"/>
+      <ellipse cx="37.6" cy="25.8" rx="3.6" ry="1.8" fill="#f472b6" opacity=".55"/>
+      <ellipse cx="26.4" cy="27.8" rx="2.4" ry="1.7" fill="#fff" stroke={INK} strokeWidth=".8"/>
+      <ellipse cx="37.6" cy="27.8" rx="2.4" ry="1.7" fill="#fff" stroke={INK} strokeWidth=".8"/>
+      <circle cx="26.6" cy="27.9" r="1.3" fill="#1d4ed8"/><circle cx="37.4" cy="27.9" r="1.3" fill="#1d4ed8"/>
+      <circle cx="26.6" cy="27.9" r=".6" fill={INK}/><circle cx="37.4" cy="27.9" r=".6" fill={INK}/>
+      <circle cx="27.1" cy="27.4" r=".4" fill="#fff"/><circle cx="37.9" cy="27.4" r=".4" fill="#fff"/>
+      <path d="M23.6 27.4q2.8-2.2 5.8-.6l1.8-1.6M40.4 27.4q-2.8-2.2-5.8-.6l-1.8-1.6" stroke={INK} strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M24 26.4l-.8-1.2M25.4 25.8l-.4-1.3M41.2 26.4l.8-1.2M39.8 25.8l.4-1.3" stroke={INK} strokeWidth=".9" strokeLinecap="round"/>
+      <path d="M31.6 29.4q-.4 2.6-1 3.4 1 .7 2.6.2" stroke="#c98a69" strokeWidth="1" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+      <ellipse cx="22.4" cy="33" rx="2.6" ry="1.4" fill="#f43f5e" opacity=".28"/>
+      <ellipse cx="41.6" cy="33" rx="2.6" ry="1.4" fill="#f43f5e" opacity=".28"/>
+      <path d="M24.6 34.2q.6 1.6 1.8 2.4M39.4 34.2q-.6 1.6-1.8 2.4" stroke="#c98a69" strokeWidth=".8" fill="none" strokeLinecap="round" opacity=".7"/>
+      <path d="M27.4 37q2.2-1.8 4.6-.6 2.4-1.2 4.6.6-1.4 3.4-4.6 3.4T27.4 37z" fill="#db2777" stroke={INK} strokeWidth="1.2" strokeLinejoin="round"/>
+      <path d="M27.6 37.1q4.4 1.2 8.8 0" stroke="#831843" strokeWidth=".9" fill="none" strokeLinecap="round"/>
+      <path d="M30 38.8q1.6.5 2.8 0" stroke="#fff" strokeWidth=".8" fill="none" strokeLinecap="round" opacity=".85"/>
+      <circle cx="39.2" cy="35" r=".55" fill="#3f2a1d"/>
+      <g stroke={INK} strokeWidth="1.2" strokeLinejoin="round">
+        <path d="M45.2 64v-8.4q0-3 2.6-3.4l7.6-.6q2.8.2 2.8 3V64z" fill="#e9b08f"/>
+        <path d="M47 53.2v-6.2q0-1.2 1.2-1.2t1.2 1.2v6M49.4 53v-7.4q0-1.2 1.2-1.2t1.2 1.2V53M51.8 53v-6.8q0-1.2 1.2-1.2t1.2 1.2V53M54.2 53.2v-5.2q0-1.2 1.1-1.2t1.1 1.2v5.4" fill="#e9b08f"/>
+        <path d="M47 47.2q0-3 1.2-4.2 1.2 1.2 1.2 4.2zM49.4 45.8q0-3 1.2-4.2 1.2 1.2 1.2 4.2zM51.8 46.4q0-3 1.2-4.2 1.2 1.2 1.2 4.2zM54.2 48.2q0-2.8 1.1-4 1.1 1.2 1.1 4z" fill="#ec4899"/>
+      </g>
+      <path d="M47.7 45.4v-1M50.1 44v-1M52.5 44.6v-1M54.8 46.4v-1" stroke="#fff" strokeWidth=".6" strokeLinecap="round"/>
+      <text x="29" y="61" textAnchor="middle" fontSize="7" fontWeight="900" fontStyle="italic" fontFamily="'Arial Black', Impact, system-ui, sans-serif"
+        fill="#f9a8d4" stroke={INK} strokeWidth="1.6" paintOrder="stroke" strokeLinejoin="round" transform="rotate(-6 29 59)">slayyyy</text>
+    </>
+  ),
   // Stéthoscope : porté autour du cou, les embouts de part et d'autre du badge et le pavillon qui pend dessous.
   stetho: (
     <>
