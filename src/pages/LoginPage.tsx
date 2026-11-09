@@ -30,7 +30,7 @@ export function LoginPage() {
         {duelCode ? (
           <div className="alert ok duel-invite">
             ⚔️ <strong>On te défie en duel de QCM !</strong> Connecte-toi pour relever le défi.<br />
-            Pas encore de compte ? <a href={`/rejoindre/instagram?suite=/duel/${duelCode}`}>Inscris-toi gratuitement</a>, le duel t'attendra.
+            Pas encore de compte ? <a href={`/rejoindre/inscription?suite=/duel/${duelCode}`}>Inscris-toi gratuitement</a>, le duel t'attendra.
           </div>
         ) : <p className="muted">Connecte-toi avec les identifiants qu'on t'a donnés.</p>}
         <label className="field">

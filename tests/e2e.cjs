@@ -1015,7 +1015,7 @@ function check(cond, msg) {
       const gp = await gctx.newPage();
       await gp.goto(BASE + "/duel/code2");
       await gp.waitForSelector(".duel-invite");
-      check(/rejoindre\/instagram\?suite=\/duel\/code2/.test(await gp.getAttribute(".duel-invite a", "href")), "duel par lien : invitation à s'inscrire si pas connecté");
+      check(/rejoindre\/inscription\?suite=\/duel\/code2/.test(await gp.getAttribute(".duel-invite a", "href")), "duel par lien : invitation à s'inscrire si pas connecté");
       await gctx.close();
       backend.db.friendships = [];
       await lp.goto(BASE + "/duel/code2");

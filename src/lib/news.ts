@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-09", icon: "🦴", title: "Loco : 549 QCM de cours et 12 fiches", ue: "Appareil locomoteur", to: "/libre",
+    text: "Les QCM des 12 cours des SEPI 1, 2 et 4 (imagerie, histologie, hanche, genou, marche, rééducation), corrigés proposition par proposition, et les cours en PDF dans Fiches de cours." },
   { date: "2026-11-08", icon: "💚", title: "Supportez-nous", to: "/soutenir",
     text: "Un petit don aide à faire vivre le site, et débloque le cadre exclusif « Soutien »." },
   { date: "2026-11-08", icon: "🦴", title: "Annales d'appareil locomoteur", ue: "Appareil locomoteur", to: "/libre",
