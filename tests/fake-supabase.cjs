@@ -554,7 +554,9 @@ function createBackend() {
       if (!me) return reply(401, { message: "JWT manquant" });
       const body = json() || {};
       if (p.endsWith("set_my_promo")) {
-        if (body.p_promo && !db.promos.some((x) => x.id === body.p_promo && x.open !== false)) return reply(400, { message: "Cette promo n'est pas encore ouverte" });
+        // Comme set_my_promo (09/11) : l'année se choisit une seule fois (sauf pour un admin).
+        if (me.promo_id && me.role !== "admin") return reply(400, { message: "Ton année est déjà choisie : elle ne peut plus être modifiée." });
+        if (!body.p_promo || !db.promos.some((x) => x.id === body.p_promo && x.open !== false)) return reply(400, { message: "Cette promo n'est pas ouverte" });
         me.promo_id = body.p_promo; return reply(204, null);
       }
       if (p.endsWith("set_leaderboard_visible")) { me.leaderboard_visible = body.p_visible; return reply(204, null); }

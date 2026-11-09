@@ -63,16 +63,31 @@ export function LeaderboardPage() {
       <StandingsHeader />
 
       <section className="card board-settings">
-        <label className="field">
-          <span>Ma promo</span>
-          <select className="input" value={settings.promo_id ?? ""} disabled={saving}
-            onChange={(e) => change(() => setMyPromo(e.target.value || null))}>
-            <option value="">— Choisir —</option>
-            {/* Les promos fermées ne sont proposées qu'à ceux qui y sont déjà. */}
-            {promos.filter((p) => p.open !== false || p.id === settings.promo_id)
-              .map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-          </select>
-        </label>
+        {/* L'année se choisit une seule fois (à l'inscription) ; un admin peut toujours changer la sienne. */}
+        {myPromo && profile?.role !== "admin" ? (
+          <div className="field">
+            <span>Ma promo</span>
+            <strong className="my-promo">{myPromo.name}</strong>
+            <small className="muted">Choisie à l'inscription, elle ne peut plus être modifiée. Une erreur ? Écris-nous sur Instagram.</small>
+          </div>
+        ) : (
+          <label className="field">
+            <span>Ma promo</span>
+            <select className="input" value={settings.promo_id ?? ""} disabled={saving}
+              onChange={(e) => {
+                if (!e.target.value) return;
+                const name = promos.find((p) => p.id === e.target.value)?.name;
+                if (profile?.role === "admin" || confirm(`Tu choisis la promo ${name}. Ce choix est définitif : tu ne pourras plus en changer. Continuer ?`)) {
+                  change(() => setMyPromo(e.target.value));
+                }
+              }}>
+              <option value="">— Choisir —</option>
+              {/* Les promos fermées ne sont proposées qu'à ceux qui y sont déjà. */}
+              {promos.filter((p) => p.open !== false || p.id === settings.promo_id)
+                .map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+            </select>
+          </label>
+        )}
       </section>
 
       {prizes.length > 0 && (

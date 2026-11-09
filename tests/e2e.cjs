@@ -363,8 +363,20 @@ function check(cond, msg) {
     check(true, "/admin redirige un étudiant vers l'accueil");
     check((await page.textContent("[data-quest=ancrage] .quest-count")).trim() === "0", "la progression de Lounis n'est pas visible par Amine");
     await page.goto(`${BASE}/classement`);
+    // Un étudiant choisit sa promo une seule fois : confirmation, puis plus de liste de choix.
+    let promoDialog = "";
+    page.once("dialog", (d) => { promoDialog = d.message(); });
     await page.selectOption(".board-settings select", { label: "D1 2026-2027" });
     await page.waitForSelector(".board-row.me:has-text('Amine')");
+    await page.waitForSelector(".board-settings .my-promo");
+    check(/définitif/.test(promoDialog) && !(await page.isVisible(".board-settings select")), "promo : choix définitif confirmé, plus de liste pour l'étudiant");
+    const amine = backend.db.profiles.find((x) => x.username === "amine");
+    const lockRes = await page.evaluate(async ([url, key]) => {
+      const token = JSON.parse(Object.entries(localStorage).find(([k]) => k.includes("auth-token"))[1]).access_token;
+      const r = await fetch(url + "/rest/v1/rpc/set_my_promo", { method: "POST", headers: { apikey: key, Authorization: "Bearer " + token, "Content-Type": "application/json" }, body: JSON.stringify({ p_promo: null }) });
+      return r.status;
+    }, ["http://fake.supabase.test", "test"]);
+    check(lockRes === 400 && amine.promo_id, "promo : impossible d'en changer une fois choisie (" + lockRes + ")");
     check(await page.isVisible(".board-row:has-text('Lounis')"), "Amine voit Lounis dans le classement de sa promo");
     check(await page.isVisible(".prize-banner:has-text('Collège')"), "les lots du mois sont affichés");
     if (await page.isVisible(".prize-banner.warmup")) {

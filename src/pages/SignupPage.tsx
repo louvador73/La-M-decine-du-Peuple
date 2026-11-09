@@ -113,7 +113,7 @@ export function SignupPage() {
                     </button>
                   ))}
                 </div>
-                <small className="muted">Tu verras les QCM, annales et fiches de ton année. Tu pourras en changer dans Communauté → Classement.</small>
+                <small className="muted">Tu verras les QCM, annales et fiches de ton année. <strong>Attention : ce choix est définitif</strong>, vérifie bien ton année.</small>
               </div>
             )}
             <div className="grid-2">
