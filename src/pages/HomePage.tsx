@@ -12,8 +12,8 @@ import { AchievementBadge } from "../components/AchievementBadge";
 import { Celebration } from "../components/Celebrate";
 import { InstallApp } from "../components/InstallApp";
 import { LearningPath } from "../components/LearningPath";
-import { NewsBanner } from "../components/NewsBanner";
-import { StreakCard } from "../components/StreakCard";
+import { NewsButton, NewsPanel, seenNewsDate } from "../components/NewsBanner";
+import { StreakCard, StreakChip } from "../components/StreakCard";
 import { Emblem } from "../components/Emblems";
 import { ErrorBox, Spinner } from "../components/ui";
 import { achievementsFrom, markSeen, seenAchievements, type Achievement } from "../lib/achievements";
@@ -66,6 +66,9 @@ export function HomePage() {
   const { progress, error: e2, reload: reloadProgress } = useProgress();
   // Leçon du parcours en cours : 10 QCM d'une unité, en mode libre.
   const [lesson, setLesson] = useState<{ questions: Question[]; label: string } | null>(null);
+  // Accueil épuré : la série et les nouveautés tiennent dans deux pastilles, leur détail s'ouvre au clic.
+  const [pop, setPop] = useState<"streak" | "news" | null>(null);
+  const [newsSeen] = useState(seenNewsDate);
   const { data: sheets, error: e3 } = useAsync(listSheets, []);
   const daily = useAsync(async () => {
     const [quests, wallet, streak] = await Promise.all([dailyQuests(), loadWallet(), getStreak()]);
@@ -98,6 +101,7 @@ export function HomePage() {
   const xp = xpFor(progress.attempts) + wallet.earnedXp;
   const { level, into, needed } = levelFor(xp);
   const name = profile?.display_name || profile?.username;
+  const news = newsFor(new Set(lib.tags.filter((t) => t.category === "UE").map((t) => t.name)));
 
   const friends = social.data?.friends ?? [];
   const pals = friends.filter((f) => f.status === "ami");
@@ -142,6 +146,13 @@ export function HomePage() {
 
   return (
     <>
+      <div className="home-chips">
+        <StreakChip s={streak} open={pop === "streak"} onToggle={() => setPop(pop === "streak" ? null : "streak")} />
+        <NewsButton items={news} open={pop === "news"} onToggle={() => setPop(pop === "news" ? null : "news")} />
+      </div>
+      {pop === "streak" && <div className="home-pop"><StreakCard s={streak} /></div>}
+      {pop === "news" && <NewsPanel items={news} seen={newsSeen} />}
+
       <section className="player" style={equipped.color ? { "--badge-a": equipped.color.style.a, "--badge-b": equipped.color.style.b } as CSSProperties : undefined}>
         <LevelBadge level={level} frame={equipped.frame} color={equipped.color} />
         <div className="player-main">
@@ -155,7 +166,6 @@ export function HomePage() {
             <Link className="coins" to="/boutique" title="Dépenser mes pièces dans la boutique">
               <span className="coin" aria-hidden="true" />{plural(coins, "pièce")}
             </Link>
-            <span className={streak.streak ? "streak on" : "streak"}>🔥 {plural(streak.streak, "jour")}</span>
           </div>
         </div>
       </section>
@@ -169,11 +179,7 @@ export function HomePage() {
 
       <RecapBanner attempts={progress.attempts} />
 
-      <StreakCard s={streak} />
-
       <InstallApp />
-
-      <NewsBanner items={newsFor(new Set(lib.tags.filter((t) => t.category === "UE").map((t) => t.name)))} />
 
       {wallet.bonuses.includes("welcome-pack") && <WelcomePack equipped={equipped.frame?.id === "cadre-pionnier"} />}
 

@@ -959,8 +959,11 @@ function check(cond, msg) {
     await page.screenshot({ path: path.join(OUT, "22-succes.png"), fullPage: true });
     check(celebrations.some((t) => /Niveau|grade/.test(t)), `écran de passage de niveau affiché (${celebrations.join(" | ")})`);
 
-    // Bandeau « Nouveautés » sous le bonjour : 3 annonces, les autres à déplier, masquable jusqu'à la prochaine
+    // Onglet « Nouveautés » : un bouton avec le nombre d'annonces nouvelles, la liste s'ouvre au clic
     await page.goto(BASE + "/");
+    await page.waitForSelector(".news-chip");
+    check(await page.locator(".news").count() === 0, "nouveautés : accueil épuré, liste fermée");
+    await page.click(".news-chip");
     await page.waitForSelector(".news");
     // Le faux serveur n'a pas les UE Cardiologie, Infectiologie ni LCA : seules les annonces générales s'affichent.
     check(await page.locator(".news .news-item").count() === 3, "nouveautés : 3 annonces affichées");
@@ -969,10 +972,9 @@ function check(cond, msg) {
       check(await page.locator(".news .news-item").count() > 3, "nouveautés : les autres annonces se déplient");
     }
     check(await page.locator(".news >> text=Atlas ECG").count() === 0, "nouveautés : pas d'annonce d'une UE que l'étudiant ne voit pas");
-    await page.click(".news >> text=Masquer");
     await page.reload();
-    await page.waitForSelector(".player");
-    check(await page.locator(".news").count() === 0, "nouveautés : le bandeau masqué ne revient pas");
+    await page.waitForSelector(".news-chip");
+    check(await page.locator(".news-chip .chip-badge").count() === 0, "nouveautés : plus de compteur une fois ouvertes");
 
     // Welcome pack : 67 pièces et le cadre exclusif Pionnier, à équiper depuis l'accueil
     const karimId = backend.db.profiles.find((x) => x.username === "karim").id;
@@ -998,6 +1000,10 @@ function check(cond, msg) {
       for (const n of [0, 2, 3]) backend.db.attempts.push({ id: 900000 + n, user_id: karimId, question_id: qid, mode: "libre", score: 1, discordances: 0, answer: null, created_at: day(n) });
       backend.db.streak_freezes.push({ id: 1, user_id: karimId, price: 40, bought_at: day(5), used_on: null });
       await page.goto(BASE + "/");
+      await page.waitForSelector(".streak-chip");
+      check((await page.textContent(".streak-chip")).includes("3") && await page.locator(".streak-card").count() === 0, "série : pastille 🔥 sur l'accueil, détail fermé");
+      await page.screenshot({ path: path.join(OUT, "31-accueil-epure.png") });
+      await page.click(".streak-chip");
       await page.waitForSelector(".streak-card");
       check((await page.textContent(".streak-count")).includes("3 jours de série") && await page.locator(".streak-day.frozen").count() === 1,
         "série : le jour manqué d'hier est sauvé par le gel (3 jours, 1 jour gelé)");

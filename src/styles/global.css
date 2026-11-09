@@ -1284,3 +1284,22 @@ a.news-item:hover { background: var(--accent-soft); }
 .recap-banner-icon { font-size: 34px; }
 .recap-banner > div:nth-child(2) { flex: 1; }
 @media (max-width: 600px) { .recap-banner { flex-wrap: wrap; } }
+
+/* Accueil épuré : pastilles Série et Nouveautés, détail en panneau au clic */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.home-chips { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 8px; }
+.home-chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+  border: 2px solid var(--line); background: var(--surface); color: var(--ink, inherit); font: inherit; font-weight: 800; font-size: 15px;
+  box-shadow: 0 2px 0 var(--line); transition: transform .1s;
+}
+.home-chip:active { transform: translateY(2px); box-shadow: none; }
+.home-chip.on { border-color: var(--accent); }
+.streak-chip strong { font-size: 17px; color: var(--muted); }
+.streak-chip-flame { font-size: 20px; filter: grayscale(1); opacity: .5; }
+.streak-chip.lit strong { color: var(--q-ancrage); }
+.streak-chip.lit .streak-chip-flame { filter: none; opacity: 1; }
+.chip-badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #ef4444; color: #fff; font-size: 12px; display: inline-grid; place-items: center; }
+.home-pop { margin-bottom: 12px; animation: pop-down .2s ease-out; }
+.home-pop .streak-card { margin: 0; }
+@keyframes pop-down { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }

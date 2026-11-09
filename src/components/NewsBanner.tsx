@@ -2,8 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import type { NewsItem } from "../lib/news";
 
-const SEEN_KEY = "nouveautes-vues"; // date de l'annonce la plus récente déjà montrée
-const HIDDEN_KEY = "nouveautes-masquees"; // date de l'annonce la plus récente au moment où le joueur a masqué le bandeau
+const SEEN_KEY = "nouveautes-vues"; // date de l'annonce la plus récente déjà ouverte
 const SHOWN = 3;
 const WEEK = 7 * 24 * 3600 * 1000;
 
@@ -16,25 +15,29 @@ function write(key: string, value: string) {
 
 const dateFr = (d: string) => new Date(d + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
 
-// Bandeau « Nouveautés » de l'accueil. Les annonces parues depuis la dernière visite portent la pastille
-// « Nouveau » (pour un nouvel inscrit : celles de la dernière semaine). Masqué, il revient à la prochaine annonce.
-export function NewsBanner({ items }: { items: NewsItem[] }) {
-  const latest = items[0]?.date ?? "";
-  const [seen] = useState(() => {
-    const s = read(SEEN_KEY) ?? new Date(Date.now() - WEEK).toISOString().slice(0, 10);
-    if (latest) write(SEEN_KEY, latest);
-    return s;
-  });
-  const [hidden, setHidden] = useState(() => read(HIDDEN_KEY) === latest);
-  const [open, setOpen] = useState(false);
-  if (!items.length || hidden) return null;
-  const list = open ? items : items.slice(0, SHOWN);
+// Onglet « Nouveautés » de l'accueil : un simple bouton avec le nombre d'annonces parues depuis la dernière
+// ouverture (pour un nouvel inscrit : celles de la dernière semaine) ; la liste s'ouvre au clic.
+export function NewsButton({ items, open, onToggle }: { items: NewsItem[]; open: boolean; onToggle: () => void }) {
+  const [seen, setSeen] = useState(() => read(SEEN_KEY) ?? new Date(Date.now() - WEEK).toISOString().slice(0, 10));
+  if (!items.length) return null;
+  const fresh = items.filter((n) => n.date > seen).length;
   return (
-    <section className="card news" aria-label="Nouveautés">
-      <div className="news-head">
-        <h2>✨ Nouveautés</h2>
-        <button type="button" className="link" onClick={() => { write(HIDDEN_KEY, latest); setHidden(true); }}>Masquer</button>
-      </div>
+    <button type="button" className={"home-chip news-chip" + (open ? " on" : "")} aria-expanded={open} onClick={() => {
+      if (!open && items[0]) { write(SEEN_KEY, items[0].date); setSeen(items[0].date); }
+      onToggle();
+    }}>
+      <span aria-hidden="true">✨</span> Nouveautés
+      {fresh > 0 && <span className="chip-badge" aria-label={`${fresh} nouvelles`}>{fresh}</span>}
+    </button>
+  );
+}
+
+// Liste des annonces (ouverte depuis le bouton).
+export function NewsPanel({ items, seen }: { items: NewsItem[]; seen?: string }) {
+  const [all, setAll] = useState(false);
+  const list = all ? items : items.slice(0, SHOWN);
+  return (
+    <section className="card news home-pop" aria-label="Nouveautés">
       <ul className="news-list">
         {list.map((n) => {
           const body = (
@@ -42,7 +45,7 @@ export function NewsBanner({ items }: { items: NewsItem[] }) {
               <span className="news-icon" aria-hidden="true">{n.icon}</span>
               <span className="news-body">
                 <strong>{n.title}</strong>
-                {n.date > seen && <span className="news-new">Nouveau</span>}
+                {seen && n.date > seen && <span className="news-new">Nouveau</span>}
                 <span className="news-text">{n.text}</span>
               </span>
               <span className="news-date">{dateFr(n.date)}</span>
@@ -52,10 +55,14 @@ export function NewsBanner({ items }: { items: NewsItem[] }) {
         })}
       </ul>
       {items.length > SHOWN && (
-        <button type="button" className="link news-more" onClick={() => setOpen(!open)}>
-          {open ? "Réduire" : `Voir les ${items.length - SHOWN} autres nouveautés`}
+        <button type="button" className="link news-more" onClick={() => setAll(!all)}>
+          {all ? "Réduire" : `Voir les ${items.length - SHOWN} autres nouveautés`}
         </button>
       )}
     </section>
   );
+}
+
+export function seenNewsDate(): string {
+  return read(SEEN_KEY) ?? new Date(Date.now() - WEEK).toISOString().slice(0, 10);
 }

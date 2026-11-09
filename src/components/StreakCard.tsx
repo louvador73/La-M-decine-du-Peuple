@@ -39,3 +39,16 @@ export function StreakCard({ s }: { s: StreakStatus }) {
     </section>
   );
 }
+
+// Pastille de série sur l'accueil (façon Duolingo) : la flamme et le nombre de jours, le détail s'ouvre au clic.
+export function StreakChip({ s, open, onToggle }: { s: StreakStatus; open: boolean; onToggle: () => void }) {
+  return (
+    <button type="button" className={"home-chip streak-chip" + (s.today_done ? " lit" : "") + (open ? " on" : "")}
+      aria-expanded={open} onClick={onToggle}
+      title={s.today_done ? "Série prolongée aujourd'hui" : "Réponds à 1 QCM aujourd'hui pour garder ta série"}>
+      <span className="streak-chip-flame" aria-hidden="true">🔥</span>
+      <strong>{s.streak}</strong>
+      <span className="sr-only">{s.streak > 1 ? "jours de série" : "jour de série"}</span>
+    </button>
+  );
+}
