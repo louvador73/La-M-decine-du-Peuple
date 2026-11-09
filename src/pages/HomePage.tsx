@@ -4,7 +4,7 @@ import { claimQuest, dailyQuests } from "../api/quests";
 import { loadWallet } from "../api/shop";
 import { getStreak } from "../api/streak";
 import { listSheets } from "../api/sheets";
-import { createDuel, myDuels, myFriends, removeFriend, requestFriend, DUEL_SIZE, DUEL_WIN_XP, type Player } from "../api/social";
+import { createDuel, myDuels, myFriends, removeFriend, requestFriend, DUEL_LOSS_XP, DUEL_SIZE, DUEL_WIN_XP, type Player } from "../api/social";
 import { useAuth } from "../auth/AuthProvider";
 import { LevelBadge, TitleChip } from "../components/Cosmetics";
 import { InstallApp } from "../components/InstallApp";
@@ -114,7 +114,7 @@ export function HomePage() {
     },
     {
       id: "duel", kind: "Duel", title: "Défier un ami",
-      pitch: `${DUEL_SIZE} QCM chronométrés, les mêmes pour vous deux : le gagnant prend +${DUEL_WIN_XP} XP.`,
+      pitch: `${DUEL_SIZE} QCM chronométrés, les mêmes pour vous deux : +${DUEL_WIN_XP} XP au gagnant, +${DUEL_LOSS_XP} au perdant.`,
       icon: ICONS.duel,
       count: toPlay || pals.length, countLabel: toPlay ? (toPlay > 1 ? "défis à relever" : "défi à relever") : pals.length > 1 ? "amis" : "ami",
       to: "/duels", cta: toPlay ? "Relever le défi" : "Lancer un duel",

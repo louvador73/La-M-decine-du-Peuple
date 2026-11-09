@@ -118,7 +118,7 @@ function createBackend() {
       return { winner_name: nameOf(w), loser_name: nameOf(l), tie: !d.winner, ue_name: d.ue_name,
         winner_score: w === d.challenger ? d.challenger_score : d.opponent_score, loser_score: w === d.challenger ? d.opponent_score : d.challenger_score, finished_at: d.finished_at };
     }),
-    my_duel_xp: (me) => db.duels.filter((d) => d.finished_at && [d.challenger, d.opponent].includes(me)).reduce((n, d) => n + (d.winner === me ? 30 : d.winner ? 0 : 10), 0),
+    my_duel_xp: (me) => db.duels.filter((d) => d.finished_at && [d.challenger, d.opponent].includes(me)).reduce((n, d) => n + (d.winner === me ? 30 : d.winner ? 5 : 10), 0),
   };
   function streakStatus(uid) {
     const t = today();

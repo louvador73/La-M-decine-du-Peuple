@@ -1010,6 +1010,13 @@ function check(cond, msg) {
       await lp.waitForSelector(".duel-intro >> text=Karim te défie");
       await playDuel(lp);
       check(backend.db.duels[0].finished_at !== null && /Égalité|battu|l'emporte/.test(await lp.textContent(".duel-result")), "duel : les deux ont joué, résultat affiché");
+      {
+        const res = await lp.textContent(".duel-result");
+        const d0 = backend.db.duels[0];
+        const lounisId = backend.db.profiles.find((x) => x.username === "lounis").id;
+        const expected = !d0.winner ? "+10 XP chacun" : d0.winner === lounisId ? "+30 XP pour toi" : "+5 XP pour avoir participé";
+        check(res.includes(expected), `duel : XP du résultat (gagnant 30, perdant 5, égalité 10) → « ${expected} »`);
+      }
       await lp.goto(BASE + "/duels");
       await lp.waitForSelector(".duel-feed-item");
       check(/a battu .+ !!!|à égalité/.test(await lp.textContent(".duel-feed-item")), "duel : le fil annonce « X a battu Y »");

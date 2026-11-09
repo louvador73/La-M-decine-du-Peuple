@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   createDuel, duelFeed, myDuels, myFriends, removeFriend, requestFriend, searchPlayers,
-  DUEL_SIZE, DUEL_WIN_XP, type Duel, type FeedItem, type Player,
+  DUEL_LOSS_XP, DUEL_SIZE, DUEL_WIN_XP, type Duel, type FeedItem, type Player,
 } from "../api/social";
 import { StandingsHeader } from "../components/StandingsHeader";
 import { Chips, Empty, ErrorBox, Spinner } from "../components/ui";
@@ -55,7 +55,7 @@ export function DuelsPage() {
         <h2>⚔️ Lancer un duel</h2>
         <p className="muted small">
           {DUEL_SIZE} QCM tirés au hasard, les mêmes pour vous deux, en mode examen chronométré.
-          Le meilleur total gagne <strong className="ink">+{DUEL_WIN_XP} XP</strong> (à égalité, le plus rapide).
+          Le meilleur total gagne <strong className="ink">+{DUEL_WIN_XP} XP</strong> (à égalité, le plus rapide), le perdant +{DUEL_LOSS_XP} XP pour avoir participé.
         </p>
         <div className="setting-label">Contre qui ?</div>
         <Chips value={opponent} onChange={setOpponent} options={[

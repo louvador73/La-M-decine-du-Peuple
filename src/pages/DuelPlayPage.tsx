@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { listQuestions, listTags } from "../api/content";
-import { duelLink, joinDuel, myDuels, submitDuel, DUEL_SIZE, DUEL_WIN_XP, type Duel } from "../api/social";
+import { duelLink, joinDuel, myDuels, submitDuel, DUEL_LOSS_XP, DUEL_SIZE, DUEL_WIN_XP, type Duel } from "../api/social";
 import { ErrorBox, Spinner } from "../components/ui";
 import { clock, fmtScore } from "../lib/format";
 import { useAsync } from "../lib/useAsync";
@@ -42,7 +42,7 @@ export function DuelPlayPage() {
         <h1>{duel.other_name && !duel.i_am_challenger ? <>{duel.other_name} te défie !</> : "Ton duel"}</h1>
         <p className="muted">
           {questions.length} QCM {inUe(duel.ue_name)}, en mode examen chronométré : correction à la fin.
-          Le meilleur total gagne <strong className="ink">+{DUEL_WIN_XP} XP</strong> ; à égalité, le plus rapide l'emporte.
+          Le meilleur total gagne <strong className="ink">+{DUEL_WIN_XP} XP</strong> ; à égalité, le plus rapide l'emporte. Le perdant prend quand même +{DUEL_LOSS_XP} XP.
           {duel.i_am_challenger && !duel.other_id && " Une fois ton score posé, tu enverras le lien à qui tu veux."}
         </p>
         {duel.expired ? <div className="alert bad">Ce duel a expiré (7 jours sans être joué).</div>
@@ -67,7 +67,7 @@ function DuelResult({ duel }: { duel: Duel }) {
             <span>Toi : <strong>{mine}</strong></span>
             <span>{duel.other_name} : <strong>{fmtScore(duel.other_score!)} / {DUEL_SIZE}{duel.other_seconds ? ` en ${clock(duel.other_seconds * 1000)}` : ""}</strong></span>
           </p>
-          <p className="muted">{duel.tie ? "+10 XP chacun." : duel.won ? `+${DUEL_WIN_XP} XP pour toi.` : "Prends ta revanche : lance-lui un nouveau duel !"}</p>
+          <p className="muted">{duel.tie ? "+10 XP chacun." : duel.won ? `+${DUEL_WIN_XP} XP pour toi.` : `+${DUEL_LOSS_XP} XP pour avoir participé. Prends ta revanche : lance-lui un nouveau duel !`}</p>
         </>
       ) : (
         <>

@@ -42,6 +42,8 @@ export interface FeedItem {
 
 export const DUEL_SIZE = 10;
 export const DUEL_WIN_XP = 30;
+// Le perdant gagne quand même un peu d'XP pour avoir participé (09/11) ; égalité parfaite : +10 chacun.
+export const DUEL_LOSS_XP = 5;
 
 export const duelLink = (code: string) => `${window.location.origin}/duel/${code}`;
 
