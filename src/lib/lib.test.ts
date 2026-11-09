@@ -392,3 +392,40 @@ describe("nouveautés", () => {
     expect(d1.some((n) => n.ue === "Appareil locomoteur")).toBe(false);
   });
 });
+
+describe("succès et combos", async () => {
+  const { achievements } = await import("./achievements");
+  const { bestRun } = await import("./fx");
+  const at = (q: string, score: number, iso: string, mode: Attempt["mode"] = "libre") => ({ question_id: q, score, created_at: iso, mode });
+  const base = { questionInfo: new Map([["q1", { ue: "Cardiologie", faculty: true }], ["q2", { ue: "LCA", faculty: false }]]), duelsWon: 0, bestStreak: 0, gramBest: 0, supporter: false };
+  const get = (list: ReturnType<typeof achievements>, id: string) => list.find((a) => a.id === id)!;
+
+  it("plus longue suite de bonnes réponses", () => {
+    expect(bestRun([true, true, false, true, true, true, false])).toBe(3);
+    expect(bestRun([])).toBe(0);
+  });
+
+  it("premier pas, remontada et progression", () => {
+    const list = achievements({ ...base, attempts: [at("q1", 0.5, "2026-11-09T10:00:00Z"), at("q1", 1, "2026-11-09T11:00:00Z")] });
+    expect(get(list, "premier-pas").unlocked).toBe(true);
+    expect(get(list, "remontada").unlocked).toBe(true);
+    expect(get(list, "centurion").label).toBe("2 / 100");
+    expect(get(list, "sniper").unlocked).toBe(false);
+  });
+
+  it("horaires à l'heure de Paris et week-end complet", () => {
+    // 23 h 30 UTC = 0 h 30 à Paris (heure d'hiver) ; samedi 7 et dimanche 8 novembre 2026.
+    const list = achievements({ ...base, attempts: [at("q2", 1, "2026-11-07T23:30:00Z"), at("q2", 1, "2026-11-07T10:00:00Z")] });
+    expect(get(list, "noctambule").unlocked).toBe(true);
+    expect(get(list, "week-end").unlocked).toBe(true);
+    expect(get(list, "leve-tot").unlocked).toBe(false);
+  });
+
+  it("sniper, UE et duels", () => {
+    const attempts = Array.from({ length: 10 }, (_, i) => at(i % 2 ? "q1" : "q2", 1, `2026-11-09T10:${String(i).padStart(2, "0")}:00Z`));
+    const list = achievements({ ...base, attempts, duelsWon: 1 });
+    expect(get(list, "sniper").unlocked).toBe(true);
+    expect(get(list, "polyvalent").label).toBe("2 / 3");
+    expect(get(list, "duelliste").unlocked).toBe(true);
+  });
+});

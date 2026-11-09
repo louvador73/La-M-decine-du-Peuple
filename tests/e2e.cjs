@@ -28,7 +28,15 @@ function check(cond, msg) {
   const errors = [];
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   await ctx.route("http://fake.supabase.test/**", backend.route);
+  // Écrans de fête (passage de niveau, nouveau succès) : on les ferme dès qu'ils recouvrent la page, et on les compte.
+  const celebrations = [];
+  const closeFx = (p) => p.addLocatorHandler(p.locator(".celebrate"), async () => {
+    celebrations.push(await p.textContent(".celebrate-title").catch(() => ""));
+    if (celebrations.length <= 2) await p.waitForTimeout(900).then(() => p.screenshot({ path: path.join(OUT, `23-fete-${celebrations.length}.png`) }));
+    await p.click(".celebrate >> text=Continuer");
+  });
   const page = await ctx.newPage();
+  await closeFx(page);
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("dialog", (d) => d.accept());
   const shot = (name) => page.screenshot({ path: path.join(OUT, `${name}.png`), fullPage: true });
@@ -198,7 +206,8 @@ function check(cond, msg) {
     await page.click("text=Question suivante");
     for (const l of ["A", "B", "C"]) await page.click(`.opt:has(.opt-l:text-is('${l}'))`);
     await page.click("button:has-text('Valider')");
-    check((await page.textContent(".feedback")).includes("Sans faute"), "QCM juste → sans faute");
+    check((await page.textContent(".feedback")).includes("Sans faute") && await page.isVisible(".xp-pop.good"), "QCM juste → sans faute, +XP animé");
+    await page.screenshot({ path: path.join(OUT, "07c-xp-pop.png") });
     await page.click("button.chip:has-text(\"J'ai hésité\")");
     check((await page.textContent(".feedback")).includes("ancrage"), "« J'ai hésité » → part en ancrage");
     await page.click("text=Question suivante");
@@ -210,6 +219,7 @@ function check(cond, msg) {
     await page.click("text=Terminer");
     await page.waitForSelector("text=Session terminée");
     await shot("08-libre-resultats");
+    check(/\+\d+ XP/.test(await page.textContent(".summary-xp")), "bilan : XP gagnée dans la session");
     check(backend.db.attempts.length === 3, "3 réponses enregistrées");
     check(backend.db.cards.filter((c) => c.state === "ancrage").length === 3, "3 QCM en ancrage");
     await page.click("button:has-text('Terminer')");
@@ -433,6 +443,7 @@ function check(cond, msg) {
     // Lecteur d'article : PDF affiché, traduction au survol, liste de vocabulaire, export Anki
     {
       const maker = await browser.newPage();
+      await closeFx(maker);
       await maker.setContent("<p style='font:20px Arial'>The adjusted odds ratio was striking for the banana cohort.</p><p style='font:20px Arial'>Acute myocar-<br>dial infarction was ruled out.</p><p style='font:20px Arial'>Smoking increases severe pulmonary fibrosis (PF). PF risk was high (NPV 99%).</p>");
       backend.files.set("fiches/lca/td-article-test.pdf", { data: await maker.pdf({ format: "A5" }), type: "application/pdf" });
       await maker.close();
@@ -440,6 +451,7 @@ function check(cond, msg) {
         headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ responseData: { translatedText: "Banana Republic" }, responseStatus: 200,
           matches: [{ segment: "banana", translation: "Banana Republic", quality: 80, "created-by": "Wikipedia" }, { segment: "banana", translation: "banane", quality: 70, "created-by": "MT!" }] }) }));
       const reader = await ctx.newPage();
+      await closeFx(reader);
       reader.on("pageerror", (e) => errors.push(e.message));
       await reader.goto(`${BASE}/lecture/${dp.id}`);
       await reader.waitForSelector(".article-page canvas");
@@ -483,6 +495,7 @@ function check(cond, msg) {
     // Jeu Gram + / Gram − : 20 germes, correction à chaque réponse, score final
     {
       const game = await ctx.newPage();
+      await closeFx(game);
       game.on("pageerror", (e) => errors.push(e.message));
       await game.goto(`${BASE}/outils`);
       await game.click(".tool-card:has-text('Gram + ou Gram')");
@@ -501,6 +514,7 @@ function check(cond, msg) {
     // Atlas de radiologie : images du cours par thème, schéma explicatif pour les cas importants, quiz
     {
       const rx = await ctx.newPage();
+      await closeFx(rx);
       rx.on("pageerror", (e) => errors.push(e.message));
       await rx.goto(`${BASE}/outils`);
       await rx.click(".tool-card:has-text('Atlas de radiologie')");
@@ -903,6 +917,15 @@ function check(cond, msg) {
       check(await page.locator(".install-app").count() === 0, "appli : l'encart d'installation se ferme");
     }
 
+    // Succès : 21 badges, débloqués selon les réponses, les cachés sans leur nom ; écrans de fête déjà passés
+    await page.goto(BASE + "/succes");
+    await page.waitForSelector(".ach-grid");
+    check(await page.locator(".ach").count() === 21 && /0 \/ 21/.test(await page.textContent(".ach-head"))
+      && /0 \/ 100/.test(await page.textContent("[data-ach=centurion]")), "succès : 21 badges et leur progression (compte sans réponse)");
+    check(/Succès caché/.test(await page.textContent("[data-ach=noctambule]")) || await page.isVisible("[data-ach=noctambule].on"), "succès : les succès cachés gardent leur secret");
+    await page.screenshot({ path: path.join(OUT, "22-succes.png"), fullPage: true });
+    check(celebrations.some((t) => /Niveau|grade/.test(t)), `écran de passage de niveau affiché (${celebrations.join(" | ")})`);
+
     // Bandeau « Nouveautés » sous le bonjour : 3 annonces, les autres à déplier, masquable jusqu'à la prochaine
     await page.goto(BASE + "/");
     await page.waitForSelector(".news");
@@ -981,6 +1004,7 @@ function check(cond, msg) {
       const lctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
       await lctx.route("http://fake.supabase.test/**", backend.route);
       const lp = await lctx.newPage();
+      await closeFx(lp);
       lp.on("pageerror", (e) => errors.push(e.message));
       lp.on("dialog", (d) => d.accept());
       await lp.goto(BASE + "/duels");
@@ -1030,6 +1054,7 @@ function check(cond, msg) {
       const gctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
       await gctx.route("http://fake.supabase.test/**", backend.route);
       const gp = await gctx.newPage();
+      await closeFx(gp);
       await gp.goto(BASE + "/duel/code2");
       await gp.waitForSelector(".duel-invite");
       check(/rejoindre\/inscription\?suite=\/duel\/code2/.test(await gp.getAttribute(".duel-invite a", "href")), "duel par lien : invitation à s'inscrire si pas connecté");

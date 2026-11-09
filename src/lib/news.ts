@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-09", icon: "🏅", title: "Succès à débloquer", to: "/succes",
+    text: "21 badges à collectionner (Sniper, Marathonien, Maître du Gram…), dont 5 cachés. Et maintenant : combos, +XP animé et écran de passage de niveau à partager." },
   { date: "2026-11-09", icon: "⚔️", title: "Tes amis sur l'accueil", to: "/duels",
     text: "Accepte tes demandes d'ami et défie tes amis en un clic, directement depuis l'accueil. Les duels ont aussi leur onglet dans S'entraîner." },
   { date: "2026-11-09", icon: "🦴", title: "Loco : 549 QCM de cours et 12 fiches", ue: "Appareil locomoteur", to: "/libre",

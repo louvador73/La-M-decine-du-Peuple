@@ -1,9 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { listCards, nextSchedule, recordAnswer, toSchedule } from "../api/progress";
+import { listAttempts, listCards, nextSchedule, recordAnswer, toSchedule } from "../api/progress";
+import { loadWallet } from "../api/shop";
+import { useAuth } from "../auth/AuthProvider";
+import { Celebration, XpPop } from "../components/Celebrate";
 import { ArticleLink } from "../components/ArticleLink";
 import { QuestionView } from "../components/QuestionView";
 import { Spinner } from "../components/ui";
 import { clock, fmtScore, plural, whenLabel } from "../lib/format";
+import { bestRun, COMBO_STEPS, comboLabel, play, setSoundOn, soundOn } from "../lib/fx";
+import { levelFor, rankFor, xpFor } from "../lib/game";
 import { emptyAnswer, isAnswered, overrideCorrect, scoreAnswer, type Adjust, type AnswerValue, type Result } from "../lib/scoring";
 import type { Schedule } from "../lib/srs";
 import type { CaseFile, Question, StudyMode, Tag } from "../types";
@@ -59,6 +64,36 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
   const [now, setNow] = useState(Date.now());
   const [duration, setDuration] = useState<number | null>(null);
   const topRef = useRef<HTMLDivElement>(null);
+  const { profile } = useAuth();
+  // Effets de jeu : XP de départ (pour annoncer le passage de niveau), combo, sons.
+  const [baseXp, setBaseXp] = useState<number | null>(null);
+  const shownLevel = useRef(0);
+  const [levelUp, setLevelUp] = useState<number | null>(null);
+  const [combo, setCombo] = useState(0);
+  const [pop, setPop] = useState<{ amount: number; good: boolean; k: number } | null>(null);
+  const [flash, setFlash] = useState<{ n: number; k: number } | null>(null);
+  const [sound, setSound] = useState(soundOn);
+
+  useEffect(() => {
+    Promise.all([listAttempts(), loadWallet()])
+      .then(([attempts, wallet]) => {
+        const xp = xpFor(attempts) + wallet.earnedXp;
+        shownLevel.current = levelFor(xp).level;
+        setBaseXp(xp);
+      })
+      .catch(() => undefined); // sans XP de départ, pas d'annonce de niveau : la session marche quand même
+  }, []);
+
+  const sessionXp = xpFor(slots.filter((s) => s.result && !s.skipped).map((s) => s.result!));
+  useEffect(() => {
+    if (baseXp === null) return;
+    const lvl = levelFor(baseXp + sessionXp).level;
+    if (lvl > shownLevel.current) {
+      shownLevel.current = lvl;
+      setLevelUp(lvl);
+      play("level");
+    }
+  }, [baseXp, sessionXp]);
 
   useEffect(() => {
     listCards()
@@ -114,6 +149,7 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
       setError(`Réponse non enregistrée : ${(e as Error).message}`);
       return;
     }
+    setPop(null);
     if (to >= questions.length) await finish();
     else {
       setIdx(to);
@@ -142,7 +178,17 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
   }
 
   function validate() {
-    patch(idx, { result: scoreAnswer(q, slot.answer) });
+    const result = scoreAnswer(q, slot.answer);
+    patch(idx, { result });
+    setPop({ amount: 10 + Math.round(10 * result.score), good: result.correct, k: Date.now() });
+    if (result.correct) {
+      const n = combo + 1;
+      setCombo(n);
+      if (COMBO_STEPS.includes(n)) { setFlash({ n, k: Date.now() }); play("combo"); } else play("good");
+    } else {
+      setCombo(0);
+      play("bad");
+    }
   }
 
   async function finish(skippedNow?: number) {
@@ -183,11 +229,27 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
 
   if (!schedules) return error ? <div className="alert bad">{error}</div> : <Spinner />;
 
+  const name = profile?.display_name || profile?.username || "Je";
+  const levelUpView = levelUp !== null && (
+    <Celebration
+      pill="Niveau supérieur"
+      big={<span className="celebrate-level">{levelUp}</span>}
+      title={rankFor(levelUp) !== rankFor(levelUp - 1) ? `Nouveau grade : ${rankFor(levelUp)} !` : `Niveau ${levelUp} !`}
+      text={rankFor(levelUp) !== rankFor(levelUp - 1)
+        ? <>Tu passes <strong>{rankFor(levelUp)}</strong>. Continue comme ça 💪</>
+        : <>Tu es toujours <strong>{rankFor(levelUp)}</strong>, encore un peu pour le grade suivant 💪</>}
+      share={{ pill: "NIVEAU SUPÉRIEUR", big: String(levelUp), title: rankFor(levelUp), subtitle: `${name} vient de passer niveau ${levelUp} sur La Médecine du Peuple 🔥` }}
+      fileName={`niveau-${levelUp}.png`}
+      onClose={() => setLevelUp(null)}
+    />
+  );
+
   if (finished) {
     return (
       <>
         {timedOut && <div className="alert">⏱️ Temps écoulé : tes réponses ont été envoyées automatiquement (une question sans réponse compte 0).</div>}
         <Summary mode={mode} label={label} questions={questions} slots={slots} tags={tags} duration={duration} onExit={onExit} />
+        {levelUpView}
       </>
     );
   }
@@ -202,13 +264,19 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
         {left !== null
           ? <span className={"timer" + (left < 5 * 60000 ? " timer-low" : "")} title="Temps restant">⏳ {clock(Math.max(0, left))}</span>
           : timed && <span className="timer">{clock(now - startedAt)}</span>}
+        {!isColle && combo >= 2 && (
+          <span key={combo} className={"combo-pill" + (combo >= 5 ? " hot" : "")} title="Bonnes réponses d'affilée">🔥 x{combo}</span>
+        )}
+        <button type="button" className={"link sound-btn" + (mode === "libre" && !sequential ? "" : " push")}
+          aria-label={sound ? "Couper les sons" : "Activer les sons"} title={sound ? "Couper les sons" : "Activer les sons"}
+          onClick={() => { setSoundOn(!sound); setSound(!sound); }}>{sound ? "🔊" : "🔇"}</button>
         {mode === "libre" && !sequential && (
           <button type="button" className="btn end-btn push" disabled={saving} onClick={endSession}
             title="Arrêter ici et voir le bilan des QCM déjà corrigés">
             Fin de la session
           </button>
         )}
-        <button type="button" className={"link" + (mode === "libre" && !sequential ? "" : " push")} onClick={() => {
+        <button type="button" className="link" onClick={() => {
           const leave = exam ? confirm(timeLimitMs
             ? "Quitter l'épreuve ? Tes réponses ne seront pas enregistrées, et le chrono continue de tourner si tu reviens."
             : "Quitter le dossier ? En mode examen, tes réponses ne seront pas enregistrées.")
@@ -225,7 +293,15 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
 
       {q.case_id && caseById?.get(q.case_id) && <CaseIntro file={caseById.get(q.case_id)!} step={q.case_step} />}
 
-      <div className="card">
+      {flash && (
+        <div key={flash.k} className="combo-flash" aria-live="polite" onAnimationEnd={() => setFlash(null)}>
+          <span className="combo-n">🔥 x{flash.n}</span>
+          <span className="combo-word">{comboLabel(flash.n)} !</span>
+        </div>
+      )}
+
+      <div className={"card fx-card" + (corrected && pop ? (pop.good ? " fx-good" : " fx-bad") : "")}>
+        {corrected && pop && <XpPop key={pop.k} amount={pop.amount} good={pop.good} />}
         <QuestionView
           question={q}
           answer={slot.answer}
@@ -287,6 +363,8 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
           )}
         </div>
       </div>
+
+      {levelUpView}
 
       <nav className="strip" aria-label="Aller à la question">
         {questions.map((qq, i) => {
@@ -387,6 +465,8 @@ function Summary({ mode, label, questions, slots, tags, duration, onExit }: {
   const perfect = done.filter((x) => x.s.result!.correct).length;
   const toAncrage = done.filter((x) => x.s.saved?.state === "ancrage").length;
   const skipped = slots.filter((s) => s.skipped && !s.result).length;
+  const best = bestRun(done.map((x) => x.s.result!.correct));
+  const xp = xpFor(done.map((x) => x.s.result!));
   const [open, setOpen] = useState<number | null>(null);
 
   return (
@@ -399,6 +479,10 @@ function Summary({ mode, label, questions, slots, tags, duration, onExit }: {
             {perfect} sans faute · {plural(toAncrage, "QCM")} {mode === "ancrage" ? "encore en ancrage" : "envoyé" + (toAncrage > 1 ? "s" : "") + " en ancrage"}
             {skipped ? ` · ${plural(skipped, "QCM")} passé${skipped > 1 ? "s" : ""}` : ""}
             {duration ? ` · ${clock(duration)}` : ""}
+          </div>
+          <div className="summary-fx">
+            <span className="summary-xp">+{xp} XP</span>
+            {best >= 2 && <span className="summary-combo">🔥 Meilleur combo : x{best}</span>}
           </div>
         </div>
         <button type="button" className="btn primary" onClick={onExit}>Terminer</button>

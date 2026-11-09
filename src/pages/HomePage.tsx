@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { claimQuest, dailyQuests } from "../api/quests";
 import { loadWallet } from "../api/shop";
@@ -7,12 +7,16 @@ import { listSheets } from "../api/sheets";
 import { createDuel, myDuels, myFriends, removeFriend, requestFriend, DUEL_LOSS_XP, DUEL_SIZE, DUEL_WIN_XP, type Player } from "../api/social";
 import { useAuth } from "../auth/AuthProvider";
 import { LevelBadge, TitleChip } from "../components/Cosmetics";
+import { AchievementBadge } from "../components/AchievementBadge";
+import { Celebration } from "../components/Celebrate";
 import { InstallApp } from "../components/InstallApp";
 import { NewsBanner } from "../components/NewsBanner";
 import { StreakCard } from "../components/StreakCard";
 import { Emblem } from "../components/Emblems";
 import { ErrorBox, Spinner } from "../components/ui";
+import { achievementsFrom, markSeen, seenAchievements, type Achievement } from "../lib/achievements";
 import { plural } from "../lib/format";
+import { play } from "../lib/fx";
 import { levelFor, rankFor, xpFor } from "../lib/game";
 import { newsFor } from "../lib/news";
 import { isDue } from "../lib/srs";
@@ -143,6 +147,13 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {(social.data || social.error) && (
+        <NewAchievements name={name ?? "Je"} list={achievementsFrom({
+          questions: lib.questions, tags: lib.tags, attempts: progress.attempts, duels: social.data?.duels ?? [],
+          bestStreak: streak.best, owned: wallet.owned,
+        })} />
+      )}
 
       <StreakCard s={streak} />
 
@@ -326,5 +337,37 @@ function WelcomePack({ equipped }: { equipped: boolean }) {
         <button type="button" className="link" onClick={close}>Fermer</button>
       </div>
     </section>
+  );
+}
+
+// Annonce les succès débloqués depuis la dernière visite (la première fois, on note simplement ceux déjà acquis).
+function NewAchievements({ list, name }: { list: Achievement[]; name: string }) {
+  const unlocked = list.filter((a) => a.unlocked);
+  const [fresh, setFresh] = useState<Achievement[] | null>(null);
+  const key = unlocked.map((a) => a.id).join(",");
+  useEffect(() => {
+    const seen = seenAchievements();
+    if (!seen) { markSeen(unlocked.map((a) => a.id)); return; }
+    const news = unlocked.filter((a) => !seen.has(a.id));
+    if (news.length) { setFresh(news); play("badge"); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  if (!fresh?.length) return null;
+  const a = fresh[0];
+  const close = () => {
+    const rest = fresh.slice(1);
+    if (!rest.length) markSeen(unlocked.map((x) => x.id));
+    setFresh(rest);
+  };
+  return (
+    <Celebration
+      pill={fresh.length > 1 ? `Nouveau succès · encore ${fresh.length - 1}` : "Nouveau succès"}
+      big={<AchievementBadge a={a} size={130} />}
+      title={a.name}
+      text={<>{a.desc}. <Link to="/succes" onClick={close}>Voir tous mes succès</Link></>}
+      share={{ pill: "NOUVEAU SUCCÈS", big: a.icon, title: a.name, subtitle: `${name} a débloqué « ${a.name} » : ${a.desc.toLowerCase()}` }}
+      fileName={`succes-${a.id}.png`}
+      onClose={close}
+    />
   );
 }

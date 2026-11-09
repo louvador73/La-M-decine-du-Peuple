@@ -32,6 +32,7 @@ import { DuelsPage } from "./pages/DuelsPage";
 import { LeaderboardPage } from "./pages/LeaderboardPage";
 import { ProgressPage } from "./pages/ProgressPage";
 import { RanksPage } from "./pages/RanksPage";
+import { AchievementsPage } from "./pages/AchievementsPage";
 import { LoginPage } from "./pages/LoginPage";
 import { FirstPasswordPage, PasswordPage } from "./pages/PasswordPage";
 import { SheetsPage, SheetView } from "./pages/SheetsPage";
@@ -83,6 +84,7 @@ export function App() {
               <Route index element={<HomePage />} />
               <Route path="progression" element={<ProgressPage />} />
               <Route path="rangs" element={<RanksPage />} />
+              <Route path="succes" element={<AchievementsPage />} />
               <Route path="boutique" element={<ShopPage />} />
               <Route path="classement" element={<LeaderboardPage />} />
               <Route path="duels" element={<DuelsPage />} />
