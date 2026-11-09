@@ -20,17 +20,20 @@ export function SignupPage() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const set = (p: Partial<typeof form>) => setForm((f) => ({ ...f, ...p }));
+  // Année choisie ; à défaut, celle du lien (présélectionnée), si elle est ouverte.
+  const promoId = form.promo_id || (invite?.promos.some((p) => p.id === invite.promo_id) ? invite.promo_id ?? "" : "");
 
   async function submit(e: FormEvent) {
     e.preventDefault();
     setError(null);
     if (form.password !== form.confirm) { setError("Les deux mots de passe ne sont pas identiques."); return; }
+    if (invite?.promos.length && !promoId) { setError("Choisis ton année d'études."); return; }
     if (!form.consent) { setError("Merci d'accepter l'utilisation de tes données pour créer ton compte."); return; }
     setBusy(true);
     try {
       const { username } = await signup({
         code, username: form.username, first_name: form.first_name, last_name: form.last_name, email: form.email,
-        password: form.password, promo_id: invite?.promo_id ?? (form.promo_id || null), consent: form.consent,
+        password: form.password, promo_id: promoId || null, consent: form.consent,
       });
       await signIn(username, form.password);
       navigate(next, { replace: true });
@@ -98,14 +101,20 @@ export function SignupPage() {
               <input className="input" type="email" value={form.email} required maxLength={200} autoComplete="email"
                 onChange={(e) => set({ email: e.target.value })} />
             </label>
-            {!invite.promo_id && invite.promos.length > 0 && (
-              <label className="field">
-                <span>Ta promo</span>
-                <select className="input" value={form.promo_id} onChange={(e) => set({ promo_id: e.target.value })}>
-                  <option value="">— Je choisirai plus tard —</option>
-                  {invite.promos.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-                </select>
-              </label>
+            {invite.promos.length > 0 && (
+              <div className="field">
+                <span>Ton année</span>
+                <div className="choice-grid year-choice" role="radiogroup" aria-label="Ton année">
+                  {invite.promos.map((p) => (
+                    <button type="button" key={p.id} role="radio" aria-checked={promoId === p.id}
+                      className={"choice" + (promoId === p.id ? " on" : "")} onClick={() => set({ promo_id: p.id })}>
+                      <span className="choice-name">{p.level ?? p.name}</span>
+                      <span className="muted small">{p.name}</span>
+                    </button>
+                  ))}
+                </div>
+                <small className="muted">Tu verras les QCM, annales et fiches de ton année. Tu pourras en changer dans Communauté → Classement.</small>
+              </div>
             )}
             <div className="grid-2">
               <label className="field">

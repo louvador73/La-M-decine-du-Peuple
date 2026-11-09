@@ -791,8 +791,15 @@ function check(cond, msg) {
       await page.waitForSelector("text=Atlas ECG");
       await page.click("text=Déconnexion");
       await page.waitForSelector("button:has-text('Se connecter')");
+      // Le lien P2 présélectionne P2 ; le lien « instagram » présélectionne D1, mais on peut choisir son année.
       await page.goto(`${BASE}/rejoindre/p2-2026`);
-      await page.waitForSelector("text=Crée ton compte gratuitement");
+      await page.waitForSelector(".year-choice [aria-checked=true]");
+      check((await page.textContent(".year-choice [aria-checked=true]")).includes("P2"), "inscription : le lien P2 présélectionne l'année P2");
+      await page.goto(`${BASE}/rejoindre/instagram`);
+      await page.waitForSelector(".year-choice [aria-checked=true]");
+      check((await page.textContent(".year-choice [aria-checked=true]")).includes("D1"), "inscription : le lien D1 présélectionne l'année D1");
+      await page.click(".year-choice .choice:has-text('P2')");
+      await shot("21c-choix-annee");
       await page.fill(".signup-card input[autocomplete=username]", "lea.p2");
       await page.fill("input[autocomplete=given-name]", "Léa");
       await page.fill("input[autocomplete=family-name]", "Martin");
@@ -802,7 +809,7 @@ function check(cond, msg) {
       await page.check(".consent input");
       await page.click("button:has-text('Créer mon compte')");
       await page.waitForSelector("text=Bonjour lea.p2");
-      check(backend.db.profiles.find((x) => x.username === "lea.p2")?.promo_id === promoP2.id, "inscription par le lien P2 : compte rangé dans la promo P2");
+      check(backend.db.profiles.find((x) => x.username === "lea.p2")?.promo_id === promoP2.id, "inscription : l'année choisie (P2) l'emporte sur celle du lien");
       await page.goto(`${BASE}/libre`);
       await page.waitForSelector("text=Endocrinologie");
       check(!(await page.isVisible(`text=${ueD1.name}`)), "P2 : seules les UE de P2 sont proposées");

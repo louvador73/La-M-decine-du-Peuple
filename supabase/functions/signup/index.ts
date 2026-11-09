@@ -46,7 +46,8 @@ Deno.serve(async (req) => {
     && (link.max_uses === null || link.uses < link.max_uses);
   if (!valid) return json({ error: INVALID_LINK }, 404);
 
-  const { data: promos } = await admin.from("promos").select("id, name").order("name");
+  // Promos ouvertes aux inscriptions : l'étudiant choisit son année (D1, P2…) ; le lien ne fait que la présélectionner.
+  const { data: promos } = await admin.from("promos").select("id, name, level").eq("open", true).order("name");
 
   if (body.action === "check") {
     return json({ label: link.label, promo_id: link.promo_id, promos: promos ?? [] });
@@ -61,7 +62,8 @@ Deno.serve(async (req) => {
   const lastName = text(body.last_name, 60);
   const email = text(body.email, 200).toLowerCase();
   const password = String(body.password ?? "");
-  const promoId = link.promo_id ?? (promos?.some((p) => p.id === body.promo_id) ? String(body.promo_id) : null);
+  const promoId = promos?.some((p) => p.id === body.promo_id) ? String(body.promo_id) : link.promo_id;
+  if (promos?.length && !promoId) return json({ error: "Choisis ton année d'études" }, 400);
 
   if (!USERNAME_RE.test(username)) {
     return json({ error: "Pseudo invalide : 3 à 32 caractères, lettres sans accent, chiffres, . _ -" }, 400);

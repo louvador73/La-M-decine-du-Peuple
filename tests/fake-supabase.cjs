@@ -425,7 +425,10 @@ function createBackend() {
       const valid = link && link.active && (!link.expires_at || Date.parse(link.expires_at) > Date.now())
         && (link.max_uses == null || link.uses < link.max_uses);
       if (!valid) return reply(404, { error: "Ce lien d'invitation n'est plus valide. Demande un nouveau lien." });
-      if (body.action === "check") return reply(200, { label: link.label, promo_id: link.promo_id, promos: db.promos.map(({ id, name }) => ({ id, name })) });
+      const open = db.promos.filter((x) => x.open !== false);
+      if (body.action === "check") return reply(200, { label: link.label, promo_id: link.promo_id, promos: open.map(({ id, name, level }) => ({ id, name, level })) });
+      const promoId = open.some((x) => x.id === body.promo_id) ? body.promo_id : link.promo_id;
+      if (open.length && !promoId) return reply(400, { error: "Choisis ton année d'études" });
       const username = String(body.username || "").toLowerCase();
       if (!/^[a-z0-9._-]{3,32}$/.test(username)) return reply(400, { error: "Pseudo invalide" });
       if (!body.first_name || !body.last_name) return reply(400, { error: "Prénom et nom obligatoires" });
@@ -439,7 +442,7 @@ function createBackend() {
       const id = addUser(username, body.password, "user", null, false);
       Object.assign(db.profiles.find((x) => x.id === id), {
         first_name: body.first_name, last_name: body.last_name, contact_email: String(body.email).toLowerCase(),
-        promo_id: link.promo_id || body.promo_id || null, invite_code: link.code,
+        promo_id: promoId || null, invite_code: link.code,
       });
       return reply(200, { username });
     }
