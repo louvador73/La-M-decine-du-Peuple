@@ -374,11 +374,11 @@ button.qlink { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: 
 
 /* ---------- Accueil ludique ---------- */
 
-:root { --q-qcm: #4f46e5; --q-ancrage: #c2410c; --q-fiches: #0f766e; --gold: #ca8a04; }
+:root { --q-qcm: #4f46e5; --q-ancrage: #c2410c; --q-fiches: #0f766e; --q-duel: #be123c; --gold: #ca8a04; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --q-qcm: #818cf8; --q-ancrage: #fb923c; --q-fiches: #2dd4bf; --gold: #facc15; }
+  :root:not([data-theme="light"]) { --q-qcm: #818cf8; --q-ancrage: #fb923c; --q-fiches: #2dd4bf; --q-duel: #fb7185; --gold: #facc15; }
 }
-:root[data-theme="dark"] { --q-qcm: #818cf8; --q-ancrage: #fb923c; --q-fiches: #2dd4bf; --gold: #facc15; }
+:root[data-theme="dark"] { --q-qcm: #818cf8; --q-ancrage: #fb923c; --q-fiches: #2dd4bf; --q-duel: #fb7185; --gold: #facc15; }
 
 .player {
   display: flex; align-items: center; gap: 16px; margin: 20px 0 8px; padding: 18px;
@@ -402,7 +402,8 @@ button.qlink { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: 
 .streak.on { color: var(--q-ancrage); font-weight: 700; }
 
 .quest-heading { font-size: 18px; margin: 24px 0 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-.quests { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+.quests { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+@media (max-width: 1100px) { .quests { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 760px) { .quests { grid-template-columns: 1fr; } }
 .quest {
   --q: var(--accent);
@@ -415,6 +416,12 @@ button.qlink { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: 
 .quest-qcm { --q: var(--q-qcm); }
 .quest-ancrage { --q: var(--q-ancrage); }
 .quest-fiches { --q: var(--q-fiches); }
+.quest-duel { --q: var(--q-duel); }
+.home-friends { margin: 4px 0 14px; }
+.btn-duel { background: var(--q-duel); border-color: var(--q-duel); color: #fff; font-weight: 700; }
+.btn-duel:hover:not(:disabled) { border-color: var(--q-duel); filter: brightness(1.08); }
+.home-friends .toolbar h2 { margin: 0; }
+.friend-request { background: color-mix(in srgb, var(--q-duel) 8%, transparent); border-radius: 10px; padding-left: 10px; padding-right: 10px; }
 .quest.advised { border-color: var(--q); animation: quest-glow 2.4s ease-in-out infinite; }
 @keyframes quest-glow {
   50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--q) 25%, transparent), 0 8px 24px color-mix(in srgb, var(--q) 25%, transparent); }

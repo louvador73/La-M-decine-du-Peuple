@@ -1,9 +1,10 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { claimQuest, dailyQuests } from "../api/quests";
 import { loadWallet } from "../api/shop";
 import { getStreak } from "../api/streak";
 import { listSheets } from "../api/sheets";
+import { createDuel, myDuels, myFriends, removeFriend, requestFriend, DUEL_SIZE, DUEL_WIN_XP, type Player } from "../api/social";
 import { useAuth } from "../auth/AuthProvider";
 import { LevelBadge, TitleChip } from "../components/Cosmetics";
 import { InstallApp } from "../components/InstallApp";
@@ -19,7 +20,7 @@ import { useAsync } from "../lib/useAsync";
 import { useLibrary, useProgress } from "../lib/useLibrary";
 import type { DailyQuest } from "../types";
 
-type QuestId = "qcm" | "ancrage" | "fiches";
+type QuestId = "qcm" | "ancrage" | "fiches" | "duel";
 
 interface Quest {
   id: QuestId;
@@ -41,6 +42,13 @@ const ICONS: Record<QuestId, ReactNode> = {
   ancrage: <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5zm-1 14.2-3.7-3.7 1.4-1.4 2.3 2.3 4.6-4.6 1.4 1.4z" />,
   // Livre : relire ses cours.
   fiches: <path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2zm2 14v2h10v-2zm2-11v2h7V6zm0 4v2h7v-2z" />,
+  // Deux épées croisées : défier un ami.
+  duel: (
+    <g fill="none" stroke="var(--q)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2" />
+      <path d="M14.5 6.5 18 3h3v3l-3.5 3.5M5 14l4 4M7 17l-3 3M3 19l2 2" />
+    </g>
+  ),
 };
 
 // Accueil façon écran de sélection de quête : profil du joueur, puis trois façons de réviser.
@@ -52,6 +60,11 @@ export function HomePage() {
   const daily = useAsync(async () => {
     const [quests, wallet, streak] = await Promise.all([dailyQuests(), loadWallet(), getStreak()]);
     return { quests, wallet, streak };
+  }, []);
+  // Amis et duels : chargés à part, la page s'affiche même si cette partie échoue.
+  const social = useAsync(async () => {
+    const [friends, duels] = await Promise.all([myFriends(), myDuels()]);
+    return { friends, duels };
   }, []);
   const e4 = daily.error;
   if (e1 || e2 || e3 || e4) return <ErrorBox message={(e1 || e2 || e3 || e4)!} />;
@@ -70,8 +83,13 @@ export function HomePage() {
   const { level, into, needed } = levelFor(xp);
   const name = profile?.display_name || profile?.username;
 
-  // La quête conseillée : d'abord les erreurs à revoir, sinon de nouveaux QCM, sinon la lecture.
-  const advised: QuestId = due > 0 ? "ancrage" : fresh > 0 ? "qcm" : "fiches";
+  const friends = social.data?.friends ?? [];
+  const pals = friends.filter((f) => f.status === "ami");
+  const toPlay = (social.data?.duels ?? []).filter((d) => d.my_score === null && !d.expired).length;
+  const received = friends.filter((f) => f.status === "reçue").length;
+
+  // La quête conseillée : d'abord les erreurs à revoir, puis un défi en attente, sinon de nouveaux QCM, sinon la lecture.
+  const advised: QuestId = due > 0 ? "ancrage" : toPlay > 0 ? "duel" : fresh > 0 ? "qcm" : "fiches";
 
   const quests: Quest[] = [
     {
@@ -93,6 +111,16 @@ export function HomePage() {
       pitch: "Mode calme : parcours les fiches de cours, matière par matière.",
       icon: ICONS.fiches, count: sheets.length, countLabel: sheets.length > 1 ? "fiches de cours" : "fiche de cours",
       to: "/fiches", cta: "Ouvrir la bibliothèque",
+    },
+    {
+      id: "duel", kind: "Duel", title: "Défier un ami",
+      pitch: `${DUEL_SIZE} QCM chronométrés, les mêmes pour vous deux : le gagnant prend +${DUEL_WIN_XP} XP.`,
+      icon: ICONS.duel,
+      count: toPlay || pals.length, countLabel: toPlay ? (toPlay > 1 ? "défis à relever" : "défi à relever") : pals.length > 1 ? "amis" : "ami",
+      to: "/duels", cta: toPlay ? "Relever le défi" : "Lancer un duel",
+      extra: received
+        ? <Link className="quest-alt" to="/duels">{plural(received, "demande")} d'ami à accepter</Link>
+        : <Link className="quest-alt" to="/duels">ou envoyer un lien de défi</Link>,
     },
   ];
 
@@ -140,12 +168,80 @@ export function HomePage() {
         ))}
       </div>
 
+      {social.data && <HomeFriends friends={friends} onChange={social.reload} />}
+
       <DailyQuests quests={todayQuests} onClaimed={daily.reload} />
 
       <p className="center muted small">
         <Link to="/classement">Voir le classement de ma promo</Link> · <Link to="/progression">Ma progression détaillée</Link>
       </p>
     </>
+  );
+}
+
+// Mes amis, sur l'accueil : demandes reçues à accepter, amis à défier en un clic (duel toutes matières).
+function HomeFriends({ friends, onChange }: { friends: Player[]; onChange: () => void }) {
+  const navigate = useNavigate();
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const received = friends.filter((f) => f.status === "reçue");
+  const pals = friends.filter((f) => f.status === "ami");
+
+  async function act(id: string, fn: () => Promise<void>) {
+    setBusy(id);
+    setError(null);
+    try { await fn(); onChange(); } catch (e) { setError((e as Error).message); } finally { setBusy(null); }
+  }
+  async function challenge(id: string) {
+    setBusy(id);
+    setError(null);
+    try {
+      const d = await createDuel(id, null);
+      navigate(`/duel/${d.code}`);
+    } catch (e) {
+      setError((e as Error).message);
+      setBusy(null);
+    }
+  }
+
+  return (
+    <section className="card home-friends">
+      <div className="toolbar">
+        <h2>👥 Mes amis</h2>
+        <Link className="link small" to="/duels">{pals.length || received.length ? "Tout voir" : "Ajouter des amis"} ▸</Link>
+      </div>
+      {error && <div className="alert bad">{error}</div>}
+      {received.length > 0 && (
+        <ul className="duel-list">
+          {received.map((p) => (
+            <li key={p.id} className="duel-row friend-request">
+              <span>🔔 <strong>{p.name}</strong> veut être ton ami</span>
+              <span className="row-actions">
+                <button type="button" className="btn small-btn primary" disabled={busy === p.id} onClick={() => act(p.id, () => requestFriend(p.id))}>Accepter</button>
+                <button type="button" className="link small" disabled={busy === p.id} onClick={() => act(p.id, () => removeFriend(p.id))}>Refuser</button>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {pals.length > 0 ? (
+        <ul className="duel-list">
+          {pals.slice(0, 6).map((p) => (
+            <li key={p.id} className="duel-row">
+              <span><strong>{p.name}</strong> <span className="muted small">{p.promo}</span></span>
+              <button type="button" className="btn small-btn btn-duel" disabled={busy === p.id} onClick={() => challenge(p.id)}>
+                {busy === p.id ? "…" : "⚔️ Défier"}
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : received.length === 0 && (
+        <p className="muted small">
+          Pas encore d'amis sur le site. <Link to="/duels">Cherche leur pseudo</Link>, ou envoie-leur un lien de défi : relever ton défi vous rend amis.
+        </p>
+      )}
+      {pals.length > 6 && <p className="muted small"><Link to="/duels">Voir tes {pals.length} amis</Link></p>}
+    </section>
   );
 }
 

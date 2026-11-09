@@ -265,7 +265,8 @@ function check(cond, msg) {
     // Mode examen (ex-colle) de 10 QCM, chronométré, corrigé à la fin : choisi avant la session
     const attemptsBeforeColle = backend.db.attempts.length;
     await page.click(".nav >> text=S'entraîner");
-    check(await page.locator(".modes .mode-tab").count() === 3, "S'entraîner : QCM, Dossiers, Ancrage (plus d'onglet Colle)");
+    check(await page.locator(".modes .mode-tab").count() === 4 && !(await page.isVisible(".modes >> text=Colle")) && await page.isVisible(".modes >> text=Duels"),
+      "S'entraîner : QCM, Dossiers, Ancrage et Duels (plus d'onglet Colle)");
     await page.click("button.chip:text-is('Réponses multiples')");
     await page.click("button.chip:text-is('Mode examen (à la fin)')");
     await page.click("button.chip:text-is('10')");
@@ -986,9 +987,18 @@ function check(cond, msg) {
       await lp.fill("input[autocomplete=username]", "lounis");
       await lp.fill("input[type=password]", "motdepasse1");
       await lp.click("button:has-text('Se connecter')");
-      await lp.click(".friends >> button:has-text('Accepter')");
+      // Accueil : la demande d'ami s'accepte depuis la carte « Mes amis », et la quête « Duel » est proposée.
+      await lp.waitForSelector(".friends");
+      await lp.goto(BASE + "/");
+      await lp.waitForSelector(".home-friends .friend-request");
+      check(await lp.isVisible("[data-quest=duel] .quest-icon") && await lp.isVisible("[data-quest=duel] >> text=1 demande d'ami à accepter"),
+        "accueil : quête Duel avec les demandes d'ami en attente");
+      await lp.click(".home-friends .friend-request >> button:has-text('Accepter')");
+      await lp.waitForSelector(".home-friends .duel-row:has-text('Karim') >> button:has-text('Défier')");
+      check(backend.db.friendships.length === 1 && backend.db.friendships[0].accepted, "amis : demande envoyée puis acceptée depuis l'accueil");
+      await lp.screenshot({ path: path.join(OUT, "33b-accueil-amis.png"), fullPage: true });
+      await lp.goto(BASE + "/duels");
       await lp.waitForSelector(".friends >> text=Amis (1)");
-      check(backend.db.friendships.length === 1 && backend.db.friendships[0].accepted, "amis : demande envoyée puis acceptée");
       await page.reload();
       await page.click(".duel-new button.chip:has-text('Lounis')");
       await page.click(".duel-launch");

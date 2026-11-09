@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-09", icon: "⚔️", title: "Tes amis sur l'accueil", to: "/duels",
+    text: "Accepte tes demandes d'ami et défie tes amis en un clic, directement depuis l'accueil. Les duels ont aussi leur onglet dans S'entraîner." },
   { date: "2026-11-09", icon: "🦴", title: "Loco : 549 QCM de cours et 12 fiches", ue: "Appareil locomoteur", to: "/libre",
     text: "Les QCM des 12 cours des SEPI 1, 2 et 4 (imagerie, histologie, hanche, genou, marche, rééducation), corrigés proposition par proposition, et les cours en PDF dans Fiches de cours." },
   { date: "2026-11-08", icon: "💚", title: "Supportez-nous", to: "/soutenir",
