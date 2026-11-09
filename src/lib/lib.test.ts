@@ -452,6 +452,9 @@ describe("parcours de l'accueil", () => {
   it("passe la leçon en or quand la dernière réponse à chaque QCM est juste", () => {
     const last = new Map(Array.from({ length: 10 }, (_, i) => att(`q${i}`, 1)));
     expect(buildPath("ue", qs, tags, last)[0].lessons[0].state).toBe("gold");
+  });
+});
+
 describe("récap du mois", async () => {
   const { recapFor, prevMonth, recapMonths, monthLabel } = await import("./recap");
   const at = (q: string, score: number, iso: string) => ({ question_id: q, score, created_at: iso });
