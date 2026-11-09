@@ -383,6 +383,7 @@ function NewAchievements({ list, name }: { list: Achievement[]; name: string }) 
       title={a.name}
       text={<>{a.desc}. <Link to="/succes" onClick={close}>Voir tous mes succès</Link></>}
       share={{ pill: "NOUVEAU SUCCÈS", big: a.icon, title: a.name, subtitle: `${name} a débloqué « ${a.name} » : ${a.desc.toLowerCase()}` }}
+      message={`🏅 J'ai débloqué le succès « ${a.name} » sur La Médecine du Peuple (${a.desc.toLowerCase()}). Tu fais mieux ? 😏`}
       fileName={`succes-${a.id}.png`}
       onClose={close}
     />
@@ -401,7 +402,7 @@ function RecapBanner({ attempts }: { attempts: { created_at: string }[] }) {
     <section className="card recap-banner">
       <span className="recap-banner-icon" aria-hidden="true">🎁</span>
       <div><strong>Ton récap de {monthLabel(last).split(" ")[0]} est prêt !</strong><br />
-        <span className="muted small">Tes QCM, ta matière n°1, ton rythme et ton classement, à partager en story.</span></div>
+        <span className="muted small">Tes QCM, ta matière n°1, ton rythme et ton classement, à envoyer à tes amis.</span></div>
       <div className="welcome-actions">
         <Link className="btn primary" to={`/recap?mois=${last}`} onClick={close}>Voir mon récap</Link>
         <button type="button" className="link" onClick={close}>Plus tard</button>

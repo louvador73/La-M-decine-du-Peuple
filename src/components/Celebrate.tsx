@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { shareCard, type ShareCard } from "../lib/shareCard";
+import { shareToFriends, type ShareCard } from "../lib/shareCard";
 
 const COLORS = ["#14b8a6", "#5eead4", "#fbbf24", "#f472b6", "#ffffff", "#0f766e"];
 
@@ -30,9 +30,9 @@ export function XpPop({ amount, good }: { amount: number; good: boolean }) {
   return <span className={"xp-pop" + (good ? " good" : "")} aria-live="polite">+{amount} XP</span>;
 }
 
-// Plein écran de fête : passage de niveau, nouveau succès… avec partage en story.
-export function Celebration({ pill, big, title, text, share, fileName, onClose }: {
-  pill: string; big: ReactNode; title: string; text: ReactNode; share?: ShareCard; fileName?: string; onClose: () => void;
+// Plein écran de fête : passage de niveau, nouveau succès… avec partage à ses amis.
+export function Celebration({ pill, big, title, text, share, message, fileName, onClose }: {
+  pill: string; big: ReactNode; title: string; text: ReactNode; share?: ShareCard; message?: string; fileName?: string; onClose: () => void;
 }) {
   const [msg, setMsg] = useState<string | null>(null);
   useEffect(() => {
@@ -49,16 +49,23 @@ export function Celebration({ pill, big, title, text, share, fileName, onClose }
         <h2 className="celebrate-title">{title}</h2>
         <p className="celebrate-text">{text}</p>
         <div className="celebrate-actions">
-          {share && (
-            <button type="button" className="btn" onClick={async () => {
-              const how = await shareCard(share, fileName ?? "la-medecine-du-peuple.png");
-              if (how === "downloaded") setMsg("Image téléchargée : ajoute-la à ta story Instagram 📸");
-            }}>📸 Partager en story</button>
-          )}
+          {message && <ShareButton message={message} card={share} fileName={fileName} onDone={setMsg} />}
           <button type="button" className="btn primary" onClick={onClose} autoFocus>Continuer</button>
         </div>
         {msg && <p className="muted small">{msg}</p>}
       </div>
     </div>
+  );
+}
+
+// Bouton « Partager à mes amis » (message + lien d'inscription, image jointe quand l'appli l'accepte).
+export function ShareButton({ message, card, fileName, label = "📤 Partager à mes amis", className = "btn", onDone }: {
+  message: string; card?: ShareCard; fileName?: string; label?: string; className?: string; onDone: (msg: string | null) => void;
+}) {
+  return (
+    <button type="button" className={className} onClick={async () => {
+      const how = await shareToFriends(message, card, fileName);
+      onDone(how === "copied" ? "Message copié : colle-le dans ta conversation avec tes amis 📋" : null);
+    }}>{label}</button>
   );
 }

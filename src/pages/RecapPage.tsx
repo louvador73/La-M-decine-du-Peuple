@@ -3,10 +3,10 @@ import { Link, useSearchParams } from "react-router-dom";
 import { leaderboard } from "../api/leaderboard";
 import { myDuels } from "../api/social";
 import { useAuth } from "../auth/AuthProvider";
+import { ShareButton } from "../components/Celebrate";
 import { ErrorBox, Spinner } from "../components/ui";
 import { questionInfoFrom } from "../lib/achievements";
 import { currentMonth, monthLabel, prevMonth, recapFor, recapMonths, type Recap } from "../lib/recap";
-import { shareCard } from "../lib/shareCard";
 import { useAsync } from "../lib/useAsync";
 import { useLibrary, useProgress } from "../lib/useLibrary";
 
@@ -72,20 +72,17 @@ export function RecapPage() {
           {s.body}
           {last && recap.answers > 0 && (
             <div className="recap-actions">
-              <button type="button" className="btn primary" onClick={() => shareCard({
-                pill: `MON MOIS DE ${recap.label.split(" ")[0].toUpperCase()}`,
-                big: "📊",
-                title: `${name}`,
-                subtitle: "",
-                lines: [
-                  [fmt(recap.answers), "QCM répondus"],
-                  [`${recap.rate} %`, "sans faute"],
-                  [recap.ues[0]?.name ?? `${recap.activeDays} j`, recap.ues[0] ? "ma matière n°1" : "d'entraînement"],
-                  rank.data ? [`${rank.data.rank}ᵉ`, `sur ${rank.data.of} de ma promo`] : [fmt(recap.xp), "XP gagnés"],
-                ],
-              }, `recap-${month}.png`).then((how) => how === "downloaded" && setMsg("Image téléchargée : ajoute-la à ta story 📸"))}>
-                📸 Partager mon récap
-              </button>
+              <ShareButton className="btn primary" label="📤 Partager mon récap à mes amis" fileName={`recap-${month}.png`} onDone={setMsg}
+                card={{
+                  pill: `MON MOIS DE ${recap.label.split(" ")[0].toUpperCase()}`, big: "📊", title: name, subtitle: "",
+                  lines: [
+                    [fmt(recap.answers), "QCM répondus"],
+                    [`${recap.rate} %`, "sans faute"],
+                    [recap.ues[0]?.name ?? `${recap.activeDays} j`, recap.ues[0] ? "ma matière n°1" : "d'entraînement"],
+                    rank.data ? [`${rank.data.rank}ᵉ`, `sur ${rank.data.of} de ma promo`] : [fmt(recap.xp), "XP gagnés"],
+                  ],
+                }}
+                message={`📊 Mon mois de ${recap.label.split(" ")[0]} sur La Médecine du Peuple : ${fmt(recap.answers)} QCM, ${recap.rate} % sans faute${recap.ues[0] ? `, matière n°1 : ${recap.ues[0].name}` : ""}${rank.data ? `, ${rank.data.rank}ᵉ de ma promo` : ""}. Et toi ? 👀`} />
               <button type="button" className="btn" onClick={() => setI(0)}>Revoir</button>
             </div>
           )}
@@ -144,7 +141,7 @@ function slidesFor(r: Recap, rank: { rank: number; of: number } | null, ongoing:
   });
   out.push({
     key: "fin", pill: "À partager",
-    body: <><div className="recap-big">🎉</div><h2 className="recap-title">Bravo pour ce mois !</h2><p className="recap-text">Partage ton récap en story et tague @la.medecine.du.peuple.</p></>,
+    body: <><div className="recap-big">🎉</div><h2 className="recap-title">Bravo pour ce mois !</h2><p className="recap-text">Envoie ton récap à tes amis et lance-leur le défi pour le mois prochain.</p></>,
   });
   return out;
 }

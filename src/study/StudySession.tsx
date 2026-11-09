@@ -239,6 +239,7 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
         ? <>Tu passes <strong>{rankFor(levelUp)}</strong>. Continue comme ça 💪</>
         : <>Tu es toujours <strong>{rankFor(levelUp)}</strong>, encore un peu pour le grade suivant 💪</>}
       share={{ pill: "NIVEAU SUPÉRIEUR", big: String(levelUp), title: rankFor(levelUp), subtitle: `${name} vient de passer niveau ${levelUp} sur La Médecine du Peuple 🔥` }}
+      message={`🔥 Je viens de passer niveau ${levelUp} (${rankFor(levelUp)}) sur La Médecine du Peuple ! Viens réviser avec moi et me défier en duel ⚔️`}
       fileName={`niveau-${levelUp}.png`}
       onClose={() => setLevelUp(null)}
     />

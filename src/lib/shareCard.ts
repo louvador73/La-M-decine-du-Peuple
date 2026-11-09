@@ -1,4 +1,4 @@
-// Image à partager en story (1080 × 1920) aux couleurs du compte Instagram : vert canard, grille blanche,
+// Image jointe aux messages « Partager à mes amis » (1080 × 1920) aux couleurs du compte Instagram : vert canard, grille blanche,
 // pastille en capitales, gros titre blanc, pied de page « @la.medecine.du.peuple ».
 export interface ShareCard {
   pill: string;      // ex. « NIVEAU SUPÉRIEUR »
@@ -89,22 +89,34 @@ function wrap(g: CanvasRenderingContext2D, text: string, x: number, y: number, m
   lines.forEach((l, i) => g.fillText(l, x, y + i * lh));
 }
 
-// Partage natif (téléphone) ou téléchargement de l'image.
-export async function shareCard(card: ShareCard, fileName: string): Promise<"shared" | "downloaded"> {
-  const canvas = drawShareCard(card);
-  const blob = await new Promise<Blob>((ok) => canvas.toBlob((b) => ok(b!), "image/png"));
-  const file = new File([blob], fileName, { type: "image/png" });
+// Lien d'inscription du site (choix de l'année à l'inscription), joint aux messages envoyés aux amis.
+export function inviteUrl(): string {
+  return `${location.origin}/rejoindre/inscription`;
+}
+
+// « Partager à mes amis » : feuille de partage du téléphone (WhatsApp, Messages, Snapchat…) avec le message,
+// le lien d'inscription et, si l'appli l'accepte, l'image ; sinon le message est copié pour être collé.
+export async function shareToFriends(message: string, card?: ShareCard, fileName = "la-medecine-du-peuple.png"): Promise<"shared" | "copied" | "cancelled"> {
+  const text = `${message}\n👉 ${inviteUrl()}`;
   const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean };
-  if (nav.canShare?.({ files: [file] })) {
+  if (nav.share) {
+    let files: File[] | undefined;
+    if (card) {
+      const blob = await new Promise<Blob | null>((ok) => drawShareCard(card).toBlob(ok, "image/png"));
+      if (blob) files = [new File([blob], fileName, { type: "image/png" })];
+    }
+    const data: ShareData = files && nav.canShare?.({ files, text }) ? { files, text } : { text };
     try {
-      await nav.share({ files: [file], text: `${card.subtitle} · La Médecine du Peuple` });
+      await nav.share(data);
       return "shared";
-    } catch { /* partage annulé : on télécharge */ }
+    } catch (e) {
+      if ((e as Error).name === "AbortError") return "cancelled";
+    }
   }
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = fileName;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  return "downloaded";
+  try {
+    await navigator.clipboard.writeText(text);
+    return "copied";
+  } catch {
+    return "cancelled";
+  }
 }

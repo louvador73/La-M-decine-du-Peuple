@@ -352,7 +352,12 @@ function check(cond, msg) {
     check(/\d+/.test(await page.textContent(".recap-big")), "récap : nombre de QCM du mois");
     await page.screenshot({ path: path.join(OUT, "24-recap.png") });
     for (let k = 0; k < 10 && !(await page.isVisible(".recap-story[data-slide=fin]")); k++) await page.click(".recap-tap.next");
-    check(await page.isVisible("text=Partager mon récap") && await page.locator(".recap-bars span").count() >= 6, "récap : dernière diapo avec le partage en story");
+    check(await page.isVisible("text=Partager mon récap à mes amis") && await page.locator(".recap-bars span").count() >= 6, "récap : dernière diapo avec le partage à ses amis");
+    await ctx.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.click("text=Partager mon récap à mes amis");
+    await page.waitForSelector("text=Message copié");
+    const sent = await page.evaluate(() => navigator.clipboard.readText());
+    check(/Mon mois de .* QCM/.test(sent) && sent.includes("/rejoindre/inscription"), "récap : message pour les amis avec le lien d'inscription");
     await page.goto(`${BASE}/classement`);
     await page.waitForSelector(".board-row.me");
     await page.goto(`${BASE}/admin/promos`);

@@ -1261,10 +1261,11 @@ a.news-item:hover { background: var(--accent-soft); }
 .recap-tap.prev { left: 0; }
 .recap-tap.next { right: 0; width: 65%; }
 .recap-slide {
-  position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative; z-index: 3; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center; padding: 48px 22px 28px; gap: 10px; animation: recap-in .45s ease-out;
+  pointer-events: none; /* les touches passent aux zones avancer / revenir, sauf sur les boutons */
 }
-.recap-slide .btn, .recap-slide a, .recap-actions { position: relative; z-index: 4; }
+.recap-slide .btn, .recap-slide a, .recap-actions { pointer-events: auto; }
 @keyframes recap-in { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
 .recap-pill { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #0f766e; background: #fff; padding: 5px 12px; border-radius: 999px; }
 .recap-big { font-size: 76px; font-weight: 900; line-height: 1.05; text-shadow: 0 6px 24px rgba(0,0,0,.25); animation: pop-in .6s cubic-bezier(.2,1.4,.4,1); }

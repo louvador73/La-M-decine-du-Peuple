@@ -4,11 +4,11 @@ import { playerCard } from "../api/player";
 import { listItems } from "../api/shop";
 import { createDuel, requestFriend } from "../api/social";
 import { AchievementBadge } from "../components/AchievementBadge";
+import { ShareButton } from "../components/Celebrate";
 import { LevelBadge, TitleChip } from "../components/Cosmetics";
 import { ErrorBox, Spinner } from "../components/ui";
 import { ACHIEVEMENT_COUNT, unlockedFrom } from "../lib/achievements";
 import { levelFor, rankFor } from "../lib/game";
-import { shareCard } from "../lib/shareCard";
 import { useAsync } from "../lib/useAsync";
 
 const fmt = (n: number) => Number(n).toLocaleString("fr-FR");
@@ -101,12 +101,10 @@ export function PlayerPage() {
         <div className="player-actions">
           {card.is_me ? (
             <>
-              <button type="button" className="btn primary" onClick={() => shareCard({
-                pill: "MA CARTE JOUEUR", big: String(level), title: rank,
-                subtitle: `${card.name} · ${fmt(card.answers)} QCM · ${rate} % sans faute · ${badges.length} succès`,
-              }, "ma-carte-joueur.png").then((how) => how === "downloaded" && setMsg("Image téléchargée : ajoute-la à ta story 📸"))}>
-                📸 Partager ma carte
-              </button>
+              <ShareButton className="btn primary" label="📤 Partager ma carte à mes amis" fileName="ma-carte-joueur.png" onDone={setMsg}
+                card={{ pill: "MA CARTE JOUEUR", big: String(level), title: rank,
+                  subtitle: `${card.name} · ${fmt(card.answers)} QCM · ${rate} % sans faute · ${badges.length} succès` }}
+                message={`🪪 Ma carte sur La Médecine du Peuple : niveau ${level} (${rank}), ${fmt(card.answers)} QCM, ${rate} % sans faute, ${badges.length} succès. Viens me défier en duel ⚔️`} />
               <Link className="btn" to="/recap">📊 Mon récap du mois</Link>
               <Link className="btn" to="/succes">Mes succès</Link>
             </>
