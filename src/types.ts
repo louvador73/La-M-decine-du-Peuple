@@ -164,6 +164,7 @@ export interface LeaderboardRow {
   frame: string | null;
   title: string | null;
   color: string | null;
+  player_id?: string; // pour ouvrir la carte du joueur
 }
 
 // Dossier progressif : énoncé clinique commun à une suite de QCM liés.

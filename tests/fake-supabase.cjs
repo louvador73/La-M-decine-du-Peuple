@@ -16,7 +16,7 @@ function createBackend() {
       { id: "titre-67ers", kind: "title", name: "67ers", description: "Fierté du Bas-Rhin.", price: 30, style: { a: "#b91c1c" }, available: true, position: 8 },
       { id: "theme-crous", kind: "theme", name: "Abonné du Crous", description: "Bientôt disponible.", price: 150, style: { a: "#0369a1", b: "#7dd3fc" }, available: false, position: 2 },
     ],
-    purchases: [], equipment: [], invite_links: [],
+    purchases: [], equipment: [], invite_links: [], user_achievements: [],
     promos: [{ id: randomUUID(), name: "D1 2026-2027", created_at: new Date().toISOString() }],
     leaderboard_prizes: [{ rank: 1, label: "Un Collège (livre de médecine) au choix" }, { rank: 2, label: "Lot surprise" }, { rank: 3, label: "Lot surprise" }] };
   const users = new Map(); // email → { id, password }
@@ -202,7 +202,7 @@ function createBackend() {
   function handleRest(method, table, params, headers, body, user) {
     const profile = user && db.profiles.find((p) => p.id === user.id);
     const canEdit = profile?.role === "admin" || profile?.role === "editor";
-    const scoped = ["cards", "attempts", "vocab_words", "sheet_reads", "quest_claims", "bonuses", "purchases", "equipment", "streak_freezes"].includes(table);
+    const scoped = ["cards", "attempts", "vocab_words", "sheet_reads", "quest_claims", "bonuses", "purchases", "equipment", "streak_freezes", "user_achievements"].includes(table);
     if (["friendships", "duels"].includes(table)) return [403, { message: `permission denied for table ${table}` }];
     if (table === "invite_links" && profile?.role !== "admin") return [method === "GET" ? 200 : 403, method === "GET" ? [] : { message: "permission denied" }];
     if (table === "invite_links" && method === "POST" && db.invite_links.some((x) => x.code === body?.code)) {
@@ -317,6 +317,12 @@ function createBackend() {
             return [409, { code: "23505", message: 'duplicate key value violates unique constraint "vocab_words_user_id_word_key"' }];
           }
           row.id = randomUUID();
+        }
+        // Comme la clé primaire (user_id, id) avec ignoreDuplicates : un succès déjà enregistré est ignoré.
+        if (table === "user_achievements") {
+          if (!/^[a-z0-9-]{2,30}$/.test(row.id)) return [400, { message: "violates check constraint" }];
+          if (db.user_achievements.some((x) => x.user_id === user.id && x.id === row.id)) continue;
+          row.unlocked_at = new Date().toISOString();
         }
         if (upsert && table === "cards") {
           const i = db.cards.findIndex((c) => c.user_id === user.id && c.question_id === row.question_id);
@@ -503,6 +509,31 @@ function createBackend() {
       if (!user) return reply(401, { message: "JWT manquant" });
       try { return reply(200, SOCIAL[p.slice(13)](user.id, json() || {})); } catch (e) { return reply(400, { message: e.message }); }
     }
+    // Carte joueur : mêmes droits que player_card() (migration 20261109020000_player_card.sql).
+    if (p === "/rest/v1/rpc/player_card") {
+      if (!user) return reply(401, { message: "JWT manquant" });
+      const b = json() || {};
+      const me = db.profiles.find((x) => x.id === user.id);
+      const pl = db.profiles.find((x) => x.id === b.p_user);
+      const f = pl && friendship(me.id, pl.id);
+      if (!pl || !(pl.id === me.id || me.role === "admin" || (pl.leaderboard_visible !== false && pl.promo_id && pl.promo_id === me.promo_id) || f?.accepted)) return reply(200, null);
+      const att = db.attempts.filter((a) => a.user_id === pl.id);
+      const monthStart = new Date(); monthStart.setDate(1); monthStart.setHours(0, 0, 0, 0);
+      const duels = db.duels.filter((d) => [d.challenger, d.opponent].includes(pl.id));
+      const eq = db.equipment.find((e) => e.user_id === pl.id) || {};
+      return reply(200, {
+        id: pl.id, name: pl.display_name || pl.username, promo: db.promos.find((x) => x.id === pl.promo_id)?.name ?? null,
+        is_me: pl.id === me.id, friend: f ? (f.accepted ? "ami" : f.requested_by === me.id ? "envoyée" : "reçue") : null,
+        since: pl.created_at ?? new Date().toISOString(),
+        xp: att.reduce((n, a) => n + 10 + Math.round(10 * Number(a.score)), 0) + db.quest_claims.filter((c) => c.user_id === pl.id).reduce((n, c) => n + c.xp, 0),
+        answers: att.length, perfect: att.filter((a) => Number(a.score) >= 1).length,
+        month_answers: att.filter((a) => Date.parse(a.created_at) >= monthStart.getTime()).length,
+        active_days: new Set(att.map((a) => parisDay(a.created_at))).size, favorite_ue: null,
+        duels_played: duels.filter((d) => d.finished_at).length, duels_won: duels.filter((d) => d.winner === pl.id).length,
+        frame: eq.frame ?? null, title: eq.title ?? null, color: eq.color ?? null,
+        achievements: db.user_achievements.filter((x) => x.user_id === pl.id).map((x) => x.id),
+      });
+    }
     // Cadre « Soutien » : même règle que la migration 20261108000000_supporters.sql (admins seulement).
     if (p === "/rest/v1/rpc/supporter_ids" || p === "/rest/v1/rpc/set_supporter") {
       if (!user) return reply(401, { message: "JWT manquant" });
@@ -581,7 +612,7 @@ function createBackend() {
         const quests = db.quest_claims.filter((c) => c.user_id === x.id && inRange(c.created_at));
         const eq = db.equipment.find((e) => e.user_id === x.id) || {};
         return {
-          is_me: x.id === me.id, name: x.display_name || x.username,
+          is_me: x.id === me.id, name: x.display_name || x.username, player_id: x.id,
           promo: db.promos.find((pr) => pr.id === x.promo_id)?.name ?? null,
           xp: answers.reduce((n, a) => n + 10 + Math.round(10 * Number(a.score)), 0) + quests.reduce((n, c) => n + c.xp, 0),
           answers: answers.length, frame: eq.frame ?? null, title: eq.title ?? null, color: eq.color ?? null,

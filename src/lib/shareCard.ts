@@ -5,6 +5,8 @@ export interface ShareCard {
   big: string;       // ex. « 8 » ou « 🎯 »
   title: string;     // ex. « Externe »
   subtitle: string;  // ex. « Lounis vient de passer niveau 8 »
+  /** Récap : chiffres affichés en cartes blanches sous le titre (valeur, libellé). */
+  lines?: [string, string][];
 }
 
 export function drawShareCard(card: ShareCard): HTMLCanvasElement {
@@ -32,16 +34,33 @@ export function drawShareCard(card: ShareCard): HTMLCanvasElement {
   // Médaillon
   g.save();
   g.shadowColor = "rgba(0,0,0,.3)"; g.shadowBlur = 50; g.shadowOffsetY = 18;
-  g.fillStyle = "#fff"; g.beginPath(); g.arc(W / 2, 760, 230, 0, Math.PI * 2); g.fill();
+  const cy = card.lines?.length ? 700 : 760, r = card.lines?.length ? 190 : 230;
+  g.fillStyle = "#fff"; g.beginPath(); g.arc(W / 2, cy, r, 0, Math.PI * 2); g.fill();
   g.restore();
-  g.fillStyle = "#e0f2ef"; g.beginPath(); g.arc(W / 2, 760, 195, 0, Math.PI * 2); g.fill();
-  g.fillStyle = "#0f766e"; g.font = font(900, card.big.length > 2 ? 150 : 210);
-  g.fillText(card.big, W / 2, 775);
+  g.fillStyle = "#e0f2ef"; g.beginPath(); g.arc(W / 2, cy, r - 35, 0, Math.PI * 2); g.fill();
+  g.fillStyle = "#0f766e"; g.font = font(900, (card.big.length > 2 ? 150 : 210) * (r / 230));
+  g.fillText(card.big, W / 2, cy + 15);
 
-  g.fillStyle = "#fff"; g.font = font(900, 96);
-  wrap(g, card.title, W / 2, 1130, 920, 110);
-  g.font = font(600, 48); g.fillStyle = "rgba(255,255,255,.88)";
-  wrap(g, card.subtitle, W / 2, 1330, 900, 64);
+  if (card.lines?.length) {
+    // Récap : médaillon plus haut, puis les chiffres en cartes.
+    g.fillStyle = "#fff"; g.font = font(900, 80);
+    wrap(g, card.title, W / 2, 1065, 940, 92);
+    const top = 1150, h = 112, gap = 22;
+    card.lines.slice(0, 4).forEach(([value, label], i) => {
+      const y = top + i * (h + gap);
+      g.save(); g.shadowColor = "rgba(0,0,0,.2)"; g.shadowBlur = 24; g.shadowOffsetY = 8;
+      g.fillStyle = "#fff"; roundRect(g, 110, y, W - 220, h, 26); g.fill(); g.restore();
+      g.textAlign = "left"; g.fillStyle = "#0f766e"; g.font = font(900, 54); g.fillText(value, 150, y + h / 2 + 2);
+      const vw = g.measureText(value).width;
+      g.fillStyle = "#334155"; g.font = font(600, 38); g.fillText(label, 150 + vw + 26, y + h / 2 + 2);
+      g.textAlign = "center";
+    });
+  } else {
+    g.fillStyle = "#fff"; g.font = font(900, 96);
+    wrap(g, card.title, W / 2, 1130, 920, 110);
+    g.font = font(600, 48); g.fillStyle = "rgba(255,255,255,.88)";
+    wrap(g, card.subtitle, W / 2, 1330, 900, 64);
+  }
 
   g.font = font(800, 44); g.fillStyle = "#fff";
   g.fillText("@la.medecine.du.peuple", W / 2, H - 170);

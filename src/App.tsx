@@ -33,6 +33,8 @@ import { LeaderboardPage } from "./pages/LeaderboardPage";
 import { ProgressPage } from "./pages/ProgressPage";
 import { RanksPage } from "./pages/RanksPage";
 import { AchievementsPage } from "./pages/AchievementsPage";
+import { PlayerPage } from "./pages/PlayerPage";
+import { RecapPage } from "./pages/RecapPage";
 import { LoginPage } from "./pages/LoginPage";
 import { FirstPasswordPage, PasswordPage } from "./pages/PasswordPage";
 import { SheetsPage, SheetView } from "./pages/SheetsPage";
@@ -85,6 +87,8 @@ export function App() {
               <Route path="progression" element={<ProgressPage />} />
               <Route path="rangs" element={<RanksPage />} />
               <Route path="succes" element={<AchievementsPage />} />
+              <Route path="joueur/:id" element={<PlayerPage />} />
+              <Route path="recap" element={<RecapPage />} />
               <Route path="boutique" element={<ShopPage />} />
               <Route path="classement" element={<LeaderboardPage />} />
               <Route path="duels" element={<DuelsPage />} />

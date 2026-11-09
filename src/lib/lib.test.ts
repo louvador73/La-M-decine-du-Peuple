@@ -452,5 +452,29 @@ describe("parcours de l'accueil", () => {
   it("passe la leçon en or quand la dernière réponse à chaque QCM est juste", () => {
     const last = new Map(Array.from({ length: 10 }, (_, i) => att(`q${i}`, 1)));
     expect(buildPath("ue", qs, tags, last)[0].lessons[0].state).toBe("gold");
+describe("récap du mois", async () => {
+  const { recapFor, prevMonth, recapMonths, monthLabel } = await import("./recap");
+  const at = (q: string, score: number, iso: string) => ({ question_id: q, score, created_at: iso });
+  const info = new Map([["c", { ue: "Cardiologie" }], ["i", { ue: "Infectiologie" }]]);
+  const attempts = [
+    at("c", 1, "2026-11-02T08:00:00Z"), at("c", 0.5, "2026-11-02T09:00:00Z"), at("i", 1, "2026-11-03T19:00:00Z"),
+    at("c", 1, "2026-11-03T19:30:00Z"), at("i", 1, "2026-10-20T10:00:00Z"),
+  ];
+  it("chiffres du mois, matière n°1, meilleur jour", () => {
+    const r = recapFor("2026-11", { attempts, questionInfo: info, duels: [{ won: true, finished: true, created_at: "2026-11-04T10:00:00Z" }] });
+    expect(r.answers).toBe(4);
+    expect(r.prevAnswers).toBe(1);
+    expect(r.activeDays).toBe(2);
+    expect(r.rate).toBe(75);
+    expect(r.ues[0]).toEqual({ name: "Cardiologie", n: 3, rate: 67 });
+    expect(r.bestDay?.n).toBe(2);
+    expect(r.bestRun).toBe(2);
+    expect(r.duelsWon).toBe(1);
+    expect(r.xp).toBe(20 + 15 + 20 + 20);
+  });
+  it("mois", () => {
+    expect(prevMonth("2026-01")).toBe("2025-12");
+    expect(recapMonths(attempts)).toEqual(["2026-11", "2026-10"]);
+    expect(monthLabel("2026-11")).toBe("novembre 2026");
   });
 });

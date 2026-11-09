@@ -1,4 +1,8 @@
+import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import { syncAchievements } from "../api/player";
 import { loadWallet } from "../api/shop";
+import { useAuth } from "../auth/AuthProvider";
 import { myDuels } from "../api/social";
 import { getStreak } from "../api/streak";
 import { AchievementBadge } from "../components/AchievementBadge";
@@ -16,14 +20,18 @@ export function AchievementsPage() {
     const [wallet, streak, duels] = await Promise.all([loadWallet(), getStreak(), myDuels().catch(() => [])]);
     return { wallet, streak, duels };
   }, []);
-  const err = e1 || e2 || extra.error;
-  if (err) return <ErrorBox message={err} />;
-  if (!lib || !progress || !extra.data) return <><StandingsHeader /><Spinner /></>;
-
-  const list = achievementsFrom({
+  const { profile } = useAuth();
+  const list = lib && progress && extra.data ? achievementsFrom({
     questions: lib.questions, tags: lib.tags, attempts: progress.attempts, duels: extra.data.duels,
     bestStreak: extra.data.streak.best, owned: extra.data.wallet.owned,
-  });
+  }) : null;
+  const unlockedKey = list?.filter((a) => a.unlocked).map((a) => a.id).join(",") ?? "";
+  useEffect(() => {
+    if (unlockedKey) syncAchievements(unlockedKey.split(",")).catch(() => undefined);
+  }, [unlockedKey]);
+  const err = e1 || e2 || extra.error;
+  if (err) return <ErrorBox message={err} />;
+  if (!list) return <><StandingsHeader /><Spinner /></>;
   const done = list.filter((a) => a.unlocked).length;
   // Débloqués d'abord, puis les plus avancés, les cachés à la fin.
   const sorted = [...list].sort((a, b) => Number(b.unlocked) - Number(a.unlocked)
@@ -38,6 +46,7 @@ export function AchievementsPage() {
           <strong>succès débloqués</strong>
           <div className="progress"><span style={{ width: `${(100 * done) / list.length}%` }} /></div>
           <p className="muted small">Certains succès sont cachés : à toi de trouver comment les débloquer 👀</p>
+          {profile && <span className="small"><Link to={`/joueur/${profile.id}`}>Ma carte joueur →</Link> · <Link to="/recap">Mon récap du mois →</Link></span>}
         </div>
       </section>
       <div className="ach-grid">

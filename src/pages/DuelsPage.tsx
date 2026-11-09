@@ -192,7 +192,7 @@ function Friends({ friends, onChange, onChallenge }: { friends: Player[]; onChan
         <ul className="duel-list">
           {pals.map((p) => (
             <li key={p.id} className="duel-row">
-              <span><strong>{p.name}</strong> <span className="muted small">{p.promo}</span></span>
+              <span><Link className="player-link" to={`/joueur/${p.id}`}><strong>{p.name}</strong></Link> <span className="muted small">{p.promo}</span></span>
               <span className="row-actions">
                 <button type="button" className="btn small-btn primary" onClick={() => onChallenge(p.id)}>Défier</button>
                 <button type="button" className="link small" onClick={() => confirm(`Retirer ${p.name} de tes amis ?`) && act(() => removeFriend(p.id))}>Retirer</button>

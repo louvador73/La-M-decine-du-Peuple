@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { syncAchievements } from "../api/player";
 import { claimQuest, dailyQuests } from "../api/quests";
 import { loadWallet } from "../api/shop";
 import { getStreak } from "../api/streak";
@@ -17,6 +18,7 @@ import { Emblem } from "../components/Emblems";
 import { ErrorBox, Spinner } from "../components/ui";
 import { achievementsFrom, markSeen, seenAchievements, type Achievement } from "../lib/achievements";
 import { plural } from "../lib/format";
+import { currentMonth, monthLabel, prevMonth, recapMonths } from "../lib/recap";
 import { play } from "../lib/fx";
 import { levelFor, rankFor, xpFor } from "../lib/game";
 import { newsFor } from "../lib/news";
@@ -164,6 +166,8 @@ export function HomePage() {
           bestStreak: streak.best, owned: wallet.owned,
         })} />
       )}
+
+      <RecapBanner attempts={progress.attempts} />
 
       <StreakCard s={streak} />
 
@@ -358,6 +362,7 @@ function NewAchievements({ list, name }: { list: Achievement[]; name: string }) 
   const [fresh, setFresh] = useState<Achievement[] | null>(null);
   const key = unlocked.map((a) => a.id).join(",");
   useEffect(() => {
+    syncAchievements(unlocked.map((a) => a.id)).catch(() => undefined); // pour la carte joueur
     const seen = seenAchievements();
     if (!seen) { markSeen(unlocked.map((a) => a.id)); return; }
     const news = unlocked.filter((a) => !seen.has(a.id));
@@ -381,5 +386,26 @@ function NewAchievements({ list, name }: { list: Achievement[]; name: string }) 
       fileName={`succes-${a.id}.png`}
       onClose={close}
     />
+  );
+}
+
+// Début de mois : le récap du mois précédent est prêt (masquable, une fois par mois).
+function RecapBanner({ attempts }: { attempts: { created_at: string }[] }) {
+  const last = prevMonth(currentMonth());
+  const key = `recap-vu-${last}`;
+  const [hidden, setHidden] = useState(() => { try { return localStorage.getItem(key) === "1"; } catch { return false; } });
+  const day = Number(new Date().toLocaleDateString("fr-FR", { timeZone: "Europe/Paris", day: "numeric" }));
+  if (hidden || day > 10 || !recapMonths(attempts).includes(last)) return null;
+  const close = () => { try { localStorage.setItem(key, "1"); } catch { /* navigation privée */ } setHidden(true); };
+  return (
+    <section className="card recap-banner">
+      <span className="recap-banner-icon" aria-hidden="true">🎁</span>
+      <div><strong>Ton récap de {monthLabel(last).split(" ")[0]} est prêt !</strong><br />
+        <span className="muted small">Tes QCM, ta matière n°1, ton rythme et ton classement, à partager en story.</span></div>
+      <div className="welcome-actions">
+        <Link className="btn primary" to={`/recap?mois=${last}`} onClick={close}>Voir mon récap</Link>
+        <button type="button" className="link" onClick={close}>Plus tard</button>
+      </div>
+    </section>
   );
 }

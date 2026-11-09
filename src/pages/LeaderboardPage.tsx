@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { StandingsHeader } from "../components/StandingsHeader";
 import { getMySettings, leaderboard, listPrizes, listPromos, setMyPromo } from "../api/leaderboard";
 import { listItems } from "../api/shop";
@@ -132,7 +133,7 @@ export function LeaderboardPage() {
               {[podium[1], podium[0], podium[2]].filter(Boolean).map((r) => (
                 <div key={`${r.rank}-${r.name}`} className={`podium-step medal-${MEDALS[r.rank]}${r.is_me ? " me" : ""}`}>
                   <Avatar row={r} items={items} size={r.rank === 1 ? 68 : 56} />
-                  <div className="podium-name">{r.name}</div>
+                  <div className="podium-name"><PlayerLink row={r} /></div>
                   <TitleChip title={r.title ? items.get(r.title) : undefined} />
                   <div className="podium-xp">{r.xp} XP</div>
                   {prizeFor(r.rank) && <div className="podium-prize">{prizeFor(r.rank)}</div>}
@@ -148,7 +149,7 @@ export function LeaderboardPage() {
                 <span className={`board-rank medal-${MEDALS[r.rank] ?? ""}`}>{r.rank}</span>
                 <Avatar row={r} items={items} size={40} />
                 <span className="board-who">
-                  <span className="board-name">{r.name}{r.is_me && <span className="muted small"> (toi)</span>}</span>
+                  <span className="board-name"><PlayerLink row={r} />{r.is_me && <span className="muted small"> (toi)</span>}</span>
                   <TitleChip title={r.title ? items.get(r.title) : undefined} />
                   {scope === "all" && r.promo && <span className="muted small board-promo">{r.promo}</span>}
                 </span>
@@ -185,4 +186,9 @@ function Avatar({ row, items, size }: { row: LeaderboardRow; items: Map<string, 
     <LevelBadge level={row.name.charAt(0).toUpperCase()} size={size}
       frame={row.frame ? items.get(row.frame) : undefined} color={row.color ? items.get(row.color) : undefined} />
   );
+}
+
+// Nom cliquable : ouvre la carte du joueur.
+function PlayerLink({ row }: { row: LeaderboardRow }) {
+  return row.player_id ? <Link className="player-link" to={`/joueur/${row.player_id}`}>{row.name}</Link> : <>{row.name}</>;
 }

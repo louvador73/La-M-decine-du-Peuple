@@ -343,6 +343,18 @@ function check(cond, msg) {
     await page.selectOption(".board-settings select", { label: "D1 2026-2027" });
     await page.waitForSelector(".board-row.me:has-text('Lounis')");
     check(await page.isVisible(".podium .medal-or:has-text('Lounis')"), "classement : Lounis premier de sa promo");
+    // Récap du mois : diapos à faire défiler, matière n°1, classement, partage à la fin
+    await page.goto(`${BASE}/recap`);
+    await page.waitForSelector(".recap-story[data-slide=intro]");
+    check(/Ton mois de/.test(await page.textContent(".recap-slide")), "récap : diapo d'ouverture du mois");
+    await page.click(".recap-tap.next");
+    await page.waitForSelector(".recap-story[data-slide=qcm]");
+    check(/\d+/.test(await page.textContent(".recap-big")), "récap : nombre de QCM du mois");
+    await page.screenshot({ path: path.join(OUT, "24-recap.png") });
+    for (let k = 0; k < 10 && !(await page.isVisible(".recap-story[data-slide=fin]")); k++) await page.click(".recap-tap.next");
+    check(await page.isVisible("text=Partager mon récap") && await page.locator(".recap-bars span").count() >= 6, "récap : dernière diapo avec le partage en story");
+    await page.goto(`${BASE}/classement`);
+    await page.waitForSelector(".board-row.me");
     await page.goto(`${BASE}/admin/promos`);
     await page.fill("input[placeholder='D1 2026-2027']", "D1 2027-2028");
     await page.click("button:has-text('Ajouter')");
@@ -397,6 +409,14 @@ function check(cond, msg) {
     }, ["http://fake.supabase.test", "test"]);
     check(lockRes === 400 && amine.promo_id, "promo : impossible d'en changer une fois choisie (" + lockRes + ")");
     check(await page.isVisible(".board-row:has-text('Lounis')"), "Amine voit Lounis dans le classement de sa promo");
+    // Carte joueur : en cliquant sur Lounis, son niveau, ses stats et ses succès, et le bouton pour l'ajouter en ami
+    await page.click(".board-row:has-text('Lounis') .player-link");
+    await page.waitForSelector(".player-card[data-player=Lounis]");
+    check(/QCM répondus/.test(await page.textContent(".player-stats")) && await page.locator(".pc-badge").count() >= 1
+      && await page.isVisible("text=Ajouter en ami"), "carte joueur : stats, succès enregistrés et ajout en ami");
+    await page.screenshot({ path: path.join(OUT, "25-carte-joueur.png"), fullPage: true });
+    await page.goBack();
+    await page.waitForSelector(".board-row:has-text('Lounis')");
     check(await page.isVisible(".prize-banner:has-text('Collège')"), "les lots du mois sont affichés");
     if (await page.isVisible(".prize-banner.warmup")) {
       // Avant la saison 1 (novembre 2026) : échauffement, sans lots sur le podium.

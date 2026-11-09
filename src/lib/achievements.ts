@@ -123,6 +123,14 @@ export function achievements(input: AchievementInput): Achievement[] {
 
 export const ACHIEVEMENT_COUNT = DEFS.length;
 
+// Succès débloqués d'un autre joueur (carte joueur), dans l'ordre de la liste.
+export function unlockedFrom(ids: string[]): Achievement[] {
+  const have = new Set(ids);
+  return DEFS.filter((d) => have.has(d.id)).map((d) => ({
+    id: d.id, name: d.name, desc: d.desc, icon: d.icon, tier: d.tier, hidden: d.hidden, unlocked: true, progress: 1,
+  }));
+}
+
 // Succès déjà vus (pour n'annoncer que les nouveaux), gardés dans le navigateur.
 const SEEN = "lmdp-succes-vus";
 
