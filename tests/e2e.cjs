@@ -306,6 +306,14 @@ function check(cond, msg) {
       "le QCM signalé (non traité) est retiré de l'ancrage du joueur");
     check(await page.isVisible(".quest.advised[data-quest=ancrage]"), "l'accueil conseille l'ancrage quand des QCM sont dus");
     check(Number(await page.textContent(".player-badge")) >= 0, "niveau du joueur affiché");
+    // Parcours façon jeu : unités de l'UE, leçons de 10 QCM, la leçon en cours se lance depuis l'accueil.
+    check(await page.isVisible(".path .unit-banner") && await page.isVisible(".node.current"), "accueil : parcours avec la leçon en cours");
+    check(await page.locator(".node.locked").count() === 0 || await page.isDisabled(".node.locked >> nth=0"), "parcours : les leçons suivantes sont verrouillées");
+    await page.click(".node.current");
+    await page.waitForSelector(".session >> text=leçon");
+    check(true, "parcours : la leçon se lance en mode libre");
+    await page.click(".session button.link:has-text('Quitter')");
+    await page.waitForSelector(".path");
     // Quêtes du jour : 14 réponses aujourd'hui → « Échauffement » (10 QCM) est terminée, pas « Petit boulot » (15).
     check(await page.isVisible("[data-daily=petit-boulot] >> text=14 / 15"), "progression d'une quête du jour");
     const xpBefore = await page.textContent(".player-meta");

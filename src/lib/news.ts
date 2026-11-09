@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-09", icon: "🗺️", title: "Ton parcours, leçon par leçon", to: "/",
+    text: "Nouvelle mise en page : chaque UE devient un parcours par SEPI, en leçons de 10 QCM. Fais-les toutes justes pour les passer en or 👑 et débloquer la suivante." },
   { date: "2026-11-09", icon: "🏅", title: "Succès à débloquer", to: "/succes",
     text: "21 badges à collectionner (Sniper, Marathonien, Maître du Gram…), dont 5 cachés. Et maintenant : combos, +XP animé et écran de passage de niveau à partager." },
   { date: "2026-11-09", icon: "⚔️", title: "Tes amis sur l'accueil", to: "/duels",
