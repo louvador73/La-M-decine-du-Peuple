@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-10", icon: "⚓", title: "« Pas besoin d'ancrage »", to: "/libre",
+    text: "Une erreur d'inattention ? Après un QCM faux, le bouton « Pas besoin d'ancrage » à côté du message d'ancrage empêche ce QCM de revenir en révision. Ta réponse et ton XP comptent quand même." },
   { date: "2026-11-10", icon: "⚔️", title: "Duels en direct", to: "/duels",
     text: "Les défis s'affichent en haut à droite sur toutes les pages. Prêts tous les deux ? Un compte à rebours vous lance en même temps, tu vois l'avancée de ton adversaire en direct, et dès que l'un a fini, le duel s'arrête pour les deux. Le plus rapide met la pression 😈" },
   { date: "2026-11-09", icon: "🗺️", title: "Ton parcours, leçon par leçon", to: "/",

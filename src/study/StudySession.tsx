@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { listAttempts, listCards, nextSchedule, recordAnswer, toSchedule } from "../api/progress";
+import { listAttempts, listCards, nextSchedule, recordAnswer, removeFromAncrage, toSchedule } from "../api/progress";
 import { loadWallet } from "../api/shop";
 import { useAuth } from "../auth/AuthProvider";
 import { Celebration, XpPop } from "../components/Celebrate";
@@ -48,6 +48,7 @@ interface Slot {
   locked?: boolean;        // mode examen : réponse validée, plus modifiable, corrigée à la fin
   saved: Schedule | null;  // état d'ancrage après enregistrement
   skipped?: boolean;       // passé sans répondre : rien n'est enregistré (ni XP, ni ancrage)
+  noAnchor?: boolean;      // « Pas besoin d'ancrage » : la réponse compte, mais le QCM ne part pas en ancrage
 }
 
 // « colle » est le mode examen (le nom est resté en base : attempts.mode, quête « Mode examen »).
@@ -146,9 +147,22 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
   async function commit(i: number, s: Slot = slots[i]): Promise<void> {
     if (s.committed || !s.result || !schedules) return;
     const question = questions[i];
-    const saved = await recordAnswer(question, schedules.get(question.id) ?? null, s.answer, s.result, s.adjust, mode, Date.now() - startedAt);
+    const saved = await recordAnswer(question, schedules.get(question.id) ?? null, s.answer, s.result, s.adjust, mode, Date.now() - startedAt, s.noAnchor);
     if (saved) setSchedules((m) => new Map(m!).set(question.id, saved));
+    else if (s.noAnchor) setSchedules((m) => { const n = new Map(m!); n.delete(question.id); return n; });
     patch(i, { committed: true, saved });
+  }
+
+  // « Pas besoin d'ancrage » : avant l'enregistrement, simple bascule ; après (bilan du mode examen), le QCM sort de l'ancrage.
+  async function dropAnchor() {
+    if (!slot.committed) { patch(idx, { noAnchor: !slot.noAnchor }); return; }
+    try {
+      await removeFromAncrage(q.id);
+      setSchedules((m) => { const n = new Map(m!); n.delete(q.id); return n; });
+      patch(idx, { noAnchor: true, saved: null });
+    } catch (e) {
+      setError(`Impossible de retirer ce QCM de l'ancrage : ${(e as Error).message}`);
+    }
   }
 
   // En dossier progressif, on ne peut pas aller au-delà de la première question non validée.
@@ -344,6 +358,8 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
             preview={slot.committed ? slot.saved
               : nextSchedule(q, schedules.get(q.id) ?? null, slot.result, slot.adjust, mode)}
             current={schedules.get(q.id) ?? null}
+            noAnchor={Boolean(slot.noAnchor)}
+            onNoAnchor={dropAnchor}
             onAdjust={(a) => patch(idx, { adjust: slot.adjust === a ? null : a })}
             onOverride={() => patch(idx, { result: overrideCorrect() })}
           />
@@ -404,19 +420,22 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
   );
 }
 
-function Feedback({ question, result, adjust, committed, preview, current, onAdjust, onOverride }: {
+function Feedback({ question, result, adjust, committed, preview, current, noAnchor, onNoAnchor, onAdjust, onOverride }: {
   question: Question;
   result: Result;
   adjust: Adjust;
   committed: boolean;
   preview: Schedule | null;
   current: Schedule | null;
+  noAnchor: boolean;
+  onNoAnchor: () => void;
   onAdjust: (a: Adjust) => void;
   onOverride: () => void;
 }) {
   let line: React.ReactNode;
   const target = preview ?? current;
-  if (preview?.state === "ancre") line = <>QCM <strong>ancré</strong> ✓ Il sort de l'ancrage.</>;
+  if (noAnchor) line = "Pas d'ancrage pour ce QCM : il ne reviendra pas en révision.";
+  else if (preview?.state === "ancre") line = <>QCM <strong>ancré</strong> ✓ Il sort de l'ancrage.</>;
   else if (preview) line = <>{current?.state === "ancrage" ? "Prochaine révision" : "Part en ancrage · prochaine révision"} <strong>{whenLabel(preview.due)}</strong>.</>;
   else if (target?.state === "ancrage") line = <>Déjà en ancrage · prochaine révision <strong>{whenLabel(target.due)}</strong>.</>;
   else line = "Réussi : pas besoin d'ancrage.";
@@ -429,7 +448,14 @@ function Feedback({ question, result, adjust, committed, preview, current, onAdj
           : <strong className="badtxt">{question.type === "multiple" ? plural(result.discordances, "discordance") : "Faux"}</strong>}
         <span className="muted"> · {fmtScore(result.score)} / 1 pt</span>
       </div>
-      <div className="fb-line">{line}</div>
+      <div className="fb-line">
+        <span>{line}</span>
+        {!noAnchor && target?.state === "ancrage" && (
+          <button type="button" className="chip no-anchor" onClick={onNoAnchor}
+            title="Erreur d'inattention ou QCM sans intérêt : il ne sera pas proposé en ancrage">Pas besoin d'ancrage</button>
+        )}
+        {noAnchor && !committed && <button type="button" className="chip no-anchor" onClick={onNoAnchor}>Annuler</button>}
+      </div>
       {!committed && (
         <div className="adjust">
           {result.correct && (

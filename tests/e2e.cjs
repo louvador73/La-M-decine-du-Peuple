@@ -221,6 +221,11 @@ function check(cond, msg) {
     await page.click(".strip-n >> nth=2");
     for (const l of ["A", "B"]) await page.click(`.opt:has(.opt-l:text-is('${l}'))`);
     await page.click("button:has-text('Valider')");
+    // « Pas besoin d'ancrage » à côté du message d'ancrage : bascule, annulable avant l'enregistrement
+    await page.click(".fb-line button:has-text(\"Pas besoin d'ancrage\")");
+    check((await page.textContent(".fb-line")).includes("Pas d'ancrage pour ce QCM"), "« Pas besoin d'ancrage » → message affiché");
+    await page.click(".fb-line button:has-text('Annuler')");
+    check((await page.textContent(".fb-line")).includes("ancrage ·"), "« Pas besoin d'ancrage » annulé → repart en ancrage");
     await page.click("text=Terminer");
     await page.waitForSelector("text=Session terminée");
     await shot("08-libre-resultats");
@@ -260,6 +265,28 @@ function check(cond, msg) {
       await page.waitForSelector("text=Session terminée");
       check(backend.db.attempts.length === before + 1 && (await page.textContent(".hero .big")).trim().endsWith("/ 1"),
         "fin de la session : bilan des seuls QCM corrigés, réponse enregistrée");
+      await page.click("button:has-text('Terminer')");
+      backend.db.attempts.length = before;
+      backend.db.cards = savedCards;
+    }
+
+    // « Pas besoin d'ancrage » : la réponse est enregistrée, mais le QCM sort de l'ancrage
+    {
+      const before = backend.db.attempts.length;
+      const savedCards = JSON.parse(JSON.stringify(backend.db.cards));
+      const inAncrage = () => backend.db.cards.filter((c) => c.state === "ancrage").length;
+      const ancrageBefore = inAncrage();
+      await page.click(".nav >> text=S'entraîner");
+      await page.click("button:has-text('Commencer (')");
+      await page.waitForSelector(".session-head");
+      await page.click(".opt >> nth=0");
+      await page.click("button:has-text('Valider')");
+      await page.waitForSelector(".feedback");
+      await page.click(".fb-line button:has-text(\"Pas besoin d'ancrage\")");
+      await page.click("button.end-btn");
+      await page.waitForSelector("text=Session terminée");
+      check(backend.db.attempts.length === before + 1 && inAncrage() === ancrageBefore - 1,
+        "« Pas besoin d'ancrage » : réponse enregistrée, QCM retiré de l'ancrage");
       await page.click("button:has-text('Terminer')");
       backend.db.attempts.length = before;
       backend.db.cards = savedCards;

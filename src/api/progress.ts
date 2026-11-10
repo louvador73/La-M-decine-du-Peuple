@@ -93,9 +93,11 @@ export function nextSchedule(
 
 export async function recordAnswer(
   q: Question, prev: Schedule | null, answer: AnswerValue, result: Result, adjust: Adjust, mode: StudyMode,
-  elapsedMs?: number,
+  elapsedMs?: number, noAnchor = false,
 ): Promise<Schedule | null> {
-  const next = nextSchedule(q, prev, result, adjust, mode);
+  // « Pas besoin d'ancrage » : la réponse compte (XP, statistiques) mais le QCM ne part pas (ou plus) en ancrage.
+  // Un QCM déjà ancré le reste ; un QCM en ancrage en sort.
+  const next = noAnchor ? null : nextSchedule(q, prev, result, adjust, mode);
   must(await supabase.from("attempts").insert({
     question_id: q.id, mode, score: result.score, discordances: result.discordances,
     // elapsed_ms : temps écoulé depuis le début de la session au moment de la réponse. En mode examen, toutes les
@@ -103,6 +105,10 @@ export async function recordAnswer(
     answer: { ...answer, adjust, overridden: result.overridden ?? false, ...(elapsedMs != null ? { elapsed_ms: Math.round(elapsedMs) } : {}) },
   }));
   if (next) must(await supabase.from("cards").upsert(toRow(q.id, next)));
+  if (noAnchor) {
+    if (prev?.state === "ancrage") await removeFromAncrage(q.id);
+    return prev?.state === "ancre" ? prev : null;
+  }
   return next;
 }
 
