@@ -28,7 +28,7 @@ const LINKS: [string, string][] = [
 
 const WIDE = "(min-width: 1200px)";
 
-// Colonne de droite (série, pièces, classement, quêtes) : seulement sur grand écran, pour ne rien charger sur téléphone.
+// Colonne de droite (série, pièces, classement, quêtes) : seulement sur grand écran et sur l'accueil, pour ne rien charger sur téléphone.
 function useWide(): boolean {
   const [wide, setWide] = useState(() => typeof window !== "undefined" && window.matchMedia?.(WIDE).matches === true);
   useEffect(() => {
@@ -54,7 +54,8 @@ export function Layout() {
   const { profile, canEdit, signOut } = useAuth();
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const wide = useWide();
+  // Colonne de droite seulement sur l'accueil (demande de Lounis, 10/11).
+  const wide = useWide() && pathname === "/";
   const active = (to: string, isActive: boolean) => isActive || (to === "/libre" && TRAINING_PATHS.includes(pathname))
     || (to === "/classement" && (STANDINGS_PATHS.includes(pathname) || pathname.startsWith("/duel/")))
     || (to === "/outils" && pathname.startsWith("/outils"));
