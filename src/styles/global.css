@@ -228,7 +228,7 @@ textarea.input { resize: vertical; }
 
 /* ---------- Session de QCM ---------- */
 
-.session-head { display: flex; align-items: center; gap: 12px; margin: 18px 0 8px; }
+.session-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 18px 0 8px; }
 .end-btn { padding: 6px 12px; font-size: 14px; }
 .badge { padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 13px; }
 .timer { font-variant-numeric: tabular-nums; font-weight: 700; }
@@ -1349,3 +1349,16 @@ a.news-item:hover { background: var(--accent-soft); }
 .duel-countdown span { font-size: 72px; font-weight: 900; line-height: 1; color: var(--q-duel); animation: count-pop .9s ease-out; }
 @keyframes count-pop { from { transform: scale(1.8); opacity: 0; } 30% { transform: scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .bell-btn.on, .live-dot, .duel-countdown span, .bell-toast { animation: none; } }
+/* Avancée de l'adversaire pendant un duel en direct */
+.duel-rival { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 700;
+  background: color-mix(in srgb, var(--q-duel) 12%, transparent); color: var(--q-duel); }
+.rival-name { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rival-bar { width: 56px; height: 8px; border-radius: 999px; background: var(--node-off); overflow: hidden; }
+.rival-bar span { display: block; height: 100%; background: var(--q-duel); border-radius: inherit; transition: width .4s; }
+.duel-rival.done { background: var(--q-duel); color: #fff; }
+.duel-rival.done .rival-bar span { background: #fff; }
+.duel-stopped { border-color: var(--q-duel); }
+/* Sur téléphone, l'avancée de l'adversaire passe sur sa propre ligne, en pleine largeur. */
+.session-head .duel-rival { order: 10; flex: 1 0 100%; margin-top: 4px; padding: 6px 12px; }
+.session-head .duel-rival .rival-bar { flex: 1; width: auto; height: 10px; }
+.session-head .duel-rival .rival-name { max-width: none; }

@@ -78,7 +78,7 @@ function createBackend() {
       const d = { id: "duel-" + (db.duels.length + 1), code: "code" + (db.duels.length + 1), challenger: me, opponent: b.p_opponent || null,
         ue_name: ue?.name ?? null, question_ids: pool.slice(0, 10).map((q) => q.id), challenger_score: null, challenger_seconds: null,
         opponent_score: null, opponent_seconds: null, winner: null, created_at: new Date().toISOString(), finished_at: null,
-        challenger_ready_at: null, opponent_ready_at: null, start_at: null };
+        challenger_ready_at: null, opponent_ready_at: null, start_at: null, challenger_progress: 0, opponent_progress: 0 };
       db.duels.push(d);
       return d;
     },
@@ -138,6 +138,13 @@ function createBackend() {
       && (d.challenger === me ? d.challenger_score : d.opponent_score) === null
       && (() => { const at = d.challenger === me ? d.opponent_ready_at : d.challenger_ready_at; return at && Date.parse(at) > Date.now() - 15000; })())
       .map((d) => ({ code: d.code, other_name: nameOf(d.challenger === me ? d.opponent : d.challenger), ue_name: d.ue_name })),
+    duel_live: (me, b) => {
+      const d = db.duels.find((x) => x.id === b.p_duel && [x.challenger, x.opponent || x.challenger].includes(me)) || fail("Duel introuvable");
+      const mineC = d.challenger === me;
+      d[mineC ? "challenger_progress" : "opponent_progress"] = Math.min(Math.max(b.p_progress || 0, 0), d.question_ids.length);
+      return { other_progress: d[mineC ? "opponent_progress" : "challenger_progress"] || 0,
+        other_finished: (mineC ? d.opponent_score : d.challenger_score) !== null, total: d.question_ids.length };
+    },
     my_duel_xp: (me) => db.duels.filter((d) => d.finished_at && [d.challenger, d.opponent].includes(me)).reduce((n, d) => n + (d.winner === me ? 30 : d.winner ? 5 : 10), 0),
   };
   function streakStatus(uid) {

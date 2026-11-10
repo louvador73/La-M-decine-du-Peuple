@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { listAttempts, listCards, nextSchedule, recordAnswer, toSchedule } from "../api/progress";
 import { loadWallet } from "../api/shop";
 import { useAuth } from "../auth/AuthProvider";
@@ -31,6 +31,12 @@ interface Props {
   startedAtMs?: number;
   /** Appelé une fois les réponses enregistrées (mode examen) : total sur le nombre de QCM et durée (duels). */
   onFinish?: (score: number, ms: number) => Promise<void> | void;
+  /** Duel en direct : nombre de QCM répondus, à chaque changement (pour l'afficher chez l'adversaire). */
+  onProgress?: (answered: number) => void;
+  /** Duel en direct : message d'arrêt ; dès qu'il est donné, les réponses sont envoyées telles quelles. */
+  stopSignal?: string | null;
+  /** Élément affiché dans l'en-tête (avancée de l'adversaire). */
+  headExtra?: ReactNode;
   onExit: () => void;
 }
 
@@ -51,7 +57,7 @@ const MODE_DONE: Record<StudyMode, string> = { libre: "Session terminée", colle
 // Moteur commun aux trois modes :
 // - libre et ancrage : correction après chaque question, enregistrée en passant à la suivante ;
 // - colle (mode examen) : aucune correction avant la fin, tout est enregistré en terminant.
-export function StudySession({ mode, questions, tags, timed, sequential, exam, caseById, label, timeLimitMs, startedAtMs, onFinish, onExit }: Props) {
+export function StudySession({ mode, questions, tags, timed, sequential, exam, caseById, label, timeLimitMs, startedAtMs, onFinish, onProgress, stopSignal, headExtra, onExit }: Props) {
   const [schedules, setSchedules] = useState<Map<string, Schedule> | null>(null);
   const [slots, setSlots] = useState<Slot[]>(() =>
     questions.map(() => ({ answer: emptyAnswer(), result: null, adjust: null, committed: false, saved: null })));
@@ -117,6 +123,17 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
     setTimedOut(true);
     finishRef.current().catch(() => undefined);
   }, [left, finished, saving, schedules]);
+
+  // Duel en direct : l'adversaire a terminé, l'épreuve s'arrête aussi pour moi (réponses envoyées telles quelles).
+  const [stopped, setStopped] = useState<string | null>(null);
+  useEffect(() => {
+    if (!stopSignal || finished || saving || autoSent.current || !schedules) return;
+    autoSent.current = true;
+    setStopped(stopSignal);
+    finishRef.current().catch(() => undefined);
+  }, [stopSignal, finished, saving, schedules]);
+  const answeredCount = slots.filter((s, i) => !s.skipped && isAnswered(questions[i], s.answer)).length;
+  useEffect(() => { onProgress?.(answeredCount); }, [answeredCount, onProgress]);
 
   const q = questions[idx];
   const slot = slots[idx];
@@ -249,6 +266,7 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
     return (
       <>
         {timedOut && <div className="alert">⏱️ Temps écoulé : tes réponses ont été envoyées automatiquement (une question sans réponse compte 0).</div>}
+        {stopped && <div className="alert duel-stopped">🏁 {stopped}</div>}
         <Summary mode={mode} label={label} questions={questions} slots={slots} tags={tags} duration={duration} onExit={onExit} />
         {levelUpView}
       </>
@@ -265,6 +283,7 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
         {left !== null
           ? <span className={"timer" + (left < 5 * 60000 ? " timer-low" : "")} title="Temps restant">⏳ {clock(Math.max(0, left))}</span>
           : timed && <span className="timer">{clock(now - startedAt)}</span>}
+        {headExtra}
         {!isColle && combo >= 2 && (
           <span key={combo} className={"combo-pill" + (combo >= 5 ? " hot" : "")} title="Bonnes réponses d'affilée">🔥 x{combo}</span>
         )}

@@ -110,3 +110,10 @@ export interface WaitingDuel { code: string; other_name: string; ue_name: string
 export async function duelWaiting(): Promise<WaitingDuel[]> {
   return must(await supabase.rpc("duel_waiting")) as WaitingDuel[];
 }
+
+export interface DuelLive { other_progress: number; other_finished: boolean; total: number }
+
+// Pendant un duel en direct : j'envoie mon avancée, je reçois celle de l'adversaire et s'il a fini.
+export async function duelLive(id: string, progress: number): Promise<DuelLive> {
+  return must(await supabase.rpc("duel_live", { p_duel: id, p_progress: progress })) as DuelLive;
+}

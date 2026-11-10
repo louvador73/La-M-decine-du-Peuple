@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { Question, Tag } from "../types";
 import { Link, useParams } from "react-router-dom";
 import { listQuestions, listTags } from "../api/content";
-import { duelLink, duelReady, joinDuel, myDuels, submitDuel, DUEL_LOSS_XP, DUEL_SIZE, DUEL_WIN_XP, type Duel, type DuelLobby } from "../api/social";
+import { duelLink, duelLive, duelReady, joinDuel, myDuels, submitDuel, DUEL_LOSS_XP, DUEL_SIZE, DUEL_WIN_XP, type Duel, type DuelLobby } from "../api/social";
 import { ErrorBox, Spinner } from "../components/ui";
 import { clock, fmtScore } from "../lib/format";
 import { useAsync } from "../lib/useAsync";
@@ -13,6 +14,7 @@ const inUe = (ue: string | null) => (ue ? `en ${ue}` : "toutes matières confond
 export function DuelPlayPage() {
   const { code = "" } = useParams();
   const [playing, setPlaying] = useState(false);
+  const [live, setLive] = useState(false); // lancé par le compte à rebours commun
   const state = useAsync(async () => {
     const joined = await joinDuel(code);
     const [duels, questions, tags] = await Promise.all([myDuels(), listQuestions(), listTags()]);
@@ -26,11 +28,13 @@ export function DuelPlayPage() {
   const { duel, questions, tags } = state.data;
 
   if (playing) {
+    const exit = () => { setPlaying(false); setLive(false); state.reload(); };
+    if (live) return <LiveDuel duel={duel} questions={questions} tags={tags} onExit={exit} />;
     return (
       <StudySession
         mode="colle" questions={questions} tags={tags} timed label="Duel"
         onFinish={(score, ms) => submitDuel(duel.id, score, Math.round(ms / 1000))}
-        onExit={() => { setPlaying(false); state.reload(); }}
+        onExit={exit}
       />
     );
   }
@@ -47,7 +51,7 @@ export function DuelPlayPage() {
         </p>
         {duel.expired ? <div className="alert bad">Ce duel a expiré (7 jours sans être joué).</div>
           : duel.other_id
-            ? <Lobby duel={duel} disabled={questions.length < DUEL_SIZE} onStart={() => setPlaying(true)} />
+            ? <Lobby duel={duel} disabled={questions.length < DUEL_SIZE} onStart={(sync) => { setLive(sync); setPlaying(true); }} />
             : <button type="button" className="btn primary block duel-go" disabled={questions.length < DUEL_SIZE} onClick={() => setPlaying(true)}>C'est parti !</button>}
         <p className="center"><Link to="/duels">Retour aux duels</Link></p>
       </section>
@@ -60,7 +64,7 @@ export function DuelPlayPage() {
 // Salle d'attente : chacun se déclare prêt ; dès que les deux le sont, le serveur fixe une heure de départ
 // commune (+ 5 s) et le compte à rebours, calé sur l'heure du serveur, lance le duel en même temps pour les deux.
 // On peut aussi jouer sans attendre : l'adversaire jouera plus tard, comme avant.
-function Lobby({ duel, disabled, onStart }: { duel: Duel; disabled: boolean; onStart: () => void }) {
+function Lobby({ duel, disabled, onStart }: { duel: Duel; disabled: boolean; onStart: (sync: boolean) => void }) {
   const [ready, setReady] = useState(false);
   const [lobby, setLobby] = useState<DuelLobby | null>(null);
   const [offset, setOffset] = useState(0); // heure du serveur − heure du navigateur
@@ -97,7 +101,7 @@ function Lobby({ duel, disabled, onStart }: { duel: Duel; disabled: boolean; onS
     const tick = () => {
       const ms = target - Date.now();
       if (ms <= 0) {
-        if (!started.current) { started.current = true; onStart(); }
+        if (!started.current) { started.current = true; onStart(true); }
         return;
       }
       setLeft(Math.ceil(ms / 1000));
@@ -112,7 +116,7 @@ function Lobby({ duel, disabled, onStart }: { duel: Duel; disabled: boolean; onS
     return (
       <>
         <p className="duel-lobby-note">{name} a déjà joué : à toi de faire mieux !</p>
-        <button type="button" className="btn primary block duel-go" disabled={disabled} onClick={onStart}>C'est parti !</button>
+        <button type="button" className="btn primary block duel-go" disabled={disabled} onClick={() => onStart(false)}>C'est parti !</button>
       </>
     );
   }
@@ -139,8 +143,53 @@ function Lobby({ duel, disabled, onStart }: { duel: Duel; disabled: boolean; onS
             </p>
           </>
         )}
-      {left === null && <button type="button" className="link duel-go" disabled={disabled} onClick={onStart}>Jouer sans attendre (ton adversaire jouera plus tard)</button>}
+      {left === null && <button type="button" className="link duel-go" disabled={disabled} onClick={() => onStart(false)}>Jouer sans attendre (ton adversaire jouera plus tard)</button>}
     </div>
+  );
+}
+
+// Duel en direct : l'avancée de l'adversaire s'affiche dans l'en-tête (mise à jour toutes les 2 s) ;
+// dès qu'il a terminé, le duel s'arrête pour moi aussi et mes réponses partent telles quelles.
+function LiveDuel({ duel, questions, tags, onExit }: {
+  duel: Duel; questions: Question[]; tags: Map<string, Tag>; onExit: () => void;
+}) {
+  const progress = useRef(0);
+  const done = useRef(false);
+  const [other, setOther] = useState<{ n: number; finished: boolean }>({ n: 0, finished: false });
+  const total = questions.length;
+  useEffect(() => {
+    let alive = true;
+    const poll = () => {
+      if (done.current) return;
+      duelLive(duel.id, progress.current)
+        .then((l) => { if (alive && !done.current) setOther({ n: l.other_progress, finished: l.other_finished }); })
+        .catch(() => undefined);
+    };
+    poll();
+    const timer = setInterval(poll, 2000);
+    return () => { alive = false; clearInterval(timer); };
+  }, [duel.id]);
+  const onProgress = useCallback((n: number) => { progress.current = n; }, []);
+  const name = duel.other_name ?? "Ton adversaire";
+  return (
+    <StudySession
+      mode="colle" questions={questions} tags={tags} timed label="Duel"
+      onProgress={onProgress}
+      stopSignal={other.finished ? `${name} a terminé le duel : il s'arrête aussi pour toi. Tes réponses ont été envoyées (une question sans réponse compte 0).` : null}
+      headExtra={
+        <span className={other.finished ? "duel-rival done" : "duel-rival"} title={`Avancée de ${name}`} data-rival={other.n}>
+          <span className="rival-name">{name}</span>
+          <span className="rival-bar" aria-hidden="true"><span style={{ width: `${(100 * other.n) / total}%` }} /></span>
+          <span className="rival-n">{other.finished ? "🏁" : `${other.n}/${total}`}</span>
+        </span>
+      }
+      onFinish={async (score, ms) => {
+        done.current = true;
+        await duelLive(duel.id, progress.current).catch(() => undefined);
+        await submitDuel(duel.id, score, Math.round(ms / 1000));
+      }}
+      onExit={onExit}
+    />
   );
 }
 

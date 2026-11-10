@@ -1090,9 +1090,20 @@ function check(cond, msg) {
       await page.screenshot({ path: path.join(OUT, "36-duel-compte-a-rebours.png") });
       const [t1, t2] = await Promise.all([page, lp].map((pg) => pg.waitForSelector(".session-head", { timeout: 15000 }).then(() => Date.now())));
       check(Math.abs(t1 - t2) < 1500, `duel : départ en même temps pour les deux (écart ${Math.abs(t1 - t2)} ms)`);
+      // Avancée de l'adversaire en direct : Lounis répond à 2 QCM, Karim le voit.
+      await lp.click(".opt >> nth=0");
+      await lp.click("button:has-text('Suivante')");
+      await lp.click(".opt >> nth=0");
+      await page.waitForSelector(".duel-rival[data-rival='2']", { timeout: 10000 });
+      check((await page.textContent(".duel-rival")).includes("2/10"), "duel en direct : avancée de l'adversaire affichée (2/10)");
+      await page.screenshot({ path: path.join(OUT, "37-duel-avancee.png") });
+      // Karim termine : le duel s'arrête aussi pour Lounis, ses réponses partent telles quelles.
       await playDuel(page, true);
-      check((await page.textContent(".duel-result")).includes("Au tour de Lounis"), "duel : score posé, en attente de l'adversaire");
-      await playDuel(lp, true);
+      await lp.waitForSelector(".duel-stopped", { timeout: 15000 });
+      check((await lp.textContent(".duel-stopped")).includes("Karim a terminé"), "duel en direct : quand l'un finit, le duel s'arrête pour l'autre");
+      await lp.click("button:has-text('Terminer')");
+      await lp.waitForSelector(".duel-result");
+      check(backend.db.duels[0].opponent_score !== null && backend.db.duels[0].finished_at !== null, "duel en direct : copie de Lounis envoyée automatiquement, duel terminé");
       check(backend.db.duels[0].finished_at !== null && /Égalité|battu|l'emporte/.test(await lp.textContent(".duel-result")), "duel : les deux ont joué, résultat affiché");
       {
         const res = await lp.textContent(".duel-result");
@@ -1130,7 +1141,10 @@ function check(cond, msg) {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(`${BASE}/libre`);
     await page.click("button:has-text('Commencer')");
-    await page.click(".opt >> nth=1");
+    await page.waitForSelector(".session-head");
+    // L'ordre est tiré au hasard : la première question peut être une QROC (sans propositions à cocher).
+    if (await page.isVisible(".opt")) await page.click(".opt >> nth=1");
+    else await page.fill("[placeholder='Ta réponse']", "furosémide");
     await page.click("button:has-text('Valider')");
     await shot("14-bureau-libre");
 
