@@ -3,6 +3,7 @@ import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { STANDINGS_PATHS } from "./StandingsHeader";
 import { TRAINING_PATHS } from "./TrainingHeader";
 import { SideRail } from "./SideRail";
+import { DuelBell } from "./DuelBell";
 import { useAuth } from "../auth/AuthProvider";
 
 // Icônes maison de la navigation (traits épais, arrondis, dans la couleur du lien).
@@ -79,6 +80,7 @@ export function Layout() {
           {canEdit && <NavLink to="/admin"><NavIcon to="/admin" /><span className="nav-label">Admin</span></NavLink>}
         </nav>
       </header>
+      <DuelBell />
       <div className={wide ? "shell with-rail" : "shell"}>
         <main className="wrap">
           <Outlet />

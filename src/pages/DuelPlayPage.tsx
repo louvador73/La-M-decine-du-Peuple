@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { listQuestions, listTags } from "../api/content";
-import { duelLink, joinDuel, myDuels, submitDuel, DUEL_LOSS_XP, DUEL_SIZE, DUEL_WIN_XP, type Duel } from "../api/social";
+import { duelLink, duelReady, joinDuel, myDuels, submitDuel, DUEL_LOSS_XP, DUEL_SIZE, DUEL_WIN_XP, type Duel, type DuelLobby } from "../api/social";
 import { ErrorBox, Spinner } from "../components/ui";
 import { clock, fmtScore } from "../lib/format";
 import { useAsync } from "../lib/useAsync";
@@ -46,13 +46,102 @@ export function DuelPlayPage() {
           {duel.i_am_challenger && !duel.other_id && " Une fois ton score posé, tu enverras le lien à qui tu veux."}
         </p>
         {duel.expired ? <div className="alert bad">Ce duel a expiré (7 jours sans être joué).</div>
-          : <button type="button" className="btn primary block duel-go" disabled={questions.length < DUEL_SIZE} onClick={() => setPlaying(true)}>C'est parti !</button>}
+          : duel.other_id
+            ? <Lobby duel={duel} disabled={questions.length < DUEL_SIZE} onStart={() => setPlaying(true)} />
+            : <button type="button" className="btn primary block duel-go" disabled={questions.length < DUEL_SIZE} onClick={() => setPlaying(true)}>C'est parti !</button>}
         <p className="center"><Link to="/duels">Retour aux duels</Link></p>
       </section>
     );
   }
 
   return <DuelResult duel={duel} />;
+}
+
+// Salle d'attente : chacun se déclare prêt ; dès que les deux le sont, le serveur fixe une heure de départ
+// commune (+ 5 s) et le compte à rebours, calé sur l'heure du serveur, lance le duel en même temps pour les deux.
+// On peut aussi jouer sans attendre : l'adversaire jouera plus tard, comme avant.
+function Lobby({ duel, disabled, onStart }: { duel: Duel; disabled: boolean; onStart: () => void }) {
+  const [ready, setReady] = useState(false);
+  const [lobby, setLobby] = useState<DuelLobby | null>(null);
+  const [offset, setOffset] = useState(0); // heure du serveur − heure du navigateur
+  const [left, setLeft] = useState<number | null>(null);
+  const started = useRef(false);
+  const readyRef = useRef(false);
+
+  // Interroge la salle toutes les 2 s (et redit « prêt » tant qu'on attend) ; en quittant la page, on n'est plus prêt.
+  const poll = useRef<() => void>(() => undefined);
+  useEffect(() => {
+    let alive = true;
+    poll.current = () => {
+      const t0 = Date.now();
+      duelReady(duel.id, readyRef.current).then((l) => {
+        if (!alive) return;
+        setOffset(Date.parse(l.now) - (t0 + Date.now()) / 2);
+        setLobby(l);
+      }).catch(() => undefined);
+    };
+    poll.current();
+    const timer = setInterval(() => poll.current(), 2000);
+    return () => {
+      alive = false;
+      clearInterval(timer);
+      if (readyRef.current && !started.current) duelReady(duel.id, false).catch(() => undefined);
+    };
+  }, [duel.id]);
+  const toggle = () => { readyRef.current = !ready; setReady(!ready); poll.current(); };
+
+  // Compte à rebours jusqu'au départ commun.
+  useEffect(() => {
+    if (!ready || !lobby?.start_at) { setLeft(null); return; }
+    const target = Date.parse(lobby.start_at) - offset;
+    const tick = () => {
+      const ms = target - Date.now();
+      if (ms <= 0) {
+        if (!started.current) { started.current = true; onStart(); }
+        return;
+      }
+      setLeft(Math.ceil(ms / 1000));
+    };
+    tick();
+    const timer = setInterval(tick, 100);
+    return () => clearInterval(timer);
+  }, [ready, lobby?.start_at, offset, onStart]);
+
+  const name = lobby?.other_name ?? duel.other_name ?? "Ton adversaire";
+  if (lobby?.other_played) {
+    return (
+      <>
+        <p className="duel-lobby-note">{name} a déjà joué : à toi de faire mieux !</p>
+        <button type="button" className="btn primary block duel-go" disabled={disabled} onClick={onStart}>C'est parti !</button>
+      </>
+    );
+  }
+  return (
+    <div className="duel-lobby">
+      <div className="lobby-players">
+        <div className={ready ? "lobby-player on" : "lobby-player"}><strong>Toi</strong><span>{ready ? "Prêt ✓" : "Pas encore prêt"}</span></div>
+        <span className="lobby-vs" aria-hidden="true">VS</span>
+        <div className={lobby?.other_ready ? "lobby-player on" : "lobby-player"} data-other-ready={lobby?.other_ready ? "1" : "0"}>
+          <strong>{name}</strong><span>{lobby?.other_ready ? "Prêt ✓" : "En attente…"}</span>
+        </div>
+      </div>
+      {left !== null
+        ? <div className="duel-countdown" role="timer" aria-live="assertive"><span key={left}>{left}</span><small>Le duel commence pour vous deux…</small></div>
+        : (
+          <>
+            <button type="button" className={ready ? "btn block duel-ready" : "btn primary block duel-ready chunky"} disabled={disabled}
+              onClick={toggle}>{ready ? "Annuler" : "Je suis prêt ⚔️"}</button>
+            <p className="muted small">
+              {ready
+                ? `Reste sur cette page : dès que ${name} est prêt, un compte à rebours vous lance en même temps.`
+                : lobby?.other_ready ? `${name} t'attend ! Clique sur « Je suis prêt » pour lancer le compte à rebours.`
+                : "Quand vous êtes prêts tous les deux, le duel démarre en même temps pour vous deux."}
+            </p>
+          </>
+        )}
+      {left === null && <button type="button" className="link duel-go" disabled={disabled} onClick={onStart}>Jouer sans attendre (ton adversaire jouera plus tard)</button>}
+    </div>
+  );
 }
 
 function DuelResult({ duel }: { duel: Duel }) {

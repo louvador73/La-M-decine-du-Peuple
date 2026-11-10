@@ -1303,3 +1303,49 @@ a.news-item:hover { background: var(--accent-soft); }
 .home-pop { margin-bottom: 12px; animation: pop-down .2s ease-out; }
 .home-pop .streak-card { margin: 0; }
 @keyframes pop-down { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Duels en direct (10/11) : notifications en haut à droite, salle d'attente, compte à rebours ---------- */
+
+.duel-bell { position: fixed; top: 10px; right: 12px; z-index: 30; }
+.bell-btn {
+  position: relative; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  font-size: 20px; background: var(--surface); border: 2px solid var(--line); border-bottom-width: 4px;
+}
+.bell-btn.on { border-color: var(--q-duel); animation: bell-shake 2.4s ease-in-out infinite; }
+@keyframes bell-shake { 0%, 80%, 100% { rotate: 0deg; } 84% { rotate: -14deg; } 88% { rotate: 12deg; } 92% { rotate: -8deg; } 96% { rotate: 5deg; } }
+.bell-count {
+  position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;
+  background: var(--q-duel); color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center;
+}
+.bell-menu {
+  position: absolute; top: 52px; right: 0; width: min(320px, calc(100vw - 24px)); background: var(--surface);
+  border: 2px solid var(--line); border-radius: 16px; padding: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+}
+.bell-title { font-weight: 800; margin-bottom: 6px; }
+.bell-item { display: flex; gap: 8px; align-items: flex-start; padding: 9px 10px; border-radius: 12px; color: var(--text); text-decoration: none; font-size: 14px; }
+.bell-item:hover { background: var(--bg); }
+.bell-item.live { background: color-mix(in srgb, var(--q-duel) 12%, transparent); }
+.live-dot { flex: none; width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: var(--q-duel); animation: live-pulse 1.2s ease-in-out infinite; }
+@keyframes live-pulse { 50% { opacity: .35; } }
+.bell-toast {
+  position: absolute; top: 52px; right: 0; width: min(340px, calc(100vw - 24px)); display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; border-radius: 16px; background: var(--surface); border: 2px solid var(--q-duel);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .2); font-size: 14px; animation: toast-in .35s ease-out;
+}
+.bell-toast > span:nth-child(2) { flex: 1; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(-10px); } }
+@media (max-width: 999px) { .top-in { padding-right: 64px; } }
+.with-rail .rail { padding-top: 70px; }
+
+.duel-lobby { margin: 16px 0 6px; display: grid; gap: 12px; }
+.lobby-players { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
+.lobby-player { display: grid; gap: 2px; padding: 14px 10px; border-radius: 16px; border: 2px solid var(--line); background: var(--bg); }
+.lobby-player span { font-size: 13px; color: var(--muted); }
+.lobby-player.on { border-color: var(--ok); background: var(--ok-soft); }
+.lobby-player.on span { color: var(--ok); font-weight: 700; }
+.lobby-vs { font-weight: 900; color: var(--q-duel); }
+.duel-lobby-note { font-weight: 700; margin: 14px 0 0; }
+.duel-countdown { display: grid; justify-items: center; gap: 4px; padding: 10px 0; }
+.duel-countdown span { font-size: 72px; font-weight: 900; line-height: 1; color: var(--q-duel); animation: count-pop .9s ease-out; }
+@keyframes count-pop { from { transform: scale(1.8); opacity: 0; } 30% { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .bell-btn.on, .live-dot, .duel-countdown span, .bell-toast { animation: none; } }

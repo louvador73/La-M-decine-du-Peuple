@@ -90,3 +90,23 @@ export async function duelFeed(): Promise<FeedItem[]> {
 export async function myDuelXp(): Promise<number> {
   return Number(must(await supabase.rpc("my_duel_xp")));
 }
+
+// Duels en direct (migration 20261110000000_duel_lobby.sql) : salle d'attente et départ synchronisé.
+export interface DuelLobby {
+  now: string;              // heure du serveur, pour caler le compte à rebours
+  start_at: string | null;  // départ commun, fixé dès que les deux joueurs sont prêts
+  other_ready: boolean;
+  other_played: boolean;
+  other_name: string | null;
+}
+
+export async function duelReady(id: string, ready = true): Promise<DuelLobby> {
+  return must(await supabase.rpc("duel_ready", { p_duel: id, p_ready: ready })) as DuelLobby;
+}
+
+export interface WaitingDuel { code: string; other_name: string; ue_name: string | null }
+
+// Duels où l'adversaire m'attend en ce moment.
+export async function duelWaiting(): Promise<WaitingDuel[]> {
+  return must(await supabase.rpc("duel_waiting")) as WaitingDuel[];
+}

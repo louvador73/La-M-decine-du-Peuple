@@ -33,7 +33,12 @@ function check(cond, msg) {
   const closeFx = (p) => p.addLocatorHandler(p.locator(".celebrate"), async () => {
     celebrations.push(await p.textContent(".celebrate-title").catch(() => ""));
     if (celebrations.length <= 2) await p.waitForTimeout(900).then(() => p.screenshot({ path: path.join(OUT, `23-fete-${celebrations.length}.png`) }));
-    await p.click(".celebrate >> text=Continuer");
+    // Plusieurs écrans peuvent s'enchaîner (succès débloqués ensemble) : on les ferme tous.
+    for (let i = 0; i < 10 && await p.isVisible(".celebrate"); i++) {
+      if (i) celebrations.push(await p.textContent(".celebrate-title").catch(() => ""));
+      await p.click(".celebrate >> text=Continuer");
+      await p.waitForTimeout(250);
+    }
   });
   const page = await ctx.newPage();
   await closeFx(page);
@@ -1025,8 +1030,8 @@ function check(cond, msg) {
 
     // Duels : Karim ajoute Lounis en ami, le défie, chacun joue les mêmes 10 QCM ; puis un défi par lien
     {
-      const playDuel = async (pg) => {
-        await pg.click("button:has-text(\"C'est parti\")");
+      const playDuel = async (pg, started = false) => {
+        if (!started) await pg.click(".duel-go");
         await pg.waitForSelector(".session-head");
         await pg.click(".opt >> nth=0");
         for (let i = 0; i < 9; i++) await pg.click("button:has-text('Suivante')");
@@ -1065,13 +1070,29 @@ function check(cond, msg) {
       await page.reload();
       await page.click(".duel-new button.chip:has-text('Lounis')");
       await page.click(".duel-launch");
-      await page.waitForSelector(".duel-intro");
-      await playDuel(page);
-      check((await page.textContent(".duel-result")).includes("Au tour de Lounis"), "duel : score posé, en attente de l'adversaire");
-      await lp.reload();
-      await lp.click("text=Relever le défi");
+      await page.waitForSelector(".duel-lobby");
+      // Notification en haut à droite chez Lounis, sur n'importe quelle page.
+      await lp.goto(BASE + "/fiches");
+      await lp.waitForSelector(".duel-bell .bell-count");
+      check((await lp.textContent(".duel-bell .bell-count")).trim() === "1", "duel : notification du défi en haut à droite");
+      // Duel en direct : Karim se déclare prêt, Lounis est prévenu et le rejoint, compte à rebours commun.
+      await page.click(".duel-ready");
+      await lp.waitForSelector(".bell-toast >> text=Karim", { timeout: 15000 });
+      check(true, "duel : bandeau « Karim t'attend » chez Lounis");
+      await lp.screenshot({ path: path.join(OUT, "35-duel-notification.png") });
+      await lp.click(".bell-toast >> text=Rejoindre");
       await lp.waitForSelector(".duel-intro >> text=Karim te défie");
-      await playDuel(lp);
+      await lp.waitForSelector(".lobby-player[data-other-ready='1']");
+      await lp.screenshot({ path: path.join(OUT, "35b-duel-salle-attente.png") });
+      await lp.click(".duel-ready");
+      await Promise.all([page.waitForSelector(".duel-countdown"), lp.waitForSelector(".duel-countdown")]);
+      check(true, "duel : compte à rebours lancé chez les deux joueurs");
+      await page.screenshot({ path: path.join(OUT, "36-duel-compte-a-rebours.png") });
+      const [t1, t2] = await Promise.all([page, lp].map((pg) => pg.waitForSelector(".session-head", { timeout: 15000 }).then(() => Date.now())));
+      check(Math.abs(t1 - t2) < 1500, `duel : départ en même temps pour les deux (écart ${Math.abs(t1 - t2)} ms)`);
+      await playDuel(page, true);
+      check((await page.textContent(".duel-result")).includes("Au tour de Lounis"), "duel : score posé, en attente de l'adversaire");
+      await playDuel(lp, true);
       check(backend.db.duels[0].finished_at !== null && /Égalité|battu|l'emporte/.test(await lp.textContent(".duel-result")), "duel : les deux ont joué, résultat affiché");
       {
         const res = await lp.textContent(".duel-result");

@@ -77,7 +77,8 @@ function createBackend() {
       if (pool.length < 10) fail("Pas assez de QCM pour un duel dans cette UE");
       const d = { id: "duel-" + (db.duels.length + 1), code: "code" + (db.duels.length + 1), challenger: me, opponent: b.p_opponent || null,
         ue_name: ue?.name ?? null, question_ids: pool.slice(0, 10).map((q) => q.id), challenger_score: null, challenger_seconds: null,
-        opponent_score: null, opponent_seconds: null, winner: null, created_at: new Date().toISOString(), finished_at: null };
+        opponent_score: null, opponent_seconds: null, winner: null, created_at: new Date().toISOString(), finished_at: null,
+        challenger_ready_at: null, opponent_ready_at: null, start_at: null };
       db.duels.push(d);
       return d;
     },
@@ -118,6 +119,25 @@ function createBackend() {
       return { winner_name: nameOf(w), loser_name: nameOf(l), tie: !d.winner, ue_name: d.ue_name,
         winner_score: w === d.challenger ? d.challenger_score : d.opponent_score, loser_score: w === d.challenger ? d.opponent_score : d.challenger_score, finished_at: d.finished_at };
     }),
+    // Salle d'attente des duels en direct : mêmes règles que la migration 20261110000000_duel_lobby.sql.
+    duel_ready: (me, b) => {
+      const d = db.duels.find((x) => x.id === b.p_duel && [x.challenger, x.opponent || x.challenger].includes(me)) || fail("Duel introuvable");
+      const mineC = d.challenger === me, now = Date.now();
+      d[mineC ? "challenger_ready_at" : "opponent_ready_at"] = b.p_ready === false ? null : new Date(now).toISOString();
+      const otherAt = d[mineC ? "opponent_ready_at" : "challenger_ready_at"];
+      const otherReady = !!d.opponent && !!otherAt && Date.parse(otherAt) > now - 15000;
+      const otherPlayed = (mineC ? d.opponent_score : d.challenger_score) !== null;
+      const myPlayed = (mineC ? d.challenger_score : d.opponent_score) !== null;
+      if (b.p_ready !== false && otherReady && !otherPlayed && !myPlayed && !d.finished_at && (!d.start_at || Date.parse(d.start_at) < now - 60000)) {
+        d.start_at = new Date(now + 5000).toISOString();
+      }
+      return { now: new Date(now).toISOString(), start_at: d.start_at && Date.parse(d.start_at) > now - 60000 ? d.start_at : null,
+        other_ready: otherReady, other_played: otherPlayed, other_name: nameOf(mineC ? d.opponent : d.challenger) };
+    },
+    duel_waiting: (me) => db.duels.filter((d) => [d.challenger, d.opponent].includes(me) && d.opponent && !d.finished_at
+      && (d.challenger === me ? d.challenger_score : d.opponent_score) === null
+      && (() => { const at = d.challenger === me ? d.opponent_ready_at : d.challenger_ready_at; return at && Date.parse(at) > Date.now() - 15000; })())
+      .map((d) => ({ code: d.code, other_name: nameOf(d.challenger === me ? d.opponent : d.challenger), ue_name: d.ue_name })),
     my_duel_xp: (me) => db.duels.filter((d) => d.finished_at && [d.challenger, d.opponent].includes(me)).reduce((n, d) => n + (d.winner === me ? 30 : d.winner ? 5 : 10), 0),
   };
   function streakStatus(uid) {

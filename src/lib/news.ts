@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-10", icon: "⚔️", title: "Duels en direct", to: "/duels",
+    text: "Les défis s'affichent en haut à droite sur toutes les pages. Et quand vous êtes prêts tous les deux, un compte à rebours vous lance en même temps : 3, 2, 1… QCM !" },
   { date: "2026-11-09", icon: "🗺️", title: "Ton parcours, leçon par leçon", to: "/",
     text: "Nouvelle mise en page : chaque UE devient un parcours par SEPI, en leçons de 10 QCM. Fais-les toutes justes pour les passer en or 👑 et débloquer la suivante." },
   { date: "2026-11-09", icon: "🪪", title: "Cartes joueur et récap du mois", to: "/recap",
