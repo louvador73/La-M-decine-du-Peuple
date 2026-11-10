@@ -89,6 +89,7 @@ export function HomePage() {
     );
   }
   const { quests: todayQuests, wallet, streak } = daily.data;
+  const mySheets = sheets.filter((s) => !lib.hiddenUeNames.has(s.subject));
   const { coins, equipped } = wallet;
 
   const now = Date.now();
@@ -129,7 +130,7 @@ export function HomePage() {
     {
       id: "fiches", kind: "Bibliothèque", title: "Relire ses fiches",
       pitch: "Mode calme : parcours les fiches de cours, matière par matière.",
-      icon: ICONS.fiches, count: sheets.length, countLabel: sheets.length > 1 ? "fiches de cours" : "fiche de cours",
+      icon: ICONS.fiches, count: mySheets.length, countLabel: mySheets.length > 1 ? "fiches de cours" : "fiche de cours",
       to: "/fiches", cta: "Ouvrir la bibliothèque",
     },
     {
