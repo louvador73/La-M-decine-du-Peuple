@@ -16,6 +16,8 @@ const cors = {
 };
 
 function json(body: unknown, status = 200) {
+  // Motif des refus dans les journaux de la fonction (jamais de donnée personnelle), pour aider au dépannage.
+  if (status >= 400) console.log("signup refusé :", status, (body as { error?: string }).error);
   return new Response(JSON.stringify(body), {
     status,
     headers: { ...cors, "Content-Type": "application/json" },
@@ -54,8 +56,8 @@ Deno.serve(async (req) => {
   }
   if (body.action !== "signup") return json({ error: "Action inconnue" }, 400);
 
-  // Champ caché du formulaire : rempli seulement par les robots.
-  if (text(body.website, 200)) return json({ error: "Inscription refusée" }, 400);
+  // Plus de piège à robots (champ caché « website ») : le remplissage automatique des téléphones le remplissait
+  // et bloquait de vrais étudiants (« Inscription refusée »). Le lien d'invitation reste la protection.
 
   const username = text(body.username, 32).toLowerCase();
   const firstName = text(body.first_name, 60);
