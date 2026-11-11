@@ -63,7 +63,7 @@ export const NEWS: NewsItem[] = [
   { date: "2026-11-03", icon: "📝", title: "SQI infectio 2026 et SEPI 1", ue: "Infectiologie", to: "/libre",
     text: "Les 47 questions de la SQI 2026 et 78 QCM sur le SEPI 1 de parasito-mycologie." },
   { date: "2026-11-03", icon: "🔤", title: "Lecteur d'article et vocabulaire", ue: "LCA", to: "/outils/vocabulaire",
-    text: "Traduction des mots au survol dans les articles de TD, et ta liste de vocabulaire exportable dans Anki." },
+    text: "Traduction des mots d'un clic dans les articles de TD, et ta liste de vocabulaire exportable dans Anki." },
   { date: "2026-11-03", icon: "⏭", title: "Passer un QCM, finir une session", to: "/libre",
     text: "Laisse un QCM de côté sans perdre de points, ou arrête quand tu veux et vois ton bilan." },
   { date: "2026-11-02", icon: "❤️", title: "Atlas ECG", ue: "Cardiologie", to: "/outils/ecg",

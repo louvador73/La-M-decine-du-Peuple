@@ -505,7 +505,7 @@ function check(cond, msg) {
     await page.waitForSelector(`a.article-link[href='/lecture/${dp.id}']`);
     check(true, "dossier de TD : lien vers l'article");
 
-    // Lecteur d'article : PDF affiché, traduction au survol, liste de vocabulaire, export Anki
+    // Lecteur d'article : PDF affiché, traduction au clic, liste de vocabulaire, export Anki
     {
       const maker = await browser.newPage();
       await closeFx(maker);
@@ -522,6 +522,9 @@ function check(cond, msg) {
       await reader.waitForSelector(".article-page canvas");
       await reader.waitForSelector(".textLayer span.w:text-is('banana')");
       check(true, "lecteur : l'article s'affiche, découpé en mots");
+      await reader.hover(".textLayer span.w:text-is('odds')");
+      await reader.waitForTimeout(600);
+      check(await reader.locator(".word-pop").count() === 0, "lecteur : rien au simple survol, la traduction vient au clic");
       await reader.click(".textLayer span.w:text-is('odds')");
       await reader.waitForSelector(".word-pop .word-fr");
       check((await reader.textContent(".word-pop")).includes("odds ratio (rapport de cotes)"), "lecteur : glossaire LCA et expression « odds ratio »");

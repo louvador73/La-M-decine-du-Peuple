@@ -22,7 +22,7 @@ interface Popup {
   abbr: Abbrev | null;
 }
 
-// Lecteur d'article de TD : le PDF affiché tel quel, et la traduction de chaque mot au survol
+// Lecteur d'article de TD : le PDF affiché tel quel, et la traduction de chaque mot au clic
 // (ou au toucher sur téléphone). Les mots peuvent être gardés dans « Mon vocabulaire » pour Anki.
 export function ArticlePage() {
   const { caseId } = useParams();
@@ -34,7 +34,6 @@ export function ArticlePage() {
   const [saved, setSaved] = useState<Set<string>>(new Set());
   const [auto, setAuto] = useState(autoAddEnabled());
   const pagesRef = useRef<HTMLDivElement>(null);
-  const hoverTimer = useRef<number | undefined>(undefined);
   const current = useRef<string>("");
   // Abréviations définies dans l'article (« pulmonary fibrosis (PF) »), relevées page après page.
   const abbrevs = useRef<Record<string, string>>({});
@@ -165,7 +164,7 @@ export function ArticlePage() {
     <div className="article-reader">
       <div className="article-bar">
         <div>
-          <div className="eyebrow">Lecture de l'article · traduction au survol</div>
+          <div className="eyebrow">Lecture de l'article · traduction au clic</div>
           <h1 className="page-title" style={{ margin: 0 }}>{title || "Article"}</h1>
         </div>
         <div className="article-actions">
@@ -177,13 +176,11 @@ export function ArticlePage() {
           {pdfUrl && <a className="btn" href={pdfUrl} target="_blank" rel="noreferrer">PDF original</a>}
         </div>
       </div>
-      <p className="muted small">Passe la souris sur un mot (ou touche-le sur téléphone) pour voir sa traduction.</p>
+      <p className="muted small">Clique sur un mot (ou touche-le sur téléphone) pour voir sa traduction.</p>
       {error && <ErrorBox message={error} />}
       {loading && !error && <Spinner />}
       <div className="article-pages" ref={pagesRef}
-        onMouseOver={(e) => { const w = wordOf(e); if (!w) return; window.clearTimeout(hoverTimer.current); hoverTimer.current = window.setTimeout(() => show(w), 280); }}
-        onMouseOut={() => window.clearTimeout(hoverTimer.current)}
-        onClick={(e) => { const w = wordOf(e); if (w) { window.clearTimeout(hoverTimer.current); show(w); } else setPopup(null); }} />
+        onClick={(e) => { const w = wordOf(e); if (w) show(w); else setPopup(null); }} />
       {popup && (
         <div className={"word-pop" + (popup.below ? " below" : "")} style={{ left: popup.x, top: popup.y }} role="dialog" aria-label={`Traduction de ${popup.word}`}>
           <button type="button" className="word-close" aria-label="Fermer" onClick={() => setPopup(null)}>×</button>
@@ -208,7 +205,7 @@ export function ArticlePage() {
   );
 }
 
-// Découpe le texte de chaque bloc du calque en mots survolables, sans changer sa mise en page.
+// Découpe le texte de chaque bloc du calque en mots cliquables, sans changer sa mise en page.
 function splitWords(layer: HTMLElement) {
   const spans = layer.querySelectorAll<HTMLSpanElement>("span:not(.markedContent)");
   for (const span of spans) {
