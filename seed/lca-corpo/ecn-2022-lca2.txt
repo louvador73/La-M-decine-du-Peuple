@@ -1,0 +1,101 @@
+# Format : voir seed/p2-endocrino/2025-2026.txt. Source : Drive corpo, UE 1 - LCA / LCA D1 / debrief : « D1 sept 2022 : Questions + correction.pdf » (correction détaillée, partiel D1 de septembre 2022 = ECN 2022 sujet 2) et « D1 sept 2022 = ECN - 2022, sujet 2 - essai.pdf » (article).
+# DP Ventilation au masque pendant l'intubation (PreVent)
+@ ECN 2022, LCA 2 (aussi donné au partiel de LCA de D1 en septembre 2022). Article : « Bag-mask ventilation during tracheal intubation of critically ill adults » (Casey et al., NEJM 2019). Essai randomisé ouvert dans 7 réanimations américaines : ventilation au masque ou aucune ventilation entre l'induction et la laryngoscopie. Traductions : aspiration = inhalation ; guidelines = recommandations pour la pratique clinique.
+Q Quel est le rationnel de l'étude ?
+- un décès ou un arrêt cardiaque par hypoxémie survient dans 40% des procédures d'intubation trachéale | Faux. C'est l'hypoxémie qui complique jusqu'à 40 % des intubations en réanimation (« up to 40 % of tracheal intubations… are complicated by hypoxemia »), pas le décès ou l'arrêt cardiaque.
+- l'efficacité de la ventilation au masque est débattue dans le traitement de la pneumonie d'inhalation | Faux. Ce n'est pas indiqué dans l'article.
++ le rapport bénéfice-risque de la ventilation au masque avant intubation est débattu depuis longtemps | Vrai. « … has been debated for nearly 50 years » : prévenir l'hypoxémie sans augmenter le risque d'inhalation.
++ l'intubation est une procédure fréquemment réalisée à l'hôpital | Vrai. « More than 1.5 million patients undergo tracheal intubation each year in the US. »
++ les recommandations sont contradictoires à propos de la ventilation au masque avant intubation trachéale | Vrai. Certaines recommandations conseillent la ventilation au masque entre induction et laryngoscopie, d'autres de l'éviter.
+Q A propos de la population d'étude :
+- un patient intubé pour arrêt cardiaque pouvait être inclus | Faux. Les patients dont l'intubation était trop urgente pour être randomisée étaient exclus.
+- un patient avec des facteurs de risque d'inhalation était inéligible | Faux. Seuls étaient exclus les patients chez qui le clinicien jugeait la ventilation nécessaire ou contre-indiquée ; un facteur de risque seul n'excluait pas.
++ le tirage au sort a permis d'éviter le choix subjectif des patients ventilés au masque | Vrai. La ventilation au masque est l'intervention randomisée : cela évite un biais d'indication.
+- un patient avec une hématémèse était exclu secondairement | Faux. Soit il était inéligible d'emblée (contre-indication), soit il restait dans l'analyse en intention de traiter.
++ un patient intubé en pré-hospitalier n'était pas éligible | Vrai. Seuls les patients intubés dans une réanimation participante étaient éligibles.
+! Attention : dans le sujet officiel des ECN, la proposition E était « un patient intubé en pré-hospitalier était éligible » (fausse). Ici, c'est la version du partiel de D1.
+Q Il s'agit d'une étude :
++ avec un groupe contrôle | Vrai. Essai comparatif : ventilation au masque contre absence de ventilation.
++ conduite en ouvert | Vrai. L'article le précise (« unblinded »).
+- contre placebo | Faux. Essai ouvert, sans placebo ni intervention simulée.
+- en cross-over | Faux. Deux bras parallèles (« parallel-group »).
+- avec recueil préalable du consentement éclairé | Faux. « The requirement for informed consent was waived » : dispense de consentement.
+Q Les points forts de la randomisation dans cet essai conduit en ouvert incluent :
+- l'utilisation d'enveloppes opaques scellées et numérotées | Faux. Les auteurs ont bien utilisé des enveloppes, mais c'est un point faible : moins fiable qu'une randomisation centralisée.
+- une procédure centralisée | Faux. La randomisation était décentralisée (enveloppes).
++ des blocs de taille variable | Vrai. Blocs permutés de 2, 4 et 6 : les investigateurs ne peuvent pas deviner la prochaine allocation.
++ l'utilisation d'une liste de tirage au sort par site | Vrai. Randomisation stratifiée sur le site.
+- la possibilité de randomiser hors liste de tirage au sort en cas d'urgence | Faux. Non indiqué dans le texte, et proscrit.
+Q A propos des interventions évaluées :
+- la décision de ventilation au masque à l'induction était laissée à l'initiative de l'investigateur | Faux. La ventilation au masque était l'intervention randomisée.
++ la ventilation au masque était effectuée conformément aux recommandations nord-américaines | Vrai. L'article renvoie à ces recommandations (référence 21).
+- la ventilation au masque d'un patient du groupe contrôle après l'induction entrainait son exclusion de l'étude | Faux. Il restait analysé dans son groupe de randomisation (intention de traiter).
+- les méthodes de pré-oxygénation réalisées avant la randomisation ont pu biaiser les résultats de l'essai | Faux. Elles ont lieu avant la randomisation, qui répartit en moyenne les facteurs pronostiques de façon équilibrée.
++ l'absence de ventilation au masque au début de l'induction dans le groupe expérimental constituait une violation de protocole | Vrai. « Failure to administer bag-mask ventilation at the start of induction was recorded as a protocol violation. »
+Q Quels sont les points forts du critère de jugement principal ?
+- il reflète une désaturation cliniquement pertinente (inférieure à 80%) | Faux. Le critère principal est la saturation la plus basse, une variable continue ; la désaturation < 80 % est le critère secondaire.
++ il est unique | Vrai.
+- il est recueilli en aveugle de l'intervention évaluée | Faux. La personne qui recueillait les données n'intubait pas, mais elle ne pouvait pas ignorer le groupe dans cet essai ouvert.
+- il est validé a posteriori par un comité d'adjudication indépendant | Faux. Non indiqué dans l'article.
++ il est identique pour les deux groupes | Vrai. Même critère, mesuré de la même façon dans les deux bras.
+Q A propos du calcul de l'effectif de l'essai :
++ le risque de seconde espèce (beta) était fixé à 10% | Vrai. Puissance de 90 % (1 − bêta).
+- la fréquence de survenue du critère de jugement principal dans le groupe contrôle a été prise en compte | Faux. Le critère est quantitatif (saturation la plus basse) : on utilise son écart-type, pas une fréquence.
++ la variabilité du critère de jugement principal a été prise en compte | Vrai. « Assuming a standard deviation of 14 %… »
++ une ré-évaluation de l'effectif a été faite en cours d'étude | Vrai. Le DSMB a recommandé de passer à 400 patients.
++ la supériorité de l'absence de ventilation au masque pouvait être testée | Vrai. Test bilatéral (« two-sided alpha level of 0.05 ») : les deux sens de la différence sont testés.
+Q* Pour quelle raison principale le data and safety monitoring board a ré-évalué l'effectif en cours d'essai ?
++ pour maintenir la puissance statistique initialement prévue compte-tenu de la variabilité observée du critère de jugement principal | Vrai. L'écart-type observé à l'analyse intermédiaire a conduit à passer de 350 à 400 patients pour garder 90 % de puissance.
+- pour tenir compte d'un problème de sécurité concernant l'incidence des inhalations | Faux. Aucun problème de sécurité n'est évoqué.
+- pour ajuster le seuil de signification statistique | Faux. Le seuil alpha n'a pas été modifié.
+- pour tenir compte des résultats de l'analyse intermédiaire d'efficacité | Faux. L'analyse intermédiaire portait sur la variabilité, pas sur l'efficacité.
+- pour confirmer l'absence de futilité de l'essai | Faux. Ce n'était pas une analyse de futilité.
+Q* Sur quel facteur essentiel la randomisation a mal rempli son rôle ?
+- sexe masculin | Faux. Écart de 6 points entre les groupes, mais ce n'est pas un facteur pronostique important.
++ pneumonie | Vrai. 28,6 % contre 39,6 % (p = 0,02) : un écart de 10 points sur un facteur pronostique majeur de désaturation.
+- syndrome de détresse respiratoire aiguë (SDRA) | Faux. Proportions comparables (11,1 % contre 10,4 %).
+- troubles de conscience | Faux. Proportions proches entre les deux groupes.
+- traitement par vasopresseur | Faux. Quasiment pas d'écart entre les deux groupes.
+Q* Dans l'analyse en intention de traiter de cet essai, un patient du groupe contrôle qui a été ventilé au masque :
++ était analysé dans le groupe contrôle | Vrai. Principe de l'intention de traiter : chacun est analysé dans son groupe de randomisation.
+- était exclu de l'essai | Faux. L'ITT n'exclut pas les écarts au protocole.
+- était inéligible et n'aurait pas dû être inclus dans l'essai | Faux. L'écart survient après la randomisation, il ne rend pas le patient inéligible.
+- était comptabilisé en échec dans le groupe contrôle | Faux. Il est analysé avec sa vraie valeur de saturation, pas compté en échec.
+- était analysé dans le groupe ventilation au masque | Faux. Ce serait une analyse en traitement reçu (per protocole), pas en ITT.
+Q A propos de la figure 1.A. :
+- le degré de signification du test (p = 0.01) est probablement une erreur typographique puisque les intervalles de confiance à 95% du critère de jugement principal se chevauchent | Faux. Les barres représentent les 25e et 75e percentiles (boîte à moustaches), pas des intervalles de confiance : un chevauchement est normal.
++ la majorité des patients n'a pas désaturé à moins de 90% | Vrai. La médiane est au-dessus de 90 % dans les deux groupes.
++ chaque point représente un patient | Vrai.
++ la distribution asymétrique du critère de jugement principal justifie l'utilisation des médianes | Vrai. Queue de distribution étalée vers les basses valeurs.
++ plusieurs patients ont la même valeur de saturation minimale en oxygène | Vrai. Plusieurs points sont alignés à la même valeur.
+Q Quels sont les résultats de l'essai concernant le critère de jugement principal (tableau 3) ?
++ la plus faible valeur de saturation en oxygène est supérieure ou égale à 96% pour la moitié des patients dans le groupe avec ventilation au masque | Vrai. C'est la définition de la médiane (96 %).
+- 3,9 correspond à la différence de saturation médiane entre les deux groupes | Faux. 3,9 est l'estimation de la différence moyenne (note du tableau).
+- la différence moyenne de la saturation entre les deux groupes est significative car l'intervalle de confiance à 95% ne contient pas la valeur neutre 1,00 | Faux. Pour une différence, la valeur neutre est 0, pas 1.
+- les patients du groupe sans ventilation au masque ont 3,9 fois plus de risque de désaturer que les patients ventilés au masque | Faux. 3,9 est une différence moyenne de saturation (en points), pas un risque relatif.
+- le pourcentage de patients ayant désaturé diffère significativement entre les deux groupes (96% versus 93%) | Faux. 96 % et 93 % sont les médianes de la saturation la plus basse, pas des pourcentages de patients.
+Q Quels sont les résultats de l'essai concernant les autres critères de jugement (tableau 3) ?
++ La fréquence des désaturations inférieures à 80% est diminuée d'environ 50% dans le groupe avec ventilation au masque | Vrai. RR = 0,48 (10,9 % contre 22,8 %).
++ la réduction du risque de désaturation inférieure à 80% avec la ventilation au masque est significative car l'intervalle de confiance à 95% ne chevauche pas la valeur neutre 1,00 | Vrai. Pour un risque relatif, la valeur neutre est 1 ; l'IC (0,30 à 0,77) ne la contient pas.
++ on ne peut pas exclure une augmentation du risque de nouvelles opacités sur la radiographie pulmonaire avec la ventilation au masque | Vrai. RR 1,11, IC 0,70 à 1,77 : la borne haute est au-dessus de 1.
++ aucune différence statistiquement significative n'est observée pour les critères exploratoires de sécurité entre les deux groupes de l'essai | Vrai. Tous les IC des critères de sécurité (inhalation, opacités, pneumothorax, vasopresseurs, hypotension, arrêt cardiaque) contiennent 1. Point discuté : le débrief étudiant ne détaille pas cet item, établi d'après le tableau 3.
++ aucun effet de la ventilation au masque n'est observé sur la mortalité hospitalière | Vrai. RR = 1,00. Cela ne prouve pas l'absence d'effet dans la population.
+Q A propos de la figure 2 :
++ la ventilation au masque est plus efficace que l'absence de ventilation au masque, quel que soit le niveau de saturation en oxygène à l'induction | Vrai. La différence est au-dessus de la valeur neutre 0 dans les deux sous-groupes.
+- seuls les patients curarisés avec un agent dépolarisant bénéficient de la ventilation au masque | Faux. Analyse de sous-groupe, p d'interaction = 0,27 : pas de différence d'effet démontrée selon le curare.
++ le niveau de saturation en oxygène à l'induction pourrait être un modificateur de l'effet de la ventilation au masque | Vrai. Interaction quantitative significative (p = 0,01).
+- le BiPaP dans les 6 heures précédant l'induction est un facteur de confusion de l'effet de la ventilation au masque | Faux. Une analyse de sous-groupe recherche une interaction, pas une confusion (la randomisation contrôle la confusion).
+- il n'y a pas de bénéfice à ventiler au masque les sujets avec un indice de masse corporelle (BMI) supérieur ou égal à 30 kg/m2 (p = 0,56) | Faux. 0,56 est le p d'interaction : l'effet ne diffère pas selon l'IMC, ce qui ne veut pas dire absence de bénéfice.
+! Analyses de sous-groupes : défaut de puissance (petits effectifs) et multiplication des tests (inflation du risque alpha). On les interprète avec le p d'interaction.
+Q A propos des limites méthodologiques liées au caractère ouvert de l'étude :
++ la détermination, par un opérateur, de la plus faible valeur de saturation en oxygène a pu être influencée par la connaissance du groupe de randomisation | Vrai. Biais d'évaluation possible dans un essai ouvert.
++ la connaissance du groupe de randomisation a pu contribuer à une pré-oxygénation différente entre les deux groupes | Vrai. Biais de réalisation possible.
++ la connaissance du groupe de randomisation a pu influencer le choix des thérapeutiques concomitantes et défavoriser l'efficacité de la ventilation au masque | Vrai. Biais de réalisation ou de suivi possible.
+- l'analyse en intention de traiter a permis de controler le biais de mesure du critère de jugement principal | Faux. L'ITT ne corrige pas un biais d'évaluation du critère de jugement.
+- les biais induits sont minimes puisque l'analyse post hoc ajustée confirme les résultats de l'analyse principale | Faux. Un ajustement ne corrige pas les biais liés à l'absence d'aveugle.
+Q* Quelle est la conclusion la plus pertinente de cet essai ?
+- ventiler au masque à l'induction améliore la saturation en oxygène et réduit le risque d'inhalation | Faux. Pas de réduction significative du risque d'inhalation.
+- ventiler au masque à l'induction améliore la saturation en oxygène au prix d'une sécurité inacceptable en termes d'inhalation | Faux. Pas d'augmentation significative du risque d'inhalation.
+- ventiler au masque n'apporte pas plus de possibilité d'oxygénation des patients malgré la différence sur la désaturation | Faux. La saturation la plus basse est significativement plus haute avec le masque.
++ ventiler au masque à l'induction améliore la saturation en oxygène et pourrait diminuer l'incidence des épisodes de désaturation sévère (<80%) | Vrai. Conditionnel car c'est un critère secondaire.
+- ventiler au masque à l'induction améliore la saturation en oxygène et réduit le risque d'inhalation mais n'a pas d'effet sur la mortalité hospitalière | Faux. Pas d'effet significatif sur l'inhalation.

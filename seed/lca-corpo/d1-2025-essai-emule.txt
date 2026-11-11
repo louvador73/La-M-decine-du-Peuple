@@ -1,0 +1,76 @@
+# Format : voir seed/p2-endocrino/2025-2026.txt. Source : Drive corpo, UE 1 - LCA / LCA D1 / debrief : « Debrief 2025.pdf » (photos des diapos de correction du partiel D1 2025, avec le % de réussite de la promo). Question 7 absente du débrief (écartée). Article non disponible dans le Drive.
+# DP Essai émulé : arrêter les antagonistes des récepteurs minéralocorticoïdes après une hyperkaliémie ?
+@ Partiel de LCA D1 2025. Essai clinique « émulé » (non randomisé) à partir de bases médico-administratives et de biologie (base SCREAM) : chez des patients ayant eu un premier épisode d'hyperkaliémie sous antagoniste des récepteurs des minéralocorticoïdes (spironolactone, éplérénone), comparaison de l'arrêt et de la poursuite du traitement. Critère principal composite : décès toutes causes ou événement cardiovasculaire majeur (MACE). L'article n'est pas disponible sur le site : réponds d'après les énoncés. D'après le débrief, ce type d'étude (essai émulé) n'était encore jamais tombé.
+Q La particularité de cette étude est d'être un essai clinique émulé à partir des données de bases médico-administratives. Sur le plan méthodologique, cette étude est :
+- prospective | Faux. Analyse rétrospective de bases de données existantes (biologie, données de type SNDS).
+- randomisée | Faux. Un essai émulé reproduit le schéma d'un essai, sans randomisation.
+- contre placebo | Faux. Dans la vie réelle, les patients ne prennent pas de placebo.
++ comparative | Vrai. Comparaison de l'arrêt et de la poursuite du traitement.
++ observationnelle | Vrai. Étude non interventionnelle (cf. résumé de l'article).
+Q Selon vous, pour quelles raisons les auteurs ont-ils choisi de conduire un essai émulé plutôt qu'un essai contrôlé randomisé ?
+- les patients n'auraient pas pu être maintenus en aveugle du bras de traitement dans un essai contrôlé randomisé | Faux. Un placebo était concevable, et un essai ouvert restait possible.
+- il n'aurait pas été éthique d'assigner par randomisation la poursuite d'un traitement antagoniste des récepteurs des minéralocorticoïdes au décours d'un épisode d'hyperkaliémie | Faux. La question d'arrêter ou non n'est pas tranchée (équipoise) : un essai randomisé est donc éthique.
++ les données nécessaires à un essai émulé étaient déjà disponibles dans les bases médico-administratives | Vrai. Base de biologie et de soins déjà existante (SCREAM).
++ il est difficile de financer des essais contrôlés randomisés concernant des médicaments anciens | Vrai. Les industriels n'ont pas d'intérêt à financer un essai sur un médicament déjà commercialisé.
+- l'approbation par un comité d'éthique d'un essai émulé n'est pas nécessaire | Faux. Un comité d'éthique est aussi saisi pour une étude observationnelle (il est mentionné dans l'article).
+Q* L'allocation des sujets dans l'un ou l'autre des deux groupes comparés était réalisée par :
+- randomisation centralisée | Faux. Étude observationnelle, donc non randomisée.
+- pondération de type inverse probability weighting score (IPWS) | Faux. La pondération sert à équilibrer les facteurs pronostiques entre les groupes, pas à attribuer le traitement.
+- minimisation sur les facteurs pronostiques | Faux. La minimisation est une méthode d'allocation des essais randomisés.
++ observation des données de dispensation sur une période de 6 mois | Vrai. Le groupe dépend du traitement réellement délivré (arrêt ou poursuite), observé dans les données.
+- stratification sur les facteurs pronostiques | Faux. Comme la pondération, c'est une méthode pour contrôler le déséquilibre, pas pour attribuer les traitements.
+Q Quel est l'intérêt d'avoir limité la population éligible aux seuls nouveaux utilisateurs d'antagonistes des récepteurs des minéralocorticoïdes, excluant de ce fait les utilisateurs prévalents ? (deux propositions attendues)
++ les nouveaux utilisateurs sont potentiellement plus à risque d'événements comparativement aux utilisateurs prévalents, ce qui permet de gagner en puissance statistique | Vrai. Le risque d'événement est élevé au début du traitement ; les utilisateurs prévalents, eux, ne l'ont pas fait pour être inclus.
+- les nouveaux utilisateurs sont moins propices à interrompre le traitement après un premier épisode d'hyperkaliémie | Faux. On n'en sait rien.
++ les nouveaux utilisateurs ne sont pas sélectionnés sur leur pronostic, contrairement aux utilisateurs prévalents qui doivent avoir survécu jusqu'à la date de début d'étude pour être inclus | Vrai. Le schéma « new users » évite un biais de sélection des survivants.
+- les nouveaux utilisateurs sont plus nombreux que les utilisateurs prévalents, ce qui confère un gain de puissance statistique | Faux. Ce serait plutôt le contraire.
+Q Quelles critiques peut-on formuler à l'encontre du critère composite de jugement principal ?
+- il combine des événements de gravité différente | Faux. C'est vrai, mais ce n'est pas une limite en soi : un critère composite combine des événements de même mécanisme et de gravité différente pour gagner en puissance (ex. EP fatale, EP non fatale, TVP).
+- un même patient compte plusieurs fois lorsqu'il cumule plusieurs événements, de nature différente, du critère composite au cours du suivi | Faux. Un patient ne compte qu'une fois, au premier événement ; ses autres événements comptent seulement dans les critères secondaires.
++ il dépend de la qualité du codage des diagnostics dans la base médico-administrative des séjours hospitaliers | Vrai. Les événements viennent de diagnostics codés à l'hôpital, pas d'un recueil dédié.
++ le codage des diagnostics d'hospitalisation est effectué en connaissant la poursuite ou l'arrêt des antagonistes des récepteurs minéralocorticoïdes | Vrai. Pas d'aveugle : le codage peut être influencé par le traitement connu (biais d'évaluation).
++ la démonstration de l'effet sur le critère composite n'est pas suffisante pour apporter la preuve de l'efficacité sur chacun de ses composants | Vrai. Un effet sur le composite peut venir d'un seul de ses composants.
+Q* Le critère de jugement doit intégrer les bénéfices et les risques de la poursuite du traitement antagoniste des récepteurs des minéralocorticoïdes. Quel serait le meilleur critère pour juger de la balance bénéfice risque de la poursuite du traitement après un premier épisode d'hyperkaliémie ?
+- un critère composite de la mortalité toute cause et des événements cardiovasculaires majeurs (MACE) pour le groupe arrêt du traitement versus la récidive d'hyperkaliémie pour le groupe poursuite du traitement | Faux. Le critère de jugement doit être le même pour les deux groupes comparés.
++ la mortalité toute cause | Vrai. Elle inclut les décès cardiovasculaires et ceux dus à l'hyperkaliémie ; elle inclut aussi des décès sans rapport (cancer, accident), ce qui dilue un peu l'effet, mais c'est le plus pertinent de la liste.
+- un critère combinant la mortalité toute cause, les événements cardiovasculaires majeurs (MACE), et la récidive d'hyperkaliémie modérée ou sévère | Faux. C'est le critère tertiaire de l'étude, mais il mélange des événements cliniques et un désordre biologique.
+- la mortalité par trouble du rythme cardiaque | Faux. Critère restrictif et subjectif.
+- un critère composite d'événements cardiovasculaires majeurs (MACE) chez les patients ayant une récidive d'hyperkaliémie | Faux. Le critère doit être évalué chez tous les patients.
+Q A propos du résultat observé pour le critère de jugement principal :
++ le risque absolu élevé reflète la prévalence des facteurs pronostiques chez les patients de l'étude | Vrai. L'incidence cumulée du critère composite dépasse 60 % à 2 ans, en lien avec les facteurs de risque cardiovasculaire des patients (tableau 1).
++ les risk ratios sont comparables pour le sous-groupe de patients insuffisants cardiaques et l'échantillon total | Vrai. 1,05 chez les insuffisants cardiaques (tableau 3) contre 1,06 sur tout l'échantillon (tableau 2).
+- le sur-risque de décès ou d'événements cardiovasculaires majeurs (MACE) à l'arrêt du traitement est largement compensé par la réduction du risque de récidives d'hyperkaliémie | Faux. Un risque de décès ne se compense pas par la réduction d'un désordre biologique.
+- la valeur du risque absolu du critère composite est erronée car elle est inférieure à la somme des risques absolus de décès et d'événements cardiovasculaires majeurs (MACE) | Faux. Un patient peut cumuler les deux événements : le composite est forcément inférieur à la somme.
+- le sur-risque de décès et d'événements cardiovasculaires majeurs (MACE) associé à l'arrêt du traitement n'est pas cliniquement significatif | Faux. Un excès de décès et de MACE est toujours cliniquement significatif (et ici statistiquement significatif).
+Q Le risque de récidive d'hyperkaliémie à 2 ans était plus élevé chez les patients poursuivant le traitement antagoniste des récepteurs des minéralocorticoïdes comparativement à ceux l'ayant interrompu (63% versus 50%, Hazard Ratio ajusté 0.75, IC 95% 0.72 à 0.79). Quelles sont les raisons potentielles qui pourraient expliquer cette différence ?
++ le risque d'erreur statistique alpha | Vrai. Un faux positif est toujours possible.
+- une surveillance plus rapprochée de la kaliémie chez les patients poursuivant le traitement | Faux. Hypothèse plausible, mais infirmée par l'étude : le nombre de dosages de potassium ne différait pas entre les groupes (tableau supplémentaire S7).
++ un sur-risque réel d'hyperkaliémie associé à la poursuite du traitement | Vrai. Les antagonistes des récepteurs minéralocorticoïdes augmentent la kaliémie : un effet réel est l'explication la plus logique.
++ la persistance de facteurs de confusion en dépit de l'ajustement effectué | Vrai. Dans une étude observationnelle, la confusion résiduelle reste toujours possible.
+- le défaut de puissance statistique | Faux. Le résultat est significatif : un défaut de puissance explique un résultat non significatif, pas une différence observée.
+Q Chez les patients ayant arrêté le traitement antagoniste des récepteurs des minéralocorticoïdes, la probabilité cumulée d'hyperkaliémie reste très élevée (50% à 2 ans). Quels éléments ont probablement contribué à cette observation ?
+- un défaut de validité de la méthode de mesure de la kaliémie | Faux. La kaliémie est mesurée au laboratoire, une mesure fiable.
++ la prévalence élevée de l'insuffisance rénale et de l'insuffisance cardiaque | Vrai. Ces maladies exposent à l'hyperkaliémie, même sans le traitement.
++ l'utilisation d'autres traitements inhibiteurs du système rénine-angiotensine-aldostérone | Vrai. IEC et ARA2 augmentent aussi la kaliémie.
++ l'antécédent d'un premier épisode d'hyperkaliémie | Vrai. Tous les patients en ont déjà fait un : ce sont des patients à risque de récidive.
+- une erreur de classement de patients n'ayant pas stoppé le traitement | Faux. Peu probable, l'arrêt étant défini sur les données de délivrance.
+! D'après le débrief, seuls 20 % de la promo ont eu juste à cette question.
+Q Pour vérifier l'absence de confusion résiduelle, les auteurs ont étudié un critère « témoin » sans lien attendu avec le traitement : le risque de fracture. L'arrêt du traitement n'était pas significativement associé au risque de fracture. Qu'en pensez-vous ?
+- l'absence d'association significative entre l'arrêt du traitement et le risque de fracture confirme l'absence de facteurs de confusion résiduels dans cette étude | Faux. Un critère « témoin » non associé rassure, mais ne prouve jamais l'absence de toute confusion résiduelle.
++ c'est uniquement la précision de l'estimation du risk ratio qui diffère alors que les estimations ponctuelles sont identiques, ce qui ne permet pas d'exclure la présence de facteurs de confusion résiduels | Vrai. L'estimation ponctuelle est la même que pour le critère principal ; seul l'intervalle de confiance, plus large, rend le résultat non significatif.
++ le moindre risque de fractures (environ 10%) comparativement au risque du critère de jugement principal (environ 60%) pourrait expliquer ce résultat négatif, mais ne permet pas d'exclure la présence de facteurs de confusion résiduels | Vrai. Avec beaucoup moins d'événements, la puissance est plus faible : un résultat non significatif peut venir de là.
+- l'arrêt du traitement constitue en soi un facteur de risque de fracture, dans cette population âgée, indépendamment des facteurs de confusion résiduels | Faux. Rien ne permet de l'affirmer.
+- on ne peut rien conclure sur l'existence ou non de facteurs de confusion résiduels car les fractures augmentent le risque de décès | Faux. Ce lien ne change pas le raisonnement sur le critère témoin.
+! Énoncé reconstitué d'après le débrief (la question renvoyait aux résultats de l'article sur les fractures). Seuls 7 % de la promo ont eu juste.
+Q Quels éléments renforcent la validité des résultats de cet essai émulé ?
++ l'inclusion de tous les patients potentiellement éligibles | Vrai. Pas de critères de sélection supplémentaires comme dans les essais randomisés.
+- l'allocation aléatoire des traitements | Faux. Étude observationnelle, non randomisée par définition.
++ l'utilisation des traitements dans les conditions de routine | Vrai. Résultats plus représentatifs de la pratique réelle.
++ la prise en compte de l'arrêt concomitant des traitements inhibiteurs du système rénine-angiotensine-aldostérone | Vrai. Ajustement sur ce facteur de confusion.
++ la robustesse des résultats dans les différentes analyses de sensibilité | Vrai. Des résultats stables quand on change les hypothèses renforcent leur validité.
+Q Quels éléments limitent la validité des résultats de cet essai émulé ?
++ l'existence potentielle de facteurs de confusion résiduels ou méconnus | Vrai. Toujours possible dans une étude observationnelle.
++ l'absence d'information sur la posologie des traitements antagonistes des récepteurs des minéralocorticoïdes | Vrai. Limite évoquée par les auteurs.
++ l'absence d'aveugle | Vrai. Étude observationnelle sans aveugle : biais de réalisation et d'évaluation possibles.
+- le déséquilibre de l'effectif des deux groupes comparés | Faux. Des effectifs différents ne sont pas une limite (même dans un essai).
+- l'absence d'un Comité de Surveillance Indépendant (DSMB) pour arrêter l'étude en raison du risque augmenté d'événements indésirables | Faux. Un DSMB n'a pas de sens dans une étude observationnelle rétrospective.

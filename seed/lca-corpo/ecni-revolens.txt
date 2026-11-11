@@ -1,0 +1,101 @@
+# Format : voir seed/p2-endocrino/2025-2026.txt. Source : Drive corpo, UE 1 - LCA / LCA D1 / debrief / lca edn : « Correction-Sujet-2-LCA-ECNi-.pdf » (correction détaillée de Théo Pezel, non officielle) et « jpc150008.pdf » (article).
+# DP Spirales dans l'emphysème sévère (REVOLENS)
+@ ECNi, LCA sujet 2. Article : « Lung volume reduction coil treatment vs usual care in patients with severe emphysema : the REVOLENS randomized clinical trial » (Deslée et al., JAMA 2016). Essai randomisé ouvert multicentrique français : réduction de volume pulmonaire par spirales (coils) contre soins habituels. Correction tirée d'un conférencier (non officielle).
+Q Cette étude peut être considérée comme :
++ Multicentrique | Vrai. Plusieurs centres de recrutement.
++ Invasive | Vrai. Les spirales sont posées par bronchoscopie, sous anesthésie générale.
+- Une étude en soins courants ou habituels | Faux. Elle teste une technique nouvelle, pas encore utilisée en soins courants.
++ Interventionnelle | Vrai. L'intervention est attribuée par randomisation : toute étude randomisée est interventionnelle.
++ Innovante | Vrai. Nouvelle technique, pas encore développée en soins courants.
+! Question classique : « quel est le TYPE de l'étude ? » (observationnelle ou interventionnelle, prospective ou rétrospective, mono- ou multicentrique, supériorité ou non-infériorité, contrôlée ou non, aveugle ou ouvert, randomisée ou non, plan expérimental, type d'analyse, phase).
+Q Cet article présente les résultats d'un essai :
++ Sur deux groupes parallèles | Vrai. Chaque groupe reçoit une prise en charge sur la même période.
+- En aveugle | Faux. Essai ouvert : une intervention invasive ne peut pas être comparée en double aveugle à une prise en charge non invasive (ce ne serait pas éthique).
++ Ouvert | Vrai. Patients et médecins connaissent le groupe.
++ Randomisé | Vrai. La randomisation est décrite dans les méthodes.
++ Clinique | Vrai. Étude thérapeutique chez l'être humain.
+Q L'(es) objectif(s) de cette étude étai(en)t :
++ D'estimer les coûts des traitements par spirales dans les hôpitaux français chez des patients emphysémateux sévères | Vrai. L'objectif inclut le coût et le rapport coût-efficacité.
++ De comparer la réduction du volume pulmonaire par spirales, à un traitement médical bien mené, selon les recommandations internationales chez des patients emphysémateux sévères | Vrai. Le groupe contrôle reçoit les soins habituels selon les recommandations.
+- De comparer la réduction de volume pulmonaire par spirales à la réduction du volume pulmonaire obtenue par d'autres techniques, chez des patients emphysémateux sévères | Faux. Le comparateur est le traitement médical, pas une autre technique de réduction de volume.
++ D'évaluer l'efficacité et la tolérance du traitement par spirales chez des patients emphysémateux sévères | Vrai. « To evaluate the efficacy, safety, cost, and cost-effectiveness of nitinol coils. »
+- De comparer les complications survenant durant 6 mois, chez des patients emphysémateux sévères, notamment lorsqu'ils ont bénéficié d'un traitement de réduction du volume pulmonaire par spirales | Faux. La tolérance est évaluée, mais comparer les complications n'est pas l'objectif formulé.
+! L'objectif est toujours dans la dernière phrase de l'introduction (PICO : population, intervention, contrôle, critère de jugement).
+Q Quels étaient les critères d'inclusion dans cette étude ?
+- Avoir une perte de plus de 50% de la FEV1 après bronchodilatateur | Faux. Le critère est un VEMS inférieur à 50 % de la valeur théorique, pas une perte de 50 %.
+- Avoir un emphysème pulmonaire homogène | Faux. Ce n'est pas un critère d'inclusion de l'étude.
++ Avoir un emphysème pulmonaire bilatéral | Vrai. C'est bien un critère d'inclusion.
+- Avoir un traitement par bronchodilatateur et corticoïde inhalé | Faux. Ce n'est pas un critère d'inclusion cité.
+- Avoir une oxygénothérapie de longue durée | Faux. Ce n'est pas un critère d'inclusion.
+! Les critères d'inclusion, de non-inclusion et d'exclusion sont dans la partie « Méthodes ».
+Q Le(s)quel(s) des éléments suivants a (ont) été utilisé(s) pour calculer le nombre de sujets nécessaire dans cette étude ?
++ Un risque alpha de 5 % | Vrai. Paramètre principal du calcul du nombre de sujets nécessaires.
+- Une attrition de la population d'étude de 37 % à six mois | Faux. Ce chiffre ne fait pas partie du calcul.
++ Un risque bêta à 20 % | Vrai. Puissance de 80 % : par convention, faute de précision, le bêta est de 20 %.
++ Une différence attendue d'amélioration d'au moins 32 %, entre les deux groupes, à l'épreuve de marche de 6 minutes sans oxygène | Vrai. 37 % contre 5 % de répondeurs attendus, soit 32 % d'écart.
+- Des analyses en situation bilatérale | Faux. Le test était unilatéral (le caractère uni- ou bilatéral entre bien dans le calcul, mais ici c'est unilatéral).
+! Calcul du NSN : risque alpha, risque bêta (puissance), différence à mettre en évidence, variabilité (critère quantitatif) ou fréquence dans le groupe contrôle (critère qualitatif) ; puis uni- ou bilatéral, perdus de vue attendus, analyses intermédiaires.
+Q Cet essai thérapeutique a utilisé lors de son analyse principale :
+- Une approche en per protocole | Faux. L'analyse principale était en intention de traiter.
+- Des tests statistiques bilatéraux | Faux. Le critère principal est analysé en unilatéral.
++ Une approche selon le biais maximum | Vrai. Les données manquantes étaient gérées selon l'hypothèse du biais maximum.
++ Des tests statistiques unilatéraux | Vrai. Précisé dans les méthodes.
++ Une approche en intention de traiter | Vrai. Précisé dans les méthodes et les résultats.
+Q Les auteurs indiquent avoir réalisé une analyse supplémentaire selon l'hypothèse du biais maximum. Théoriquement, dans ce type d'analyse, un patient qui n'a pas effectué le test de marche de 6 minutes était considéré comme :
+- Exclu de l'analyse du critère de jugement principal, quel que soit son groupe dans l'essai | Faux. En intention de traiter, on n'exclut personne.
++ Un échec pour le critère de jugement principal, dans le groupe « spirales » | Vrai. Biais maximum : le pire résultat pour le nouveau traitement.
++ Un succès pour le critère de jugement principal, dans le groupe « soins habituels » | Vrai. Et le meilleur résultat pour le groupe contrôle.
+- Un succès pour le critère de jugement principal, dans le groupe « spirales » | Faux. C'est l'inverse.
+- Un échec pour le critère de jugement principal, dans le groupe « soins habituels » | Faux. C'est l'inverse.
+! Hypothèse du biais maximum : les données manquantes reçoivent le résultat le plus défavorable à l'hypothèse testée (échec dans le groupe traité, succès dans le groupe contrôle).
+Q Cet essai clinique a permis la comparaison de nombreux critères de jugements et de sécurité :
+- Les analyses ont permis l'ajustement sur les facteurs de confusion potentiels | Faux. Aucune analyse multivariée (ajustement) n'est décrite.
+- Ces éléments ont été analysés de manière identique | Faux. Certains critères sont analysés en unilatéral, d'autres en bilatéral.
++ Il existe un risque d'inflation du risque alpha, compte tenu du nombre des tests effectués | Vrai. Multiplier les tests augmente le risque d'un résultat significatif par hasard.
++ Toutes les analyses présentées sont valides, car les deux groupes de patients étaient initialement comparables | Vrai selon la correction. Les groupes sont comparables au tableau 1, ce qui limite le biais de sélection. Point discuté : « toutes valides » est une formulation forte, vu l'inflation du risque alpha (C).
+- Les analyses multivariées ont confirmé les résultats des analyses univariées | Faux. Il n'y a pas d'analyse multivariée.
+! Inflation du risque alpha : avec 20 tests à 5 %, un est significatif par hasard en moyenne. Correction de Bonferroni : diviser alpha par le nombre de tests.
+Q Cette étude s'est intéressée à la qualité de vie (QV) des sujets emphysémateux inclus et suivis :
++ La QV, mesurée par l'EuroQoL, comprenait cinq domaines ou dimensions | Vrai. Indiqué dans les méthodes.
++ La « QV respiratoire » pouvait être évaluée comme un score global codé de 0 à 100 | Vrai. Indiqué dans les méthodes (questionnaire de Saint George).
++ La « QV respiratoire » comportait trois dimensions : impact, activité, symptômes | Vrai. Indiqué au tableau 1.
+- La « QV respiratoire » était significativement plus mauvaise dans le groupe « spirales » | Faux. Elle n'était pas plus mauvaise dans le groupe spirales.
+- La QV a été mesurée spécifiquement grâce au questionnaire respiratoire de Saint George | Faux. Elle a aussi été mesurée par l'EuroQol, pas seulement par le Saint George.
+Q Les comparaisons effectuées au cours de l'analyse de cette étude :
+- Ont porté sur la réalisation possible d'une marche de plus de 54 mètres en moins de 6 minutes sans oxygène | Faux. Le critère est une augmentation d'au moins 54 m de la distance parcourue, pas le fait de marcher 54 m.
++ Ont porté sur la majoration de la distance de marche au test de marche de 6 minutes sans oxygène, d'au moins deux fois la différence minimale cliniquement significative | Vrai. La différence minimale cliniquement significative est de 27 m : 2 × 27 = 54 m.
+- Ont montré un gain moyen de périmètre de marche de 8 mètres au test de marche de 6 minutes sans oxygène, entre les deux groupes, en faveur du groupe « spirales » | Faux. Ce n'est pas le résultat rapporté.
++ Ont porté sur le périmètre de marche des patients mesuré dans des conditions standardisées | Vrai. Test de marche de 6 minutes standardisé.
++ Ont permis de comparer des différences de gain ou de perte dans la distance de marche, mesurées au test de marche de 6 minutes sans oxygène | Vrai. Indiqué dans l'article.
+Q En termes d'efficacité à 6 mois, cette étude a montré :
++ Une amélioration de la distance de marche au test de marche de 6 minutes sans oxygène, lorsque cette variable est traitée de manière qualitative | Vrai. Le critère est binaire : gain d'au moins 54 m, oui ou non.
+- Une amélioration de la distance de marche au test de marche de 6 minutes sans oxygène, lorsque cette variable est traitée de manière quantitative | Faux. Le résultat significatif porte sur la variable transformée en qualitative.
++ Un doublement du pourcentage de patients réussissant à améliorer la distance parcourue au test de marche de 6 minutes sans oxygène, d'au moins 54 mètres | Vrai. 18 % contre 36 % (tableau 2).
++ Une amélioration de 1% de la distance de marche mesurée par le test de marche de 6 minutes sans oxygène, dans le groupe « soins habituels » | Vrai. Indiqué au tableau 2.
++ Une amélioration moyenne de 9% de la distance de marche mesurée par le test de marche de 6 minutes sans oxygène, dans le groupe « spirales » | Vrai. Indiqué au tableau 2.
+Q Quels sont les éléments qui ont pu limiter l'évaluation des réponses aux traitements ?
++ Une étude non réalisée en aveugle | Vrai. L'absence d'aveugle expose à des biais de suivi et d'évaluation.
++ Un biais de classement sur le critère de jugement principal | Vrai. Le test de marche mesuré en ouvert expose à un biais de mesure (classement).
+- Un choix de patients particulièrement graves | Faux. Cela limite la validité externe (applicabilité), pas l'évaluation de l'effet.
+- La randomisation | Faux. Au contraire, elle rend les groupes comparables et renforce la validité interne.
++ Un effet centre | Vrai selon la correction. Étude multicentrique : rien ne garantit l'équilibre des centres entre les groupes. Point discuté : vérifier dans l'article si la randomisation était stratifiée sur le centre.
+Q Néanmoins cette étude :
++ Montre des résultats qui ne seraient pas forcément significatifs en situation bilatérale | Vrai. p = 0,03 en unilatéral, soit environ 0,06 en bilatéral, au-dessus de 5 %.
++ Pose le problème de la signification clinique de tels résultats | Vrai. Discuté par les auteurs.
++ Est qualifiée de préliminaire par les auteurs | Vrai. « Preliminary communication ».
+- Montre une différence statistique avec un effectif non conforme aux hypothèses testées | Faux. 100 patients prévus et 100 analysés : l'effectif est conforme au calcul.
++ Montre une disparition de l'effet sur le périmètre de marche lors de sa mesure à 12 mois | Vrai. Indiqué dans les résultats.
+! Un test unilatéral divise le p par deux par rapport au bilatéral : il augmente la puissance ou réduit le nombre de sujets nécessaires.
+Q Quelle(s) est (sont) la (les) principale(s) limite(s) à l'application en pratique de cette étude aux emphysémateux sévères ?
+- L'absence de standardisation des tests de marche | Faux. Ce serait un problème de validité interne (biais de mesure), pas d'applicabilité ; et le test était standardisé.
+- Le caractère multicentrique de l'étude | Faux. Au contraire, il améliore la validité externe.
++ Une quantité d'effet relativement faible du traitement par spirales | Vrai. Un effet modeste limite l'intérêt en pratique.
++ La sélection de patients capables de supporter les gestes sous anesthésie générale | Vrai. Les résultats ne s'appliquent qu'aux patients pouvant être anesthésiés.
+- Un contexte thérapeutique obsolète dans cette étude | Faux. La prise en charge de l'emphysème sévère reste d'actualité.
+! « Application en pratique » = validité externe.
+Q Cette étude rapporte une amélioration, à six mois, d'au moins 54 mètres, de la distance parcourue au test de marche de 6 minutes, chez 36% des patients du groupe « spirales » et chez 18% des patients du groupe « soins habituels ». Il est possible de conclure à la supériorité du traitement par spirales, comparativement aux soins habituels, car les bornes de l'intervalle de confiance à 95% de la différence du pourcentage entre les deux groupes (4% à +) :
++ Excluent la valeur neutre de 0 | Vrai. Pour une différence, la valeur neutre est 0.
++ Incluent l'estimation ponctuelle de cette différence de 18 | Vrai. L'intervalle va de 4 % à l'infini et contient 18.
+- Incluent 95 % des patients de l'échantillon | Faux. Un IC à 95 % porte sur la valeur du paramètre, pas sur les patients.
+- Excluent la valeur neutre de 1 | Faux. 1 est la valeur neutre d'un risque relatif ou d'un odds ratio, pas d'une différence.
+- Excluent le seuil de non infériorité de l'essai | Faux. C'est un essai de supériorité, sans seuil de non-infériorité.

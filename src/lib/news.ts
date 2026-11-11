@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-11", icon: "📰", title: "Annales de LCA : ECN, ECNi et partiels de D1", ue: "LCA", to: "/dossiers",
+    text: "69 questions pour la veille du partiel : les 2 articles des ECN 2022 (corrigé officiel), REVOLENS (ECNi), le partiel D1 2025 (essai émulé) et la médecine légale 2025-26. Articles en PDF et explication par proposition." },
   { date: "2026-11-10", icon: "⚓", title: "« Pas besoin d'ancrage »", to: "/libre",
     text: "Une erreur d'inattention ? Après un QCM faux, le bouton « Pas besoin d'ancrage » à côté du message d'ancrage empêche ce QCM de revenir en révision. Ta réponse et ton XP comptent quand même." },
   { date: "2026-11-10", icon: "⚔️", title: "Duels en direct", to: "/duels",

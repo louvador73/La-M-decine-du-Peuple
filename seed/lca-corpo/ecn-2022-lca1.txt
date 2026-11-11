@@ -1,0 +1,99 @@
+# Format : voir seed/p2-endocrino/2025-2026.txt. Source : Drive corpo, UE 1 - LCA / LCA D1 / debrief : « ECN - 2022 QUESTIONS.pdf » (épreuve officielle du 15/06/2022, corrigé officiel en fin de sujet) et « ARTICLE LCA EDN 2022.pdf ». Explications rédigées d'après l'article (Hemmelgarn, J Am Soc Nephrol 2007).
+# DP Consultation multidisciplinaire et survie dans l'insuffisance rénale chronique
+@ ECN 2022, LCA 1. Article : « Association between multidisciplinary care and survival for elderly patients with chronic kidney disease » (Hemmelgarn et al., J Am Soc Nephrol 2007). Cohorte de 6 978 patients de 66 ans et plus atteints d'IRC non dialysés (Alberta), dont 187 suivis en consultation multidisciplinaire (MDC), comparés après appariement sur un score de propension. Lis l'article avant de répondre.
+Q Les résultats sont discordants entre les études observationnelles (références 10-11) et certains essais randomisés (références 12-13) évaluant les soins multidisciplinaires (MDC). Quelles sont les raisons possibles de ces discordances ?
++ l'existence d'un potentiel biais de survie dans les études observationnelles | Vrai. L'introduction le dit : ces études étaient limitées aux patients qui avaient débuté la dialyse, « introducing a potential survival bias ».
+- les essais randomisés évaluant les soins multidisciplinaires ont été conduits en double aveugle | Faux. Une prise en charge multidisciplinaire ne peut pas être évaluée en double aveugle, et l'article ne le dit pas.
++ l'existence de potentiels facteurs de confusion dans les études observationnelles | Vrai. Sans randomisation, les patients orientés en MDC peuvent différer des autres sur des facteurs pronostiques.
++ dans les études observationnelles, la probabilité d'avoir une consultation multidisciplinaire nécessite d'avoir survécu jusqu'à celle-ci | Vrai. C'est le mécanisme du biais de survie (temps immortel) : il faut être vivant pour être vu en MDC.
++ les études observationnelles comportent plus de biais que les essais randomisés pour l'évaluation d'une stratégie de prise en charge | Vrai. L'essai randomisé reste le meilleur niveau de preuve pour évaluer une intervention.
+Q Chez le patient insuffisant rénal chronique non dialysé, l'objectif de cette étude est :
+- de tester s'il existe une association entre l'insuffisance rénale et la survie | Faux. Tous les patients ont une IRC : l'exposition étudiée est la MDC, pas l'insuffisance rénale.
+- d'identifier les facteurs de risque de l'insuffisance rénale | Faux. Ce n'est pas une étude étiologique de l'IRC.
++ de comparer la survie en fonction du recours ou non à une consultation multidisciplinaire | Vrai. Comparaison de la survie MDC versus non-MDC.
++ de tester s'il existe une association entre le recours à une consultation multidisciplinaire et la survie | Vrai. C'est l'objectif principal (« to determine the association among MDC, survival, and risk for hospitalization »).
+- d'évaluer l'efficacité de la consultation multidisciplinaire pour prévenir les complications cardiovasculaires et métaboliques | Faux. Une étude observationnelle mesure une association, pas une efficacité ; et le critère principal est la survie.
+Q Il s'agit d'une étude :
++ comparative | Vrai. Deux groupes comparés : MDC et non-MDC.
+- randomisée | Faux. Les patients étaient orientés en MDC par leur néphrologue, sans tirage au sort : étude observationnelle.
+- descriptive | Faux. L'étude compare deux groupes et teste une association : elle est analytique.
++ rétrospective | Vrai. Elle utilise des données déjà enregistrées (bases de laboratoire et administratives de l'Alberta).
++ pronostique | Vrai. Elle étudie le devenir (survie, hospitalisations) selon un facteur, la MDC.
+Q* La période de référence pour l'inclusion d'un patient sur la base du résultat du dosage de la créatinine sérique s'étend :
++ du 1er juillet 2001 au 31 décembre 2001 | Vrai. Les patients ont été identifiés sur leur créatinine entre le 1er juillet et le 31 décembre 2001.
+- du 1er juillet 2001 au 31 décembre 2002 | Faux. C'est la période utilisée pour compter un patient dans le groupe MDC.
+- du 1er juillet 2001 au 31 décembre 2004 | Faux. Le 31 décembre 2004 est la fin du suivi (date de point).
+- du 1er janvier 2002 au 31 décembre 2004 | Faux. Ce n'est pas une période définie dans l'article.
+- du 1er janvier 2003 au 31 décembre 2004 | Faux. Ce n'est pas une période définie dans l'article.
+Q* La période de référence pour compter un patient dans le groupe consultation multidisciplinaire (MDC) dans l'échantillon d'analyse principal s'étend :
+- du 1er juillet 2001 au 31 décembre 2001 | Faux. Cette période (celle de l'inclusion) n'est utilisée que dans l'analyse de sensibilité sur le biais de survie.
++ du 1er juillet 2001 au 31 décembre 2002 | Vrai. Les patients vus en MDC sur cette période de 18 mois forment le groupe MDC.
+- du 1er juillet 2001 au 31 décembre 2004 | Faux. Le 31 décembre 2004 est la fin du suivi.
+- du 1er janvier 2002 au 31 décembre 2004 | Faux. Ce n'est pas une période définie dans l'article.
+- du 1er janvier 2003 au 31 décembre 2004 | Faux. Ce n'est pas une période définie dans l'article.
+Q* La date de point de l'étude est :
+- la date des dernières nouvelles du patient | Faux. Les dernières nouvelles varient selon les patients ; la date de point est commune à tous.
+- la date de la dernière consultation multidisciplinaire du patient | Faux. Elle n'a rien à voir avec la date de point.
++ le 31 décembre 2004 | Vrai. Les patients sont suivis jusqu'au décès ou à la fin de l'étude, le 31 décembre 2004.
+- la date de décès du patient | Faux. Le décès est l'événement d'intérêt, pas la date de point.
+- le 31 décembre 2002 | Faux. C'est la fin de la période de définition du groupe MDC.
+Q Soit un patient dont la date du premier dosage de la créatinine sérique est le 1er juillet 2001 et la date de décès est le 15 juin 2006. A la date de point de l'étude (31 décembre 2004), ce patient :
+- est exclu vivant | Faux. Un patient vivant à la date de point n'est pas exclu : il est censuré.
+- est perdu de vue | Faux. On connaît son statut à la date de point (vivant) : il n'est pas perdu de vue.
++ a une durée de survie censurée | Vrai. Il est vivant au 31 décembre 2004 : sa survie est censurée à la date de point.
++ contribue à l'étude pour 3,5 années | Vrai. Du 1er juillet 2001 au 31 décembre 2004, soit 3 ans et demi.
+- compte pour un décès | Faux. Son décès survient après la date de point, il n'est pas compté.
+Q La période de référence pour compter un patient dans le groupe consultation multidisciplinaire (MDC) s'étend du 1er juillet 2001 au 31 décembre 2002. Le groupe sans consultation multidisciplinaire (no MDC) mélange :
++ les patients survivants au 31 décembre 2002 et qui n'ont pas eu de consultation multidisciplinaire dans l'intervalle | Vrai. Ils n'ont pas eu de MDC sur la période : ils sont dans le groupe no MDC.
++ les patients décédés avant le 31 décembre 2002 et qui n'ont pas eu le temps d'avoir une consultation multidisciplinaire dans l'intervalle | Vrai. C'est le cœur du biais de survie : les décès précoces sont tous comptés dans le groupe no MDC.
+- les patients décédés avant le 31 décembre 2002 et ayant eu une consultation multidisciplinaire dans l'intervalle | Faux. Ayant eu une MDC sur la période, ils sont dans le groupe MDC.
++ les patients dont la date de la dernière consultation multidisciplinaire est antérieure au 1er juillet 2001 | Vrai. Une MDC avant la période ne compte pas : ils sont classés no MDC.
++ les patients dont la date de la première consultation multidisciplinaire est postérieure au 31 décembre 2002 | Vrai. Une MDC après la période ne compte pas non plus.
+Q A propos de la figure 1 :
++ les deux courbes de survie divergent dès les six premiers mois | Vrai. Les courbes de Kaplan-Meier se séparent très tôt, dès les 6 premiers mois.
++ la réduction du risque associée au groupe de consultation multidisciplinaire (MDC) n'est pas constante au cours du temps | Vrai. L'écart se creuse surtout au début puis évolue : le bénéfice n'est pas constant dans le temps.
+- la survie médiane est plus élevée dans le groupe de consultation multidisciplinaire (MDC) | Faux. Plus de la moitié des patients sont vivants en fin de suivi dans les deux groupes : la survie médiane n'est pas atteinte.
+- les courbes de survie sont parallèles pendant toute la durée de l'étude | Faux. Elles divergent au début.
+- les courbes de survie décroissent du fait des patients perdus de vue | Faux. Les courbes décroissent à chaque décès ; les perdus de vue ou censurés n'en font pas descendre la courbe.
+Q Sur les 6978 patients inclus, la mortalité ne différait pas significativement entre les patients avec consultation multidisciplinaire (32,6%) et ceux sans consultation multidisciplinaire (27,6%) (P=0,13). Ce résultat peut potentiellement s'expliquer par :
++ un défaut de puissance statistique | Vrai. Avec seulement 187 patients MDC, la puissance pour mettre en évidence une différence est limitée.
+- le risque d'erreur statistique de première espèce (alpha) | Faux. Le risque alpha concerne un résultat significatif à tort ; ici le résultat n'est pas significatif.
++ l'hétérogénéité des caractéristiques mesurées à l'inclusion entre les deux groupes de patients | Vrai. Avant appariement, les groupes diffèrent (facteurs de confusion), ce qui peut masquer ou fausser l'association.
++ l'absence d'association entre le recours à la consultation multidisciplinaire (MDC) et la mortalité | Vrai. Un résultat non significatif est compatible avec une absence réelle d'association.
+- l'effectif limité de patients recourant à la consultation multidisciplinaire (187 patients) | Faux selon le corrigé officiel. Point discuté : c'est la même idée que le défaut de puissance (A).
+Q* Une analyse complémentaire a été réalisée en appariant à chaque patient du groupe consultation multidisciplinaire (MDC) un patient du groupe sans consultation multidisciplinaire (no MDC). Pour chaque paire de patients (1:1) constituée pour l'analyse de l'étude :
+- le patient du groupe consultation multidisciplinaire (MDC) a survécu au moins jusqu'à la date de point de l'étude | Faux. Il a survécu au moins jusqu'à sa MDC, pas forcément jusqu'à la date de point.
++ le patient du groupe sans consultation multidisciplinaire (no MDC) a pu décéder avant la date de la 1ère consultation multidisciplinaire du patient avec qui il est apparié | Vrai. L'appariement se fait sur le score de propension, pas sur la survie : le patient no MDC a pu mourir avant la MDC de son « jumeau » (biais de survie).
+- la durée de survie est nécessairement identique pour les deux patients puisqu'ils sont appariés | Faux. On apparie sur les caractéristiques à l'inclusion, pas sur l'évolution.
+- les deux patients ont nécessairement survécu jusqu'au 31 décembre 2002 | Faux. Aucune condition de survie n'est imposée.
+- les deux patients sont nécessairement décédés avant le 31 décembre 2004 | Faux. Beaucoup sont vivants à la date de point.
+Q L'analyse de survie a été réalisée :
+- en intention de traiter | Faux. L'intention de traiter s'applique aux essais randomisés ; ici l'étude est observationnelle.
++ en prenant en compte le nombre de décès et le moment de leur survenue | Vrai. C'est le principe d'une analyse de survie (Kaplan-Meier, Cox).
++ à l'aide d'un modèle de Cox multivarié | Vrai. Modèle de Cox ajusté sur l'âge, le sexe, le diabète, le DFG et la comorbidité.
++ sur un échantillon après appariement sur un score de propension | Vrai. Toutes les analyses portent sur les 187 patients MDC et leurs 187 appariés.
+- après ajustement sur le délai de consultation multidisciplinaire | Faux. Le délai de MDC n'est pas un facteur d'ajustement, et c'est justement ce qui laisse le biais de survie.
+Q Dans l'échantillon d'analyse après appariement sur le score de propension, la consultation multidisciplinaire est associée à une réduction significative de la mortalité. Ce résultat peut s'expliquer par :
++ l'existence de facteurs de confusion méconnus | Vrai. Le score de propension n'équilibre que les facteurs mesurés.
++ le risque d'erreur statistique de deuxième espèce (beta) | Vrai selon le corrigé officiel. Point discuté : un résultat significatif s'explique plutôt par le risque alpha ; le risque bêta concerne un résultat non significatif.
+- la non-comparabilité des caractéristiques mesurées entre les deux groupes de patients appariés | Faux. Après appariement, les caractéristiques mesurées sont comparables (tableau 2).
++ le fait de compter tous les patients décédés avant consultation multidisciplinaire dans le groupe sans consultation (no MDC) | Vrai. C'est le biais de survie, qui avantage artificiellement le groupe MDC.
++ l'efficacité de la consultation multidisciplinaire | Vrai. Un effet réel reste une explication possible, à confirmer par un essai randomisé.
+Q* Dans cette étude, le bénéfice du recours à la consultation multidisciplinaire est observé sur la survie dès les 6 premiers mois. Ceci peut s'expliquer par :
+- l'aide au sevrage tabagique dans le cadre du programme de consultation multidisciplinaire | Faux. Un bénéfice aussi précoce s'explique mal par une intervention qui agit à long terme.
+- les conseils diététiques prodigués dans le cadre du programme de consultation multidisciplinaire | Faux. Même raisonnement : effet trop lent pour un bénéfice dès 6 mois.
+- l'éducation thérapeutique des patients dans le cadre du programme de consultation multidisciplinaire | Faux. Même raisonnement.
+- la prescription d'une activité physique adaptée dans le cadre du programme de consultation multidisciplinaire | Faux. Même raisonnement.
++ le classement des patients décédés avant toute consultation multidisciplinaire dans le groupe "no MDC" | Vrai. Le biais de survie explique un écart immédiat : les décès précoces sont tous dans le groupe no MDC.
+Q Les arguments qui vont à l'encontre de la nature causale de la relation entre les consultations multidisciplinaires et la réduction du risque de décès incluent :
++ les résultats négatifs des essais randomisés antérieurs | Vrai. Un essai randomisé n'avait montré aucun effet de la MDC sur la mortalité (référence 12) : manque de cohérence.
+- l'estimation ponctuelle du rapport ajusté des risques instantanés (hazard ratio (HR)) égale à 0,50 | Faux. Une association forte est plutôt un argument en faveur de la causalité.
+- l'appariement sur un score de propension | Faux. C'est une méthode pour limiter la confusion, donc plutôt un point fort.
+- l'apparition précoce dès les 6 premiers mois de l'effet de la consultation multidisciplinaire sur la survie | Faux selon le corrigé officiel. Point discuté : un effet aussi précoce fait suspecter le biais de survie (question 14).
++ un bénéfice plus faible (hazard ratio (HR) = 0,69) dans l'analyse de sensibilité restreinte aux patients dont la consultation multidisciplinaire a eu lieu avant le 31 décembre 2001 | Vrai. Quand on limite le biais de survie, l'association s'affaiblit et n'est plus significative (IC 0,44 à 1,06).
+Q Pour les patients âgés ayant une insuffisance rénale chronique non dialysés, les résultats de cette étude incitent à :
++ proposer une consultation multidisciplinaire systématique | Vrai selon le corrigé officiel. Point discuté : les auteurs concluent qu'il faut continuer à soutenir la MDC, mais le niveau de preuve reste faible (étude observationnelle, biais de survie).
+- recommander la création d'une consultation multidisciplinaire dans votre hôpital pour améliorer leur prise en charge | Faux selon le corrigé officiel. Point discuté : proche de A ; une étude observationnelle seule ne suffit pas à justifier une telle décision.
++ réaliser une étude contrôlée randomisée sans les biais des essais publiés antérieurement | Vrai. Les auteurs le recommandent eux-mêmes (essai CANPREVENT).
+- ne pas modifier leur prise en charge, faute de preuve suffisante | Faux selon le corrigé officiel.
+- refaire l'analyse en appariant un sujet du groupe no MDC avec une durée de survie au moins égale au délai de consultation multidisciplinaire du patient du groupe MDC | Faux selon le corrigé officiel. Point discuté : cette méthode limiterait le biais de survie, mais pas la confusion ; seul un essai randomisé y répond.

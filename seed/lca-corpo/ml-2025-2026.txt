@@ -1,0 +1,62 @@
+# Format : voir seed/p2-endocrino/2025-2026.txt. Source : Drive corpo, UE 1 - LCA / LCA D1 / debrief : « Debriefing ML SP 2025/26 » (binôme 61, DFGSM3 2025-2026), partie médecine légale (les parties épidémiologie, hygiène et essai randomisé ne sont que des images, non reprises).
+# SQI
+Q Les certificats de violences :
++ quand ils sont rédigés sur réquisition, ils sont remis à l'OPJ | Vrai. Sur réquisition, le certificat est remis à l'officier de police judiciaire, pas à la victime.
+- sont pris en charge par la Sécurité sociale | Faux. Ce n'est pas un acte de soins.
+- sont obligatoirement réalisés par une unité de médecine légale | Faux. Tout médecin peut en rédiger un.
++ sont descriptifs, mais peuvent fixer une ITT | Vrai. Le certificat décrit les lésions et peut proposer une durée d'ITT.
+- toutes les autres propositions sont fausses | Faux. Les propositions A et D sont justes.
+Q Les lividités :
+- correspondent à du sang infiltré dans les tissus par rupture vasculaire | Faux. Le sang infiltré par rupture vasculaire, c'est l'ecchymose ; les lividités sont un phénomène passif.
++ sont des sérosités passées hors des capillaires par phénomène passif | Vrai selon le corrigé étudiant. Point discuté : classiquement, les lividités sont dues à l'accumulation passive du sang, par gravité, dans les vaisseaux des parties déclives du corps.
++ peuvent refléter la position du corps au moment du décès | Vrai. Elles se forment dans les zones déclives et épargnent les zones d'appui.
++ peuvent prendre différentes couleurs selon la cause de la mort | Vrai. Par exemple rouge carminé dans l'intoxication au monoxyde de carbone.
+- toutes les autres propositions sont fausses | Faux. Les propositions B, C et D sont justes.
+Q Le certificat de décès :
++ permet de débuter les opérations funéraires | Vrai. Sans certificat de décès, pas d'opérations funéraires.
+- est synonyme d'acte de décès | Faux. Le certificat est rédigé par le médecin ; l'acte de décès est établi par l'officier d'état civil à la mairie.
+- est totalement anonyme | Faux. Le volet administratif est nominatif ; seul le volet médical est confidentiel.
+- permet à l'INSEE de déterminer la cause du décès | Faux. C'est l'INSERM (CépiDc) qui étudie les causes de décès.
+- toutes les autres propositions sont fausses | Faux. La proposition A est juste.
+Q Les autopsies scientifiques :
++ sont des investigations post-mortem | Vrai.
++ nécessitent la non-opposition exprimée du vivant du sujet | Vrai. Elles sont possibles si la personne ne s'y est pas opposée de son vivant (registre des refus, proches).
+- sont obligatoires si le procureur le décide | Faux. C'est le cas des autopsies judiciaires.
++ sont complétées le plus souvent par une analyse anatomopathologique des organes | Vrai.
+- toutes les autres propositions sont fausses | Faux. Les propositions A, B et D sont justes.
+Q L'examen des plaies :
++ permet de distinguer les plaies contuses des plaies coupantes | Vrai. Berges irrégulières et ponts tissulaires (contuse) contre berges nettes (coupante).
+- permet de déterminer la longueur de la lame du couteau | Faux. La profondeur et la longueur de la plaie ne donnent pas la longueur de la lame.
+- permet de dire si elles sont produites par un gaucher ou un droitier | Faux. L'examen ne le permet pas.
++ permet, en cas de tir unique de projectile par arme à feu, de déterminer la distance de tir | Vrai. Tatouage de poudre, estompage : on distingue tir à bout touchant, à courte distance ou à distance.
+- toutes les autres propositions sont fausses | Faux. Les propositions A et D sont justes.
+Q À propos de la prescription de la buprénorphine :
+- la durée de prescription est égale à la durée de délivrance | Faux. La délivrance peut être fractionnée : durée de délivrance et de prescription diffèrent.
++ l'ordonnance est sécurisée | Vrai. Comme pour les autres médicaments stupéfiants ou assimilés.
++ le nom de la pharmacie doit figurer sur l'ordonnance | Vrai. Le prescripteur inscrit le nom du pharmacien chargé de la délivrance.
+- toutes les autres propositions sont fausses | Faux. Les propositions B et C sont justes.
+! La 4e proposition de l'examen n'a pas été retenue par le débrief étudiant (le prof parlait de la marge thérapeutique étroite et des génériques) : elle n'est pas reprise ici.
+Q L'information donnée par un professionnel à son patient :
+- seuls les médecins la délivrent | Faux. Tous les professionnels de santé, dans leur domaine de compétence.
++ doit être claire, appropriée et loyale | Vrai. « Loyale, claire et appropriée » (code de déontologie).
+- doit être exhaustive | Faux. Elle doit être adaptée au patient, pas nécessairement exhaustive.
++ doit être donnée au curateur si le patient est sous curatelle | Vrai selon le corrigé étudiant. Point discuté : sous curatelle, le patient reste destinataire de l'information et consent lui-même ; le curateur peut aussi être informé.
+- toutes les autres propositions sont fausses | Faux. Les propositions B et D sont justes.
+Q À propos du secret :
++ le secret professionnel est prévu par le Code pénal | Vrai. Sa violation est sanctionnée par le Code pénal (article 226-13).
++ le secret médical est prévu par le Code de déontologie | Vrai. Article 4 du code de déontologie médicale.
++ il ne s'éteint pas après la mort du patient | Vrai.
+- il permet le consentement | Faux. C'est l'information qui permet le consentement.
+- toutes les autres propositions sont fausses | Faux. Les propositions A, B et C sont justes.
+Q À propos des ITT :
+- toute hospitalisation liée à une agression est comptée dans l'ITT | Faux. L'ITT évalue la gêne fonctionnelle réelle, elle ne se confond pas avec la durée d'hospitalisation.
++ la fixation de l'ITT par la justice permet la qualification de l'infraction | Vrai. La durée d'ITT (plus ou moins de 8 jours) détermine la qualification pénale ; le médecin la propose, la justice la retient.
++ la fixation de l'ITT est prévisionnelle lors du premier examen médical | Vrai. Elle peut être révisée lors d'un examen ultérieur.
+- les périodes d'arrêt de travail correspondent à l'ITT | Faux. L'ITT n'a rien à voir avec l'arrêt de travail.
+- toutes les autres propositions sont fausses | Faux. Les propositions B et C sont justes.
+Q À propos des certificats de décès :
++ il doit y avoir déclaration en mairie du lieu de décès | Vrai. Le décès est déclaré à la mairie du lieu de décès. Point discuté : le débrief étudiant a écrit « lieu de naissance », sans doute une erreur de recopie.
++ ils sont le plus souvent dématérialisés | Vrai selon le corrigé étudiant. Le certificat électronique est devenu majoritaire.
++ l'INSERM utilise les certificats pour les statistiques nationales de décès | Vrai. Le CépiDc de l'INSERM établit la statistique des causes de décès.
+- l'OML est obligatoire pour les sujets de moins de 50 ans | Faux. L'obstacle médico-légal ne dépend pas de l'âge.
+- toutes les autres propositions sont fausses | Faux. Les propositions A, B et C sont justes.
