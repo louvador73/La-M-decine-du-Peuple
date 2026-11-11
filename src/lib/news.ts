@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-11", icon: "📄", title: "Article LCA EDN 2026 : partiel blanc sur BEST-CLI", ue: "LCA", to: "/dossiers",
+    text: "Un vrai article du NEJM (chirurgie ou endovasculaire dans l'ischémie critique), 23 questions au format des TD, l'article en PDF à côté. Rédigé par Onur GULER avec Claude." },
   { date: "2026-11-11", icon: "🎯", title: "170 QCM d'entraînement au partiel de LCA", ue: "LCA", to: "/dossiers",
     text: "5 articles fictifs au format du partiel (essai émulé, essais randomisés, non-infériorité, cohorte), plus des QCM d'épidémiologie, d'hygiène et de cours, corrigés proposition par proposition. Les QCM d'Onur GULER, merci à lui !" },
   { date: "2026-11-11", icon: "📰", title: "Annales de LCA : ECN, ECNi et partiels de D1", ue: "LCA", to: "/dossiers",
