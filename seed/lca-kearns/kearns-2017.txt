@@ -1,0 +1,102 @@
+# Format : voir seed/p2-endocrino/2025-2026.txt. Source : série d'entraînement fournie par Lounis le 11/11 (QCM au format du prof, corrigé en tableau) + article scanné « Proton pump inhibitors on pancreatic cancer risk and survival » (Kearns, Boursi, Yang, Cancer Epidemiology 2017;46:80-84). Explications rédigées d'après l'article. Questions rédactionnelles 7 et 14 converties en QCM, 13 en réponse courte.
+# DP Article LCA · IPP et cancer du pancréas (Kearns 2017)
+@ Série d'entraînement au format du prof : 5 propositions par question, une ou plusieurs réponses justes, proposition « Toutes les propositions précédentes sont fausses » en E. Article : « Proton pump inhibitors on pancreatic cancer risk and survival » (Kearns, Boursi et Yang, Cancer Epidemiology 2017;46:80-84) : étude cas-témoins nichée et cohorte rétrospective dans la base britannique THIN. Ouvre l'article avec le bouton « Lire l'article » et garde-le à côté pour répondre. Les questions rédactionnelles de la série (7 et 14) sont posées ici en QCM, la question 13 en réponse courte.
+Q Cette étude :
+- Est une étude de cohorte prospective pour l'ensemble de ses analyses | Faux. Aucune analyse n'est prospective : les données sont extraites a posteriori de dossiers médicaux (THIN).
++ Comprend une étude cas-témoins nichée | Vrai. « We conducted a nested case-control study » pour le risque de cancer du pancréas.
++ Comprend une étude de cohorte rétrospective | Vrai. « A retrospective cohort study » pour la survie après le diagnostic.
+- Est un essai randomisé en ouvert | Faux. Étude observationnelle : l'exposition aux IPP n'est pas attribuée par les investigateurs.
+- Toutes les propositions précédentes sont fausses | Faux. B et C sont exactes.
+! Deux études en une : cas-témoins nichée (risque) et cohorte rétrospective (survie), toutes deux observationnelles, dans la base THIN.
+Q La base de données THIN :
++ Regroupe des dossiers médicaux de médecine générale | Vrai. Dossiers d'environ 10 millions de patients suivis dans plus de 570 cabinets de médecine générale du Royaume-Uni.
++ Est représentative de la population du Royaume-Uni | Vrai. « Its population has been shown to be representative of the general population of the UK. »
++ Utilise des codes READ pour les diagnostics | Vrai. Les médecins généralistes enregistrent leurs diagnostics en codes READ ; les IPP sont repérés par des codes « multiplex ».
+- A permis de confirmer par revue de dossier le diagnostic de tous les cas de cette étude | Faux. Une étude antérieure dans THIN a confirmé 97 % des cas de cancer du pancréas par revue des dossiers ; ce n'est ni 100 %, ni fait dans cette étude.
+- Toutes les propositions précédentes sont fausses | Faux. A, B et C sont exactes.
+Q Les critères d'exclusion comprenaient :
++ Un âge inférieur à 40 ans au moment du diagnostic | Vrai. Exclusion des moins de 40 ans au diagnostic, pour étudier une population à risque moyen.
++ Une maladie inflammatoire chronique de l'intestin | Vrai. « Subjects with a diagnosis of inflammatory bowel disease… were excluded. »
++ Un syndrome familial de cancer du pancréas | Vrai. Les syndromes familiaux de cancer du pancréas sont exclus.
+- Un diabète | Faux. Le diabète n'est pas exclu : c'est une covariable d'ajustement (22,6 % des cas, 9,8 % des témoins).
+- Toutes les propositions précédentes sont fausses | Faux. A, B et C sont exactes.
+! Les patients au dossier incomplet ou incohérent (dates hors séquence) étaient aussi exclus.
+Q Le délai de 183 jours entre l'inscription dans le cabinet et le code de cancer du pancréas avait pour objectif :
++ De ne retenir que des cas incidents | Vrai. « The 183-day lag was implemented in order to ensure that only incident pancreatic cancer cases were included » : un cancer codé juste après l'inscription peut être un cancer déjà connu (cas prévalent).
+- De contrôler le biais de confusion lié au tabac | Faux. Le tabac est pris en compte par ajustement, pas par ce délai.
+- D'augmenter la puissance de l'étude | Faux. Ce délai écarte des patients : il ne peut pas augmenter la puissance.
+- De limiter le biais de mémorisation | Faux. Pas de biais de mémorisation ici : les données viennent de dossiers médicaux, pas d'un interrogatoire.
+- Toutes les propositions précédentes sont fausses | Faux. A est exacte.
+Q Les témoins étaient appariés aux cas sur :
++ L'âge | Vrai. Appariement « based on age, sex, practice site and both duration and calendar time of follow-up ».
++ Le sexe | Vrai. Voir l'appariement dans la partie 2.3.3 (Controls).
++ Le cabinet de médecine générale | Vrai. « Practice site » : même cabinet.
++ La durée et la date calendaire de suivi | Vrai. Sélection par échantillonnage sur la densité d'incidence (incidence density sampling), jusqu'à 4 témoins par cas, avec la même date index que le cas.
+- Le tabagisme | Faux. Le tabac n'est pas un critère d'appariement : c'est un facteur d'ajustement de la régression.
+Q Concernant l'exposition aux IPP :
++ Elle était définie avant la date index | Vrai. « The exposure of interest was PPI use prior to index date. »
++ Elle était classée en ancien utilisateur, utilisateur actif à court, moyen et long terme | Vrai. Anciens : dernière prescription > 6 mois avant la date index ; actifs (< 6 mois) : court terme (1re prescription < 12 mois), moyen terme (12 à 24 mois), long terme (> 24 mois).
+- Elle tenait compte de la dose quotidienne prescrite | Faux. Le manque d'information sur la dose est une limite citée par les auteurs (« a lack of dosing information »).
+- Elle était recueillie par auto-questionnaire | Faux. Elle vient des prescriptions enregistrées dans les dossiers (codes multiplex).
+- Toutes les propositions précédentes sont fausses | Faux. A et B sont exactes.
+Q À propos des facteurs de confusion (question rédactionnelle de la série, posée ici en QCM) :
++ Un facteur de confusion est associé à l'exposition (ici les IPP) | Vrai. Première condition : lien avec l'exposition.
++ Un facteur de confusion est un facteur de risque de la maladie, indépendamment de l'exposition | Vrai. Deuxième condition : lien avec la maladie (cancer du pancréas), même chez les non-exposés.
++ Un facteur de confusion ne doit pas être un intermédiaire entre l'exposition et la maladie | Vrai. Troisième condition : il ne se trouve pas sur le chemin causal exposition → maladie.
+- La dose d'IPP fait partie des facteurs pris en compte dans l'analyse ajustée | Faux. L'analyse est ajustée sur le diabète, le tabac, l'alcool et l'obésité (IMC > 30) ; la dose n'est pas connue.
+- Toutes les propositions précédentes sont fausses | Faux. A, B et C sont exactes.
+! Réponse attendue à la question rédactionnelle : les 3 conditions (associée à l'exposition, facteur de risque de la maladie indépendamment de l'exposition, pas un facteur intermédiaire) et deux facteurs parmi le diabète, le tabagisme, l'alcool et l'obésité.
+Q Dans cette étude, les méthodes statistiques utilisées comprenaient :
++ Une régression logistique conditionnelle | Vrai. Pour l'étude cas-témoins appariée (OR univariés et multivariés).
++ Un modèle de Cox | Vrai. Pour l'étude de survie (HR).
++ Un test du chi-deux de Pearson | Vrai. Pour comparer les caractéristiques qualitatives des cas et des témoins.
++ Un test t de Student | Vrai. Pour comparer les variables quantitatives des cas et des témoins.
+- Toutes les propositions précédentes sont fausses | Faux. A, B, C et D sont exactes.
+! Appariement → régression logistique conditionnelle ; survie → modèle de Cox. Tous les tests sont bilatéraux, significatifs si p < 0,05.
+Q Dans l'étude cas-témoins :
++ 4113 cas ont été appariés à 16 072 témoins | Vrai. « The nested case-control study included 4113 patients with pancreatic cancer and 16,072 matched controls. »
++ La proportion d'utilisateurs actifs d'IPP était plus élevée chez les cas que chez les témoins | Vrai. 52,9 % des cas contre 26,2 % des témoins.
++ L'OR le plus élevé concernait les utilisateurs actifs à court terme | Vrai. OR brut 10,50 (9,36-11,79), ajusté 10,42 (9,26-11,73).
+- L'OR ajusté des utilisateurs à long terme n'était pas significatif | Faux. OR ajusté 1,85 (1,67-2,06) : l'IC ne contient pas 1, c'est significatif.
+- L'OR des utilisateurs à long terme était supérieur à celui des utilisateurs à court terme | Faux. 1,85 contre 10,42 : c'est l'inverse.
+! Plus le traitement a commencé récemment, plus l'OR est élevé : c'est ce qui fait évoquer une causalité inverse.
+Q Concernant l'analyse de survie :
++ Seuls les utilisateurs actifs à court terme avaient un sur-risque de décès significatif | Vrai. Les autres HR ont un IC qui contient 1.
++ Le HR de ce groupe était de 1,11 (IC 95 % : 1,02-1,21) | Vrai. HR brut 1,11 (1,02-1,21), résultat quasi identique après ajustement.
+- Le HR des anciens utilisateurs était significatif | Faux. HR 1,15 (0,94-1,40), ajusté 1,12 (0,92-1,37) : l'IC contient 1.
+- L'utilisation d'IPP à long terme était associée à une meilleure survie | Faux. HR ajusté 1,02 (0,93-1,13) : pas de différence.
+- Toutes les propositions précédentes sont fausses | Faux. A et B sont exactes.
+Q L'OR ajusté des utilisateurs actifs à long terme est de 1,85 (IC 95 % : 1,67-2,06). Cela signifie que :
++ L'association est statistiquement significative | Vrai. L'IC à 95 % ne contient pas 1.
+- Ce résultat démontre que les IPP causent le cancer du pancréas | Faux. Une étude observationnelle montre une association, pas une causalité (confusion résiduelle, causalité inverse possibles).
++ Les odds de cancer du pancréas sont plus élevés que chez les non-utilisateurs | Vrai. OR > 1 : la cote d'exposition (et par approximation le risque) est plus élevée qu'avec les non-utilisateurs (« never users »).
+- La vraie valeur de l'OR peut raisonnablement être égale à 1,5 | Faux. 1,5 est en dehors de l'IC à 95 % (1,67-2,06).
+- Toutes les propositions précédentes sont fausses | Faux. A et C sont exactes.
+Q À propos de la causalité inverse :
++ Elle survient quand un traitement est instauré pour les premiers symptômes de la maladie | Vrai. « Reverse causation can occur… when a treatment administered for the first symptoms of a disease can appear to cause that disease. »
++ Elle est plausible ici, car les IPP peuvent être prescrits pour des symptômes abdominaux non spécifiques | Vrai. « Some cases may have been started on PPI therapy for non-specific symptoms related to pancreatic cancer prior to cancer diagnosis. »
++ La durée d'utilisation plus courte chez les cas (2,47 vs 4,14 ans) en est un argument | Vrai. « Likely representing a component of reverse causality. »
+- Les auteurs l'écartent totalement comme explication | Faux. Ils concluent qu'une partie de l'association est due à la causalité inverse ; seul l'OR élevé même au-delà de 24 mois plaide contre une explication uniquement par la causalité inverse.
+- Toutes les propositions précédentes sont fausses | Faux. A, B et C sont exactes.
+R Quelle mesure d'association est estimée dans l'analyse de survie (nom en toutes lettres ou abréviation) ?
+= hazard ratio; HR; hazard ratios; rapport des risques instantanés; rapport de risques instantanés; risque relatif instantané
+! Le hazard ratio (HR), estimé par un modèle de Cox. Interprétation de 1,11 (1,02-1,21) chez les utilisateurs actifs à court terme : à tout moment du suivi, leur risque instantané de décès est 11 % plus élevé que celui des non-utilisateurs ; l'IC à 95 % ne contient pas 1, la différence est significative mais modeste. Les auteurs l'attribuent probablement à une causalité inverse (symptômes digestifs d'un cancer plus avancé), sans pouvoir le vérifier faute de données sur le stade.
+Q Parmi les limites de l'étude reconnues par les auteurs (question rédactionnelle de la série, posée ici en QCM) :
++ La généralisabilité, la base THIN ne concernant que la population du Royaume-Uni | Vrai. « Generalizability (the THIN database is only generalizable to the UK population). »
++ L'absence d'information sur la dose d'IPP | Vrai. « A lack of dosing information. »
++ L'observance inégale et les IPP achetés sans ordonnance, non captés | Vrai. « Inconsistent adherence to prescribed regimens or over-the-counter PPI use… would likely bias results towards the null. »
+- Un faible nombre de cas | Faux. Au contraire, le grand nombre de cas incidents (4113) est une force de l'étude.
+- Toutes les propositions précédentes sont fausses | Faux. A, B et C sont exactes.
+! Autre limite citée : l'absence de données sur le stade du cancer, qui empêche de vérifier l'explication de la moins bonne survie des utilisateurs récents.
+Q Parmi les forces de l'étude :
++ Un grand nombre de cas incidents | Vrai. Plus de 4000 cas incidents, contre 1141 dans la seule autre grande étude.
++ Des données d'exposition et d'événement issues de dossiers médicaux | Vrai. Données complètes et exactes de THIN, qui capte bien les traitements chroniques ; diagnostic validé.
+- La randomisation des patients | Faux. Étude observationnelle, pas de randomisation.
++ Une durée de suivi suffisante pour capter les cas de cancer du pancréas | Vrai. « A duration of follow-up sufficient to capture incident cases of pancreatic cancer in spite of its long latency period. »
+- Toutes les propositions précédentes sont fausses | Faux. A, B et D sont exactes.
+Q Les auteurs concluent que :
++ Un traitement par IPP au long cours pourrait être associé au risque de cancer du pancréas | Vrai. « Long-term PPI therapy may be associated with pancreatic cancer risk. »
++ La moins bonne survie des nouveaux utilisateurs vient probablement d'une causalité inverse | Vrai. « This result likely is from reverse causation. »
+- Les IPP sont une cause démontrée de cancer du pancréas | Faux. Association à confirmer par d'autres études (« these data require confirmation in future studies »).
+- Les patients atteints d'un cancer du pancréas devraient être privés d'IPP | Faux. Ce n'est pas dit : les auteurs plaident pour une prescription réfléchie des IPP en général.
+- Toutes les propositions précédentes sont fausses | Faux. A et B sont exactes.

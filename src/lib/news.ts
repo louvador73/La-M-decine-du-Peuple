@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-11", icon: "💊", title: "Nouvel article de LCA : IPP et cancer du pancréas", ue: "LCA", to: "/dossiers",
+    text: "16 questions au format du prof sur Kearns 2017 (étude cas-témoins nichée et cohorte rétrospective), corrigées proposition par proposition. L'article est à lire à côté, avec la traduction d'un clic." },
   { date: "2026-11-11", icon: "📄", title: "Article LCA EDN 2026 : partiel blanc sur BEST-CLI", ue: "LCA", to: "/dossiers",
     text: "Un vrai article du NEJM (chirurgie ou endovasculaire dans l'ischémie critique), 23 questions au format des TD, l'article en PDF à côté. Rédigé par Onur GULER avec Claude." },
   { date: "2026-11-11", icon: "🎯", title: "170 QCM d'entraînement au partiel de LCA", ue: "LCA", to: "/dossiers",

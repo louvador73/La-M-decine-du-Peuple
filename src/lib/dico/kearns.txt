@@ -1,0 +1,162 @@
+acceptable=acceptable
+accounted=pris en compte
+advance=faire progresser
+alcoholic=alcoolisé (alcoholic drinks = boissons alcoolisées)
+among=parmi
+amount=quantité
+animal=animal (animal models = modèles animaux)
+antagonists=antagonistes
+appear=sembler
+argues=plaide (argues against = va à l'encontre de)
+assessing=évaluant
+attempted=tenté
+biostatistics=biostatistique
+calendar=calendaire (calendar time = date calendaire)
+captures=recueille, capte
+categorized=classé
+causality=causalité (reverse causality = causalité inverse)
+cell=cellule
+chart=dossier (chart review = revue des dossiers)
+chromaffin=chromaffine (enterochromaffin-like cells = cellules ECL)
+cigarette=cigarette
+codes=codes
+colorectal=colorectal
+completeness=exhaustivité
+component=part, composante
+computer=informatique
+coupled=couplé
+cox=Cox (modèle de Cox : régression des risques instantanés)
+creates=crée
+crude=brut (crude OR = OR brut, non ajusté)
+cultures=cultures (cellulaires)
+decrease=diminution
+demonstrated=démontré
+density=densité (incidence density sampling = échantillonnage sur la densité d'incidence)
+diphtheria=diphtérie
+discussion=discussion
+disposing=prédisposant (pre-disposing factors = facteurs prédisposants)
+documentation=documentation (du dossier)
+dosing=posologie, dose
+dramatic=spectaculaire
+drinks=boissons
+electronic=électronique (electronic medical records = dossiers médicaux informatisés)
+elucidating=élucider, éclaircir
+ended=s'est terminé
+entered=saisi
+epidemiologic=épidémiologique
+epidemiological=épidémiologique
+epithelium=épithélium
+evaluate=évaluer
+exit=sortie
+experimental=expérimental
+extracted=extrait
+familial=familial
+fell=se situait (fell outside = échappait à)
+female=femme, de sexe féminin
+fewer=moins de
+former=ancien (former users = anciens utilisateurs)
+gastrazole=gastrazole (inhibiteur de la gastrine)
+gastric=gastrique
+gastrin=gastrine
+gastroenterology=gastro-entérologie
+gastrointestinal=gastro-intestinal
+generalizability=généralisabilité (validité externe)
+generalizable=généralisable
+hospitalized=hospitalisé
+hypergastrinemia=hypergastrinémie
+hyperplasia=hyperplasie
+inactivate=inactivent
+incident=incident (incident cases = nouveaux cas)
+include=inclure
+incomplete=incomplet
+indicator=indicateur
+inhibitor=inhibiteur
+inhibitors=inhibiteurs (proton pump inhibitors = inhibiteurs de la pompe à protons, IPP)
+intervals=intervalles (confidence intervals = intervalles de confiance)
+jointly=conjointement
+judicious=judicieux, raisonné
+lack=manque, absence
+lacked=manquait de
+latency=latence (latency period = période de latence)
+lifetime=au cours de la vie (lifetime smoker = fumeur au cours de la vie)
+link=lien
+linking=reliant
+malignancies=cancers, tumeurs malignes
+matched=apparié
+medication=médicament
+mice=souris
+mixed=contradictoires (mixed results = résultats contradictoires)
+modest=modeste
+modestly=modérément
+multiplex=multiplex (codes de médicaments de THIN)
+nested=niché (nested case-control study = étude cas-témoins nichée)
+network=réseau
+nude=nude (souris nude, immunodéprimées)
+obese=obèse
+outcomes=critères de jugement, événements
+outside=en dehors de
+pancreas=pancréas
+pancreatic=pancréatique, du pancréas
+parietal=pariétal (parietal cells = cellules pariétales)
+pathway=voie
+pearson=Pearson (test du chi-deux de Pearson)
+practices=cabinets (general practices = cabinets de médecine générale)
+practitioner=médecin (general practitioner = médecin généraliste)
+practitioners=médecins (general practitioners = médecins généralistes)
+prescribed=prescrit
+prescribers=prescripteurs
+prescribing=prescription
+prescription=prescription, ordonnance
+prescriptions=prescriptions
+prevalent=fréquent, répandu
+production=production
+promote=favoriser
+proton=proton (proton pump = pompe à protons)
+providers=soignants
+pump=pompe
+rates=taux
+ratios=rapports (odds ratios = rapports de cotes)
+reason=raison
+receptor=récepteur
+reducing=réduisant
+refuted=réfuté
+regard=égard (with regard to = en ce qui concerne)
+registration=inscription
+regressions=régressions
+resubmission=nouvelle soumission
+revised=révisé
+risks=risques
+routinely=en routine
+searched=recherché
+separated=séparé
+shorter=plus court
+slightly=légèrement
+sought=cherché (we sought to = nous avons cherché à)
+spite=malgré (in spite of = malgré)
+squared=carré (chi-squared test = test du chi-deux)
+stage=stade
+staging=stadification, stade
+stimulate=stimuler
+stimulus=stimulus
+stomach=estomac
+stratifying=stratifiant
+substantial=substantiel
+successful=réussi
+suppression=suppression (acid suppression = baisse de l'acidité gastrique)
+systems=systèmes
+thirds=tiers (two-thirds = deux tiers)
+toxoid=anatoxine
+trained=formé
+transferring=quittant (transferring out of practice = quitter le cabinet)
+transplanted=greffé
+trophic=trophique
+tumorigenesis=tumorigenèse
+tumorogenesis=tumorigenèse
+tumors=tumeurs
+unable=incapable
+unchanged=inchangé
+understanding=compréhension
+users=utilisateurs
+vaccine=vaccin
+vitro=in vitro
+whichever=le plus tardif des deux (whichever was later)
