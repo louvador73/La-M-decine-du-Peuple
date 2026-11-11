@@ -36,7 +36,7 @@ def _title(case):
 Q = lambda s: 'null' if s is None else "'" + s.replace("'", "''") + "'"
 pre = lambda v, x: x if re.match(r'(Vrai|Faux)\b', x) else ('Vrai. ' if v else 'Faux. ') + x
 sql = ["begin;",
- "insert into tags(category,name) select 'Source','Claude' where not exists (select 1 from tags where category='Source' and name='Claude');"]
+ "insert into tags(category,name) select 'Source','QCM de Onur GULER' where not exists (select 1 from tags where category='Source' and name='QCM de Onur GULER');"]
 summary = []
 for key, label in SETS:
     qs = d[key]
@@ -80,7 +80,7 @@ sql.insert(3, "create temp table imp(s text, pos int, type text, stem text, opti
 sql.append("""create temp table ins on commit drop as select gen_random_uuid() id, * from imp;
 insert into questions(id,bank_id,type,stem,options,accepted_answers,explanation,source,position,case_id,case_step)
  select id,null,type,stem,options,'{}',expl,src,pos,case_id,step from ins;
-insert into question_tags(question_id,tag_id) select ins.id,t.id from ins join tags t on (t.category='UE' and t.name='LCA') or (t.category='Source' and t.name='Claude') or (t.category='Chapitre' and t.name=ins.chap);
+insert into question_tags(question_id,tag_id) select ins.id,t.id from ins join tags t on (t.category='UE' and t.name='LCA') or (t.category='Source' and t.name='QCM de Onur GULER') or (t.category='Chapitre' and t.name=ins.chap);
 commit;""")
 open(D + '/import.sql', 'w').write('\n'.join(sql))
 print('\n'.join(summary))

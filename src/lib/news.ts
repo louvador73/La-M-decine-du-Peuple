@@ -11,7 +11,7 @@ export interface NewsItem {
 
 export const NEWS: NewsItem[] = [
   { date: "2026-11-11", icon: "🎯", title: "170 QCM d'entraînement au partiel de LCA", ue: "LCA", to: "/dossiers",
-    text: "5 articles fictifs au format du partiel (essai émulé, essais randomisés, non-infériorité, cohorte), plus des QCM d'épidémiologie, d'hygiène et de cours, corrigés proposition par proposition. Générés par IA." },
+    text: "5 articles fictifs au format du partiel (essai émulé, essais randomisés, non-infériorité, cohorte), plus des QCM d'épidémiologie, d'hygiène et de cours, corrigés proposition par proposition. Les QCM d'Onur GULER, merci à lui !" },
   { date: "2026-11-11", icon: "📰", title: "Annales de LCA : ECN, ECNi et partiels de D1", ue: "LCA", to: "/dossiers",
     text: "69 questions pour la veille du partiel : les 2 articles des ECN 2022 (corrigé officiel), REVOLENS (ECNi), le partiel D1 2025 (essai émulé) et la médecine légale 2025-26. Articles en PDF et explication par proposition." },
   { date: "2026-11-10", icon: "⚓", title: "« Pas besoin d'ancrage »", to: "/libre",
