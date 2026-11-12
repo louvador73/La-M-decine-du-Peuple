@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-12", icon: "⏯️", title: "Dossiers : reprendre, revoir la correction, refaire", to: "/dossiers",
+    text: "Un dossier commencé se reprend là où tu t'étais arrêté (ou se recommence depuis le début). Un dossier terminé garde sa correction : revois tes réponses avec l'explication de chaque proposition, ou refais-le." },
   { date: "2026-11-11", icon: "💊", title: "Nouvel article de LCA : IPP et cancer du pancréas", ue: "LCA", to: "/dossiers",
     text: "16 questions au format du prof sur Kearns 2017 (étude cas-témoins nichée et cohorte rétrospective), corrigées proposition par proposition. L'article est à lire à côté, avec la traduction d'un clic." },
   { date: "2026-11-11", icon: "📄", title: "Article LCA EDN 2026 : partiel blanc sur BEST-CLI", ue: "LCA", to: "/dossiers",

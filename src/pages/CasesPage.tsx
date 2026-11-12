@@ -83,9 +83,12 @@ function CaseRanking({ caseId }: { caseId: string }) {
   );
 }
 
-// Correction de la copie classée d'une épreuve : la première réponse à chaque question pendant la fenêtre,
-// corrigée avec le corrigé actuel (explication de chaque proposition).
-function CaseCorrection({ file, questions, tags, onExit }: { file: CaseFile; questions: Question[]; tags: Map<string, Tag>; onExit: () => void }) {
+// Correction d'une copie : la première réponse à chaque question parmi les réponses retenues (`keep`),
+// corrigée avec le corrigé actuel (explication de chaque proposition). Sert à la copie classée d'une épreuve
+// (réponses pendant la fenêtre) et au dernier essai terminé d'un dossier.
+type Review = { file: CaseFile; questions: Question[]; keep: (iso: string) => boolean; what: string };
+
+function CaseCorrection({ file, questions, tags, keep, what, onExit }: Review & { tags: Map<string, Tag>; onExit: () => void }) {
   const [rows, setRows] = useState<{ q: Question; answer: AnswerValue; result: Result }[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [open, setOpen] = useState<number | null>(null);
@@ -94,12 +97,12 @@ function CaseCorrection({ file, questions, tags, onExit }: { file: CaseFile; que
     let alive = true;
     attemptsFor(questions.map((q) => q.id)).then((list) => {
       const first = new Map<string, AnswerValue>();
-      list.forEach((a) => { if (inWindow(file, a.created_at) && !first.has(a.question_id)) first.set(a.question_id, { selected: a.answer?.selected ?? [], text: a.answer?.text ?? "" }); });
+      list.forEach((a) => { if (a.mode !== "ancrage" && keep(a.created_at) && !first.has(a.question_id)) first.set(a.question_id, { selected: a.answer?.selected ?? [], text: a.answer?.text ?? "" }); });
       const out = questions.filter((q) => first.has(q.id)).map((q) => ({ q, answer: first.get(q.id)!, result: scoreAnswer(q, first.get(q.id)!) }));
       if (alive) setRows(out);
     }).catch((e) => alive && setError(String(e)));
     return () => { alive = false; };
-  }, [file, questions]);
+  }, [file, questions, keep]);
 
   if (error) return <ErrorBox message={error} />;
   if (!rows) return <Spinner />;
@@ -108,9 +111,9 @@ function CaseCorrection({ file, questions, tags, onExit }: { file: CaseFile; que
     <div className="session">
       <section className="card hero">
         <div>
-          <div className="eyebrow">Correction de ta copie · {file.title}</div>
+          <div className="eyebrow">Correction · {file.title}</div>
           <div className="big">{fmtScore(total)} / {questions.length}</div>
-          <div className="muted">{rows.filter((r) => r.result.correct).length} sans faute · tes réponses de l'épreuve, avec le corrigé et l'explication de chaque proposition</div>
+          <div className="muted">{rows.filter((r) => r.result.correct).length} sans faute · {what}, avec le corrigé et l'explication de chaque proposition</div>
         </div>
         <button type="button" className="btn primary" onClick={onExit}>Retour</button>
       </section>
@@ -163,11 +166,11 @@ function RunHistory({ runs }: { runs: CaseRun[] }) {
 export function CasesPage() {
   const { lib, error: e1 } = useLibrary();
   const { progress, error: e2, reload } = useProgress();
-  const [running, setRunning] = useState<{ file: CaseFile; questions: Question[]; correction: Correction; limitMs?: number; startedAt?: number } | null>(null);
+  const [running, setRunning] = useState<{ file: CaseFile; questions: Question[]; correction: Correction; limitMs?: number; startedAt?: number; resumed?: boolean } | null>(null);
   const [choosing, setChoosing] = useState<{ file: CaseFile; questions: Question[] } | null>(null);
   const [correction, setCorrection] = useState<Correction>(lastChoice);
   const [subject, setSubject] = useState(ALL);
-  const [review, setReview] = useState<{ file: CaseFile; questions: Question[] } | null>(null);
+  const [review, setReview] = useState<Review | null>(null);
 
   if (e1 || e2) return <ErrorBox message={(e1 || e2)!} />;
   if (!lib || !progress) return <Spinner />;
@@ -178,7 +181,7 @@ export function CasesPage() {
         key={running.file.id}
         mode={running.correction === "exam" ? "colle" : "libre"} exam={running.correction === "exam"}
         timed={running.correction === "exam"} timeLimitMs={running.limitMs} startedAtMs={running.startedAt}
-        label={running.correction === "exam" ? "Dossier · mode examen" : "Dossier progressif"} sequential
+        label={(running.correction === "exam" ? "Dossier · mode examen" : "Dossier progressif") + (running.resumed ? " · reprise" : "")} sequential
         questions={running.questions} tags={lib.tagById} caseById={lib.caseById}
         onExit={() => { setRunning(null); reload(); }}
       />
@@ -186,7 +189,7 @@ export function CasesPage() {
   }
 
   if (review) {
-    return <CaseCorrection file={review.file} questions={review.questions} tags={lib.tagById} onExit={() => setReview(null)} />;
+    return <CaseCorrection {...review} tags={lib.tagById} onExit={() => setReview(null)} />;
   }
 
   // Pendant une épreuve classante : mode examen imposé, sauf pour qui l'avait déjà commencée avec la correction
@@ -227,7 +230,21 @@ export function CasesPage() {
     setChoosing(null);
   }
 
+  // Reprendre l'essai interrompu : seules les questions après la dernière étape répondue, dans le même mode.
+  function resume(run: CaseRun) {
+    const rest = choosing!.questions.filter((q, i) => (q.case_step ?? i + 1) > run.last);
+    setRunning({ file: choosing!.file, questions: rest, correction: run.exam ? "exam" : "each", resumed: true });
+    setChoosing(null);
+  }
+
   if (choosing) {
+    const runs = caseRuns(choosing.questions, progress.attempts);
+    const lastRun = runs[runs.length - 1];
+    const epreuveAlert = !!choosing.file.available_from && epreuveDone(choosing.file, choosing.questions, progress.attempts);
+    // Essai en cours (interrompu) ou dernier essai terminé : reprendre / recommencer, ou voir la correction / refaire.
+    const ongoing = !examOnly(choosing) && lastRun && lastRun.answered < lastRun.total
+      && choosing.questions.some((q, i) => (q.case_step ?? i + 1) > lastRun.last) ? lastRun : null;
+    const finished = !examOnly(choosing) && !epreuveAlert && lastRun && lastRun.answered === lastRun.total ? lastRun : null;
     return (
       <>
         <TrainingHeader />
@@ -240,7 +257,7 @@ export function CasesPage() {
             if (epreuveDone(choosing.file, choosing.questions, progress.attempts)) return (
               <div className="alert">
                 ✅ Tu as rendu ta copie : ta note compte au classement. Tu peux revoir ta correction, ou refaire le dossier pour t'entraîner (hors classement, sans chrono).
-                <div className="actions"><button type="button" className="btn primary" onClick={() => setReview(choosing)}>📖 Voir ma correction</button></div>
+                <div className="actions"><button type="button" className="btn primary" onClick={() => setReview({ ...choosing, keep: (iso) => inWindow(choosing.file, iso), what: "tes réponses de l'épreuve" })}>📖 Voir ma correction</button></div>
               </div>
             );
             return (
@@ -255,6 +272,25 @@ export function CasesPage() {
             );
           })()}
           {choosing.file.article_path && <ArticleLink caseId={choosing.file.id} />}
+          {ongoing && (
+            <div className="alert case-resume">
+              ⏸️ Dossier en cours : tu t'es arrêté à la question {ongoing.answered} / {ongoing.total} ({runDate(ongoing.end)}).
+              <div className="actions">
+                <button type="button" className="btn primary" onClick={() => resume(ongoing)}>▶ Reprendre à la question {ongoing.last + 1}</button>
+              </div>
+              <p className="muted small">Ou choisis ci-dessous comment être corrigé et recommence le dossier depuis le début.</p>
+            </div>
+          )}
+          {finished && (
+            <div className="alert case-done">
+              ✅ Dossier terminé le {runDate(finished.end)} : {fmtScore(finished.score)} / {finished.total}.
+              <div className="actions">
+                <button type="button" className="btn primary" onClick={() => setReview({ ...choosing, what: "tes réponses du dernier essai",
+                  keep: (iso) => iso >= finished.start && iso <= finished.end })}>📖 Voir la correction</button>
+              </div>
+              <p className="muted small">Ou refais-le : choisis ci-dessous comment être corrigé.</p>
+            </div>
+          )}
           {!examOnly(choosing) && <>
           <p className="muted">Comment veux-tu être corrigé ?</p>
           <div className="choice-grid">
@@ -270,11 +306,11 @@ export function CasesPage() {
             </button>
           </div>
           </>}
-          <RunHistory runs={caseRuns(choosing.questions, progress.attempts)} />
+          <RunHistory runs={runs} />
           {choosing.file.available_from && <CaseRanking caseId={choosing.file.id} />}
           <div className="actions">
             <button type="button" className="btn" onClick={() => setChoosing(null)}>Retour</button>
-            <button type="button" className="btn primary" onClick={start}>{examOnly(choosing) ? "Commencer l'épreuve" : "Commencer le dossier"}</button>
+            <button type="button" className="btn primary" onClick={start}>{examOnly(choosing) ? "Commencer l'épreuve" : ongoing ? "Recommencer depuis le début" : finished || epreuveAlert ? "Refaire le dossier" : "Commencer le dossier"}</button>
           </div>
         </section>
       </>
@@ -320,7 +356,7 @@ export function CasesPage() {
             : `Dernier score : ${fmtScore(score)} / ${questions.length}`}
           {runs.length > 1 && <span className="muted small"> · {plural(runs.length, "essai")}</span>}
         </span>
-        <span className="btn primary small-btn case-go">{done ? "Refaire" : "Commencer"} ▸</span>
+        <span className="btn primary small-btn case-go">{runs.length && runs[runs.length - 1].answered < questions.length ? "Reprendre" : done ? "Revoir / refaire" : "Commencer"} ▸</span>
       </button>
     );
   };

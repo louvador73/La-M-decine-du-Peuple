@@ -7,30 +7,30 @@ export interface CaseRun {
   total: number;      // questions du dossier
   score: number;      // somme des notes (0 à 1 par question)
   exam: boolean;      // fait en mode examen (correction à la fin)
+  end: string;        // date de la dernière réponse
+  last: number;       // dernière étape répondue
 }
 
-const GAP_MS = 3 * 3600 * 1000;
-
 // Reconstitue les essais à partir des réponses : un nouvel essai commence quand on revient à une étape
-// déjà passée (le dossier est repris depuis le début) ou après une longue pause.
+// déjà passée (le dossier est recommencé depuis le début). Un dossier repris plus tard, là où on l'avait
+// laissé, reste le même essai, même après une longue pause.
 export function caseRuns(questions: Question[], attempts: Attempt[]): CaseRun[] {
   const step = new Map(questions.map((q, i) => [q.id, q.case_step ?? i + 1]));
-  const mine = attempts.filter((a) => step.has(a.question_id))
+  const mine = attempts.filter((a) => step.has(a.question_id) && a.mode !== "ancrage")
     .sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at));
-  const runs: (CaseRun & { last: number; lastAt: number; seen: Set<string> })[] = [];
+  const runs: (CaseRun & { seen: Set<string> })[] = [];
   for (const a of mine) {
     const s = step.get(a.question_id)!;
-    const t = Date.parse(a.created_at);
     let run = runs[runs.length - 1];
-    if (!run || s <= run.last || run.seen.has(a.question_id) || t - run.lastAt > GAP_MS) {
-      run = { start: a.created_at, answered: 0, total: questions.length, score: 0, exam: a.mode === "colle", last: 0, lastAt: t, seen: new Set() };
+    if (!run || s <= run.last || run.seen.has(a.question_id)) {
+      run = { start: a.created_at, end: a.created_at, answered: 0, total: questions.length, score: 0, exam: a.mode === "colle", last: 0, seen: new Set() };
       runs.push(run);
     }
     run.answered += 1;
     run.score += a.score;
     run.last = s;
-    run.lastAt = t;
+    run.end = a.created_at;
     run.seen.add(a.question_id);
   }
-  return runs.map(({ start, answered, total, score, exam }) => ({ start, answered, total, score, exam }));
+  return runs.map(({ seen: _seen, ...run }) => run);
 }

@@ -642,8 +642,16 @@ function check(cond, msg) {
     // Même dossier en mode examen : réponses figées, aucune correction avant la fin
     const before = backend.db.attempts.length;
     await page.click(".case-tile:has-text('Douleur thoracique')");
+    await page.waitForSelector("text=Dossier terminé le");
+    check(await page.isVisible("button:has-text('Voir la correction')") && await page.isVisible("button:has-text('Refaire le dossier')"),
+      "dossier terminé : voir la correction ou refaire le dossier");
+    await page.click("button:has-text('Voir la correction')");
+    await page.waitForSelector(".res-head");
+    check((await page.textContent(".hero .big")).includes("2 / 3") && await page.locator(".res-head").count() === 3,
+      "dossier terminé : correction du dernier essai (2 / 3, 3 questions)");
+    await page.click("button:has-text('Retour')");
     await page.click(".choice:has-text('Mode examen')");
-    await page.click("button:has-text('Commencer le dossier')");
+    await page.click("button:has-text('Refaire le dossier')");
     await page.waitForSelector(".badge:has-text('mode examen')");
     await page.click(".opt >> text=ECG 18 dérivations");
     await page.click("button:has-text('Valider ma réponse')");
@@ -670,6 +678,32 @@ function check(cond, msg) {
       "historique des essais du dossier (le plus récent en premier)");
     check(await page.isVisible(".case-runs h3:has-text('meilleure note 3 / 3')"), "meilleure note du dossier affichée");
     await shot("20b-dossier-essais");
+    // Dossier interrompu : reprise là où on en était, ou recommencer depuis le début
+    await page.click(".choice:has-text('Question après question')");
+    await page.click("button:has-text('Refaire le dossier')");
+    await page.click(".opt >> text=ECG 18 dérivations");
+    await page.click("button:has-text('Valider')");
+    await page.click("button.link:has-text('Quitter')");
+    await page.waitForSelector(".case-tile:has-text('Douleur thoracique') .case-go:has-text('Reprendre')");
+    await page.click(".case-tile:has-text('Douleur thoracique')");
+    await page.waitForSelector("button:has-text('Reprendre à la question 2')");
+    check(await page.isVisible("button:has-text('Recommencer depuis le début')") && await page.isVisible("text=tu t'es arrêté à la question 1 / 3"),
+      "dossier en cours : reprendre ou recommencer");
+    await page.click("button:has-text('Reprendre à la question 2')");
+    await page.waitForSelector("text=Quel territoire");
+    check(await page.isVisible(".badge:has-text('reprise')") && await page.isVisible(".case-intro:has-text('62 ans')"), "reprise du dossier à la question 2, avec l'énoncé");
+    await page.click(".opt >> text=Antérieur");
+    await page.click("button:has-text('Valider')");
+    await page.click("text=Question suivante");
+    await page.click(".opt >> text=Aspirine");
+    await page.click(".opt >> text=Coronarographie en urgence");
+    await page.click("button:has-text('Valider')");
+    await page.click("text=Terminer");
+    await page.click("button:has-text('Terminer')");
+    await page.click(".case-tile:has-text('Douleur thoracique')");
+    await page.waitForSelector(".case-runs li");
+    { const r = await page.locator(".case-runs li").allTextContents();
+      check(r.length === 3 && r[0].includes("2 / 3") && await page.isVisible("button:has-text('Voir la correction')"), "le dossier repris compte comme un seul essai terminé"); }
     await page.click("button:has-text('Retour')");
 
     // Épreuve classante : mode examen imposé, durée maximale, envoi automatique à la fin du temps, classement
@@ -702,10 +736,10 @@ function check(cond, msg) {
       await shot("20c-epreuve-classement");
       // Copie rendue : correction consultable, et le dossier se refait librement (plus de chrono qui renverrait une copie vide).
       check(await page.isVisible("button:has-text('Voir ma correction')"), "épreuve rendue : bouton « Voir ma correction »");
-      check(await page.isVisible("button:has-text('Commencer le dossier')") && await page.isVisible("text=Comment veux-tu être corrigé ?"),
+      check(await page.isVisible("button:has-text('Refaire le dossier')") && await page.isVisible("text=Comment veux-tu être corrigé ?"),
         "épreuve rendue : le dossier se refait hors classement, au choix de correction");
       await page.click("button:has-text('Voir ma correction')");
-      await page.waitForSelector("text=Correction de ta copie");
+      await page.waitForSelector("text=tes réponses de l'épreuve");
       { const big = await page.textContent(".hero .big"); check(/\/ 3/.test(big), "correction de la copie : note de la copie classée (" + big + ")"); }
       await page.click(".res-head >> nth=0");
       await page.waitForSelector(".res-body");

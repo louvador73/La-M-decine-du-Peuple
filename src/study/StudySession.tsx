@@ -315,7 +315,7 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
             ? "Quitter l'épreuve ? Tes réponses ne seront pas enregistrées, et le chrono continue de tourner si tu reviens."
             : "Quitter le dossier ? En mode examen, tes réponses ne seront pas enregistrées.")
             : isColle ? confirm("Quitter l'examen ? Tes réponses ne seront pas enregistrées.")
-            : sequential && !allDone ? confirm("Un dossier se fait d'une traite. Quitter quand même ? Tes réponses déjà validées sont gardées.")
+            : sequential && !allDone ? confirm("Quitter le dossier ? Tes réponses déjà validées sont gardées : tu pourras le reprendre là où tu en es.")
             : true;
           if (leave) {
             if (!isColle) commit(idx).catch(() => undefined);

@@ -239,6 +239,14 @@ describe("essais des dossiers progressifs", () => {
     expect(runs[0]).toMatchObject({ answered: 3, total: 3, score: 2.5, exam: false });
     expect(runs[1]).toMatchObject({ answered: 2, score: 2, exam: true });
   });
+  it("garde un dossier repris plus tard dans le même essai, et ignore l'ancrage", () => {
+    const runs = caseRuns(qs, [
+      at("q1", 1, "2026-11-01T10:00:00Z"), at("q1", 0, "2026-11-02T08:00:00Z", "ancrage" as "libre"),
+      at("q2", 1, "2026-11-03T18:00:00Z"),
+    ]);
+    expect(runs).toHaveLength(1);
+    expect(runs[0]).toMatchObject({ answered: 2, last: 2, start: "2026-11-01T10:00:00Z", end: "2026-11-03T18:00:00Z" });
+  });
 });
 
 describe("glossaire du lecteur d'article", () => {
