@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-13", icon: "▶️", title: "Reprends ta session où tu l'as laissée", to: "/libre",
+    text: "Tu quittes une session de QCM en plein milieu (page fermée, appel, pause…) ? Elle t'attend en haut de S'entraîner : « Reprendre où j'en étais », avec tes réponses, même en mode examen." },
   { date: "2026-11-12", icon: "⏯️", title: "Dossiers : reprendre, revoir la correction, refaire", to: "/dossiers",
     text: "Un dossier commencé se reprend là où tu t'étais arrêté (ou se recommence depuis le début). Un dossier terminé garde sa correction : revois tes réponses avec l'explication de chaque proposition, ou refais-le." },
   { date: "2026-11-11", icon: "💊", title: "Nouvel article de LCA : IPP et cancer du pancréas", ue: "LCA", to: "/dossiers",

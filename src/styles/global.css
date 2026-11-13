@@ -1363,3 +1363,8 @@ a.news-item:hover { background: var(--accent-soft); }
 .session-head .duel-rival { order: 10; flex: 1 0 100%; margin-top: 4px; padding: 6px 12px; }
 .session-head .duel-rival .rival-bar { flex: 1; width: auto; height: 10px; }
 .session-head .duel-rival .rival-name { max-width: none; }
+
+/* Session de QCM laissée en cours : carte « Reprendre où j'en étais » en haut de S'entraîner */
+.resume-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--card, #fff)); }
+.resume-card .actions { margin: 0; }

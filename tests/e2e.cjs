@@ -327,6 +327,49 @@ function check(cond, msg) {
     check(backend.db.attempts.length === attemptsBeforeColle + 10 && backend.db.attempts.slice(-10).every((a) => a.mode === "colle"), "10 réponses du mode examen enregistrées");
     await page.click("button:has-text('Terminer')");
 
+    // Reprendre où j'en étais : la session laissée en cours (page quittée) se reprend, sans réenregistrer les réponses
+    {
+      // Le QCM signalé plus haut reviendrait dans le tirage sans être dans la reprise : signalement clos le temps du test.
+      const reportStatus = backend.db.question_reports[0].status;
+      backend.db.question_reports[0].status = "corrige";
+      await page.click(".nav >> text=Accueil");
+      await page.waitForSelector(".path");
+      const before = backend.db.attempts.length;
+      const savedCards = JSON.parse(JSON.stringify(backend.db.cards));
+      await page.click(".nav >> text=S'entraîner");
+      check(!(await page.isVisible(".resume-card")), "pas de session en cours au départ");
+      await page.click("button:has-text('Commencer (')");
+      await page.waitForSelector(".session-head");
+      const total = (await page.textContent(".session-head .muted")).split("/ ")[1].trim();
+      if (await page.locator(".opt").count()) await page.click(".opt >> nth=0"); else await page.fill(".qroc-input", "test");
+      await page.click("button:has-text('Valider')");
+      await page.waitForSelector(".feedback");
+      await page.click("button:has-text('suivante')");
+      await page.waitForFunction(() => document.querySelector(".session-head .muted")?.textContent?.startsWith("2 /"));
+      // 2e QCM commencé mais pas validé
+      if (await page.locator(".opt").count()) await page.click(".opt >> nth=0"); else await page.fill(".qroc-input", "test");
+      await page.click(".nav >> text=Accueil");
+      await page.waitForSelector(".path");
+      await page.click(".nav >> text=S'entraîner");
+      await page.waitForSelector(".resume-card");
+      check((await page.textContent(".resume-card")).includes(`1 / ${total} QCM faits`), "S'entraîner : session en cours proposée (1 QCM fait)");
+      await shot("09b-reprendre-session");
+      await page.click("button:has-text(\"Reprendre où j'en étais\")");
+      await page.waitForSelector(".session-head");
+      check((await page.textContent(".session-head .muted")).startsWith("2 /")
+        && (await page.locator(".opt[aria-pressed=true]").count() >= 1 || (await page.locator(".qroc-input").count() > 0 && await page.inputValue(".qroc-input") === "test")),
+        "reprise : au 2e QCM, avec la réponse commencée gardée");
+      check(backend.db.attempts.length === before + 1, "reprise : la 1re réponse n'est pas enregistrée deux fois");
+      await page.click("button.link:has-text('Quitter')");
+      await page.waitForSelector(".resume-card");
+      await page.click(".resume-card button:has-text('Abandonner')");
+      await page.waitForSelector(".resume-card", { state: "detached" });
+      check(backend.db.attempts.length === before + 1, "abandonner : la session en cours disparaît, la réponse corrigée reste");
+      backend.db.question_reports[0].status = reportStatus;
+      backend.db.attempts.length = before;
+      backend.db.cards = savedCards;
+    }
+
     // Ancrage : on avance le temps en rendant toutes les cartes dues
     backend.db.cards.forEach((c) => { c.due = new Date(Date.now() - 86400000).toISOString(); });
     await page.click(".nav >> text=Accueil");

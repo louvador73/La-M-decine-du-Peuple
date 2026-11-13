@@ -11,6 +11,7 @@ import { bestRun, COMBO_STEPS, comboLabel, play, setSoundOn, soundOn } from "../
 import { levelFor, rankFor, xpFor } from "../lib/game";
 import { emptyAnswer, isAnswered, overrideCorrect, scoreAnswer, type Adjust, type AnswerValue, type Result } from "../lib/scoring";
 import type { Schedule } from "../lib/srs";
+import { clearSession, markCommitted, saveSession, type SavedSlot } from "../lib/savedSession";
 import type { CaseFile, Question, StudyMode, Tag } from "../types";
 
 interface Props {
@@ -37,6 +38,10 @@ interface Props {
   stopSignal?: string | null;
   /** Élément affiché dans l'en-tête (avancée de l'adversaire). */
   headExtra?: ReactNode;
+  /** Sauvegarde de la session dans le navigateur (clé) : elle peut être reprise si on quitte la page. */
+  resumeKey?: string;
+  /** Session reprise : réponses, question en cours et début. */
+  resume?: { slots: SavedSlot[]; idx: number; startedAt: number };
   onExit: () => void;
 }
 
@@ -58,15 +63,16 @@ const MODE_DONE: Record<StudyMode, string> = { libre: "Session terminée", colle
 // Moteur commun aux trois modes :
 // - libre et ancrage : correction après chaque question, enregistrée en passant à la suivante ;
 // - colle (mode examen) : aucune correction avant la fin, tout est enregistré en terminant.
-export function StudySession({ mode, questions, tags, timed, sequential, exam, caseById, label, timeLimitMs, startedAtMs, onFinish, onProgress, stopSignal, headExtra, onExit }: Props) {
+export function StudySession({ mode, questions, tags, timed, sequential, exam, caseById, label, timeLimitMs, startedAtMs, onFinish, onProgress, stopSignal, headExtra, resumeKey, resume, onExit }: Props) {
   const [schedules, setSchedules] = useState<Map<string, Schedule> | null>(null);
-  const [slots, setSlots] = useState<Slot[]>(() =>
-    questions.map(() => ({ answer: emptyAnswer(), result: null, adjust: null, committed: false, saved: null })));
-  const [idx, setIdx] = useState(0);
+  const [slots, setSlots] = useState<Slot[]>(() => resume
+    ? resume.slots.map((s) => ({ ...s, saved: null }))
+    : questions.map(() => ({ answer: emptyAnswer(), result: null, adjust: null, committed: false, saved: null })));
+  const [idx, setIdx] = useState(resume?.idx ?? 0);
   const [finished, setFinished] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [startedAt] = useState(startedAtMs ?? Date.now());
+  const [startedAt] = useState(resume?.startedAt ?? startedAtMs ?? Date.now());
   const [timedOut, setTimedOut] = useState(false);
   const [now, setNow] = useState(Date.now());
   const [duration, setDuration] = useState<number | null>(null);
@@ -136,6 +142,18 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
   const answeredCount = slots.filter((s, i) => !s.skipped && isAnswered(questions[i], s.answer)).length;
   useEffect(() => { onProgress?.(answeredCount); }, [answeredCount, onProgress]);
 
+  // Session gardée dans le navigateur à chaque réponse ; effacée une fois terminée.
+  useEffect(() => {
+    if (!resumeKey) return;
+    if (finished) { clearSession(resumeKey); return; }
+    const touched = idx > 0 || slots.some((s) => s.result || s.locked || s.skipped || isAnswered(questions[slots.indexOf(s)], s.answer));
+    if (!touched) return;
+    saveSession(resumeKey, {
+      v: 1, exam: mode === "colle", timed: !!timed, questionIds: questions.map((x) => x.id), idx, startedAt, savedAt: Date.now(),
+      slots: slots.map(({ answer, result, adjust, committed, locked, skipped, noAnchor }) => ({ answer, result, adjust, committed, locked, skipped, noAnchor })),
+    });
+  }, [resumeKey, finished, slots, idx, questions, mode, timed, startedAt]);
+
   const q = questions[idx];
   const slot = slots[idx];
   const isColle = mode === "colle";
@@ -148,6 +166,7 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
     if (s.committed || !s.result || !schedules) return;
     const question = questions[i];
     const saved = await recordAnswer(question, schedules.get(question.id) ?? null, s.answer, s.result, s.adjust, mode, Date.now() - startedAt, s.noAnchor);
+    if (resumeKey) markCommitted(resumeKey, question.id);
     if (saved) setSchedules((m) => new Map(m!).set(question.id, saved));
     else if (s.noAnchor) setSchedules((m) => { const n = new Map(m!); n.delete(question.id); return n; });
     patch(i, { committed: true, saved });
@@ -239,6 +258,7 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
           const question = questions[i];
           if (!scored[i].result) { done.push(scored[i]); continue; }
           const saved = await recordAnswer(question, map.get(question.id) ?? null, scored[i].answer, scored[i].result!, null, mode, elapsed);
+          if (resumeKey) markCommitted(resumeKey, question.id);
           if (saved) map = new Map(map).set(question.id, saved);
           done.push({ ...scored[i], committed: true, saved });
         }
@@ -314,7 +334,9 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
           const leave = exam ? confirm(timeLimitMs
             ? "Quitter l'épreuve ? Tes réponses ne seront pas enregistrées, et le chrono continue de tourner si tu reviens."
             : "Quitter le dossier ? En mode examen, tes réponses ne seront pas enregistrées.")
-            : isColle ? confirm("Quitter l'examen ? Tes réponses ne seront pas enregistrées.")
+            : isColle ? confirm(resumeKey
+              ? "Quitter l'examen ? Tes réponses sont gardées : tu pourras le reprendre là où tu en es depuis S'entraîner (le chrono continue)."
+              : "Quitter l'examen ? Tes réponses ne seront pas enregistrées.")
             : sequential && !allDone ? confirm("Quitter le dossier ? Tes réponses déjà validées sont gardées : tu pourras le reprendre là où tu en es.")
             : true;
           if (leave) {

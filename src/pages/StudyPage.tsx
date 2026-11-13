@@ -1,9 +1,11 @@
 import { useMemo, useState } from "react";
+import { useAuth } from "../auth/AuthProvider";
 import { useSearchParams } from "react-router-dom";
 import { TrainingHeader } from "../components/TrainingHeader";
 import { Chips, ErrorBox, Spinner } from "../components/ui";
 import { FOLDER_ICON, TagFolders } from "../components/TagFolders";
 import { plural } from "../lib/format";
+import { clearSession, loadSession, restorable, sessionDone, sessionKey, type SavedSlot } from "../lib/savedSession";
 import { unseenFirst } from "../lib/shuffle";
 import { useLibrary, useProgress } from "../lib/useLibrary";
 import { StudySession } from "../study/StudySession";
@@ -40,6 +42,17 @@ export function StudyPage() {
   const [cfg, setCfg] = useState<Config>(() => (params.get("examen") ? { ...DEFAULTS, exam: true, timed: true } : DEFAULTS));
   const mode = cfg.exam ? "colle" : "libre";
   const [running, setRunning] = useState<Question[] | null>(null);
+  const [resume, setResume] = useState<{ slots: SavedSlot[]; idx: number; startedAt: number } | null>(null);
+  const { profile } = useAuth();
+  const key = profile ? sessionKey(profile.id) : undefined;
+  const [savedTick, setSavedTick] = useState(0);
+  // Session laissée en cours (page quittée, onglet fermé…) : proposée en haut de la page.
+  const saved = useMemo(() => {
+    if (!key || !lib || running) return null;
+    const s = loadSession(key);
+    return s ? restorable(s, new Map(lib.questions.map((q) => [q.id, q]))) : null;
+    // savedTick : relire après « Abandonner » ou la fin d'une session.
+  }, [key, lib, running, savedTick]);
 
   // Les questions des dossiers progressifs se font en bloc, dans l'onglet Dossiers.
   const single = useMemo(() => lib?.questions.filter((q) => !q.case_id) ?? [], [lib]);
@@ -83,7 +96,8 @@ export function StudyPage() {
       <StudySession
         key={running.map((q) => q.id).join()}
         mode={mode} questions={running} tags={lib.tagById} timed={cfg.timed}
-        onExit={() => { setRunning(null); reload(); }}
+        resumeKey={key} resume={resume ?? undefined}
+        onExit={() => { setRunning(null); setResume(null); setSavedTick((n) => n + 1); reload(); }}
       />
     );
   }
@@ -94,12 +108,37 @@ export function StudyPage() {
   function start() {
     // Aléatoire (par défaut) : nouveau tirage à chaque session, les QCM jamais faits passent devant.
     const ordered = cfg.order === "random" ? unseenFirst(pool, (id) => progress!.lastByQuestion.has(id)) : pool;
+    if (key) clearSession(key); // une nouvelle session remplace celle laissée en cours
+    setResume(null);
     setRunning(cfg.count ? ordered.slice(0, cfg.count) : ordered);
+  }
+
+  function resumeSaved() {
+    if (!saved) return;
+    setCfg((c) => ({ ...c, exam: saved.exam, timed: saved.timed }));
+    setResume({ slots: saved.slots, idx: saved.idx, startedAt: saved.startedAt });
+    setRunning(saved.questions);
   }
 
   return (
     <>
       <TrainingHeader />
+      {saved && (
+        <section className="card resume-card">
+          <div>
+            <div className="eyebrow">⏸️ Session en cours · {saved.exam ? "mode examen" : "correction après chaque question"}</div>
+            <strong>{sessionDone(saved.slots)} / {plural(saved.questions.length, "QCM")} faits</strong>
+            <span className="muted small"> · laissée le {new Date(saved.savedAt).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span>
+          </div>
+          <div className="actions">
+            <button type="button" className="btn primary chunky" onClick={resumeSaved}>▶ Reprendre où j'en étais</button>
+            <button type="button" className="btn" onClick={() => {
+              if (!confirm(saved.exam ? "Abandonner cette session ? Tes réponses du mode examen ne seront pas enregistrées." : "Abandonner cette session ? Les QCM déjà corrigés restent enregistrés.")) return;
+              clearSession(key!); setSavedTick((n) => n + 1);
+            }}>Abandonner</button>
+          </div>
+        </section>
+      )}
       <p className="muted">Choisis tes QCM, puis la façon de les faire : corrigés un par un, ou en mode examen comme le jour J. Les QCM ratés partent en ancrage.</p>
 
       <section className="card">
