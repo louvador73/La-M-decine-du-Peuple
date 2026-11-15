@@ -31,3 +31,13 @@ Règles validées par Lounis (03/11/2026). À suivre pour toute nouvelle série 
 - Copie de ce guide sur Notion : page « Guide : créer des QCM générés par l'IA » (sous « La Médecine du Peuple »).
 - Tags : UE (ex. « Infectiologie »), Matière, SEPI (« <Matière> · SEPI n »), Chapitre, Source « Claude » ; source de la question « <UE> · <chapitre> » ; pas de banque.
 - Pas de doublon : vérifier en base qu'un chapitre n'a pas déjà ses QCM avant d'en créer.
+
+## 6. Niveaux de difficulté (ajouté le 15/11/2026)
+Les QCM déjà sur le site sont assez difficiles. Pour chaque cours, créer des QCM par niveau, dans cet ordre : **facile, puis moyen, puis difficile**.
+- **Facile** : notion de base du cours, une seule idée par proposition, énoncé direct ou vignette très simple, pas de piège. Plutôt des QRU et des QRM à 1 ou 2 bonnes réponses.
+- **Moyen** : vignette clinique courte, une notion à appliquer (cycle, diagnostic, traitement de référence), pièges classiques limités à un point.
+- **Difficile** : niveau des annales SQI : vignettes riches, dossiers progressifs, confusions entre agents proches, « toujours / jamais », valeurs seuils, plusieurs notions à combiner.
+- Chaque question porte son niveau dans le fichier texte ; il est enregistré à l'import.
+- Les règles des sections 1 à 5 restent les mêmes pour les trois niveaux.
+- QCM déjà en ligne : classés « moyen » ou « difficile » (pas de « facile »).
+- Site : l'étudiant choisit la difficulté des QCM quand il s'entraîne (facile, moyen, difficile ou tous).
