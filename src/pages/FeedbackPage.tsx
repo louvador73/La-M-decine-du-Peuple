@@ -1,0 +1,102 @@
+import { useState } from "react";
+import { useLocation } from "react-router-dom";
+import { FEEDBACK_KINDS, FEEDBACK_STATUSES, myFeedback, sendFeedback, type FeedbackKind } from "../api/feedback";
+import { useAuth } from "../auth/AuthProvider";
+import { Empty, ErrorBox, Spinner } from "../components/ui";
+import { useAsync } from "../lib/useAsync";
+
+const STATUS_LABEL = new Map(FEEDBACK_STATUSES.map(([v, l]) => [v, l] as const));
+const KIND_LABEL = new Map(FEEDBACK_KINDS.map(([v, l]) => [v, l] as const));
+
+// « Donner mon avis » : idée, remarque, correction ou problème, lus par l'équipe dans Admin → Retours.
+export function FeedbackPage() {
+  const { profile } = useAuth();
+  const { state } = useLocation() as { state: { from?: string } | null };
+  const [kind, setKind] = useState<FeedbackKind | null>(null);
+  const [message, setMessage] = useState("");
+  const [page, setPage] = useState(state?.from ?? "");
+  const [email, setEmail] = useState("");
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const mine = useAsync(() => (profile ? myFeedback(profile.id) : Promise.resolve([])), [profile?.id, sent]);
+
+  async function send() {
+    if (!kind) { setError("Choisis le type de retour."); return; }
+    if (message.trim().length < 3) { setError("Écris quelques mots."); return; }
+    setSending(true);
+    setError(null);
+    try {
+      await sendFeedback(kind, message, page, email);
+      setSent(true);
+      setMessage("");
+      setKind(null);
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setSending(false);
+    }
+  }
+
+  return (
+    <>
+      <h1 className="page-title">Donne ton avis</h1>
+      <section className="card support-hero">
+        <span className="support-heart" aria-hidden="true">📣</span>
+        <p className="support-lead">
+          Le site se construit avec toi. Une idée, une remarque, une erreur à corriger ou un bug ?
+          Écris-nous : <strong>on lit tout</strong>.
+        </p>
+      </section>
+
+      <section className="card feedback-form">
+        {sent && <div className="alert ok" role="status">Merci, ton retour est bien parti ! On le lit et on te répond si tu as laissé un e-mail.</div>}
+        <h2>Ton retour concerne…</h2>
+        <div className="feedback-kinds">
+          {FEEDBACK_KINDS.map(([value, label, hint]) => (
+            <button key={value} type="button" className={"feedback-kind" + (kind === value ? " on" : "")} aria-pressed={kind === value}
+              onClick={() => { setKind(value); setError(null); setSent(false); }}>
+              <strong>{label}</strong><span className="muted small">{hint}</span>
+            </button>
+          ))}
+        </div>
+        <label className="field">
+          <span>Ton message</span>
+          <textarea className="input" rows={6} maxLength={2000} value={message} onChange={(e) => { setMessage(e.target.value); setSent(false); }}
+            placeholder={kind === "bug" ? "Que s'est-il passé ? Sur quelle page, avec quel appareil ?" : "Explique-nous avec tes mots"} />
+          <span className="muted small">{message.length} / 2000</span>
+        </label>
+        <label className="field">
+          <span>Page concernée (facultatif)</span>
+          <input className="input" maxLength={200} value={page} onChange={(e) => setPage(e.target.value)} placeholder="Ex. : Dossiers, Classement…" />
+        </label>
+        <label className="field">
+          <span>E-mail pour te répondre (facultatif)</span>
+          <input className="input" type="email" maxLength={200} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="ton@email.fr" />
+        </label>
+        {error && <div className="alert bad">{error}</div>}
+        <div className="actions">
+          <button type="button" className="btn primary chunky" disabled={sending} onClick={send}>Envoyer mon retour</button>
+        </div>
+      </section>
+
+      <h2 className="support-h2">Mes retours</h2>
+      {mine.error ? <ErrorBox message={mine.error} /> : !mine.data ? <Spinner /> : mine.data.length === 0 ? (
+        <Empty>Tu n'as pas encore envoyé de retour.</Empty>
+      ) : (
+        <ul className="report-list">
+          {mine.data.map((f) => (
+            <li key={f.id} className="report-item">
+              <div className="report-reasons">
+                <span className="tag">{KIND_LABEL.get(f.kind)}</span>
+                <span className="tag">{STATUS_LABEL.get(f.status)}</span>
+                <span className="muted small">{new Date(f.created_at).toLocaleDateString("fr-FR")}</span>
+              </div>
+              <p className="report-comment">{f.message}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}

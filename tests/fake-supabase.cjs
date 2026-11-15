@@ -5,7 +5,7 @@
 const { randomUUID } = require("node:crypto");
 
 function createBackend() {
-  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], ecg_cards: [], question_reports: [], vocab_words: [], sheet_reads: [], quest_claims: [], bonuses: [], streak_freezes: [], friendships: [], duels: [],
+  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], ecg_cards: [], question_reports: [], feedback: [], vocab_words: [], sheet_reads: [], quest_claims: [], bonuses: [], streak_freezes: [], friendships: [], duels: [],
     // Extrait du catalogue de la migration 20261025050000_shop.sql.
     shop_items: [
       { id: "cadre-soutien", kind: "frame", name: "Soutien", description: "Offert aux personnes qui soutiennent le site par un don.", price: 0, style: { a: "#0f766e", b: "#5eead4", emblem: "soutien", exclusive: true }, available: false, position: 0 },
@@ -262,6 +262,17 @@ function createBackend() {
       }
     }
 
+    // Retours : un inscrit envoie (5 par heure au plus) et lit les siens, les rédacteurs lisent et traitent tout.
+    if (table === "feedback") {
+      if (method === "PATCH" && !canEdit) return [403, { message: "permission denied" }];
+      if (method === "POST") {
+        const recent = db.feedback.filter((x) => x.user_id === user.id && Date.now() - new Date(x.created_at).getTime() < 3600e3);
+        if (recent.length >= 5) return [400, { message: "Trop de retours envoyés : réessaie dans une heure." }];
+        db.feedback.push({ id: randomUUID(), page: null, contact_email: null, ...body, user_id: user.id, status: "nouveau", created_at: new Date().toISOString() });
+        return [201, null];
+      }
+    }
+
     let rows = table === "questions_with_tags" ? view() : db[table];
     if (!rows) return [404, { message: `table ${table} inconnue` }];
     // Comme la RLS : un dossier programmé et ses questions restent invisibles tant que l'heure
@@ -286,7 +297,7 @@ function createBackend() {
     }
     if (scoped) filters.push((r) => r.user_id === user.id);
     if (table === "profiles" && profile?.role !== "admin") filters.push((r) => r.id === user.id);
-    if (table === "question_reports" && !canEdit) filters.push((r) => r.user_id === user.id);
+    if ((table === "question_reports" || table === "feedback") && !canEdit) filters.push((r) => r.user_id === user.id);
     const match = (r) => filters.every((f) => f(r));
     const wantsObject = (headers.accept || "").includes("vnd.pgrst.object");
     const returning = (headers.prefer || "").includes("return=representation");
