@@ -1,0 +1,217 @@
+# SQI
+% Facile
+Q Concernant les définitions de l'activité des antibiotiques, quelles propositions sont exactes ?
++ La CMI est la plus faible concentration d'antibiotique capable d'inhiber la croissance bactérienne | Vrai : concentration minimale inhibitrice.
++ La CMB est la plus faible concentration capable de tuer les bactéries | Vrai : concentration minimale bactéricide.
++ Un antibiotique bactériostatique bloque la croissance sans diminuer le nombre de bactéries | Vrai : définition de la bactériostase.
++ Un antibiotique est bactéricide quand sa CMB est proche de sa CMI | Vrai : bactéricide CMB = CMI ; bactériostatique CMB >> CMI.
+- Un antiseptique est un antibiotique | Faux : les antiseptiques sont exclus car ils ne sont pas sélectifs des bactéries.
+! CMI = inhibe ; CMB = tue ; bactéricide : CMB ≈ CMI ; bactériostatique : CMB >> CMI.
+Q* Quelle est la famille d'antibiotiques la plus utilisée en ville et à l'hôpital ?
++ Les bêta-lactamines | Vrai : famille la plus importante et la plus utilisée (60 % des utilisations).
+- Les aminosides | Faux : usage hospitalier, en association.
+- Les glycopeptides | Faux : usage hospitalier.
+- Les fluoroquinolones | Faux : leur usage en première intention est limité.
+- Les tétracyclines | Faux : peu utilisées en première intention.
+! Bêta-lactamines = famille la plus utilisée ; amoxicilline = antibiotique le plus utilisé en France.
+Q Associez chaque suffixe à sa famille d'antibiotiques. Quelles associations sont exactes ?
++ -cilline : pénicillines | Vrai : amoxicilline, oxacilline, ticarcilline.
++ cef- : céphalosporines | Vrai : ceftriaxone…
++ -pénem : carbapénèmes | Vrai : imipénème, ertapénème…
++ -oxacine : fluoroquinolones | Vrai : moxifloxacine…
+- -cycline : macrolides | Faux : -cycline désigne les tétracyclines.
+! -cilline = pénicillines, cef- = céphalosporines, -pénem = carbapénèmes, -monam = monobactames, -oxacine = FQ, -cycline = tétracyclines.
+Q Concernant le mécanisme d'action des bêta-lactamines, quelles propositions sont exactes ?
++ Elles se fixent aux protéines liant la pénicilline (PLP) | Vrai : transpeptidases et carboxypeptidases.
++ Elles inhibent la dernière étape de la synthèse du peptidoglycane | Vrai : composant essentiel de la paroi.
++ Elles sont bactéricides | Vrai : lyse secondaire par les autolysines, en phase de croissance.
+- Elles agissent sur la sous-unité 30S du ribosome | Faux : c'est la cible des aminosides et des tétracyclines.
+- Elles inhibent les topoisomérases | Faux : c'est la cible des fluoroquinolones.
+! Bêta-lactamines : PLP → arrêt de la synthèse du peptidoglycane → bactéricides.
+Q Concernant les bêta-lactamines pendant la grossesse et l'allaitement, quelles propositions sont exactes ?
++ Toutes passent la barrière placentaire | Vrai : passage transplacentaire pour toutes.
++ Aucun effet tératogène n'a été observé | Vrai : utilisation possible pendant la grossesse.
++ L'allaitement n'est pas contre-indiqué | Vrai : passage faible dans le lait.
+- Elles sont contre-indiquées pendant toute la grossesse | Faux : aucun effet tératogène, utilisation possible.
+- Leur passage dans le lait est massif | Faux : il est faible.
+! Bêta-lactamines : passage placentaire mais pas tératogènes ; allaitement possible.
+Q* Quel antibiotique est utilisé par voie orale dans le traitement des colites à Clostridium difficile ?
++ La vancomycine | Vrai : seul glycopeptide utilisé par voie orale, pour cette indication.
+- La teicoplanine | Faux : elle n'est pas utilisée par voie orale.
+- La gentamicine | Faux : les aminosides ne sont pas absorbés et ne sont pas indiqués ici.
+- La daptomycine | Faux : voie IV uniquement.
+- La ceftriaxone | Faux : ce n'est pas le traitement des colites à C. difficile.
+! Vancomycine orale = traitement des colites pseudomembraneuses à Clostridium difficile.
+Q Concernant les tétracyclines, quelles propositions sont exactes ?
++ Elles sont contre-indiquées chez la femme enceinte | Vrai : toxicité dentaire et osseuse.
++ Elles sont contre-indiquées chez l'enfant de moins de 8 ans | Vrai : colorations dentaires, hypoplasie de l'émail.
++ Elles sont photosensibilisantes | Vrai : limiter l'exposition au soleil.
++ Leur absorption est diminuée par les produits laitiers, le fer ou le calcium | Vrai : cations.
+- Elles diffusent très bien dans le LCR | Faux : diffusion excellente sauf dans le LCR.
+! Tétracyclines : CI grossesse et < 8 ans, photosensibilisation, pas avec cations, pas dans le LCR.
+Q Concernant les fluoroquinolones, quelles propositions sont exactes ?
++ Elles inhibent les topoisomérases bactériennes | Vrai : inhibition de la synthèse d'ADN.
++ Elles sont bactéricides | Vrai : effet concentration-dépendant avec effet post-antibiotique.
++ Elles peuvent provoquer des tendinopathies avec rupture du tendon d'Achille | Vrai : favorisées par la corticothérapie et l'âge.
++ Elles sont contre-indiquées chez l'enfant | Vrai : fragilité cartilagineuse et osseuse.
+- Elles n'ont aucun impact écologique | Faux : fort impact écologique, usage limité en première intention.
+! FQ : topoisomérases, bactéricides, tendinopathies, photosensibilité, QT long ; CI enfant et grossesse.
+Q Concernant les effets indésirables communs aux antibiotiques, quelles propositions sont exactes ?
++ Tous les antibiotiques peuvent donner des troubles digestifs | Vrai : ils altèrent la flore microbienne.
++ Moins un antibiotique est absorbé par voie orale, plus il donne de troubles digestifs | Vrai : précision du cours.
++ Les antibiotiques causent 50 % des éruptions cutanées médicamenteuses | Vrai : précision du cours.
+- Les allergies apparaissent dès la première prise | Faux : une sensibilisation préalable est nécessaire.
+- La photosensibilité est une allergie | Faux : il faut bien la différencier des allergies.
+! Tous les ATB : troubles digestifs ; 50 % des toxidermies médicamenteuses ; l'allergie suppose une sensibilisation.
+% Moyen
+Q Concernant la pharmacodynamie des antibiotiques, quelles propositions sont exactes ?
++ Un antibiotique concentration-dépendant a une bactéricidie rapide | Vrai : elle dépend surtout du pic de concentration.
++ Un antibiotique temps-dépendant doit rester au-dessus de la CMI | Vrai : la bactéricidie dépend du temps de contact.
++ Les aminosides sont concentration-dépendants | Vrai : avec un fort effet post-antibiotique.
++ Les bêta-lactamines sont temps-dépendantes | Vrai : sauf les carbapénèmes, avec un effet post-antibiotique faible ou nul.
+- Les glycopeptides sont concentration-dépendants | Faux : ils sont temps-dépendants (la daptomycine est concentration-dépendante).
+! Concentration-dépendants : aminosides, FQ, daptomycine, fosfomycine ; temps-dépendants : bêta-lactamines, glycopeptides.
+Q Concernant les pénicillines, quelles propositions sont exactes ?
++ La pénicilline G est détruite par l'acidité gastrique et s'administre par voie parentérale | Vrai : la pénicilline V est disponible per os.
++ La pénicilline M (oxacilline, cloxacilline) cible les staphylocoques sensibles à la méticilline | Vrai : résistante aux pénicillinases par encombrement stérique.
++ L'amoxicilline est bien absorbée par voie orale, avec une biodisponibilité de 80 % | Vrai : pénicilline A.
++ L'amoxicilline est souvent associée à l'acide clavulanique | Vrai : pour élargir le spectre aux entérobactéries productrices de pénicillinases.
+- Les uréidopénicillines s'utilisent per os dans les infections ORL | Faux : voie IV, pour les infections graves à bacilles Gram négatif (Pseudomonas aeruginosa).
+! Péni G : cocci Gram + ; péni M : staph méti-S ; péni A (amoxicilline) : orale, ± clavulanate ; carboxy/uréido : IV, Pseudomonas.
+Q Concernant les céphalosporines, quelles propositions sont exactes ?
++ Les céphalosporines de 3e génération ont un spectre élargi vers les bacilles Gram négatif | Vrai : avec moins d'activité sur les cocci Gram positif.
++ La ceftriaxone a une demi-vie longue (8 h) | Vrai : contrairement aux autres bêta-lactamines (≈ 1 h).
++ Les céphalosporines anti-staphylococciques sont actives sur les staphylocoques résistants à la méticilline | Vrai : uniquement par voie IV.
+- Les céphalosporines de 1re génération sont très utilisées par voie orale | Faux : peu utilisées, efficacité modérée et diffusion médiocre.
+- L'avibactam est une céphalosporine | Faux : c'est un inhibiteur de bêta-lactamases à large spectre associé à une C3G.
+! C3G : spectre vers les BGN, ceftriaxone t½ 8 h ; céphalosporines anti-staph actives sur le SARM (IV).
+Q Concernant les inhibiteurs de bêta-lactamases, quelles propositions sont exactes ?
++ L'acide clavulanique et le sulbactam sont des bêta-lactamines à faible activité intrinsèque | Vrai : précision du cours.
++ Ils agissent comme des substrats suicides des bêta-lactamases | Vrai : mécanisme du cours.
++ Le tazobactam a un spectre d'inhibition plus large | Vrai : précision du cours.
+- Ils sont utilisés seuls comme antibiotiques | Faux : ils sont associés à une bêta-lactamine.
+- Ils inhibent la PLP2a du staphylocoque | Faux : ils inhibent les bêta-lactamases, pas les PLP modifiées.
+! Clavulanate, sulbactam : substrats suicides ; tazobactam, avibactam : spectre plus large ; toujours associés.
+Q Concernant la vancomycine, quelles propositions sont exactes ?
++ Elle n'agit que sur les bactéries Gram positif | Vrai : trop volumineuse pour passer la membrane externe des Gram négatif.
++ Elle est éliminée par voie rénale sous forme inchangée | Vrai : sa demi-vie augmente en cas d'insuffisance rénale.
++ Le suivi thérapeutique repose sur la Cmin | Vrai : antibiotique temps-dépendant.
++ Elle est le traitement de référence des infections graves à staphylocoques résistants à la méticilline | Vrai : glycopeptides.
+- Elle est bien absorbée par voie orale | Faux : aucun glycopeptide n'est résorbé par voie orale.
+! Vancomycine : Gram + seulement, IV (sauf colite à C. difficile), élimination rénale, Cmin, SARM grave.
+Q* Pendant une perfusion rapide de vancomycine, un patient présente un flush du visage et des douleurs musculaires. Quelle est l'attitude correcte ?
+- Arrêter définitivement la vancomycine car il s'agit d'une allergie | Faux : ce n'est pas une réaction allergique.
++ Poursuivre la vancomycine en ralentissant la perfusion | Vrai : « red man syndrome », histaminolibération liée à une administration trop rapide, pas de contre-indication à la poursuite.
+- Réaliser des tests cutanés avant toute nouvelle administration | Faux : ce n'est pas une allergie.
+- Remplacer par une bêta-lactamine | Faux : le red man syndrome n'impose pas de changer d'antibiotique.
+- Doser les CPK | Faux : la surveillance des CPK concerne la daptomycine (rhabdomyolyse).
+! Red man syndrome : histaminolibération par perfusion trop rapide, PAS une allergie → ralentir, poursuivre.
+Q Concernant les aminosides, quelles propositions sont exactes ?
++ Ils inhibent de façon irréversible la synthèse protéique par fixation sur la sous-unité 30S | Vrai : erreurs de traduction.
++ Ils sont bactéricides, concentration-dépendants, avec un fort effet post-antibiotique | Vrai : d'où une dose unique quotidienne.
++ Ils s'administrent par voie IV | Vrai : pas d'absorption orale.
++ Ils sont utilisés en association avec une bêta-lactamine ou un glycopeptide dans les infections sévères | Vrai : sur les cocci Gram positif.
+- Ils sont actifs sur les bactéries anaérobies | Faux : leur transport actif à travers la membrane cytoplasmique est limité chez les anaérobies.
+! Aminosides : 30S irréversible, bactéricides, concentration-dépendants, IV, en association, 5 jours.
+Q Concernant les macrolides, quelles propositions sont exactes ?
++ Ils se lient de façon réversible à la sous-unité 50S du ribosome | Vrai : mécanisme du cours.
++ Ils sont bactériostatiques | Vrai : sauf la pristinamycine, apparentée, qui est bactéricide.
++ Leur spectre naturel couvre les cocci Gram positif et les bactéries intracellulaires | Vrai : la majorité des bacilles Gram négatif sont résistants.
++ Ils inhibent le cytochrome P450 3A4 | Vrai : nombreuses interactions.
+- L'azithromycine a une demi-vie courte de 1,5 h | Faux : demi-vie longue de 2 à 4 jours (1,5 h, c'est l'érythromycine).
+! Macrolides : 50S réversible, bactériostatiques, cocci Gram + et intracellulaires, inhibiteurs du CYP3A4, QT long.
+Q Concernant le linézolide (oxazolidinones), quelles propositions sont exactes ?
++ Il bloque la traduction très précocement, au stade du complexe d'initiation 70S | Vrai : fixation sur la sous-unité 50S.
++ Sa biodisponibilité orale est de 100 % | Vrai : utile en relais oral.
++ Il est actif sur les cocci Gram positif résistants aux autres antibiotiques | Vrai : indication du cours.
++ Il impose une surveillance hebdomadaire de la NFS | Vrai : myélotoxicité.
+- Il n'a aucune interaction médicamenteuse | Faux : inhibiteur non sélectif et réversible de la monoamine oxydase (antidépresseurs, amines vasopressives).
+! Linézolide : 100 % per os, cocci Gram + résistants, myélotoxicité (NFS hebdo), neuropathies, IMAO.
+% Difficile
+Q Un patient de 75 ans, insuffisant rénal, reçoit de fortes doses d'un carbapénème et fait une crise convulsive. Quelles propositions sont exactes ?
++ Les bêta-lactamines peuvent abaisser le seuil épileptogène | Vrai : neurotoxicité.
++ Le risque est favorisé par les fortes doses de pénicillines ou de carbapénèmes chez l'insuffisant rénal | Vrai : précision du cours.
++ Les carbapénèmes sont éliminés par voie rénale | Vrai : comme la plupart des bêta-lactamines.
+- Les carbapénèmes sont des antibiotiques de ville | Faux : réservés aux infections sévères à bacilles Gram négatif BMR nosocomiales.
+- Les carbapénèmes sont disponibles per os | Faux : uniquement par voie parentérale.
+! Bêta-lactamines à forte dose + insuffisance rénale : risque de convulsions ; carbapénèmes = IV, BGN BMR nosocomiaux.
+Q Concernant le suivi thérapeutique pharmacologique, quelles propositions sont exactes ?
++ Pour les aminosides, on dose la Cmax (pic) | Vrai : antibiotiques concentration-dépendants à index thérapeutique étroit.
++ Pour les glycopeptides, on dose la Cmin (juste avant l'administration suivante) | Vrai : ou au plateau en perfusion continue.
++ Les aminosides et les glycopeptides ont un index thérapeutique faible | Vrai : les pénicillines ont un index élevé.
++ Pour les triazolés, le suivi thérapeutique est important | Vrai : index thérapeutique étroit.
+- Pour l'amphotéricine B, le suivi des concentrations est indispensable | Faux : pas d'intérêt selon le cours.
+! Aminosides → Cmax ; glycopeptides → Cmin ; triazolés → suivi ++ ; amphotéricine B → pas d'intérêt.
+Q Concernant les effets indésirables des aminosides, quelles propositions sont exactes ?
++ L'atteinte de l'oreille interne est irréversible et cumulative | Vrai : perte d'audition, acouphènes, troubles vestibulaires.
++ L'atteinte rénale est réversible | Vrai : par régénération des cellules du tube contourné proximal.
++ Un blocage neuromusculaire est possible mais rare | Vrai : baisse du relargage et de la sensibilité à l'acétylcholine.
++ La durée de traitement est de 5 jours sauf exception | Vrai : par exemple les endocardites.
+- L'atteinte rénale est irréversible et l'atteinte auditive réversible | Faux : c'est l'inverse.
+! Aminosides : oreille = irréversible et cumulative ; rein = réversible ; 5 jours ; Cmax.
+Q Concernant la daptomycine, quelles propositions sont exactes ?
++ Elle se fixe sur la membrane cytoplasmique des Gram positif et y forme des canaux ioniques | Vrai : fuite de K+ et dépolarisation.
++ Elle est bactéricide avec une activité concentration-dépendante | Vrai : lipopeptide.
++ Elle impose un dosage des CPK avant le traitement puis chaque semaine | Vrai : risque de rhabdomyolyse.
++ Elle peut provoquer une pneumopathie à éosinophiles | Vrai : effet indésirable du cours.
+- Elle est active sur les bactéries Gram négatif | Faux : elle ne passe pas la membrane externe des Gram négatif.
+! Daptomycine : membrane cytoplasmique des Gram +, bactéricide concentration-dépendante, CPK (rhabdomyolyse).
+Q Concernant les sulfamides et le triméthoprime, quelles propositions sont exactes ?
++ Les sulfamides inhibent la dihydroptéroate synthétase | Vrai : ils jouent le rôle de substrat.
++ Le triméthoprime inhibe la dihydrofolate réductase bactérienne | Vrai : il bloque l'étape suivante.
++ Leur association (cotrimoxazole, Bactrim) est bactéricide | Vrai : synergie sur la voie des folates.
++ L'hypersensibilité retardée aux sulfamides est fréquente chez les sujets infectés par le VIH | Vrai : elle peut être grave.
+- Les sulfamides sont contre-indiqués pendant toute la grossesse | Faux : la contre-indication du cours concerne la femme enceinte de moins de 10 SA.
+! Sulfamide + triméthoprime : double blocage des folates (bactéricide) ; carence en folates, hypersensibilité (VIH) ; CI < 10 SA.
+Q Concernant les imidazolés et la rifampicine, quelles propositions sont exactes ?
++ L'activité des imidazolés nécessite la réduction de leur groupement NO2, réalisée seulement par les bactéries anaérobies | Vrai : les dérivés réduits coupent l'ADN.
++ Les imidazolés peuvent donner un effet antabuse | Vrai : environ 10 %, avec goût métallique.
++ La rifampicine inhibe la sous-unité bêta de l'ARN polymérase bactérienne | Vrai : elle empêche l'initiation de la synthèse des ARN messagers.
++ La rifampicine est un inducteur enzymatique du cytochrome P450 3A4 | Vrai : nombreuses interactions médicamenteuses.
+- La rifampicine s'utilise en monothérapie dans les infections à staphylocoque | Faux : toujours en association pour éviter les résistances.
+! Imidazolés : réduits par les anaérobies, effet antabuse ; rifampicine : ARN polymérase, inducteur CYP3A4, toujours en association.
+Q Associez chaque antibiotique à sa cible. Quelles associations sont exactes ?
++ Fosfomycine : synthèse du précurseur du peptidoglycane | Vrai : inhibition de la conversion de l'UDP-N-acétylglucosamine en acide UDP-N-acétylmuramique.
++ Glycopeptides : extrémité D-Ala-D-Ala du pentapeptide | Vrai : encombrement stérique bloquant les PLP.
++ Tigécycline : sous-unité 30S du ribosome | Vrai : même mode d'action que les tétracyclines, active malgré l'efflux.
++ Chloramphénicol : site A de la sous-unité 50S | Vrai : site proche mais différent de celui des macrolides.
+- Fluoroquinolones : ARN polymérase | Faux : elles inhibent les topoisomérases (ADN gyrase) ; l'ARN polymérase est la cible de la rifampicine.
+! Paroi : bêta-lactamines (PLP), glycopeptides (D-Ala-D-Ala), fosfomycine (précurseur) ; ribosome ; ADN (FQ) ; ARN (rifampicine).
+Q Concernant l'hypersensibilité aux antibiotiques, quelles propositions sont exactes ?
++ L'hypersensibilité immédiate est médiée par les IgE | Vrai : urticaire, angio-œdème, bronchospasme, anaphylaxie.
++ L'hypersensibilité retardée est médiée par les lymphocytes T | Vrai : éruptions maculo-papuleuses 5 à 15 jours après la première prise.
++ Une infection virale comme la mononucléose infectieuse aggrave le risque d'éruption | Vrai : précision du cours.
++ Une sensibilité au noyau bêta-lactame expose à un risque croisé entre bêta-lactamines | Vrai : sensibilité au noyau ou aux chaînes latérales.
+- L'hypersensibilité retardée est la plus grave | Faux : les réactions immédiates sont les plus graves.
+! Avant une bêta-lactamine : rechercher une allergie ; immédiate (IgE, grave) vs retardée (LT, J5-J15).
+# DP Choix d'un antibiotique chez une femme enceinte
+@ Mme R., 27 ans, enceinte de 8 SA, consulte pour des brûlures mictionnelles sans fièvre depuis 2 jours. Elle n'a pas d'antécédent particulier. On envisage plusieurs antibiotiques.
+% Difficile
+Q Parmi les antibiotiques suivants, lesquels sont contre-indiqués chez elle selon le cours ?
++ Les fluoroquinolones | Vrai : contre-indiquées chez la femme enceinte.
++ Les tétracyclines | Vrai : toxicité dentaire et osseuse fœtale.
++ Le cotrimoxazole (sulfamide + triméthoprime) à ce terme | Vrai : les sulfamides sont contre-indiqués avant 10 SA.
+- L'amoxicilline | Faux : les bêta-lactamines ne sont pas tératogènes.
+- La fosfomycine-trométamol | Faux : elle n'est pas citée parmi les contre-indications de la grossesse dans le cours.
+! Grossesse : FQ, tétracyclines, sulfamides < 10 SA contre-indiqués ; bêta-lactamines possibles.
+Q Concernant la fosfomycine, quelles propositions sont exactes ?
++ Elle s'utilise en monodose dans la cystite aiguë simple de la femme | Vrai : indication du cours.
++ Son association au trométamol permet une biodisponibilité d'environ 50 % | Vrai : elle n'est pas absorbée seule.
++ Elle est éliminée exclusivement par voie rénale | Vrai : excrétion rénale.
++ Elle est bactéricide, concentration-dépendante, avec effet post-antibiotique | Vrai : pharmacodynamie du cours.
+- Elle agit sur la sous-unité 50S du ribosome | Faux : elle inhibe la synthèse du précurseur du peptidoglycane.
+! Fosfomycine-trométamol : monodose dans la cystite simple, élimination rénale, inhibe le précurseur du peptidoglycane.
+Q Si une bêta-lactamine était choisie, quelles précautions s'appliquent ?
++ Rechercher un antécédent d'allergie avant la prescription | Vrai : règle du cours.
++ Distinguer une hypersensibilité immédiate d'une hypersensibilité retardée | Vrai : les immédiates sont plus graves.
++ Prévenir d'un risque de troubles digestifs, proportionnel à la durée du traitement | Vrai : diarrhées ou nausées.
+- Éviter l'allaitement après l'accouchement si le traitement était poursuivi | Faux : l'allaitement n'est pas contre-indiqué sous bêta-lactamines.
+- Interrompre la grossesse en cas de prise au premier trimestre | Faux : aucun effet tératogène observé.
+! Bêta-lactamines : vérifier l'allergie ; possibles pendant la grossesse et l'allaitement.
+Q Trois mois après l'accouchement, Mme R. allaite et doit recevoir de l'amoxicilline. Son nourrisson présente une éruption maculo-papuleuse. Quelles propositions sont exactes ?
++ Le passage de l'amoxicilline dans le lait est faible | Vrai : l'allaitement n'est pas contre-indiqué.
++ Une éruption chez le nourrisson est rare mais possible | Vrai : rash cutané décrit chez le nouveau-né ou le nourrisson.
++ Dans ce cas, on suspend l'allaitement ou l'antibiotique | Vrai : conduite du cours.
+- Il faut poursuivre l'allaitement et l'antibiotique sans changement | Faux : le cours prévoit la suspension de l'un des deux.
+- Les bêta-lactamines sont contre-indiquées pendant l'allaitement | Faux : l'allaitement n'est pas contre-indiqué.
+! Allaitement sous bêta-lactamine : possible ; si rash du nourrisson, suspendre l'allaitement ou l'antibiotique.

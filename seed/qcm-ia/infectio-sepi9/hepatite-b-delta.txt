@@ -1,0 +1,210 @@
+# SQI
+% Facile
+Q* À quelle famille appartient le virus de l'hépatite B (VHB) ?
+- Flaviviridae | Faux : c'est la famille du virus de l'hépatite C.
++ Hepadnaviridae | Vrai : le VHB est un Hepadnaviridae, virus à ADN.
+- Picornaviridae | Faux : c'est la famille du virus de l'hépatite A.
+- Hepeviridae | Faux : c'est la famille du virus de l'hépatite E.
+- Orthomyxoviridae | Faux : c'est la famille des virus grippaux.
+! VHB = Hepadnaviridae, virus à ADN enveloppé.
+Q Concernant la structure du virus de l'hépatite B, quelles propositions sont exactes ?
++ Son génome est constitué d'ADN | Vrai : le VHB est un virus à ADN.
++ C'est un virus enveloppé | Vrai : la capside est entourée d'une couche lipidique où sont enchâssées des protéines de membrane.
++ Il peut persister jusqu'à 7 jours sur des surfaces inertes | Vrai : c'est le virus enveloppé qui se transmet le plus par l'environnement.
+- C'est un virus nu, très résistant au pH gastrique | Faux : c'est le cas du virus de l'hépatite A, pas du VHB.
+- Son génome est un ARN simple brin | Faux : c'est le génome du VHC, du VHA ou du VHE.
+! VHB : virus à ADN enveloppé, mais exceptionnellement résistant dans l'environnement (jusqu'à 7 jours).
+Q Quels sont les modes de transmission du virus de l'hépatite B ?
++ Sanguine (drogue IV, transfusion) | Vrai : transmission horizontale par le sang.
++ Sexuelle | Vrai : c'est le mode de contamination principal en France et en Europe.
++ De la mère à l'enfant, le plus souvent lors de l'accouchement | Vrai : transmission verticale, la plus fréquente en Afrique et en Asie du Sud-Est.
++ Par le partage d'objets du quotidien | Vrai : le virus peut persister sur les surfaces inertes (gouttes de sang).
+- Par voie oro-fécale | Faux : c'est le mode de transmission des hépatites A et E.
+! VHB : sang, sexe, mère-enfant (accouchement) et objets du quotidien ; jamais oro-fécal.
+Q* Quel marqueur signe une infection en cours par le virus de l'hépatite B ?
++ L'antigène HBs | Vrai : l'Ag HBs est le marqueur d'une infection en cours.
+- Les anticorps anti-HBs | Faux : ils signent une vaccination ou une guérison.
+- Les anticorps anti-HBc isolés | Faux : ils signent une infection en cours ou passée (persistent toute la vie).
+- Les anticorps anti-HBe | Faux : marqueur d'inactivité (sauf Ag HBe muté).
+- Les IgG anti-delta | Faux : elles signent une infection ancienne par le virus delta.
+! Ag HBs = infection en cours ; anti-HBs = vaccination ou guérison ; anti-HBc = contact avec le virus.
+Q* Chez une personne correctement vaccinée contre l'hépatite B et jamais infectée, quel profil sérologique attend-on ?
+- Ag HBs positif | Faux : l'Ag HBs signe une infection en cours.
+- Anticorps anti-HBc positifs | Faux : le vaccin ne contient pas de capside virale, il n'induit pas d'anti-HBc.
++ Anticorps anti-HBs positifs isolés | Vrai : le vaccin, fait d'Ag HBs recombinant, induit des anticorps anti-HBs protecteurs.
+- IgM anti-HBc positives | Faux : elles signent une infection aiguë.
+- Ag HBe positif | Faux : c'est un marqueur d'hépatite active.
+! Vaccin = Ag HBs recombinant → anti-HBs seuls ; jamais d'anti-HBc après vaccination.
+Q Concernant le vaccin contre l'hépatite B, quelles propositions sont exactes ?
++ Il est constitué d'antigène HBs recombinant | Vrai : il vise à faire produire des anticorps anti-HBs protecteurs.
++ Il existe une forme combinée avec le DTCP | Vrai : ce qui améliore la vaccination des nourrissons.
+- Il entraîne l'apparition d'anticorps anti-HBc | Faux : il ne contient pas de capside virale.
+- C'est un vaccin vivant atténué | Faux : c'est un vaccin fait d'Ag HBs recombinant.
+- La vaccination est suffisante en France | Faux : le cours souligne qu'il n'y a pas assez de vaccination en France.
+! Vaccin VHB = Ag HBs recombinant, combiné possible au DTCP.
+Q Concernant le virus de l'hépatite delta (VHD), quelles propositions sont exactes ?
++ C'est un virus défectif | Vrai : il ne peut survivre que grâce à l'enveloppe du VHB.
++ On ne le trouve que chez les patients ayant une réplication du VHB | Vrai : il dépend de l'enveloppe du VHB.
++ La co-infection aggrave le pronostic de l'hépatite B | Vrai : plus d'hépatites aiguës symptomatiques et graves, cirrhose accélérée.
+- Les analogues nucléos(t)idiques sont très efficaces contre lui | Faux : ils sont sans efficacité sur le VHD.
+- Il touche environ la moitié des porteurs du VHB | Faux : environ 5 % des porteurs du VHB sont porteurs du delta.
+! VHD = virus défectif, n'existe qu'avec le VHB, aggrave l'hépatite B ; pas de traitement réellement efficace.
+Q Concernant le traitement de l'hépatite B chronique, quelles propositions sont exactes ?
++ Le ténofovir et l'entécavir sont les plus utilisés en France | Vrai : analogues de nucléos(t)ides qui inhibent la reverse transcription du virus.
++ L'objectif réaliste est de rendre la PCR-VHB indétectable | Vrai : négativer la PCR = empêcher la réplication virale.
++ Le traitement par analogues est le plus souvent pris à vie | Vrai : il ne faut pas l'interrompre tant que l'Ag HBs n'est pas négativé, ce qui n'arrive quasiment jamais.
+- Ces traitements guérissent définitivement l'infection | Faux : on contrôle l'infection (comme le VIH) mais on ne la guérit pas.
+- Ils sont mal tolérés | Faux : un comprimé par jour, bien toléré, peu d'effets indésirables.
+! Hépatite B chronique active : ténofovir ou entécavir, à vie, objectif PCR indétectable.
+% Moyen
+Q Un nouveau-né naît d'une mère porteuse de l'antigène HBs. Quelles mesures sont recommandées ?
++ Une dose d'immunoglobulines anti-HBs dans les premières heures de vie | Vrai : pour bloquer une éventuelle infection.
++ Une première dose de vaccin dans les premières heures de vie | Vrai : sérovaccination, pour que l'enfant fabrique ses propres anticorps.
++ La poursuite du schéma vaccinal à 1 et 6 mois | Vrai : le schéma est poursuivi à 1 et 6 mois.
++ Une dose supplémentaire à 2 mois s'il est prématuré ou de petit poids | Vrai : dose ajoutée à 2 mois de vie.
+- Une vaccination seule à l'âge de 1 an | Faux : la sérovaccination doit être faite dans les premières heures de vie.
+! Mère Ag HBs+ : sérovaccination (Ig + vaccin) dans les premières heures, puis vaccin à 1 et 6 mois (+ 2 mois si prématuré).
+Q Pourquoi le risque de passage à la chronicité du VHB est-il très élevé lorsque la contamination a lieu à la naissance ?
++ Parce que le système immunitaire du nouveau-né est encore immature | Vrai : il ne détruit pas les hépatocytes infectés.
++ Le risque de chronicité est alors d'environ 80 % | Vrai : contre moins de 20 % à l'âge adulte.
++ Le risque d'hépatite aiguë symptomatique est alors faible | Vrai : les signes cliniques sont dus à la lyse des hépatocytes par le système immunitaire.
+- Parce que le virus est plus virulent chez le nouveau-né | Faux : le VHB n'est pas directement pathogène, tout dépend de la réponse immunitaire.
+- Parce que la contamination néonatale se fait par voie sexuelle | Faux : elle se fait de la mère à l'enfant, surtout à l'accouchement.
+! Corrélation inverse : plus la réponse immune est faible (nouveau-né), moins d'hépatite aiguë mais plus de chronicité (≈ 80 %).
+Q Concernant l'ADN super-enroulé du VHB (cccDNA), quelles propositions sont exactes ?
++ Il persiste dans le noyau des hépatocytes | Vrai : forme covalently closed circular DNA.
++ Il est transmis aux cellules filles | Vrai : il permet la persistance du virus dans l'organisme.
++ Une personne un jour infectée par le VHB le possède toujours | Vrai : même si l'infection a été jugulée par le système immunitaire.
++ Il est à l'origine du risque de réactivation sous immunosuppresseurs | Vrai : il reste source de nouveaux virions, surtout en cas d'immunodépression.
+- Il disparaît après la guérison d'une hépatite B aiguë | Faux : il persiste toujours dans les hépatocytes.
+! cccDNA : persiste à vie dans le noyau → réactivation possible sous immunosuppresseurs.
+Q Un patient doit débuter un traitement immunosuppresseur. Concernant le virus de l'hépatite B, quelles propositions sont exactes ?
++ Le dépistage du VHB est fondamental avant de débuter ce traitement | Vrai : à cause du cccDNA, une infection ancienne peut se réactiver.
++ En cas de profil d'infection ancienne, une PCR-VHB est surveillée tous les 3 mois pendant le traitement | Vrai : pour dépister rapidement toute réactivation.
++ La surveillance se poursuit même après l'arrêt du traitement | Vrai : le suivi est prolongé après le traitement.
+- Une infection ancienne guérie ne peut pas se réactiver | Faux : le cccDNA persiste toujours dans les hépatocytes.
+- Une PCR-VHB positive témoigne d'une simple cicatrice sérologique | Faux : une PCR positive signe la reprise de la réplication virale.
+! Toujours dépister le VHB avant un immunosuppresseur ; infection ancienne → PCR tous les 3 mois.
+Q Pourquoi le traitement d'un patient co-infecté par le VIH et le VHB doit-il faire l'objet d'une vigilance particulière ?
++ Parce que les deux virus utilisent une reverse transcriptase | Vrai : l'activité rétrotranscriptase est la cible du traitement anti-VHB.
++ Un inhibiteur de la RT actif sur le VIH mais pas sur le VHB risque de sélectionner des résistances | Vrai : il faut traiter d'emblée les deux virus.
++ Le ténofovir est actif sur les deux reverse transcriptases | Vrai : c'est la molécule à choisir.
+- Il suffit de traiter d'abord le VIH puis le VHB | Faux : la seule solution est de traiter d'emblée les deux virus.
+- L'interféron est le traitement de choix dans ce contexte | Faux : la règle du cours est un inhibiteur de RT actif sur les deux virus (ténofovir).
+! Co-infection VIH-VHB : inhibiteur de RT actif sur les deux virus d'emblée = ténofovir.
+Q Quelles personnes doivent bénéficier d'un dépistage de l'hépatite B ?
++ Les femmes enceintes au 6e mois de grossesse | Vrai : c'est une obligation légale.
++ Les patients hémodialysés | Vrai : population à risque citée par le cours.
++ Les personnes nées en zone d'hyperendémie | Vrai : Afrique subsaharienne, Chine, Asie du Sud-Est.
++ Les patients infectés par le VIH | Vrai : ils font partie des populations à dépister.
+- Uniquement les personnes ayant des signes cliniques d'hépatite | Faux : le dépistage doit être fait chez toute personne à risque, même sans signe clinique.
+! Dépistage VHB : tout le monde, surtout les populations à risque ; obligatoire au 6e mois de grossesse.
+Q Concernant la sérologie de l'hépatite delta, quelles propositions sont exactes ?
++ Elle est recherchée à chaque nouveau dépistage d'hépatite B | Vrai : indication du cours.
++ Elle est recherchée devant toute augmentation brusque des transaminases chez un porteur chronique du VHB | Vrai : pour dépister une surinfection delta.
++ Les IgM anti-delta orientent vers une hépatite aiguë | Vrai : les IgG signent une infection ancienne.
++ Une PCR delta confirme l'activité de l'infection en cas de sérologie positive | Vrai : et permet de suivre la charge virale sous traitement.
+- On la réalise chez tout patient ayant une hépatite C | Faux : le delta n'existe qu'en présence du VHB.
+! Delta : à chercher à chaque hépatite B découverte et à chaque flambée des transaminases ; PCR pour l'activité.
+Q* Un patient porteur chronique du VHB, sous ténofovir avec une bonne observance, voit sa charge virale remonter fortement. Quelle hypothèse évoquer en premier ?
+- Une guérison spontanée | Faux : une remontée de charge virale n'est pas une guérison.
++ L'émergence d'une résistance virale | Vrai : une forte remontée chez un patient qui prend bien son traitement fait suspecter une résistance.
+- Une vaccination récente | Faux : le vaccin n'influe pas sur la charge virale d'un porteur chronique.
+- Une infection par le VHA | Faux : rien ne l'évoque ; la remontée de la PCR-VHB traduit une réplication du VHB.
+- Une erreur systématique de la PCR | Faux : le cours retient la résistance devant ce tableau.
+! Remontée forte de la PCR-VHB chez un patient observant = résistance (le VHB mute grâce à sa phase ARN).
+% Difficile
+Q Concernant le cycle du VHB et sa variabilité, quelles propositions sont exactes ?
++ Le VHB est le virus à ADN qui mute le plus | Vrai : son cycle passe par une phase ARN et une rétrotranscription.
++ Le cccDNA est transcrit en ARN prégénomique et en ARN messagers | Vrai : l'ARN prégénomique est ré-encapsidé puis rétrotranscrit en ADN.
++ L'intégration de l'ADN viral au génome humain favorise sa cancérogénicité | Vrai : c'est le seul effet directement pathogène du VHB.
+- Le VHB mute davantage qu'un vrai virus à ARN | Faux : les mutations de résistance sont moins fréquentes qu'avec un vrai virus à ARN.
+- Le cycle du VHB est purement cytoplasmique | Faux : l'ADN viral gagne le noyau (cccDNA, intégration) ; c'est le VHC qui a un cycle purement cytoplasmique.
+! VHB : ADN → noyau (cccDNA, intégration) → ARN prégénomique → rétrotranscription : virus à ADN qui mute le plus.
+Q Concernant la physiopathologie de l'hépatite B, quelles propositions sont exactes ?
++ En dehors de son intégration chromosomique, le VHB n'est pas directement pathogène | Vrai : c'est la réponse immunitaire qui lyse les hépatocytes.
++ La lyse et la régénération hépatocytaires répétées conduisent à la cirrhose et au carcinome hépatocellulaire | Vrai : avec la réaction inflammatoire, sur des années.
++ Une hépatite aiguë symptomatique diminue le risque de passage à la chronicité | Vrai : elle marque l'efficacité du système immunitaire.
+- Une hépatite fulminante doit être traitée en urgence par ténofovir seul | Faux : les antiviraux agissent trop lentement ; le seul traitement est la transplantation hépatique.
+- L'hépatite aiguë B est le plus souvent symptomatique | Faux : elle est le plus souvent asymptomatique.
+! Le VHB tue par l'intermédiaire de l'immunité ; hépatite fulminante (confusion/coma + facteur V < 30 %) → transplantation.
+Q* Une hépatite B fulminante associe une confusion et un facteur V à 25 %. Quel est le seul traitement efficace selon le cours ?
+- L'entécavir à forte dose | Faux : les anti-VHB mettent trop longtemps à agir dans ce contexte.
+- L'interféron pendant un an | Faux : ce n'est pas un traitement d'urgence.
++ La transplantation hépatique | Vrai : mortalité ≈ 90 % sans greffe, survie > 70 % à 5 ans après transplantation.
+- Les immunoglobulines anti-HBs | Faux : elles servent à la sérovaccination du nouveau-né.
+- La ribavirine | Faux : elle n'est pas citée dans la prise en charge de l'hépatite B.
+! Hépatite fulminante (confusion/coma + facteur V < 30 %) : mortalité ≈ 90 %, seul traitement = transplantation.
+Q Un homme de 45 ans a l'Ag HBs positif depuis plus de 6 mois, l'Ag HBe négatif, les anticorps anti-HBe positifs et des transaminases normales. Quelles propositions sont exactes ?
++ Il s'agit d'une infection chronique par le VHB | Vrai : Ag HBs positif persistant plus de 6 mois.
++ Un Ag HBe négatif peut correspondre à une hépatite inactive ou à un virus muté | Vrai : l'Ag HBe peut muter pour échapper au système immunitaire.
++ Seule la PCR-VHB, avec un seuil à 2000 UI/mL, permet de trancher | Vrai : c'est le seul moyen de savoir si le virus se réplique beaucoup ou très peu.
++ Un seul bilan ne suffit pas à conclure à une infection peu réplicative | Vrai : il faut observer le patient 1 à 3 ans (pics de réplication non linéaires).
+- Un Ag HBe négatif suffit à affirmer un portage inactif | Faux : il peut s'agir d'une hépatite active à Ag HBe muté (PCR > 2000 UI/mL).
+! Ag HBe négatif = inactif OU muté : seule la PCR (seuil 2000 UI/mL) répétée dans le temps tranche.
+Q Concernant les phases de l'infection chronique par le VHB acquise dans la petite enfance, quelles propositions sont exactes ?
++ En phase de tolérance immunitaire, la PCR est très élevée et les transaminases normales | Vrai : le système immunitaire considère le virus comme faisant partie du « soi ».
++ La phase de tolérance immunitaire n'est pas traitée | Vrai : charge virale trop élevée (risque de résistance) et pas encore de fibrose.
++ Le porteur inactif a une PCR inférieure à 2000 UI/mL et des transaminases normales | Vrai : risque de cirrhose très faible, suivi annuel.
++ L'hépatite active à Ag HBe négatif impose un traitement | Vrai : PCR > 2000 UI/mL, évolution significative vers la cirrhose et le carcinome.
+- En phase de tolérance immunitaire, le patient est peu contagieux | Faux : il est très contagieux, d'où la vaccination de l'entourage.
+! Tolérance (PCR très haute, ALAT normales, pas de TTT) → active → porteur inactif (< 2000) → réactivation Ag HBe− (> 2000 : traiter).
+Q Concernant l'interprétation de la sérologie du VHB, quelles propositions sont exactes ?
++ L'Ag HBs est le premier marqueur à se positiver, 1 à 3 mois après l'exposition | Vrai : il persiste 1 à 2 mois en cas d'infection aiguë.
++ Les IgM anti-HBc signent une infection aiguë | Vrai : elles apparaissent 2 à 4 semaines après l'Ag HBs.
++ Après guérison, les anticorps anti-HBc persistent toute la vie | Vrai : les anti-HBs et anti-HBe peuvent diminuer avec le temps.
+- Dans l'infection chronique, les anticorps anti-HBs apparaissent rapidement | Faux : l'infection chronique se définit par l'absence d'anti-HBs (pas de contrôle par le système immunitaire).
+- La PCR-VHB se positive plus tard que l'Ag HBs | Faux : elle détecte l'infection légèrement plus tôt (≈ 20 jours), utile après un accident d'exposition sexuelle.
+! Ordre : PCR (≈ J20) → Ag HBs (1-3 mois) → IgM anti-HBc → anti-HBe → anti-HBc → anti-HBs (contrôle du virus).
+Q Concernant l'interféron dans l'hépatite B, quelles propositions sont exactes ?
++ Il se donne sur une courte durée (1 an) | Vrai : traitement de courte durée.
++ C'est le seul traitement qui permette d'obtenir une négativation de l'Ag HBs | Vrai : dans environ 4 % des cas.
++ Il diminue la charge virale delta dans environ 50 % des cas | Vrai : seul traitement ayant un effet sur le VHD.
+- Il est le traitement le plus efficace de l'hépatite B | Faux : les plus efficaces sont les analogues de nucléos(t)ides.
+- Il négative l'Ag HBs chez la majorité des patients | Faux : seulement dans environ 4 % des cas.
+! Interféron : 1 an, seul à pouvoir négativer l'Ag HBs (≈ 4 %), réduit le delta dans 50 % des cas.
+Q Concernant la co-infection et la surinfection par le virus delta, quelles propositions sont exactes ?
++ En co-infection, le risque d'hépatite aiguë grave augmente | Vrai : VHB et VHD acquis en même temps.
++ En co-infection, le pourcentage de passage à la chronicité reste celui du VHB seul | Vrai : précision du cours.
++ En surinfection d'une hépatite B chronique, le passage du delta à la chronicité est quasi systématique | Vrai : hépatites aiguës sur hépatite chronique.
+- La surinfection delta ralentit l'évolution de la maladie hépatique | Faux : elle l'accélère très nettement.
+- Le virus delta peut infecter un patient Ag HBs négatif | Faux : il ne survit qu'avec l'enveloppe du VHB.
+! Co-infection : hépatite aiguë plus grave, chronicité comme le VHB ; surinfection : chronicité delta quasi constante.
+# DP Hépatite B découverte au cours de la grossesse
+@ Mme K., 28 ans, née au Sénégal, enceinte de son premier enfant, consulte pour le suivi de sa grossesse. Elle n'a aucun antécédent connu et se sent en bonne santé. Elle n'a jamais été vaccinée contre l'hépatite B.
+% Difficile
+Q Au 6e mois de grossesse, quels examens et attitudes sont justifiés vis-à-vis de l'hépatite B ?
++ La recherche de l'Ag HBs est obligatoire au 6e mois de grossesse | Vrai : c'est une obligation légale.
++ Sa naissance en zone de forte prévalence est un argument supplémentaire pour le dépistage | Vrai : personnes nées en zone d'hyperendémie.
++ La transmission mère-enfant est le mode de contamination le plus fréquent en Afrique | Vrai : avec l'Asie du Sud-Est.
+- L'absence de signes cliniques rend le dépistage inutile | Faux : l'hépatite B est le plus souvent asymptomatique.
+- Le dépistage peut attendre l'accouchement | Faux : il est obligatoire au 6e mois, pour organiser la sérovaccination.
+! Dépistage Ag HBs obligatoire au 6e mois ; la transmission verticale domine en Afrique.
+Q Le bilan montre : Ag HBs positif, anticorps anti-HBc positifs (IgM négatives), Ag HBe négatif, anticorps anti-HBe positifs, ALAT normales. Quelles propositions sont exactes ?
++ Elle est porteuse d'une infection par le VHB | Vrai : l'Ag HBs signe une infection en cours.
++ L'absence d'IgM anti-HBc ne plaide pas pour une infection aiguë | Vrai : les IgM sont les marqueurs d'infection aiguë.
++ Une PCR-VHB est nécessaire pour savoir si le virus se réplique | Vrai : un Ag HBe négatif peut être dû à une mutation.
+- Le profil correspond à une vaccination efficace | Faux : la vaccination donne des anti-HBs isolés, sans Ag HBs ni anti-HBc.
+- Des transaminases normales excluent toute réplication virale | Faux : seule la PCR quantifie la réplication.
+! Ag HBs+ / anti-HBc+ / IgM− : infection chronique probable ; Ag HBe− : PCR obligatoire (seuil 2000 UI/mL).
+Q Quelles mesures sont prévues pour l'enfant à la naissance ?
++ Injection d'immunoglobulines anti-HBs dans les premières heures de vie | Vrai : pour bloquer une éventuelle infection.
++ Injection d'une première dose de vaccin en même temps | Vrai : sérovaccination.
++ Poursuite de la vaccination à 1 et 6 mois | Vrai : schéma du cours.
+- Une première vaccination à l'âge de 2 mois seulement | Faux : la sérovaccination se fait dans les premières heures de vie ; la dose de 2 mois n'est ajoutée que chez le prématuré ou le petit poids.
+- Aucune mesure si la charge virale de la mère est basse | Faux : la sérovaccination concerne tout nouveau-né de mère Ag HBs positive.
+! Nouveau-né de mère Ag HBs+ : sérovaccination dans les premières heures, puis vaccins à 1 et 6 mois.
+Q Quelles mesures concernent l'entourage et le suivi de Mme K. ?
++ Le dépistage et la vaccination du partenaire sexuel sont indiqués | Vrai : personnes en contact avec un sujet infecté.
++ Une recherche du virus delta est indiquée | Vrai : à chaque nouveau dépistage de VHB.
++ Un suivi est nécessaire même si elle est porteuse inactive | Vrai : un porteur inactif peut évoluer vers l'hépatite active à Ag HBe négatif.
+- Une sérologie anti-HBs de contrôle suffit pour la suivre | Faux : le suivi repose sur la PCR-VHB et les transaminases.
+- Un seul bilan normal suffit à la classer définitivement porteuse inactive | Faux : il faut observer le patient 1 à 3 ans, un bilan pouvant tomber dans un creux de réplication.
+! Entourage : dépister et vacciner ; chercher le delta ; suivre (PCR, ALAT) car un porteur inactif peut se réactiver.
+Q Deux ans plus tard, la PCR-VHB de Mme K. est à 15 000 UI/mL avec des ALAT élevées et un Ag HBe toujours négatif. Quelles propositions sont exactes ?
++ Elle a une hépatite B active à Ag HBe négatif | Vrai : PCR supérieure à 2000 UI/mL.
++ Un traitement est indiqué | Vrai : l'évolution vers la cirrhose et le carcinome hépatocellulaire est très significative.
++ Le ténofovir ou l'entécavir peuvent être proposés | Vrai : les analogues les plus utilisés en France.
+- L'Ag HBe négatif indique que le virus ne se réplique pas | Faux : le virus a muté pour être moins visible du système immunitaire.
+- Le traitement sera arrêté dès que la PCR sera négative | Faux : il ne doit pas être interrompu tant que l'Ag HBs n'est pas négativé (traitement à vie le plus souvent).
+! Ag HBe− et PCR > 2000 UI/mL = hépatite active mutée : traitement par analogues, au long cours.

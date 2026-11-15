@@ -10,6 +10,10 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-15", icon: "🎚️", title: "Choisis ta difficulté : facile, moyen ou difficile", to: "/libre",
+    text: "Dans S'entraîner → QCM, une nouvelle étape « Difficulté » : 🟢 Facile pour poser les bases, 🟠 Moyen, 🔴 Difficile pour le niveau des annales. Les annales des profs et les dossiers progressifs sont classés difficiles." },
+  { date: "2026-11-15", icon: "🦠", title: "189 QCM : hépatites, VIH, virus respiratoires, éruptions, antibiotiques", ue: "Infectiologie", to: "/libre",
+    text: "SEPI 9 (hépatites A à E, VIH), SEPI 10 (grippe, éruptions de l'enfance) et SEPI 12 (antibiotiques, résistances, antipaludiques, antifongiques), en trois niveaux de difficulté, avec 3 dossiers progressifs et l'explication de chaque proposition." },
   { date: "2026-11-13", icon: "▶️", title: "Reprends ta session où tu l'as laissée", to: "/libre",
     text: "Tu quittes une session de QCM en plein milieu (page fermée, appel, pause…) ? Elle t'attend en haut de S'entraîner : « Reprendre où j'en étais », avec tes réponses, même en mode examen." },
   { date: "2026-11-12", icon: "⏯️", title: "Dossiers : reprendre, revoir la correction, refaire", to: "/dossiers",

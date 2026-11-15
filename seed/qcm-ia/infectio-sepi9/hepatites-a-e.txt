@@ -1,0 +1,116 @@
+# SQI
+% Facile
+Q* Quel est le mode de transmission principal des hépatites A et E ?
+- Sanguin | Faux : c'est celui du VHC (et l'un de ceux du VHB).
+- Sexuel | Faux : ce n'est pas le mode principal des hépatites A et E.
++ Oro-fécal | Vrai : eau et aliments contaminés.
+- Respiratoire | Faux : il ne concerne pas les virus des hépatites.
+- Materno-fœtal | Faux : c'est le mode principal du VHB en Afrique et en Asie.
+! VHA et VHE : transmission oro-fécale (eau, aliments).
+Q Concernant le virus de l'hépatite A (VHA), quelles propositions sont exactes ?
++ C'est un Picornavirus du genre Hepatovirus | Vrai : virus à ARN strictement humain.
++ C'est un virus nu à capside cubique | Vrai : d'où sa grande résistance dans l'environnement.
++ Il n'existe qu'un seul sérotype | Vrai : un vaccin est donc possible.
+- Il s'intègre au génome de l'hépatocyte | Faux : réplication purement cytoplasmique, pas de persistance.
+- Il est détruit par l'acidité gastrique | Faux : il résiste au pH gastrique.
+! VHA : Picornavirus nu, ARN+, 1 sérotype, très résistant, réplication cytoplasmique.
+Q* Une hépatite A peut-elle évoluer vers la chronicité ?
+- Oui, dans 60 à 85 % des cas | Faux : ce sont les chiffres du VHC.
+- Oui, surtout en cas de contamination néonatale | Faux : c'est une particularité du VHB.
++ Non, jamais | Vrai : jamais de chronicité, donc jamais de cirrhose ni de carcinome hépatocellulaire.
+- Oui, chez l'immunodéprimé | Faux : c'est l'hépatite E qui peut devenir chronique chez l'immunodéprimé.
+- Oui, après une hépatite fulminante | Faux : l'hépatite A n'évolue jamais vers la chronicité.
+! Hépatite A : JAMAIS de chronicité.
+Q Concernant l'hépatite A, quelles propositions sont exactes ?
++ C'est l'hépatite aiguë la plus fréquente en France | Vrai : précision du cours.
++ Elle est le plus souvent asymptomatique, surtout chez l'enfant | Vrai : la gravité est plus grande chez l'adulte.
++ C'est une maladie à déclaration obligatoire | Vrai : précision du cours.
+- L'incubation est de 2 à 5 mois | Faux : 10 à 30 jours (2 à 5 mois, c'est le VHB).
+- La mortalité est élevée | Faux : mortalité faible, résolution spontanée le plus souvent.
+! Hépatite A : la plus fréquente des hépatites aiguës en France, souvent asymptomatique, DO, incubation 10-30 j.
+Q Concernant le virus de l'hépatite E (VHE), quelles propositions sont exactes ?
++ Il appartient à la famille des Hepeviridae | Vrai : genre Hepevirus.
++ C'est un virus nu à ARN simple brin | Vrai : résistant dans l'environnement, moins que le VHA.
++ Il possède un réservoir animal (porc, gibier) | Vrai : contrairement au VHA, strictement humain.
+- Il existe plusieurs sérotypes | Faux : 4 génotypes mais un seul sérotype.
+- Un vaccin a l'AMM en France | Faux : un vaccin est possible mais aucun n'a actuellement l'AMM en France.
+! VHE : Hepeviridae, virus nu, réservoir animal, 4 génotypes, 1 sérotype, pas de vaccin en France.
+% Moyen
+Q Un homme de 30 ans revient d'un séjour au Maroc. Il présente une fatigue, des nausées, des urines foncées puis un ictère. Une hépatite A est suspectée. Quelles propositions sont exactes ?
++ Les IgM anti-VHA permettent le diagnostic d'hépatite aiguë | Vrai : avec les signes cliniques et les transaminases élevées, très bonne sensibilité.
++ Ses selles peuvent rester contagieuses 1 à 2 semaines après la fin de la virémie | Vrai : précision du cours.
++ Il faut déclarer le cas | Vrai : l'hépatite A est à déclaration obligatoire.
+- La PCR sanguine est l'examen de première intention | Faux : elle est réservée aux centres de référence, à visée plutôt épidémiologique.
+- Il faut surveiller l'évolution vers la cirrhose | Faux : il n'y a jamais de chronicité.
+! Hépatite A : diagnostic par IgM anti-VHA ; DO ; selles contagieuses ; jamais chronique.
+Q Concernant la résistance du VHA dans l'environnement, quelles propositions sont exactes ?
++ Il résiste à l'alcool à 70° | Vrai : précision du cours.
++ Il résiste au chlore | Vrai : précision du cours.
++ Il est éliminé par autoclave ou ébullition | Vrai : précision du cours.
++ Il est inactivé par l'eau de Javel ou le Dakin | Vrai : dérivés du chlore.
+- C'est un virus enveloppé fragile | Faux : c'est un virus nu, très résistant, donc très contagieux.
+! VHA : très résistant (pH gastrique, chlore, alcool 70°) ; détruit par autoclave/ébullition ; inactivé par Javel/Dakin.
+Q Pourquoi les coquillages bivalves sont-ils des vecteurs de choix de l'hépatite A ?
++ Ils se nourrissent en filtrant l'eau | Vrai : ils concentrent le virus si l'eau est contaminée.
++ Le VHA résiste au passage gastrique | Vrai : il traverse l'estomac sans être dégradé.
++ Le virus est excrété dans les selles à des taux très élevés | Vrai : via la bile, ce qui contamine les eaux.
+- Le VHA se multiplie dans les coquillages | Faux : les coquillages concentrent le virus, ils ne le répliquent pas.
+- Le VHA a un réservoir animal marin | Faux : le VHA est strictement humain.
+! Coquillages filtreurs = concentrateurs du VHA ; virus résistant, excrété massivement dans les selles.
+Q Qui doit être vacciné contre l'hépatite A ?
++ Toute personne de plus de 1 an voyageant en zone d'endémie | Vrai : recommandation du cours.
++ Les hommes ayant des rapports avec des hommes | Vrai : population à risque.
++ Les patients ayant une maladie hépatique | Vrai : qu'une hépatite A aggraverait.
++ Le personnel de crèche, de restauration et d'épuration des eaux | Vrai : exposition professionnelle.
+- Les nouveau-nés dès la naissance | Faux : la vaccination concerne les personnes de plus de 1 an.
+! Vaccin VHA : voyageurs > 1 an, HSH, hépatopathes, nurserie/restauration/épuration des eaux.
+Q Concernant l'hépatite E en France, quelles propositions sont exactes ?
++ Le génotype 3 est surtout retrouvé | Vrai : génotypes 3 et 4 communs à l'homme et au porc.
++ Des cas autochtones surviennent chez des personnes n'ayant pas voyagé | Vrai : contamination par la viande mal cuite.
++ La saucisse de Toulouse et les figatelles corses mal cuites sont des sources de contamination | Vrai : alerte AFSSA citée par le cours.
+- Les cas sont tous importés | Faux : les cas importés sont stables (≈ 20/an) et les cas autochtones augmentent.
+- La transfusion ne peut pas transmettre le VHE | Faux : elle est assez fréquente, sans dépistage actuel des dons.
+! VHE en France : génotype 3, autochtone, viande de porc/gibier mal cuite ; transfusion possible.
+% Difficile
+Q Concernant les génotypes du VHE, quelles propositions sont exactes ?
++ Les génotypes 1 et 2 sont strictement humains | Vrai : épidémies en zones défavorisées.
++ Les génotypes 1 et 2 entraînent une surmortalité chez la femme enceinte | Vrai : hépatites aiguës parfois fulminantes.
++ Les génotypes 3 et 4 sont communs à l'homme et au porc | Vrai : contamination autochtone.
++ Avec les génotypes 3 et 4, la mortalité concerne surtout les personnes âgées avec comorbidités | Vrai : précision du cours.
+- Les génotypes 1 et 2 touchent surtout les personnes âgées | Faux : ils touchent surtout les jeunes de 20 à 30 ans.
+! VHE G1-G2 : humain, zones défavorisées, jeunes, femme enceinte ; G3-G4 : porc, autochtone, sujets âgés.
+Q Un homme de 55 ans, transplanté rénal sous immunosuppresseurs, n'a pas voyagé. Il a des transaminases élevées depuis plusieurs mois. Il consomme régulièrement des figatelles. Quelles propositions sont exactes ?
++ Une hépatite E chronique doit être évoquée | Vrai : chronicité possible chez l'immunodéprimé.
++ La recherche d'IgM et d'ARN du VHE (RT-PCR) est indiquée | Vrai : sérologie + RT-PCR.
++ La diminution de l'immunosuppression peut suffire à éliminer le virus | Vrai : avec éventuellement la ribavirine.
++ Une évolution vers la cirrhose est possible | Vrai : la chronicité chez l'immunodéprimé expose à la cirrhose.
+- L'hépatite E ne peut pas être autochtone en France | Faux : les cas autochtones (génotype 3) augmentent.
+! Immunodéprimé + transaminases élevées persistantes : penser VHE chronique ; IgM + RT-PCR ; ↓ immunosuppression ± ribavirine.
+Q Comparez les virus des hépatites A et E. Quelles propositions sont exactes ?
++ Les deux sont des virus nus résistants dans l'environnement | Vrai : le VHA plus que le VHE.
++ Le VHE est moins contagieux que le VHA | Vrai : moins résistant et titre dans les selles plus faible.
++ Le VHE a un réservoir animal, le VHA est strictement humain | Vrai : différence majeure.
++ Les deux ont une réplication cytoplasmique sans intégration | Vrai : pas de persistance (sauf VHE chez l'immunodéprimé).
+- Les deux disposent d'un vaccin ayant l'AMM en France | Faux : seul le VHA ; le vaccin VHE est en développement.
+! VHA vs VHE : tous deux nus et oro-fécaux ; VHE moins contagieux, réservoir animal, chronique chez l'immunodéprimé, pas de vaccin.
+Q Concernant la clinique de l'hépatite E, quelles propositions sont exactes ?
++ L'incubation est d'environ 40 jours | Vrai : plus longue que pour le VHA (10 à 30 jours).
++ L'hépatite aiguë est asymptomatique dans environ 2/3 des cas | Vrai : sinon phases prodromale et ictérique.
++ Des manifestations neurologiques sont de plus en plus décrites | Vrai : par exemple des polyradiculonévrites.
+- La résolution spontanée est rare | Faux : la résolution spontanée est la règle.
+- Elle n'est jamais chronique | Faux : chronicité possible chez l'immunodéprimé.
+! Hépatite E : incubation ≈ 40 j, 2/3 asymptomatiques, atteintes neurologiques possibles, chronique chez l'immunodéprimé.
+Q Concernant le diagnostic des hépatites A et E, quelles propositions sont exactes ?
++ Les IgG anti-VHA servent à connaître le statut immunitaire (vaccinal) | Vrai : les IgM signent l'hépatite aiguë.
++ Pour le VHE, on associe la recherche d'IgM et la RT-PCR sanguine en phase aiguë | Vrai : la sérologie seule est moins sensible que pour le VHA.
++ La RT-PCR dans les selles est utile à la fin de l'infection par le VHE | Vrai : excrétion prolongée.
+- La PCR du VHA est l'examen de routine en ville | Faux : réservée aux centres de référence.
+- Les IgG anti-VHA isolées signent une hépatite A aiguë | Faux : elles signent une immunité ancienne (infection ou vaccin).
+! VHA : IgM = aiguë, IgG = immunité ; VHE : IgM + RT-PCR (sang), RT-PCR selles en fin d'infection.
+Q Concernant l'hépatite A fulminante, quelles propositions sont exactes ?
++ Elle est rare : environ 0,01 % des hépatites A | Vrai : par réaction excessive du système immunitaire.
++ L'hépatite A représente environ 4 % des hépatites fulminantes | Vrai : précision du cours.
++ Sans transplantation hépatique, la mortalité est très élevée (70 à 90 %) | Vrai : insuffisance hépatique.
+- Elle est due à un effet cytopathogène direct du virus | Faux : la lyse hépatocytaire est due au système immunitaire.
+- Elle est plus fréquente chez l'enfant que chez l'adulte | Faux : les formes symptomatiques et graves touchent surtout l'adulte.
+! Hépatite A fulminante : 0,01 % des cas, 4 % des hépatites fulminantes, 70-90 % de mortalité sans greffe.

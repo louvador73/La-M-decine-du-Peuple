@@ -1,0 +1,88 @@
+# SQI
+% Facile
+Q* Quel est le traitement de référence des formes graves de paludisme à Plasmodium falciparum en soins intensifs ?
++ L'artésunate par voie IV | Vrai : traitement de référence des infections graves à P. falciparum.
+- La méfloquine per os | Faux : elle est utilisée en chimioprophylaxie.
+- La primaquine | Faux : elle agit sur les hypnozoïtes (prévention des rechutes).
+- La doxycycline | Faux : elle est utilisée en chimioprophylaxie.
+- La chloroquine | Faux : P. falciparum y est chimiorésistant.
+! Paludisme grave à P. falciparum : artésunate IV (quinine en 2e intention).
+Q Concernant les dérivés de l'artémisinine (artéméther, arténimol, artésunate), quelles propositions sont exactes ?
++ Ils sont le traitement de 1re intention per os du paludisme non compliqué | Vrai : indication du cours.
++ Ils sont associés à un autre antipaludique | Vrai : pour augmenter l'efficacité et limiter les résistances.
++ Ils peuvent allonger l'intervalle QT | Vrai : effet indésirable du cours.
+- Ils sont utilisés en chimioprophylaxie | Faux : jamais en chimioprophylaxie.
+- Ils agissent sur les hypnozoïtes hépatiques | Faux : c'est l'action de la primaquine.
+! Dérivés de l'artémisinine : 1re intention du palu non compliqué, en association ; JAMAIS en chimioprophylaxie.
+Q Quels antipaludiques sont utilisés en chimioprophylaxie selon le cours ?
++ L'atovaquone-proguanil | Vrai : débuté la veille du départ, poursuivi 7 jours après le retour.
++ La doxycycline | Vrai : la veille du départ, pendant le séjour et 4 semaines après le retour.
++ La méfloquine | Vrai : 1 comprimé par semaine.
+- L'artéméther | Faux : les dérivés de l'artémisinine ne sont pas utilisés en chimioprophylaxie.
+- La quinine IV | Faux : elle sert au traitement curatif des formes graves.
+! Chimioprophylaxie : atovaquone-proguanil, doxycycline, méfloquine ; jamais d'artémisinine.
+Q* Quel médicament prévient les rechutes du paludisme à P. vivax et P. ovale ?
+- L'artésunate | Faux : il traite les formes graves à P. falciparum.
+- La chloroquine | Faux : elle agit sur les formes érythrocytaires.
++ La primaquine | Vrai : action sur les hypnozoïtes hépatiques.
+- La méfloquine | Faux : elle est utilisée en chimioprophylaxie.
+- Le proguanil seul | Faux : il n'agit pas sur les hypnozoïtes.
+! P. vivax et P. ovale : hypnozoïtes → rechutes → primaquine.
+% Moyen
+Q Concernant les cibles thérapeutiques du paludisme, quelles propositions sont exactes ?
++ Aucun médicament commercialisé n'agit sur le stade sporozoïte | Vrai : le médicament idéal n'existe pas.
++ La plupart des antipaludiques sont schizonticides érythrocytaires | Vrai : ils agissent sur les formes sanguines.
++ L'atovaquone-proguanil est schizonticide érythrocytaire et hépatique | Vrai : précision du cours.
++ Les médicaments disponibles préviennent la maladie symptomatique mais pas l'infection | Vrai : précision du cours.
+- P. falciparum persiste sous forme d'hypnozoïtes | Faux : les hypnozoïtes concernent P. vivax et P. ovale.
+! Antipaludiques : surtout schizonticides érythrocytaires ; atovaquone-proguanil aussi hépatique ; primaquine : hypnozoïtes.
+Q Un voyageur de 40 ans part 3 semaines en zone d'endémie et reçoit de la doxycycline en chimioprophylaxie. Quels conseils sont adaptés ?
++ Débuter la veille du départ | Vrai : schéma du cours.
++ Poursuivre 4 semaines après le retour | Vrai : schéma du cours.
++ Prendre le comprimé au milieu du repas avec un verre d'eau, plus d'1 heure avant le coucher | Vrai : pour éviter les ulcérations œsophagiennes.
++ Éviter l'exposition au soleil | Vrai : photosensibilisation.
+- Arrêter dès le retour | Faux : il faut poursuivre 4 semaines après le retour.
+! Doxycycline : veille du départ → 4 semaines après le retour, au repas avec de l'eau, photoprotection.
+Q Concernant l'atovaquone-proguanil, quelles propositions sont exactes ?
++ Le proguanil est un antifolinique à action schizonticide lente | Vrai : mécanisme du cours.
++ L'atovaquone inhibe le transport des électrons mitochondriaux de certains protozoaires | Vrai : mécanisme du cours.
++ En chimioprophylaxie, il est poursuivi 7 jours après le retour | Vrai : il est partiellement efficace sur les formes hépatiques.
++ Son administration est possible chez la femme enceinte | Vrai : précision du cours.
+- Il est poursuivi 4 semaines après le retour | Faux : c'est le schéma de la doxycycline.
+! Atovaquone-proguanil : veille du départ → 7 jours après le retour (action hépatique) ; possible pendant la grossesse.
+Q Concernant le mode d'action des antipaludiques, quelles propositions sont exactes ?
++ Le fer de l'hème catalyse la scission du pont endoperoxyde des dérivés de l'artémisinine | Vrai : production de radicaux libres dans la vacuole digestive.
++ La chloroquine et la méfloquine sont des bases faibles qui s'accumulent dans la vacuole digestive | Vrai : elles empêchent la détoxification des produits de dégradation de l'hème.
++ La doxycycline inhibe la synthèse des protéines | Vrai : c'est une tétracycline.
+- L'artésunate agit en inhibant la dihydrofolate réductase | Faux : c'est le proguanil (antifolinique) qui agit sur les folates.
+- La primaquine est schizonticide érythrocytaire stricte | Faux : elle est schizonticide hépatique et gamétocide.
+! Artémisinine : endoperoxyde + fer → RLO ; quinoléines : bloquent la détoxification de l'hème ; doxycycline : protéines.
+% Difficile
+Q Concernant les effets indésirables des antipaludiques, quelles propositions sont exactes ?
++ L'artésunate peut provoquer une anémie hémolytique tardive | Vrai : surveillance biologique nécessaire.
++ La méfloquine peut provoquer des troubles neuropsychiatriques, dont des idées suicidaires | Vrai : effet indésirable majeur.
++ La quinine expose au cinchonisme, à l'hypoglycémie et à l'allongement du QT | Vrai : nombreux effets indésirables.
++ Les dérivés de l'artémisinine per os peuvent entraîner une hypokaliémie en cas de vomissements | Vrai : précision du cours.
+- La doxycycline est autorisée chez l'enfant de 5 ans | Faux : contre-indiquée chez la femme enceinte et l'enfant de moins de 8 ans.
+! Artésunate : hémolyse tardive ; méfloquine : neuropsychiatrique ; quinine : cinchonisme, hypoglycémie, QT ; doxycycline : CI < 8 ans.
+Q* Une femme enceinte doit partir en zone d'endémie palustre. Quel antipaludique de chimioprophylaxie le cours autorise-t-il chez elle ?
+- La doxycycline | Faux : contre-indiquée chez la femme enceinte (toxicité dentaire et osseuse).
+- La chloroquine | Faux : contre-indiquée chez la femme enceinte selon le cours.
++ L'atovaquone-proguanil | Vrai : administration possible chez la femme enceinte.
+- L'artéméther | Faux : jamais en chimioprophylaxie.
+- La primaquine | Faux : elle n'est pas un médicament de chimioprophylaxie dans le cours.
+! Femme enceinte : atovaquone-proguanil possible ; doxycycline et chloroquine contre-indiquées.
+Q Concernant la quinine et la chloroquine, quelles propositions sont exactes ?
++ La quinine est le traitement historique du paludisme | Vrai : précision du cours.
++ La quinine IV est aujourd'hui un traitement de 2e intention des formes graves | Vrai : derrière l'artésunate.
++ La chloroquine n'est plus utilisée que pour des formes simples dues à d'autres plasmodiums que P. falciparum | Vrai : chimiorésistance de P. falciparum.
++ L'association chloroquine-proguanil n'est plus recommandée | Vrai : efficacité limitée.
+- La chloroquine reste le traitement de référence de P. falciparum | Faux : P. falciparum y est chimiorésistant.
+! Chimiorésistance (dérivés de la quinine ++) : chloroquine réservée aux autres plasmodiums ; quinine en 2e intention des formes graves.
+Q Concernant le cycle du paludisme et ses implications thérapeutiques, quelles propositions sont exactes ?
++ L'hème non digéré, toxique, est stocké sous forme d'hémozoïne | Vrai : cible des quinoléines qui bloquent cette détoxification.
++ P. falciparum et P. malariae libèrent les mérozoïtes hépatiques en une seule fois | Vrai : pas de forme quiescente.
++ P. vivax et P. ovale persistent dans le foie sous forme d'hypnozoïtes | Vrai : à l'origine des récidives.
++ Le principal problème thérapeutique est la chimiorésistance généralisée | Vrai : surtout aux dérivés de la quinine.
+- La primaquine s'utilise sans précaution particulière | Faux : elle est à utiliser avec précaution.
+! Hypnozoïtes (vivax, ovale) → primaquine avec précaution ; chimiorésistance surtout aux dérivés de la quinine.

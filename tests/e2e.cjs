@@ -183,8 +183,22 @@ function check(cond, msg) {
     await page.waitForSelector("h2:has-text('Matière')");
     await shot("06-admin-tags");
 
-    // Mode libre filtré sur le tag ECG
+    // Difficulté : tags de la catégorie « Difficulté », choisis à part (pas dans les dossiers de tags)
+    {
+      const facile = { id: "tag-facile", name: "Facile", category: "Difficulté", color: null, level: null };
+      backend.db.tags.push(facile, { id: "tag-difficile", name: "Difficile", category: "Difficulté", color: null, level: null });
+      backend.db.questions.filter((q) => !q.case_id).slice(0, 2).forEach((q) => backend.db.question_tags.push({ question_id: q.id, tag_id: facile.id }));
+    }
     await page.click(".nav >> text=S'entraîner");
+    await page.waitForSelector(".level-chips");
+    check(!(await page.isVisible(".level-chips button:has-text('Difficile')")), "difficulté : un niveau sans QCM n'est pas proposé");
+    await page.click(".level-chips button:has-text('Facile')");
+    await page.waitForSelector("text=Commencer (2 QCM)");
+    check(!(await page.isVisible(".folder:has-text('Difficulté')")), "difficulté : choisie à part, pas dans les tags");
+    await shot("06a-libre-difficulte");
+    await page.click(".level-chips button:has-text('Toutes')");
+
+    // Mode libre filtré sur le tag ECG
     await page.click(".folder:has-text('Matière')");
     await page.click(".tag-tile:has-text('ECG')");
     await page.waitForSelector("text=Commencer (3 QCM)");

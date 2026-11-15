@@ -1,0 +1,175 @@
+# SQI
+% Facile
+Q Associez chaque éruption de l'enfant à son virus. Quelles associations sont exactes ?
++ Rougeole : éruption morbilliforme | Vrai : éruption maculo-papuleuse de la rougeole.
++ Mégalérythème épidémique : parvovirus B19 | Vrai : 5e maladie.
++ Exanthème subit (roséole) : HHV-6 | Vrai : 6e maladie (HHV-7 lui serait aussi associé).
++ Syndrome pied-main-bouche : Coxsackie A16 | Vrai : entérovirus particulier.
+- Scarlatine : virus de la rubéole | Faux : la scarlatine est d'origine bactérienne (Streptococcus pyogenes).
+! Rougeole, rubéole, parvovirus B19 (5e maladie), HHV-6 (6e maladie), Coxsackie A16 ; scarlatine = streptocoque A.
+Q* Quel signe est pathognomonique de la rougeole ?
++ Le signe de Koplik | Vrai : énanthème de la face interne des joues, pathognomonique mais peu sensible.
+- L'aspect en paire de claques | Faux : il évoque le mégalérythème épidémique (parvovirus B19).
+- Les adénopathies occipitales | Faux : elles évoquent la rubéole.
+- L'éruption après la chute de la fièvre | Faux : elle évoque l'exanthème subit (HHV-6).
+- Les vésicules | Faux : elles évoquent la varicelle ou les entérovirus.
+! Koplik = pathognomonique de la rougeole (peu sensible).
+Q Concernant la rougeole, quelles propositions sont exactes ?
++ C'est une des maladies infectieuses les plus contagieuses | Vrai : transmission respiratoire.
++ L'incubation est de 10 à 14 jours | Vrai : précision du cours.
++ La phase d'invasion associe conjonctivite, fièvre à 40 °C, toux et rhume | Vrai : prodromes.
++ L'éruption s'étend de la tête vers le corps | Vrai : en 4 à 5 jours.
+- Le malade n'est contagieux qu'après l'apparition de l'éruption | Faux : contagieux de 5 jours avant à 5 jours après le rash.
+! Rougeole : très contagieuse (J−5 à J+5 du rash), incubation 10-14 j, catarrhe + Koplik, rash descendant.
+Q Concernant le vaccin rougeole-oreillons-rubéole (ROR), quelles propositions sont exactes ?
++ C'est un vaccin vivant atténué | Vrai : vaccin trivalent.
++ Il est contre-indiqué chez la femme enceinte | Vrai : vaccin vivant.
++ Il est contre-indiqué chez l'immunodéprimé | Vrai : vaccin vivant.
++ Il est recommandé chez tous les enfants sains à partir de 1 an | Vrai : ou 9 mois en crèche.
+- Une seule dose suffit | Faux : 2 doses ; après une seule dose, le taux d'échec est de 5 %.
+! ROR : vivant atténué, CI grossesse et immunodépression, 2 doses dès 1 an (9 mois en crèche).
+Q Concernant la rubéole, quelles propositions sont exactes ?
++ Elle donne un exanthème maculo-papuleux à petites plaques | Vrai : rash discret de 3 jours.
++ Elle s'accompagne d'adénopathies occipitales et rétro-auriculaires | Vrai : adénopathies symétriques.
++ Elle est asymptomatique dans environ 50 % des cas | Vrai : précision du cours.
++ Elle est tératogène | Vrai : contrairement à la rougeole.
+- La rougeole est tératogène comme la rubéole | Faux : seule la rubéole est tératogène.
+! Rubéole : rash discret, adénopathies occipitales, 50 % asymptomatique, TÉRATOGÈNE.
+Q Concernant le parvovirus B19, quelles propositions sont exactes ?
++ Il a un tropisme pour les érythroblastes | Vrai : d'où un risque d'anémie.
++ Sa primo-infection est associée au mégalérythème épidémique | Vrai : 5e maladie.
++ L'éruption débute aux joues, en « paire de claques » | Vrai : puis tronc et extrémités en dentelle.
+- Il est tératogène comme la rubéole | Faux : il expose à une anasarque fœto-placentaire et à une mort in utero, pas à des malformations.
+- Il est traité par aciclovir | Faux : aucun traitement antiviral n'est cité ; l'anasarque se traite par transfusion in utero.
+! Parvovirus B19 : érythroblastes → anémie ; 5e maladie (paire de claques) ; grossesse → anasarque.
+Q* Une enfant de 10 mois a 3 jours de fièvre élevée ; quand la fièvre tombe, apparaît une éruption discrète du cou et du tronc qui disparaît vite. Quel virus évoquer en premier ?
+- Le virus de la rougeole | Faux : la rougeole donne un rash pendant la fièvre, avec catarrhe et Koplik.
+- Le parvovirus B19 | Faux : il donne une éruption en paire de claques.
++ L'herpèsvirus humain de type 6 (HHV-6) | Vrai : exanthème subit, l'éruption apparaît quand la fièvre décline.
+- Le virus de la rubéole | Faux : rash discret avec adénopathies occipitales, sans chute de fièvre caractéristique.
+- Le virus Coxsackie A16 | Faux : il donne des vésicules pied-main-bouche.
+! Exanthème subit (roséole, HHV-6) : l'éruption apparaît quand la fièvre tombe.
+% Moyen
+Q Concernant les complications de la rougeole, quelles propositions sont exactes ?
++ L'immunosuppression transitoire expose aux surinfections bactériennes | Vrai : otite, pneumonie, diarrhées.
++ Le tropisme du virus pour les lymphocytes explique une leucopénie transitoire | Vrai : à l'origine de l'immunosuppression.
++ L'encéphalite post-infectieuse survient environ 2 semaines après le rash | Vrai : mécanisme auto-immun.
++ La panencéphalite subaiguë sclérosante survient 5 à 15 ans après l'infection | Vrai : complication retardée, très rare, fatale.
+- L'encéphalite à inclusions touche surtout l'enfant immunocompétent | Faux : elle touche l'enfant immunodéprimé, de très mauvais pronostic.
+! Rougeole : surinfections (immunosuppression), encéphalite post-infectieuse (J14), à inclusions (immunodéprimé), PESS (5-15 ans).
+Q Concernant le diagnostic de la rougeole, quelles propositions sont exactes ?
++ La sérologie (IgM et IgG dans le sérum ou la salive) est la méthode la plus courante | Vrai : pour confirmer un cas.
++ Les IgM apparaissent 2 à 3 jours après le rash | Vrai : et persistent environ 2 mois.
++ La RT-PCR est indiquée quand la sérologie fait défaut (prodromes, tout début du rash) | Vrai : virus à ARN.
+- Des IgG isolées signent une infection récente | Faux : elles signent une infection passée ou une vaccination.
+- Un antiviral spécifique est disponible | Faux : pas d'antiviral spécifique (ribavirine parfois utilisée).
+! Rougeole : IgM (J2-3 du rash → 2 mois) ; RT-PCR au tout début ; IgG isolées = immunité.
+Q Un enfant de 8 mois, non vacciné, a été en contact il y a 2 jours avec un cas de rougeole. Quelles mesures sont possibles selon le cours ?
++ Une vaccination dans les 72 heures suivant l'exposition | Vrai : prophylaxie post-exposition.
++ Des immunoglobulines dans les 6 jours | Vrai : surtout chez les sujets potentiellement non vaccinés à risque (enfant < 1 an, femme enceinte, immunodéprimé).
+- Un traitement par aciclovir | Faux : il n'est pas actif sur la rougeole.
+- Aucune mesure avant 1 an | Faux : une prophylaxie post-exposition est prévue.
+- Un antibiotique préventif systématique | Faux : les antibiotiques ne sont donnés qu'en cas de fièvre persistante avec risque de surinfection.
+! Post-exposition rougeole : vaccin dans les 72 h, immunoglobulines dans les 6 jours.
+Q Concernant la rubéole congénitale, quelles propositions sont exactes ?
++ Une primo-infection maternelle avant 12 SA entraîne une atteinte fœtale dans 80 à 100 % des cas | Vrai : transmission transplacentaire pendant la virémie.
++ Le risque persiste entre 12 et 18 SA | Vrai : précision du cours.
++ Après 18 SA, le risque de malformation est nul | Vrai : précision du cours.
++ La réinfection maternelle n'entraîne en général pas de malformation | Vrai : réplication localisée sans virémie.
+- Les anomalies sont toujours visibles à l'échographie | Faux : elles peuvent passer inaperçues.
+! Rubéole : < 12 SA → 80-100 % d'atteinte ; 12-18 SA → risque ; > 18 SA → nul ; réinfection sans risque en général.
+Q Quelles malformations caractérisent la rubéole congénitale au stade embryonnaire ?
++ Une persistance du canal artériel | Vrai : atteinte cardiaque, avec hypoplasie de l'artère pulmonaire.
++ Une surdité, pouvant se révéler après la naissance | Vrai : atteinte de l'oreille interne.
++ Une cataracte ou une microphtalmie | Vrai : atteinte oculaire.
++ Un retard psychomoteur | Vrai : atteinte du SNC.
+- Une anasarque fœto-placentaire | Faux : c'est la complication fœtale du parvovirus B19.
+! Rubéole congénitale : cœur (canal artériel), oreille (surdité), œil (cataracte), SNC.
+Q Concernant le parvovirus B19 selon le terrain, quelles propositions sont exactes ?
++ Chez un patient ayant une anomalie de l'hémoglobine ou des globules rouges, il peut provoquer une érythroblastopénie transitoire sévère | Vrai : graves crises d'érythroblastopénie.
++ Chez l'immunodéprimé, il peut aboutir à une infection chronique avec anémie profonde | Vrai : érythroblastopénie persistante.
++ Chez l'adulte, il est plus souvent asymptomatique que chez l'enfant | Vrai : 50 % contre 30 %.
++ Des arthropathies sont possibles, plus fréquentes chez l'adulte | Vrai : précision du cours.
+- Il ne se transmet que par voie respiratoire | Faux : aussi de la mère au fœtus et, rarement, par des produits sanguins.
+! Parvovirus B19 : drépanocytaire → érythroblastopénie aiguë ; immunodéprimé → anémie chronique ; adulte → arthropathies.
+Q Concernant l'HHV-6, quelles propositions sont exactes ?
++ Sa séroprévalence atteint 90 % après 6 ans | Vrai : étiologie virale la plus fréquente des éruptions de l'enfant.
++ Il se transmet par la salive ou par un greffon infecté | Vrai : mode de contamination du cours.
++ Chez l'immunodéprimé, il peut donner encéphalite, hépatite, pneumonie ou aplasie médullaire | Vrai : réactivations ou réinfections.
++ Le diagnostic chez l'immunodéprimé repose sur la PCR quantitative | Vrai : dans le sang ou les organes infectés.
+- L'aciclovir est le traitement de référence | Faux : l'aciclovir n'est pas actif ; on utilise ganciclovir, foscarnet, cidofovir.
+! HHV-6 : roséole ; graves chez l'immunodéprimé (qPCR) ; traitement comme le CMV (ganciclovir, foscarnet, cidofovir), pas l'aciclovir.
+% Difficile
+Q Une femme enceinte exposée à la rubéole depuis plus de 15 jours a une sérologie. Quelles interprétations sont exactes ?
++ IgG négatives et IgM négatives : pas de contamination, patiente non immunisée à vacciner en post-partum | Vrai : interprétation du cours.
++ IgG négatives et IgM positives : probable primo-infection, à contrôler dans quelques jours pour voir apparaître les IgG | Vrai : interprétation du cours.
++ IgG positives et IgM positives : primo-infection ou réinfection, à départager par le test d'avidité | Vrai : interprétation du cours.
++ IgG positives et IgM négatives : infection ancienne (naturelle ou vaccinale) ou récente avec IgM déjà disparues | Vrai : interprétation du cours.
+- Des IgM positives signent toujours une primo-infection | Faux : elles peuvent persister après vaccination, apparaître lors d'une réinfection ou être de faux positifs.
+! Rubéole et grossesse : IgM ≠ toujours primo-infection ; l'avidité des IgG tranche (faible = primo-infection, forte = réinfection).
+Q Concernant le test d'avidité des IgG anti-rubéole, quelles propositions sont exactes ?
++ Il permet de dater l'infection | Vrai : les IgG maturent vite après une infection naturelle.
++ Une avidité inférieure à 50 % évoque une primo-infection de moins d'1 mois | Vrai : seuil du cours.
++ Une avidité supérieure à 70 % évoque une infection ancienne ou datant de plus de 2 mois | Vrai : seuil du cours.
++ L'avidité augmente lentement après la vaccination | Vrai : et rapidement après une infection naturelle.
+- Une avidité forte chez une femme enceinte IgG+ IgM+ évoque une primo-infection | Faux : une avidité forte évoque une réinfection.
+! Avidité : < 50 % = primo-infection < 1 mois ; 50-70 % = douteux ; > 70 % = ancienne (> 2 mois).
+Q Concernant le dépistage et la prévention de la rubéole en France, quelles propositions sont exactes ?
++ Une sérologie anti-rubéole est réalisée au premier examen prénatal | Vrai : dépistage systématique.
++ Si la femme n'est pas immunisée, la sérologie est refaite vers 20 semaines | Vrai : pour vérifier l'absence d'infection entre les deux examens.
++ Une femme non immunisée doit être vaccinée immédiatement après l'accouchement | Vrai : vaccin vivant contre-indiqué pendant la grossesse.
++ Une femme ayant reçu 2 doses de vaccin est considérée comme immunisée quel que soit le résultat sérologique | Vrai : règle du cours.
+- Une vaccination faite par erreur pendant la grossesse impose une IMG | Faux : pas d'indication d'IMG dans ce cas.
+! Rubéole : sérologie au 1er examen prénatal, contrôle à 20 SA si non immune, vaccin en post-partum ; 2 doses = immunisée.
+Q Concernant le diagnostic prénatal de la rubéole congénitale, quelles propositions sont exactes ?
++ Il est réalisé si l'infection maternelle est prouvée avant la 20e SA | Vrai : indication du cours.
++ L'amniocentèse recherche le génome viral par RT-PCR | Vrai : après 22 SA et 6 semaines après la séroconversion.
++ La recherche d'IgM spécifiques dans le sang fœtal est possible | Vrai : après 22 SA et 6 semaines après la séroconversion.
++ Un résultat positif conduit à proposer une IMG | Vrai : en cas d'infection fœtale prouvée.
+- Il se fait dès la 10e semaine de grossesse | Faux : après 22 SA et 6 semaines après la séroconversion.
+! Diagnostic prénatal : si infection < 20 SA ; prélèvements après 22 SA et ≥ 6 semaines après la séroconversion ; positif → IMG proposée.
+Q Concernant le diagnostic post-natal de la rubéole congénitale, quelles propositions sont exactes ?
++ Il repose sur la détection d'IgM spécifiques chez le nouveau-né | Vrai : sensibilité 95 %, spécificité 100 %.
++ Le génome viral peut être recherché dans l'urine ou la salive | Vrai : précision du cours.
++ Le nouveau-né infecté excrète le virus pendant environ 1 an | Vrai : urines, pharynx, larmes.
+- Les IgG chez le nouveau-né suffisent à affirmer l'infection congénitale | Faux : on recherche les IgM, les IgG peuvent venir de la mère.
+- Des IgM négatives chez le nouveau-né n'excluent pas l'infection congénitale | Faux : selon le cours, IgM négatives = pas d'infection congénitale.
+! Post-natal : IgM du nouveau-né (Se 95 %, Sp 100 %), génome dans urine ou salive ; excrétion prolongée 1 an.
+# DP Parvovirus B19 et grossesse
+@ Mme L., 29 ans, institutrice en maternelle, est enceinte de 16 SA. Plusieurs enfants de sa classe ont présenté une éruption débutant aux joues, en « paire de claques ». Elle n'a aucun symptôme.
+% Difficile
+Q Concernant le risque lié au parvovirus B19 pendant la grossesse, quelles propositions sont exactes ?
++ Environ 50 % des femmes en âge de procréer sont séronégatives | Vrai : elles peuvent donc s'infecter.
++ La transmission transplacentaire survient dans environ 30 % des cas | Vrai : pendant la virémie maternelle.
++ Une infection maternelle avant 20 SA expose à une mort in utero | Vrai : environ 11 %.
++ Une anasarque fœto-placentaire peut se développer | Vrai : environ 4 %.
+- Le parvovirus B19 provoque des malformations cardiaques | Faux : il provoque une anémie fœtale, pas de malformation.
+! Parvovirus et grossesse : transmission 30 %, mort in utero 11 % (< 20 SA), anasarque 4 %.
+Q Sa sérologie montre des IgG positives isolées, sans IgM. Quelles propositions sont exactes ?
++ Elle évoque une infection ancienne | Vrai : plutôt rassurant.
++ Ce résultat est rassurant à ce terme | Vrai : la réserve concerne une sérologie faite en fin de grossesse.
++ En fin de grossesse, des IgG isolées n'excluraient pas une infection en début de grossesse | Vrai : les IgM disparaissent en 2 à 3 mois.
+- Elle impose une cordocentèse | Faux : une infection ancienne ne justifie pas de geste invasif.
+- Elle signe une primo-infection récente | Faux : la primo-infection récente se traduit par des IgM.
+! IgG isolées = infection ancienne (prudence si la sérologie est tardive dans la grossesse).
+Q Une autre patiente dans la même situation a des IgM positives et des IgG négatives. Quelle est la conduite à tenir ?
++ Refaire une sérologie 15 jours plus tard pour vérifier l'apparition des IgG | Vrai : infection récente possible.
++ Mettre en place une surveillance échographique hebdomadaire | Vrai : à la recherche d'œdèmes.
++ Rechercher une anémie fœtale par écho-Doppler | Vrai : vitesse du pic systolique de l'artère cérébrale moyenne augmentée.
+- Proposer une IMG immédiate | Faux : la prise en charge repose sur la surveillance puis la transfusion in utero si besoin.
+- Considérer qu'elle est immunisée | Faux : des IgM sans IgG évoquent une infection récente.
+! IgM+ : contrôle sérologique à 15 j, échographie hebdomadaire et Doppler (anémie fœtale).
+Q* L'échographie de cette patiente montre une ascite et des œdèmes fœtaux. Quel geste permet de confirmer l'anémie et de la traiter ?
+- L'amniocentèse seule | Faux : elle permet une PCR mais ne traite pas l'anémie.
++ La cordocentèse | Vrai : dosage de l'hémoglobine et PCR dans le sang fœtal, et transfusion intra-utérine.
+- L'administration d'aciclovir à la mère | Faux : pas d'antiviral ; on corrige l'anémie fœtale.
+- Un accouchement immédiat quel que soit le terme | Faux : l'accouchement n'est conseillé que si l'on est proche du terme.
+- Une simple surveillance échographique mensuelle | Faux : une anasarque doit être traitée en urgence.
+! Anasarque à parvovirus : cordocentèse (diagnostic + transfusion intra-utérine) ; risque de mortalité du geste ≈ 10 %.
+Q Concernant la cordocentèse dans ce contexte, quelles propositions sont exactes ?
++ Elle comporte un risque d'infection et de thrombose | Vrai : geste à risque.
++ Sa mortalité est d'environ 10 % | Vrai : précision du cours.
++ Les IgM fœtales sont peu recherchées car leur présence est inconstante | Vrai : on préfère l'hémoglobine et la PCR.
++ Le suivi échographique permet ensuite de suivre la régression des œdèmes | Vrai : et l'amélioration de la fonction myocardique.
+- Elle n'est réalisée qu'après la naissance | Faux : c'est un geste in utero.
+! Cordocentèse : diagnostic et transfusion in utero, risques (infection, thrombose, mortalité ≈ 10 %).
