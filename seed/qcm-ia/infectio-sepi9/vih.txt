@@ -1,0 +1,136 @@
+# SQI
+% Facile
+Q Concernant le VIH, quelles propositions sont exactes ?
++ C'est un rétrovirus | Vrai : rétrovirus exogène, transmissible, se répliquant dans nos cellules.
++ C'est un virus enveloppé à ARN | Vrai : il contient 2 molécules d'ARN.
++ Sa capside est formée de la protéine p24 | Vrai : elle protège le génome viral.
+- Le VIH-2 représente la majorité des infections dans le monde | Faux : le VIH-1 représente 98 % des infections.
+- C'est un virus à ADN | Faux : son génome est un ARN, rétrotranscrit en ADN dans la cellule.
+! VIH : rétrovirus enveloppé, 2 ARN, capside p24 ; VIH-1 = 98 % des infections.
+Q* Quel est le récepteur principal du VIH à la surface des cellules cibles ?
++ CD4 | Vrai : le VIH infecte les cellules porteuses du récepteur CD4.
+- CD8 | Faux : ce n'est pas le récepteur du VIH.
+- CCR5 | Faux : c'est un corécepteur, pas le récepteur principal.
+- L'acide sialique | Faux : c'est le récepteur du virus grippal.
+- CD20 | Faux : ce n'est pas le récepteur du VIH.
+! VIH : récepteur CD4, corécepteurs CCR5 ou CXCR4.
+Q Quelles enzymes virales sont indispensables à la réplication du VIH ?
++ La reverse transcriptase | Vrai : elle transforme l'ARN viral en ADN double brin.
++ L'intégrase | Vrai : elle intègre l'ADN viral dans le génome cellulaire (provirus).
++ La protéase | Vrai : elle permet la maturation des protéines virales.
+- L'ADN polymérase ADN-dépendante cellulaire seule | Faux : le VIH a besoin de ses propres enzymes (RT, intégrase, protéase).
+- La neuraminidase | Faux : c'est une glycoprotéine du virus grippal.
+! VIH : reverse transcriptase, intégrase, protéase (codées par le gène pol) = cibles des antirétroviraux.
+Q Quels sont les modes de transmission du VIH ?
++ Sexuelle | Vrai : plus de 90 % des contaminations dans le monde.
++ Sanguine | Vrai : usagers de drogues, accident d'exposition au sang, transfusion (risque résiduel très faible).
++ Materno-fœtale | Vrai : surtout en fin de grossesse, à l'accouchement ou par l'allaitement.
+- Par voie aérienne | Faux : le VIH ne se transmet pas par voie respiratoire.
+- Par voie oro-fécale | Faux : mode de transmission des hépatites A et E.
+! VIH : sexuel (> 90 %), sanguin, materno-fœtal.
+Q* Selon le cours, qui doit recevoir un traitement antirétroviral ?
+- Uniquement les patients au stade SIDA | Faux : on traite tous les séropositifs.
+- Uniquement les patients ayant moins de 200 LT CD4 | Faux : le traitement ne dépend pas du taux de CD4.
++ Tous les séropositifs, quel que soit leur taux de LT CD4 | Vrai : recommandation du cours.
+- Uniquement les patients symptomatiques | Faux : on traite tous les séropositifs.
+- Uniquement les femmes enceintes | Faux : on traite tous les séropositifs.
+! On traite TOUS les séropositifs, quel que soit le taux de LT CD4.
+Q Concernant le TROD VIH, quelles propositions sont exactes ?
++ Il est réalisé à partir d'une goutte de sang du doigt | Vrai : test manuel et rapide.
++ Il peut être réalisé sans laboratoire | Vrai : test délocalisable.
++ Il recherche des anticorps anti-VIH | Vrai : il repose sur la mise en évidence d'anticorps.
++ Il peut être réalisé par des non-professionnels de santé formés | Vrai : salariés et bénévoles depuis 2010.
+- Il recherche l'ARN viral | Faux : il recherche des anticorps.
+! TROD : goutte de sang, sans labo, anticorps anti-VIH, réalisable par des non-soignants formés.
+% Moyen
+Q Concernant le cycle du VIH, quelles propositions sont exactes ?
++ La gp120 se fixe d'abord sur le CD4 | Vrai : étape 1 de l'entrée.
++ Un changement de conformation permet ensuite la liaison à un corécepteur CCR5 ou CXCR4 | Vrai : récepteurs de chimiokines.
++ La gp41 permet la fusion des membranes virale et cellulaire | Vrai : après son changement de conformation.
++ L'ADN viral intégré constitue le provirus | Vrai : grâce à l'intégrase.
+- La protéase agit avant l'entrée dans la cellule | Faux : elle permet la maturation des protéines virales après la sortie du virus.
+! Entrée : gp120-CD4 → corécepteur (CCR5/CXCR4) → gp41 → fusion ; RT → intégrase (provirus) → protéase (maturation).
+Q Pourquoi la grande variabilité du VIH pose-t-elle des problèmes médicaux ?
++ Elle peut donner des faux négatifs en sérologie ou en biologie moléculaire | Vrai : problème diagnostique.
++ Elle favorise la sélection de virus résistants aux antirétroviraux | Vrai : problème thérapeutique.
++ Elle rend très difficile la mise au point d'un vaccin | Vrai : problème vaccinal.
+- Elle est due à l'intégrase | Faux : elle est due aux nombreuses erreurs de la reverse transcriptase (quasi-espèces).
+- Elle rend le génotypage inutile | Faux : chaque patient dépisté est génotypé.
+! Variabilité (erreurs de la RT, quasi-espèces) : problèmes diagnostiques, thérapeutiques et vaccinaux.
+Q Concernant la primo-infection par le VIH, quelles propositions sont exactes ?
++ Elle est le plus souvent symptomatique | Vrai : signes vers le 15e jour, régressant en 2 semaines.
++ Elle peut se manifester par un syndrome pseudo-grippal avec pharyngite, fièvre et myalgies | Vrai : signes évocateurs.
++ Des ulcérations orales ou génitales et une méningite virale sont évocatrices | Vrai : signes cliniques du cours.
++ Le patient est alors extrêmement contagieux | Vrai : production virale très intense.
+- La séroconversion est immédiate | Faux : elle est détectable entre 3 et 6 semaines après la contamination.
+! Primo-infection VIH : syndrome pseudo-grippal, ulcérations, méningite ; très contagieuse ; séroconversion à 3-6 semaines.
+Q Pourquoi le diagnostic de primo-infection par le VIH est-il très important ?
++ Pour traiter très tôt et limiter la destruction du GALT | Vrai : tissu lymphoïde associé au tube digestif.
++ Pour ralentir l'histoire naturelle de l'infection | Vrai : bénéfice pour le patient.
++ Pour éviter la transmission au partenaire | Vrai : la transmission est très facilitée pendant cette phase.
+- Parce que le traitement précoce permet toujours d'éradiquer le virus | Faux : le virus reste intégré ; seuls de rares patients contrôlent ensuite sans traitement.
+- Parce que la sérologie est toujours positive à ce stade | Faux : elle peut encore être négative ; on y associe la recherche d'ARN viral.
+! Primo-infection : traiter tôt (GALT, évolution) et protéger les partenaires.
+Q Dans quelles situations associe-t-on à la sérologie une recherche d'ARN viral par PCR pour le diagnostic du VIH ?
++ Chez le nouveau-né | Vrai : exception du cours.
++ Au stade de primo-infection | Vrai : la sérologie peut être encore négative.
++ Chez les donneurs de sang et d'organes | Vrai : exception du cours.
+- Chez tout adulte dépisté en ville | Faux : le dépistage repose sur la sérologie (ELISA de 4e génération).
+- Lors d'un TROD positif | Faux : le cours ne cite que 3 exceptions : nouveau-né, primo-infection, don de sang et d'organe.
+! Diagnostic VIH = sérologie, sauf nouveau-né, primo-infection, don de sang/organe : + ARN viral.
+Q Concernant la phase chronique de l'infection par le VIH, quelles propositions sont exactes ?
++ Elle débute par une latence clinique asymptomatique | Vrai : pendant des années.
++ La production virale est très intense pendant cette phase | Vrai : plusieurs milliards de virions par jour.
++ Les LT CD4 diminuent progressivement | Vrai : beaucoup de lymphocytes T ne survivent pas.
++ Peuvent apparaître candidoses oropharyngées récidivantes et zona | Vrai : manifestations cliniques après quelques années.
+- Le virus cesse de se répliquer pendant la latence clinique | Faux : la latence est clinique, pas virologique.
+! Phase chronique : latence clinique mais réplication intense, ↓ CD4, puis candidoses, zona, HPV, fièvre, diarrhée.
+% Difficile
+Q Concernant les cellules cibles du VIH, quelles propositions sont exactes ?
++ Les LT CD4 activés permettent une réplication virale abondante | Vrai : ils servent aussi de réservoir.
++ Les macrophages et les cellules de Langerhans sont des cibles | Vrai : moins de réplication, rôle de transport et de réservoir.
++ Certaines cellules microgliales du SNC sont infectées | Vrai : infection chronique du système immunitaire et du SNC.
+- Les cellules réservoirs produisent toutes activement du virus | Faux : certaines contiennent le provirus intégré sans produire de virus.
+! Cibles : LT CD4 (réplication + réservoir), macrophages, Langerhans, dendritiques, microglie.
+Q Un patient vient d'être dépisté séropositif pour le VIH. Concernant le génotypage de sa souche, quelles propositions sont exactes ?
++ Il est réalisé chez chaque patient dépisté | Vrai : recommandation du cours.
++ Il recherche les résistances aux antirétroviraux avant le début du traitement | Vrai : c'est le point le plus important selon le prof.
++ Il est aussi réalisé en cas d'échec virologique | Vrai : recherche de résistance.
++ Il précise le tropisme du virus (CCR5 ou CXCR4) | Vrai : pour un éventuel traitement anti-CCR5.
+- Il remplace la mesure de la charge virale | Faux : la charge virale (PCR quantitative) est indispensable pour évaluer le traitement.
+! Génotypage de chaque souche : sous-type, résistances (avant traitement et en cas d'échec), tropisme.
+Q Concernant la charge virale VIH, quelles propositions sont exactes ?
++ Elle est mesurée par PCR quantitative | Vrai : ARN viral plasmatique.
++ Sous traitement efficace, elle devient indétectable en quelques mois | Vrai : indispensable pour évaluer le traitement.
++ Elle peut être sous-estimée à cause de la variabilité du virus | Vrai : les variants accrochent mal les amorces et sondes.
++ Plus elle est élevée, plus le patient est contaminant par voie sexuelle | Vrai : facteur de risque de transmission.
+- Une charge virale indétectable signifie que le virus est éliminé de l'organisme | Faux : le provirus persiste dans les cellules réservoirs.
+! Charge virale : PCR quantitative, indétectable sous traitement, parfois sous-estimée (variants).
+Q Concernant les antirétroviraux, quelles propositions sont exactes ?
++ Les inhibiteurs d'entrée empêchent l'interaction gp120-CCR5 | Vrai : anti-CCR5, seulement si le virus utilise CCR5.
++ Les inhibiteurs de l'intégrase empêchent l'intégration de l'ADN proviral | Vrai : classe citée par le cours.
++ Les inhibiteurs de protéase empêchent la maturation des protéines virales | Vrai : le virus ne devient pas infectieux.
++ Un traitement insuffisamment puissant sélectionne des virus résistants | Vrai : mise en garde du cours.
+- Les anti-CCR5 sont actifs sur tous les virus | Faux : ils ne servent que si le virus entre par CCR5 (tropisme à déterminer).
+! ARV : anti-entrée (CCR5), anti-RT, anti-intégrase, anti-protéase ; traitement puissant pour éviter les résistances.
+Q Concernant le stade SIDA, quelles propositions sont exactes ?
++ Il se définit par l'apparition chez l'adulte d'une des 25 pathologies de la liste | Vrai : réparties en 4 catégories.
++ Les infections opportunistes en font partie | Vrai : avec certains cancers, l'encéphalopathie VIH et la cachexie VIH.
++ Il survient en moyenne 9 à 10 ans après la primo-infection | Vrai : avec une grande variabilité individuelle.
++ Non traité, il est mortel en 2 à 5 ans | Vrai : précision du cours.
+- Il touche tous les patients infectés, sans exception | Faux : moins de 1 % (elite controllers, long term non progressors) contrôlent spontanément le virus.
+! SIDA : 1 des 25 pathologies (IO, cancers, encéphalopathie, cachexie), ≈ 9-10 ans après la primo-infection.
+Q Concernant la transmission sexuelle du VIH, quelles propositions sont exactes ?
++ Le risque est gradué : anal > vaginal > oro-génital | Vrai : gradation du cours.
++ Une IST associée augmente le risque | Vrai : plus de contacts entre lymphocytes des deux partenaires.
++ Les règles et les rapports traumatiques augmentent le risque | Vrai : facteurs cités par le cours.
++ Le virus est présent dans les lymphocytes et macrophages du sperme et des sécrétions vaginales | Vrai : support de la transmission.
+- Le risque est indépendant de la charge virale du partenaire infecté | Faux : plus la charge virale est forte, plus il est contaminant.
+! Transmission sexuelle : anal > vaginal > oro-génital, majorée par IST, règles, traumatisme et charge virale élevée.
+Q Concernant la prévention de l'infection par le VIH, quelles propositions sont exactes ?
++ Le préservatif est le moyen de référence | Vrai : prévention comportementale.
++ La prévention combinée associe mesures comportementales et préventions médicales | Vrai : définition du cours.
++ La PrEP est un traitement pré-exposition | Vrai : prévention médicale.
++ Traiter tous les séropositifs diminue la transmission | Vrai : les patients traités infectent beaucoup moins leurs partenaires.
+- Un vaccin efficace est disponible | Faux : le virus est trop variable, il n'existe pas de vaccin.
+! Prévention combinée : préservatif, dépistage, traitement de tous les VIH+, TPE, PrEP ; pas de vaccin.

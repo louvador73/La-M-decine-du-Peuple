@@ -17,6 +17,7 @@ type Order = "source" | "random";
 interface Config {
   ueId: string;
   sourceId: string;
+  difficulty: string; // id du tag « Difficulté » choisi, ou "all"
   tagIds: string[];
   type: QuestionType | "all";
   seen: Seen;
@@ -26,12 +27,16 @@ interface Config {
   exam: boolean; // mode examen : correction à la fin (ex-« colle »)
 }
 
-const DEFAULTS: Config = { ueId: "all", sourceId: "all", tagIds: [], type: "all", seen: "all", order: "random", count: 20, timed: false, exam: false };
+const DEFAULTS: Config = { ueId: "all", sourceId: "all", difficulty: "all", tagIds: [], type: "all", seen: "all", order: "random", count: 20, timed: false, exam: false };
 
 // Rangement : d'abord l'UE, puis l'origine des QCM (IA ou annales), puis les autres tags.
 const SOURCE_LABEL: Record<string, string> = { Claude: "Générés par IA (Claude)", "Faculté": "Annales des profs" };
 const SOURCE_ORDER = ["Claude", "Faculté"];
 const rank = (name: string) => (SOURCE_ORDER.includes(name) ? SOURCE_ORDER.indexOf(name) : SOURCE_ORDER.length);
+// Difficulté : tags de la catégorie « Difficulté », du plus facile au plus difficile.
+const LEVELS = ["Facile", "Moyen", "Difficile"];
+const LEVEL_ICON: Record<string, string> = { Facile: "🟢", Moyen: "🟠", Difficile: "🔴" };
+const levelRank = (name: string) => (LEVELS.includes(name) ? LEVELS.indexOf(name) : LEVELS.length);
 
 // Une seule page pour les QCM isolés : avant chaque session, on choisit la correction (après chaque question
 // ou en mode examen, à la fin), le nombre de QCM et le chronomètre. /libre?examen=1 arrive en mode examen chronométré.
@@ -61,15 +66,19 @@ export function StudyPage() {
   const ues = useMemo(() => lib?.tags.filter((t) => t.category === "UE" && single.some((q) => q.tag_ids.includes(t.id))) ?? [], [lib, single]);
   const sources = useMemo(() => (lib?.tags.filter((t) => t.category === "Source") ?? [])
     .sort((a, b) => rank(a.name) - rank(b.name)), [lib]);
-  const otherTags = useMemo(() => lib?.tags.filter((t) => t.category !== "UE" && t.category !== "Source") ?? [], [lib]);
+  const levels = useMemo(() => (lib?.tags.filter((t) => t.category === "Difficulté") ?? [])
+    .sort((a, b) => levelRank(a.name) - levelRank(b.name)), [lib]);
+  const otherTags = useMemo(() => lib?.tags.filter((t) => !["UE", "Source", "Difficulté"].includes(t.category)) ?? [], [lib]);
 
   const inUe = useMemo(() => single.filter((q) => cfg.ueId === "all" || q.tag_ids.includes(cfg.ueId)), [single, cfg.ueId]);
   const inSource = useMemo(() => inUe.filter((q) => cfg.sourceId === "all" || q.tag_ids.includes(cfg.sourceId)),
     [inUe, cfg.sourceId]);
+  const inLevel = useMemo(() => inSource.filter((q) => cfg.difficulty === "all" || q.tag_ids.includes(cfg.difficulty)),
+    [inSource, cfg.difficulty]);
 
   const pool = useMemo(() => {
     if (!progress) return [];
-    return inSource.filter((q) => {
+    return inLevel.filter((q) => {
       if (cfg.tagIds.length && !q.tag_ids.some((t) => cfg.tagIds.includes(t))) return false;
       if (cfg.type !== "all" && q.type !== cfg.type) return false;
       const last = progress.lastByQuestion.get(q.id);
@@ -77,16 +86,16 @@ export function StudyPage() {
       if (cfg.seen === "failed" && (!last || last.score === 1)) return false;
       return true;
     });
-  }, [inSource, progress, cfg]);
+  }, [inLevel, progress, cfg]);
 
   const countWith = (qs: Question[], id: string) => qs.filter((q) => q.tag_ids.includes(id)).length;
 
-  // Nombre de QCM disponibles par tag dans l'UE et l'origine choisies.
+  // Nombre de QCM disponibles par tag dans l'UE, l'origine et la difficulté choisies.
   const tagCounts = useMemo(() => {
     const m = new Map<string, number>();
-    inSource.forEach((q) => q.tag_ids.forEach((t) => m.set(t, (m.get(t) ?? 0) + 1)));
+    inLevel.forEach((q) => q.tag_ids.forEach((t) => m.set(t, (m.get(t) ?? 0) + 1)));
     return m;
-  }, [inSource]);
+  }, [inLevel]);
 
   if (e1 || e2) return <ErrorBox message={(e1 || e2)!} />;
   if (!lib || !progress) return <Spinner />;
@@ -145,18 +154,33 @@ export function StudyPage() {
         <h3><span className="step">1</span> UE</h3>
         <FolderTiles
           items={[["all", "Toutes les UE", single.length], ...ues.map((t) => [t.id, t.name, countWith(single, t.id)] as const)]}
-          value={cfg.ueId} onChange={(ueId) => set({ ueId, sourceId: "all", tagIds: [] })} />
+          value={cfg.ueId} onChange={(ueId) => set({ ueId, sourceId: "all", difficulty: "all", tagIds: [] })} />
 
         <h3><span className="step">2</span> Origine des QCM</h3>
         <FolderTiles
           items={[["all", "Toutes", inUe.length],
             ...sources.map((t) => [t.id, SOURCE_LABEL[t.name] ?? t.name, countWith(inUe, t.id)] as const)]}
-          value={cfg.sourceId} onChange={(sourceId) => set({ sourceId, tagIds: [] })} />
+          value={cfg.sourceId} onChange={(sourceId) => set({ sourceId, difficulty: "all", tagIds: [] })} />
 
-        <h3><span className="step">3</span> Tags <span className="muted small">(facultatif)</span></h3>
+        {levels.length > 0 && <>
+          <h3><span className="step">3</span> Difficulté</h3>
+          <div className="chips level-chips">
+            {[["all", "Toutes", inSource.length] as const,
+              ...levels.map((t) => [t.id, `${LEVEL_ICON[t.name] ?? ""} ${t.name}`.trim(), countWith(inSource, t.id)] as const)]
+              .filter(([id, , n]) => n > 0 || id === cfg.difficulty || id === "all")
+              .map(([id, name, n]) => (
+                <button type="button" key={id} className={"chip" + (cfg.difficulty === id ? " on" : "")}
+                  aria-pressed={cfg.difficulty === id} onClick={() => set({ difficulty: id, tagIds: [] })}>
+                  {name} <span className="muted small">· {n}</span>
+                </button>
+              ))}
+          </div>
+        </>}
+
+        <h3><span className="step">{levels.length ? 4 : 3}</span> Tags <span className="muted small">(facultatif)</span></h3>
         <TagFolders tags={otherTags} selected={cfg.tagIds} onChange={(tagIds) => set({ tagIds })} counts={tagCounts} />
 
-        <h3><span className="step">4</span> Réglages</h3>
+        <h3><span className="step">{levels.length ? 5 : 4}</span> Réglages</h3>
         <div className="settings">
         <div className="setting-label">Type de question</div>
         <Chips value={cfg.type} onChange={(type) => set({ type })} options={[
@@ -172,7 +196,7 @@ export function StudyPage() {
 
         </div>
 
-        <h3><span className="step">5</span> Ta session</h3>
+        <h3><span className="step">{levels.length ? 6 : 5}</span> Ta session</h3>
         <div className="settings">
         <div className="setting-label">Correction</div>
         <Chips value={cfg.exam ? 1 : 0} onChange={(v) => set({ exam: v === 1 })} options={[

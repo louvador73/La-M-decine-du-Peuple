@@ -1,0 +1,137 @@
+# SQI
+% Facile
+Q* Quel est le type d'infection le plus fréquent chez l'Homme ?
++ Les infections respiratoires virales | Vrai : 3 à 6 par an chez l'enfant de moins de 5 ans, 2 par an chez l'adulte.
+- Les infections urinaires | Faux : les infections respiratoires virales sont les plus fréquentes.
+- Les infections cutanées | Faux : les infections respiratoires virales sont les plus fréquentes.
+- Les gastro-entérites bactériennes | Faux : les infections respiratoires virales sont les plus fréquentes.
+- Les méningites | Faux : elles sont bien plus rares.
+! Infections respiratoires virales = infections les plus fréquentes chez l'Homme.
+Q Parmi les infections suivantes, lesquelles sont des infections respiratoires hautes ?
++ Rhinite | Vrai : infection respiratoire haute.
++ Otite | Vrai : classée dans les infections respiratoires hautes par le cours.
++ Sinusite | Vrai : infection respiratoire haute.
+- Bronchiolite | Faux : infection respiratoire basse.
+- Pneumonie | Faux : infection respiratoire basse.
+! Hautes : rhinite, pharyngite, laryngite, otite, sinusite ; basses : trachéite, bronchite, bronchiolite, pneumonie.
+Q Concernant le virus de la grippe, quelles propositions sont exactes ?
++ Il appartient à la famille des Orthomyxoviridae | Vrai : Orthomyxovirus influenzae.
++ C'est un virus enveloppé à ARN segmenté en 8 gènes | Vrai : gènes totalement indépendants.
++ Il porte deux glycoprotéines de surface : l'hémagglutinine et la neuraminidase | Vrai : HA et NA.
+- Les types A, B et C donnent tous un tableau de grippe | Faux : le type C donne des infections de type rhinite.
+- C'est un virus à ADN | Faux : c'est un virus à ARN.
+! Grippe : Orthomyxovirus, enveloppé, ARN segmenté (8 gènes), HA et NA ; A et B = grippe, C = rhinite.
+Q Quels virus co-circulent chaque année lors des grippes saisonnières ?
++ Le virus A H1N1 | Vrai : un des 2 virus de type A.
++ Le virus A H3N2 | Vrai : un des 2 virus de type A.
++ Un virus de type B | Vrai : depuis 1977, 3 virus co-circulent.
+- Le virus aviaire H5N1 | Faux : il passe accidentellement chez l'homme sans transmission interhumaine.
+- Le virus de type C | Faux : il donne des rhinites, pas la grippe saisonnière.
+! Grippe saisonnière : A H1N1 + A H3N2 + B.
+Q Comment se transmet la grippe ?
++ Par les gouttelettes émises lors de la toux ou des éternuements | Vrai : personne à moins d'1 m.
++ Par contact avec des mains ou des surfaces contaminées | Vrai : le virus y survit quelque temps.
++ Par aérosols, plus rarement | Vrai : mode moins fréquent.
+- Par voie oro-fécale | Faux : ce n'est pas un mode de transmission de la grippe.
+- Uniquement par voie sanguine | Faux : la grippe est un virus respiratoire.
+! Grippe : gouttelettes (< 1 m), contact (mains, surfaces), aérosols (moins fréquent).
+Q* Quelle est la cible des principaux médicaments antigrippaux (oseltamivir, zanamivir) ?
+- L'hémagglutinine | Faux : c'est la protéine d'attachement à l'acide sialique.
++ La neuraminidase | Vrai : ils empêchent la sortie du virus de la cellule.
+- La reverse transcriptase | Faux : cible du VIH et du VHB.
+- La protéase NS3 | Faux : cible des anti-VHC.
+- L'ADN polymérase | Faux : la grippe est un virus à ARN.
+! Antigrippaux = inhibiteurs de neuraminidase (oseltamivir, zanamivir) : bloquent la sortie du virus.
+% Moyen
+Q Concernant le diagnostic biologique des infections respiratoires virales, quelles propositions sont exactes ?
++ La PCR est le gold standard | Vrai : monoplex ou multiplex.
++ La PCR multiplex peut détecter plus de 10 virus et certaines bactéries dans une même réaction | Vrai : légionelle, coqueluche, Mycoplasma pneumoniae.
++ Les tests rapides antigéniques sont faciles à utiliser et délocalisables | Vrai : grippe A et B, VRS.
+- Les tests rapides sont plus sensibles que la PCR | Faux : ils sont moins sensibles.
+- La détection d'un virus par PCR prouve toujours qu'il est responsable des symptômes | Faux : détection ne veut pas dire maladie.
+! PCR (surtout multiplex) = référence ; tests rapides moins sensibles ; détection ≠ maladie.
+Q Concernant la dérive antigénique (antigenic drift) des virus grippaux, quelles propositions sont exactes ?
++ Elle correspond à de petites mutations dans les gènes de l'HA ou de la NA | Vrai : mutations ponctuelles d'une année à l'autre.
++ Une mutation d'un seul acide aminé de l'HA peut empêcher les anticorps de neutraliser le variant | Vrai : précision du cours.
++ Elle impose d'actualiser le vaccin chaque année | Vrai : nouveaux virus chaque année.
+- Elle est à l'origine des pandémies | Faux : les pandémies viennent d'échanges de gènes (réassortiment) entre virus.
+- Elle ne concerne que les virus de type C | Faux : elle concerne les virus A et B des grippes saisonnières.
+! Dérive (drift) = mutations ponctuelles HA/NA → épidémies saisonnières → vaccin annuel.
+Q Concernant l'excrétion du virus grippal, quelles propositions sont exactes ?
++ L'incubation est courte, de 1 à 3 jours | Vrai : précision du cours.
++ L'excrétion commence 1 jour avant les symptômes | Vrai : d'où l'importance de la vaccination des soignants.
++ Elle dure environ 1 semaine après le début des symptômes | Vrai : plus longtemps chez l'enfant et l'immunodéprimé.
++ Le pic d'excrétion se situe environ 12 heures après le début des symptômes | Vrai : précision du cours.
+- L'excrétion ne commence qu'à l'apparition de la fièvre | Faux : elle débute 1 jour avant les symptômes.
+! Grippe : incubation 1-3 j, excrétion de J−1 à J+7 (plus longue chez enfant et immunodéprimé), pic à 12 h.
+Q Quelles personnes doivent recevoir le vaccin antigrippal selon le cours ?
++ Les personnes de plus de 65 ans | Vrai : recommandation du cours.
++ Les femmes enceintes | Vrai : la grippe saisonnière est plus grave chez elles.
++ Les personnes obèses | Vrai : recommandation du cours.
++ Les professionnels de santé | Vrai : pour éviter les grippes nosocomiales chez les sujets à risque.
+- Uniquement les personnes ayant déjà eu une grippe grave | Faux : on vaccine les personnes à risque de grippe grave et leur entourage professionnel.
+! Vaccin grippe : > 65 ans, terrain à risque (pulmonaire, cardiaque, rénal, diabète), enceintes, obèses, soignants.
+Q Un médecin de 35 ans, enrhumé, travaille dans un service de greffe de moelle. Quelles mesures sont adaptées ?
++ Porter un masque pour protéger ses sécrétions respiratoires | Vrai : une infection bénigne pour lui peut être grave pour le patient.
++ Se laver les mains avec une solution hydro-alcoolique | Vrai : mesure de prévention du cours.
++ Être vacciné contre la grippe | Vrai : pour éviter de transmettre la grippe aux patients.
+- Continuer sans précaution puisqu'un rhume est bénin | Faux : le rhume peut être grave chez un greffé.
+- Prendre systématiquement un antibiotique | Faux : il s'agit d'une infection virale.
+! Soignant enrhumé auprès de patients fragiles : masque, solution hydro-alcoolique, vaccination grippale.
+Q Concernant le virus respiratoire syncytial (VRS) et les virus respiratoires, quelles propositions sont exactes ?
++ Le VRS fait partie des principales causes virales d'infections respiratoires | Vrai : avec la grippe et les virus parainfluenza.
++ Les infections à VRS du jeune enfant peuvent favoriser le développement ultérieur d'un asthme | Vrai : rôle dans des pathologies non virales.
++ Une infection virale préalable peut aggraver une infection à pneumocoque | Vrai : grippe ou métapneumovirus sur modèle murin.
+- Il existe de nombreux antiviraux contre les virus respiratoires | Faux : peu de médicaments, sauf contre la grippe.
+- Les virus respiratoires n'interagissent pas avec les bactéries | Faux : ils interagissent, surtout avec les bactéries des pneumopathies.
+! Virus respiratoires : aggravent les infections bactériennes, VRS → asthme ; peu d'antiviraux (sauf grippe).
+% Difficile
+Q Concernant les grippes pandémiques, quelles propositions sont exactes ?
++ Elles ne surviennent qu'avec des virus de type A | Vrai : jamais avec le type B.
++ Elles résultent d'un échange de gènes (réassortiment) entre un virus humain et un virus animal | Vrai : souvent dans la cellule du porc.
++ La mortalité touche aussi des sujets immunocompétents | Vrai : aucune immunité préexistante.
++ Le dernier virus pandémique (2009) était un triple réassortant aviaire, humain et porcin | Vrai : H1N1 2009.
+- Elles sont dues à la dérive antigénique annuelle | Faux : la dérive explique les épidémies saisonnières, pas les pandémies.
+! Pandémie : virus A, réassortiment (souvent chez le porc), pas d'immunité préalable ; 1918, 1957, 1968, 2009.
+Q Concernant la grippe aviaire, quelles propositions sont exactes ?
++ Le virus H5N1 est passé accidentellement de la volaille à l'homme | Vrai : années 2000.
++ La mortalité de ces infections est très élevée | Vrai : environ 50 % pour H5N1.
++ Ces virus ne se transmettent pas d'homme à homme | Vrai : d'où l'absence de pandémie.
++ La promiscuité entre volailles et humains favorise le passage | Vrai : précision du cours.
+- La grippe aviaire H5N1 est responsable de pandémies | Faux : pas de pandémie faute de transmission interhumaine.
+! Grippe aviaire (H5N1, H7N9…) : grave chez l'homme mais sans transmission interhumaine → pas de pandémie.
+Q Concernant le mode d'action des inhibiteurs de neuraminidase, quelles propositions sont exactes ?
++ La neuraminidase permet au virus de se décoller des récepteurs à acide sialique | Vrai : elle permet la sortie du virus.
++ Sous inhibiteur, le virus reste collé à la cellule infectée | Vrai : il ne peut plus infecter d'autres cellules.
++ Ces médicaments ne sont pas virulicides | Vrai : d'où la nécessité de les donner le plus tôt possible.
+- Ils empêchent l'entrée du virus dans la cellule | Faux : ils agissent au moment de la sortie.
+- Ils sont efficaces quel que soit le délai depuis le début des symptômes | Faux : l'efficacité est corrélée à la précocité.
+! Anti-NA : bloquent la sortie (virus collé à l'acide sialique), non virulicides → le plus tôt possible.
+Q Selon le Haut Conseil de la santé publique, dans quelles situations un traitement curatif par inhibiteur de neuraminidase est-il indiqué ?
++ Personne à risque de complications âgée de 1 an ou plus, y compris la femme enceinte | Vrai : cible de la vaccination.
++ Grippe grave d'emblée ou dont l'état général s'aggrave | Vrai : selon l'appréciation du médecin.
++ Grippe justifiant une hospitalisation | Vrai : troisième indication.
++ Le traitement est indiqué quels que soient les antécédents vaccinaux | Vrai : précision du cours.
+- Il faut attendre la confirmation virologique avant de traiter | Faux : il doit être débuté sans attendre le résultat du test.
+! Curatif : sujets à risque ≥ 1 an (dont femmes enceintes), grippe grave, hospitalisation ; sans attendre le test.
+Q* Une femme de 70 ans, diabétique, vit avec son mari chez qui une grippe vient d'être confirmée il y a 24 heures. Elle n'a aucun symptôme. Quelle attitude est conforme aux recommandations du cours ?
+- Aucune mesure, car elle est asymptomatique | Faux : elle relève d'un traitement post-exposition.
++ Un traitement prophylactique post-exposition par inhibiteur de neuraminidase | Vrai : sujet à risque, contact étroit de moins de 48 h avec un cas confirmé.
+- Une vaccination antigrippale immédiate qui suffira à la protéger | Faux : le cours recommande la prophylaxie par inhibiteur de neuraminidase dans cette situation.
+- Attendre l'apparition de symptômes pour faire une PCR | Faux : la prophylaxie doit être débutée dans les 48 h suivant le contact.
+- Un antibiotique préventif | Faux : la grippe est virale.
+! Post-exposition : sujet à risque ≥ 1 an, contact étroit < 48 h avec un cas confirmé → inhibiteur de neuraminidase.
+Q Concernant le diagnostic de la grippe au CHU, quelles propositions sont exactes ?
++ Aux urgences pédiatriques, des tests antigéniques rapides sont réalisés sur place | Vrai : délocalisation des tests rapides.
++ Chez l'enfant, le prélèvement n'arrive au laboratoire que si le test délocalisé est négatif | Vrai : il est alors testé en PCR.
++ Chez l'adulte, les TROD sont peu sensibles | Vrai : l'excrétion virale est moins importante chez l'adulte.
++ Chez l'adulte, on réalise une PCR grippe au laboratoire | Vrai : voire une PCR multiplex si besoin.
+- Chez l'adulte, un TROD négatif suffit à éliminer la grippe | Faux : les TROD sont peu sensibles chez l'adulte.
+! Grippe : enfant → test rapide puis PCR si négatif ; adulte → PCR (TROD peu sensibles).
+Q Concernant le vaccin antigrippal actuel, quelles propositions sont exactes ?
++ Il est fabriqué à partir d'œufs dans lesquels on inocule le virus | Vrai : comme de nombreux vaccins.
++ C'est le plus souvent un vaccin inactivé fait de fragments de virus | Vrai : précision du cours.
++ Il contient les 3 types de virus qui circulent lors des grippes saisonnières | Vrai : vaccin trivalent.
++ Il doit être adapté chaque année aux souches attendues | Vrai : variabilité des virus co-circulants.
+- Un vaccin universel avec rappel tous les 5 à 10 ans est déjà disponible | Faux : il est à l'étude (anticorps neutralisants à large spectre).
+! Vaccin grippal : inactivé, trivalent, fabriqué sur œufs, adapté chaque année ; vaccin universel en recherche.

@@ -1,0 +1,137 @@
+# SQI
+% Facile
+Q* Quel est le seul vecteur de transmission du virus de l'hépatite C (VHC) ?
++ Le sang | Vrai : le sang est le seul vecteur du VHC.
+- Le sperme | Faux : le sperme n'est pas contaminant pour le VHC.
+- Les sécrétions vaginales | Faux : elles ne sont pas contaminantes.
+- La salive | Faux : seul le sang transmet le VHC.
+- Les selles | Faux : la transmission oro-fécale concerne les hépatites A et E.
+! VHC : un seul vecteur, le SANG (pas les autres liquides biologiques).
+Q Concernant le virus de l'hépatite C, quelles propositions sont exactes ?
++ Il appartient à la famille des Flaviviridae, genre Hepacivirus | Vrai : 7 génotypes.
++ Son génome est un ARN simple brin | Vrai : d'où une très grande variabilité, supérieure à celle du VHB.
++ C'est un virus enveloppé, bien plus fragile que le VHB | Vrai : donc beaucoup moins transmissible.
+- Il a été identifié par culture cellulaire | Faux : il est non cultivable ; il a été identifié en 1989 par biologie moléculaire.
+- Son génome s'intègre dans celui de l'hépatocyte | Faux : son cycle est purement cytoplasmique.
+! VHC : Flaviviridae, ARN simple brin enveloppé, fragile, non cultivable, cycle purement cytoplasmique.
+Q* Quel est aujourd'hui le principal mode de contamination par le VHC en Europe et aux États-Unis ?
++ L'usage de drogues | Vrai : principal mode de contamination aux USA et en Europe.
+- La transmission sexuelle habituelle | Faux : elle n'existe qu'en cas d'échanges sanguins (IST, pratiques à risque).
+- La transfusion sanguine | Faux : majoritaire avant les années 90, avant le dépistage des dons.
+- La transmission oro-fécale | Faux : elle ne concerne pas le VHC.
+- L'allaitement | Faux : le VHC ne se transmet que par le sang.
+! VHC en France : usage de drogues > 70 % des nouvelles infections (injection, paille, petit matériel).
+Q Concernant l'évolution naturelle de l'infection par le VHC, quelles propositions sont exactes ?
++ La phase aiguë est quasiment jamais symptomatique | Vrai : rarement un motif de consultation.
++ Il n'y a pas d'hépatite fulminante | Vrai : le VHC n'entraîne quasiment jamais d'hépatite fulminante.
++ L'infection devient chronique dans 60 à 85 % des cas | Vrai : guérison spontanée dans 15 à 40 % des cas.
+- La guérison spontanée est la règle | Faux : elle ne concerne que 15 à 40 % des patients.
+- La cirrhose survient chez tous les patients chroniques | Faux : environ 20 % évoluent vers la cirrhose.
+! VHC : aiguë asymptomatique, chronicité 60-85 %, cirrhose ≈ 20 %, cancer possible ; pas d'hépatite fulminante.
+Q* Quelle est la première étape du diagnostic d'une infection par le VHC ?
++ La sérologie du VHC | Vrai : 1re étape, puis PCR si elle est positive.
+- La recherche de l'antigène du VHC | Faux : on ne peut pas détecter d'antigène de l'hépatite C selon le cours.
+- La ponction biopsie hépatique | Faux : elle sert à évaluer la fibrose, pas à dépister.
+- La recherche d'IgM anti-VHC | Faux : il n'y a pas d'IgM utilisables (peu spécifiques).
+- Le génotypage | Faux : il se fait après une PCR positive.
+! Diagnostic VHC : 1) sérologie ; 2) si positive, PCR (ARN du VHC).
+Q Concernant les antiviraux directs anti-VHC, quelles propositions sont exactes ?
++ Les molécules en -prévir ciblent la protéase NS3 | Vrai : la protéase découpe la polyprotéine.
++ Les molécules en -buvir ciblent la polymérase NS5B | Vrai : ARN polymérase ARN-dépendante.
++ Les molécules en -asvir ciblent la protéine NS5A | Vrai : NS5A participe au complexe de réplication.
+- Ils agissent sur l'ADN intégré du virus | Faux : le VHC ne s'intègre pas.
+- Leur efficacité dépend fortement du génotype | Faux : les traitements pangénotypiques donnent plus de 95 % de réponse quel que soit le génotype.
+! Anti-VHC : -prévir (protéase NS3), -asvir (NS5A), -buvir (polymérase NS5B).
+% Moyen
+Q Pourquoi le VHC peut-il être éliminé définitivement, contrairement au VHB et au VIH ?
++ Parce que son cycle est purement cytoplasmique | Vrai : aucun matériel génétique viral n'entre dans le noyau.
++ Parce qu'il ne s'intègre pas au génome de l'hôte | Vrai : pas d'intégration ni de réelle persistance.
++ Une guérison, spontanée ou sous traitement, ne comporte pas de risque de réactivation | Vrai : le virus est complètement évacué.
+- Parce que les anticorps anti-VHC protègent contre une réinfection | Faux : le virus est très variable, les anticorps ne protègent pas d'une réinfection.
+- Parce qu'il persiste sous forme de cccDNA | Faux : le cccDNA est propre au VHB.
+! VHC : cycle cytoplasmique, pas d'intégration → guérison vraie ; mais réinfection possible.
+Q Quelles personnes doivent être dépistées pour le VHC ?
++ Les usagers de drogues injectables ou intranasales | Vrai : partage de seringues, de pailles ou du petit matériel.
++ Les patients transfusés avant les années 90 en France | Vrai : avant le dépistage des dons de sang.
++ Les patients hémodialysés | Vrai : risque de transmission malgré la désinfection des appareils.
++ Les enfants nés de mère infectée par le VHC | Vrai : population à risque citée par le cours.
+- Uniquement les patients ayant une cirrhose | Faux : l'infection est asymptomatique jusqu'au stade terminal, il faut dépister les personnes à risque.
+! VHC : dépister drogues, transfusés avant 1990, hémodialysés, gestes invasifs, tatouages/piercings, enfants de mère VHC+, partenaires.
+Q Un homme de 35 ans, ancien usager de drogues IV, a une sérologie VHC positive. Quelle est la conduite à tenir ?
++ Réaliser une PCR (ARN du VHC) | Vrai : 2e étape après une sérologie positive.
++ Si la PCR est négative, il peut s'agir d'une guérison spontanée | Vrai : 10 à 20 % des patients éliminent spontanément le virus (ou faux positif de la sérologie).
++ Si la PCR est positive, l'infection est active et justifie une consultation spécialisée | Vrai : évaluation de l'indication de traitement.
+- Une sérologie positive suffit pour débuter le traitement | Faux : il faut confirmer l'infection active par PCR.
+- Une PCR négative impose un suivi par PCR tous les 3 mois | Faux : aucun suivi particulier, seulement une information sur le risque de recontamination.
+! Sérologie VHC+ → PCR : négative = guérison (ou FP), positive = infection active.
+Q Dans quelles situations une sérologie VHC négative ne suffit-elle pas à éliminer l'infection ?
++ Suspicion d'hépatite C aiguë | Vrai : les anticorps n'apparaissent qu'après 3 mois ; on fait une PCR.
++ Patient hémodialysé | Vrai : potentiels faux négatifs de la sérologie.
++ Patient immunodéprimé | Vrai : la sérologie peut être faussement négative.
+- Patient vacciné contre le VHC | Faux : il n'existe pas de vaccin contre le VHC dans le cours.
+- Patient de plus de 60 ans | Faux : l'âge n'est pas une exception.
+! Sérologie VHC négative : stop, sauf hépatite aiguë, hémodialyse, immunodépression → PCR.
+Q Concernant la cinétique des marqueurs du VHC, quelles propositions sont exactes ?
++ La PCR est positive 1 à 2 semaines après la contamination | Vrai : c'est le marqueur le plus précoce.
++ Les anticorps sont positifs après environ 3 mois | Vrai : la sérologie est tardive.
+- Les IgM anti-VHC permettent de dater une infection récente | Faux : pas d'IgM, peu spécifiques.
+- L'antigène du VHC est recherché en routine | Faux : pas de détection possible des antigènes de l'hépatite C.
+- La PCR est réalisée dans le gène de l'enveloppe | Faux : elle est réalisée dans la région 5' non codante, la plus stable.
+! VHC : PCR dès 1-2 semaines, anticorps après 3 mois, pas d'IgM ni d'antigène.
+Q Face à un patient ayant une sérologie VHC positive et une PCR positive, quels éléments faut-il demander pour décider du traitement ?
++ Le génotype viral | Vrai : paramètre viral important, conditionne le type et la durée de certains traitements.
++ L'évaluation de la fibrose hépatique | Vrai : stade fibrotique.
++ La charge virale | Vrai : une des 3 dimensions de la décision.
++ La recherche de comorbidités (VIH, VHB, alcool…) | Vrai : elles accélèrent l'évolution.
+- Une sérologie de contrôle à 6 mois | Faux : la PCR positive suffit à affirmer l'infection active.
+! Avant traitement VHC : génotype, charge virale, fibrose, comorbidités et traitements antérieurs.
+% Difficile
+Q Concernant l'évaluation de la fibrose hépatique au cours de l'hépatite C, quelles propositions sont exactes ?
++ La ponction biopsie hépatique est le gold standard | Vrai : mais invasive.
++ La biopsie reste obligatoire en cas de pathologies intercurrentes intriquées | Vrai : précision du cours.
++ Les marqueurs biologiques ajustés sur l'âge et le sexe sont une alternative non invasive | Vrai : méthodes assez fiables.
++ L'élastométrie est une méthode non invasive | Vrai : surtout fiable combinée aux marqueurs biologiques.
+- La biopsie est indispensable chez tous les patients | Faux : les méthodes non invasives, surtout combinées, sont assez fiables.
+! Fibrose : biopsie = référence (invasive) ; marqueurs biologiques + élastométrie = alternatives non invasives.
+Q Concernant le traitement actuel de l'hépatite C, quelles propositions sont exactes ?
++ Le but est d'éradiquer le virus chez toute personne infectée | Vrai : la prescription n'est plus réservée aux hépato-gastro-entérologues.
++ EPCLUSA associe sofosbuvir et velpatasvir | Vrai : traitement pangénotypique.
++ MAVIRET associe glécaprévir et pibrentasvir | Vrai : traitement pangénotypique.
++ La durée habituelle est d'environ 12 semaines | Vrai : chez le non-cirrhotique.
+- Le traitement reste réservé aux patients cirrhotiques | Faux : c'était le cas avant ; aujourd'hui on traite tout le monde.
+! VHC : traiter tout le monde, 12 semaines d'EPCLUSA ou de MAVIRET (pangénotypiques), > 95 % de RVS.
+Q* Comment se définit la guérison d'une hépatite C après traitement ?
+- Par la négativation de la sérologie | Faux : les anticorps persistent et ne protègent pas.
++ Par une PCR qui reste négative après l'arrêt du traitement | Vrai : c'est la réponse virologique soutenue ; des rechutes peuvent survenir juste après l'arrêt, d'où un contrôle à distance.
+- Par la normalisation des transaminases en fin de traitement | Faux : la guérison se définit par la PCR.
+- Par l'apparition d'anticorps protecteurs | Faux : le virus est trop variable pour que les anticorps protègent.
+- Par la disparition de l'Ag HBs | Faux : c'est un marqueur de l'hépatite B.
+! Guérison VHC = réponse virologique soutenue : PCR qui reste négative à distance de l'arrêt du traitement.
+Q Un patient cirrhotique est guéri de son hépatite C par traitement antiviral. Quelles propositions sont exactes ?
++ Un suivi spécialisé reste nécessaire | Vrai : l'éradication du virus ne suffit pas toujours à faire régresser une hépatopathie avancée.
++ Le dépistage du carcinome hépatocellulaire doit être poursuivi | Vrai : risque persistant chez le cirrhotique.
++ Le risque de décompensation persiste | Vrai : précision du cours.
++ Il peut se réinfecter en cas de nouvelle exposition | Vrai : les anticorps ne protègent pas contre une réinfection.
+- Il n'y a plus de surveillance nécessaire | Faux : la cirrhose impose un suivi.
+! Cirrhose guérie du VHC : suivi spécialisé (décompensation, carcinome) ; réinfection toujours possible.
+Q Concernant les manifestations de la phase chronique tardive de l'hépatite C, quelles propositions sont exactes ?
++ L'hypoalbuminémie favorise l'ascite | Vrai : baisse de la pression oncotique dans les vaisseaux.
++ La baisse des facteurs de coagulation expose à un risque hémorragique | Vrai : facteurs produits par le foie.
++ La rupture de varices œsophagiennes est un risque majeur | Vrai : circulation collatérale fragile liée à l'hypertension portale.
++ L'encéphalopathie hépatique est due à l'accumulation de toxines non épurées | Vrai : atteinte du système nerveux.
+- Ces signes sont spécifiques du VHC | Faux : les signes d'insuffisance hépatique sont toujours les mêmes quelle que soit la cause.
+! Insuffisance hépatique : HTP, ascite, thrombopénie, splénomégalie, troubles de coagulation, varices, encéphalopathie (non spécifiques).
+Q Concernant l'histoire des traitements anti-VHC, quelles propositions sont exactes ?
++ L'interféron seul donnait environ 20 % de réponse | Vrai : premier traitement historique.
++ L'ajout de la ribavirine améliorait la réponse surtout pour les génotypes 2 et 3 | Vrai : 75 % contre 50 % pour le génotype 1.
++ L'ajout des inhibiteurs de protéase a porté la réponse du génotype 1 à environ 70 % | Vrai : premiers antiviraux directs.
+- Les traitements actuels ont une efficacité inférieure à 70 % | Faux : plus de 95 % de réponses virologiques soutenues.
+- Le stade de fibrose réduit fortement l'efficacité des traitements actuels | Faux : le taux de réussite est valable quel que soit le génotype et le stade de fibrose.
+! Interféron 20 % → + ribavirine (75 % G2-3, 50 % G1) → + anti-protéase (≈ 70 % G1) → pangénotypiques > 95 %.
+Q Concernant l'épidémiologie de l'hépatite C, quelles propositions sont exactes ?
++ En France, environ la moitié des personnes infectées ignorent leur infection | Vrai : d'où l'importance du dépistage ciblé.
++ L'Égypte a une très forte prévalence liée à une campagne de traitement de la bilharziose | Vrai : seringues réutilisées, diffusion d'un génotype 4.
++ L'usage de drogues représente plus de 70 % des nouvelles infections en France | Vrai : mode de contamination majoritaire.
+- La transmission transfusionnelle reste le mode majoritaire en France | Faux : le dépistage des dons l'a fait chuter depuis les années 90.
+- La prévalence est en augmentation en France depuis 2004 | Faux : elle est faible (0,75 %) et en baisse depuis 2004.
+! VHC en France : prévalence faible et en baisse, moitié des infectés non dépistés, drogues > 70 % des nouveaux cas.

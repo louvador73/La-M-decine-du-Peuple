@@ -1,0 +1,67 @@
+# SQI
+% Facile
+Q Associez chaque classe d'antifongiques à sa cible. Quelles associations sont exactes ?
++ Polyènes (amphotéricine B) : ergostérol membranaire | Vrai : ils détruisent la structure de la membrane.
++ Azolés : cytochrome fongique nécessaire à la synthèse de l'ergostérol | Vrai : mécanisme du cours.
++ Échinocandines : synthèse de la paroi fongique | Vrai : inhibition d'une enzyme de la paroi.
++ Flucytosine : synthèse des acides nucléiques | Vrai : mécanisme du cours.
+- Échinocandines : ergostérol | Faux : elles inhibent la synthèse de la paroi.
+! Polyènes → ergostérol ; azolés → cytochrome (synthèse ergostérol) ; échinocandines → paroi ; flucytosine → acides nucléiques.
+Q* Comment traite-t-on habituellement une mycose superficielle bénigne de la peau ?
++ Par un imidazolé en traitement local | Vrai : mycoses superficielles = traitement local par imidazolés.
+- Par de l'amphotéricine B IV | Faux : réservée aux mycoses profondes graves.
+- Par une échinocandine IV | Faux : réservée aux infections graves (Candida, Aspergillus).
+- Par de la flucytosine en monothérapie | Faux : la flucytosine s'utilise exclusivement en bithérapie.
+- Par un triazolé IV systématiquement | Faux : les triazolés sont destinés aux mycoses systémiques.
+! Mycose superficielle : imidazolé local ; mycose profonde : traitement systémique.
+Q Concernant les échinocandines (suffixe -fungine), quelles propositions sont exactes ?
++ Elles s'administrent par voie IV | Vrai : précision du cours.
++ Leur spectre couvre Candida et Aspergillus | Vrai : précision du cours.
++ Elles sont bien tolérées | Vrai : précision du cours.
++ Leur activité est concentration-dépendante | Vrai : précision du cours.
+- Elles agissent sur l'ergostérol membranaire | Faux : elles inhibent la synthèse de la paroi fongique.
+! Échinocandines : IV, paroi, Candida et Aspergillus, bien tolérées, concentration-dépendantes.
+% Moyen
+Q Concernant l'amphotéricine B, quelles propositions sont exactes ?
++ Sa biodisponibilité orale est nulle | Vrai : voie IV, ou orale seulement pour une atteinte de la muqueuse digestive.
++ Son spectre est très large | Vrai : avec peu de résistances.
++ Les formulations lipidiques (liposomale, complexe phospholipidique) sont mieux tolérées | Vrai : la forme déoxycholate est peu utilisée.
++ Elle provoque des réactions immédiates liées à la perfusion (malaise, fièvre, frissons) | Vrai : iatrogénie fréquente.
+- Elle diffuse très bien dans le LCR | Faux : excellente diffusion sauf dans le LCR.
+! Amphotéricine B : IV, très large spectre, formes lipidiques mieux tolérées, réactions de perfusion, néphrotoxique.
+Q Concernant les triazolés (suffixe -conazole), quelles propositions sont exactes ?
++ Ils s'administrent par voie orale ou injectable | Vrai : précision du cours.
++ Ils ne sont pas spécifiques des cytochromes fongiques | Vrai : ils inhibent de nombreuses isoformes de cytochromes hépatiques humains.
++ Ils ont de multiples interactions médicamenteuses | Vrai : conséquence de l'inhibition des cytochromes humains.
++ Leur activité est temps-dépendante | Vrai : précision du cours.
+- Leur suivi thérapeutique pharmacologique est inutile | Faux : index thérapeutique étroit → suivi indispensable.
+! Triazolés : oral ou IV, inhibent les CYP humains (interactions), temps-dépendants, suivi des concentrations.
+Q* Un patient sous amphotéricine B déoxycholate depuis 10 jours voit sa créatinine augmenter et sa kaliémie baisser. Quel mécanisme est en cause ?
+- Une réaction allergique immédiate | Faux : les réactions immédiates sont liées à la perfusion (fièvre, frissons).
++ Une toxicité rénale différée par tubulopathie | Vrai : insuffisance rénale et hypokaliémie par tubulopathie.
+- Une interaction par inhibition des cytochromes | Faux : c'est le problème des triazolés.
+- Une hépatite cytolytique | Faux : effet commun des triazolés.
+- Une résistance du champignon | Faux : l'amphotéricine B a peu de résistances et cela n'explique pas ce tableau.
+! Amphotéricine B : toxicité différée = insuffisance rénale + hypokaliémie (tubulopathie) ; formes lipidiques mieux tolérées.
+% Difficile
+Q Concernant les effets indésirables des antifongiques, quelles propositions sont exactes ?
++ Les triazolés donnent fréquemment des hépatites cytolytiques et des éruptions cutanées | Vrai : effets communs.
++ L'itraconazole et le voriconazole ont des effets indésirables spécifiques | Vrai : précision du cours.
++ La flucytosine est hépatotoxique et hématotoxique | Vrai : précision du cours.
++ L'amphotéricine B a une toxicité hématologique et neurologique différée | Vrai : avec l'insuffisance rénale et l'hypokaliémie.
+- Les échinocandines sont les antifongiques les moins bien tolérés | Faux : elles sont bien tolérées.
+! Triazolés : foie, peau, interactions ; flucytosine : foie, sang ; amphotéricine B : perfusion, rein, K+.
+Q Concernant le suivi et l'usage des antifongiques, quelles propositions sont exactes ?
++ Le suivi thérapeutique pharmacologique de l'amphotéricine B n'a pas d'intérêt | Vrai : précision du cours.
++ Le suivi des concentrations des triazolés est important | Vrai : index thérapeutique étroit.
++ La flucytosine s'utilise exclusivement en bithérapie | Vrai : précision du cours.
++ Les mycoses profondes surviennent surtout chez l'immunodéprimé | Vrai : maladies souvent graves.
+- La flucytosine s'administre uniquement par voie IV | Faux : voie orale ou IV.
+! Suivi : triazolés oui, amphotéricine B non ; flucytosine en bithérapie, per os ou IV.
+Q Un patient greffé reçoit du voriconazole. Quelles propositions sont exactes ?
++ Il faut vérifier ses autres traitements à la recherche d'interactions | Vrai : inhibition des cytochromes hépatiques humains.
++ Un dosage des concentrations de voriconazole est utile | Vrai : index thérapeutique étroit des triazolés.
++ Une surveillance hépatique est justifiée | Vrai : hépatites cytolytiques fréquentes.
+- Le voriconazole est une échinocandine | Faux : c'est un triazolé (-conazole).
+- Le voriconazole agit sur la paroi fongique | Faux : il inhibe la synthèse de l'ergostérol via le cytochrome fongique.
+! Voriconazole : triazolé → interactions (CYP humains), suivi des concentrations, surveillance hépatique.

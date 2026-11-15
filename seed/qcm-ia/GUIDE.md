@@ -19,6 +19,14 @@ Règles validées par Lounis (03/11/2026). À suivre pour toute nouvelle série 
 - Entre 1 et 4 bonnes réponses par QRM en général ; « toutes les propositions sont fausses » possible mais rare.
 - Énoncés neutres et propres, sans blague ni familiarité ; français correct ; noms latins en entier à la première mention.
 
+## 3 bis. Difficulté (règle de Lounis du 15/11/2026)
+- Chaque chapitre propose trois niveaux, à peu près à parts égales : **Facile**, **Moyen**, **Difficile** (les anciens QCM étaient jugés trop difficiles).
+  - Facile : une notion de cours directe (définition, famille, agent, traitement de référence), propositions franches, pas de piège ; beaucoup de QRU.
+  - Moyen : vignette courte ou QRM mêlant 2-3 notions, distracteurs plausibles.
+  - Difficile : niveau annales : pièges (toujours/jamais, agents proches, seuils du cours), interprétation de sérologies, vignettes à plusieurs étapes, et les dossiers progressifs.
+- Dans le fichier texte, une ligne `% Facile`, `% Moyen` ou `% Difficile` s'applique aux questions qui suivent (tag de catégorie « Difficulté »). Si le fichier en contient une, toutes les questions doivent en avoir.
+- Sur le site, S'entraîner → QCM propose l'étape « Difficulté » (Toutes / Facile / Moyen / Difficile). Les QCM déjà en ligne au 15/11 ont été classés par `seed/qcm-ia/difficulte-existants.sql` : annales des profs et dossiers progressifs → Difficile, le reste → Moyen.
+
 ## 4. Correction
 - Chaque proposition a son explication : « Vrai : … » ou « Faux : … », en une phrase, qui cite la notion du cours.
 - Chaque question a un commentaire général court (la notion à retenir).
@@ -28,6 +36,7 @@ Règles validées par Lounis (03/11/2026). À suivre pour toute nouvelle série 
 - Fichiers texte dans `seed/qcm-ia/<ue>-<sepi>/<chapitre>.txt`, au format de `seed/import_annale.py` (`# DP titre`, `@ énoncé`, `Q`/`Q*`/`R`, `+`/`-` proposition `| explication`, `= réponses QROC`, `! commentaire`).
 - Import par `seed/qcm-ia/import_qcm_ia.py` : vérifie chaque question (explication présente, « Vrai » ⇔ bonne réponse, QRU à une seule réponse), puis écrit le SQL, ou le JSON (`--json`) à envoyer à la fonction `qcm-import` (même jeton que `social-upload`, gardé dans le scratchpad ; elle refuse un chapitre déjà importé) :
   `curl -X POST https://hzkvshojykyidplzemsq.supabase.co/functions/v1/qcm-import -H "x-upload-token: $(cat <scratchpad>/social_upload_token)" -H "Content-Type: application/json" --data-binary @chapitre.json`
+- Sans le jeton (session sans scratchpad d'origine) : `python3 compact_sql.py chapitre.json > chapitre.sql`, puis passer le SQL à `execute_sql` du connecteur Supabase (vérifie les doublons, crée les tags, importe dossiers et questions en une transaction). Ne jamais ajouter de jeton temporaire à la fonction.
 - Copie de ce guide sur Notion : page « Guide : créer des QCM générés par l'IA » (sous « La Médecine du Peuple »).
-- Tags : UE (ex. « Infectiologie »), Matière, SEPI (« <Matière> · SEPI n »), Chapitre, Source « Claude » ; source de la question « <UE> · <chapitre> » ; pas de banque.
+- Tags : UE (ex. « Infectiologie »), Matière, SEPI (« <Matière> · SEPI n »), Chapitre, Source « Claude », Difficulté ; source de la question « <UE> · <chapitre> » ; pas de banque.
 - Pas de doublon : vérifier en base qu'un chapitre n'a pas déjà ses QCM avant d'en créer.

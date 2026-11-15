@@ -1,0 +1,88 @@
+# SQI
+% Facile
+Q Concernant les types de résistance aux antibiotiques, quelles propositions sont exactes ?
++ La résistance naturelle est programmée dans le génome bactérien | Vrai : elle est constante pour une espèce donnée.
++ La résistance naturelle définit le spectre clinique d'un antibiotique | Vrai : précision du cours.
++ La résistance acquise ne concerne qu'une partie des souches d'une espèce | Vrai : modifications génétiques chromosomiques ou plasmidiques.
+- La résistance acquise est constante pour toutes les souches d'une espèce | Faux : c'est la définition de la résistance naturelle.
+- La résistance adaptative est toujours liée à un gène de résistance | Faux : elle est phénotypique, non liée à des facteurs génétiques spécifiques.
+! Naturelle = toute l'espèce (spectre) ; acquise = certaines souches (mutation, ADN étranger) ; adaptative = phénotypique.
+Q Quels sont les mécanismes biochimiques de résistance aux antibiotiques ?
++ L'inactivation de l'antibiotique par une enzyme | Vrai : par exemple les bêta-lactamases.
++ La modification de la cible de l'antibiotique | Vrai : par exemple les PLP modifiées.
++ L'imperméabilité de la paroi | Vrai : par exemple la perte de porine.
++ L'efflux de l'antibiotique | Vrai : l'antibiotique est rejeté hors de la bactérie.
+- L'augmentation de la sensibilité de la cible | Faux : ce n'est pas un mécanisme de résistance.
+! Résistance : enzyme, modification de cible, imperméabilité, efflux.
+Q* Quel gène confère au Staphylococcus aureus la résistance à la méticilline ?
+- vanA | Faux : l'opéron van concerne la résistance des entérocoques aux glycopeptides.
++ mecA | Vrai : il code la PLP2a, de faible affinité pour les bêta-lactamines.
+- gyrA | Faux : il code la sous-unité A de l'ADN gyrase (résistance aux fluoroquinolones).
+- Le gène de la porine D2 | Faux : la perte de cette porine concerne la résistance de Pseudomonas aeruginosa à l'imipénème.
+- Le gène de l'ARN polymérase | Faux : ses mutations entraînent la résistance à la rifampicine (Mycobacterium tuberculosis).
+! SARM : gène mecA → PLP2a → résistance croisée à toutes les bêta-lactamines.
+Q Concernant l'antibiogramme, quelles propositions sont exactes ?
++ Il détermine la sensibilité des bactéries aux antibiotiques par la mesure des CMI | Vrai : méthode de base.
++ Il utilise le milieu de Mueller-Hinton | Vrai : milieu standardisé.
++ L'incubation est standardisée : 18 h à 37 °C | Vrai : temps, température et atmosphère standardisés.
+- Ses résultats sont toujours fiables sans interprétation | Faux : il peut donner de fausses résistances ou de fausses sensibilités, d'où l'interprétation par un microbiologiste.
+- Les concentrations critiques sont fixées une fois pour toutes | Faux : elles sont réévaluées chaque année.
+! Antibiogramme : CMI, Mueller-Hinton, 18 h à 37 °C, concentrations critiques réévaluées chaque année, interprétation.
+% Moyen
+Q Concernant la résistance de Staphylococcus aureus à la méticilline, quelles propositions sont exactes ?
++ Le gène mecA est situé sur une cassette chromosomique | Vrai : cassette environ 10 fois plus grande que le gène.
++ mecA code une PLP2a qui ressemble à la PLP2 naturelle | Vrai : mais avec moins d'affinité pour les bêta-lactamines.
++ Cette résistance est croisée à toutes les bêta-lactamines | Vrai : précision du cours.
++ In vitro, l'expression de la résistance peut être très atténuée | Vrai : d'où la recherche du gène mecA par PCR.
+- La résistance est due à une bêta-lactamase | Faux : elle est due à une modification de la cible (PLP2a).
+! SARM : mecA (cassette) → PLP2a de faible affinité → résistance à toutes les bêta-lactamines ; confirmer par PCR.
+Q Concernant la résistance de Streptococcus pneumoniae aux bêta-lactamines, quelles propositions sont exactes ?
++ Elle est liée à l'acquisition de nouvelles PLP | Vrai : modification de la cible.
++ Elle se fait par transformation, en captant l'ADN de streptocoques proches de l'oropharynx | Vrai : ADN libéré après leur mort.
++ Elle aboutit à des gènes mosaïques | Vrai : intégration progressive de fragments étrangers.
++ Le niveau de résistance augmente progressivement | Vrai : en fonction de l'ADN étranger accumulé.
+- C'est un phénomène de tout ou rien | Faux : la résistance est progressive.
+! Pneumocoque : PLP mosaïques par transformation → résistance progressive (pénicilline G ++).
+Q Concernant les bêta-lactamases, quelles propositions sont exactes ?
++ Il en existe plus de 100 différentes | Vrai : précision du cours.
++ Les pénicillinases inactivent les pénicillines | Vrai : définition.
++ Les carbapénémases inactivent les carbapénèmes et la plupart des bêta-lactamines | Vrai : précision du cours.
++ Les BLSE inactivent presque toutes les bêta-lactamines sauf les carbapénèmes | Vrai : bêta-lactamases à spectre étendu.
+- Une souche ne peut produire qu'une seule bêta-lactamase | Faux : elles sont souvent combinées dans une même souche.
+! Pénicillinases, céphalosporinases, BLSE (tout sauf carbapénèmes), carbapénémases (presque tout).
+Q* Un Enterococcus faecium est résistant à la vancomycine. Quel mécanisme explique cette résistance ?
+- Une bêta-lactamase | Faux : la vancomycine n'est pas une bêta-lactamine.
+- Une mutation du gène gyrA | Faux : elle concerne les fluoroquinolones.
++ L'acquisition de l'opéron van, qui remplace D-Ala-D-Ala par D-Ala-D-Lac | Vrai : le glycopeptide ne peut plus se fixer sur sa cible.
+- Une perte de la porine D2 | Faux : elle concerne l'imipénème chez Pseudomonas aeruginosa.
+- Une augmentation de l'efflux | Faux : le mécanisme cité par le cours est la modification du pentapeptide.
+! Entérocoque résistant aux glycopeptides : opéron van, D-Ala-D-Ala → D-Ala-D-Lac.
+% Difficile
+Q Associez chaque résistance à son mécanisme. Quelles associations sont exactes ?
++ Pseudomonas aeruginosa résistant à l'imipénème : diminution de la synthèse de la porine D2 | Vrai : imperméabilité acquise.
++ Fluoroquinolones : mutation du gène gyrA codant la sous-unité A de l'ADN gyrase | Vrai : baisse d'affinité pour la cible.
++ Mycobacterium tuberculosis résistant à la rifampicine : mutation du gène de l'ARN polymérase | Vrai : baisse de fixation de l'antibiotique.
++ Aminosides : enzymes (phosphotransférases, nucléotidyltransférases, acétyltransférases) | Vrai : inactivation des chaînes glucidiques.
+- Tétracyclines : PLP2a | Faux : la PLP2a est la cible modifiée du SARM ; les tétracyclines sont touchées par l'efflux.
+! Porine D2 (imipénème), gyrA (FQ), ARN polymérase (rifampicine), enzymes (aminosides), efflux (tétracyclines, FQ, macrolides).
+Q Concernant l'efflux et les bactéries multirésistantes (BMR), quelles propositions sont exactes ?
++ L'efflux peut imposer 2, 4 ou 8 fois plus d'antibiotique pour obtenir un effet | Vrai : résistance cliniquement significative.
++ L'efflux concerne notamment les tétracyclines, les fluoroquinolones et les macrolides | Vrai : précision du cours.
++ Les BMR associent souvent un système d'efflux et un plasmide porteur de multirésistances | Vrai : précision du cours.
++ Un patient porteur de BMR relève de mesures strictes d'isolement | Vrai : précision du cours.
+- Les BMR n'existent qu'à l'hôpital | Faux : elles existent aussi en milieu communautaire.
+! Efflux : TC, FQ, macrolides ; BMR = plusieurs familles, plasmide + efflux, hôpital et ville, isolement.
+Q Concernant les catégories de sensibilité d'une espèce bactérienne, quelles propositions sont exactes ?
++ Streptococcus pyogenes est une espèce sensible à l'érythromycine | Vrai : toutes les souches ont une CMI dans la zone de sensibilité.
++ Streptococcus pneumoniae est inconstamment sensible à l'érythromycine | Vrai : plus de 10 % de résistance acquise, imprévisible.
++ Haemophilus influenzae est modérément sensible à l'érythromycine | Vrai : on ne le traite pas par érythromycine.
++ Escherichia coli est résistant à l'érythromycine | Vrai : CMI dans la zone de résistance.
+- Pour une espèce inconstamment sensible, l'antibiogramme est inutile | Faux : c'est justement là qu'il est nécessaire.
+! Sensible (< 10 % R, ATB de 1re intention) / modérément sensible / inconstamment sensible (> 10 % R → antibiogramme) / résistante.
+Q Concernant la CMB et la tolérance, quelles propositions sont exactes ?
++ La CMB se détermine à partir des tubes de la CMI sans croissance visible | Vrai : on dénombre les bactéries survivantes sur gélose.
++ Une bactérie tolérante reste sensible à l'effet bactériostatique mais résiste à l'effet bactéricide | Vrai : définition du cours.
++ La tolérance de certains streptocoques aux bêta-lactamines peut expliquer des échecs dans les endocardites | Vrai : exemple du cours.
++ Dans la majorité des infections, un effet bactériostatique suffit | Vrai : l'immunité élimine le pathogène.
+- La tolérance correspond à une augmentation de la CMI | Faux : la bactérie reste sensible à l'effet bactériostatique.
+! Tolérance : CMI inchangée mais perte de la bactéricidie → échecs des endocardites ; la CMB guide ces infections.
