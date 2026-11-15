@@ -27,6 +27,7 @@ const ArticlePage = lazy(() => import("./pages/ArticlePage").then((m) => ({ defa
 import { ToolsPage } from "./pages/ToolsPage";
 import { CasesPage } from "./pages/CasesPage";
 import { HomePage } from "./pages/HomePage";
+import { ParcoursPage } from "./pages/ParcoursPage";
 import { DuelPlayPage } from "./pages/DuelPlayPage";
 import { DuelsPage } from "./pages/DuelsPage";
 import { LeaderboardPage } from "./pages/LeaderboardPage";
@@ -84,6 +85,7 @@ export function App() {
           <Route element={<Gate />}>
             <Route element={<Layout />}>
               <Route index element={<HomePage />} />
+              <Route path="parcours" element={<ParcoursPage />} />
               <Route path="progression" element={<ProgressPage />} />
               <Route path="rangs" element={<RanksPage />} />
               <Route path="succes" element={<AchievementsPage />} />

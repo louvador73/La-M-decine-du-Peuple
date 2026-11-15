@@ -11,7 +11,6 @@ import { LevelBadge, TitleChip } from "../components/Cosmetics";
 import { AchievementBadge } from "../components/AchievementBadge";
 import { Celebration } from "../components/Celebrate";
 import { InstallApp } from "../components/InstallApp";
-import { LearningPath } from "../components/LearningPath";
 import { NewsButton, NewsPanel, seenNewsDate } from "../components/NewsBanner";
 import { StreakCard, StreakChip } from "../components/StreakCard";
 import { Emblem } from "../components/Emblems";
@@ -25,8 +24,7 @@ import { newsFor } from "../lib/news";
 import { isDue } from "../lib/srs";
 import { useAsync } from "../lib/useAsync";
 import { useLibrary, useProgress } from "../lib/useLibrary";
-import { StudySession } from "../study/StudySession";
-import type { DailyQuest, Question } from "../types";
+import type { DailyQuest } from "../types";
 
 type QuestId = "qcm" | "ancrage" | "fiches" | "duel";
 
@@ -63,9 +61,7 @@ const ICONS: Record<QuestId, ReactNode> = {
 export function HomePage() {
   const { profile } = useAuth();
   const { lib, error: e1 } = useLibrary();
-  const { progress, error: e2, reload: reloadProgress } = useProgress();
-  // Leçon du parcours en cours : 10 QCM d'une unité, en mode libre.
-  const [lesson, setLesson] = useState<{ questions: Question[]; label: string } | null>(null);
+  const { progress, error: e2 } = useProgress();
   // Accueil épuré : la série et les nouveautés tiennent dans deux pastilles, leur détail s'ouvre au clic.
   const [pop, setPop] = useState<"streak" | "news" | null>(null);
   const [newsSeen] = useState(seenNewsDate);
@@ -82,12 +78,6 @@ export function HomePage() {
   const e4 = daily.error;
   if (e1 || e2 || e3 || e4) return <ErrorBox message={(e1 || e2 || e3 || e4)!} />;
   if (!lib || !progress || !sheets || !daily.data) return <Spinner />;
-  if (lesson) {
-    return (
-      <StudySession key={lesson.label} mode="libre" questions={lesson.questions} tags={lib.tagById} label={lesson.label}
-        onExit={() => { setLesson(null); reloadProgress(); daily.reload(); window.scrollTo(0, 0); }} />
-    );
-  }
   const { quests: todayQuests, wallet, streak } = daily.data;
   const mySheets = sheets.filter((s) => !lib.hiddenUeNames.has(s.subject));
   const { coins, equipped } = wallet;
@@ -183,8 +173,6 @@ export function HomePage() {
       <InstallApp />
 
       {wallet.bonuses.includes("welcome-pack") && <WelcomePack equipped={equipped.frame?.id === "cadre-pionnier"} />}
-
-      <LearningPath lib={lib} progress={progress} onStart={(questions, label) => { setLesson({ questions, label }); window.scrollTo(0, 0); }} />
 
       <h2 className="quest-heading">Choisis ta quête</h2>
       <div className="quests">

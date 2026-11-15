@@ -333,7 +333,7 @@ function check(cond, msg) {
       const reportStatus = backend.db.question_reports[0].status;
       backend.db.question_reports[0].status = "corrige";
       await page.click(".nav >> text=Accueil");
-      await page.waitForSelector(".path");
+      await page.waitForSelector(".quests");
       const before = backend.db.attempts.length;
       const savedCards = JSON.parse(JSON.stringify(backend.db.cards));
       await page.click(".nav >> text=S'entraîner");
@@ -349,7 +349,7 @@ function check(cond, msg) {
       // 2e QCM commencé mais pas validé
       if (await page.locator(".opt").count()) await page.click(".opt >> nth=0"); else await page.fill(".qroc-input", "test");
       await page.click(".nav >> text=Accueil");
-      await page.waitForSelector(".path");
+      await page.waitForSelector(".quests");
       await page.click(".nav >> text=S'entraîner");
       await page.waitForSelector(".resume-card");
       check((await page.textContent(".resume-card")).includes(`1 / ${total} QCM faits`), "S'entraîner : session en cours proposée (1 QCM fait)");
@@ -381,14 +381,19 @@ function check(cond, msg) {
       "le QCM signalé (non traité) est retiré de l'ancrage du joueur");
     check(await page.isVisible(".quest.advised[data-quest=ancrage]"), "l'accueil conseille l'ancrage quand des QCM sont dus");
     check(Number(await page.textContent(".player-badge")) >= 0, "niveau du joueur affiché");
-    // Parcours façon jeu : unités de l'UE, leçons de 10 QCM, la leçon en cours se lance depuis l'accueil.
-    check(await page.isVisible(".path .unit-banner") && await page.isVisible(".node.current"), "accueil : parcours avec la leçon en cours");
+    // Parcours façon jeu (onglet à part, pas sur l'accueil) : unités de l'UE, leçons de 10 QCM, la leçon en cours se lance depuis l'onglet.
+    check(!(await page.isVisible(".path")), "accueil : le parcours n'encombre plus l'accueil");
+    await page.click(".nav >> text=Parcours");
+    await page.waitForSelector(".path");
+    check(await page.isVisible(".path .unit-banner") && await page.isVisible(".node.current"), "onglet Parcours : la leçon en cours");
     check(await page.locator(".node.locked").count() === 0 || await page.isDisabled(".node.locked >> nth=0"), "parcours : les leçons suivantes sont verrouillées");
     await page.click(".node.current");
     await page.waitForSelector(".session >> text=leçon");
     check(true, "parcours : la leçon se lance en mode libre");
     await page.click(".session button.link:has-text('Quitter')");
     await page.waitForSelector(".path");
+    await page.click(".nav >> text=Accueil");
+    await page.waitForSelector("[data-daily]");
     // Quêtes du jour : 14 réponses aujourd'hui → « Échauffement » (10 QCM) est terminée, pas « Petit boulot » (15).
     check(await page.isVisible("[data-daily=petit-boulot] >> text=14 / 15"), "progression d'une quête du jour");
     const xpBefore = await page.textContent(".player-meta");

@@ -9,6 +9,7 @@ import { useAuth } from "../auth/AuthProvider";
 // Icônes maison de la navigation (traits épais, arrondis, dans la couleur du lien).
 const ICON: Record<string, ReactNode> = {
   "/": <path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-6h3v6h5V9.5" />,
+  "/parcours": <path d="M6 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM18 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM8.5 17.5h4a3.5 3.5 0 0 0 0-7h-1a3.5 3.5 0 0 1 0-7h4" />,
   "/libre": <><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r=".8" /></>,
   "/fiches": <path d="M4 5.5C6.5 4.3 9.5 4.3 12 6c2.5-1.7 5.5-1.7 8-.5V19c-2.5-1.2-5.5-1.2-8 .5-2.5-1.7-5.5-1.7-8-.5zM12 6v13.5" />,
   "/outils": <path d="M14.5 4.5a4.5 4.5 0 0 0-4.3 5.8L4 16.5 7.5 20l6.2-6.2a4.5 4.5 0 0 0 5.8-4.3l-2.7 2.7-3-3z" />,
@@ -19,6 +20,7 @@ const ICON: Record<string, ReactNode> = {
 
 const LINKS: [string, string][] = [
   ["/", "Accueil"],
+  ["/parcours", "Parcours"],
   ["/libre", "S'entraîner"],
   ["/fiches", "Fiches de cours"],
   ["/outils", "Outils"],
