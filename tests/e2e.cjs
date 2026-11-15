@@ -860,6 +860,14 @@ function check(cond, msg) {
     await page.click("text=Marquer corrigé");
     await page.waitForSelector("text=Aucun signalement à traiter");
     check(backend.db.question_reports[0].status === "corrige", "signalement marqué corrigé");
+    // Retours des inscrits : vus et traités par le rédacteur (envoyés plus loin par un étudiant)
+    backend.db.feedback.push({ id: "fb-test", user_id: backend.db.question_reports[0].user_id, kind: "bug", message: "Le classement ne charge pas", page: "Classement", contact_email: "etu@test.fr", status: "nouveau", created_at: new Date().toISOString() });
+    await page.click(".tabs >> text=Retours");
+    await page.waitForSelector(".report-item:has-text('Le classement ne charge pas')");
+    await page.click("text=Marquer traité");
+    await page.waitForSelector("text=Aucun retour ici");
+    check(backend.db.feedback[0].status === "traite", "retour marqué traité par le rédacteur");
+    backend.db.feedback.length = 0;
     // Fiches de cours : envoi de deux PDF par un rédacteur, puis lecture
     const pdf = Buffer.from("%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[]/Count 0>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n");
     await page.click(".tabs >> text=Fiches");
@@ -1060,10 +1068,23 @@ function check(cond, msg) {
       "page Rangs : les 10 grades, le mien mis en avant");
 
     // « Supportez-nous » : lien dans l'en-tête, page de dons, cadre exclusif renvoyant vers la page depuis la boutique
-    await page.click(".support-link");
+    await page.click("a.support-link[href='/soutenir']");
     await page.waitForSelector(".support-hero");
     check(await page.isVisible(".support-reward .badge-emblem") && /Soutien/.test(await page.textContent(".support-reward h2")), "soutien : page avec le cadre exclusif");
     await page.screenshot({ path: path.join(OUT, "21-soutenir.png") });
+    // Donner son avis : type + message, enregistré pour les rédacteurs, visible dans « Mes retours »
+    await page.click("a.support-link[href='/retours']");
+    await page.waitForSelector(".feedback-form");
+    await page.click("text=Envoyer mon retour");
+    check(await page.isVisible("text=Choisis le type de retour"), "avis : type obligatoire");
+    await page.click(".feedback-kind:has-text('Une idée')");
+    await page.fill(".feedback-form textarea", "Ajoutez un mode sombre");
+    await page.fill("input[type=email]", "etu@test.fr");
+    await page.click("text=Envoyer mon retour");
+    await page.waitForSelector("text=ton retour est bien parti");
+    check(backend.db.feedback.length === 1 && backend.db.feedback[0].kind === "idee" && backend.db.feedback[0].contact_email === "etu@test.fr", "avis : retour enregistré");
+    await page.waitForSelector(".report-item:has-text('Ajoutez un mode sombre')");
+    await page.screenshot({ path: path.join(OUT, "21b-retours.png") });
     await page.goto(`${BASE}/boutique`);
     await page.waitForSelector("[data-item=cadre-soutien]");
     check(await page.isVisible("[data-item=cadre-soutien] >> text=Soutenir"), "soutien : la boutique renvoie vers la page de dons");

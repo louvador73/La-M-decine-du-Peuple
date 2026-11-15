@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-15", icon: "📣", title: "Donne ton avis sur le site", to: "/retours",
+    text: "Une idée, une remarque, une erreur à corriger ou un bug ? Le bouton « 💬 Avis » en haut à droite t'emmène vers un formulaire : on lit tout." },
   { date: "2026-11-15", icon: "🗺️", title: "Le parcours a son onglet", to: "/parcours",
     text: "Ton parcours façon Duolingo (unités, leçons de 10 QCM, couronnes en or 👑) quitte l'accueil et passe dans l'onglet « Parcours », pour garder un accueil léger." },
   { date: "2026-11-15", icon: "🎚️", title: "Choisis ta difficulté : facile, moyen ou difficile", to: "/libre",

@@ -1001,6 +1001,8 @@ a.news-item:hover { background: var(--accent-soft); }
   .support-costs { grid-template-columns: 1fr; }
   .support-hero, .support-reward { flex-direction: column; align-items: flex-start; }
   .support-text { display: none; }
+  .top .user { max-width: 64%; gap: 6px; }
+  .top .user > .muted { min-width: 52px; }
 }
 
 /* Effets de jeu pendant les sessions : correction animée, +XP, combo, passage de niveau */
@@ -1368,3 +1370,11 @@ a.news-item:hover { background: var(--accent-soft); }
 .resume-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
   border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--card, #fff)); }
 .resume-card .actions { margin: 0; }
+
+/* Retours des inscrits (/retours) */
+.feedback-form { display: flex; flex-direction: column; gap: 14px; }
+.feedback-form h2 { margin: 0; font-size: 17px; }
+.feedback-kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.feedback-kind { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 12px 14px; background: var(--bg); border: 2px solid var(--line); border-radius: 12px; cursor: pointer; }
+.feedback-kind.on { border-color: var(--accent); background: var(--accent-soft); }
+.feedback-form .field { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }

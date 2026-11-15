@@ -9,6 +9,7 @@ import { QuestionEditor } from "./admin/QuestionEditor";
 import { PromosAdmin } from "./admin/PromosAdmin";
 import { QuestionsAdmin } from "./admin/QuestionsAdmin";
 import { SheetsAdmin } from "./admin/SheetsAdmin";
+import { FeedbackAdmin } from "./admin/FeedbackAdmin";
 import { ReportsAdmin } from "./admin/ReportsAdmin";
 import { EcgAdmin } from "./admin/EcgAdmin";
 import { TagsAdmin } from "./admin/TagsAdmin";
@@ -40,6 +41,7 @@ import { LoginPage } from "./pages/LoginPage";
 import { FirstPasswordPage, PasswordPage } from "./pages/PasswordPage";
 import { SheetsPage, SheetView } from "./pages/SheetsPage";
 import { ShopPage } from "./pages/ShopPage";
+import { FeedbackPage } from "./pages/FeedbackPage";
 import { SupportPage } from "./pages/SupportPage";
 import { SignupPage } from "./pages/SignupPage";
 import { StudyPage } from "./pages/StudyPage";
@@ -109,11 +111,13 @@ export function App() {
               <Route path="fiches/:id" element={<SheetView />} />
               <Route path="mot-de-passe" element={<PasswordPage />} />
               <Route path="soutenir" element={<SupportPage />} />
+              <Route path="retours" element={<FeedbackPage />} />
               <Route element={<EditorOnly />}>
                 <Route path="admin" element={<AdminLayout />}>
                   <Route index element={<QuestionsAdmin />} />
                   <Route path="qcm/:id" element={<QuestionEditor />} />
                   <Route path="signalements" element={<ReportsAdmin />} />
+                  <Route path="retours" element={<FeedbackAdmin />} />
                   <Route path="import" element={<ImportAdmin />} />
                   <Route path="dossiers" element={<CasesAdmin />} />
                   <Route path="tags" element={<TagsAdmin />} />
