@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-15", icon: "🗺️", title: "Le parcours a son onglet", to: "/parcours",
+    text: "Ton parcours façon Duolingo (unités, leçons de 10 QCM, couronnes en or 👑) quitte l'accueil et passe dans l'onglet « Parcours », pour garder un accueil léger." },
   { date: "2026-11-13", icon: "▶️", title: "Reprends ta session où tu l'as laissée", to: "/libre",
     text: "Tu quittes une session de QCM en plein milieu (page fermée, appel, pause…) ? Elle t'attend en haut de S'entraîner : « Reprendre où j'en étais », avec tes réponses, même en mode examen." },
   { date: "2026-11-12", icon: "⏯️", title: "Dossiers : reprendre, revoir la correction, refaire", to: "/dossiers",
@@ -18,8 +20,6 @@ export const NEWS: NewsItem[] = [
     text: "16 questions au format du prof sur Kearns 2017 (étude cas-témoins nichée et cohorte rétrospective), corrigées proposition par proposition. L'article est à lire à côté, avec la traduction d'un clic." },
   { date: "2026-11-11", icon: "📄", title: "Article LCA EDN 2026 : partiel blanc sur BEST-CLI", ue: "LCA", to: "/dossiers",
     text: "Un vrai article du NEJM (chirurgie ou endovasculaire dans l'ischémie critique), 23 questions au format des TD, l'article en PDF à côté. Rédigé par Onur GULER avec Claude." },
-  { date: "2026-11-15", icon: "🗺️", title: "Le parcours a son onglet", to: "/parcours",
-    text: "Ton parcours façon Duolingo (unités, leçons de 10 QCM, couronnes en or 👑) quitte l'accueil et passe dans l'onglet « Parcours », pour garder un accueil léger." },
   { date: "2026-11-11", icon: "🎯", title: "170 QCM d'entraînement au partiel de LCA", ue: "LCA", to: "/dossiers",
     text: "5 articles fictifs au format du partiel (essai émulé, essais randomisés, non-infériorité, cohorte), plus des QCM d'épidémiologie, d'hygiène et de cours, corrigés proposition par proposition. Les QCM d'Onur GULER, merci à lui !" },
   { date: "2026-11-11", icon: "📰", title: "Annales de LCA : ECN, ECNi et partiels de D1", ue: "LCA", to: "/dossiers",
