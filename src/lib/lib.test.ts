@@ -489,3 +489,29 @@ describe("récap du mois", async () => {
     expect(monthLabel("2026-11")).toBe("novembre 2026");
   });
 });
+
+describe("mélange des propositions", () => {
+  const base = (texts: string[], explanation: string | null = null) => ({
+    type: "multi",
+    explanation,
+    options: texts.map((text, i) => ({ key: "ABCDE"[i], text })),
+  });
+
+  it("mélange les clés sans en perdre", async () => {
+    const { optionOrder } = await import("./shuffle");
+    const q = base(["un", "deux", "trois", "quatre", "cinq"]);
+    const o = optionOrder(q)!;
+    expect([...o].sort()).toEqual(["A", "B", "C", "D", "E"]);
+  });
+
+  it("garde l'ordre quand une proposition renvoie à une autre", async () => {
+    const { optionOrder } = await import("./shuffle");
+    expect(optionOrder(base(["x", "y", "A et B sont justes", "z", "Toutes les propositions précédentes sont fausses"]))).toBeUndefined();
+    expect(optionOrder(base(["x", "y", "z"], "L'item C est faux."))).toBeUndefined();
+  });
+
+  it("ne touche pas aux QROC", async () => {
+    const { optionOrder } = await import("./shuffle");
+    expect(optionOrder({ type: "qroc", explanation: null, options: [] })).toBeUndefined();
+  });
+});

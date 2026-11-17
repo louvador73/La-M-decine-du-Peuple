@@ -15,9 +15,11 @@ interface Props {
   reportable?: boolean; // affiche « Signaler ce QCM » (pas dans les aperçus de l'admin)
   onSkip?: () => void;  // affiche « Passer » en haut à droite, à côté des tags
   skipDisabled?: boolean;
+  /** Ordre d'affichage des propositions (clés) : les lettres affichées suivent la position, pas la clé. */
+  order?: string[];
 }
 
-export function QuestionView({ question: q, answer, onChange, corrected, result, tags, meta, reportable, onSkip, skipDisabled }: Props) {
+export function QuestionView({ question: q, answer, onChange, corrected, result, tags, meta, reportable, onSkip, skipDisabled, order }: Props) {
   const [zoom, setZoom] = useState(false);
   const readOnly = corrected || !onChange;
 
@@ -29,6 +31,12 @@ export function QuestionView({ question: q, answer, onChange, corrected, result,
       onChange!({ ...answer, selected: has ? answer.selected.filter((k) => k !== key) : [...answer.selected, key] });
     }
   }
+
+  const shown = order && order.length === q.options.length
+    ? order.map((k) => q.options.find((o) => o.key === k)).filter((o): o is NonNullable<typeof o> => !!o)
+    : q.options;
+  const display = shown.length === q.options.length ? shown : q.options;
+  const letterOf = (key: string, i: number) => (display === q.options ? key : String.fromCharCode(65 + i));
 
   const qTags = (q.tag_ids ?? []).map((id) => tags?.get(id)).filter(Boolean) as Tag[];
 
@@ -79,7 +87,7 @@ export function QuestionView({ question: q, answer, onChange, corrected, result,
         </div>
       ) : (
         <div className="options" role={q.type === "single" ? "radiogroup" : "group"}>
-          {q.options.map((o) => {
+          {display.map((o, i) => {
             const sel = answer.selected.includes(o.key);
             let cls = "opt" + (sel ? " sel" : "");
             let tag = "";
@@ -94,7 +102,7 @@ export function QuestionView({ question: q, answer, onChange, corrected, result,
                 type="button" key={o.key} className={cls} onClick={() => toggle(o.key)}
                 disabled={readOnly} aria-pressed={sel}
               >
-                <span className={"opt-l" + (q.type === "single" ? " round" : "")}>{o.key}</span>
+                <span className={"opt-l" + (q.type === "single" ? " round" : "")}>{letterOf(o.key, i)}</span>
                 <span className="opt-t">
                   {o.text}
                   {corrected && o.explanation && <span className="why">{o.explanation}</span>}

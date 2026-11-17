@@ -12,6 +12,7 @@ import { levelFor, rankFor, xpFor } from "../lib/game";
 import { emptyAnswer, isAnswered, overrideCorrect, scoreAnswer, type Adjust, type AnswerValue, type Result } from "../lib/scoring";
 import type { Schedule } from "../lib/srs";
 import { clearSession, markCommitted, saveSession, type SavedSlot } from "../lib/savedSession";
+import { optionOrder } from "../lib/shuffle";
 import type { CaseFile, Question, StudyMode, Tag } from "../types";
 
 interface Props {
@@ -77,6 +78,12 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
   const [now, setNow] = useState(Date.now());
   const [duration, setDuration] = useState<number | null>(null);
   const topRef = useRef<HTMLDivElement>(null);
+  // Ordre des propositions tiré une fois par QCM et par session (nouvel ordre à chaque nouvelle tentative).
+  const orders = useRef(new Map<string, string[] | undefined>());
+  const orderFor = (qq: Question) => {
+    if (!orders.current.has(qq.id)) orders.current.set(qq.id, optionOrder(qq));
+    return orders.current.get(qq.id);
+  };
   const { profile } = useAuth();
   // Effets de jeu : XP de départ (pour annoncer le passage de niveau), combo, sons.
   const [baseXp, setBaseXp] = useState<number | null>(null);
@@ -301,7 +308,7 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
       <>
         {timedOut && <div className="alert">⏱️ Temps écoulé : tes réponses ont été envoyées automatiquement (une question sans réponse compte 0).</div>}
         {stopped && <div className="alert duel-stopped">🏁 {stopped}</div>}
-        <Summary mode={mode} label={label} questions={questions} slots={slots} tags={tags} duration={duration} onExit={onExit} />
+        <Summary orderFor={orderFor} mode={mode} label={label} questions={questions} slots={slots} tags={tags} duration={duration} onExit={onExit} />
         {levelUpView}
       </>
     );
@@ -369,6 +376,7 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
           reportable
           onSkip={!sequential && !corrected ? skip : undefined}
           skipDisabled={saving}
+          order={orderFor(q)}
         />
 
         {corrected && slot.result && (
@@ -519,7 +527,8 @@ function CaseIntro({ file, step }: { file: CaseFile; step?: number | null }) {
   );
 }
 
-function Summary({ mode, label, questions, slots, tags, duration, onExit }: {
+function Summary({ orderFor, mode, label, questions, slots, tags, duration, onExit }: {
+  orderFor: (q: Question) => string[] | undefined;
   mode: StudyMode;
   label?: string;
   questions: Question[];
@@ -567,7 +576,7 @@ function Summary({ mode, label, questions, slots, tags, duration, onExit }: {
             </button>
             {open === i && (
               <div className="res-body">
-                <QuestionView question={q} answer={s.answer} corrected result={s.result} tags={tags} reportable />
+                <QuestionView question={q} answer={s.answer} corrected result={s.result} tags={tags} reportable order={orderFor(q)} />
               </div>
             )}
           </div>
