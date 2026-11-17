@@ -235,11 +235,11 @@ function check(cond, msg) {
     await page.click(".strip-n >> nth=2");
     for (const l of ["A", "B"]) await page.click(`.opt:has(.opt-l:text-is('${l}'))`);
     await page.click("button:has-text('Valider')");
-    // « Pas besoin d'ancrage » à côté du message d'ancrage : bascule, annulable avant l'enregistrement
-    await page.click(".fb-line button:has-text(\"Pas besoin d'ancrage\")");
-    check((await page.textContent(".fb-line")).includes("Pas d'ancrage pour ce QCM"), "« Pas besoin d'ancrage » → message affiché");
+    // « Supprimer de l'ancrage » à côté du message d'ancrage : bascule, annulable avant l'enregistrement
+    await page.click(".fb-line button:has-text(\"Supprimer de l'ancrage\")");
+    check((await page.textContent(".fb-line")).includes("Pas d'ancrage pour ce QCM"), "« Supprimer de l'ancrage » → message affiché");
     await page.click(".fb-line button:has-text('Annuler')");
-    check((await page.textContent(".fb-line")).includes("ancrage ·"), "« Pas besoin d'ancrage » annulé → repart en ancrage");
+    check((await page.textContent(".fb-line")).includes("ancrage ·"), "« Supprimer de l'ancrage » annulé → repart en ancrage");
     await page.click("text=Terminer");
     await page.waitForSelector("text=Session terminée");
     await shot("08-libre-resultats");
@@ -284,7 +284,7 @@ function check(cond, msg) {
       backend.db.cards = savedCards;
     }
 
-    // « Pas besoin d'ancrage » : la réponse est enregistrée, mais le QCM sort de l'ancrage
+    // « Supprimer de l'ancrage » : la réponse est enregistrée, mais le QCM sort de l'ancrage
     {
       const before = backend.db.attempts.length;
       const savedCards = JSON.parse(JSON.stringify(backend.db.cards));
@@ -296,11 +296,11 @@ function check(cond, msg) {
       await page.click(".opt >> nth=0");
       await page.click("button:has-text('Valider')");
       await page.waitForSelector(".feedback");
-      await page.click(".fb-line button:has-text(\"Pas besoin d'ancrage\")");
+      await page.click(".fb-line button:has-text(\"Supprimer de l'ancrage\")");
       await page.click("button.end-btn");
       await page.waitForSelector("text=Session terminée");
       check(backend.db.attempts.length === before + 1 && inAncrage() === ancrageBefore - 1,
-        "« Pas besoin d'ancrage » : réponse enregistrée, QCM retiré de l'ancrage");
+        "« Supprimer de l'ancrage » : réponse enregistrée, QCM retiré de l'ancrage");
       await page.click("button:has-text('Terminer')");
       backend.db.attempts.length = before;
       backend.db.cards = savedCards;
@@ -374,7 +374,8 @@ function check(cond, msg) {
         && (await page.locator(".opt[aria-pressed=true]").count() >= 1 || (await page.locator(".qroc-input").count() > 0 && await page.inputValue(".qroc-input") === "test")),
         "reprise : au 2e QCM, avec la réponse commencée gardée");
       check(backend.db.attempts.length === before + 1, "reprise : la 1re réponse n'est pas enregistrée deux fois");
-      await page.click("button.link:has-text('Quitter')");
+      await page.click(".nav >> text=Accueil");
+      await page.click(".nav >> text=S'entraîner");
       await page.waitForSelector(".resume-card");
       await page.click(".resume-card button:has-text('Abandonner')");
       await page.waitForSelector(".resume-card", { state: "detached" });
@@ -404,7 +405,8 @@ function check(cond, msg) {
     await page.click(".node.current");
     await page.waitForSelector(".session >> text=leçon");
     check(true, "parcours : la leçon se lance en mode libre");
-    await page.click(".session button.link:has-text('Quitter')");
+    await page.click(".session button.end-btn:has-text('Fin de la session')");
+    await page.click("button:has-text('Terminer')");
     await page.waitForSelector(".path");
     await page.click(".nav >> text=Accueil");
     await page.waitForSelector("[data-daily]");
@@ -425,7 +427,8 @@ function check(cond, msg) {
     await page.click("text=Lancer l'ancrage");
     await page.waitForSelector(".badge:has-text('Ancrage')");
     check(true, "le bouton de l'accueil lance directement l'ancrage");
-    await page.click("text=Quitter");
+    await page.click("button.end-btn:has-text('Fin de la session')");
+    await page.click("button:has-text('Terminer')");
     await page.click(".nav >> text=S'entraîner");
     await page.click(".modes >> text=Ancrage");
     await page.waitForSelector("text=Réviser maintenant");
@@ -745,7 +748,7 @@ function check(cond, msg) {
     await page.click("button:has-text('Refaire le dossier')");
     await page.click(".opt >> text=ECG 18 dérivations");
     await page.click("button:has-text('Valider')");
-    await page.click("button.link:has-text('Quitter')");
+    await page.click("button.link:has-text('Fin de la session')");
     await page.waitForSelector(".case-tile:has-text('Douleur thoracique') .case-go:has-text('Reprendre')");
     await page.click(".case-tile:has-text('Douleur thoracique')");
     await page.waitForSelector("button:has-text('Reprendre à la question 2')");

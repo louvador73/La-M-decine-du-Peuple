@@ -184,6 +184,18 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
     }
   }
 
+  // « Supprimer de l'ancrage » avant de répondre : le QCM sort tout de suite de l'ancrage (il n'y revient pas, même si la réponse est fausse).
+  async function dropBeforeAnswer() {
+    setError(null);
+    try {
+      await removeFromAncrage(q.id);
+      setSchedules((m) => { const n = new Map(m!); n.delete(q.id); return n; });
+      patch(idx, { noAnchor: true });
+    } catch (e) {
+      setError(`Impossible de supprimer ce QCM de l'ancrage : ${(e as Error).message}`);
+    }
+  }
+
   // En dossier progressif, on ne peut pas aller au-delà de la première question non validée.
   const validated = (s: Slot) => Boolean(s.result || s.locked);
   const firstOpen = slots.findIndex((s) => !validated(s));
@@ -308,6 +320,10 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
   }
 
   const corrected = !isColle && slot.result !== null;
+  // Libre et ancrage (hors dossiers) : « Fin de la session » arrête ici et montre le bilan des QCM déjà corrigés.
+  const endWithSummary = (mode === "libre" || mode === "ancrage") && !sequential;
+  // « Supprimer de l'ancrage » avant même de répondre : seulement pour un QCM actuellement en ancrage.
+  const inAncrage = !isColle && !corrected && !slot.noAnchor && schedules.get(q.id)?.state === "ancrage";
 
   return (
     <div className="session" ref={topRef}>
@@ -321,15 +337,15 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
         {!isColle && combo >= 2 && (
           <span key={combo} className={"combo-pill" + (combo >= 5 ? " hot" : "")} title="Bonnes réponses d'affilée">🔥 x{combo}</span>
         )}
-        <button type="button" className={"link sound-btn" + (mode === "libre" && !sequential ? "" : " push")}
+        <button type="button" className={"link sound-btn" + (endWithSummary ? "" : " push")}
           aria-label={sound ? "Couper les sons" : "Activer les sons"} title={sound ? "Couper les sons" : "Activer les sons"}
           onClick={() => { setSoundOn(!sound); setSound(!sound); }}>{sound ? "🔊" : "🔇"}</button>
-        {mode === "libre" && !sequential && (
+        {endWithSummary ? (
           <button type="button" className="btn end-btn push" disabled={saving} onClick={endSession}
             title="Arrêter ici et voir le bilan des QCM déjà corrigés">
             Fin de la session
           </button>
-        )}
+        ) : (
         <button type="button" className="link" onClick={() => {
           const leave = exam ? confirm(timeLimitMs
             ? "Quitter l'épreuve ? Tes réponses ne seront pas enregistrées, et le chrono continue de tourner si tu reviens."
@@ -343,7 +359,8 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
             if (!isColle) commit(idx).catch(() => undefined);
             onExit();
           }
-        }}>Quitter</button>
+        }}>Fin de la session</button>
+        )}
       </div>
       <div className="progress"><span style={{ width: `${(100 * idx) / questions.length}%` }} /></div>
 
@@ -390,6 +407,14 @@ export function StudySession({ mode, questions, tags, timed, sequential, exam, c
         {slot.skipped && !corrected && <div className="alert">QCM passé : il ne compte pas. Tu peux encore y répondre si tu veux.</div>}
         {exam && slot.locked && <div className="alert">Réponse validée. La correction sera donnée à la fin du dossier.</div>}
         {error && <div className="alert bad">{error}</div>}
+
+        {inAncrage && (
+          <div className="fb-line drop-anchor">
+            <button type="button" className="chip no-anchor" onClick={dropBeforeAnswer}
+              title="Ce QCM n'est plus utile : il sort de l'ancrage et ne reviendra plus en révision">Supprimer de l'ancrage</button>
+          </div>
+        )}
+        {!isColle && !corrected && slot.noAnchor && <div className="fb-line drop-anchor"><span className="muted">⚓ Supprimé de l'ancrage : il ne reviendra plus en révision.</span></div>}
 
         <div className="actions">
           {idx > 0 && <button type="button" className="btn" onClick={() => go(idx - 1)}>Précédente</button>}
@@ -474,7 +499,7 @@ function Feedback({ question, result, adjust, committed, preview, current, noAnc
         <span>{line}</span>
         {!noAnchor && target?.state === "ancrage" && (
           <button type="button" className="chip no-anchor" onClick={onNoAnchor}
-            title="Erreur d'inattention ou QCM sans intérêt : il ne sera pas proposé en ancrage">Pas besoin d'ancrage</button>
+            title="Erreur d'inattention ou QCM sans intérêt : il ne sera pas proposé en ancrage">Supprimer de l'ancrage</button>
         )}
         {noAnchor && !committed && <button type="button" className="chip no-anchor" onClick={onNoAnchor}>Annuler</button>}
       </div>
