@@ -1,0 +1,122 @@
+# SQI
+% Facile
+Q* Quel est le mécanisme d'action de la digoxine à l'origine de son effet inotrope positif ?
++ L'inhibition de la pompe Na+/K+-ATPase | Vrai : liaison réversible à la sous-unité α, en compétition avec le K+.
+- Le blocage des canaux calciques de type L | Faux : c'est le mécanisme du vérapamil et du diltiazem.
+- La stimulation des récepteurs β1 | Faux : la digoxine diminue au contraire le tonus sympathique.
+- L'activation des récepteurs purinergiques A1 | Faux : c'est le mécanisme de l'adénosine.
+- Le blocage du canal potassique IKr | Faux : c'est le mécanisme des antiarythmiques de classe III.
+! Digoxine : inhibe la Na+/K+-ATPase → ↑ Na+ intracellulaire → moins de sortie de Ca2+ par l'échangeur → ↑ Ca2+ libéré → inotrope +.
+Q* Quel est le seul digitalique actuellement commercialisé ?
++ La digoxine | Vrai : administrée par voie orale ou injectable.
+- La digitaline | Faux : c'est le nom historique du principe actif identifié par Withering, plus commercialisé.
+- L'adénosine | Faux : antiarythmique hors classification, non digitalique.
+- L'amiodarone | Faux : antiarythmique de classe III.
+- La dobutamine | Faux : ce n'est pas un digitalique.
+! Seule la digoxine est commercialisée (glycoside cardiaque issu de la digitale).
+Q* Quels sont les premiers signes d'un surdosage en digoxine ?
++ Les troubles digestifs (anorexie, nausées, vomissements) | Vrai : premiers signes de surdosage selon le cours.
+- La cupule digitalique | Faux : c'est un signe d'imprégnation, pas de surdosage.
+- Une fibrose pulmonaire | Faux : c'est un effet de l'amiodarone.
+- Une gynécomastie | Faux : c'est un effet de la spironolactone.
+- Une toux sèche | Faux : c'est un effet des IEC.
+! Surdosage digitalique : d'abord digestif, puis troubles visuels (dyschromatopsie), neurologiques et surtout cardiaques.
+Q Concernant les effets de la digoxine aux concentrations thérapeutiques, quelles propositions sont exactes ?
++ Elle a un effet chronotrope négatif | Vrai : elle diminue l'automaticité.
++ Elle a un effet dromotrope négatif | Vrai : elle ralentit la conduction auriculo-ventriculaire.
+- Elle augmente le tonus sympathique | Faux : elle augmente le tonus vagal et diminue le tonus sympathique.
+- Elle a un effet inotrope négatif | Faux : elle est inotrope positive.
+- Elle a un effet bathmotrope positif dès les faibles concentrations | Faux : l'effet bathmotrope positif apparaît à des concentrations plus élevées.
+! Digoxine : inotrope +, chronotrope −, dromotrope − ; bathmotrope + aux concentrations élevées (toxicité).
+Q* Dans quelle situation l'adénosine est-elle le traitement d'urgence ?
++ Une tachycardie jonctionnelle | Vrai : elle provoque la conversion en rythme sinusal.
+- Une crise d'asthme | Faux : l'asthme est une contre-indication de l'adénosine.
+- Un BAV du 3e degré | Faux : le BAV est une contre-indication (sauf patient appareillé).
+- Une intoxication digitalique avec bradycardie | Faux : on utilise l'atropine.
+- Une hypertension artérielle | Faux : ce n'est pas une indication.
+! Adénosine IV : traitement d'urgence des tachycardies jonctionnelles (y compris WPW), sous surveillance du rythme.
+% Moyen
+Q Concernant la pharmacocinétique de la digoxine, quelles propositions sont exactes ?
++ Son élimination est essentiellement rénale sous forme inchangée | Vrai : d'où le risque d'intoxication en cas d'insuffisance rénale.
++ Son principal réservoir tissulaire est le muscle squelettique | Vrai : volume de distribution large (5 l/kg).
+- L'hémodialyse est très efficace en cas d'intoxication | Faux : le large volume de distribution l'explique peu efficace.
+- Elle est fortement liée aux protéines plasmatiques | Faux : elle circule surtout sous forme libre (80 %), d'où sa rapidité d'action.
+- Sa demi-vie est de quelques secondes | Faux : c'est celle de l'adénosine ; la digoxine a une demi-vie d'environ 36 h.
+! Digoxine : forme libre, Vd 5 l/kg (muscle), t½ 36 h, élimination rénale inchangée, une prise par jour.
+Q Quels médicaments augmentent la toxicité de la digoxine ?
++ Les diurétiques hypokaliémiants | Vrai : l'hypokaliémie majore l'effet bathmotrope positif.
++ Le calcium par voie intraveineuse | Vrai : calcithérapie IV contre-indiquée.
+- Le phénobarbital | Faux : il diminue les concentrations plasmatiques de digoxine.
++ Les corticoïdes | Vrai : médicaments hypokaliémiants.
+- La phénytoïne | Faux : elle diminue les concentrations de digoxine (et sert à traiter l'hyperexcitabilité).
+! Toxicité digitalique majorée par l'hypokaliémie (diurétiques, laxatifs, corticoïdes, amphotéricine B) et le calcium IV.
+Q Une femme de 84 ans, amaigrie, insuffisante rénale, est traitée par digoxine pour une FA rapide. Quelles propositions sont exactes ?
++ La dose d'entretien chez le sujet âgé est de 0,125 mg par jour | Vrai : contre 0,25 mg chez l'adulte.
++ Un suivi thérapeutique pharmacologique est conseillé | Vrai : marge thérapeutique très étroite, surtout chez le sujet âgé insuffisant rénal.
+- La digoxine a ici un effet antiarythmique direct qui réduit la FA | Faux : elle n'a pas d'effet antiarythmique direct, elle ralentit la fréquence ventriculaire.
++ Le terrain (âge, amaigrissement, fonction rénale altérée) favorise l'intoxication | Vrai : contre-indication relative du cours.
+- La concentration thérapeutique visée est supérieure à 3 ng/ml | Faux : elle est de 0,9 à 2 ng/ml ; la toxicité apparaît généralement au-delà de 2 ng/ml.
+! Digoxine chez le sujet âgé : 0,125 mg/j, dosage plasmatique (cible 0,9-2 ng/ml), terrain à risque d'intoxication.
+Q Concernant la place de la digoxine dans l'insuffisance cardiaque, quelles propositions sont exactes ?
++ Elle a un effet neutre sur la mortalité | Vrai : elle améliore les symptômes sans réduire la mortalité.
++ Elle est indiquée en cas de FA associée pour ralentir la fréquence ventriculaire | Vrai : indication retenue.
+- Elle est un traitement de première intention, avant les IEC et les bêtabloquants | Faux : elle est utilisée en recours après les traitements ayant prouvé un bénéfice sur la mortalité.
+- Son efficacité repose uniquement sur l'effet inotrope | Faux : la réduction du tonus sympathique (baroréflexe) y contribue largement.
+- Il est souhaitable d'arrêter une digoxine bien tolérée lors d'une hospitalisation | Faux : son arrêt a été associé à plus de réadmissions et de décès.
+! Digoxine dans l'IC : neutre sur la mortalité, utile si FA ou en recours ; ne pas arrêter un traitement bien toléré.
+Q Concernant l'adénosine, quelles propositions sont exactes ?
++ Elle agit surtout via les récepteurs A1, en diminuant l'AMPc | Vrai : inhibition du courant calcique entrant lent.
+- Sa demi-vie est allongée en cas d'insuffisance rénale | Faux : sa demi-vie, de quelques secondes, ne semble pas modifiée par l'insuffisance rénale.
++ Ses effets sont potentialisés par le dipyridamole | Vrai : il inhibe son métabolisme et peut multiplier ses effets par 4.
+- Le café potentialise ses effets | Faux : les bases xanthiques (théophylline, thé, café) l'antagonisent.
+- Elle est contre-indiquée en association avec la digoxine | Faux : le cours précise qu'elle peut être associée à la digoxine et aux AAR des classes I à IV.
+! Adénosine : récepteurs A1 (↓ AMPc, ↓ conduction AV), t½ de quelques secondes ; potentialisée par le dipyridamole, antagonisée par les xanthines.
+% Difficile
+Q Quelles sont des contre-indications absolues de la digoxine ?
++ Une FA associée à un syndrome de Wolff-Parkinson-White | Vrai : risque d'accélération de la conduction sur le faisceau accessoire.
++ Une cardiomyopathie hypertrophique obstructive | Vrai : de même que le rétrécissement aortique serré.
+- Un BAV du 1er degré | Faux : c'est une contre-indication relative (surveillance clinique et ECG stricte).
++ Une hypokaliémie | Vrai : elle augmente la toxicité myocardique et favorise les troubles du rythme ventriculaire.
+- Une insuffisance rénale sévère | Faux : contre-indication relative, imposant de réduire les doses et de doser la digoxinémie.
+! CI absolues : BAV 2-3 non appareillé, hyperexcitabilité ventriculaire, hypoK+, FA + WPW, CMH obstructive, RA serré, cardiothyréose, calcium IV.
+Q Concernant l'ECG d'un patient sous digoxine à dose thérapeutique, quelles propositions sont exactes ?
++ Un sous-décalage du ST en cupule témoigne d'une imprégnation | Vrai : ce n'est pas un signe de surdosage.
+- La cupule digitalique impose l'arrêt immédiat du traitement | Faux : c'est un signe d'imprégnation, pas de toxicité.
++ L'intervalle QT est raccourci | Vrai : modification ECG aux doses thérapeutiques.
+- L'intervalle QT est allongé | Faux : la digoxine raccourcit le QT.
++ Une bradycardie sinusale ou un ralentissement d'une FA sont fréquents | Vrai : par ralentissement de la conduction AV.
+! Imprégnation digitalique : cupule (précordiales gauches), QT court, T aplaties ou négatives, bradycardie ; ESV = signe d'alerte.
+# DP Intoxication digitalique
+@ Un homme de 79 ans, traité par digoxine et furosémide pour une insuffisance cardiaque avec FA, consulte pour des vomissements depuis 3 jours et une vision « jaune ». L'ECG montre des extrasystoles ventriculaires bigéminées. La kaliémie est à 2,9 mmol/l.
+% Moyen
+Q Quels éléments de ce tableau orientent vers une intoxication digitalique ?
++ Les vomissements | Vrai : les troubles digestifs sont les premiers signes de surdosage.
++ La dyschromatopsie | Vrai : trouble visuel caractéristique.
++ Les extrasystoles ventriculaires bigéminées | Vrai : trouble de l'excitabilité, signe d'alerte.
+- La FA en elle-même | Faux : elle est l'indication du traitement, pas un signe d'intoxication.
+- La prise de furosémide | Faux : ce n'est pas un signe, mais un facteur favorisant par l'hypokaliémie.
+! Intoxication digitalique : digestif + visuel (dyschromatopsie) + neurologique + troubles du rythme et de la conduction.
+% Difficile
+Q Concernant les facteurs ayant favorisé cette intoxication, quelles propositions sont exactes ?
++ L'hypokaliémie induite par le furosémide majore la toxicité de la digoxine | Vrai : interaction listée dans le tableau du cours.
++ L'âge avancé est un terrain favorisant | Vrai : surtout avec amaigrissement et fonction rénale altérée.
+- La digoxine étant métabolisée par le foie, la fonction rénale n'intervient pas | Faux : son élimination est essentiellement rénale sous forme inchangée.
++ Les vomissements prolongés peuvent aggraver la déplétion potassique | Vrai : pertes digestives associées au diurétique.
+- La correction de la kaliémie aggraverait la toxicité | Faux : c'est l'hypokaliémie qui majore la toxicité.
+! Facteurs d'intoxication : hypokaliémie (diurétiques, vomissements), âge, insuffisance rénale, interactions.
+% Difficile
+Q Quelle est la conduite à tenir immédiate devant ce surdosage ?
++ Arrêter la digoxine | Vrai : premier geste du surdosage thérapeutique.
+- Administrer de l'isoprénaline | Faux : à éviter, risque accru de troubles du rythme ventriculaire.
++ En cas de bradycardie, administrer de l'atropine | Vrai : conduite d'urgence du cours.
+- Prescrire de l'amiodarone pour traiter les extrasystoles | Faux : il faut s'abstenir d'antiarythmiques classiques.
++ En cas d'hyperexcitabilité myocardique, utiliser la lidocaïne ou la phénytoïne | Vrai : classe Ib, indication conservée.
+! Surdosage digitalique : arrêt, repos ; atropine si bradycardie ; lidocaïne/phénytoïne si hyperexcitabilité ; pas d'autres antiarythmiques ni d'isoprénaline.
+% Difficile
+Q Le patient présente secondairement une tachycardie ventriculaire. Concernant les fragments Fab antidigoxine, quelles propositions sont exactes ?
++ Ils sont indiqués en cas de toxicité mettant en jeu le pronostic vital | Vrai : arythmies ventriculaires graves ou BAV résistant à l'atropine.
++ Ils forment des complexes inactifs avec la digoxine libre extracellulaire | Vrai : la digoxine intracellulaire diffuse alors vers l'extérieur, où elle est neutralisée.
++ Ils exposent à un risque de choc anaphylactique | Vrai : immunoglobulines de mouton.
+- La dose est la même quelle que soit la quantité de digoxine | Faux : elle dépend de la quantité de digoxine à neutraliser.
+- L'hémodialyse est une alternative aussi efficace | Faux : elle est peu efficace (large volume de distribution).
+! Fab antidigoxine : antidote spécifique si menace vitale ; dose selon la quantité à neutraliser ; risque anaphylactique.

@@ -1,0 +1,130 @@
+# SQI
+% Facile
+Q* Par définition, un diurétique est un médicament qui :
++ Augmente le volume des urines de 24 heures | Vrai : c'est la définition même de la diurèse augmentée.
+- Augmente le nombre des mictions | Faux : l'augmentation du nombre de mictions est la pollakiurie, à distinguer de la diurèse.
+- Diminue l'élimination urinaire de sodium | Faux : la plupart des diurétiques augmentent l'élimination urinaire de sodium, suivie de celle d'eau.
+- Agit uniquement sur la réabsorption d'eau sans modifier la natriurèse | Faux : ce sont les aquarétiques (antagonistes de la vasopressine), pas les diurétiques classiques.
+- Augmente la réabsorption tubulaire du sodium | Faux : c'est l'inverse, ils s'opposent à la réabsorption du sodium.
+! Diurétique = augmente la diurèse de 24 h, par augmentation de la natriurèse (« salidiurétique ») ; ne pas confondre avec la pollakiurie.
+Q* Sur quelle cible agissent les diurétiques de l'anse ?
++ Le cotransporteur Na+/K+/2Cl– de la branche ascendante large de l'anse de Henlé | Vrai : ils le bloquent au pôle luminal.
+- Le cotransporteur Na+/Cl– du segment cortical de dilution | Faux : c'est la cible des thiazidiques.
+- Le récepteur aux minéralocorticoïdes | Faux : c'est la cible des antagonistes de l'aldostérone.
+- Le canal sodique de la cellule principale du tubule distal | Faux : c'est la cible de l'amiloride et du triamtérène.
+- L'anhydrase carbonique du tube proximal | Faux : c'est la cible de l'acétazolamide.
+! Anse = NKCC2 (Na+/K+/2Cl–) ; thiazidiques = NCC (Na+/Cl–) ; amiloride = canal sodique ; spironolactone = récepteur minéralocorticoïde.
+Q* Quel diurétique est un antagoniste de l'aldostérone ?
++ La spironolactone | Vrai : elle entre en compétition avec l'aldostérone sur le récepteur aux minéralocorticoïdes.
+- L'amiloride | Faux : diurétique d'épargne potassique NON antagoniste de l'aldostérone (bloque le canal sodique).
+- Le furosémide | Faux : diurétique de l'anse.
+- L'indapamide | Faux : diurétique apparenté aux thiazidiques.
+- L'acétazolamide | Faux : inhibiteur de l'anhydrase carbonique.
+! Antagonistes de l'aldostérone : spironolactone, canrénoate de potassium (IV), éplérénone.
+Q Quels diurétiques sont hypokaliémiants ?
++ L'hydrochlorothiazide | Vrai : les thiazidiques augmentent l'excrétion urinaire de potassium.
+- L'amiloride | Faux : il est hyperkaliémiant (épargne potassique).
++ Le furosémide | Vrai : les diurétiques de l'anse sont hypokaliémiants.
+- L'éplérénone | Faux : antagoniste de l'aldostérone, donc hyperkaliémiant.
+- Le triamtérène | Faux : épargne potassique, hyperkaliémiant.
+! Hypokaliémiants : thiazidiques et anse ; hyperkaliémiants : anti-aldostérone, amiloride, triamtérène.
+Q* Quelle classe de diurétiques a l'effet natriurétique le plus puissant (« high ceiling diuretics ») ?
++ Les diurétiques de l'anse | Vrai : ils inhibent 20 à 25 % du sodium filtré.
+- Les diurétiques thiazidiques | Faux : leur effet ne dépasse pas 10 % du sodium filtré.
+- Les antagonistes de l'aldostérone | Faux : 1 à 3 % du sodium filtré.
+- Les inhibiteurs de l'anhydrase carbonique | Faux : effet très limité (3 à 5 %).
+- L'amiloride | Faux : effet faible (1 à 2 %), intérêt surtout l'épargne potassique.
+! Diurétiques de l'anse = diurétiques « à plafond élevé », les plus efficaces sur la natriurèse.
+Q* Quel effet indésirable est propre à la spironolactone et n'est pas observé avec l'éplérénone ?
++ La gynécomastie | Vrai : liée à l'effet anti-androgène de la spironolactone.
+- L'hyperkaliémie | Faux : elle est commune aux deux anti-aldostérone.
+- L'hypokaliémie | Faux : les anti-aldostérone sont hyperkaliémiants.
+- L'ototoxicité | Faux : c'est un effet du furosémide à fortes doses.
+- L'hypercalcémie | Faux : c'est un effet (rare) des thiazidiques.
+! Éplérénone = antagonisme sélectif du récepteur minéralocorticoïde, sans effet anti-androgène : pas de gynécomastie.
+% Moyen
+Q Concernant les diurétiques thiazidiques, quelles propositions sont exactes ?
++ Ils inhibent le cotransporteur Na+/Cl– du segment cortical de dilution | Vrai : face luminale des cellules de ce segment.
+- Ils augmentent la calciurèse | Faux : ils stimulent la réabsorption du calcium (effet anticalciurétique).
++ Ils sont un des traitements de première intention de l'HTA | Vrai : selon les recommandations rappelées dans le cours.
+- Ils restent efficaces en cas d'insuffisance rénale sévère | Faux : ils sont contre-indiqués si la clairance est < 30 ml/min et perdent leur efficacité.
++ Ils peuvent entraîner une hyperuricémie | Vrai : par augmentation de la réabsorption proximale d'acide urique (crises de goutte).
+! Thiazidiques : NCC, anticalciurétiques, hypokaliémiants, hyperuricémiants, 1re intention dans l'HTA, CI si DFG < 30 ml/min.
+Q Une femme de 72 ans, de faible poids, traitée par furosémide à forte dose avec un régime désodé strict, présente des vertiges et une hypotension orthostatique. Quelles propositions sont exactes ?
++ Il s'agit probablement d'une déshydratation extracellulaire aiguë par déplétion sodée | Vrai : situation typique chez le sujet âgé de faible poids sous diurétique de l'anse.
++ L'hématocrite et la protidémie sont augmentés | Vrai : signes biologiques d'hémoconcentration.
+- La natrémie est initialement très abaissée | Faux : la fuite sodée s'accompagne d'une fuite d'eau équivalente, la natrémie n'est pas initialement diminuée.
+- Le traitement repose sur une restriction hydrique | Faux : il repose sur une recharge sodée, le plus souvent par sérum salé isotonique.
+- Le risque est plus faible qu'avec un thiazidique | Faux : il est plus marqué avec les diurétiques de l'anse, à effet natriurétique plus puissant.
+! Déplétion sodée aiguë : sujet âgé, anse à forte dose + régime désodé ; hypovolémie, natrémie normale au début ; traitement = sérum salé isotonique.
+Q Concernant l'hyperkaliémie sous diurétique d'épargne potassique, quelles situations majorent le risque ?
++ L'association à un IEC ou un ARA II | Vrai : les bloqueurs du SRAA induisent un hypoaldostéronisme.
++ Le diabète sucré | Vrai : par hyporéninisme-hypoaldostéronisme et défaut d'insuline.
+- L'association à un laxatif stimulant | Faux : les laxatifs stimulants sont hypokaliémiants.
++ L'insuffisance rénale, surtout chez le sujet âgé | Vrai : situation à risque citée par le cours.
+- L'association à un thiazidique | Faux : l'association hypo- et hyperkaliémiant est plutôt favorable vis-à-vis de la kaliémie.
+! Hyperkaliémie sous épargneurs de K+ : sels de K+, AINS, bloqueurs du SRAA, héparine, triméthoprime, diabète, insuffisance rénale.
+Q Concernant l'hypokaliémie induite par les diurétiques, quelles propositions sont exactes ?
++ Elle est souvent associée à une alcalose métabolique | Vrai : association classique sous thiazidiques et diurétiques de l'anse.
+- Elle se traduit à l'ECG par des ondes T amples et pointues | Faux : ce sont des signes d'hyperkaliémie ; l'hypokaliémie aplatit les ondes T.
++ Elle peut entraîner des ondes U et un allongement du QT | Vrai : source de torsades de pointes.
+- Elle est moins fréquente et moins grave que l'hyperkaliémie | Faux : le cours la dit plus fréquente et plus grave.
+- Elle diminue la toxicité des digitaliques | Faux : elle majore l'hyperexcitabilité ventriculaire des digitaliques.
+! Hypokaliémie : T plates, ondes U, QT long → torsades de pointes, FV ; association à risque avec torsadogènes et digitaliques.
+Q* Un homme hypertendu, traité par hydrochlorothiazide, doit débuter un IEC. Quelle est la conduite recommandée par le cours ?
++ Arrêter le diurétique avant de commencer l'IEC, puis le réintroduire dans un second temps | Vrai : ou débuter l'IEC à faible dose sous surveillance de la fonction rénale.
+- Débuter l'IEC à pleine dose sans précaution | Faux : risque de chute brutale de la PA et d'insuffisance rénale aiguë chez un patient hypovolémique.
+- Ajouter un AINS pour protéger le rein | Faux : les AINS majorent le risque d'insuffisance rénale aiguë.
+- Augmenter la dose du diurétique | Faux : cela majore l'hypovolémie et le risque d'hypotension.
+- Ajouter des sels de potassium systématiquement | Faux : l'IEC tend à augmenter la kaliémie.
+! Diurétique + bloqueur du SRAA : sous diurétique, la filtration glomérulaire dépend du SRA → arrêter le diurétique ou débuter le bloqueur à faible dose.
+Q Concernant la pharmacocinétique des diurétiques, quelles propositions sont exactes ?
++ La plupart doivent être excrétés dans l'urine tubulaire pour agir | Vrai : leurs sites d'action sont sur la membrane luminale.
+- Les antagonistes de l'aldostérone doivent eux aussi atteindre la lumière tubulaire | Faux : ce sont les seuls qui accèdent à la cellule par le pôle basolatéral, depuis les capillaires péritubulaires.
++ Le furosémide a une durée d'action courte, de l'ordre de 3 heures | Vrai : d'où les formes à libération prolongée.
+- L'éplérénone est éliminée sous forme inchangée par le rein | Faux : elle est éliminée presque totalement par métabolisme hépatique.
+- La canrénone, métabolite de la spironolactone, a une demi-vie courte | Faux : sa longue demi-vie explique l'effet prolongé de la spironolactone.
+! Diurétiques : accès à la lumière tubulaire par filtration et sécrétion proximale, sauf anti-aldostérone (voie basolatérale).
+% Difficile
+Q Un patient de 68 ans en insuffisance cardiaque reçoit 120 mg de furosémide par jour. Concernant l'optimisation de ce traitement, quelles propositions sont exactes ?
++ Fractionner la dose en plusieurs prises augmente l'effet natriurétique cumulé | Vrai : l'effet du furosémide est cumulatif, la réponse augmente d'environ 50 % en fractionnant.
+- Une prise unique de 120 mg donne la même natriurèse sur 12 heures | Faux : la prise unique donne moins de sodium excrété que trois prises espacées de 4 heures.
++ Les AINS et les bêtalactamines peuvent réduire son efficacité | Vrai : en réduisant sa sécrétion tubulaire par les transporteurs d'anions (OAT).
+- L'absence de régime désodé améliore la réponse au diurétique | Faux : l'apport sodé non réduit favorise l'hyper-réabsorption sur les autres sites (résistance).
+- Les thiazidiques seraient préférables car plus efficaces en cas d'insuffisance rénale fonctionnelle | Faux : c'est l'inverse, l'insuffisance rénale fonctionnelle rend les thiazidiques inefficaces, on préfère l'anse.
+! Résistance aux diurétiques de l'anse : baisse du débit rénal, activation neuro-hormonale, compétition sur OAT (AINS, bêtalactamines), apports sodés ; fractionner les doses.
+Q Concernant les anti-aldostérone dans l'insuffisance cardiaque, quelles propositions sont exactes ?
+- Leur intérêt repose surtout sur leur effet diurétique | Faux : il repose sur la prévention du remodelage myocardique lié à l'hyperaldostéronisme secondaire.
++ Ils ont un effet favorable démontré sur la morbi-mortalité | Vrai : en association aux IEC et aux bêtabloquants.
++ L'éplérénone peut être utilisée dès le stade II NYHA en cas de dysfonction ventriculaire gauche | Vrai : la spironolactone est indiquée aux stades III et IV.
+- Leur effet natriurétique est indépendant du taux d'aldostérone | Faux : il dépend des concentrations d'aldostérone ; c'est l'amiloride qui agit indépendamment.
++ Leur association aux bloqueurs du SRAA impose de surveiller la kaliémie | Vrai : risque d'hyperkaliémie majoré.
+! Anti-aldostérone dans l'IC : effet antifibrosant/anti-remodelage, bénéfice sur la survie ; éplérénone dès NYHA II, sans gynécomastie ; surveiller la kaliémie.
+Q Concernant les effets des diurétiques sur les électrolytes (tableau du cours), quelles propositions sont exactes ?
++ Les diurétiques de l'anse augmentent l'excrétion urinaire de calcium et de magnésium | Vrai : par modification du gradient électrochimique et baisse de la réabsorption paracellulaire.
+- Les thiazidiques augmentent le risque de lithiase calcique par hypercalciurie | Faux : ils réduisent la calciurie ; ils sont même proposés dans l'hypercalciurie idiopathique avec lithiase.
++ L'acidose métabolique est un effet attendu de l'acétazolamide | Vrai : elle peut aussi se voir sous diurétiques d'épargne potassique.
+- Les thiazidiques peuvent donner une hypocalcémie sévère | Faux : ils peuvent donner (très rarement) une hypercalcémie, surtout en cas d'hyperparathyroïdie.
+- Les anti-aldostérone diminuent la kaliémie | Faux : ils l'augmentent.
+! Ca2+ : anse = hypercalciurie (lithiase) ; thiazidiques = hypocalciurie (hypercalcémie rare). Acidose : acétazolamide, épargneurs de K+.
+Q Une femme de 55 ans traitée par lithium pour un trouble bipolaire est hypertendue. Concernant l'introduction d'un diurétique, quelles propositions sont exactes ?
++ L'association lithium-diurétique est déconseillée | Vrai : risque de surdosage en lithium.
++ Le surdosage s'explique par une hyperréabsorption tubulaire proximale du lithium | Vrai : elle suit la réabsorption du sodium stimulée par la déplétion hydrosodée.
+- Le diurétique augmente l'élimination urinaire du lithium | Faux : c'est l'inverse, le lithium est davantage réabsorbé.
+- Aucune surveillance n'est nécessaire si l'association est maintenue | Faux : il faut surveiller étroitement la lithiémie.
+- Seuls les diurétiques d'épargne potassique exposent à ce risque | Faux : le cours vise les diurétiques en général, par la déplétion hydrosodée.
+! Lithium + diurétique : déconseillé (hyperréabsorption proximale du lithium avec le sodium) ; si nécessaire, surveiller la lithiémie.
+Q Quelles associations médicamenteuses avec un diurétique sont à risque d'après le cours ?
++ Furosémide à fortes doses et aminoside | Vrai : majoration de l'ototoxicité et de la néphrotoxicité.
+- Thiazidique et amiloride | Faux : association hypo- et hyperkaliémiant, plutôt favorable vis-à-vis de la kaliémie.
++ Thiazidique et moxifloxacine | Vrai : l'hypokaliémie majore le risque de torsades de pointes des médicaments torsadogènes.
++ Diurétique et metformine en cas d'élévation de la créatininémie | Vrai : risque d'acidose lactique en cas d'insuffisance rénale fonctionnelle.
+- Diurétique et réhydratation avant injection de produit de contraste | Faux : la réhydratation préalable est justement la précaution recommandée.
+! Interactions à risque : torsadogènes et digitaliques (hypoK+), aminosides, lithium, AINS, metformine, produits de contraste iodés, bloqueurs du SRAA.
+Q Quelles sont des contre-indications retenues par le cours ?
++ Thiazidique chez un patient dont la clairance de la créatinine est à 25 ml/min | Vrai : CI si clairance < 30 ml/min.
++ Diurétique de l'anse en cas d'insuffisance rénale sur obstacle des voies urinaires | Vrai : contre-indication listée.
+- Furosémide dans un œdème aigu du poumon sans hypotension | Faux : le furosémide IV fait partie du traitement d'urgence de l'OAP.
++ Diurétique d'épargne potassique en cas d'hyperkaliémie | Vrai : contre-indication évidente et listée.
+- Thiazidique en cas d'hypercalciurie idiopathique avec lithiase | Faux : c'est une indication proposée après échec des mesures diététiques.
+! CI : thiazidiques (DFG < 30, encéphalopathie hépatique, hypoK+), anse (hypovolémie, déshydratation, IHC sévère, obstacle), épargneurs (hyperK+, IR sévère).

@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-17", icon: "🫀", title: "218 QCM de cardio : imagerie, ECG, écho, pharmaco", ue: "Cardiologie", to: "/libre",
+    text: "SEPI 3 (techniques d'imagerie, pathologies artérielles, radiologie interventionnelle, anatomie du thorax), SEPI 4 (ECG, échocardiographie, sémiologie vasculaire) et SEPI 6 (diurétiques, anticoagulants, antiarythmiques, digitaliques, IEC et sartans), en trois niveaux de difficulté, avec 6 dossiers progressifs et l'explication de chaque proposition." },
   { date: "2026-11-15", icon: "📣", title: "Donne ton avis sur le site", to: "/retours",
     text: "Une idée, une remarque, une erreur à corriger ou un bug ? Le bouton « 💬 Avis » t'emmène vers un formulaire : on lit tout." },
   { date: "2026-11-15", icon: "🗺️", title: "Le parcours a son onglet", to: "/parcours",

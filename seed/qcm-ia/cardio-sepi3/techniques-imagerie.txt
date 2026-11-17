@@ -1,0 +1,123 @@
+# SQI
+% Facile
+Q* Quelle technique d'imagerie vasculaire n'utilise ni rayons X ni rayonnement ionisant, mais un champ magnétique et des ondes de radiofréquence ?
++ L'IRM / angio-IRM (ARM) | Vrai : elle repose sur le signal des protons des tissus.
+- L'angioscanner | Faux : il utilise des rayons X.
+- L'angiographie conventionnelle | Faux : elle utilise des rayons X.
+- L'échographie-Doppler | Faux : elle utilise des ultrasons, pas un champ magnétique.
+- La fluoroscopie numérique | Faux : elle utilise des rayons X.
+! Rayons X : angiographie, scanner ; champ magnétique + radiofréquence : IRM ; ultrasons : échographie-Doppler.
+Q* Sur l'échelle de Hounsfield, quelles sont les deux valeurs de référence ?
++ Eau = 0 UH et air = −1000 UH | Vrai : définition de l'échelle.
+- Eau = 100 UH et air = 0 UH | Faux : l'eau vaut 0 UH.
+- Os = 0 UH et eau = −1000 UH | Faux : l'air vaut −1000 UH.
+- Graisse = 0 UH et air = −100 UH | Faux : ce sont l'eau (0) et l'air (−1000) qui servent de repères.
+- Sang = 0 UH et os = 1000 UH | Faux : ce ne sont pas les repères fixes de l'échelle.
+! Hounsfield : eau 0 UH, air −1000 UH ; plus c'est dense, plus c'est blanc.
+Q* Qu'est-ce que la technique de Seldinger ?
++ L'introduction percutanée d'un cathéter dans un vaisseau sur un guide métallique | Vrai : base de toute la radiologie vasculaire.
+- Une reconstruction 3D des images de scanner | Faux : ce sont les reconstructions MIP, VR, VRT.
+- Une séquence d'IRM sans injection | Faux : c'est par exemple le temps de vol (TOF).
+- La soustraction d'un masque en angiographie numérisée | Faux : c'est l'angiographie numérisée par soustraction.
+- Une échographie intravasculaire | Faux : c'est l'IVUS.
+! Seldinger (1953) : aiguille → guide → retrait de l'aiguille → cathéter sur le guide → retrait du guide.
+Q Concernant l'angiographie conventionnelle, quelles propositions sont exactes ?
++ Elle a une excellente résolution spatiale | Vrai : elle distingue les vaisseaux de très petit calibre.
++ Elle a une excellente résolution temporelle | Vrai : elle analyse les structures mobiles comme les coronaires.
+- Elle permet d'analyser directement la paroi vasculaire | Faux : seule la lumière opacifiée est visible.
+- C'est un examen non invasif | Faux : elle nécessite une ponction artérielle.
+- Elle n'expose à aucune irradiation | Faux : elle irradie le patient et l'opérateur.
+! Angiographie : résolution spatiale et temporelle excellentes, large champ ; mais invasive, iodée, irradiante, lumière seule, 2D.
+Q* En échographie mode B, comment apparaissent le sang circulant et l'eau ?
++ Noirs (anéchogènes) | Vrai : ils ne renvoient pas d'échos.
+- Blancs (hyperéchogènes) | Faux : ce sont les structures qui renvoient beaucoup d'échos.
+- Gris comme les tissus stationnaires | Faux : les tissus stationnaires sont gris, le sang est noir.
+- Rouges | Faux : la couleur n'apparaît qu'en Doppler couleur.
+- Invisibles car ils saturent | Faux : la saturation est une notion d'IRM.
+! Mode B : sang et eau noirs, tissus stationnaires gris ; paroi normale visible seulement à haute fréquence ou en IVUS.
+Q Quelles sont les indications actuelles de l'angiographie conventionnelle ?
++ La radiologie vasculaire interventionnelle | Vrai : elle guide tous les gestes endovasculaires.
++ L'étude des structures mobiles comme les artères coronaires | Vrai : grâce à sa résolution temporelle.
+- Le dépistage des anévrismes de l'aorte abdominale | Faux : c'est une indication de l'échographie-Doppler.
++ L'étude de la vascularisation distale | Vrai : petites artères des extrémités, artères digestives distales.
+- La recherche de thrombose veineuse profonde en première intention | Faux : elle relève de l'échographie-Doppler.
+! Angiographie : vascularisation distale, lésions subtiles, coronaires, radiologie interventionnelle.
+% Moyen
+Q Concernant l'angioscanner, quelles propositions sont exactes ?
++ L'injection de produit iodé se fait dans une veine périphérique | Vrai : l'examen est donc non invasif.
++ Il montre la lumière et la paroi vasculaire en 3D | Vrai : la paroi se détache entre la lumière blanche et la graisse noire.
+- Il n'expose à aucune irradiation | Faux : il utilise des rayons X.
++ L'étude du cœur et des coronaires nécessite une synchronisation à l'ECG | Vrai : sa résolution temporelle est limitée.
+- C'est la meilleure technique pour les petites artères très calcifiées | Faux : les calcifications masquent la lumière des petites artères.
+! Angioscanner : non invasif, 3D lumière + paroi, coût modéré ; iode, irradiation, synchronisation cardiaque nécessaire pour le cœur.
+Q Sur un scanner sans injection, quelles propositions sont exactes ?
++ La lumière et la paroi vasculaires ont la même densité | Vrai : on ne les distingue pas.
++ Un hématome récent est spontanément dense | Vrai : le sang coagulé est plus dense que le sang circulant.
++ Les calcifications pariétales sont visibles | Vrai : structures de haute densité.
+- Le sang circulant apparaît blanc intense | Faux : il n'est blanc qu'après opacification iodée.
+- Il est inutile pour analyser les structures périvasculaires | Faux : graisse, organes et infiltrations autour du vaisseau sont analysables.
+! Scanner sans injection : lumière = paroi, hématome récent et calcifications denses, analyse périvasculaire.
+Q* Un patient de 45 ans, insuffisant rénal sévère et allergique à l'iode, doit avoir une imagerie de l'aorte. Quelle technique en coupes est la plus adaptée selon le cours ?
++ L'ARM | Vrai : indiquée en cas de contre-indication à l'iode, pour les vaisseaux de gros et moyen calibre.
+- L'angioscanner | Faux : il nécessite un produit de contraste iodé.
+- L'angiographie conventionnelle | Faux : invasive et iodée.
+- Le scanner multibarrette injecté | Faux : il utilise un produit de contraste iodé.
+- La phlébographie | Faux : elle est iodée et explore les veines.
+! ARM : gros et moyens vaisseaux ; CI à l'iode ; besoin d'un examen non irradiant (grossesse, sujet jeune, surveillance).
+Q Concernant les séquences d'IRM, quelles propositions sont exactes ?
++ En écho de spin, le sang circulant apparaît noir | Vrai : « effet sang noir ».
++ En écho de gradient, le sang circulant apparaît blanc | Vrai : « sang blanc ».
+- Le temps de vol (TOF) nécessite une injection de gadolinium | Faux : c'est une séquence angiographique sans injection.
+- Le contraste de phase est une séquence courte qui ne mesure pas les vitesses | Faux : c'est une séquence longue qui permet de mesurer des vitesses.
++ Le gadolinium rend les tissus blancs en T1 | Vrai : il raccourcit le T1.
+! IRM : écho de spin = sang noir ; écho de gradient = sang blanc ; TOF et contraste de phase sans injection ; gadolinium = hypersignal T1.
+Q Concernant la sémiologie en IRM en écho de spin, quelles propositions sont exactes ?
++ L'air, l'os cortical et les calcifications n'ont pas de signal | Vrai : tissus non protoniques, noirs.
++ Un sang thrombosé depuis plus de 15 jours est en hypersignal T1 | Vrai : comme la graisse.
+- Les structures liquidiennes sont noires en T2 | Faux : elles sont en hypersignal (blanches) en T2.
+- On parle de densité des tissus | Faux : le terme « densité » est réservé aux rayons X ; en IRM on parle de signal.
+- Les muscles sont en hypersignal intense | Faux : ils ont un signal intermédiaire (gris).
+! IRM : signal (pas densité) ; graisse et thrombus > 15 j blancs en T1 ; liquides blancs en T2 ; air, os, calcifications et sang circulant noirs en SE.
+Q Concernant le Doppler, quelles propositions sont exactes ?
++ Le flux artériel est systolique ou systolo-diastolique | Vrai : le flux persiste en diastole vers les organes à basse résistance (foie, rein).
++ Le flux veineux est continu | Vrai : sans pics liés aux battements cardiaques.
+- Le Doppler énergie code la direction du flux | Faux : sa brillance dépend de la quantité de flux, sans information de direction.
++ Le Doppler énergie est plus sensible aux flux lents | Vrai : notion du cours.
+- Le Doppler duplex associe le Doppler couleur et l'IRM | Faux : il associe l'échographie 2D et le Doppler pulsé.
+! Doppler pulsé : artères pulsatiles, veines continues ; couleur = direction ; énergie = quantité de flux, flux lents.
+% Difficile
+Q Quels sont les quatre grands types de signes pathologiques recherchés en angiographie selon le cours ?
++ Les images d'addition et de soustraction des contours | Vrai : addition = ulcération, anévrisme ; soustraction = plaque, sténose.
++ Les lacunes (défauts de remplissage) | Vrai : élément intraluminal (thrombus, embole, bourgeon tumoral).
++ Les anomalies hémodynamiques | Vrai : retard d'opacification, collatérales, opacification veineuse précoce (fistule).
+- L'épaississement de la paroi | Faux : la paroi n'est pas analysable en angiographie.
+- L'hypersignal T1 | Faux : c'est une notion d'IRM.
+! Angiographie : addition/soustraction, lacunes, hémodynamique, calcifications pariétales (visibles sans soustraction).
+Q Concernant l'angiographie numérisée par soustraction, quelles propositions sont exactes ?
++ Une image sans contraste (le masque) est soustraite des images injectées | Vrai : les structures fixes disparaissent.
+- Les os restent parfaitement visibles sur l'image soustraite | Faux : ils disparaissent avec la soustraction.
++ Un mouvement du patient entre le masque et l'injection crée des artéfacts | Vrai : principal inconvénient.
++ Elle réduit la quantité de produit de contraste nécessaire | Vrai : avantage de la numérisation.
+- Les calcifications pariétales s'étudient mieux sur l'image soustraite | Faux : elles se voient sur les images sans soustraction.
+! Soustraction : masque − images injectées → vaisseaux seuls ; artéfacts de mouvement ; calcifications sur images non soustraites.
+Q Concernant les reconstructions d'un angioscanner, quelles propositions sont exactes ?
++ Les coupes axiales natives sont toujours analysées en premier | Vrai : ce sont les images de base.
++ La MIP projette les pixels les plus denses et donne un aspect « angiographique » | Vrai : vaisseaux et calcifications en blanc.
+- La MPR est un rendu volumique coloré en 3D | Faux : c'est le VR/VRT ; la MPR est une coupe reconstruite dans un plan quelconque.
+- La synchronisation cardiaque utilise en général la systole | Faux : elle utilise en général la diastole, quand le cœur bouge le moins.
++ La MPR peut être courbe pour suivre un vaisseau | Vrai : coupe dans n'importe quel plan.
+! Reconstructions : axiales natives, MPR (plan quelconque), MIP (pixels les plus denses), VR/VRT (3D) ; ECG-gating en diastole.
+Q Une femme enceinte de 30 ans nécessite une exploration vasculaire répétée. Quelles propositions sont exactes ?
++ L'échographie-Doppler n'expose à aucune irradiation | Vrai : ultrasons.
++ L'ARM est indiquée quand un examen non irradiant est nécessaire | Vrai : femme enceinte, sujet jeune, surveillance.
+- L'angioscanner est l'examen de choix car il n'irradie pas | Faux : il utilise des rayons X.
+- L'échographie-Doppler a une excellente résolution spatiale pour les vaisseaux profonds | Faux : sa résolution spatiale est faible et l'accès aux vaisseaux profonds est difficile.
+- L'échographie-Doppler est indépendante de l'opérateur | Faux : elle est opérateur-dépendante.
+! Non irradiants : écho-Doppler (simple, peu coûteuse, opérateur-dépendante) et ARM (coûteuse, peu disponible, CI métalliques).
+Q Quelles sont des inconvénients ou contre-indications de l'IRM / ARM ?
++ La présence de matériel métallique comme un pacemaker | Vrai : contre-indication spécifique.
++ La claustrophobie | Vrai : contre-indication spécifique.
+- L'irradiation du patient | Faux : l'IRM n'irradie pas.
++ Une résolution spatiale plus faible que le scanner et l'angiographie | Vrai : inconvénient listé.
+- Une mauvaise tolérance du gadolinium, plus fréquente qu'avec l'iode | Faux : le gadolinium est globalement mieux toléré que les produits iodés.
+! IRM : coûteuse, peu disponible, résolution spatiale et temporelle (ARM) plus faibles, CI métal et claustrophobie ; gadolinium bien toléré.

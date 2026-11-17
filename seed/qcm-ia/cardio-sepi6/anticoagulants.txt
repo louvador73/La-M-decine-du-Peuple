@@ -1,0 +1,157 @@
+# SQI
+% Facile
+Q* Quels facteurs de la coagulation sont vitamine K-dépendants ?
++ II, VII, IX et X | Vrai : leur synthèse hépatique nécessite la vitamine K comme cofacteur.
+- I, II, V et VIII | Faux : le fibrinogène (I), le V et le VIII ne sont pas vitamine K-dépendants.
+- VII, VIII, IX et XI | Faux : le VIII et le XI ne sont pas vitamine K-dépendants.
+- II, V, VII et X | Faux : le facteur V n'est pas vitamine K-dépendant.
+- IX, X, XI et XII | Faux : seuls IX et X de cette liste sont vitamine K-dépendants.
+! Facteurs vitamine K-dépendants : II, VII, IX, X (et les inhibiteurs protéines C et S), bloqués par les AVK.
+Q* Quel est le mécanisme d'action de l'héparine non fractionnée (HNF) ?
++ Elle potentialise l'antithrombine, avec un effet anti-IIa et anti-Xa | Vrai : elle se lie à l'antithrombine.
+- Elle inhibe directement le facteur Xa sans antithrombine | Faux : c'est le mécanisme du rivaroxaban et de l'apixaban.
+- Elle bloque la synthèse hépatique des facteurs II, VII, IX, X | Faux : c'est le mécanisme des AVK.
+- Elle inhibe directement et compétitivement la thrombine | Faux : c'est le mécanisme du dabigatran.
+- Elle inhibe l'agrégation plaquettaire | Faux : c'est le mode d'action des antiagrégants.
+! Héparines : action via l'antithrombine ; HNF = anti-IIa + anti-Xa ; HBPM = anti-Xa >> anti-IIa.
+Q* Quel anticoagulant est à privilégier chez l'insuffisant rénal sévère en situation aiguë ?
++ L'héparine non fractionnée | Vrai : HBPM et fondaparinux s'accumulent en cas d'insuffisance rénale.
+- L'énoxaparine | Faux : les HBPM sont contre-indiquées en cas d'insuffisance rénale sévère.
+- Le fondaparinux | Faux : il s'accumule aussi et est contre-indiqué en cas d'insuffisance rénale sévère.
+- Le dabigatran | Faux : il est contre-indiqué en cas d'insuffisance rénale sévère.
+- La tinzaparine | Faux : c'est une HBPM.
+! Insuffisance rénale sévère en aigu : HNF (élimination par captation cellulaire, non rénale).
+Q* Quel examen permet de surveiller un traitement par AVK ?
++ L'INR | Vrai : élément principal de la surveillance, dérivé du temps de Quick.
+- Le TCA | Faux : il surveille l'HNF.
+- L'activité anti-Xa | Faux : elle peut surveiller l'HNF ou les HBPM.
+- La numération plaquettaire | Faux : elle surveille le risque de thrombopénie sous héparine.
+- Le temps de thrombine dilué | Faux : il sert à doser le dabigatran dans certaines situations.
+! AVK → INR (1 sans traitement) ; HNF → TCA ou anti-Xa ; héparines → plaquettes.
+Q* Quel est l'antidote de l'HNF en cas d'hémorragie sévère ?
++ La protamine IV | Vrai : antidote de l'HNF ; elle agit mal sous HBPM.
+- La vitamine K | Faux : c'est l'antidote des AVK.
+- Le danaparoïde | Faux : c'est l'héparinoïde utilisé en remplacement en cas de TIH de type II.
+- Le complexe prothrombique | Faux : il corrige l'hypocoagulabilité sous AVK (ou AOD).
+- Le fondaparinux | Faux : c'est un anticoagulant, qui lui n'a pas d'antidote.
+! HNF → protamine (peu efficace sous HBPM) ; fondaparinux sans antidote ; AVK → vitamine K + complexe prothrombique.
+Q Quels anticoagulants sont des anticoagulants oraux directs (AOD) ?
++ Le rivaroxaban | Vrai : anti-Xa direct.
+- La warfarine | Faux : c'est un AVK.
++ Le dabigatran | Vrai : antithrombine directe.
+- Le fondaparinux | Faux : dérivé de l'héparine, injectable par voie sous-cutanée.
+- La fluindione | Faux : c'est un AVK.
+! AOD : anti-Xa directs (rivaroxaban, apixaban, édoxaban) et antithrombine (dabigatran).
+% Moyen
+Q Concernant les héparines de bas poids moléculaire (HBPM), quelles propositions sont exactes ?
++ Leur effet anti-Xa est très supérieur à leur effet anti-IIa | Vrai : inhiber la thrombine demande une liaison à la fois à la thrombine et à l'antithrombine.
++ Leur effet anticoagulant est prévisible en fonction du poids | Vrai : très bonne biodisponibilité.
+- Elles ne provoquent jamais de thrombopénie | Faux : elles conservent la capacité de provoquer des thrombopénies, contrairement au fondaparinux.
+- Elles sont éliminées par captation cellulaire, sans risque d'accumulation rénale | Faux : leur élimination est rénale, elles s'accumulent en cas d'insuffisance rénale.
+- Elles sont recommandées en dernier recours chez la femme enceinte | Faux : les héparines sont les anticoagulants de choix pendant la grossesse, les HBPM de préférence.
+! HBPM : anti-Xa prédominant, dose selon le poids, élimination rénale, thrombopénies possibles, choix pendant la grossesse.
+Q Un patient de 64 ans traité par HNF IV pour une embolie pulmonaire a une insuffisance rénale sévère. Concernant la surveillance, quelles propositions sont exactes ?
++ Le TCA est mesuré 4 à 6 heures après la première dose puis quotidiennement | Vrai : modalités du cours.
++ La cible du TCA est de 1,5 à 3 fois le temps du témoin | Vrai : valeur du cours.
+- La numération plaquettaire est inutile sous HNF | Faux : toutes les héparines imposent une surveillance des plaquettes (sauf situations à faible risque).
++ L'activité anti-Xa est une alternative en cas de TCA spontanément allongé | Vrai : ou de résistance à l'héparine.
+- La dose initiale est de 5 000 UI SC deux fois par jour | Faux : c'est la dose préventive d'héparine calcique ; en curatif, 20 UI/kg/h IV.
+! HNF curative : 20 UI/kg/h, TCA à 4-6 h puis chaque jour (cible 1,5 à 3 × témoin), anti-Xa en alternative, plaquettes.
+Q Un patient sous HBPM depuis 7 jours après une prothèse de hanche voit ses plaquettes chuter de 40 % et présente une phlébite. Quelles propositions sont exactes ?
++ Il faut évoquer une thrombopénie induite par l'héparine de type II | Vrai : chute > 30 % après le 5e jour avec thrombose.
++ Il faut arrêter l'héparine sans attendre la confirmation biologique | Vrai : les tests sont peu fiables et non disponibles en urgence.
+- Il s'agit d'une TIH de type I, précoce et sans gravité | Faux : le type I est précoce, sans thrombose ; ici le tableau est tardif et thrombotique.
+- Il faut remplacer l'HBPM par de l'HNF | Faux : l'HNF provoque aussi des TIH ; on utilise le danaparoïde.
+- Le mécanisme est une toxicité directe sur la moelle osseuse | Faux : il est immunoallergique (anticorps anti-héparine-facteur 4 plaquettaire).
+! TIH de type II : après J5, chute > 30 % des plaquettes, thromboses ; arrêt immédiat de l'héparine, relais par danaparoïde.
+Q Un patient de 70 ans sous fluindione pour une FA a un INR à 7, sans saignement (cible 2-3). Quelle est la conduite à tenir ?
++ Arrêter l'AVK | Vrai : pour 6 < INR < 10, on arrête l'AVK.
++ Administrer 1 mg de vitamine K per os | Vrai : la voie orale est privilégiée.
+- Administrer 10 mg de vitamine K en IV systématiquement | Faux : la voie IV expose à un risque rare de choc anaphylactique ; 10 mg est la dose des hémorragies graves.
++ Contrôler l'INR le lendemain | Vrai : conduite du tableau du cours.
+- Injecter un complexe prothrombique en urgence | Faux : réservé aux hémorragies graves.
+! Surdosage AVK sans saignement : 4-6 → sauter 24 h et baisser la dose ; 6-10 → arrêt + 1 mg vit K per os ; ≥ 10 → arrêt + 5 mg per os ; INR le lendemain.
+Q Quels médicaments augmentent l'INR d'un patient sous AVK ?
++ L'amiodarone | Vrai : citée dans le tableau des interactions (augmentent l'INR).
+- La carbamazépine | Faux : les anticonvulsivants inducteurs diminuent l'INR.
++ Les antifongiques azolés | Vrai : inhibiteurs enzymatiques qui augmentent l'INR.
+- Les résines | Faux : elles diminuent l'INR.
+- Le paracétamol aux doses usuelles | Faux : c'est l'antalgique conseillé sous AVK (à la place des AINS).
+! Augmentent l'INR : AINS, amiodarone, antibiotiques, azolés, statines (inhibiteurs) ; diminuent l'INR : anticonvulsivants (inducteurs), résines.
+Q Concernant les AOD, quelles propositions sont exactes ?
++ Leur effet sur la coagulation est très rapide, au bout d'une heure | Vrai : un traitement initial par héparine n'est habituellement pas nécessaire.
+- Ils nécessitent un INR mensuel | Faux : pas de surveillance de la coagulation en routine.
++ La créatininémie doit être dosée avant de les débuter | Vrai : clairance calculée par la formule de Cockcroft.
+- Ils sont indiqués dans la FA valvulaire | Faux : aucun AOD n'y est indiqué ; seuls les AVK le sont.
+- Ils ont plus d'interactions alimentaires que les AVK | Faux : ils ont très peu d'interactions avec l'alimentation.
+! AOD : action rapide, pas de suivi biologique en routine, Cockcroft avant traitement, CI dans la FA valvulaire et les valves mécaniques.
+% Difficile
+Q Quelles indications sont réservées aux AVK parmi les anticoagulants ?
++ La prévention des complications emboliques sur prothèse valvulaire mécanique | Vrai : seuls à avoir une AMM au long cours.
++ La prévention au long cours d'un thrombus du ventricule gauche sur séquelle d'infarctus | Vrai : seuls anticoagulants avec cette AMM.
+- La prévention de la thrombose veineuse après prothèse de hanche | Faux : les AOD et les HBPM y ont une AMM.
++ La FA valvulaire | Vrai : les AVK sont les seules molécules possibles au long cours.
+- Le traitement curatif de la thrombose veineuse superficielle | Faux : seul le fondaparinux a l'AMM.
+! Indications propres aux AVK : FA valvulaire, prothèse valvulaire mécanique, thrombus intraventriculaire gauche.
+Q Une femme de 30 ans, porteuse d'une valve mécanique mitrale, sous AVK, souhaite une grossesse. Quelles propositions sont exactes ?
++ Les AVK sont tératogènes au premier trimestre | Vrai : risque d'hydrocéphalie et d'atteinte osseuse.
++ Les AVK exposent à un risque d'hémorragie fœtale au troisième trimestre | Vrai : décrit par le cours.
+- Les AOD sont la meilleure alternative pendant la grossesse | Faux : les AOD sont déconseillés pendant la grossesse et inefficaces sur valve mécanique.
++ Si une HBPM est utilisée, on préfère deux injections par jour avec ajustement sur l'anti-Xa | Vrai : cas particulier des femmes enceintes porteuses de valve mécanique.
+- Le stérilet est la contraception recommandée sous AVK | Faux : le cours le déconseille sous AVK.
+! Valve mécanique et grossesse : AVK tératogènes (T1) et hémorragie fœtale (T3), sauf haut risque thrombotique ; HBPM 2×/j adaptée à l'anti-Xa.
+Q Un patient sous warfarine doit être opéré. Concernant le relais AVK-héparine, quelles propositions sont exactes ?
++ L'AVK est arrêté cinq jours avant l'intervention | Vrai : modalité du cours.
+- L'héparine est débutée le jour même de l'arrêt de l'AVK | Faux : elle est commencée 48 heures après l'arrêt de l'AVK.
++ Chez un patient à haut risque hémorragique, on attend que l'INR soit sous la borne inférieure de la cible avant de débuter l'héparine | Vrai : précaution citée.
+- L'AVK est repris le soir de l'intervention | Faux : c'est l'héparine qui est reprise le soir ; l'AVK après plusieurs jours.
+- Le relais est inutile car la warfarine a une demi-vie courte | Faux : la warfarine a la demi-vie la plus longue des AVK (40 h).
+! Relais avant chirurgie : arrêt AVK J-5, héparine 48 h après l'arrêt, héparine reprise le soir, AVK quelques jours après.
+Q Lors de l'introduction d'un AVK en relais d'une HBPM pour une thrombose veineuse (INR cible 2-3), quelles propositions sont exactes ?
++ L'héparine est maintenue tant que l'INR n'est pas dans la zone thérapeutique | Vrai : l'AVK n'est efficace qu'au bout de plusieurs jours (≥ 36 h, souvent 3 jours).
++ L'héparine est arrêtée après deux INR consécutifs supérieurs à 2 | Vrai : critère du cours.
+- La dose d'HBPM est adaptée au TCA pendant le relais | Faux : la dose d'HBPM reste inchangée ; c'est l'HNF qu'on adapte au TCA.
+- Le premier INR est dosé à 24 heures chez tous les patients | Faux : il est dosé à 72 heures, dès 48 heures chez le sujet dénutri.
+- Si l'INR tarde à monter, on double la dose d'AVK | Faux : on augmente par quart de comprimé.
+! Relais héparine → AVK : début simultané ou au lendemain, INR à 72 h, arrêt de l'héparine après 2 INR > 2, relais terminé vers J6.
+Q Un patient de 82 ans, 48 kg, clairance de la créatinine à 40 ml/min, a une FA non valvulaire. Quelles propositions sont exactes ?
++ Le faible poids, le grand âge et l'insuffisance rénale modérée sont des facteurs de risque hémorragique sous AOD | Vrai : s'ils sont associés, on baisse la dose ou on préfère un AVK.
++ Un AVK peut être intéressant car sa dose est adaptée sur un test biologique validé | Vrai : argument du cours en faveur des AVK chez ces patients.
+- Le dabigatran est l'AOD le moins sensible à l'insuffisance rénale | Faux : c'est celui qui s'accumule le plus (élimination principalement rénale).
+- Une HBPM au long cours est le traitement de première intention | Faux : les HBPM et le fondaparinux ne sont pas indiqués en première intention dans la FA.
++ L'association à la rifampicine diminuerait l'efficacité des AOD | Vrai : inducteur du CYP3A4 et de la P-gp.
+! Sujet âgé, < 50 kg, IR : risque hémorragique sous AOD → baisser la dose ou préférer un AVK ; dabigatran le plus dépendant du rein.
+# DP Hémorragie sous AVK
+@ Un homme de 76 ans, porteur d'une FA valvulaire, traité par warfarine, est amené aux urgences pour une hématémèse abondante. La pression artérielle systolique est à 85 mm Hg, l'hémoglobine a baissé de 30 g/l. L'INR est à 2,8.
+% Difficile
+Q Concernant la gravité de cette hémorragie, quelles propositions sont exactes ?
++ L'hémorragie est grave du fait de la chute de l'hémoglobine de plus de 20 g/l | Vrai : critère de gravité cité par le cours.
++ La mauvaise tolérance hémodynamique est un critère de gravité | Vrai : chute de la PA, ici PAS < 90 mm Hg.
+- L'hémorragie n'est pas grave car l'INR est dans la zone thérapeutique | Faux : l'hémorragie survient avec ou sans surdosage, cela change peu la conduite.
+- Une lésion sous-jacente est peu probable avec un INR dans la cible | Faux : la probabilité d'une lésion augmente plutôt quand l'INR n'est pas très élevé.
+- L'hospitalisation n'est pas nécessaire | Faux : une hémorragie grave impose l'hospitalisation.
+! Hémorragie grave sous AVK : abondance (choc, transfusion, Hb −20 g/l, geste urgent) ou localisation ; indépendante de l'INR.
+% Difficile
+Q Quelles mesures sont indiquées en urgence ?
++ Arrêter la warfarine | Vrai : arrêt de l'anticoagulant même en cas de haut risque thrombotique.
++ Administrer 10 mg de vitamine K | Vrai : en IV lente ou per os, elle n'agit qu'au bout de plusieurs heures.
++ Injecter un complexe prothrombique | Vrai : concentré de facteurs vitamine K-dépendants, d'action plus rapide.
+- Attendre un INR > 4 avant de corriger l'hypocoagulabilité | Faux : la correction est urgente quel que soit l'INR.
+- Injecter de la protamine | Faux : c'est l'antidote de l'HNF, pas des AVK.
+! Hémorragie grave sous AVK : arrêt, vitamine K 10 mg + complexe prothrombique quel que soit l'INR, remplissage, traitement de la lésion.
+% Moyen
+Q* La pression artérielle systolique reste à 80 mm Hg. Quel est le premier geste de remplissage indiqué par le cours ?
++ Un remplissage par solutés macromoléculaires, suivi de transfusion | Vrai : si la PAS chute fortement ou descend sous 90 mm Hg.
+- Une perfusion d'HNF à 20 UI/kg/h | Faux : l'anticoagulation est arrêtée en phase hémorragique.
+- Le drainage chirurgical d'un hématome | Faux : rarement nécessaire, seulement si mal toléré, après correction de l'hypocoagulabilité.
+- Une injection de 5 000 UI d'héparine calcique | Faux : contre-indiquée en pleine hémorragie.
+- L'abstention en attendant l'endoscopie | Faux : le remplissage est immédiat en cas de choc.
+! Choc hémorragique sous AVK : remplissage macromolécules puis transfusion, en parallèle de la correction de l'hémostase.
+% Moyen
+Q Une fois l'ulcère traité par un clip endoscopique, concernant la reprise de l'anticoagulation, quelles propositions sont exactes ?
++ L'héparine peut être reprise très rapidement une fois la cause traitée | Vrai : exemple du clip gastrique dans le cours.
++ Un relais par héparine est réalisé dès que possible chez ce patient à haut risque thrombotique | Vrai : FA valvulaire.
+- Un AOD doit remplacer la warfarine pour réduire le risque hémorragique | Faux : aucun AOD n'est indiqué dans la FA valvulaire.
+- L'anticoagulation est définitivement contre-indiquée | Faux : c'est souvent le cas après une hémorragie intracrânienne, pas ici.
+- Les AINS sont autorisés pour les douleurs | Faux : le cours conseille le paracétamol et d'éviter les AINS.
+! Reprise : héparine rapidement si la lésion est traitée ; FA valvulaire = AVK seuls ; CI définitive souvent après hémorragie intracrânienne.

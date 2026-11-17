@@ -1,0 +1,129 @@
+# SQI
+% Facile
+Q* Qu'est-ce que l'embolisation ?
++ L'occlusion thérapeutique et volontaire d'un vaisseau par un agent injecté par cathéter | Vrai : définition du cours.
+- La dilatation d'une sténose au ballonnet | Faux : c'est l'angioplastie.
+- La dissolution d'un caillot par un fibrinolytique | Faux : c'est la fibrinolyse (thrombolyse).
+- La mise en place d'un stent couvert sur une porte d'entrée | Faux : c'est le traitement endovasculaire de la dissection.
+- L'aspiration d'un caillot par un cathéter | Faux : c'est la thrombo-aspiration.
+! Embolisation = boucher volontairement un vaisseau ; dilatation/thrombectomie = rouvrir ; endoprothèse = rediriger le flux.
+Q* Quel est le mécanisme principal de la resténose après angioplastie ?
++ L'hyperplasie intimale | Vrai : prolifération cicatricielle des cellules musculaires lisses.
+- La calcification de la média | Faux : ce n'est pas le mécanisme décrit.
+- L'embolie distale | Faux : c'est une complication du cathétérisme.
+- La fibrinolyse | Faux : c'est un traitement.
+- Le faux anévrisme au point de ponction | Faux : c'est une complication du point de ponction.
+! Résultat à long terme de l'angioplastie limité par la resténose (hyperplasie intimale).
+Q Quels agents d'embolisation sont définitifs (non résorbables) ?
++ Les coils métalliques | Vrai : petits ressorts en platine.
++ Les colles biologiques (cyanoacrylates) | Vrai : agent définitif.
+- Les éponges de gélatine résorbable | Faux : ce sont des agents temporaires.
++ Les plugs vasculaires | Vrai : bouchons en treillis métallique.
+- L'urokinase | Faux : c'est un fibrinolytique, pas un agent d'embolisation.
+! Agents d'embolisation : temporaires (gélatine) ; définitifs (coils, plugs, colles, sclérosants).
+Q* Quels médicaments sont utilisés pour la fibrinolyse locale d'un caillot ?
++ L'urokinase ou le rt-PA | Vrai : injectés au sein du caillot par un cathéter multiperforé.
+- Les coils | Faux : ce sont des agents d'embolisation.
+- Le gadolinium | Faux : c'est un produit de contraste d'IRM.
+- La protamine | Faux : c'est l'antidote de l'héparine non fractionnée.
+- Le cyanoacrylate | Faux : c'est une colle d'embolisation.
+! Fibrinolyse locale : urokinase ou rt-PA (activation du plasminogène en plasmine qui dégrade la fibrine).
+Q* Quels sont les trois temps possibles d'un geste de dilatation-recanalisation ?
++ Recanalisation, dilatation au ballonnet, mise en place d'un stent | Vrai : temps successifs, combinables.
+- Ponction, fibrinolyse, embolisation | Faux : ce ne sont pas les temps de la dilatation-recanalisation.
+- Aspiration, fragmentation, chimio-embolisation | Faux : techniques d'autres familles de gestes.
+- Fenestration, sclérose, colle | Faux : ce ne sont pas ses temps.
+- Biopsie, dilatation, pontage | Faux : le pontage est chirurgical.
+! Dilatation-recanalisation : franchir (intraluminal ou sous-intimal), dilater (impaction de la plaque), stabiliser par stent.
+% Moyen
+Q Concernant les indications de la dilatation-recanalisation, quelles propositions donnent les meilleurs résultats ?
++ Un patient symptomatique | Vrai : on ne traite pas une lésion fortuite qui ne gêne pas.
++ Des lésions courtes | Vrai : plus la lésion est longue, moins bon est le résultat à long terme.
+- Des artères de petit calibre à faible débit | Faux : les meilleurs résultats sont obtenus sur des vaisseaux à haut débit (gros calibre).
++ Un bon lit artériel d'aval | Vrai : artères perméables en aval de la lésion.
+- Une lésion découverte fortuitement chez un patient asymptomatique | Faux : il faut un patient symptomatique.
+! Angioplastie : patient symptomatique, lésion courte, artère de gros calibre à haut débit, bon lit d'aval.
+Q Concernant les stents, quelles propositions sont exactes ?
++ Ils stabilisent le remodelage obtenu par la dilatation | Vrai : ils limitent le retour élastique et la dissection.
++ Ils peuvent être auto-expansibles | Vrai : déploiement seul grâce à leur mémoire de forme.
+- Ils sont retirés à la fin de la procédure | Faux : le stent est laissé en place dans l'artère.
++ Ils peuvent être expansibles sur ballonnet | Vrai : sertis sur un ballonnet dont le gonflage les déploie.
+- Un stent couvert sert à boucher volontairement un vaisseau | Faux : l'endoprothèse couverte sert notamment à fermer la porte d'entrée d'une dissection, pas à emboliser.
+! Stents : auto-expansibles ou sur ballonnet, laissés en place ; endoprothèse couverte (stent-graft) pour la dissection.
+Q Une femme de 40 ans présente une thrombose veineuse ilio-fémorale récente avec un gros membre inférieur. Une thrombectomie pharmaco-mécanique est envisagée. Quelles propositions sont exactes ?
++ Le caillot doit être récent (aigu ou subaigu) | Vrai : un thrombus ancien devient fibreux et adhérent.
++ Il faut s'assurer de l'absence de contre-indication à la fibrinolyse | Vrai : saignement actif, chirurgie récente, AVC hémorragique…
+- Le geste ne comporte aucun risque hémorragique | Faux : le fibrinolytique expose au saignement, y compris intracrânien.
++ Une embolie pulmonaire est un risque du geste | Vrai : migration de fragments lors du traitement d'une thrombose veineuse.
+- La technique est indiquée pour une occlusion par plaque d'athérome ancienne | Faux : elle est indiquée pour une occlusion par thrombose.
+! Thrombectomie pharmaco-mécanique : thrombose récente, pas de CI à la fibrinolyse ; risques : hémorragie et embolies (pulmonaires si veineux).
+Q Quelles sont des indications de l'embolisation ?
++ Une hémorragie active post-traumatique du bassin | Vrai : extravasation (« blush ») désignant l'artère à emboliser.
++ Une hémorragie du post-partum | Vrai : embolisation des artères utérines.
++ Une malformation artério-veineuse pulmonaire | Vrai : traitée par coils.
+- Une occlusion iliaque athéromateuse symptomatique | Faux : elle relève de la recanalisation-dilatation.
+- Une thrombose veineuse ilio-fémorale récente | Faux : elle relève de la thrombectomie pharmaco-mécanique.
+! Embolisation : hémorragies (médicales, traumatiques), fistules, malformations, tumeurs (chimio-embolisation), préopératoire.
+Q Quelles sont des complications spécifiques de l'embolisation ?
++ Une nécrose distale du territoire occlus | Vrai : d'où l'intérêt d'une embolisation la plus sélective possible.
++ Une embolisation non ciblée | Vrai : migration accidentelle de l'agent dans un territoire sain.
+- La resténose par hyperplasie intimale | Faux : c'est la limite à long terme de l'angioplastie.
+- Une hémorragie liée au fibrinolytique | Faux : c'est une complication de la thrombectomie pharmaco-mécanique.
++ Les complications du point de ponction | Vrai : communes à tous les gestes endovasculaires.
+! Embolisation : complications de ponction/cathétérisme, nécrose distale, embolisation non ciblée.
+% Difficile
+Q Concernant la malformation artério-veineuse pulmonaire, quelles propositions sont exactes ?
++ Elle met en communication une artère et une veine pulmonaires par un sac anévrismal | Vrai : sans passage par les capillaires.
++ Elle crée un shunt droit-gauche | Vrai : le sang n'y est pas oxygéné.
++ De petits caillots peuvent la traverser vers la circulation générale | Vrai : risque d'abcès ou d'AVC.
+- Elle est traitée par fibrinolyse locale | Faux : elle est traitée par embolisation (coils).
+- L'artériographie pulmonaire se fait par voie artérielle fémorale | Faux : le cathéter est introduit par voie veineuse et monté dans l'artère pulmonaire.
+! MAV pulmonaire : shunt droit-gauche, risque d'embolie paradoxale (abcès, AVC) → embolisation par coils.
+Q Concernant la recanalisation d'une occlusion artérielle, quelles propositions sont exactes ?
++ Le guide peut passer par voie intraluminale | Vrai : à travers le matériel qui bouche la lumière.
++ Le guide peut passer volontairement par voie sous-intimale | Vrai : puis il revient dans la lumière vraie en aval.
+- La dilatation enlève la plaque d'athérome de l'artère | Faux : le ballonnet impacte la plaque contre la paroi et remodèle l'artère.
+- Les résultats à court terme ne dépendent pas de la longueur de la lésion | Faux : ils dépendent de la longueur de la lésion et du diamètre de l'artère.
++ Une rupture ou une dissection artérielle peut compliquer la dilatation | Vrai : complications liées au geste.
+! Recanalisation intraluminale ou sous-intimale ; le ballonnet impacte la plaque ; complications : ponction, cathétérisme, rupture, dissection.
+Q Concernant l'anévrisme de l'artère splénique, quelles propositions sont exactes ?
++ L'artère splénique est une branche du tronc cœliaque | Vrai : elle vascularise la rate.
++ Ses anévrismes sont souvent dégénératifs | Vrai : liés au vieillissement et à l'athérosclérose de la paroi.
+- Ce sont des anévrismes rares parmi les anévrismes digestifs | Faux : ce sont les plus fréquents des anévrismes des artères digestives.
++ L'embolisation par coils peut exclure l'anévrisme en conservant la perfusion de la rate | Vrai : illustré dans le cours.
+- Le traitement repose sur la thrombectomie mécanique | Faux : il repose sur l'embolisation.
+! Anévrisme splénique : dégénératif, le plus fréquent des anévrismes digestifs, traité par embolisation sélective (coils).
+# DP Dissection aortique
+@ Un homme de 61 ans, hypertendu, présente une douleur thoracique transfixiante brutale. L'angioscanner montre un voile intimal séparant deux chenaux opacifiés, avec une porte d'entrée située juste après l'origine de l'artère sous-clavière gauche. L'aorte ascendante est respectée. Le rein gauche se rehausse moins que le droit.
+% Moyen
+Q Concernant cette dissection aortique, quelles propositions sont exactes ?
++ Il s'agit d'une dissection de type B de Stanford | Vrai : elle débute après la sous-clavière gauche et respecte l'aorte ascendante.
++ Le sang pénètre dans l'épaisseur de la paroi, au sein de la média | Vrai : par la porte d'entrée intimale.
+- Le traitement de référence est une chirurgie de l'aorte ascendante en urgence | Faux : c'est le traitement du type A.
++ Le vrai et le faux chenal sont séparés par un voile intimal (flap) | Vrai : définition du cours.
+- Il ne peut exister de porte de réentrée | Faux : le sang peut revenir du faux vers le vrai chenal par une ou plusieurs portes de réentrée.
+! Stanford A (aorte ascendante) = chirurgie urgente ; B (après la sous-clavière gauche) = traitement endovasculaire si compliquée.
+% Difficile
+Q Concernant l'asymétrie de rehaussement des reins, quelles propositions sont exactes ?
++ Elle témoigne d'une ischémie viscérale (malperfusion) | Vrai : le rein mal perfusé est moins dense.
++ Le mécanisme peut être dynamique : le faux chenal sous pression écrase le vrai chenal | Vrai : le voile vient boucher l'origine de l'artère.
++ Le mécanisme peut être statique : la dissection s'étend dans l'artère elle-même | Vrai : elle la rétrécit.
+- Elle impose une embolisation de l'artère rénale | Faux : on cherche au contraire à rétablir la perfusion.
+- Elle est sans conséquence et ne justifie aucun traitement | Faux : la malperfusion est une indication de traitement endovasculaire.
+! Malperfusion : dynamique (compression du vrai chenal) ou statique (extension dans la branche) → traitement endovasculaire.
+% Difficile
+Q Quelles techniques endovasculaires peuvent traiter cette malperfusion ?
++ La fenestration du voile intimal | Vrai : communication entre les deux chenaux pour décomprimer le faux chenal.
++ Un stent dans le vrai chenal ou dans l'artère viscérale atteinte | Vrai : ré-expansion du vrai chenal.
+- La fibrinolyse in situ du faux chenal | Faux : ce n'est pas une technique décrite pour la malperfusion.
+- L'embolisation du vrai chenal | Faux : elle aggraverait l'ischémie.
++ Une endoprothèse couverte fermant la porte d'entrée | Vrai : le flux est redirigé dans le vrai chenal.
+! Malperfusion : fenestration, stent du vrai chenal ou de la branche, endoprothèse couverte sur la porte d'entrée.
+% Moyen
+Q Une endoprothèse couverte est déployée en regard de la porte d'entrée. Quelles évolutions sont attendues ?
++ Le sang ne passe plus dans le faux chenal | Vrai : la porte d'entrée est obturée.
++ Le faux chenal tend à se thromboser | Vrai : il ne reçoit plus de sang.
++ Les deux reins se rehaussent à nouveau de façon symétrique | Vrai : correction de l'ischémie viscérale sur le scanner de contrôle.
+- Le vrai chenal se collabe | Faux : il est ré-expansé et bien opacifié.
+- L'endoprothèse est introduite par l'artère radiale | Faux : elle est introduite par l'artère fémorale.
+! Endoprothèse couverte : ferme la porte d'entrée, flux dans le vrai chenal, thrombose du faux chenal.

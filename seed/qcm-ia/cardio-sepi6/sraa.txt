@@ -1,0 +1,116 @@
+# SQI
+% Facile
+Q* Quel est le mécanisme d'action des IEC ?
++ Ils inhibent la conversion de l'angiotensine I en angiotensine II | Vrai : et augmentent les concentrations de bradykinine.
+- Ils bloquent de façon compétitive les récepteurs AT1 | Faux : c'est le mécanisme des ARA II (sartans).
+- Ils inhibent la rénine | Faux : c'est le mécanisme de l'aliskirène.
+- Ils inhibent la néprilysine | Faux : c'est le mécanisme du sacubitril.
+- Ils bloquent le récepteur aux minéralocorticoïdes | Faux : c'est le mécanisme de la spironolactone.
+! IEC : ↓ angiotensine II et ↑ bradykinine ; ARA II : blocage AT1 ; aliskirène : inhibiteur de la rénine.
+Q* Quel suffixe de DCI désigne un antagoniste des récepteurs AT1 de l'angiotensine II ?
++ « -sartan » | Vrai : par exemple losartan, valsartan, candésartan.
+- « -pril » | Faux : c'est le suffixe des IEC.
+- « -kiren » | Faux : c'est le suffixe des inhibiteurs de la rénine.
+- « -olol » | Faux : c'est le suffixe des bêtabloquants.
+- « -prilate » | Faux : c'est aussi un suffixe d'IEC.
+! DCI sans exception : IEC « -pril/-prilate », ARA II « -sartan », inhibiteurs de la rénine « -kiren ».
+Q* Quel effet indésirable bénin est nettement plus fréquent sous IEC que sous ARA II ?
++ La toux sèche | Vrai : 5 à 20 % sous IEC contre 1 à 3 % sous ARA II, liée à la bradykinine et à la substance P.
+- L'hypokaliémie | Faux : ces médicaments exposent plutôt à l'hyperkaliémie.
+- La gynécomastie | Faux : c'est un effet de la spironolactone.
+- La tachycardie réflexe | Faux : leur effet hypotenseur ne s'accompagne pas d'une hausse de la fréquence cardiaque.
+- L'ototoxicité | Faux : c'est un effet du furosémide à fortes doses.
+! Toux sèche sous IEC : bradykinine/substance P, dans la semaine à 6 mois, cesse dans les 4 jours après l'arrêt.
+Q Quelles sont des contre-indications des médicaments du système rénine-angiotensine ?
++ La grossesse | Vrai : contre-indication formelle (oligamnios, retard de croissance, mort fœtale).
++ La sténose bilatérale des artères rénales | Vrai : risque d'insuffisance rénale aiguë.
+- L'insuffisance cardiaque à fraction d'éjection altérée | Faux : c'est au contraire une indication des IEC.
++ Un antécédent d'œdème angioneurotique sous IEC | Vrai : contre-indication des IEC.
+- La néphropathie diabétique protéinurique | Faux : c'est une indication de certains IEC et ARA II.
+! CI : sténose bilatérale des artères rénales, grossesse, allaitement, œdème angioneurotique sous IEC.
+Q* Où est principalement exprimée l'enzyme de conversion de l'angiotensine chez l'homme ?
++ À la surface des cellules endothéliales, en particulier pulmonaires | Vrai : exopeptidase à zinc membranaire.
+- Dans les cellules juxtaglomérulaires rénales | Faux : elles produisent la rénine.
+- Dans le foie | Faux : le foie produit l'angiotensinogène.
+- Dans la corticosurrénale | Faux : elle produit l'aldostérone.
+- Dans les oreillettes | Faux : elles produisent l'ANP.
+! SRA : rénine (rein) → angiotensinogène (foie) → Ang I → ECA (endothélium pulmonaire) → Ang II.
+% Moyen
+Q Concernant les effets de l'angiotensine II, quelles propositions sont exactes ?
++ Elle a un effet vasoconstricteur très puissant | Vrai : effet principal sur la régulation de la pression artérielle.
++ Elle stimule la libération d'aldostérone | Vrai : pour des concentrations n'ayant pas d'effet vasoconstricteur.
+- Elle augmente l'excrétion urinaire de sodium | Faux : elle augmente sa réabsorption.
+- Ses effets passent surtout par les récepteurs AT2 | Faux : la plupart des effets dépendent des récepteurs AT1.
++ Elle favorise l'hypertrophie et la fibrose cardiaque et vasculaire | Vrai : augmentation de la synthèse et du dépôt de collagène.
+! Angiotensine II (AT1) : vasoconstriction, ↑ sympathique, rétention sodée, aldostérone, hypertrophie et fibrose ; AT2 : effets plutôt protecteurs.
+Q Concernant les ARA II, quelles propositions sont exactes ?
++ Ils sont environ 10 000 fois plus sélectifs pour AT1 que pour AT2 | Vrai : selon le cours.
++ Leur antagonisme est souvent insurmontable du fait de leur lente dissociation | Vrai : ce qui permet une relative tolérance aux oublis.
+- Ils diminuent les concentrations d'angiotensine II circulante | Faux : ils l'augmentent, l'angiotensine II étant disponible pour les récepteurs AT2.
+- Ils augmentent la bradykinine plus que les IEC | Faux : ce sont les IEC qui augmentent la bradykinine.
+- Ils sont moins efficaces que les IEC dans l'HTA essentielle | Faux : efficacité et tolérance similaires, seule la toux les distingue.
+! ARA II : très sélectifs de AT1, antagonisme insurmontable, ↑ Ang II (stimulation AT2), pas d'accumulation de bradykinine.
+Q Un homme de 66 ans en insuffisance cardiaque, traité par furosémide à forte dose avec un régime désodé strict, doit débuter un IEC. Quelles propositions sont exactes ?
++ Il existe un risque d'hypotension sévère dès la première prise | Vrai : le SRA est activé (IC, diurétiques, régime désodé).
++ L'IEC doit être débuté à dose modérée puis augmenté progressivement | Vrai : jusqu'à la dose maximale tolérée.
+- La dose doit être augmentée selon l'amélioration des symptômes seulement | Faux : on vise la dose maximale tolérée, sans se fonder sur les symptômes.
++ La kaliémie et la créatininémie doivent être surveillées | Vrai : surveillance biologique recommandée.
+- Il faut associer d'emblée un diurétique épargneur de potassium | Faux : à éviter ou faire avec prudence, risque d'hyperkaliémie.
+! SRA activé (IC, diurétiques, régime désodé, hypovolémie) : doses faibles et progressives, PA, kaliémie, créatininémie.
+Q Concernant l'œdème angioneurotique sous IEC, quelles propositions sont exactes ?
++ Il est lié à l'accumulation de bradykinine | Vrai : et à l'inhibition de l'inhibiteur de la fraction C1 du complément.
++ Il est plus fréquent chez les sujets mélanodermes | Vrai : précisé par le cours.
+- C'est un effet indésirable fréquent et bénin | Faux : il est rare (0,1 à 0,5 %) mais grave.
+- Il est plus fréquent sous ARA II que sous IEC | Faux : il est plus fréquent sous IEC.
+- Un IEC peut être repris après guérison | Faux : un œdème angioneurotique sous IEC est une contre-indication.
+! Œdème angioneurotique : rare et grave, bradykinine, plus fréquent sous IEC et chez les mélanodermes ; CI définitive des IEC.
+Q Quelles interactions des bloqueurs du SRA sont exactes ?
++ Avec les sels de potassium : risque d'hyperkaliémie | Vrai : de même avec les épargneurs de potassium.
++ Avec les AINS : risque majoré d'insuffisance rénale et d'hyperkaliémie | Vrai : tableau des interactions.
+- Avec le lithium : baisse de la lithémie | Faux : la lithémie augmente par hausse de la réabsorption proximale.
++ Avec les diurétiques de l'anse : risque d'hypotension et d'insuffisance rénale aiguë en cas de déplétion hydrosodée | Vrai : tableau des interactions.
+- Avec l'aliskirène : association recommandée pour renforcer l'effet | Faux : elle est déconseillée (hyperkaliémie, hypotension, diarrhée sans bénéfice).
+! Interactions : K+ et épargneurs (hyperK+), AINS (IRA, hyperK+), diurétiques (hypotension, IRA), lithium (↑ lithémie), aliskirène (déconseillé).
+Q* Un patient sous ramipril doit avoir un scanner avec injection de produit de contraste iodé. Que conseille le cours ?
++ Interrompre le traitement 24 heures avant l'injection | Vrai : le produit de contraste majore le risque d'insuffisance rénale aiguë.
+- Doubler la dose la veille | Faux : cela majorerait le risque rénal et tensionnel.
+- Ajouter un AINS | Faux : association à risque d'insuffisance rénale.
+- Ne rien changer, aucun risque n'est décrit | Faux : le cours décrit un risque majoré d'insuffisance rénale aiguë.
+- Remplacer par un ARA II le jour même | Faux : les ARA II partagent ce risque.
+! Bloqueurs du SRA : arrêt 24 h avant un produit de contraste iodé ; arrêt la veille d'une anesthésie.
+% Difficile
+Q Concernant l'effet de l'angiotensine II sur la filtration glomérulaire, quelles propositions sont exactes ?
++ Chez le sujet sain, son effet sur le débit de filtration glomérulaire est relativement neutre | Vrai : effets opposés sur les artérioles afférente et efférente.
++ Quand la pression de perfusion rénale est basse, elle maintient la filtration en contractant l'artériole efférente | Vrai : notion clé du cours.
+- Elle dilate l'artériole efférente en cas de sténose des artères rénales | Faux : elle la contracte, ce qui maintient la filtration.
++ Un blocage brutal du SRA peut entraîner une insuffisance rénale aiguë en cas de sténose bilatérale des artères rénales | Vrai : la filtration y dépend de l'angiotensine II.
+- Le bénéfice des IEC dans la néphropathie diabétique repose sur une augmentation de la filtration glomérulaire | Faux : il est lié à une diminution de la filtration (dilatation de l'artériole efférente), indépendamment de l'effet antihypertenseur.
+! Ang II contracte l'artériole efférente : maintient le DFG si la perfusion est basse → IRA sous IEC/ARA II si sténose bilatérale.
+Q Concernant l'association sacubitril/valsartan, quelles propositions sont exactes ?
++ Le sacubitril inhibe la néprilysine, qui dégrade les peptides natriurétiques | Vrai : ainsi que la bradykinine et la substance P.
+- Le sacubitril peut être associé à un IEC | Faux : l'association est contre-indiquée (angiœdème bradykinique).
++ Elle ne doit être débutée que 36 heures après l'arrêt d'un IEC | Vrai : délai imposé par le risque d'angiœdème.
+- Elle diminue les concentrations de BNP | Faux : elle augmente le BNP ; c'est le NT-proBNP qui diminue.
++ Elle est indiquée dans l'insuffisance cardiaque symptomatique avec FEVG ≤ 35 % | Vrai : NYHA II-III, préalablement traitée par IEC ou ARA II.
+! Sacubitril/valsartan : inhibition de la néprilysine + blocage AT1 ; FEVG ≤ 35 % ; jamais avec un IEC (36 h d'arrêt) ; BNP ↑, NT-proBNP ↓.
+Q Pourquoi associe-t-on le sacubitril à un ARA II plutôt qu'à un IEC ?
++ L'inhibition de la néprilysine augmente les concentrations d'angiotensine II | Vrai : la néprilysine n'est pas sélective.
++ L'ARA II contrecarre les effets vasoconstricteurs et antinatriurétiques de l'angiotensine II | Vrai : il potentialise l'effet bénéfique du sacubitril.
+- L'association à un IEC diminue le risque d'angiœdème | Faux : elle l'augmente, par double inhibition du métabolisme de la bradykinine.
+- L'ARA II augmente lui aussi fortement la bradykinine | Faux : il ne potentialise pas les effets liés à la bradykinine.
+- Les inhibiteurs mixtes (omapatrilate) sont le traitement de référence | Faux : ils ne sont plus développés à cause de l'angiœdème.
+! Néprilysine + IEC = angiœdème (bradykinine) ; néprilysine + ARA II = bénéfice sans potentialiser la bradykinine.
+Q Une femme de 32 ans hypertendue, traitée par périndopril, annonce une grossesse de 8 semaines. Quelles propositions sont exactes ?
++ Le périndopril est formellement contre-indiqué pendant la grossesse | Vrai : passage placentaire et fœtotoxicité.
++ Le risque fœtal est lié à l'hypotension artérielle fœtale | Vrai : oligamnios, retard de croissance, mort fœtale in utero.
+- Le remplacement par un ARA II est une option sûre | Faux : tous les médicaments du système rénine-angiotensine sont contre-indiqués pendant la grossesse.
+- Le traitement pourra être repris pendant l'allaitement sans précaution | Faux : l'allaitement est aussi une contre-indication (passage).
+- La fœtotoxicité est un effet fréquent | Faux : elle est exceptionnelle mais très grave.
+! Grossesse et allaitement : CI formelle de tous les bloqueurs du SRA (IEC, ARA II).
+Q Concernant le post-infarctus et l'insuffisance cardiaque, quelles propositions sur les IEC sont exactes ?
++ Ils réduisent la mortalité quand ils sont débutés dans la période post-infarctus immédiate | Vrai : indication de certains IEC.
++ Ils réduisent la dilatation ventriculaire | Vrai : ils modifient la géométrie cardiaque.
+- Leur bénéfice est établi en cas de dysfonction diastolique | Faux : il est établi en cas de dysfonction systolique, pas diastolique.
+- Les ARA II sont préférés en première intention dans l'insuffisance cardiaque | Faux : ils sont surtout indiqués en cas d'intolérance ou de contre-indication aux IEC.
+- Leur effet hypotenseur s'accompagne d'une tachycardie réflexe | Faux : sans hausse de la fréquence ni du tonus sympathique.
+! IEC : IC systolique (préférentiels), post-IDM précoce ; ARA II si intolérance aux IEC.

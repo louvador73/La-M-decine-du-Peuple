@@ -1,0 +1,109 @@
+# SQI
+% Facile
+Q* Quel courant ionique est responsable de la phase 0 (dépolarisation rapide) du potentiel d'action ventriculaire ?
++ L'entrée de Na+ (INa) | Vrai : par les canaux Na+ voltage-dépendants.
+- La sortie de K+ par IKr | Faux : IKr intervient dans la repolarisation (phase 3).
+- L'entrée de Ca2+ par les canaux de type L | Faux : elle intervient dans le plateau (phase 2).
+- Le courant pacemaker If | Faux : il intervient en phase 4 dans le tissu nodal.
+- La sortie transitoire de K+ (ITO) | Faux : elle correspond à la phase 1.
+! PA ventriculaire : phase 0 = INa entrant ; 1 = ITO ; 2 = plateau Ca2+/K+ ; 3 = IKr puis IKs ; 4 = IK1 (repos).
+Q* Dans la classification de Vaughan-Williams, les bêtabloquants appartiennent à la :
++ Classe II | Vrai : effet sympatholytique, ciblant la phase 4 du tissu nodal.
+- Classe I | Faux : bloqueurs des canaux Na+.
+- Classe III | Faux : allongeurs de la durée du PA par blocage de IKr.
+- Classe IV | Faux : bloqueurs des canaux Ca2+ de type L.
+- Ils sont hors classification | Faux : ce sont la digoxine et l'adénosine qui sont hors classification.
+! Vaughan-Williams : I = Na+ ; II = β-bloquants ; III = IKr (allongement du PA) ; IV = Ca2+ de type L.
+Q* Quel antiarythmique est un analogue iodé des hormones thyroïdiennes ?
++ L'amiodarone | Vrai : elle porte deux atomes d'iode, comme la thyroxine.
+- La dronédarone | Faux : c'est un dérivé de l'amiodarone sans atomes d'iode.
+- Le sotalol | Faux : bêtabloquant de classe III.
+- La flécaïnide | Faux : classe Ic.
+- Le vérapamil | Faux : antagoniste calcique de classe IV.
+! Amiodarone = « am-iod-arone » : analogue iodé des hormones thyroïdiennes.
+Q Quels médicaments sont des antiarythmiques de classe Ic ?
++ La flécaïnide | Vrai : dissociation lente du canal Na+.
+- La lidocaïne | Faux : elle est de classe Ib.
++ La propafénone | Vrai : classe Ic avec un effet bêtabloquant associé.
+- Le disopyramide | Faux : il est de classe Ia.
+- Le diltiazem | Faux : il est de classe IV.
+! Ic (flécaïnide, propafénone) : dissociation lente, ralentissement de la conduction, élargissement du QRS.
+Q* Sur l'ECG, l'intervalle QT reflète :
++ La durée du potentiel d'action ventriculaire | Vrai : correspondance ECG-PA rappelée dans le cours.
+- La conduction auriculo-ventriculaire | Faux : elle est reflétée par l'intervalle PR.
+- La seule dépolarisation ventriculaire | Faux : c'est le QRS.
+- La dépolarisation auriculaire | Faux : c'est l'onde P.
+- L'automaticité sinusale | Faux : elle correspond à la phase 4 du tissu nodal.
+! QRS = dépolarisation ventriculaire ; ST = plateau ; T = repolarisation ; QT = durée du PA ventriculaire.
+% Moyen
+Q Concernant les mécanismes des arythmies, quelles propositions sont exactes ?
++ Les post-dépolarisations précoces surviennent sur un PA au plateau allongé (QT long) | Vrai : elles sont à l'origine des torsades de pointes.
+- Les post-dépolarisations retardées surviennent pendant le plateau | Faux : elles surviennent après la fin du PA, au potentiel de repos.
++ Les post-dépolarisations retardées s'observent en cas de surcharge calcique, comme dans l'intoxication digitalique | Vrai : ou l'ischémie.
+- Une ré-entrée nécessite toujours un obstacle anatomique | Faux : l'obstacle peut être fonctionnel, sans support anatomique fixe.
++ Une augmentation de la pente de dépolarisation diastolique (phase 4) augmente l'automaticité | Vrai : dans le tissu nodal ou un foyer ectopique.
+! Arythmies : automaticité (phase 4), post-dépolarisations précoces (QT long) ou retardées (surcharge Ca2+), ré-entrées (obstacle anatomique ou fonctionnel).
+Q Concernant le tissu nodal, quelles propositions sont exactes ?
++ Sa phase 0 est lente et calcique | Vrai : il n'a pas de courant Na+ rapide.
+- Sa dépolarisation est due au courant sodique rapide INa | Faux : c'est le cas du myocarde ventriculaire, pas du tissu nodal.
++ Il est sensible au tonus vagal | Vrai : par un courant K+ repolarisant dépendant de l'acétylcholine.
+- Il n'a pas de dépolarisation diastolique spontanée | Faux : c'est elle qui assure son automaticité.
+- Il est peu sensible aux antagonistes calciques | Faux : vérapamil et diltiazem agissent surtout sur le tissu nodal, dont la dépolarisation est calcique.
+! Tissu nodal : phase 0 calcique, sensible au vague, dépolarisation diastolique spontanée → cible des classes II et IV.
+Q* Un homme de 60 ans, aux antécédents d'infarctus avec une fraction d'éjection altérée, présente une arythmie ventriculaire. Quel antiarythmique est utilisable d'après le cours ?
++ L'amiodarone | Vrai : utilisable après un infarctus et en cas d'altération de la fonction ventriculaire gauche.
+- La flécaïnide | Faux : les Ic sont réservés aux patients sans altération de la fonction ventriculaire gauche.
+- La propafénone | Faux : classe Ic, même restriction.
+- Le vérapamil | Faux : il déprime la fonction ventriculaire gauche.
+- Le disopyramide | Faux : il diminue fortement la fonction VG (tableau du cours).
+! Amiodarone : utilisable après IDM et en cas de dysfonction VG, contrairement aux Ic.
+Q Concernant le sotalol, quelles propositions sont exactes ?
++ Il associe un blocage de IKr et un effet bêtabloquant | Vrai : classe III et classe II.
++ Son potentiel pro-arythmique est élevé | Vrai : l'allongement du QT expose aux torsades de pointes.
+- Il n'a aucun effet pro-arythmique, comme l'amiodarone | Faux : c'est justement la différence avec l'amiodarone.
+- C'est un bloqueur des canaux Ca2+ | Faux : il n'a pas d'effet de classe IV.
+- Il est de classe Ib | Faux : il est de classe III.
+! Sotalol : classe III + effet β ; QT long → torsades de pointes (pro-arythmique élevé).
+Q Concernant les antagonistes calciques bradycardisants (classe IV), quelles propositions sont exactes ?
++ Ils allongent l'intervalle PR | Vrai : ils ralentissent la conduction auriculo-ventriculaire.
+- Ils bloquent les canaux calciques de type T | Faux : ils bloquent les canaux de type L.
++ La dépression de la fonction VG est plus marquée avec le vérapamil qu'avec le diltiazem | Vrai : précisé par le cours.
+- Leur toxicité extracardiaque est élevée | Faux : elle est faible.
+- Ils accélèrent la conduction auriculo-ventriculaire | Faux : ils la ralentissent.
+! Classe IV (vérapamil, diltiazem) : canaux L, effet nodal, PR allongé, bradycardie, dépression VG (surtout vérapamil).
+% Difficile
+Q Un patient de 70 ans traité par amiodarone depuis un an consulte. Quels effets indésirables sont attendus avec ce traitement ?
++ Une dysthyroïdie, hypo- ou hyperthyroïdie | Vrai : par surcharge iodée.
++ Une fibrose pulmonaire interstitielle | Vrai : toxicité pulmonaire.
+- Des torsades de pointes fréquentes du fait de l'allongement du QT | Faux : l'amiodarone n'a aucun effet pro-arythmogène cardiaque notable malgré l'allongement du QT.
++ Des dépôts cornéens et une photosensibilité | Vrai : toxicité oculaire et cutanée.
+- Une disparition rapide des effets en quelques jours après l'arrêt | Faux : la demi-vie d'environ 100 jours et l'accumulation tissulaire prolongent les effets.
+! Amiodarone : toxicité extracardiaque dose-dépendante (thyroïde, poumon, foie, peau, cornée, neuromusculaire), pas d'effet pro-arythmogène, demi-vie ≈ 100 jours.
+Q Un patient sous warfarine et simvastatine débute de l'amiodarone. Quelles propositions sont exactes ?
++ L'amiodarone inhibe les CYP 3A4 et 2C9 | Vrai : d'où ses nombreuses interactions.
++ L'INR risque d'augmenter | Vrai : l'amiodarone majore les concentrations d'AVK.
++ Le risque de toxicité de la statine augmente | Vrai : elle majore les concentrations de statines.
+- L'interaction disparaît dès l'arrêt de l'amiodarone | Faux : la demi-vie très longue prolonge les interactions.
+- La digoxinémie risque de diminuer | Faux : l'amiodarone majore les concentrations de digoxine.
+! Amiodarone : inhibiteur CYP 3A4/2C9 → ↑ AVK, statines, digoxine ; interactions prolongées (t½ ≈ 100 j).
+Q Concernant la flécaïnide, quelles propositions sont exactes ?
++ Elle est indiquée en prévention des récidives de tachycardies supraventriculaires sans altération de la fonction VG | Vrai : utilisation clinique du cours.
++ Elle peut accélérer la fréquence ventriculaire dans le flutter atrial | Vrai : effet pro-arythmogène potentiellement létal.
+- Elle raccourcit le QRS | Faux : elle élargit le QRS et allonge le PR.
+- Elle a un fort effet bêtabloquant | Faux : c'est la propafénone qui a un effet bêtabloquant.
+- Elle provoque fréquemment une fibrose pulmonaire | Faux : c'est un effet de l'amiodarone ; la flécaïnide donne plutôt des troubles visuels.
+! Flécaïnide (Ic) : TSV sans dysfonction VG, pro-arythmogène (TV par ré-entrée, flutter accéléré), PR et QRS allongés, troubles visuels.
+Q Concernant la classe I, quelles propositions sont exactes ?
++ Les Ib ont une dissociation rapide et agissent surtout aux fréquences élevées | Vrai : peu d'effet sur le QRS.
++ La lidocaïne et la phénytoïne restent indiquées dans l'hyperexcitabilité ventriculaire de l'intoxication digitalique | Vrai : indication conservée.
+- Les Ic ont une dissociation rapide | Faux : leur dissociation est lente.
+- Les Ia n'ont aucun effet sur la durée du PA | Faux : ils allongent le PA (dissociation intermédiaire).
+- L'hydroquinidine n'a pas d'effet sur le système nerveux autonome | Faux : elle est α-bloquante et anticholinergique.
+! Classe I selon la dissociation : Ib rapide (lidocaïne), Ia intermédiaire + allongement du PA, Ic lente (QRS large).
+Q Concernant la dronédarone et le vernakalant, quelles propositions sont exactes ?
++ La dronédarone est un dérivé de l'amiodarone sans atomes d'iode | Vrai : avec un groupement méthanesulfonamide ajouté.
+- La dronédarone est plus efficace que l'amiodarone | Faux : elle est moins efficace.
++ La dronédarone expose à une toxicité hépatique | Vrai : mentionnée par le cours.
++ Le vernakalant bloque notamment le courant ITO, plus important dans le tissu atrial | Vrai : il allonge la durée du PA.
+- Le vernakalant est un bloqueur des canaux calciques de type L | Faux : il agit sur les courants potassiques (ITO).
+! Dronédarone : amiodarone sans iode, moins efficace, hépatotoxique ; vernakalant : classe III à tropisme atrial (ITO).

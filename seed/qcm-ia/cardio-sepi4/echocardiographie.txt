@@ -1,0 +1,116 @@
+# SQI
+% Facile
+Q Concernant l'échocardiographie-Doppler, quelles propositions sont exactes ?
++ Elle n'utilise aucun rayonnement ionisant | Vrai : elle peut donc être répétée autant que nécessaire.
+- Elle nécessite toujours une sonde introduite dans l'œsophage | Faux : l'examen standard est transthoracique (ETT) ; l'ETO est une voie plus contraignante.
++ Elle apporte des informations morphologiques et fonctionnelles | Vrai : forme et fonctionnement du cœur.
+- C'est un examen coûteux et peu accessible | Faux : il est peu coûteux et disponible partout, au lit du patient si besoin.
+- L'échocardiographie de stress utilise de l'adénosine | Faux : le stress est un effort (vélo couché) ou la dobutamine.
+! ETT : examen de routine, non irradiant, accessible, morphologique et fonctionnel ; ETO plus précise (OG, valves) ; stress = effort ou dobutamine.
+Q* Quel mode échographique, à une seule ligne de tir défilant dans le temps, sert à mesurer les dimensions des parois et des cavités ?
++ Le mode TM (temps-mouvement) | Vrai : très précis, il mesure épaisseurs et diamètres.
+- Le mode 2D | Faux : il donne une coupe en temps réel pour l'anatomie et la contraction.
+- Le Doppler couleur | Faux : il cartographie les vitesses du sang en couleur.
+- Le Doppler tissulaire | Faux : il mesure la vitesse du muscle cardiaque.
+- Le Doppler continu | Faux : il mesure des vitesses élevées sans localisation.
+! Mode TM : une ligne de tir, profondeur en vertical, temps en horizontal → mesures précises.
+Q* Quelle est la valeur normale de la fraction d'éjection du ventricule gauche (FEVG) ?
++ 60 à 70 % | Vrai : < 50 % altérée, < 35 % sévère.
+- 30 à 40 % | Faux : c'est une FEVG altérée.
+- 80 à 90 % | Faux : ce n'est pas la valeur normale du cours.
+- 40 à 50 % | Faux : en dessous de 50 %, la FEVG est altérée.
+- 20 à 30 % | Faux : c'est une altération sévère.
+! FEVG = (VTD − VTS) / VTD, normale 60 à 70 %.
+Q* En Doppler couleur, par convention, un flux qui se rapproche de la sonde apparaît :
++ En rouge | Vrai : le bleu correspond à un flux qui s'éloigne.
+- En bleu | Faux : le bleu correspond au flux qui s'éloigne de la sonde.
+- En mosaïque jaune-vert | Faux : la mosaïque signale un flux rapide et turbulent.
+- En noir | Faux : le noir correspond à un liquide sans écho (épanchement).
+- En blanc | Faux : le blanc correspond aux structures très échogènes comme le péricarde.
+! Doppler couleur : rouge = vers la sonde, bleu = s'éloigne, mosaïque = turbulent (souvent anormal).
+Q Quelles sont les valeurs normales mesurées en TM retenues par le cours ?
++ Épaisseur des parois du VG ≤ 10 mm | Vrai : septum et paroi postérieure, en diastole.
++ Diamètre télédiastolique du VG ≤ 50 mm | Vrai : au-delà, dilatation.
+- Diamètre de l'oreillette gauche < 60 mm | Faux : il est normalement < 40 mm.
+- Volume télésystolique ≈ 100 mL | Faux : c'est le volume télédiastolique ; le VTS est ≈ 30 mL.
+- Volume d'éjection systolique ≈ 30 mL | Faux : il est ≈ 70 mL.
+! Normes : parois ≤ 10 mm, DTD ≤ 50 mm, OG < 40 mm, VTD ≈ 100 mL, VTS ≈ 30 mL, VES ≈ 70 mL.
+% Moyen
+Q* Un ventricule gauche a un volume télédiastolique de 160 mL et un volume télésystolique de 120 mL. Quelle est sa FEVG ?
++ 25 % | Vrai : (160 − 120) / 160 = 40 / 160 = 25 %, altération sévère (< 35 %).
+- 40 % | Faux : 40 mL est le volume d'éjection systolique, pas la FEVG.
+- 75 % | Faux : c'est le rapport VTS / VTD.
+- 33 % | Faux : ce serait 40 / 120, avec le mauvais dénominateur.
+- 60 % | Faux : ce serait une FEVG normale.
+! VES = VTD − VTS ; FEVG = VES / VTD.
+Q Concernant le principe du Doppler, quelles propositions sont exactes ?
++ Le décalage de fréquence est produit par les globules rouges en mouvement | Vrai : effet Doppler.
++ La mesure est fiable si le faisceau est aligné avec le flux | Vrai : angle θ proche de 0°.
+- Plus l'angle entre faisceau et flux est grand, plus on surestime la vitesse | Faux : on la sous-estime.
++ Selon Bernoulli simplifiée, une vitesse de 3 m/s correspond à un gradient de 36 mmHg | Vrai : ΔP = 4 V² = 4 × 9.
+- Le Doppler pulsé mesure sans limite les vitesses très élevées | Faux : au-delà de sa limite, le signal se replie (aliasing) ; c'est le continu qui mesure les vitesses élevées.
+! ΔP = 4 V² ; continu = vitesses élevées sans localisation ; pulsé = localisation précise, aliasing au-delà de la limite.
+Q Concernant le flux mitral normal en Doppler spectral (coupe apicale), quelles propositions sont exactes ?
++ Il est enregistré en diastole | Vrai : la valve est fermée et étanche en systole.
++ Il est au-dessus de la ligne de base | Vrai : il se dirige vers la sonde.
+- L'onde A est plus grande que l'onde E chez le sujet normal | Faux : normalement E > A.
++ L'onde A correspond à la contraction auriculaire | Vrai : en fin de diastole.
+- Il comporte une onde unique avec une vitesse maximale d'environ 1 m/s | Faux : c'est la description du flux aortique normal.
+! Flux mitral : diastolique, positif, ondes E (remplissage rapide passif) > A (contraction auriculaire).
+Q Concernant le flux aortique normal en coupe apicale, quelles propositions sont exactes ?
++ Il est systolique | Vrai : éjection du VG vers l'aorte.
++ Il est sous la ligne de base | Vrai : il s'éloigne de la sonde.
+- Sa vitesse maximale normale est d'environ 4 m/s | Faux : elle est d'environ 1 m/s ; > 4 m/s définit le RA serré.
+- Il apparaît en rouge en Doppler couleur | Faux : il apparaît en bleu.
+- Un flux est normalement enregistré en diastole | Faux : en diastole, la valve aortique est fermée et étanche.
+! Flux aortique normal : systolique, négatif (bleu), triangulaire, Vmax ≈ 1 m/s.
+Q Quelles associations entre une coupe d'ETT et ce qu'elle montre sont exactes ?
++ Parasternale petit axe aortique : valve aortique en « Mercedes » | Vrai : trois sigmoïdes, aspect en Y fermé.
++ Parasternale petit axe mitrale : orifice en « bouche de poisson » | Vrai : en diastole.
+- Apicale 4 cavités : ventricules en bas, oreillettes en haut de l'image | Faux : les ventricules sont en haut et les oreillettes en bas.
++ Apicale 3 cavités : VG, OG et aorte, flux bien alignés pour le Doppler | Vrai : coupe clé pour les valves mitrale et aortique.
+- Parasternale petit axe au niveau des piliers : étude des valves tricuspide et mitrale | Faux : elle sert à juger l'homogénéité de la contraction du VG.
+! Coupes ETT : parasternale grand axe (mesures TM), petit axe (aorte, AP, mitrale, piliers), apicale 4 et 3 cavités (Doppler).
+Q Une femme de 55 ans présente une fuite valvulaire avec un flux systolique anormal à haute vitesse dans l'oreillette gauche. Quelles propositions sont exactes ?
++ Il s'agit d'une insuffisance mitrale | Vrai : reflux du VG vers l'OG en systole.
++ Le ventricule et l'oreillette gauches sont dilatés | Vrai : surcharge de volume.
+- Le ventricule gauche réagit par une hypertrophie pariétale | Faux : l'hypertrophie répond à une surcharge de pression, pas de volume.
+- En coupe apicale, le flux de fuite est positif | Faux : il s'éloigne de la sonde, donc négatif.
+- Il s'agit d'une insuffisance aortique | Faux : l'IA donne un flux diastolique anormal sous la valve aortique.
+! IM : flux systolique négatif à haute vitesse dans l'OG ; surcharge de volume → dilatation VG + OG.
+% Difficile
+Q Un homme de 78 ans a un souffle systolique. L'écho-Doppler montre une valve aortique calcifiée, un VG hypertrophié, une vitesse maximale aortique de 4,5 m/s et une surface valvulaire de 0,7 cm². Quelles propositions sont exactes ?
++ Il s'agit d'un rétrécissement aortique serré | Vrai : Vmax > 4 m/s et surface < 1 cm².
++ L'hypertrophie du VG traduit une surcharge de pression | Vrai : le VG éjecte contre un obstacle.
++ Le gradient maximal estimé par Bernoulli est d'environ 81 mmHg | Vrai : 4 × 4,5² = 81 mmHg.
+- La surface valvulaire normale est d'environ 1 cm² | Faux : elle est de 3 à 4 cm².
+- Le VG est typiquement dilaté à parois fines | Faux : c'est l'aspect de la cardiomyopathie dilatée.
+! RA serré : Vmax > 4 m/s, surface < 1 cm², gradient moyen élevé ; HVG de surcharge de pression ; cause fréquente chez l'âgé : calcification.
+Q Concernant l'insuffisance aortique en écho-Doppler, quelles propositions sont exactes ?
++ Elle donne un flux diastolique anormal sous la valve aortique | Vrai : reflux de l'aorte vers le VG.
++ En coupe apicale, ce flux est positif | Vrai : il se rapproche de la sonde.
+- Elle donne un flux systolique dans l'oreillette gauche | Faux : c'est l'insuffisance mitrale.
+- Elle entraîne une hypertrophie concentrique sans dilatation | Faux : elle entraîne une dilatation du VG et de l'OG (surcharge de volume).
++ L'aspect de la valve oriente vers la cause de la fuite | Vrai : anomalie de la valve aortique en 2D.
+! IA : flux diastolique positif sous la valve aortique, en couleur dans la chambre de chasse ; dilatation VG + OG.
+Q Comment distinguer une cardiopathie ischémique d'une cardiomyopathie dilatée en échocardiographie ?
++ La contraction est hétérogène dans la cardiopathie ischémique | Vrai : seule la zone de l'artère occluse est atteinte.
++ L'hypokinésie est homogène dans la cardiomyopathie dilatée | Vrai : toutes les parois se contractent faiblement.
+- La FEVG est normale dans la cardiopathie ischémique | Faux : elle est diminuée.
+- Une dyskinésie correspond à une absence totale de contraction | Faux : c'est l'akinésie ; la dyskinésie est un mouvement paradoxal (bombement systolique).
+- L'anévrisme ventriculaire siège en général à la base du VG | Faux : il siège en général à la pointe.
+! Ischémique : troubles segmentaires (hypo-, a-, dyskinésie, anévrisme apical) ; CMD : VG ≫ 50 mm, parois fines, hypokinésie homogène.
+Q Concernant la cardiomyopathie hypertrophique, quelles propositions sont exactes ?
++ Les parois du VG sont nettement épaissies au-delà de 10 mm | Vrai : sans cause de surcharge pour l'expliquer.
++ L'oreillette gauche est dilatée | Vrai : le ventricule rigide se remplit mal.
+- La cavité du VG est dilatée au-delà de 50 mm | Faux : la cavité est réduite.
+- Elle est par définition secondaire à un rétrécissement aortique | Faux : elle se définit justement par l'absence de cause de surcharge (ni RA, ni HTA).
+- La FEVG est toujours effondrée | Faux : elle est normale ou diminuée.
+! CMH : parois ≫ 10 mm, cavité réduite, OG dilatée, FEVG normale ou basse, souvent génétique, sans RA ni HTA.
+Q Un homme de 35 ans présente une péricardite. Concernant l'échocardiographie, quelles propositions sont exactes ?
++ Elle peut montrer un épanchement sous forme d'un espace noir entre le cœur et le péricarde | Vrai : le liquide ne renvoie pas d'écho.
++ L'épanchement peut être circonférentiel | Vrai : il peut entourer tout le cœur.
+- Le liquide péricardique apparaît très blanc | Faux : il est noir (anéchogène) ; c'est le péricarde qui forme la ligne blanche.
+- L'épanchement se cherche uniquement au Doppler couleur | Faux : il se voit en 2D et en TM.
+- En TM, l'épanchement se situe entre le septum et la cavité du VG | Faux : il se situe entre la paroi postérieure du VG et le péricarde.
+! Péricardite : épanchement anéchogène (noir) en 2D/TM, souvent derrière la paroi postérieure du VG, parfois circonférentiel.

@@ -1,0 +1,130 @@
+# SQI
+% Facile
+Q* Quelle est la limite postérieure du médiastin ?
++ La colonne vertébrale | Vrai : de T1 à L1.
+- Le sternum | Faux : c'est la limite antérieure.
+- La plèvre médiastinale | Faux : c'est la limite latérale.
+- Le diaphragme | Faux : c'est la limite inférieure.
+- L'orifice supérieur du thorax | Faux : c'est la limite supérieure.
+! Médiastin : sternum (avant), rachis (arrière), plèvre médiastinale (côtés), diaphragme (bas), orifice supérieur du thorax (haut).
+Q* Quelle est l'indication principale de l'imagerie thoracique selon le cours ?
++ Le diagnostic non invasif | Vrai : confirmer une suspicion clinique ou établir un diagnostic différentiel.
+- Le dépistage de la tuberculose | Faux : le dépistage cité est celui du cancer du poumon par scanner faible dose.
+- Le traitement des tumeurs par radiofréquence | Faux : c'est une procédure thérapeutique, moins fréquente.
+- Le guidage des biopsies | Faux : c'est un objectif, mais pas l'indication principale.
+- L'étude de la fonction respiratoire | Faux : ce n'est pas un objectif cité.
+! Imagerie thoracique : dépistage, diagnostic non invasif (principal), guidage des biopsies, bilan d'extension (cTNM), traitement, suivi.
+Q* Combien de lobes et de scissures possède le poumon droit ?
++ 3 lobes et 2 scissures | Vrai : grande scissure (oblique) et petite scissure (horizontale).
+- 2 lobes et 1 scissure | Faux : c'est le poumon gauche.
+- 3 lobes et 1 scissure | Faux : il y a aussi la petite scissure.
+- 2 lobes et 2 scissures | Faux : le poumon droit a 3 lobes.
+- 4 lobes et 3 scissures | Faux : ce n'est pas l'anatomie normale.
+! Poumon droit : 3 lobes, 2 scissures ; poumon gauche : 2 lobes (la lingula remplace le lobe moyen), 1 scissure.
+Q Quelles structures appartiennent au médiastin antérieur selon la description de Felson ?
++ Le thymus | Vrai : organe du médiastin antérieur.
++ L'aorte ascendante | Vrai : contenu du médiastin antérieur.
+- L'œsophage | Faux : il appartient au médiastin moyen selon Felson.
++ Le cœur | Vrai : contenu du médiastin antérieur selon ce découpage.
+- La veine azygos | Faux : elle appartient au médiastin postérieur.
+! Felson : antérieur (thymus, aorte ascendante, cœur, phrénique) ; moyen (trachée, bronches souches, œsophage, VCS, aorte descendante, récurrent) ; postérieur (azygos, canal thoracique, splanchniques).
+Q* Quelle est la taille limite du petit axe d'un ganglion médiastinal normal en TDM ?
++ Moins de 10 mm | Vrai : au-delà, on parle de ganglion augmenté de volume (adénopathie).
+- Moins de 30 mm | Faux : un ganglion de 30 mm est nettement pathologique.
+- Moins de 3 mm | Faux : des ganglions de plus de 3 mm peuvent être normaux.
+- Moins de 50 mm | Faux : ce n'est pas le seuil du cours.
+- Moins de 18 mm | Faux : c'est un seuil d'épaisseur du thymus avant 25 ans.
+! Ganglion médiastinal normal : petit axe < 10 mm ; au-delà = adénopathie (infection, sarcoïdose, métastase).
+Q En TDM injectée, quelles propositions sur les cavités cardiaques sont exactes ?
++ Le ventricule droit est la cavité la plus antérieure | Vrai : juste derrière le sternum.
+- L'oreillette droite est la cavité la plus postérieure | Faux : c'est l'oreillette gauche.
++ L'oreillette gauche est au contact de l'œsophage | Vrai : et de l'aorte descendante.
++ L'oreillette droite est la cavité la plus à droite | Vrai : elle reçoit les veines caves.
+- Le ventricule droit a la paroi la plus épaisse | Faux : c'est le ventricule gauche.
+! VD le plus antérieur, OG la plus postérieure (contre l'œsophage), OD la plus à droite, VG à la paroi la plus épaisse.
+% Moyen
+Q Concernant la trachée thoracique, quelles propositions sont exactes ?
++ Elle se divise au niveau de T5 | Vrai : c'est la carène.
++ La crosse de l'aorte est située à sa gauche | Vrai : elle peut y laisser une légère empreinte.
+- Elle a un trajet oblique vers l'avant en descendant | Faux : son trajet est oblique en arrière.
+- Elle appartient au médiastin postérieur selon Felson | Faux : elle est la structure centrale du médiastin moyen.
+- L'œsophage est situé en avant d'elle | Faux : l'œsophage est situé en arrière de la trachée.
+! Trachée : ≈ 6 cm, oblique en arrière, bifurcation en T5 (carène), crosse aortique à gauche, œsophage en arrière.
+Q Concernant la veine cave supérieure et la veine azygos, quelles propositions sont exactes ?
++ La VCS est formée par la réunion des deux troncs veineux brachio-céphaliques | Vrai : en arrière du 1er-2e cartilage costal droit.
++ La VCS forme le bord droit du médiastin supérieur sur la radiographie de face | Vrai : notion du cours.
+- La crosse de l'azygos passe au-dessus de la bronche souche gauche | Faux : elle passe au-dessus de la bronche souche droite.
++ L'azygos se jette dans la face postérieure de la VCS | Vrai : à hauteur de T5-T6.
+- L'azygos monte sur le côté gauche de l'œsophage | Faux : elle monte sur son côté droit.
+! VCS : 2 troncs brachio-céphaliques, bord droit du médiastin ; azygos : médiastin postérieur, à droite de l'œsophage, crosse au-dessus de la bronche souche droite.
+Q Concernant l'aorte thoracique, quelles propositions sont exactes ?
++ La racine aortique est intrapéricardique | Vrai : sous la jonction sino-tubulaire.
++ La crosse donne le tronc artériel brachio-céphalique, la carotide commune gauche et la subclavière gauche | Vrai : trois branches.
+- L'aorte descendante commence avant l'origine de l'artère subclavière gauche | Faux : elle commence après son origine.
+- Le diamètre aortique augmente de la racine vers le diaphragme | Faux : il diminue progressivement.
+- La carotide commune droite naît directement de la crosse | Faux : elle naît du tronc artériel brachio-céphalique.
+! Aorte thoracique : racine, ascendante, crosse (3 branches), descendante ; diamètre décroissant de la racine au diaphragme.
+Q* Sur un angioscanner thoracique, le tronc de l'artère pulmonaire est plus large que l'aorte ascendante. Que faut-il évoquer ?
++ Une hypertension artérielle pulmonaire | Vrai : normalement, le tronc pulmonaire est plus petit que l'aorte ascendante.
+- Un aspect normal | Faux : à l'état normal, le tronc pulmonaire est inférieur à l'aorte ascendante.
+- Un anévrisme de l'aorte descendante | Faux : il concerne l'aorte, pas l'artère pulmonaire.
+- Un épanchement péricardique | Faux : il donne une bande liquidienne autour du cœur.
+- Une involution thymique | Faux : sans rapport.
+! Tronc de l'AP > aorte ascendante → penser à l'HTAP.
+Q Concernant les artères pulmonaires, quelles propositions sont exactes ?
++ Le tronc de l'artère pulmonaire naît du ventricule droit | Vrai : il est intrapéricardique.
++ L'artère pulmonaire droite est plus longue et plus large que la gauche | Vrai : notion du cours.
+- L'artère pulmonaire droite passe en avant de l'aorte ascendante | Faux : elle passe en arrière de l'aorte ascendante et de la VCS.
++ L'artère pulmonaire gauche passe au-dessus de la bronche souche gauche | Vrai : avant de descendre en arrière d'elle.
+- Les veines pulmonaires se jettent dans l'oreillette droite | Faux : elles se jettent dans l'oreillette gauche.
+! APD : longue, large, en arrière de l'aorte et de la VCS, en avant de la bronche souche droite ; APG au-dessus de la bronche souche gauche.
+Q Concernant le thymus, quelles propositions sont exactes ?
++ Il est situé dans le médiastin antérieur | Vrai : en avant des gros vaisseaux.
++ Il s'involue progressivement en graisse avec l'âge | Vrai : involution adipeuse.
+- Il est rarement visible au scanner avant 30 ans | Faux : il est visible dans 100 % des cas avant 30 ans.
+- Sa forme est constante et toujours bilobée | Faux : sa forme est très variable (X, Y, triangle, pointe de flèche…).
+- Une loge thymique graisseuse à 52 ans est pathologique | Faux : c'est l'aspect normal à cet âge.
+! Thymus : médiastin antérieur, forme variable, visible avant 30 ans, involution graisseuse ; épaisseur < 18 mm avant 25 ans, < 13 mm après.
+Q Concernant le péricarde en TDM, quelles propositions sont exactes ?
++ Le péricarde normal apparaît comme une fine ligne de 1 à 3 mm | Vrai : soulignée par la graisse épicardique et péricardique.
+- Les feuillets fibreux et séreux sont bien distincts en TDM | Faux : les différentes couches ne sont pas distinguables en imagerie.
++ Un épanchement péricardique est une bande de densité liquidienne entourant le cœur | Vrai : au-delà des 15 à 30 mL physiologiques.
+- Une épaisseur de 15 mm est normale | Faux : le péricarde normal fait 1 à 3 mm.
+- Le péricarde normal est de densité graisseuse négative | Faux : il a une densité de 20 à 30 UH.
+! Péricarde normal : ligne de 1-3 mm, 20-30 UH ; anormal si épaissi, masse ou épanchement.
+% Difficile
+Q Concernant la division du médiastin selon Felson, quelles propositions sont exactes ?
++ Elle repose sur la radiographie thoracique de profil | Vrai : description radiologique.
++ La limite entre médiastin antérieur et moyen passe par la face antérieure de la trachée et le bord postérieur du cœur | Vrai : ligne 1.
++ La limite postérieure du médiastin moyen est une ligne située 1 cm en arrière du bord antérieur des vertèbres | Vrai : ligne 2.
+- La graisse et les ganglions ne sont présents que dans le médiastin moyen | Faux : ils sont présents dans les trois compartiments.
+- Elle repose sur une coupe TDM axiale passant par la carène | Faux : elle repose sur le profil.
+! Felson : antérieur (sternum → trachée/bord postérieur du cœur), moyen, postérieur (en arrière d'une ligne à 1 cm du bord antérieur des vertèbres).
+Q Concernant l'étage supra-aortique en TDM, quelles propositions sont exactes ?
++ La trachée occupe une position centrale | Vrai : avec l'œsophage juste en arrière, un peu à gauche.
++ Les veines sont en avant et en dehors des artères | Vrai : règle de disposition du cours.
+- L'artère subclavière gauche est la plus antérieure des artères | Faux : elle est la plus postérieure et la plus latérale à gauche.
++ La veine brachio-céphalique gauche croise le médiastin en avant des artères | Vrai : elle est longue et rejoint la droite.
+- On y voit l'aorte ascendante et l'aorte descendante sur la même coupe | Faux : c'est l'aspect de l'étage aortique, sous la crosse.
+! Étage supra-aortique : trachée centrale, veines en avant et en dehors, artères proches de la trachée, subclavière gauche la plus postérieure.
+Q Concernant la fenêtre aorto-pulmonaire, quelles propositions sont exactes ?
++ Elle est située sous la crosse de l'aorte et au-dessus de l'artère pulmonaire gauche | Vrai : définition du cours.
++ Elle contient normalement de la graisse, le ligament artériel et le nerf récurrent gauche | Vrai : et quelques petits ganglions.
++ C'est un site fréquent d'adénopathies dans le cancer du poumon gauche | Vrai : notion du cours.
+- Elle contient normalement la veine azygos | Faux : l'azygos est à droite, dans le médiastin postérieur.
+- Un ganglion de 15 mm de petit axe y est normal | Faux : au-delà de 10 mm, le ganglion est augmenté de volume.
+! Fenêtre aorto-pulmonaire : graisse, ligament artériel, récurrent gauche, petits ganglions (< 10 mm) ; site d'adénopathies.
+Q Concernant l'arbre bronchique, quelles propositions sont exactes ?
++ La bronche souche droite est plus courte, plus large et plus verticale que la gauche | Vrai : d'où les corps étrangers plus souvent à droite.
++ La bronche souche gauche est plus horizontale car elle passe sous la crosse de l'aorte | Vrai : et plus longue.
+- À gauche, la lingula correspond aux segments B6 et B7 | Faux : la lingula correspond à B4 et B5.
++ À droite, la bronche intermédiaire donne la bronche lobaire moyenne et la bronche lobaire inférieure | Vrai : la lobaire inférieure donne d'abord B6 (Nelson).
+- À gauche, B1 et B2 sont toujours séparées comme à droite | Faux : à gauche, B1+2 sont fusionnées (apico-dorsale), comme B7+8.
+! Boyden B1-B10 ; à gauche B1+2 et B7+8 fusionnées, lingula = B4, B5 ; corps étrangers plus souvent dans la bronche souche droite.
+Q Sur une coupe TDM axiale basse, un nodule pulmonaire droit est situé en arrière de la grande scissure, contre la paroi postérieure. Quelles propositions sont exactes ?
++ Il appartient au lobe inférieur droit | Vrai : toute lésion en arrière de la grande scissure appartient au lobe inférieur.
++ Sur une coupe axiale, le côté droit du patient est à gauche de l'image | Vrai : convention de lecture.
+- La grande scissure est plus postérieure sur les coupes basses que sur les coupes hautes | Faux : elle est postérieure en haut et devient antérieure en bas.
+- Il appartient nécessairement au lobe moyen | Faux : le lobe moyen est en avant de la grande scissure, sous la petite scissure.
+- Les scissures sont toujours complètes | Faux : elles sont souvent incomplètes, avec de nombreuses variantes.
+! Localiser un nodule : en arrière de la grande scissure = lobe inférieur ; grande scissure oblique, postérieure en haut, antérieure en bas.

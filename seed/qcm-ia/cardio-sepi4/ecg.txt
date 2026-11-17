@@ -1,0 +1,171 @@
+# SQI
+% Facile
+Q* À la vitesse standard de 25 mm/s, à quelle durée correspond un petit carreau (1 mm) ?
++ 0,04 s | Vrai : 1 grand carreau (5 mm) = 0,20 s, 5 grands carreaux = 1 s.
+- 0,02 s | Faux : ce serait le cas à 50 mm/s.
+- 0,10 s | Faux : c'est la durée de 2,5 petits carreaux.
+- 0,20 s | Faux : c'est la durée d'un grand carreau.
+- 1 s | Faux : c'est la durée de 5 grands carreaux.
+! Papier ECG : 25 mm/s → 1 mm = 0,04 s, 5 mm = 0,20 s ; 10 mm = 1 mV.
+Q* Sur un ECG à 25 mm/s, il y a 4 grands carreaux entre deux ondes R. Quelle est la fréquence cardiaque ?
++ 75/min | Vrai : 300 / 4 = 75.
+- 60/min | Faux : correspond à 5 grands carreaux.
+- 100/min | Faux : correspond à 3 grands carreaux.
+- 150/min | Faux : correspond à 2 grands carreaux.
+- 50/min | Faux : correspond à 6 grands carreaux.
+! FC = 300 / nombre de grands carreaux entre 2 R : 1 → 300, 2 → 150, 3 → 100, 4 → 75, 5 → 60, 6 → 50.
+Q* Quelle est la durée normale maximale de l'intervalle PR ?
++ 0,20 s | Vrai : soit un grand carreau ; au-delà, BAV du 1er degré.
+- 0,10 s | Faux : c'est la durée maximale de l'onde P.
+- 0,12 s | Faux : c'est le seuil du bloc de branche complet pour le QRS.
+- 0,40 s | Faux : c'est la valeur du QTc retenue par le cours.
+- 0,04 s | Faux : c'est la durée maximale d'une onde q normale.
+! PR < 0,20 s (conduction auriculo-ventriculaire : NAV + His).
+Q Concernant le rythme sinusal normal, quelles propositions sont exactes ?
++ Chaque QRS est précédé d'une onde P et chaque P est suivie d'un QRS | Vrai : critère du rythme sinusal.
++ L'intervalle PR est constant | Vrai : critère du rythme sinusal.
+- La fréquence au repos est comprise entre 30 et 50/min chez l'adulte | Faux : le cours retient 50 à 120/min ; < 50 = bradycardie sinusale.
+- Le nœud sinusal est situé dans l'oreillette gauche | Faux : il est dans l'oreillette droite.
+- Les intervalles R-R sont irréguliers | Faux : ils sont constants.
+! Rythme sinusal : régulier, P avant chaque QRS, PR constant, 50 à 120/min (valeurs du cours) ; nœud sinusal dans l'OD.
+Q* Quelle paroi du ventricule gauche explorent les dérivations DII, DIII et aVF ?
++ La paroi inférieure | Vrai : dérivations frontales du territoire inférieur.
+- La paroi antérieure | Faux : elle est explorée par V2, V3, V4.
+- La paroi latérale haute | Faux : elle est explorée par DI et aVL.
+- La paroi postérieure | Faux : elle est explorée par V7, V8, V9.
+- Le ventricule droit | Faux : il est exploré par V1 et V3R, V4R.
+! Territoires : V1 (VD + septum), V2-V4 (antérieur), V5-V6 (latéral), DI-aVL (latéral haut), DII-DIII-aVF (inférieur), V7-V9 (postérieur).
+Q* À partir de quelle durée du QRS parle-t-on de bloc de branche complet ?
++ ≥ 0,12 s | Vrai : entre 0,08 et 0,12 s, bloc incomplet.
+- ≥ 0,08 s | Faux : c'est le seuil du bloc incomplet.
+- ≥ 0,20 s | Faux : c'est le seuil du PR.
+- ≥ 0,04 s | Faux : c'est le seuil de l'onde Q pathologique.
+- ≥ 0,10 s | Faux : c'est la durée maximale de l'onde P normale.
+! Durée du QRS : < 0,08 s normale ; 0,08-0,12 s bloc incomplet ; ≥ 0,12 s bloc complet.
+Q Concernant les signes ECG des dyskaliémies, quelles propositions sont exactes ?
++ Le premier signe de l'hyperkaliémie est une onde T géante, pointue et symétrique | Vrai : signe le plus précoce.
+- L'hypokaliémie donne des ondes T amples et pointues | Faux : elle donne des ondes T plates.
++ L'hypokaliémie allonge le QT et peut faire apparaître une onde U | Vrai : risque de torsades de pointes.
+- L'hyperkaliémie rétrécit les QRS | Faux : elle les élargit.
+- L'hypokaliémie expose surtout à l'asystolie | Faux : c'est l'hyperkaliémie ; l'hypokaliémie expose aux arythmies ventriculaires.
+! HyperK+ : T pointues, QRS larges, BSA, asystolie ; hypoK+ : T plates, QT long, onde U, torsades.
+% Moyen
+Q Concernant la morphologie normale des QRS dans les précordiales, quelles propositions sont exactes ?
++ En V1-V2, l'aspect est de type rS | Vrai : petite r septale puis S profonde.
+- En V5-V6, l'onde S est plus ample que l'onde R | Faux : en V5-V6, R > S (qRs ou Rs).
++ La zone de transition (R = S) se situe en V3-V4 | Vrai : progression normale de l'onde R.
+- L'onde R diminue de V1 à V6 | Faux : elle grandit de V1 à V6, l'onde S diminuant.
++ Une petite onde q septale est normale en V5-V6 | Vrai : activation du septum, < 0,04 s et < 1/3 du QRS.
+! Précordiales : V1-V2 rS, V3-V4 RS (transition), V5-V6 qRs ; R croît et S décroît de V1 à V6.
+Q Un ECG montre un QRS positif en DI et négatif en aVF. Quelles propositions sont exactes ?
++ L'axe est dévié à gauche | Vrai : axe au-delà de –30°.
++ Une hypertrophie ventriculaire gauche peut en être la cause | Vrai : cause de déviation axiale gauche.
++ Un hémibloc antérieur gauche est possible | Vrai : axe au-delà de –45° (vérifier DII).
+- Il s'agit d'un axe indéterminé | Faux : l'axe indéterminé correspond à QRS négatif en DI ET en aVF.
+- Il oriente vers un hémibloc postérieur gauche | Faux : celui-ci donne une déviation axiale droite (> +120°).
+! Axe : DI + / aVF + normal ; DI + / aVF − déviation gauche (HVG, HBAG) ; DI − / aVF + déviation droite (HVD, HBPG) ; DI − / aVF − indéterminé.
+Q Concernant les hypertrophies, quelles propositions sont exactes ?
++ Un indice de Sokolow (SV2 + RV5-6) > 35 mm évoque une hypertrophie ventriculaire gauche | Vrai : critère clé de l'HVG.
+- Un rapport R/S < 1 en V1 est un signe d'hypertrophie ventriculaire droite | Faux : c'est un rapport R/S ≥ 1 en V1 qui évoque une HVD.
++ Une onde P bifide « en M », large, évoque une hypertrophie auriculaire gauche | Vrai : causes : rétrécissement mitral, HTA, insuffisance VG.
+- Une onde P pointue ≥ 2,5 mm évoque une hypertrophie auriculaire gauche | Faux : c'est l'aspect de l'hypertrophie auriculaire droite.
+- L'hypertrophie se traduit avant tout par un allongement de la durée du QRS | Faux : règle d'or : hypertrophie = amplitude ; bloc = durée.
+! Règle d'or : hypertrophie = amplitude ; bloc de branche = durée ; hémibloc = axe ; nécrose = Q ; ischémie = T ; lésion = ST.
+Q Concernant le bloc de branche gauche complet, quelles propositions sont exactes ?
++ Il donne des complexes QS larges en V1-V2 | Vrai : aspect typique.
++ Il s'accompagne toujours de troubles secondaires de la repolarisation | Vrai : d'où « STOP ECG ANALYSIS ».
+- Les ondes Q de nécrose restent analysables | Faux : elles ne sont plus analysables sous BBG, contrairement au BBD.
+- Il est fréquent chez le sujet sain sans cardiopathie | Faux : il témoigne presque toujours d'une cardiopathie ; c'est le BBD qui peut se voir chez le sujet sain.
+- Il donne un aspect RSR' en V1 | Faux : c'est l'aspect du bloc de branche droit.
+! BBG : QS larges en V1-V2, R larges crochetées en DI-aVL-V5-V6, repolarisation ininterprétable ; BBG récent + douleur = penser IDM.
+Q Concernant les ondes Q, quelles propositions sont exactes ?
++ Une onde Q pathologique dure ≥ 0,04 s | Vrai : et sa profondeur dépasse 1/3 du QRS.
++ Elle doit être présente dans au moins 2 dérivations contiguës d'un même territoire | Vrai : critère du cours.
+- Elle disparaît habituellement en quelques jours après l'infarctus | Faux : elle est définitive (cicatrice électrique).
+- Une onde q septale fine en DI, aVL, V5, V6 est pathologique | Faux : elle est normale (activation septale).
+- Elle traduit une lésion sous-épicardique | Faux : elle traduit une nécrose ; la lésion se traduit par le ST.
+! Onde Q de nécrose : ≥ 0,04 s, > 1/3 du QRS, ≥ 2 dérivations contiguës, définitive (« fenêtre électrique »).
+Q Concernant les anomalies de la repolarisation, quelles propositions sont exactes ?
++ Une onde T négative et symétrique traduit une ischémie sous-épicardique | Vrai : IDM constitué ou ischémie chronique.
+- Un sous-décalage du ST traduit une lésion sous-épicardique | Faux : il traduit une lésion sous-endocardique ; le sus-décalage traduit la lésion sous-épicardique.
++ L'onde de Pardee est un sus-décalage du ST englobant l'onde T | Vrai : IDM aigu, reperfusion urgente.
+- Une onde T normale est symétrique et pointue | Faux : la T normale est asymétrique, de même sens que le QRS.
++ Les troubles secondaires (HVG, blocs) sont de sens opposé au QRS | Vrai : contrairement aux troubles primaires, dynamiques.
+! L'onde T « fuit » la zone ischémiée ; le ST est « attiré » par la zone lésée ; T ischémique = symétrique.
+Q Concernant les troubles conductifs auriculo-ventriculaires, quelles propositions sont exactes ?
++ Dans le BAV du 1er degré, toutes les P sont conduites avec un PR > 0,20 s constant | Vrai : bénin.
++ Le BAV 2 Mobitz I associe un allongement progressif du PR puis une P bloquée | Vrai : Luciani-Wenckebach, souvent peu grave.
+- Le BAV 2 Mobitz II est situé dans le nœud auriculo-ventriculaire et toujours bénin | Faux : il est situé sous le NAV (His, branches) et grave (risque de BAV 3).
+- Dans le BAV 3, chaque P est suivie d'un QRS | Faux : aucune P n'est conduite, il y a dissociation auriculo-ventriculaire.
+- Le BAV 3 donne un échappement rapide à 100/min | Faux : l'échappement est lent, autour de 30 à 40/min.
+! BAV 1 : PR > 0,20 s ; Mobitz I : PR qui s'allonge (NAV) ; Mobitz II : P bloquée brutale, PR fixe (infranodal, grave) ; BAV 3 : dissociation, stimulateur.
+% Difficile
+Q Une femme de 42 ans présente une douleur thoracique majorée à l'inspiration et soulagée penchée en avant, après un épisode viral. Quels éléments ECG orientent vers une péricardite plutôt qu'un infarctus ?
++ Un sus-décalage du ST concave vers le haut | Vrai : l'IDM donne un sus-décalage convexe (Pardee).
++ Une topographie diffuse, ne respectant pas un territoire coronaire | Vrai : l'IDM touche un territoire.
++ Un sous-décalage du segment PQ | Vrai : signe de péricardite, PQ normal dans l'IDM.
+- Des signes en miroir | Faux : ils sont absents dans la péricardite et spécifiques de l'IDM.
+- L'apparition d'ondes Q en quelques heures | Faux : la péricardite ne donne jamais d'onde Q.
+! Péricardite : ST concave diffus, sans miroir, PQ sous-décalé, jamais de Q ; évolution en 4 stades.
+Q Quelles associations entre un territoire d'infarctus et ses signes ECG sont exactes ?
++ Infarctus inférieur : signes directs en DII, DIII, aVF, miroir en DI, aVL | Vrai : topographie du cours.
++ Infarctus antéro-septal : signes directs en V1, V2, V3 | Vrai : miroir habituel en DII, DIII, aVF.
+- Infarctus latéral : signes directs en V1, V2 | Faux : signes directs en DI, aVL, V5, V6.
++ Infarctus postérieur : grande onde R et sous-décalage du ST en V1-V3 en miroir | Vrai : il faut enregistrer V7-V9.
+- Infarctus apical : signes directs en V7, V8, V9 | Faux : l'apical se voit en V4 ; V7-V9 explorent la paroi postérieure.
+! Postérieur : miroir en V1-V3 (grande R, sous-décalage ST) → toujours enregistrer V7-V9 (ECG 17 dérivations).
+Q Concernant l'évolution chronologique de l'ECG d'un infarctus, quelles propositions sont exactes ?
++ Dans les premières minutes : onde T ample, pointue, symétrique | Vrai : ischémie sous-endocardique.
++ Dans les premières heures : onde de Pardee | Vrai : lésion sous-épicardique.
+- L'onde Q apparaît avant le sus-décalage du ST | Faux : elle apparaît des heures aux jours après, quand le ST redescend.
++ Après des jours ou des semaines : ST isoélectrique et onde T négative symétrique | Vrai : ischémie sous-épicardique.
+- Après des mois, l'onde Q disparaît toujours | Faux : l'onde Q persiste (cicatrice électrique), la T peut se normaliser.
+! IDM : T géante (min) → Pardee (h) → Q (h-j) → T négative (j-sem) → Q persistante (mois).
+Q Concernant le flutter et la fibrillation atriale, quelles propositions sont exactes ?
++ Le flutter est dû à une réentrée sur un macrocircuit dans l'oreillette droite | Vrai : ondes F régulières en dents de scie.
++ Une tachycardie régulière à 150/min doit faire évoquer un flutter 2/1 | Vrai : piège classique (ondes F à ≈ 300/min).
+- La fibrillation atriale donne un rythme ventriculaire régulier | Faux : QRS irréguliers, non équidistants et non équipotentiels.
+- La fibrillation atriale garde des ondes P normales | Faux : il n'y a pas d'onde P, mais une trémulation de la ligne de base.
+- Le risque majeur des tachycardies atriales est la mort subite | Faux : c'est l'embolie (AVC) ; la mort subite concerne les arythmies ventriculaires.
+! Flutter : ondes F ≈ 300/min, conduction 2/1 → 150, 3/1 → 100, 4/1 → 75 ; FA : pas de P, QRS irréguliers, risque embolique.
+Q Concernant les arythmies ventriculaires, quelles propositions sont exactes ?
++ Une tachycardie à QRS larges est une tachycardie ventriculaire jusqu'à preuve du contraire | Vrai : règle du cours.
++ Une ESV est un QRS large, prématuré, sans onde P devant, suivi d'un repos compensateur | Vrai : avec une T de sens opposé.
+- Des ESV polymorphes sont moins inquiétantes que des ESV monomorphes | Faux : elles traduisent plusieurs foyers, plus inquiétants.
+- Une salve d'ESV correspond à 2 ESV consécutives | Faux : 2 ESV = doublet ; la salve (plusieurs) = TV non soutenue.
+- La fibrillation ventriculaire se traite par un ralentisseur nodal | Faux : c'est un arrêt cardiaque qui impose un choc électrique externe.
+! TV : QRS larges réguliers, mal tolérée, peut dégénérer en FV ; FV = arrêt cardiaque → choc électrique externe.
+# DP Douleur thoracique et ECG
+@ Un homme de 58 ans, fumeur, hypertendu, consulte aux urgences pour une douleur thoracique constrictive prolongée depuis 2 heures. L'ECG montre un sus-décalage convexe du ST englobant l'onde T en DII, DIII et aVF, avec un sous-décalage du ST en DI et aVL.
+% Moyen
+Q Comment interpréter cet ECG ?
++ Il s'agit d'une onde de Pardee | Vrai : sus-décalage convexe du ST englobant l'onde T.
++ Le territoire atteint est inférieur | Vrai : DII, DIII, aVF.
++ Le sous-décalage en DI et aVL est un signe en miroir | Vrai : miroir habituel de l'infarctus inférieur.
+- Ce tableau est typique d'une péricardite | Faux : la péricardite donne un sus-décalage concave, diffus, sans miroir.
+- La présence d'un miroir élimine un infarctus | Faux : les signes en miroir sont spécifiques de l'infarctus.
+! Pardee inférieure + miroir en DI-aVL = IDM inférieur aigu → reperfusion urgente.
+% Moyen
+Q* Quelle anomalie élémentaire traduit l'onde de Pardee ?
++ Une lésion sous-épicardique (transmurale) | Vrai : par occlusion coronaire aiguë.
+- Une ischémie sous-endocardique | Faux : elle donne une onde T géante, pointue (toutes premières minutes).
+- Une nécrose | Faux : elle se traduit par l'onde Q.
+- Une ischémie sous-épicardique | Faux : elle donne une T négative symétrique.
+- Un trouble secondaire de la repolarisation | Faux : les troubles secondaires accompagnent HVG et blocs.
+! Lésion = ST ; sus-décalage = lésion sous-épicardique ; sous-décalage = lésion sous-endocardique.
+% Difficile
+Q Trois heures plus tard, apparaît un PR qui s'allonge progressivement jusqu'à une onde P bloquée. Quelles propositions sont exactes ?
++ Il s'agit d'un BAV du 2e degré de type Mobitz I | Vrai : Luciani-Wenckebach.
++ Le siège du bloc est le nœud auriculo-ventriculaire | Vrai : c'est le siège du Mobitz I.
+- Il s'agit d'un BAV 2 Mobitz II | Faux : le Mobitz II donne une P bloquée brutale avec un PR constant.
+- Ce bloc est en général plus grave que le Mobitz II | Faux : le Mobitz I est souvent peu grave, le Mobitz II est grave.
+- Il s'agit d'un bloc sino-auriculaire | Faux : dans le BSA, il manque à la fois P et QRS.
+! Mobitz I (NAV) : PR croissant puis P bloquée, souvent peu grave ; Mobitz II (infranodal) : PR fixe, grave.
+% Difficile
+Q Quelques semaines plus tard, l'ECG de contrôle est enregistré. Quels aspects sont attendus en DII, DIII et aVF ?
++ Des ondes Q larges et profondes | Vrai : cicatrice électrique de nécrose, définitive.
++ Un segment ST revenu à l'isoélectrique | Vrai : évolution des jours aux semaines.
++ Des ondes T négatives et symétriques | Vrai : ischémie sous-épicardique.
+- Une onde T géante et pointue | Faux : c'est le signe des toutes premières minutes.
+- Une disparition complète de toute anomalie | Faux : l'onde Q persiste.
+! Évolution de l'IDM : Q définitive, ST isoélectrique, T négative symétrique (qui peut se normaliser à distance).

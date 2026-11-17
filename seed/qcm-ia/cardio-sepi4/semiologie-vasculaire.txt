@@ -1,0 +1,172 @@
+# SQI
+% Facile
+Q* Comment se définit la claudication intermittente artérielle ?
++ Une douleur musculaire à la marche qui oblige à s'arrêter et disparaît au repos | Vrai : le plus souvent au mollet, type crampe.
+- Une douleur nocturne en décubitus soulagée jambes pendantes | Faux : ce sont les douleurs de décubitus (stade III).
+- Une faiblesse des jambes soulagée en se penchant en avant | Faux : c'est la claudication neurologique (canal lombaire étroit).
+- Une douleur articulaire maximale dès les premiers pas | Faux : c'est la claudication articulaire.
+- Une sensation progressive de gonflement douloureux du membre | Faux : c'est la claudication veineuse.
+! Claudication artérielle : crampe du mollet à l'effort, à distance fixe, cédant au repos en quelques minutes.
+Q* Quelle est la valeur normale de l'index de pression systolique (IPS) ?
++ Entre 0,9 et 1,4 | Vrai : < 0,9 affirme une AOMI, > 1,4 traduit des artères incompressibles.
+- Entre 0,5 et 0,9 | Faux : un IPS < 0,9 affirme une AOMI.
+- Supérieur à 1,4 | Faux : il traduit des artères incompressibles (médiacalcose), mesure ininterprétable.
+- Inférieur à 0,5 | Faux : c'est une AOMI sévère.
+- Exactement 2 | Faux : ce n'est pas une valeur normale.
+! IPS = PAS cheville / PAS bras ; normal 0,9-1,4 ; < 0,9 = AOMI ; > 1,4 = artères incompressibles.
+Q* À quoi correspond le stade III de Leriche et Fontaine ?
++ Aux douleurs de décubitus | Vrai : douleurs de repos, surtout nocturnes.
+- À une AOMI asymptomatique | Faux : c'est le stade I.
+- À la claudication intermittente | Faux : c'est le stade II (IIa non gênante, IIb gênante).
+- Aux troubles trophiques | Faux : c'est le stade IV.
+- À l'ischémie aiguë | Faux : ce n'est pas un stade de cette classification.
+! Leriche et Fontaine : I asymptomatique, II claudication, III douleurs de décubitus, IV troubles trophiques ; III et IV = ischémie critique.
+Q Concernant le phénomène de Raynaud, quelles propositions sont exactes ?
++ Les crises sont déclenchées par le froid | Vrai : accès ischémiques transitoires des doigts.
++ La phase blanche est la seule indispensable au diagnostic | Vrai : phase syncopale par vasoconstriction intense.
+- Une coloration bleue permanente des mains est un Raynaud | Faux : c'est une acrocyanose (« faux Raynaud bleu »).
+- Chez la femme, il est le plus souvent secondaire à une sclérodermie | Faux : il est le plus souvent primitif chez la femme.
+- Il appartient aux acrosyndromes par vasodilatation | Faux : c'est un acrosyndrome paroxystique par vasoconstriction.
+! Raynaud : froid → phase blanche (obligatoire) ± bleue → rouge ; doigts nettement délimités ; souvent primitif chez la femme.
+Q* Quel signe clinique est caractéristique du lymphœdème ?
++ Le signe de Stemmer | Vrai : impossibilité de pincer la peau de la face dorsale de la base du 2e orteil.
+- Le signe du flot | Faux : il recherche un reflux veineux.
+- Le test d'Allen | Faux : il évalue la perméabilité des artères radiale et cubitale.
+- La manœuvre du chandelier | Faux : elle recherche un syndrome du défilé thoraco-brachial.
+- L'anisotension | Faux : elle évoque une sténose sous-clavière ou une dissection aortique.
+! Lymphœdème : œdème dur, ne prenant plus le godet (fibrose), signe de Stemmer positif.
+Q* Qu'évoque un souffle systolo-diastolique (continu) à l'auscultation vasculaire ?
++ Une fistule artério-veineuse | Vrai : communication directe entre artère et veine.
+- Une sténose artérielle simple | Faux : elle donne un souffle systolique.
+- Un lymphœdème | Faux : il ne donne pas de souffle.
+- Une thrombose veineuse profonde | Faux : elle ne donne pas de souffle.
+- Une insuffisance veineuse superficielle | Faux : elle se recherche par le signe du flot ou le Doppler.
+! Souffle systolique = sténose ; souffle continu (systolo-diastolique) = fistule artério-veineuse.
+% Moyen
+Q Un homme de 68 ans, fumeur et diabétique, a une claudication du mollet droit à 200 m. Quelles propositions sont exactes ?
++ L'AOMI est avant tout un marqueur d'athérosclérose diffuse | Vrai : il risque davantage de mourir d'un infarctus que de perdre sa jambe.
++ Il présente un stade II de Leriche et Fontaine | Vrai : claudication intermittente.
+- Son pronostic est surtout dominé par le risque d'amputation | Faux : il est dominé par le risque cardiovasculaire global (30 % de décès à 5 ans).
++ Son niveau de risque cardiovasculaire est très élevé (prévention secondaire) | Vrai : l'AOMI fait partie des maladies cardiovasculaires documentées.
+- Un IPS à 1,6 confirmerait une AOMI sévère | Faux : un IPS > 1,4 traduit des artères incompressibles (médiacalcose, fréquente chez le diabétique), mesure ininterprétable.
+! AOMI : marqueur d'athérome diffus, risque très élevé (prévention secondaire) ; IPS > 1,4 ininterprétable (diabète, IRC).
+Q Concernant la mesure de l'IPS, quelles conditions du protocole sont exactes ?
++ Le patient est en décubitus strict après 5 minutes de repos | Vrai : protocole du cours.
++ Le brassard est placé juste au-dessus de la malléole | Vrai : position sus-malléolaire.
+- La pression est relevée à la disparition du signal Doppler au dégonflage | Faux : elle correspond à la réapparition du signal au dégonflage.
++ On utilise un Doppler de poche sur l'artère pédieuse ou tibiale postérieure | Vrai : sonde de 8 MHz.
+- Le rapport calculé est PAS bras / PAS cheville | Faux : c'est PAS cheville / PAS bras.
+! IPS : décubitus, 5 min de repos, brassard sus-malléolaire, Doppler de poche, PAS cheville / PAS bras.
+Q Quels signes caractérisent une ischémie aiguë de membre ?
++ Un membre pâle et violemment douloureux | Vrai : diagnostic clinique.
++ Une abolition des pouls | Vrai : obstruction artérielle aiguë.
+- Une douleur apparaissant uniquement après 200 m de marche | Faux : c'est la claudication de l'ischémie d'effort chronique.
++ Des troubles sensitivo-moteurs, signes de gravité | Vrai : anesthésie distale et impotence motrice.
+- Un IPS normal | Faux : l'ischémie aiguë est une obstruction artérielle majeure.
+! Ischémie aiguë : membre pâle, douloureux, sans pouls ± troubles sensitivo-moteurs (gravité) → revascularisation en URGENCE.
+Q Un homme de 55 ans, fumeur, se plaint d'une claudication des deux fesses, d'une impuissance sexuelle et ses deux pouls fémoraux sont abolis. Quelles propositions sont exactes ?
++ Il s'agit d'un syndrome de Leriche | Vrai : triade claudication bilatérale (fessière), impuissance, pouls fémoraux abolis.
++ La lésion est une thrombose aorto-iliaque | Vrai : occlusion de la terminaison de l'aorte et des iliaques.
+- La lésion siège sur l'artère poplitée | Faux : une lésion poplitée n'abolit pas les pouls fémoraux.
+- Il s'agit d'une claudication neurologique | Faux : le contexte athéromateux et les pouls abolis signent une cause artérielle.
+- Le stade de Leriche et Fontaine est IV | Faux : il n'y a pas de trouble trophique décrit (claudication = stade II).
+! Syndrome de Leriche : thrombose aorto-iliaque → claudication fessière bilatérale + impuissance + pouls fémoraux abolis.
+Q Concernant l'anévrisme de l'aorte abdominale, quelles propositions sont exactes ?
++ On parle d'anévrisme quand le diamètre augmente de plus de 50 % par rapport à la normale | Vrai : définition du cours.
++ L'examen peut trouver une masse abdominale battante et expansive | Vrai : elle écarte les doigts à chaque systole.
+- Le tabac n'est pas un facteur de risque | Faux : sexe masculin, âge, tabac, AOMI et antécédents familiaux sont des facteurs de risque.
++ Le risque de rupture augmente avec le diamètre, avec un seuil de 50 mm | Vrai : pronostic.
+- Il touche plus souvent la femme que l'homme | Faux : environ 5 % des hommes contre 1 % des femmes de plus de 60 ans.
+! AAA : > 50 % du diamètre normal, masse battante et expansive, rupture = douleur + choc hémorragique ; seuil de 50 mm.
+Q Concernant les signes cliniques de la thrombose veineuse profonde, quelles propositions sont exactes ?
+- La douleur du mollet est un signe très spécifique | Faux : aucun signe clinique n'est à lui seul sensible ou spécifique.
++ On mesure comparativement le périmètre du mollet | Vrai : augmentation de volume du membre.
++ Un score de probabilité comme le score de Wells guide la suite des examens | Vrai : il améliore la sensibilité et la spécificité de l'examen clinique.
+- Une thrombose sous le genou est dite proximale | Faux : elle est distale ; les thromboses proximales (poplitée et au-dessus) ont un fort risque d'EP.
++ Une veine incompressible à l'échographie de compression signe la TVP | Vrai : une veine normale s'écrase sous la sonde.
+! TVP : aucun signe isolé fiable → score de Wells ; diagnostic par échographie de compression (veine incompressible).
+Q Concernant les D-dimères, quelles propositions sont exactes ?
++ Ils ont une excellente valeur prédictive négative | Vrai : un résultat normal exclut une EP dans plus de 98 % des cas.
+- Un taux élevé suffit à affirmer l'embolie pulmonaire | Faux : ils sont peu spécifiques et servent à exclure, jamais à affirmer.
++ Ils augmentent dans de nombreuses situations comme la grossesse, le cancer ou l'âge | Vrai : d'où leur faible spécificité.
+- Ils doivent être dosés en cas de probabilité clinique forte | Faux : on réalise alors l'angioscanner d'emblée.
+- Ce sont des fragments de dégradation du fibrinogène par la thrombine | Faux : ce sont des fragments de dégradation de la fibrine par la plasmine.
+! D-dimères : produits de dégradation de la fibrine par la plasmine ; VPN excellente ; utiles seulement si probabilité faible/intermédiaire.
+Q Concernant l'insuffisance veineuse chronique, quelles propositions sont exactes ?
++ L'insuffisance veineuse profonde est le plus souvent une séquelle de thrombose | Vrai : syndrome post-thrombotique.
++ Les symptômes sont aggravés par l'orthostatisme, la chaleur et l'immobilité | Vrai : notion du cours.
+- Les varices s'examinent en position couchée | Faux : elles s'examinent debout.
++ L'ulcère veineux siège typiquement en région péri-malléolaire | Vrai : douleur modérée, majorée debout.
+- L'ulcère veineux est typiquement très douloureux et majoré en position couchée | Faux : c'est l'ulcère artériel (orteils, avant-pied).
+! IVC : profonde (post-thrombotique) ou superficielle (varices) ; varices examinées debout ; ulcère veineux péri-malléolaire.
+% Difficile
+Q Une patiente de 45 ans consulte pour une grosse jambe gauche. Quels éléments orientent vers un lymphœdème plutôt qu'une TVP ou une insuffisance veineuse ?
++ Un œdème qui atteint le pied, d'aspect boudiné des orteils | Vrai : siège typique du lymphœdème.
++ Un signe de Stemmer positif | Vrai : caractéristique du lymphœdème.
+- Un œdème musculaire du mollet avec signes inflammatoires | Faux : orientation vers une TVP.
++ Une augmentation lente et une pachydermie | Vrai : évolution et signes associés du lymphœdème.
+- Une dermite ocre et une hypodermite scléreuse | Faux : ce sont des troubles trophiques de l'insuffisance veineuse.
+! Grosse jambe : TVP (mollet, inflammatoire), IVC (distal, orthostatique, troubles cutanés), lymphœdème (pied, Stemmer, pachydermie, lent).
+Q Concernant les formes professionnelles du phénomène de Raynaud, quelles propositions sont exactes ?
++ Le syndrome des vibrations touche habituellement la main non dominante | Vrai : avec hypoesthésie pulpaire.
+- Le syndrome des vibrations comporte toujours une phase bleue marquée | Faux : Raynaud modéré, sans phase bleue.
++ Le syndrome du marteau hypothénar est une atteinte de l'artère cubitale | Vrai : traumatisée par les impacts répétés de la paume.
++ Dans le syndrome du marteau hypothénar, le test d'Allen est positif | Vrai : main habituellement dominante.
+- Chez l'homme, les causes professionnelles sont rares | Faux : elles représentent plus de 40 % des cas.
+! Vibrations : main non dominante, atteinte neurologique, hypoesthésie pulpaire ; marteau hypothénar : main dominante, artère cubitale, Allen positif.
+Q Une femme de 38 ans a un phénomène de Raynaud d'apparence primitive. Concernant la capillaroscopie péri-unguéale, quelles propositions sont exactes ?
++ Elle étudie les capillaires du repli sus-unguéal au microscope optique | Vrai : observation directe et non traumatique.
++ Des mégacapillaires et des hémorragies font craindre une sclérodermie systémique | Vrai : « pattern sclérodermique ».
+- Des capillaires fins et réguliers en peigne évoquent une sclérodermie | Faux : c'est l'aspect normal, rassurant (Raynaud primitif).
+- Elle sert à mesurer l'IPS | Faux : l'IPS se mesure au Doppler et au brassard.
+- Un Raynaud ne peut jamais révéler une sclérodermie | Faux : il en est très souvent le premier signe.
+! Capillaroscopie : normale → Raynaud primitif ; mégacapillaires, hémorragies, raréfaction → sclérodermie.
+Q Quelles associations entre un trouble trophique de l'insuffisance veineuse et sa description sont exactes ?
++ Dermite ocre : dépôt d'hémosidérine | Vrai : pigment ferrique des globules rouges sortis des capillaires.
++ Hypodermite scléreuse : jambe en « bouteille de champagne renversée » | Vrai : graisse sous-cutanée dure et rétractée.
+- Atrophie blanche : lésion indolore qui ne s'ulcère jamais | Faux : ses plaques fragiles peuvent s'ulcérer de façon très douloureuse.
+- Télangiectasies : veines dilatées tortueuses de plus de 3 mm | Faux : ce sont les varices ; les télangiectasies font moins de 1 mm.
++ Eczéma veineux : souvent aggravé par une allergie aux topiques | Vrai : lésions rouges, suintantes ou squameuses.
+! Troubles trophiques veineux : dermite ocre, eczéma, hypodermite scléreuse, atrophie blanche, ulcère péri-malléolaire.
+# DP Suspicion d'embolie pulmonaire
+@ Une femme de 34 ans sous contraception œstroprogestative, revenue il y a 2 jours d'un vol de 10 heures, consulte pour une dyspnée et une douleur thoracique majorée à l'inspiration. FC 104/min, PA 125/80 mmHg, SpO2 95 %. Le mollet gauche est douloureux et augmenté de volume.
+% Moyen
+Q Concernant l'évaluation initiale, quelles propositions sont exactes ?
++ Aucun signe clinique n'est à lui seul sensible ou spécifique de l'EP | Vrai : la dyspnée est aussi fréquente chez les suspects sans EP.
++ La probabilité clinique doit être estimée par un score (Wells ou Genève) | Vrai : probabilité pré-test.
+- La pression artérielle normale permet d'éliminer une EP | Faux : elle permet seulement de dire que l'EP n'est pas à haut risque.
+- Le score de Genève simplifié repose sur un jugement subjectif du diagnostic alternatif | Faux : il ne comporte que des critères objectifs, contrairement au Wells.
++ Une hypotension chez un patient suspect d'EP serait un signe de gravité | Vrai : notion soulignée par le cours.
+! Suspicion d'EP : probabilité clinique (Wells, Genève simplifié objectif) ; hypotension = gravité.
+% Moyen
+Q Quels facteurs de risque de MTEV présente cette patiente ?
++ La contraception œstroprogestative | Vrai : facteur majeur transitoire.
++ Le voyage de plus de 6 heures | Vrai : facteur mineur transitoire.
+- Un cancer actif | Faux : rien ne l'évoque ici ; ce serait un facteur majeur persistant.
+- Une chirurgie récente sous anesthésie générale | Faux : non rapportée.
+- Une maladie de Crohn | Faux : non rapportée ; ce serait un facteur persistant.
+! Facteurs transitoires : chirurgie, fracture, immobilisation, œstroprogestatifs, grossesse, voyage > 6 h ; persistants : cancer, MICI.
+% Difficile
+Q La probabilité clinique est jugée forte. Quelle est la stratégie diagnostique ?
++ Réaliser un angioscanner thoracique d'emblée | Vrai : en cas de probabilité forte, l'imagerie est directe.
+- Doser d'abord les D-dimères, et arrêter s'ils sont normaux | Faux : un résultat négatif ne suffirait pas à exclure l'EP quand la probabilité est forte.
+- Se contenter d'un ECG | Faux : il ne permet pas le diagnostic.
++ Une échographie de compression du mollet gauche peut objectiver la TVP | Vrai : veine incompressible.
+- Attendre l'apparition d'une hémoptysie pour confirmer | Faux : elle est inconstante (13 %) et non spécifique.
+! Probabilité forte → angioscanner d'emblée ; probabilité faible → D-dimères (normaux = STOP).
+% Difficile
+Q L'angioscanner confirme l'embolie pulmonaire. Concernant l'évaluation de sa gravité, quelles propositions sont exactes ?
++ La première question est l'existence d'un choc ou d'une hypotension | Vrai : PAS < 90 mmHg ou chute ≥ 40 mmHg pendant plus de 15 min.
++ Chez la patiente stable, on utilise le score sPESI | Vrai : il prédit la mortalité à 30 jours.
++ Une fréquence cardiaque ≥ 110/min serait un critère du sPESI | Vrai : comme l'âge > 80 ans, le cancer, la cardiopathie, la PAS < 100, la SpO2 < 90 %.
+- Elle est classée à haut risque car elle est tachycarde à 104/min | Faux : le haut risque est défini par le choc ou l'hypotension.
+- Un sPESI à 0 correspond à un risque élevé | Faux : un score à 0 correspond à un faible risque.
+! Gravité de l'EP : choc/hypotension = haut risque (thrombolyse) ; sinon sPESI (0 = faible risque, ≥ 1 = risque plus élevé).
+% Moyen
+Q* Cette embolie pulmonaire est-elle provoquée ?
++ Oui, car un facteur de risque transitoire est identifié | Vrai : contraception œstroprogestative et voyage prolongé.
+- Non, elle est idiopathique faute de cancer | Faux : une MTEV est provoquée dès qu'un facteur transitoire ou persistant est identifié.
+- On ne peut pas le dire avant un bilan de thrombophilie | Faux : la définition repose sur la recherche d'un facteur déclenchant.
+- Non, car le voyage dure plus de 6 heures | Faux : le voyage > 6 h est justement un facteur mineur transitoire.
+- Oui, mais uniquement à cause de la tachycardie | Faux : la tachycardie n'est pas un facteur de risque.
+! MTEV provoquée (facteur transitoire ou persistant) vs non provoquée : conditionne la durée de l'anticoagulation.

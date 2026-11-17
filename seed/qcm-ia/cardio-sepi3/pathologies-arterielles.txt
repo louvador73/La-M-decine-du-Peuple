@@ -1,0 +1,136 @@
+# SQI
+% Facile
+Q* Quelle est la tunique la plus externe de la paroi artérielle, dernière barrière qui retient le sang en cas de rupture des couches internes ?
++ L'adventice | Vrai : tissu conjonctif externe.
+- L'intima | Faux : c'est la tunique la plus interne (endothélium).
+- La média | Faux : c'est la tunique intermédiaire, la plus épaisse.
+- L'endothélium | Faux : il forme l'intima, en contact avec le sang.
+- La lame élastique interne | Faux : ce n'est pas une des trois tuniques décrites par le cours.
+! Paroi artérielle : intima (interne), média (musculaire ou élastique), adventice (externe).
+Q* Dans les artères de gros calibre (aorte, iliaques), quelle est la conséquence principale de l'athérome ?
++ L'anévrisme | Vrai : l'athérome détruit les fibres élastiques de la média, la paroi se distend.
+- L'artériopathie oblitérante exclusive | Faux : c'est la conséquence dans les artères de petit calibre (média musculaire).
+- La maladie de Buerger | Faux : c'est une thrombo-angéite non athéromateuse.
+- La maladie de Takayasu | Faux : c'est une artérite inflammatoire.
+- Le piège poplité | Faux : c'est un syndrome de compression.
+! Athérome : petit calibre (média musculaire) → sténose/occlusion ; gros calibre (média élastique) → anévrisme.
+Q* Quel est le terrain typique de la maladie de Buerger ?
++ L'homme jeune gros fumeur | Vrai : thrombo-angéite segmentaire des artères et des veines.
+- La femme jeune | Faux : c'est le terrain de la maladie de Takayasu.
+- Le sujet âgé diabétique | Faux : c'est un terrain d'athérome.
+- Le sujet jeune sportif avec claudication | Faux : cela évoque un piège de l'artère poplitée.
+- La femme âgée hypertendue | Faux : ce n'est pas le terrain décrit.
+! Buerger : homme jeune gros fumeur ; Takayasu : femme jeune.
+Q Concernant la classification de Goarin des traumatismes vasculaires, quelles propositions sont exactes ?
++ Le grade 1 correspond à une lacération intimo-médiale | Vrai : dissection ou hématome intramural, adventice intacte.
+- Le grade 2 correspond à une rupture de toutes les tuniques | Faux : c'est le grade 3 ; le grade 2 est une rupture sous-adventitielle.
++ Le grade 3 correspond à une rupture totale | Vrai : intima, média et adventice rompues.
+- Plus le grade est élevé, plus le risque hémorragique est faible | Faux : plus de tuniques rompues = risque hémorragique plus élevé.
+- Le grade 1 provoque toujours une dilatation du vaisseau | Faux : les contours externes ne sont pas modifiés.
+! Goarin : 1 = intima ± média ; 2 = intima + média, adventice intacte (faux anévrisme) ; 3 = toutes les tuniques (extravasation).
+Q* Quel est l'examen de référence pour mesurer et caractériser un anévrisme de l'aorte ?
++ L'angioscanner | Vrai : il mesure le diamètre, l'étendue, les rapports avec les branches, le thrombus et les calcifications.
+- L'artériographie | Faux : elle ne montre que la lumière (« luminogramme ») et sous-estime le diamètre en cas de thrombus.
+- La radiographie simple | Faux : elle ne permet pas la mesure précise.
+- La capillaroscopie | Faux : elle explore la microcirculation.
+- L'ECG | Faux : ce n'est pas un examen d'imagerie.
+! Anévrisme aortique : angioscanner de référence ; diamètre mesuré de paroi externe à paroi externe (thrombus inclus).
+% Moyen
+Q Concernant l'athérome des artères de petit calibre, quelles complications sont décrites par le cours ?
++ Une sténose responsable d'une claudication | Vrai : rétrécissement de la lumière.
++ Une ulcération de plaque libérant des emboles de cholestérol | Vrai : contenu de la plaque.
++ Une thrombose sur plaque libérant des emboles cruoriques | Vrai : fragments de caillot.
+- Une dilatation anévrismale comme complication habituelle | Faux : l'anévrisme est la conséquence de l'athérome des gros troncs à média élastique.
+- Des collatérales hélicoïdales en tire-bouchon | Faux : elles sont évocatrices de la maladie de Buerger.
+! Petit calibre : sténose, occlusion (± gangrène), ulcération (emboles de cholestérol), thrombose (emboles cruoriques).
+Q Concernant l'imagerie d'un anévrisme de l'aorte abdominale, quelles propositions sont exactes ?
++ Le thrombus mural apparaît gris (non opacifié) au scanner injecté | Vrai : il borde la lumière circulante blanche.
++ Le diamètre réel de l'anévrisme inclut le thrombus | Vrai : mesure de paroi externe à paroi externe.
+- L'artériographie mesure fidèlement le diamètre externe | Faux : elle ne montre que la lumière circulante.
++ La rupture se traduit par un hématome rétropéritonéal | Vrai : avec infiltration de la graisse péri-aortique.
+- Les complications se limitent à la rupture | Faux : infection, inflammation, thrombose et embolies périphériques sont aussi possibles.
+! AAA : angioscanner (diamètre externe, thrombus, rapports avec les rénales) ; rupture = hématome rétropéritonéal, urgence vitale.
+Q Concernant la maladie de Takayasu, quelles propositions sont exactes ?
++ C'est une artérite granulomateuse et inflammatoire | Vrai : non athéromateuse.
++ Elle touche l'aorte, les troncs supra-aortiques et les artères pulmonaires | Vrai : artères de gros et moyen calibre.
+- Son extension est centripète | Faux : elle est centrifuge (de l'aorte vers les branches).
++ La paroi artérielle est épaissie et se rehausse après injection | Vrai : signe d'activité inflammatoire.
+- Elle donne des occlusions segmentaires sur des artères de jambe saines | Faux : c'est l'aspect de la maladie de Buerger.
+! Takayasu : femme jeune, aorte/TSA/artères pulmonaires, sténoses concentriques, paroi épaissie rehaussée, extension centrifuge.
+Q Un homme de 32 ans, fumeur de 30 cigarettes par jour, présente des douleurs des orteils. L'artériographie montre des artères proximales fines et régulières et des occlusions segmentaires des artères de jambe. Quels éléments sont attendus ?
++ Des collatérales hélicoïdales en « tire-bouchon » | Vrai : très évocatrices de la maladie de Buerger.
++ Une extension centripète | Vrai : des extrémités vers la racine du membre.
+- De nombreuses calcifications et plaques entre les occlusions | Faux : les artères sont saines entre les occlusions, sans plaque ni calcification.
+- Une atteinte exclusivement artérielle | Faux : la thrombo-angéite atteint artères et veines.
+- Une atteinte préférentielle de l'aorte thoracique | Faux : c'est la topographie de la maladie de Takayasu.
+! Buerger : homme jeune fumeur, occlusions segmentaires distales sur artères saines, collatérales en tire-bouchon, extension centripète.
+Q Concernant le syndrome du défilé thoraco-brachial, quelles propositions sont exactes ?
++ L'artère sous-clavière est comprimée dans un défilé ostéo-ligamentaire | Vrai : entre clavicule, 1re côte et scalènes.
++ Il peut se compliquer d'un anévrisme en aval de la sténose | Vrai : dilatation post-sténotique.
+- L'imagerie au repos suffit toujours | Faux : une étude dynamique (bras en abduction) est nécessaire.
++ Des embolies vers la main sont possibles | Vrai : à partir du thrombus de l'anévrisme.
+- L'artériographie est contre-indiquée dans ce syndrome | Faux : l'artériographie dynamique montre la sténose, l'anévrisme et la cause.
+! Défilé thoraco-brachial : sténose sous-clavière en abduction, anévrisme d'aval ± embolies ; écho-Doppler et artériographie dynamiques.
+% Difficile
+Q Un homme de 24 ans, sportif, présente une claudication du mollet droit à l'effort. Un piège de l'artère poplitée est suspecté. Quelles propositions sont exactes ?
++ La compression est due aux chefs des muscles gastrocnémiens ou à un trajet artériel aberrant | Vrai : physiopathologie du cours.
++ L'écho-Doppler avec manœuvre dynamique met en évidence la sténose | Vrai : examen de première intention.
++ L'IRM et l'angio-IRM dynamiques montrent l'insertion musculaire anormale | Vrai : elles montrent la cause.
+- L'artériographie dynamique est l'examen indiqué pour en trouver la cause | Faux : elle n'est pas indiquée, car elle ne montre pas la cause musculaire.
+- L'évolution naturelle se fait vers la dilatation anévrismale de l'artère sous-clavière | Faux : elle se fait vers la thrombose de l'artère poplitée.
+! Piège poplité : sujet jeune sportif ; écho-Doppler et IRM/ARM dynamiques ; pas d'artériographie ; évolution vers la thrombose poplitée.
+Q Comment distinguer la maladie de Takayasu de la maladie de Buerger ?
++ Takayasu touche les gros et moyens vaisseaux, Buerger les moyens et petits | Vrai : aorte/TSA vs jambes et avant-bras.
++ L'extension est centrifuge dans Takayasu et centripète dans Buerger | Vrai : notion opposée clé.
+- Les deux touchent typiquement l'homme jeune fumeur | Faux : Takayasu touche typiquement la femme jeune.
+- Buerger donne un épaississement pariétal qui se rehausse | Faux : c'est un signe de la maladie de Takayasu.
++ Buerger atteint artères et veines | Vrai : thrombo-angéite segmentaire.
+! Takayasu : femme jeune, gros vaisseaux, centrifuge, paroi rehaussée ; Buerger : homme fumeur, petits vaisseaux, centripète, tire-bouchon.
+Q Concernant les lésions traumatiques de grade 1 (Goarin), quelles propositions sont exactes ?
++ Les contours externes du vaisseau sont conservés | Vrai : pas de dilatation.
++ Dans les gros vaisseaux, elles se traduisent par une encoche pariétale | Vrai : petite irrégularité de la paroi interne.
+- L'hématome intramural comporte toujours une porte d'entrée intimale visible | Faux : il se définit par l'absence de porte d'entrée intimale visible.
++ Le risque évolutif est la thrombose avec ischémie d'aval | Vrai : et la sténose résiduelle.
+- Elles se traduisent par une extravasation de produit de contraste | Faux : c'est le signe du grade 3.
+! Grade 1 : dissection (flap, faux chenal) ou hématome intramural (sans porte d'entrée) ; contours externes normaux ; risque de thrombose.
+Q Concernant le faux anévrisme (pseudo-anévrisme), quelles propositions sont exactes ?
++ Sa paroi n'est pas formée par les trois tuniques artérielles | Vrai : seulement l'adventice ou les tissus voisins.
+- Sa paroi contient toutes les tuniques de l'artère | Faux : c'est la définition de l'anévrisme vrai.
++ Son risque de rupture est élevé | Vrai : une fine pellicule retient le sang.
++ Dans un grade 2, il se traduit par une dilatation localisée à bords réguliers | Vrai : rupture sous-adventitielle.
+- Il ne s'observe jamais dans un grade 3 | Faux : le cours cite le faux anévrisme parmi les signes du grade 3, avec l'extravasation.
+! Anévrisme vrai : toutes les tuniques ; faux anévrisme : adventice ou tissus voisins seuls, risque de rupture élevé.
+# DP Traumatisme thoracique par décélération
+@ Un homme de 27 ans est victime d'un accident de moto à haute vitesse. Il est hémodynamiquement stable. Un angioscanner thoracique est réalisé.
+% Moyen
+Q* Quel est le siège habituel des lésions aortiques de décélération selon le cours ?
++ L'isthme aortique | Vrai : portion située juste après la naissance de l'artère sous-clavière gauche.
+- L'aorte abdominale sous-rénale | Faux : c'est le siège habituel des anévrismes athéromateux.
+- La racine de l'aorte | Faux : ce n'est pas le siège décrit.
+- L'artère poplitée | Faux : siège du syndrome de piège.
+- L'artère sous-clavière dans le défilé | Faux : siège du syndrome du défilé thoraco-brachial.
+! Lésion de décélération : isthme aortique, juste après la sous-clavière gauche.
+% Difficile
+Q Le scanner montre au niveau de l'isthme une dilatation localisée à bords réguliers, avec une infiltration hématique du médiastin, sans fuite de produit de contraste. Quelles propositions sont exactes ?
++ Il s'agit d'une lésion de grade 2 | Vrai : rupture sous-adventitielle.
++ Seule l'adventice retient encore le sang | Vrai : intima et média rompues.
++ Le risque évolutif principal est la rupture | Vrai : évolution vers le grade 3 dans les gros vaisseaux.
+- Il s'agit d'un anévrisme vrai athéromateux | Faux : c'est un faux anévrisme traumatique.
+- La lésion est bénigne et ne nécessite aucune surveillance | Faux : le risque de rupture secondaire est élevé.
+! Grade 2 de l'isthme : faux anévrisme à bords réguliers ± hématome médiastinal → risque de rupture.
+% Difficile
+Q Un second patient du même accident présente une poche de contraste débordant le contour de l'aorte avec un volumineux hématome médiastinal et une flaque de contraste hors du vaisseau. Quelles propositions sont exactes ?
++ L'extravasation de contraste est le signe direct d'un saignement actif | Vrai : elle signe un grade 3.
++ Toutes les tuniques sont rompues | Vrai : rupture totale.
+- Il s'agit d'un grade 1 car les contours sont réguliers | Faux : la poche débordant le contour et l'extravasation signent un grade 3.
++ Un traitement urgent est nécessaire | Vrai : chirurgie, endoprothèse ou embolisation.
+- Le spasme artériel est impossible dans ce grade | Faux : le spasme puis la thrombose font partie des risques évolutifs du grade 3.
+! Grade 3 : extravasation, faux anévrisme, hématome → hémorragie ; traitement en urgence.
+% Moyen
+Q Chez un troisième patient, une dissection traumatique de l'artère rénale gauche est suspectée. Quels aspects peut-on observer ?
++ Une pseudo-sténose de l'artère rénale | Vrai : défaut de la lumière dans les petits vaisseaux (grade 1).
++ Un rehaussement hétérogène du rein gauche avec des zones hypodenses | Vrai : ischémie d'aval.
+- Une dilatation anévrismale de l'artère à bords irréguliers comme signe obligatoire | Faux : le grade 1 ne modifie pas les contours externes.
++ Un traitement endovasculaire par stent est possible | Vrai : illustré dans le cours.
+- Une extravasation active | Faux : elle traduirait un grade 3.
+! Dissection d'une artère de petit calibre : pseudo-sténose, ischémie d'aval ; traitement possible par stent.
