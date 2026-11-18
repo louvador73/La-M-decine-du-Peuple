@@ -323,6 +323,19 @@ describe("ordre des QCM d'une session", () => {
     const draws = new Set(Array.from({ length: 10 }, () => unseenFirst(qs, (id) => seen.has(id)).map((q) => q.id).join()));
     expect(draws.size).toBeGreaterThan(1);
   });
+
+  it("ancrage : les plus en retard restent devant, les ex aequo sont mélangés", async () => {
+    const { shuffleTies } = await import("./shuffle");
+    // jour 1 : 15 QCM (les plus en retard), jour 2 : 15 QCM, jour 3 : 15 QCM.
+    const cards = Array.from({ length: 45 }, (_, i) => ({ id: `q${i}`, day: 1 + Math.floor(i / 15) }));
+    const cmp = (a: { day: number }, b: { day: number }) => a.day - b.day;
+    const a = shuffleTies([...cards].reverse(), cmp);
+    expect(a).toHaveLength(45);
+    expect(new Set(a.map((c) => c.id)).size).toBe(45);
+    expect(a.map((c) => c.day)).toEqual(cards.map((c) => c.day)); // l'ordre des jours est respecté
+    const orders = new Set(Array.from({ length: 10 }, () => shuffleTies(cards, cmp).map((c) => c.id).join()));
+    expect(orders.size).toBeGreaterThan(1); // l'ordre à l'intérieur d'un jour change d'un tirage à l'autre
+  });
 });
 
 describe("atlas de radiologie", () => {
