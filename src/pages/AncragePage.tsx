@@ -3,18 +3,23 @@ import { useSearchParams } from "react-router-dom";
 import { addToAncrage, removeFromAncrage } from "../api/progress";
 import { Chips, Empty, ErrorBox, Spinner } from "../components/ui";
 import { plural, whenLabel } from "../lib/format";
-import { ANCHOR_INTERVAL, ANCHOR_STREAK, isDue } from "../lib/srs";
+import { shuffleTies } from "../lib/shuffle";
+import { ANCHOR_INTERVAL, ANCHOR_STREAK, isDue, startOfDay } from "../lib/srs";
 import { useLibrary, useProgress, type Library, type Progress } from "../lib/useLibrary";
 import { StudySession } from "../study/StudySession";
 import { TrainingHeader } from "../components/TrainingHeader";
 import type { Card, Question } from "../types";
 
+// Ordre d'une session : les plus en retard d'abord (par jour de révision), mais les QCM d'un même jour
+// sont mélangés à chaque lancement pour qu'on ne retienne pas leur enchaînement.
+const byDueDay = (a: Card, b: Card) => startOfDay(Date.parse(a.due)) - startOfDay(Date.parse(b.due));
+// Les plus ratés d'abord ; à nombre d'erreurs et jour égaux, ordre aléatoire.
+const byLapsesThenDay = (a: Card, b: Card) => b.lapses - a.lapses || byDueDay(a, b);
+
 function dueQuestions(lib: Library, progress: Progress, now: number): Question[] {
   const qById = new Map(lib.questions.map((q) => [q.id, q]));
-  return progress.cards
-    .filter((c) => qById.has(c.question_id) && isDue({ state: c.state, due: Date.parse(c.due) }, now))
-    .sort((a, b) => Date.parse(a.due) - Date.parse(b.due))
-    .map((c) => qById.get(c.question_id)!);
+  const due = progress.cards.filter((c) => qById.has(c.question_id) && isDue({ state: c.state, due: Date.parse(c.due) }, now));
+  return shuffleTies(due, byDueDay).map((c) => qById.get(c.question_id)!);
 }
 
 export function AncragePage() {
@@ -42,10 +47,11 @@ export function AncragePage() {
   const inAncrage = cards.filter((c) => c.state === "ancrage").sort((a, b) => Date.parse(a.due) - Date.parse(b.due));
   const due = inAncrage.filter((c) => isDue({ state: c.state, due: Date.parse(c.due) }, now));
   const anchored = cards.filter((c) => c.state === "ancre");
-  // Révision en avance : les QCM en ancrage les plus souvent ratés.
-  const hardest = [...inAncrage].sort((a, b) => b.lapses - a.lapses || Date.parse(a.due) - Date.parse(b.due)).slice(0, 20);
-
-  const toQuestions = (cs: Card[]) => cs.map((c) => qById.get(c.question_id)!);
+  // Les cartes sont triées/mélangées au clic (`toQuestions`), donc un nouveau tirage à chaque lancement.
+  const toQuestions = (cs: Card[], cmp: (a: Card, b: Card) => number = byDueDay) =>
+    shuffleTies(cs, cmp).map((c) => qById.get(c.question_id)!);
+  // Révision en avance : les QCM en ancrage les plus souvent ratés (20 au plus, ex aequo tirés au hasard).
+  const reviewAhead = () => setRunning(shuffleTies(inAncrage, byLapsesThenDay).slice(0, 20).map((c) => qById.get(c.question_id)!));
 
   if (running) {
     return (
@@ -73,8 +79,8 @@ export function AncragePage() {
         </div>
         <div className="hero-actions">
           {due.length > 0 && <button type="button" className="btn primary" onClick={() => setRunning(toQuestions(due))}>Réviser maintenant</button>}
-          {!due.length && hardest.length > 0 && (
-            <button type="button" className="btn" onClick={() => setRunning(toQuestions(hardest))}>
+          {!due.length && inAncrage.length > 0 && (
+            <button type="button" className="btn" onClick={reviewAhead}>
               Réviser en avance les plus ratés
             </button>
           )}
