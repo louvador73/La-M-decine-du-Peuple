@@ -29,7 +29,7 @@ export const DRAWN_CARDS: EcgCard[] = [
 
   // ---------- Hypertrophies
   { id: "had", family: "Hypertrophies", trace: "had", title: "Hypertrophie atriale droite",
-    signs: ["Onde P ample, pointue : amplitude > 2,5 mm", "Durée de P normale (< 0,10 s)", "À chercher en D2, D3 et V1"] },
+    signs: ["Onde P ample, pointue : amplitude > 2,5 mm", "Durée de P normale (< 0,10 s)", "À chercher en DII, DIII et V1"] },
   { id: "hag", family: "Hypertrophies", trace: "hag", title: "Hypertrophie atriale gauche",
     signs: ["Onde P large : durée > 0,10 s", "P bifide (en « M »)"] },
   { id: "hvg", family: "Hypertrophies", trace: "hvg", title: "Hypertrophie ventriculaire gauche",
@@ -50,15 +50,15 @@ export const DRAWN_CARDS: EcgCard[] = [
   { id: "bav3", family: "Troubles de conduction", trace: "bav3", title: "BAV du 3e degré (complet)",
     signs: ["Bloc atrioventriculaire permanent : aucune P n'est conduite", "Dissociation atrioventriculaire complète", "Les P et les QRS battent chacun à leur rythme"] },
   { id: "bbd", family: "Troubles de conduction", trace: "bbd", title: "Bloc de branche droit",
-    signs: ["QRS ≥ 0,12 s (complet) ; 0,08 à 0,12 s si incomplet", "Aspect RSR' en V1-V2 (± V3)", "Onde S large en D1, aVL, V5, V6", "Troubles de la repolarisation liés au bloc"] },
+    signs: ["QRS ≥ 0,12 s (complet) ; 0,08 à 0,12 s si incomplet", "Aspect RSR' en V1-V2 (± V3)", "Onde S large en DI, aVL, V5, V6", "Troubles de la repolarisation liés au bloc"] },
   { id: "bbg", family: "Troubles de conduction", trace: "bbg", title: "Bloc de branche gauche",
-    signs: ["QRS ≥ 0,12 s (complet) ; 0,08 à 0,12 s si incomplet", "Aspect QS en V1-V2-V3", "R en plateau en D1, aVL, V5, V6, sans onde q", "Troubles de la repolarisation liés au bloc"],
+    signs: ["QRS ≥ 0,12 s (complet) ; 0,08 à 0,12 s si incomplet", "Aspect QS en V1-V2-V3", "R en plateau en DI, aVL, V5, V6, sans onde q", "Troubles de la repolarisation liés au bloc"],
     tip: "Devant un BBG, on arrête l'analyse : la repolarisation n'est plus interprétable." },
   { id: "hbag", family: "Troubles de conduction", trace: "hbag", title: "Hémibloc antérieur gauche",
-    signs: ["D1 positif, aVF négatif (D2, D3, aVF négatifs)", "Axe dévié à gauche, au-delà de −45°"],
+    signs: ["DI positif, aVF négatif (DII, DIII, aVF négatifs)", "Axe dévié à gauche, au-delà de −45°"],
     tip: "Associé à un BBD, c'est un bloc bifasciculaire ; avec en plus un BAV 1, trifasciculaire : risque élevé de BAV 3 paroxystique." },
   { id: "hbpg", family: "Troubles de conduction", trace: "hbpg", title: "Hémibloc postérieur gauche",
-    signs: ["D1 négatif, aVF positif (D2, D3, aVF positifs)", "Axe dévié à droite, au-delà de +120°"] },
+    signs: ["DI négatif, aVF positif (DII, DIII, aVF positifs)", "Axe dévié à droite, au-delà de +120°"] },
 
   // ---------- Ischémie et nécrose
   { id: "t_neg", family: "Ischémie et nécrose", trace: "t_neg", title: "Ischémie sous-épicardique",
@@ -72,8 +72,8 @@ export const DRAWN_CARDS: EcgCard[] = [
     signs: ["Sus-décalage du segment ST", "+ onde T positive géante qui l'englobe", "= onde de Pardee"],
     tip: "Onde de Pardee = infarctus du myocarde aigu. Signes directs en face de l'infarctus, miroir à l'opposé." },
   { id: "miroir", family: "Ischémie et nécrose", trace: "miroir", title: "Infarctus inférieur avec miroir",
-    signs: ["Signes directs dans les dérivations en face de l'infarctus (inférieur : D2, D3, aVF)", "Signes en miroir dans les dérivations opposées (sous-décalage)", "Le miroir est facultatif mais spécifique de l'infarctus"],
-    tip: "Topographie : V1 = VD et septum ; V2-V4 = antérieur ; V5-V6 = latéral ; D1-aVL = latéral haut ; D2-D3-aVF = inférieur. Infarctus postérieur : V8-V9, miroir en V1-V2." },
+    signs: ["Signes directs dans les dérivations en face de l'infarctus (inférieur : DII, DIII, aVF)", "Signes en miroir dans les dérivations opposées (sous-décalage)", "Le miroir est facultatif mais spécifique de l'infarctus"],
+    tip: "Topographie : V1 = VD et septum ; V2-V4 = antérieur ; V5-V6 = latéral ; DI-aVL = latéral haut ; DII-DIII-aVF = inférieur. Infarctus postérieur : V8-V9, miroir en V1-V2." },
   { id: "q_necrose", family: "Ischémie et nécrose", trace: "q_necrose", title: "Onde Q de nécrose",
     signs: ["Onde Q « profonde et large » = nécrose myocardique", "Durée ≥ 0,04 s ou profondeur ≥ 1/3 du QRS", "Normale : q « petite et fine » (< 0,04 s et < 1/3 du QRS)"] },
 

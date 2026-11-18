@@ -1,6 +1,6 @@
 // Tracés ECG dessinés par le site (25 mm/s, 10 mm/mV) pour l'atlas : chaque complexe est une somme de
 // gaussiennes (P, QRS, T, U). Les tracés sont schématiques mais respectent les durées et amplitudes du
-// cours (PR, QRS, Sokolow…). Un tracé peut juxtaposer plusieurs dérivations (V1 puis V6, D1 puis aVF).
+// cours (PR, QRS, Sokolow…). Un tracé peut juxtaposer plusieurs dérivations (V1 puis V6, DI puis aVF).
 
 export interface EcgMark { t0: number; t1: number; label: string }
 export interface EcgLead { t: number; label: string }
@@ -93,29 +93,29 @@ export const TRACES: Record<string, () => EcgTrace> = {
   sinus: () => {
     const rs = regular(0.8);
     return trace(rs.flatMap((r) => beatWaves({ r, pr: 0.16 })),
-      [{ t0: rs[1] - 0.04 - 0.16, t1: rs[1] - 0.04, label: "PR < 0,20 s" }, { t0: rs[2], t1: rs[3], label: "RR régulier : 75/min" }], [{ t: 0, label: "D2" }]);
+      [{ t0: rs[1] - 0.04 - 0.16, t1: rs[1] - 0.04, label: "PR < 0,20 s" }, { t0: rs[2], t1: rs[3], label: "RR régulier : 75/min" }], [{ t: 0, label: "DII" }]);
   },
   tachy_sinus: () => {
     // QT et PR raccourcis par la fréquence (comme en vrai) : T finit avant la P suivante, qui reste bien visible.
     const rs = regular(0.46, 0.35);
     return trace(rs.flatMap((r) => beatWaves({ r, pr: 0.12, tAmp: 0.25, tAt: 0.19, tSigma: 0.032, p: [[0, 0.022, 0.16]] })),
-      [{ t0: rs[2], t1: rs[3], label: "RR court : 130/min" }, { t0: rs[5] - 0.16, t1: rs[5] - 0.04, label: "P avant chaque QRS" }], [{ t: 0, label: "D2" }]);
+      [{ t0: rs[2], t1: rs[3], label: "RR court : 130/min" }, { t0: rs[5] - 0.16, t1: rs[5] - 0.04, label: "P avant chaque QRS" }], [{ t: 0, label: "DII" }]);
   },
   brady_sinus: () => {
     const rs = regular(1.45, 0.6);
     return trace(rs.flatMap((r) => beatWaves({ r, pr: 0.17 })),
-      [{ t0: rs[1], t1: rs[2], label: "RR long : 41/min" }], [{ t: 0, label: "D2" }]);
+      [{ t0: rs[1], t1: rs[2], label: "RR long : 41/min" }], [{ t: 0, label: "DII" }]);
   },
   // ---------- Hypertrophies
   had: () => {
     const rs = regular(0.85, 0.5);
     return trace(rs.flatMap((r) => beatWaves({ r, pr: 0.16, p: [[0, 0.02, 0.33]] })),
-      [{ t0: rs[1] - 0.24, t1: rs[1] - 0.08, label: "P pointue, amplitude > 2,5 mm" }], [{ t: 0, label: "D2" }]);
+      [{ t0: rs[1] - 0.24, t1: rs[1] - 0.08, label: "P pointue, amplitude > 2,5 mm" }], [{ t: 0, label: "DII" }]);
   },
   hag: () => {
     const rs = regular(0.85, 0.5);
     return trace(rs.flatMap((r) => beatWaves({ r, pr: 0.19, p: [[-0.03, 0.022, 0.14], [0.035, 0.022, 0.15]] })),
-      [{ t0: rs[1] - 0.04 - 0.19, t1: rs[1] - 0.06, label: "P large (> 0,10 s), bifide" }], [{ t: 0, label: "D2" }]);
+      [{ t0: rs[1] - 0.04 - 0.19, t1: rs[1] - 0.06, label: "P large (> 0,10 s), bifide" }], [{ t: 0, label: "DII" }]);
   },
   hvg: () => twoLeads(
     ["V2 · N/2", { pr: 0.16, qrs: [[-0.01, 0.01, 0.25], [0.025, 0.013, -2.4]], tAmp: 0.35 }],
@@ -136,22 +136,22 @@ export const TRACES: Record<string, () => EcgTrace> = {
     ["V6", { pr: 0.16, qrs: [[-0.02, 0.025, 0.85], [0.045, 0.025, 0.85]], tAmp: -0.35, tAt: 0.38 }],
     (ra, rb) => [{ t0: ra[1] - 0.05, t1: ra[1] + 0.09, label: "QS en V1, QRS ≥ 0,12 s" }, { t0: rb[1] - 0.06, t1: rb[1] + 0.09, label: "R en plateau, sans q en V6" }]),
   hbag: () => twoLeads(
-    ["D1", { pr: 0.16, qrs: [[-0.02, 0.008, -0.1], [0, 0.011, 0.9], [0.025, 0.01, -0.1]] }],
+    ["DI", { pr: 0.16, qrs: [[-0.02, 0.008, -0.1], [0, 0.011, 0.9], [0.025, 0.01, -0.1]] }],
     ["aVF", { pr: 0.16, qrs: [[-0.015, 0.009, 0.25], [0.02, 0.012, -0.9]], tAmp: 0.15 }],
-    (ra, rb) => [{ t0: ra[1] - 0.04, t1: ra[1] + 0.05, label: "D1 positif" }, { t0: rb[1] - 0.04, t1: rb[1] + 0.05, label: "aVF négatif : axe au-delà de −45°" }]),
+    (ra, rb) => [{ t0: ra[1] - 0.04, t1: ra[1] + 0.05, label: "DI positif" }, { t0: rb[1] - 0.04, t1: rb[1] + 0.05, label: "aVF négatif : axe au-delà de −45°" }]),
   hbpg: () => twoLeads(
-    ["D1", { pr: 0.16, qrs: [[-0.015, 0.009, 0.25], [0.02, 0.012, -0.85]], tAmp: 0.15 }],
+    ["DI", { pr: 0.16, qrs: [[-0.015, 0.009, 0.25], [0.02, 0.012, -0.85]], tAmp: 0.15 }],
     ["aVF", { pr: 0.16, qrs: [[-0.02, 0.008, -0.1], [0, 0.011, 1.0], [0.025, 0.01, -0.1]] }],
-    (ra, rb) => [{ t0: ra[1] - 0.04, t1: ra[1] + 0.05, label: "D1 négatif" }, { t0: rb[1] - 0.04, t1: rb[1] + 0.05, label: "aVF positif : axe au-delà de +120°" }]),
+    (ra, rb) => [{ t0: ra[1] - 0.04, t1: ra[1] + 0.05, label: "DI négatif" }, { t0: rb[1] - 0.04, t1: rb[1] + 0.05, label: "aVF positif : axe au-delà de +120°" }]),
   bsa: () => {
     const rs = [0.45, 1.25, 2.05, 3.65, 4.45, 5.25];
     return trace(rs.flatMap((r) => beatWaves({ r, pr: 0.16 })),
-      [{ t0: 2.1, t1: 3.6, label: "Pause : P manquante (et son QRS)" }], [{ t: 0, label: "D2" }]);
+      [{ t0: 2.1, t1: 3.6, label: "Pause : P manquante (et son QRS)" }], [{ t: 0, label: "DII" }]);
   },
   bav1: () => {
     const rs = regular(0.85, 0.6);
     return trace(rs.flatMap((r) => beatWaves({ r, pr: 0.3 })),
-      [{ t0: rs[1] - 0.04 - 0.3, t1: rs[1] - 0.04, label: "PR 0,30 s (> 0,20 s), constant" }, { t0: rs[3] - 0.34, t1: rs[3] - 0.04, label: "Chaque P suivie d'un QRS" }], [{ t: 0, label: "D2" }]);
+      [{ t0: rs[1] - 0.04 - 0.3, t1: rs[1] - 0.04, label: "PR 0,30 s (> 0,20 s), constant" }, { t0: rs[3] - 0.34, t1: rs[3] - 0.04, label: "Chaque P suivie d'un QRS" }], [{ t: 0, label: "DII" }]);
   },
   bav2_m1: () => {
     // Luciani-Wenckebach : PR qui s'allonge, puis une P bloquée.
@@ -169,7 +169,7 @@ export const TRACES: Record<string, () => EcgTrace> = {
         if (i === 0) marks.unshift({ t0: p - 0.05, t1: p + 2 * 0.8 + 0.32, label: "PR qui s'allonge : 0,16 → 0,25 → 0,32 s" });
       }
     }
-    return trace(waves, marks, [{ t: 0, label: "D2" }]);
+    return trace(waves, marks, [{ t: 0, label: "DII" }]);
   },
   bav2_m2: () => {
     // Mobitz II : PR constant, puis une P brutalement bloquée.
@@ -185,14 +185,14 @@ export const TRACES: Record<string, () => EcgTrace> = {
         if (i === 0) marks.push({ t0: p - 0.05, t1: p + 0.13, label: "PR constant" });
       }
     }
-    return trace(waves, marks, [{ t: 0, label: "D2" }]);
+    return trace(waves, marks, [{ t: 0, label: "DII" }]);
   },
   bav3: () => {
     const waves: Wave[] = [];
     for (let p = 0.2; p < DURATION; p += 0.7) waves.push(gauss(p, 0.025, 0.15));
     const rs = regular(1.65, 0.75);
     for (const r of rs) waves.push(...beatWaves({ r, wide: true, tAmp: -0.35 }));
-    return trace(waves, [{ t0: 0.1, t1: 1.6, label: "P régulières à 85/min" }, { t0: rs[1], t1: rs[2], label: "QRS lents (36/min), sans lien avec les P" }], [{ t: 0, label: "D2" }]);
+    return trace(waves, [{ t0: 0.1, t1: 1.6, label: "P régulières à 85/min" }, { t0: rs[1], t1: rs[2], label: "QRS lents (36/min), sans lien avec les P" }], [{ t: 0, label: "DII" }]);
   },
   // ---------- Ischémie et nécrose
   t_neg: () => {
@@ -213,21 +213,21 @@ export const TRACES: Record<string, () => EcgTrace> = {
   st_plus: () => {
     const rs = regular(0.85, 0.5);
     return trace(rs.flatMap((r) => beatWaves({ r, pr: 0.16, st: 0.35, tAmp: 0.45, tSigma: 0.06 })),
-      [{ t0: rs[1] + 0.04, t1: rs[1] + 0.36, label: "Sus-décalage du ST + T géante : onde de Pardee" }], [{ t: 0, label: "D2" }]);
+      [{ t0: rs[1] + 0.04, t1: rs[1] + 0.36, label: "Sus-décalage du ST + T géante : onde de Pardee" }], [{ t: 0, label: "DII" }]);
   },
   miroir: () => twoLeads(
-    ["D3", { pr: 0.16, st: 0.35, tAmp: 0.45, tSigma: 0.06 }],
+    ["DIII", { pr: 0.16, st: 0.35, tAmp: 0.45, tSigma: 0.06 }],
     ["aVL", { pr: 0.16, st: -0.25, tAmp: -0.2 }],
     (ra, rb) => [{ t0: ra[1] + 0.04, t1: ra[1] + 0.36, label: "Signe direct : sus-décalage (inférieur)" }, { t0: rb[1] + 0.04, t1: rb[1] + 0.32, label: "Miroir : sous-décalage" }]),
   q_necrose: () => {
     const rs = regular(0.85, 0.5);
     return trace(rs.flatMap((r) => beatWaves({ r, pr: 0.16, qrs: [[-0.035, 0.02, -0.7], [0.01, 0.012, 0.6], [0.035, 0.01, -0.1]], tAmp: -0.2 })),
-      [{ t0: rs[1] - 0.08, t1: rs[1] + 0.02, label: "Q large (≥ 0,04 s) et profonde (≥ 1/3 du QRS)" }], [{ t: 0, label: "D3" }]);
+      [{ t0: rs[1] - 0.08, t1: rs[1] + 0.02, label: "Q large (≥ 0,04 s) et profonde (≥ 1/3 du QRS)" }], [{ t: 0, label: "DIII" }]);
   },
   pericardite: () => {
     const rs = regular(0.8, 0.45);
     return trace(rs.flatMap((r) => beatWaves({ r, pr: 0.16, st: 0.24, stSigma: 0.09, tAmp: 0.3, pq: -0.11 })),
-      [{ t0: rs[1] - 0.14, t1: rs[1] - 0.04, label: "PQ sous-décalé" }, { t0: rs[2] + 0.04, t1: rs[2] + 0.36, label: "ST sus-décalé, concave" }], [{ t: 0, label: "D2" }]);
+      [{ t0: rs[1] - 0.14, t1: rs[1] - 0.04, label: "PQ sous-décalé" }, { t0: rs[2] + 0.04, t1: rs[2] + 0.36, label: "ST sus-décalé, concave" }], [{ t: 0, label: "DII" }]);
   },
   // ---------- Troubles du rythme
   fa: () => {
@@ -237,20 +237,20 @@ export const TRACES: Record<string, () => EcgTrace> = {
     const f = [5.3, 6.7, 8.1].map((hz, i) => ({ hz, ph: i * 1.7, a: 0.035 + 0.015 * i }));
     const base: Wave = (t) => f.reduce((s, x) => s + x.a * Math.sin(2 * Math.PI * x.hz * t + x.ph), 0);
     return trace(rs.flatMap((r, i) => beatWaves({ r, pr: null, amp: 0.8 + 0.4 * ((i * 7) % 5) / 4 })),
-      [{ t0: rs[1] + 0.35, t1: rs[2] - 0.05, label: "Pas d'onde P, activité atriale anarchique" }, { t0: rs[3], t1: rs[5], label: "QRS non équidistants" }], [{ t: 0, label: "D2" }], base);
+      [{ t0: rs[1] + 0.35, t1: rs[2] - 0.05, label: "Pas d'onde P, activité atriale anarchique" }, { t0: rs[3], t1: rs[5], label: "QRS non équidistants" }], [{ t: 0, label: "DII" }], base);
   },
   flutter: () => {
     const rs = regular(0.4, 0.3);
     const base: Wave = (t) => { const x = (t % 0.2) / 0.2; return x < 0.75 ? -0.34 * (x / 0.75) + 0.14 : -0.2 + 0.34 * ((x - 0.75) / 0.25); };
     return trace(rs.flatMap((r) => beatWaves({ r, pr: null, tAmp: 0.15 })),
-      [{ t0: 1.2, t1: 1.8, label: "Ondes F en dents de scie, 300/min" }, { t0: rs[6], t1: rs[7], label: "2/1 : QRS réguliers à 150/min" }], [{ t: 0, label: "D2" }], base);
+      [{ t0: 1.2, t1: 1.8, label: "Ondes F en dents de scie, 300/min" }, { t0: rs[6], t1: rs[7], label: "2/1 : QRS réguliers à 150/min" }], [{ t: 0, label: "DII" }], base);
   },
   esv: () => {
     const waves = [0.45, 1.25, 2.05].flatMap((r) => beatWaves({ r, pr: 0.16 }));
     const v = 2.5;
     waves.push(...beatWaves({ r: v, wide: true, tAmp: -0.45 }));
     waves.push(...[3.65, 4.45, 5.25].flatMap((r) => beatWaves({ r, pr: 0.16 })));
-    return trace(waves, [{ t0: v - 0.08, t1: v + 0.45, label: "QRS précoce, large, sans P" }, { t0: v, t1: 3.65, label: "Pause après l'ESV" }], [{ t: 0, label: "D2" }]);
+    return trace(waves, [{ t0: v - 0.08, t1: v + 0.45, label: "QRS précoce, large, sans P" }, { t0: v, t1: 3.65, label: "Pause après l'ESV" }], [{ t: 0, label: "DII" }]);
   },
   bigeminisme: () => {
     const waves: Wave[] = [];
@@ -259,26 +259,26 @@ export const TRACES: Record<string, () => EcgTrace> = {
       if (i % 2 === 0) { waves.push(...beatWaves({ r: t, pr: 0.16 })); t += 0.55; }
       else { waves.push(...beatWaves({ r: t, wide: true, tAmp: -0.45 })); t += 1.05; }
     }
-    return trace(waves, [{ t0: 0.3, t1: 2.15, label: "1 battement sinusal, 1 ESV, en alternance" }], [{ t: 0, label: "D2" }]);
+    return trace(waves, [{ t0: 0.3, t1: 2.15, label: "1 battement sinusal, 1 ESV, en alternance" }], [{ t: 0, label: "DII" }]);
   },
   tv: () => {
     const rs = regular(0.34, 0.3);
     return trace(rs.flatMap((r) => beatWaves({ r, wide: true, tAmp: -0.35 })),
-      [{ t0: rs[2], t1: rs[5], label: "QRS larges, réguliers, 175/min" }], [{ t: 0, label: "D2" }]);
+      [{ t0: rs[2], t1: rs[5], label: "QRS larges, réguliers, 175/min" }], [{ t: 0, label: "DII" }]);
   },
   fv: () => {
     const comps = [[3.9, 0.35, 0], [5.6, 0.25, 1.1], [7.3, 0.18, 2.3], [2.1, 0.12, 0.6]];
     const base: Wave = (t) => (0.75 + 0.25 * Math.sin(1.3 * t)) * comps.reduce((s, [hz, a, ph]) => s + a * Math.sin(2 * Math.PI * hz * t + ph), 0);
-    return trace([], [{ t0: 1, t1: 4, label: "Activité anarchique, aucun QRS identifiable" }], [{ t: 0, label: "D2" }], base);
+    return trace([], [{ t0: 1, t1: 4, label: "Activité anarchique, aucun QRS identifiable" }], [{ t: 0, label: "DII" }], base);
   },
   torsades: () => {
     const rs = regular(0.24, 0.3);
     const waves = rs.flatMap((r) => beatWaves({ r, wide: true, amp: 1.1 * Math.cos((2 * Math.PI * (r - 0.3)) / 3), tAmp: 0 }));
-    return trace(waves, [{ t0: 0.3, t1: 3.3, label: "QRS larges qui « tournent » autour de la ligne de base" }], [{ t: 0, label: "D2" }]);
+    return trace(waves, [{ t0: 0.3, t1: 3.3, label: "QRS larges qui « tournent » autour de la ligne de base" }], [{ t: 0, label: "DII" }]);
   },
   asystolie: () => {
     const rand = rng(3);
-    return trace([], [{ t0: 0.5, t1: 5.5, label: "Aucune activité électrique" }], [{ t: 0, label: "D2" }],
+    return trace([], [{ t0: 0.5, t1: 5.5, label: "Aucune activité électrique" }], [{ t: 0, label: "DII" }],
       (t) => 0.01 * Math.sin(2 * Math.PI * 0.4 * t) + 0.006 * (rand() - 0.5));
   },
   // ---------- Kaliémie
