@@ -4,6 +4,7 @@ import { STANDINGS_PATHS } from "./StandingsHeader";
 import { TRAINING_MENU, TRAINING_PATHS } from "./TrainingHeader";
 import { SideRail } from "./SideRail";
 import { DuelBell } from "./DuelBell";
+import { AvisLink } from "./AvisLink";
 import { useAuth } from "../auth/AuthProvider";
 
 // Icônes maison de la navigation (traits épais, arrondis, dans la couleur du lien).
@@ -79,7 +80,7 @@ export function Layout() {
         <div className="top-in">
           <NavLink to="/" className="brand"><img className="logo" src="/favicon.svg" alt="" /><span className="brand-name">La Médecine du Peuple</span></NavLink>
           <div className="user">
-            <NavLink to="/retours" className="support-link" title="Donner mon avis" aria-label="Donner mon avis">💬<span className="support-text"> Avis</span></NavLink>
+            <AvisLink />
             <NavLink to="/soutenir" className="support-link" title="Soutenir le site" aria-label="Soutenir le site">💚<span className="support-text"> Soutenir</span></NavLink>
             <NavLink to="/mot-de-passe" className="muted small" title="Changer mon mot de passe">
               {profile?.display_name || profile?.username}

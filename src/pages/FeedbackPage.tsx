@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { FEEDBACK_KINDS, FEEDBACK_STATUSES, myFeedback, sendFeedback, type FeedbackKind } from "../api/feedback";
+import { FEEDBACK_KINDS, FEEDBACK_STATUSES, markRepliesSeen, myFeedback, repliesSeenAt, replyTime, sendFeedback, type FeedbackKind } from "../api/feedback";
 import { useAuth } from "../auth/AuthProvider";
 import { Empty, ErrorBox, Spinner } from "../components/ui";
 import { useAsync } from "../lib/useAsync";
@@ -20,6 +20,13 @@ export function FeedbackPage() {
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const mine = useAsync(() => (profile ? myFeedback(profile.id) : Promise.resolve([])), [profile?.id, sent]);
+  // Réponses de l'équipe : « Nouvelle » tant qu'elles n'ont pas été vues sur cette page, puis la pastille du bouton Avis s'éteint.
+  const [seenBefore] = useState(() => (profile ? repliesSeenAt(profile.id) : 0));
+  useEffect(() => {
+    if (!profile || !mine.data) return;
+    const latest = Math.max(0, ...mine.data.map(replyTime));
+    if (latest > repliesSeenAt(profile.id)) markRepliesSeen(profile.id, latest);
+  }, [profile, mine.data]);
 
   async function send() {
     if (!kind) { setError("Choisis le type de retour."); return; }
@@ -50,7 +57,7 @@ export function FeedbackPage() {
       </section>
 
       <section className="card feedback-form">
-        {sent && <div className="alert ok" role="status">Merci, ton retour est bien parti ! On le lit et on te répond si tu as laissé un e-mail.</div>}
+        {sent && <div className="alert ok" role="status">Merci, ton retour est bien parti ! On le lit et on te répond ici, dans « Mes retours » : une pastille apparaîtra sur le bouton Avis.</div>}
         <h2>Ton retour concerne…</h2>
         <div className="feedback-kinds">
           {FEEDBACK_KINDS.map(([value, label, hint]) => (
@@ -93,6 +100,13 @@ export function FeedbackPage() {
                 <span className="muted small">{new Date(f.created_at).toLocaleDateString("fr-FR")}</span>
               </div>
               <p className="report-comment">{f.message}</p>
+              {f.reply && (
+                <div className="feedback-reply">
+                  <strong>Réponse de La Médecine du Peuple</strong>
+                  {replyTime(f) > seenBefore && <span className="tag new-reply">Nouvelle</span>}
+                  <p className="report-comment">{f.reply}</p>
+                </div>
+              )}
             </li>
           ))}
         </ul>

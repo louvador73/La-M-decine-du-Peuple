@@ -987,6 +987,14 @@ a.news-item:hover { background: var(--accent-soft); }
 /* « Supportez-nous » (/soutenir) */
 .support-link { flex: none; font-size: 13px; font-weight: 700; color: var(--accent); text-decoration: none; white-space: nowrap; }
 .support-link.active { text-decoration: underline; }
+/* Réponse de l'équipe à un retour : pastille sur le bouton Avis, bloc sous le message dans « Mes retours ». */
+.avis-link { position: relative; }
+.avis-dot {
+  position: absolute; top: -8px; right: -10px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+  background: var(--bad); color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; line-height: 1;
+}
+.feedback-reply { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); }
+.feedback-reply .tag.new-reply { margin-left: 8px; background: var(--bad); color: #fff; }
 .support-hero { display: flex; gap: 16px; align-items: flex-start; background: var(--accent-soft); border-color: transparent; }
 .support-heart { font-size: 40px; line-height: 1; }
 .support-lead { margin: 0 0 12px; font-size: 16px; }

@@ -891,6 +891,11 @@ function check(cond, msg) {
     backend.db.feedback.push({ id: "fb-test", user_id: backend.db.question_reports[0].user_id, kind: "bug", message: "Le classement ne charge pas", page: "Classement", contact_email: "etu@test.fr", status: "nouveau", created_at: new Date().toISOString() });
     await page.click(".tabs >> text=Retours");
     await page.waitForSelector(".report-item:has-text('Le classement ne charge pas')");
+    check(await page.isDisabled("button:has-text('Envoyer la réponse')"), "retours : « Envoyer la réponse » inactif tant que rien n'est écrit");
+    await page.fill(".report-item textarea", "Merci, c'est corrigé !");
+    await page.click("button:has-text('Envoyer la réponse')");
+    await page.waitForSelector(".feedback-reply:has-text('Merci, c\\'est corrigé !')");
+    check(backend.db.feedback[0].reply === "Merci, c'est corrigé !" && !!backend.db.feedback[0].replied_at, "retours : réponse enregistrée par le rédacteur");
     await page.click("text=Marquer traité");
     await page.waitForSelector("text=Aucun retour ici");
     check(backend.db.feedback[0].status === "traite", "retour marqué traité par le rédacteur");
@@ -1112,6 +1117,22 @@ function check(cond, msg) {
     check(backend.db.feedback.length === 1 && backend.db.feedback[0].kind === "idee" && backend.db.feedback[0].contact_email === "etu@test.fr", "avis : retour enregistré");
     await page.waitForSelector(".report-item:has-text('Ajoutez un mode sombre')");
     await page.screenshot({ path: path.join(OUT, "21b-retours.png") });
+    // Réponse de l'équipe : pastille sur le bouton Avis à la prochaine ouverture, puis visible sous le retour
+    check(!(await page.isVisible(".avis-dot")), "avis : pas de pastille sans réponse");
+    backend.db.feedback[0].reply = "Bonne idée, on y réfléchit.";
+    backend.db.feedback[0].replied_at = new Date().toISOString();
+    await page.goto(`${BASE}/boutique`);
+    await page.waitForSelector(".avis-dot");
+    check((await page.textContent(".avis-dot")).trim() === "1", "avis : pastille « 1 » quand l'équipe a répondu");
+    await page.click("a.avis-link");
+    await page.waitForSelector(".feedback-reply:has-text('Bonne idée, on y réfléchit.')");
+    check(await page.isVisible(".feedback-reply .new-reply") && /Médecine du Peuple/.test(await page.textContent(".feedback-reply strong")),
+      "avis : la réponse apparaît, signée La Médecine du Peuple, marquée « Nouvelle »");
+    await page.waitForSelector(".avis-dot", { state: "detached" });
+    check(true, "avis : la pastille s'éteint une fois la réponse vue");
+    await page.reload();
+    await page.waitForSelector(".feedback-reply");
+    check(!(await page.isVisible(".feedback-reply .new-reply")) && !(await page.isVisible(".avis-dot")), "avis : plus de « Nouvelle » ni de pastille à la visite suivante");
     await page.goto(`${BASE}/boutique`);
     await page.waitForSelector("[data-item=cadre-soutien]");
     check(await page.isVisible("[data-item=cadre-soutien] >> text=Soutenir"), "soutien : la boutique renvoie vers la page de dons");

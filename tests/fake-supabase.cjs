@@ -268,7 +268,8 @@ function createBackend() {
       if (method === "POST") {
         const recent = db.feedback.filter((x) => x.user_id === user.id && Date.now() - new Date(x.created_at).getTime() < 3600e3);
         if (recent.length >= 5) return [400, { message: "Trop de retours envoyés : réessaie dans une heure." }];
-        db.feedback.push({ id: randomUUID(), page: null, contact_email: null, ...body, user_id: user.id, status: "nouveau", created_at: new Date().toISOString() });
+        // Comme la RLS : à l'envoi, pas de réponse (elle est écrite par un rédacteur).
+        db.feedback.push({ id: randomUUID(), page: null, contact_email: null, ...body, reply: null, replied_at: null, user_id: user.id, status: "nouveau", created_at: new Date().toISOString() });
         return [201, null];
       }
     }
