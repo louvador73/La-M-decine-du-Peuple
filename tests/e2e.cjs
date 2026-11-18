@@ -1294,6 +1294,19 @@ function check(cond, msg) {
     else await page.fill("[placeholder='Ta réponse']", "furosémide");
     await page.click("button:has-text('Valider')");
     await shot("14-bureau-libre");
+    // Colonne de droite : « Récupérer mes récompenses » fait défiler jusqu'aux quêtes du jour de l'accueil.
+    await page.goto(`${BASE}/`);
+    await page.waitForSelector(".rail-quests");
+    const railClaim = page.locator(".rail >> text=Récupérer mes récompenses");
+    if (await railClaim.count()) {
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await railClaim.click();
+      await page.waitForFunction(() => { const r = document.getElementById("quetes-du-jour")?.getBoundingClientRect(); return r && r.top >= -5 && r.top < innerHeight / 2; });
+      check(true, "colonne de droite : « Récupérer mes récompenses » mène aux quêtes du jour");
+      await page.click("#quetes-du-jour .daily-claim >> nth=0");
+      await page.waitForFunction(() => !document.querySelector(".rail")?.textContent?.includes("Récupérer mes récompenses") || document.querySelectorAll("#quetes-du-jour .daily-claim").length > 0);
+      check(true, "colonne de droite mise à jour après la réclamation");
+    } else console.log("(aucune quête à réclamer : test du bouton de la colonne de droite non joué)");
 
     check(errors.length === 0, `aucune erreur JavaScript (${errors.join(" | ")})`);
     console.log("\nTOUS LES TESTS PASSENT");

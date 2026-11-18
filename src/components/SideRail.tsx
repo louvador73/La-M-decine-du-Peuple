@@ -1,21 +1,29 @@
-import { Link, useLocation } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { leaderboard } from "../api/leaderboard";
 import { dailyQuests } from "../api/quests";
 import { loadWallet } from "../api/shop";
 import { getStreak, MAX_FREEZES } from "../api/streak";
 import { DUEL_SIZE, DUEL_WIN_XP } from "../api/social";
 import { useAsync } from "../lib/useAsync";
+import { QUESTS_ANCHOR, QUESTS_CHANGED, scrollToQuests } from "../lib/questsNav";
 
 // Colonne de droite (grand écran) : série, pièces et gels, classement du mois de la promo, quêtes du jour.
 // Rechargée à chaque changement de page, pour suivre les QCM qu'on vient de faire.
 export function SideRail() {
   const { pathname } = useLocation();
-  const { data } = useAsync(async () => {
+  const navigate = useNavigate();
+  const { data, reload } = useAsync(async () => {
     const [wallet, streak, quests, board] = await Promise.all([
       loadWallet(), getStreak(), dailyQuests(), leaderboard("promo", "month").catch(() => []),
     ]);
     return { coins: wallet.coins, streak, quests, board };
   }, [pathname]);
+  // Une récompense réclamée sur l'accueil : on met la colonne à jour sans changer de page.
+  useEffect(() => {
+    window.addEventListener(QUESTS_CHANGED, reload);
+    return () => window.removeEventListener(QUESTS_CHANGED, reload);
+  }, [reload]);
   if (!data) return <aside className="rail" aria-label="Mon tableau de bord" />;
   const { coins, streak, quests, board } = data;
   const me = board.find((r) => r.is_me);
@@ -54,7 +62,11 @@ export function SideRail() {
             </li>
           ))}
         </ul>
-        {quests.some((q) => q.progress >= q.target && !q.claimed) && <Link to="/" className="btn primary block chunky">Récupérer mes récompenses</Link>}
+        {quests.some((q) => q.progress >= q.target && !q.claimed) && <a href={`/#${QUESTS_ANCHOR}`} className="btn primary block chunky" onClick={(e) => {
+          e.preventDefault();
+          if (pathname === "/" && scrollToQuests()) return;
+          navigate(`/#${QUESTS_ANCHOR}`);
+        }}>Récupérer mes récompenses</a>}
       </section>
 
       <section className="rail-card rail-duel">

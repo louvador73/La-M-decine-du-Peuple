@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { syncAchievements } from "../api/player";
 import { claimQuest, dailyQuests } from "../api/quests";
 import { loadWallet } from "../api/shop";
@@ -17,6 +17,7 @@ import { Emblem } from "../components/Emblems";
 import { ErrorBox, Spinner } from "../components/ui";
 import { achievementsFrom, markSeen, seenAchievements, type Achievement } from "../lib/achievements";
 import { plural } from "../lib/format";
+import { QUESTS_ANCHOR, QUESTS_CHANGED, scrollToQuests } from "../lib/questsNav";
 import { currentMonth, monthLabel, prevMonth, recapMonths } from "../lib/recap";
 import { play } from "../lib/fx";
 import { levelFor, rankFor, xpFor } from "../lib/game";
@@ -70,6 +71,12 @@ export function HomePage() {
     const [quests, wallet, streak] = await Promise.all([dailyQuests(), loadWallet(), getStreak()]);
     return { quests, wallet, streak };
   }, []);
+  // « Récupérer mes récompenses » de la colonne de droite : /#quetes-du-jour → défilement vers les quêtes.
+  const { hash } = useLocation();
+  const ready = !!(lib && progress && sheets && daily.data);
+  useEffect(() => {
+    if (ready && hash === `#${QUESTS_ANCHOR}`) requestAnimationFrame(() => scrollToQuests());
+  }, [ready, hash]);
   // Amis et duels : chargés à part, la page s'affiche même si cette partie échoue.
   const social = useAsync(async () => {
     const [friends, duels] = await Promise.all([myFriends(), myDuels()]);
@@ -279,6 +286,7 @@ function DailyQuests({ quests, onClaimed }: { quests: DailyQuest[]; onClaimed: (
       const c = await claimQuest(q.id);
       setMessage({ ok: true, text: `${q.title} : +${c.xp ? `${c.xp} XP` : plural(c.coins, "pièce")} !` });
       onClaimed();
+      window.dispatchEvent(new Event(QUESTS_CHANGED));
     } catch (e) {
       setMessage({ ok: false, text: (e as Error).message });
     } finally {
@@ -287,7 +295,7 @@ function DailyQuests({ quests, onClaimed }: { quests: DailyQuest[]; onClaimed: (
   }
 
   return (
-    <section className="card daily">
+    <section className="card daily" id={QUESTS_ANCHOR}>
       <div className="toolbar">
         <h2>Quêtes du jour</h2>
         <span className="muted small">{done} / {quests.length} terminées · renouvelées à minuit</span>
