@@ -165,6 +165,7 @@ export interface LeaderboardRow {
   title: string | null;
   color: string | null;
   player_id?: string; // pour ouvrir la carte du joueur
+  total_xp?: number; // XP depuis l'inscription : donne le grade affiché
 }
 
 // Dossier progressif : énoncé clinique commun à une suite de QCM liés.

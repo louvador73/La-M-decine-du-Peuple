@@ -5,9 +5,10 @@ import { getMySettings, leaderboard, listPrizes, listPromos, setMyPromo } from "
 import { listItems } from "../api/shop";
 import { useAuth } from "../auth/AuthProvider";
 import { LevelBadge, TitleChip } from "../components/Cosmetics";
+import { RankIcon } from "../components/RankIcon";
 import { Chips, Empty, ErrorBox, Spinner } from "../components/ui";
 import { plural } from "../lib/format";
-import { SEASON_ONE_START, seasonOf } from "../lib/game";
+import { levelFor, RANKS, rankIndexFor, SEASON_ONE_START, seasonOf } from "../lib/game";
 import { useAsync } from "../lib/useAsync";
 import type { LeaderboardPeriod, LeaderboardRow, LeaderboardScope, ShopItem } from "../types";
 
@@ -153,6 +154,7 @@ export function LeaderboardPage() {
                   <TitleChip title={r.title ? items.get(r.title) : undefined} />
                   {scope === "all" && r.promo && <span className="muted small board-promo">{r.promo}</span>}
                 </span>
+                <Grade row={r} />
                 <span className="board-xp">
                   <strong>{r.xp} XP</strong>
                   <span className="muted small">{plural(r.answers, "réponse")}</span>
@@ -185,6 +187,18 @@ function Avatar({ row, items, size }: { row: LeaderboardRow; items: Map<string, 
   return (
     <LevelBadge level={row.name.charAt(0).toUpperCase()} size={size}
       frame={row.frame ? items.get(row.frame) : undefined} color={row.color ? items.get(row.color) : undefined} />
+  );
+}
+
+// Grade du joueur (d'après son XP totale, pas celle de la période), comme sur son accueil.
+function Grade({ row }: { row: LeaderboardRow }) {
+  if (row.total_xp == null) return null;
+  const rank = RANKS[rankIndexFor(levelFor(Number(row.total_xp)).level)];
+  return (
+    <span className="board-grade" title={`Grade : ${rank.name}`}>
+      <RankIcon rank={rank} size={30} />
+      <span className="board-grade-name">{rank.name}</span>
+    </span>
   );
 }
 

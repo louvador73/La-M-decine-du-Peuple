@@ -436,6 +436,7 @@ function check(cond, msg) {
     await page.waitForSelector("text=Choisis ta promo");
     await page.selectOption(".board-settings select", { label: "D1 2026-2027" });
     await page.waitForSelector(".board-row.me:has-text('Lounis')");
+    check(await page.locator(".board-row.me .board-grade .rank-icon").count() === 1, "classement : le grade de chaque joueur est affiché à côté de son nom");
     check(await page.isVisible(".podium .medal-or:has-text('Lounis')"), "classement : Lounis premier de sa promo");
     // Récap du mois : diapos à faire défiler, matière n°1, classement, partage à la fin
     await page.goto(`${BASE}/recap`);

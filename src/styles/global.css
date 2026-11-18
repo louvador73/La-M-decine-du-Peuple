@@ -572,6 +572,9 @@ button.folder { font: inherit; text-align: left; cursor: pointer; position: rela
 .board-name { font-weight: 600; overflow-wrap: anywhere; }
 .board-who .title-chip { margin: 0; font-size: 11px; }
 .board-promo { width: 100%; }
+.board-grade { flex: none; display: flex; align-items: center; gap: 8px; width: 210px; font-size: 13px; font-weight: 700; color: var(--muted, #5b6270); }
+.board-grade-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 720px) { .board-grade { width: auto; } .board-grade-name { display: none; } }
 .board-xp { flex: none; display: flex; flex-direction: column; align-items: flex-end; font-variant-numeric: tabular-nums; }
 .prize-banner {
   border: 2px solid #ca8a04;

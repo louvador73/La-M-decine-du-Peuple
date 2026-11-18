@@ -654,6 +654,9 @@ function createBackend() {
           promo: db.promos.find((pr) => pr.id === x.promo_id)?.name ?? null,
           xp: answers.reduce((n, a) => n + 10 + Math.round(10 * Number(a.score)), 0) + quests.reduce((n, c) => n + c.xp, 0),
           answers: answers.length, frame: eq.frame ?? null, title: eq.title ?? null, color: eq.color ?? null,
+          // XP totale (toutes les réponses + quêtes), comme total_xp en SQL : sert au grade affiché.
+          total_xp: db.attempts.filter((a) => a.user_id === x.id).reduce((n, a) => n + 10 + Math.round(10 * Number(a.score)), 0)
+            + db.quest_claims.filter((c) => c.user_id === x.id).reduce((n, c) => n + c.xp, 0),
         };
       }).filter((r) => body.p_period !== "lastmonth" || r.xp > 0).sort((a, b) => b.xp - a.xp || a.name.localeCompare(b.name));
       rows.forEach((r, i) => { r.rank = i > 0 && rows[i - 1].xp === r.xp ? rows[i - 1].rank : i + 1; });
