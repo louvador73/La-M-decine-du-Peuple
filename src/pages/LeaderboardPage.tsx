@@ -190,10 +190,10 @@ function Avatar({ row, items, size }: { row: LeaderboardRow; items: Map<string, 
   );
 }
 
-// Grade du joueur (d'après son XP totale, pas celle de la période), comme sur son accueil.
+// Grade du joueur au classement : d'après l'XP de la période affichée (remise à zéro chaque mois),
+// pour qu'il suive toujours la place. Le grade de l'accueil, lui, garde l'XP depuis l'inscription.
 function Grade({ row }: { row: LeaderboardRow }) {
-  if (row.total_xp == null) return null;
-  const rank = RANKS[rankIndexFor(levelFor(Number(row.total_xp)).level)];
+  const rank = RANKS[rankIndexFor(levelFor(Number(row.xp)).level)];
   return (
     <span className="board-grade" title={`Grade : ${rank.name}`}>
       <RankIcon rank={rank} size={30} />

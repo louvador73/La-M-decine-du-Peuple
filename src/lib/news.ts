@@ -13,7 +13,7 @@ export const NEWS: NewsItem[] = [
   { date: "2026-11-18", icon: "🎯", title: "S'entraîner, en plus simple", to: "/libre",
     text: "Choisis ta matière, l'origine des QCM (annales des profs ou générés par IA), puis QCM ou dossiers progressifs, ton SEPI et ta difficulté. L'onglet S'entraîner ouvre un menu : QCM, Ancrage ou Duels." },
   { date: "2026-11-18", icon: "🎖️", title: "Les grades s'affichent au classement", to: "/classement",
-    text: "À côté de chaque joueur, son grade (de Tahane à PU-PH) d'après toute son XP depuis l'inscription. Qui sera le premier PU-PH de la promo ?" },
+    text: "À côté de chaque joueur, son grade du mois (de Tahane à PU-PH), d'après l'XP gagnée depuis le 1er : il repart de zéro chaque mois, comme le classement. Qui sera le premier PU-PH de la promo ?" },
   { date: "2026-11-17", icon: "🫀", title: "218 QCM de cardio : imagerie, ECG, écho, pharmaco", ue: "Cardiologie", to: "/libre",
     text: "SEPI 3 (techniques d'imagerie, pathologies artérielles, radiologie interventionnelle, anatomie du thorax), SEPI 4 (ECG, échocardiographie, sémiologie vasculaire) et SEPI 6 (diurétiques, anticoagulants, antiarythmiques, digitaliques, IEC et sartans), en trois niveaux de difficulté, avec 6 dossiers progressifs et l'explication de chaque proposition." },
   { date: "2026-11-15", icon: "📣", title: "Donne ton avis sur le site", to: "/retours",
