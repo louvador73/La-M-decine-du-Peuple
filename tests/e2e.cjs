@@ -233,7 +233,7 @@ function check(cond, msg) {
     check(backend.db.question_reports.length === 1 && backend.db.question_reports[0].reason === "inexact"
       && backend.db.question_reports[0].comment.includes("diapo 12"), "QCM signalé avec motif et précision");
     await page.click("text=Question suivante");
-    for (const l of ["A", "B", "C"]) await page.click(`.opt:has(.opt-l:text-is('${l}'))`);
+    for (const l of ["A", "B", "C"]) await page.click(`.opt[data-key='${l}']`);
     await page.click("button:has-text('Valider')");
     check((await page.textContent(".feedback")).includes("Sans faute") && await page.isVisible(".xp-pop.good"), "QCM juste → sans faute, +XP animé");
     await page.screenshot({ path: path.join(OUT, "07c-xp-pop.png") });
@@ -243,7 +243,7 @@ function check(cond, msg) {
     await page.click(".strip-n >> nth=0");
     check(await page.isVisible(".opt.bad"), "retour sur une question corrigée : correction conservée");
     await page.click(".strip-n >> nth=2");
-    for (const l of ["A", "B"]) await page.click(`.opt:has(.opt-l:text-is('${l}'))`);
+    for (const l of ["A", "B"]) await page.click(`.opt[data-key='${l}']`);
     await page.click("button:has-text('Valider')");
     // « Pas besoin d'ancrage » à côté du message d'ancrage : bascule, annulable avant l'enregistrement
     await page.click(".fb-line button:has-text(\"Pas besoin d'ancrage\")");

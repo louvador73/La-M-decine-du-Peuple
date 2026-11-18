@@ -29,6 +29,7 @@ Règles validées par Lounis (03/11/2026). À suivre pour toute nouvelle série 
 
 ## 4. Correction
 - Chaque proposition a son explication : « Vrai : … » ou « Faux : … », en une phrase, qui cite la notion du cours.
+- Les propositions des QCM isolés sont mélangées sur le site (18/11) : ne jamais citer la lettre d'un item dans un corrigé ou un commentaire (« l'item est faux », ou nommer la proposition par son contenu). Seuls les dossiers progressifs gardent leur ordre.
 - Chaque question a un commentaire général court (la notion à retenir).
 - Si un point du cours est ambigu, ne pas en faire une question.
 

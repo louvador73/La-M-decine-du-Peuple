@@ -79,7 +79,7 @@ export function QuestionView({ question: q, answer, onChange, corrected, result,
         </div>
       ) : (
         <div className="options" role={q.type === "single" ? "radiogroup" : "group"}>
-          {q.options.map((o) => {
+          {q.options.map((o, i) => {
             const sel = answer.selected.includes(o.key);
             let cls = "opt" + (sel ? " sel" : "");
             let tag = "";
@@ -91,10 +91,10 @@ export function QuestionView({ question: q, answer, onChange, corrected, result,
             }
             return (
               <button
-                type="button" key={o.key} className={cls} onClick={() => toggle(o.key)}
+                type="button" key={o.key} data-key={o.key} className={cls} onClick={() => toggle(o.key)}
                 disabled={readOnly} aria-pressed={sel}
               >
-                <span className={"opt-l" + (q.type === "single" ? " round" : "")}>{o.key}</span>
+                <span className={"opt-l" + (q.type === "single" ? " round" : "")}>{String.fromCharCode(65 + i)}</span>
                 <span className="opt-t">
                   {o.text}
                   {corrected && o.explanation && <span className="why">{o.explanation}</span>}

@@ -8,6 +8,7 @@ import { DAY, isDue, review, startOfDay, type Grade, type Schedule } from "./srs
 import { levelFor, rankFor, seasonOf, streakFor, xpFor } from "./game";
 import { scopeLibrary, withoutReported } from "./levels";
 import { NEWS, newsFor } from "./news";
+import { shuffleOptions } from "./shuffle";
 import { buildPath, currentLesson } from "./path";
 
 const T0 = new Date(2026, 9, 25, 10).getTime();
@@ -500,5 +501,27 @@ describe("récap du mois", async () => {
     expect(prevMonth("2026-01")).toBe("2025-12");
     expect(recapMonths(attempts)).toEqual(["2026-11", "2026-10"]);
     expect(monthLabel("2026-11")).toBe("novembre 2026");
+  });
+});
+
+describe("shuffleOptions", () => {
+  const mk = (texts: string[], case_id: string | null = null) => ({
+    id: "q1", case_id, options: texts.map((text, i) => ({ key: String.fromCharCode(65 + i), text })),
+  });
+  it("mélange en gardant les clés, même ordre pour la même graine", () => {
+    const q = mk(["a", "b", "c", "d", "e"]);
+    const seeds = Array.from({ length: 20 }, (_, i) => shuffleOptions(q, i).options.map((o) => o.key).join(""));
+    expect(new Set(seeds).size).toBeGreaterThan(1);
+    expect(shuffleOptions(q, 7)).toEqual(shuffleOptions(q, 7));
+    expect(shuffleOptions(q, 3).options.map((o) => o.key).sort().join("")).toBe("ABCDE");
+  });
+  it("laisse en place « toutes les propositions précédentes sont fausses »", () => {
+    const q = mk(["a", "b", "c", "d", "Toutes les propositions précédentes sont fausses"]);
+    expect(shuffleOptions(mk(["a", "b", "c", "None of the other answers is true"]), 2).options[3].key).toBe("D");
+    for (let s = 0; s < 20; s++) expect(shuffleOptions(q, s).options[4].key).toBe("E");
+  });
+  it("ne mélange pas les dossiers ni les propositions qui citent une lettre", () => {
+    expect(shuffleOptions(mk(["a", "b", "c", "d"], "dossier"), 1).options.map((o) => o.key).join("")).toBe("ABCD");
+    expect(shuffleOptions(mk(["a", "b", "c", "A et B"]), 1).options.map((o) => o.key).join("")).toBe("ABCD");
   });
 });

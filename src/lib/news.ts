@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-18", icon: "🔀", title: "Les propositions sont mélangées", to: "/libre",
+    text: "En QCM et en ancrage, l'ordre des propositions change à chaque session : fini de retenir « c'est B et D », il faut connaître le cours. « Toutes les propositions précédentes sont fausses » reste à la fin, et les dossiers progressifs gardent l'ordre des annales." },
   { date: "2026-11-18", icon: "🎯", title: "S'entraîner, en plus simple", to: "/libre",
     text: "Choisis ta matière, l'origine des QCM (annales des profs ou générés par IA), puis QCM ou dossiers progressifs, ton SEPI et ta difficulté. L'onglet S'entraîner ouvre un menu : QCM, Ancrage ou Duels." },
   { date: "2026-11-18", icon: "🎖️", title: "Les grades s'affichent au classement", to: "/classement",

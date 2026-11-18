@@ -11,6 +11,7 @@ import { bestRun, COMBO_STEPS, comboLabel, play, setSoundOn, soundOn } from "../
 import { levelFor, rankFor, xpFor } from "../lib/game";
 import { emptyAnswer, isAnswered, overrideCorrect, scoreAnswer, type Adjust, type AnswerValue, type Result } from "../lib/scoring";
 import type { Schedule } from "../lib/srs";
+import { shuffleOptions } from "../lib/shuffle";
 import { clearSession, markCommitted, saveSession, type SavedSlot } from "../lib/savedSession";
 import type { CaseFile, Question, StudyMode, Tag } from "../types";
 
@@ -63,16 +64,18 @@ const MODE_DONE: Record<StudyMode, string> = { libre: "Session terminée", colle
 // Moteur commun aux trois modes :
 // - libre et ancrage : correction après chaque question, enregistrée en passant à la suivante ;
 // - colle (mode examen) : aucune correction avant la fin, tout est enregistré en terminant.
-export function StudySession({ mode, questions, tags, timed, sequential, exam, caseById, label, timeLimitMs, startedAtMs, onFinish, onProgress, stopSignal, headExtra, resumeKey, resume, onExit }: Props) {
+export function StudySession({ mode, questions: rawQuestions, tags, timed, sequential, exam, caseById, label, timeLimitMs, startedAtMs, onFinish, onProgress, stopSignal, headExtra, resumeKey, resume, onExit }: Props) {
   const [schedules, setSchedules] = useState<Map<string, Schedule> | null>(null);
   const [slots, setSlots] = useState<Slot[]>(() => resume
     ? resume.slots.map((s) => ({ ...s, saved: null }))
-    : questions.map(() => ({ answer: emptyAnswer(), result: null, adjust: null, committed: false, saved: null })));
+    : rawQuestions.map(() => ({ answer: emptyAnswer(), result: null, adjust: null, committed: false, saved: null })));
   const [idx, setIdx] = useState(resume?.idx ?? 0);
   const [finished, setFinished] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [startedAt] = useState(resume?.startedAt ?? startedAtMs ?? Date.now());
+  // Propositions mélangées (même ordre si la session est reprise), sauf dans les dossiers progressifs.
+  const questions = useMemo(() => (sequential ? rawQuestions : rawQuestions.map((x) => shuffleOptions(x, startedAt))), [rawQuestions, sequential, startedAt]);
   const [timedOut, setTimedOut] = useState(false);
   const [now, setNow] = useState(Date.now());
   const [duration, setDuration] = useState<number | null>(null);
