@@ -1,27 +1,25 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 
-// Les façons de s'entraîner, regroupées sous un seul onglet « S'entraîner » (la colle est devenue le mode examen des QCM).
+// Les façons de s'entraîner, regroupées sous un seul onglet « S'entraîner » (sous-menu de la navigation).
+// Les dossiers progressifs se choisissent dans les QCM (étape « Format »).
 export const TRAINING_PATHS = ["/libre", "/colle", "/dossiers", "/ancrage"];
 
-const MODES: [string, string, string][] = [
-  ["/libre", "QCM", "Correction directe ou mode examen, chrono au choix"],
-  ["/dossiers", "Dossiers", "Questions liées, à faire dans l'ordre"],
+export const TRAINING_MENU: [string, string, string][] = [
+  ["/libre", "QCM", "QCM et dossiers, par matière et par SEPI"],
   ["/ancrage", "Ancrage", "Revoir tes erreurs au bon moment"],
-  ["/duels", "⚔️ Duels", "Défie un ami sur 10 QCM"],
+  ["/duels", "Duels", "Défie un ami sur 10 QCM"],
 ];
 
 export function TrainingHeader() {
+  const { pathname } = useLocation();
   return (
-    <>
+    <div className="train-head">
       <h1 className="page-title">S'entraîner</h1>
-      <nav className="modes" aria-label="Mode d'entraînement">
-        {MODES.map(([to, label, hint]) => (
-          <NavLink key={to} to={to} className="mode-tab">
-            <span className="mode-name">{label}</span>
-            <span className="mode-hint">{hint}</span>
-          </NavLink>
+      <nav className="train-tabs" aria-label="Mode d'entraînement">
+        {TRAINING_MENU.map(([to, label]) => (
+          <NavLink key={to} to={to} className={({ isActive }) => "train-tab" + (isActive || (to === "/libre" && pathname === "/dossiers") ? " active" : "")}>{label}</NavLink>
         ))}
       </nav>
-    </>
+    </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { caseQuestions, caseRanking } from "../api/content";
 import { attemptsFor } from "../api/progress";
 import { ArticleLink } from "../components/ArticleLink";
@@ -171,6 +172,21 @@ export function CasesPage() {
   const [correction, setCorrection] = useState<Correction>(lastChoice);
   const [subject, setSubject] = useState(ALL);
   const [review, setReview] = useState<Review | null>(null);
+  // Dossier choisi depuis S'entraîner (/dossiers?dossier=<id>) : on l'ouvre directement, « Retour » y ramène.
+  const [params, setParams] = useSearchParams();
+  const navigate = useNavigate();
+  const [fromTraining, setFromTraining] = useState(false);
+  // Choix faits dans S'entraîner (état de navigation), gardés avant que l'adresse ne soit nettoyée.
+  const location = useLocation();
+  const [trainState] = useState(() => location.state as { train?: unknown } | null);
+  useEffect(() => {
+    const id = params.get("dossier");
+    if (!lib || !id) return;
+    const file = lib.cases.find((f) => f.id === id);
+    const questions = file ? caseQuestions(lib.questions, id) : [];
+    if (file && questions.length) { setChoosing({ file, questions }); setFromTraining(true); }
+    setParams({}, { replace: true });
+  }, [lib, params, setParams]);
 
   if (e1 || e2) return <ErrorBox message={(e1 || e2)!} />;
   if (!lib || !progress) return <Spinner />;
@@ -309,7 +325,7 @@ export function CasesPage() {
           <RunHistory runs={runs} />
           {choosing.file.available_from && <CaseRanking caseId={choosing.file.id} />}
           <div className="actions">
-            <button type="button" className="btn" onClick={() => setChoosing(null)}>Retour</button>
+            <button type="button" className="btn" onClick={() => { if (fromTraining) navigate("/libre", { state: trainState }); else setChoosing(null); }}>Retour</button>
             <button type="button" className="btn primary" onClick={start}>{examOnly(choosing) ? "Commencer l'épreuve" : ongoing ? "Recommencer depuis le début" : finished || epreuveAlert ? "Refaire le dossier" : "Commencer le dossier"}</button>
           </div>
         </section>

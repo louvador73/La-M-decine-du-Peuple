@@ -1,24 +1,27 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
+import { caseQuestions } from "../api/content";
 import { useAuth } from "../auth/AuthProvider";
-import { useSearchParams } from "react-router-dom";
+import { SubjectIcon } from "../components/SubjectIcon";
 import { TrainingHeader } from "../components/TrainingHeader";
 import { Chips, ErrorBox, Spinner } from "../components/ui";
-import { FOLDER_ICON, TagFolders } from "../components/TagFolders";
-import { plural } from "../lib/format";
+import { fmtScore, plural } from "../lib/format";
 import { clearSession, loadSession, restorable, sessionDone, sessionKey, type SavedSlot } from "../lib/savedSession";
 import { unseenFirst } from "../lib/shuffle";
 import { useLibrary, useProgress } from "../lib/useLibrary";
 import { StudySession } from "../study/StudySession";
-import type { Question, QuestionType } from "../types";
+import type { Question, QuestionType, Tag } from "../types";
 
 type Seen = "all" | "new" | "failed";
 type Order = "source" | "random";
+type Format = "qcm" | "dossiers";
 
 interface Config {
   ueId: string;
   sourceId: string;
+  format: Format;
+  sepiId: string; // id du tag « SEPI » choisi, ou "all"
   difficulty: string; // id du tag « Difficulté » choisi, ou "all"
-  tagIds: string[];
   type: QuestionType | "all";
   seen: Seen;
   order: Order;
@@ -27,24 +30,31 @@ interface Config {
   exam: boolean; // mode examen : correction à la fin (ex-« colle »)
 }
 
-const DEFAULTS: Config = { ueId: "all", sourceId: "all", difficulty: "all", tagIds: [], type: "all", seen: "all", order: "random", count: 20, timed: false, exam: false };
+const DEFAULTS: Config = { ueId: "all", sourceId: "all", format: "qcm", sepiId: "all", difficulty: "all", type: "all", seen: "all", order: "random", count: 20, timed: false, exam: false };
 
-// Rangement : d'abord l'UE, puis l'origine des QCM (IA ou annales), puis les autres tags.
-const SOURCE_LABEL: Record<string, string> = { Claude: "Générés par IA (Claude)", "Faculté": "Annales des profs" };
-const SOURCE_ORDER = ["Claude", "Faculté"];
-const rank = (name: string) => (SOURCE_ORDER.includes(name) ? SOURCE_ORDER.indexOf(name) : SOURCE_ORDER.length);
+// Origine des QCM (tags « Source ») : annales des profs d'abord, puis l'IA, puis les QCM envoyés par des étudiants.
+const SOURCES: Record<string, { label: string; hint: string; icon: string }> = {
+  "Faculté": { label: "Annales des profs", hint: "Débriefs et UNESS, avec le corrigé", icon: "🎓" },
+  Claude: { label: "Générés par IA", hint: "Rédigés d'après le cours, en 3 niveaux", icon: "✨" },
+};
+const sourceInfo = (name: string) => SOURCES[name] ?? { label: name, hint: "Proposés par un étudiant", icon: "🧑‍🎓" };
+const sourceRank = (name: string) => { const i = Object.keys(SOURCES).indexOf(name); return i < 0 ? 9 : i; };
 // Difficulté : tags de la catégorie « Difficulté », du plus facile au plus difficile.
 const LEVELS = ["Facile", "Moyen", "Difficile"];
 const LEVEL_ICON: Record<string, string> = { Facile: "🟢", Moyen: "🟠", Difficile: "🔴" };
 const levelRank = (name: string) => (LEVELS.includes(name) ? LEVELS.indexOf(name) : LEVELS.length);
+// « Cardio · SEPI 3 » → 3, pour trier et afficher « SEPI 3 » quand la matière est déjà choisie.
+const sepiNum = (name: string) => Number(/SEPI\s*(\d+)/i.exec(name)?.[1] ?? 99);
 
-// Une seule page pour les QCM isolés : avant chaque session, on choisit la correction (après chaque question
-// ou en mode examen, à la fin), le nombre de QCM et le chronomètre. /libre?examen=1 arrive en mode examen chronométré.
+// S'entraîner : on choisit la matière, l'origine des QCM, puis QCM simples ou dossiers progressifs ;
+// pour les QCM, le SEPI, la difficulté et la façon de faire la session. /libre?examen=1 arrive en mode examen chronométré.
 export function StudyPage() {
   const { lib, error: e1 } = useLibrary();
   const { progress, error: e2, reload } = useProgress();
   const [params] = useSearchParams();
-  const [cfg, setCfg] = useState<Config>(() => (params.get("examen") ? { ...DEFAULTS, exam: true, timed: true } : DEFAULTS));
+  // Retour d'un dossier : on retrouve la matière, l'origine et le format choisis avant (état de navigation).
+  const back = (useLocation().state as { train?: Partial<Config> } | null)?.train;
+  const [cfg, setCfg] = useState<Config>(() => (params.get("examen") ? { ...DEFAULTS, exam: true, timed: true } : { ...DEFAULTS, ...back }));
   const mode = cfg.exam ? "colle" : "libre";
   const [running, setRunning] = useState<Question[] | null>(null);
   const [resume, setResume] = useState<{ slots: SavedSlot[]; idx: number; startedAt: number } | null>(null);
@@ -59,27 +69,37 @@ export function StudyPage() {
     // savedTick : relire après « Abandonner » ou la fin d'une session.
   }, [key, lib, running, savedTick]);
 
-  // Les questions des dossiers progressifs se font en bloc, dans l'onglet Dossiers.
-  const single = useMemo(() => lib?.questions.filter((q) => !q.case_id) ?? [], [lib]);
-
-  // UE ayant au moins un QCM isolé (une UE vidée, comme les annales retirées après les partiels, n'apparaît pas).
-  const ues = useMemo(() => lib?.tags.filter((t) => t.category === "UE" && single.some((q) => q.tag_ids.includes(t.id))) ?? [], [lib, single]);
+  const all = lib?.questions ?? [];
+  const has = (q: Question, id: string) => id === "all" || q.tag_ids.includes(id);
+  // Matières : UE ayant au moins un QCM (une UE vidée, comme les annales retirées après les partiels, n'apparaît pas).
+  const ues = useMemo(() => lib?.tags.filter((t) => t.category === "UE" && all.some((q) => q.tag_ids.includes(t.id))) ?? [], [lib, all]);
   const sources = useMemo(() => (lib?.tags.filter((t) => t.category === "Source") ?? [])
-    .sort((a, b) => rank(a.name) - rank(b.name)), [lib]);
+    .sort((a, b) => sourceRank(a.name) - sourceRank(b.name)), [lib]);
   const levels = useMemo(() => (lib?.tags.filter((t) => t.category === "Difficulté") ?? [])
     .sort((a, b) => levelRank(a.name) - levelRank(b.name)), [lib]);
-  const otherTags = useMemo(() => lib?.tags.filter((t) => !["UE", "Source", "Difficulté"].includes(t.category)) ?? [], [lib]);
 
-  const inUe = useMemo(() => single.filter((q) => cfg.ueId === "all" || q.tag_ids.includes(cfg.ueId)), [single, cfg.ueId]);
-  const inSource = useMemo(() => inUe.filter((q) => cfg.sourceId === "all" || q.tag_ids.includes(cfg.sourceId)),
-    [inUe, cfg.sourceId]);
-  const inLevel = useMemo(() => inSource.filter((q) => cfg.difficulty === "all" || q.tag_ids.includes(cfg.difficulty)),
-    [inSource, cfg.difficulty]);
+  const inUe = useMemo(() => all.filter((q) => has(q, cfg.ueId)), [all, cfg.ueId]);
+  const inSource = useMemo(() => inUe.filter((q) => has(q, cfg.sourceId)), [inUe, cfg.sourceId]);
+  // Les questions des dossiers progressifs se font en bloc : elles passent par « Dossiers ».
+  const single = useMemo(() => inSource.filter((q) => !q.case_id), [inSource]);
+  const dossiers = useMemo(() => {
+    if (!lib) return [];
+    const ids = new Set(inSource.filter((q) => q.case_id).map((q) => q.case_id!));
+    return lib.cases.filter((f) => ids.has(f.id))
+      .map((file) => ({ file, questions: caseQuestions(lib.questions, file.id) }))
+      .filter((c) => c.questions.length > 0)
+      .sort((a, b) => a.file.title.localeCompare(b.file.title, "fr", { numeric: true }));
+  }, [lib, inSource]);
+
+  const sepis = useMemo(() => (lib?.tags.filter((t) => t.category === "SEPI" && single.some((q) => q.tag_ids.includes(t.id))) ?? [])
+    .sort((a, b) => (cfg.ueId === "all" ? a.name.localeCompare(b.name, "fr", { numeric: true }) : sepiNum(a.name) - sepiNum(b.name))),
+  [lib, single, cfg.ueId]);
+  const inSepi = useMemo(() => single.filter((q) => has(q, cfg.sepiId)), [single, cfg.sepiId]);
+  const inLevel = useMemo(() => inSepi.filter((q) => has(q, cfg.difficulty)), [inSepi, cfg.difficulty]);
 
   const pool = useMemo(() => {
     if (!progress) return [];
     return inLevel.filter((q) => {
-      if (cfg.tagIds.length && !q.tag_ids.some((t) => cfg.tagIds.includes(t))) return false;
       if (cfg.type !== "all" && q.type !== cfg.type) return false;
       const last = progress.lastByQuestion.get(q.id);
       if (cfg.seen === "new" && last) return false;
@@ -89,13 +109,6 @@ export function StudyPage() {
   }, [inLevel, progress, cfg]);
 
   const countWith = (qs: Question[], id: string) => qs.filter((q) => q.tag_ids.includes(id)).length;
-
-  // Nombre de QCM disponibles par tag dans l'UE, l'origine et la difficulté choisies.
-  const tagCounts = useMemo(() => {
-    const m = new Map<string, number>();
-    inLevel.forEach((q) => q.tag_ids.forEach((t) => m.set(t, (m.get(t) ?? 0) + 1)));
-    return m;
-  }, [inLevel]);
 
   if (e1 || e2) return <ErrorBox message={(e1 || e2)!} />;
   if (!lib || !progress) return <Spinner />;
@@ -113,6 +126,8 @@ export function StudyPage() {
 
   const set = (p: Partial<Config>) => setCfg((c) => ({ ...c, ...p }));
   const size = cfg.count ? Math.min(cfg.count, pool.length) : pool.length;
+  const ueName = cfg.ueId === "all" ? null : lib.tagById.get(cfg.ueId)?.name ?? null;
+  const sepiLabel = (t: Tag) => (ueName ? `SEPI ${sepiNum(t.name)}` : t.name);
 
   function start() {
     // Aléatoire (par défaut) : nouveau tirage à chaque session, les QCM jamais faits passent devant.
@@ -128,6 +143,12 @@ export function StudyPage() {
     setResume({ slots: saved.slots, idx: saved.idx, startedAt: saved.startedAt });
     setRunning(saved.questions);
   }
+
+  const sourceCount = (id: string) => {
+    const qs = inUe.filter((q) => has(q, id));
+    return qs.filter((q) => !q.case_id).length + new Set(qs.filter((q) => q.case_id).map((q) => q.case_id)).size;
+  };
+  let step = 0;
 
   return (
     <>
@@ -148,90 +169,146 @@ export function StudyPage() {
           </div>
         </section>
       )}
-      <p className="muted">Choisis tes QCM, puis la façon de les faire : corrigés un par un, ou en mode examen comme le jour J. Les QCM ratés partent en ancrage.</p>
 
-      <section className="card">
-        <h3><span className="step">1</span> UE</h3>
-        <FolderTiles
-          items={[["all", "Toutes les UE", single.length], ...ues.map((t) => [t.id, t.name, countWith(single, t.id)] as const)]}
-          value={cfg.ueId} onChange={(ueId) => set({ ueId, sourceId: "all", difficulty: "all", tagIds: [] })} />
-
-        <h3><span className="step">2</span> Origine des QCM</h3>
-        <FolderTiles
-          items={[["all", "Toutes", inUe.length],
-            ...sources.map((t) => [t.id, SOURCE_LABEL[t.name] ?? t.name, countWith(inUe, t.id)] as const)]}
-          value={cfg.sourceId} onChange={(sourceId) => set({ sourceId, difficulty: "all", tagIds: [] })} />
-
-        {levels.length > 0 && <>
-          <h3><span className="step">3</span> Difficulté</h3>
-          <div className="chips level-chips">
-            {[["all", "Toutes", inSource.length] as const,
-              ...levels.map((t) => [t.id, `${LEVEL_ICON[t.name] ?? ""} ${t.name}`.trim(), countWith(inSource, t.id)] as const)]
-              .filter(([id, , n]) => n > 0 || id === cfg.difficulty || id === "all")
-              .map(([id, name, n]) => (
-                <button type="button" key={id} className={"chip" + (cfg.difficulty === id ? " on" : "")}
-                  aria-pressed={cfg.difficulty === id} onClick={() => set({ difficulty: id, tagIds: [] })}>
-                  {name} <span className="muted small">· {n}</span>
+      <div className="train">
+        <Step n={++step} title="Matière">
+          <div className="subject-grid">
+            {[{ id: "all", name: null as string | null, label: "Toutes", n: all.filter((q) => !q.case_id).length },
+              ...ues.map((t) => ({ id: t.id, name: t.name as string | null, label: t.name, n: countWith(all.filter((q) => !q.case_id), t.id) }))]
+              .map((u) => (
+                <button type="button" key={u.id} className={"subject-tile" + (cfg.ueId === u.id ? " on" : "")} aria-pressed={cfg.ueId === u.id}
+                  onClick={() => set({ ueId: u.id, sourceId: "all", sepiId: "all", difficulty: "all" })}>
+                  <SubjectIcon name={u.name} />
+                  <span className="subject-name">{u.label}</span>
+                  <span className="muted small">{plural(u.n, "QCM")}</span>
                 </button>
               ))}
           </div>
+        </Step>
+
+        <Step n={++step} title="Origine">
+          <div className="pick-row">
+            <Pick on={cfg.sourceId === "all"} icon="📚" label="Toutes" onClick={() => set({ sourceId: "all", sepiId: "all", difficulty: "all" })} />
+            {sources.filter((t) => sourceCount(t.id) > 0 || cfg.sourceId === t.id).map((t) => {
+              const info = sourceInfo(t.name);
+              return <Pick key={t.id} on={cfg.sourceId === t.id} icon={info.icon} label={info.label} hint={info.hint}
+                onClick={() => set({ sourceId: t.id, sepiId: "all", difficulty: "all" })} />;
+            })}
+          </div>
+        </Step>
+
+        <Step n={++step} title="Format">
+          <div className="pick-row">
+            <Pick on={cfg.format === "qcm"} icon="✅" label="QCM" hint={plural(single.length, "QCM isolé")} onClick={() => set({ format: "qcm" })} />
+            <Pick on={cfg.format === "dossiers"} icon="🩺" label="Dossiers progressifs" hint={plural(dossiers.length, "dossier")} onClick={() => set({ format: "dossiers" })} />
+          </div>
+        </Step>
+
+        {cfg.format === "dossiers" ? (
+          <Step n={++step} title="Dossiers">
+            {dossiers.length === 0 ? <p className="muted">Aucun dossier progressif pour ces choix.</p> : (
+              <div className="train-cases">
+                {dossiers.map(({ file, questions }) => {
+                  const last = questions.map((q) => progress.lastByQuestion.get(q.id));
+                  const done = last.filter(Boolean).length;
+                  const score = last.reduce((n, a) => n + (a?.score ?? 0), 0);
+                  return (
+                    <Link key={file.id} className="train-case" to={`/dossiers?dossier=${file.id}`}
+                      state={{ train: { ueId: cfg.ueId, sourceId: cfg.sourceId, format: cfg.format } }}>
+                      <span className="train-case-name">{file.title}</span>
+                      <span className="muted small">
+                        {plural(questions.length, "question")} · {done === 0 ? "jamais fait" : done < questions.length ? `commencé (${done} / ${questions.length})` : `dernier score ${fmtScore(score)} / ${questions.length}`}
+                      </span>
+                      <span className="train-case-go" aria-hidden="true">›</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+          </Step>
+        ) : <>
+          {sepis.length > 0 && (
+            <Step n={++step} title="SEPI">
+              <div className="chips">
+                {[["all", "Tous", single.length] as const, ...sepis.map((t) => [t.id, sepiLabel(t), countWith(single, t.id)] as const)].map(([id, name, n]) => (
+                  <button type="button" key={id} className={"chip" + (cfg.sepiId === id ? " on" : "")} aria-pressed={cfg.sepiId === id}
+                    onClick={() => set({ sepiId: id, difficulty: "all" })}>
+                    {name} <span className="muted small">· {n}</span>
+                  </button>
+                ))}
+              </div>
+            </Step>
+          )}
+
+          {levels.length > 0 && (
+            <Step n={++step} title="Difficulté">
+              <div className="chips level-chips">
+                {[["all", "Toutes", inSepi.length] as const,
+                  ...levels.map((t) => [t.id, `${LEVEL_ICON[t.name] ?? ""} ${t.name}`.trim(), countWith(inSepi, t.id)] as const)]
+                  .filter(([id, , n]) => n > 0 || id === cfg.difficulty || id === "all")
+                  .map(([id, name, n]) => (
+                    <button type="button" key={id} className={"chip" + (cfg.difficulty === id ? " on" : "")}
+                      aria-pressed={cfg.difficulty === id} onClick={() => set({ difficulty: id })}>
+                      {name} <span className="muted small">· {n}</span>
+                    </button>
+                  ))}
+              </div>
+            </Step>
+          )}
+
+          <Step n={++step} title="Ta session">
+            <div className="settings">
+              <div className="setting-label">Correction</div>
+              <Chips value={cfg.exam ? 1 : 0} onChange={(v) => set({ exam: v === 1 })} options={[
+                [0, "Après chaque question"], [1, "Mode examen (à la fin)"]]} />
+              <div className="setting-label">Nombre de QCM</div>
+              <Chips value={cfg.count} onChange={(count) => set({ count })} options={[
+                [10, "10"], [20, "20"], [40, "40"], [0, "Tous"]]} />
+              <div className="setting-label">Chronomètre</div>
+              <Chips value={cfg.timed ? 1 : 0} onChange={(v) => set({ timed: v === 1 })} options={[[1, "Oui"], [0, "Non"]]} />
+            </div>
+            <details className="more-options">
+              <summary>Plus d'options</summary>
+              <div className="settings">
+                <div className="setting-label">Type de question</div>
+                <Chips value={cfg.type} onChange={(type) => set({ type })} options={[
+                  ["all", "Tous"], ["multiple", "Réponses multiples"], ["single", "Réponse unique"], ["qroc", "QROC"]]} />
+                <div className="setting-label">QCM</div>
+                <Chips value={cfg.seen} onChange={(seen) => set({ seen })} options={[
+                  ["all", "Tous"], ["new", "Jamais faits"], ["failed", "Ratés la dernière fois"]]} />
+                <div className="setting-label">Ordre</div>
+                <Chips value={cfg.order} onChange={(order) => set({ order })} options={[
+                  ["random", "Aléatoire (jamais faits d'abord)"], ["source", "Ordre des annales"]]} />
+              </div>
+            </details>
+          </Step>
+
+          <div className="actions start-bar">
+            <button type="button" className="btn primary block start-btn chunky" disabled={!size} onClick={start}>
+              {size ? `Commencer (${plural(size, "QCM")})` : "Aucun QCM avec ces filtres"}
+            </button>
+          </div>
         </>}
-
-        <h3><span className="step">{levels.length ? 4 : 3}</span> Tags <span className="muted small">(facultatif)</span></h3>
-        <TagFolders tags={otherTags} selected={cfg.tagIds} onChange={(tagIds) => set({ tagIds })} counts={tagCounts} />
-
-        <h3><span className="step">{levels.length ? 5 : 4}</span> Réglages</h3>
-        <div className="settings">
-        <div className="setting-label">Type de question</div>
-        <Chips value={cfg.type} onChange={(type) => set({ type })} options={[
-          ["all", "Tous"], ["multiple", "Réponses multiples"], ["single", "Réponse unique"], ["qroc", "QROC"]]} />
-
-        <div className="setting-label">QCM</div>
-        <Chips value={cfg.seen} onChange={(seen) => set({ seen })} options={[
-          ["all", "Tous"], ["new", "Jamais faits"], ["failed", "Ratés la dernière fois"]]} />
-
-        <div className="setting-label">Ordre</div>
-        <Chips value={cfg.order} onChange={(order) => set({ order })} options={[
-          ["random", "Aléatoire (jamais faits d'abord)"], ["source", "Ordre des annales"]]} />
-
-        </div>
-
-        <h3><span className="step">{levels.length ? 6 : 5}</span> Ta session</h3>
-        <div className="settings">
-        <div className="setting-label">Correction</div>
-        <Chips value={cfg.exam ? 1 : 0} onChange={(v) => set({ exam: v === 1 })} options={[
-          [0, "Après chaque question"], [1, "Mode examen (à la fin)"]]} />
-        <div className="setting-label">Nombre de QCM</div>
-        <Chips value={cfg.count} onChange={(count) => set({ count })} options={[
-          [10, "10"], [20, "20"], [40, "40"], [0, "Tous"]]} />
-        <div className="setting-label">Chronomètre</div>
-        <Chips value={cfg.timed ? 1 : 0} onChange={(v) => set({ timed: v === 1 })} options={[[1, "Oui"], [0, "Non"]]} />
-        </div>
-
-        <div className="actions start-bar">
-          <button type="button" className="btn primary block start-btn" disabled={!size} onClick={start}>
-            {size ? `Commencer (${plural(size, "QCM")})` : "Aucun QCM avec ces filtres"}
-          </button>
-        </div>
-      </section>
+      </div>
     </>
   );
 }
 
-// Une rangée de dossiers à choix unique (UE, origine). Les dossiers vides sont masqués, sauf celui choisi.
-function FolderTiles({ items, value, onChange }: {
-  items: (readonly [string, string, number])[]; value: string; onChange: (id: string) => void;
-}) {
+function Step({ n, title, children }: { n: number; title: string; children: ReactNode }) {
   return (
-    <div className="folders">
-      {items.filter(([id, , n]) => n > 0 || id === value || id === "all").map(([id, name, n]) => (
-        <button type="button" key={id} className={"folder bank-tile" + (value === id ? " on" : "")}
-          aria-pressed={value === id} onClick={() => onChange(id)}>
-          {FOLDER_ICON}
-          <span className="folder-name">{name}</span>
-          <span className="muted small">{plural(n, "QCM")}</span>
-        </button>
-      ))}
-    </div>
+    <section className="train-step">
+      <h3><span className="step">{n}</span> {title}</h3>
+      {children}
+    </section>
+  );
+}
+
+// Choix à une seule réponse (origine, format) : icône, nom et précision.
+function Pick({ on, icon, label, hint, onClick }: { on: boolean; icon: string; label: string; hint?: string; onClick: () => void }) {
+  return (
+    <button type="button" className={"pick" + (on ? " on" : "")} aria-pressed={on} onClick={onClick}>
+      <span className="pick-icon" aria-hidden="true">{icon}</span>
+      <span className="pick-text"><span className="pick-label">{label}</span>{hint && <span className="muted small">{hint}</span>}</span>
+    </button>
   );
 }

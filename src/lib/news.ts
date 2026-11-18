@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-18", icon: "🎯", title: "S'entraîner, en plus simple", to: "/libre",
+    text: "Choisis ta matière, l'origine des QCM (annales des profs ou générés par IA), puis QCM ou dossiers progressifs, ton SEPI et ta difficulté. L'onglet S'entraîner ouvre un menu : QCM, Ancrage ou Duels." },
   { date: "2026-11-18", icon: "🎖️", title: "Les grades s'affichent au classement", to: "/classement",
     text: "À côté de chaque joueur, son grade (de Tahane à PU-PH) d'après toute son XP depuis l'inscription. Qui sera le premier PU-PH de la promo ?" },
   { date: "2026-11-17", icon: "🫀", title: "218 QCM de cardio : imagerie, ECG, écho, pharmaco", ue: "Cardiologie", to: "/libre",

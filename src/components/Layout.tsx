@@ -1,7 +1,7 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { STANDINGS_PATHS } from "./StandingsHeader";
-import { TRAINING_PATHS } from "./TrainingHeader";
+import { TRAINING_MENU, TRAINING_PATHS } from "./TrainingHeader";
 import { SideRail } from "./SideRail";
 import { DuelBell } from "./DuelBell";
 import { useAuth } from "../auth/AuthProvider";
@@ -58,6 +58,18 @@ export function Layout() {
   const { pathname } = useLocation();
   // Colonne de droite seulement sur l'accueil (demande de Lounis, 10/11).
   const wide = useWide() && pathname === "/";
+  const [trainOpen, setTrainOpen] = useState(false);
+  const trainRef = useRef<HTMLDivElement>(null);
+  // Le sous-menu se ferme quand on change de page ou qu'on clique ailleurs.
+  useEffect(() => setTrainOpen(false), [pathname]);
+  useEffect(() => {
+    if (!trainOpen) return;
+    const close = (e: MouseEvent) => { if (!trainRef.current?.contains(e.target as Node)) setTrainOpen(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setTrainOpen(false); };
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("mousedown", close); document.removeEventListener("keydown", esc); };
+  }, [trainOpen]);
   const active = (to: string, isActive: boolean) => isActive || (to === "/libre" && TRAINING_PATHS.includes(pathname))
     || (to === "/classement" && (STANDINGS_PATHS.includes(pathname) || pathname.startsWith("/duel/")))
     || (to === "/outils" && pathname.startsWith("/outils"));
@@ -76,7 +88,24 @@ export function Layout() {
           </div>
         </div>
         <nav className="nav" aria-label="Navigation principale">
-          {LINKS.map(([to, label]) => (
+          {LINKS.map(([to, label]) => to === "/libre" ? (
+            // « S'entraîner » ouvre un sous-menu : QCM, Ancrage ou Duels.
+            <div key={to} className={"nav-group" + (trainOpen ? " open" : "")} ref={trainRef}>
+              <button type="button" className={active(to, false) ? "nav-btn active" : "nav-btn"} aria-expanded={trainOpen} aria-haspopup="menu"
+                onClick={() => setTrainOpen((o) => !o)}>
+                <NavIcon to={to} /><span className="nav-label">{label}</span>
+              </button>
+              {trainOpen && (
+                <div className="nav-sub" role="menu">
+                  {TRAINING_MENU.map(([sub, name, hint]) => (
+                    <NavLink key={sub} to={sub} role="menuitem" onClick={() => setTrainOpen(false)}>
+                      <span className="nav-sub-name">{name}</span><span className="nav-sub-hint">{hint}</span>
+                    </NavLink>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
             <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => (active(to, isActive) ? "active" : "")}>
               <NavIcon to={to} /><span className="nav-label">{label}</span>
             </NavLink>

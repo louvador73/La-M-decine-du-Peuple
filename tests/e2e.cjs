@@ -189,7 +189,7 @@ function check(cond, msg) {
       backend.db.tags.push(facile, { id: "tag-difficile", name: "Difficile", category: "Difficulté", color: null, level: null });
       backend.db.questions.filter((q) => !q.case_id).slice(0, 2).forEach((q) => backend.db.question_tags.push({ question_id: q.id, tag_id: facile.id }));
     }
-    await page.click(".nav >> text=S'entraîner");
+    await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
     await page.waitForSelector(".level-chips");
     check(!(await page.isVisible(".level-chips button:has-text('Difficile')")), "difficulté : un niveau sans QCM n'est pas proposé");
     await page.click(".level-chips button:has-text('Facile')");
@@ -199,10 +199,20 @@ function check(cond, msg) {
     await page.click(".level-chips button:has-text('Toutes')");
 
     // Mode libre filtré sur le tag ECG
-    await page.click(".folder:has-text('Matière')");
-    await page.click(".tag-tile:has-text('ECG')");
+    {
+      // Les 3 QCM ECG rangés dans un SEPI : on filtre par SEPI (plus de filtre par chapitre).
+      const ecg = backend.db.tags.find((t) => t.name === "ECG");
+      const sepi = { id: "tag-sepi4", name: "Cardio · SEPI 4", category: "SEPI", color: null, level: null };
+      backend.db.tags.push(sepi);
+      backend.db.question_tags.filter((x) => x.tag_id === ecg.id && !backend.db.questions.find((q) => q.id === x.question_id)?.case_id)
+        .forEach((x) => backend.db.question_tags.push({ question_id: x.question_id, tag_id: sepi.id }));
+    }
+    await page.reload();
+    await page.waitForSelector(".subject-grid");
+    await page.click(".train-step:has(h3:has-text('SEPI')) .chip:has-text('Cardio · SEPI 4')");
     await page.waitForSelector("text=Commencer (3 QCM)");
-    check(true, "filtre par tag : 3 QCM ECG");
+    check(true, "filtre par SEPI : 3 QCM ECG");
+    if (!(await page.isVisible("button.chip:text-is('Réponses multiples')"))) await page.click("summary:has-text(\"Plus d'options\")");
     await shot("06b-libre-dossiers");
     check(await page.isVisible("button.chip.on:has-text('Aléatoire')"), "mode libre : ordre aléatoire par défaut");
     await page.click("button.chip:has-text('Ordre des annales')"); // la suite du parcours suit l'ordre des annales
@@ -251,7 +261,7 @@ function check(cond, msg) {
     // « Passer » : un QCM laissé de côté n'est pas enregistré (ni réponse fausse, ni XP)
     {
       const before = backend.db.attempts.length;
-      await page.click(".nav >> text=S'entraîner");
+      await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
       await page.click("button:has-text('Commencer (')"); // sélection ECG gardée
       await page.waitForSelector(".session-head");
       const n = Number((await page.textContent(".session-head .muted")).split("/")[1]);
@@ -269,7 +279,7 @@ function check(cond, msg) {
       const before = backend.db.attempts.length;
       // La suite du parcours compte les réponses du jour : on remet l'état d'avant après ce test.
       const savedCards = JSON.parse(JSON.stringify(backend.db.cards));
-      await page.click(".nav >> text=S'entraîner");
+      await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
       await page.click("button:has-text('Commencer (')");
       await page.waitForSelector(".session-head");
       await page.click(".opt >> nth=0");
@@ -290,7 +300,7 @@ function check(cond, msg) {
       const savedCards = JSON.parse(JSON.stringify(backend.db.cards));
       const inAncrage = () => backend.db.cards.filter((c) => c.state === "ancrage").length;
       const ancrageBefore = inAncrage();
-      await page.click(".nav >> text=S'entraîner");
+      await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
       await page.click("button:has-text('Commencer (')");
       await page.waitForSelector(".session-head");
       await page.click(".opt >> nth=0");
@@ -307,8 +317,9 @@ function check(cond, msg) {
     }
 
     // QROC : tolérance aux accents et majuscules
-    await page.click(".nav >> text=S'entraîner");
-    await page.click("text=Effacer la sélection");
+    await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
+    await page.click(".train-step:has(h3:has-text('SEPI')) .chip >> nth=0");
+    if (!(await page.isVisible("button.chip:text-is('Réponses multiples')"))) await page.click("summary:has-text(\"Plus d'options\")");
     await page.click("button.chip:has-text('QROC')");
     await page.click("text=Commencer (1 QCM)");
     await page.fill(".qroc-input", "FUROSEMIDE");
@@ -321,12 +332,14 @@ function check(cond, msg) {
     // Mode examen (ex-colle) de 10 QCM, chronométré, corrigé à la fin : choisi avant la session
     const attemptsBeforeColle = backend.db.attempts.length;
     await page.click(".nav >> text=S'entraîner");
-    check(await page.locator(".modes .mode-tab").count() === 4 && !(await page.isVisible(".modes >> text=Colle")) && await page.isVisible(".modes >> text=Duels"),
-      "S'entraîner : QCM, Dossiers, Ancrage et Duels (plus d'onglet Colle)");
+    check((await page.locator(".nav-sub .nav-sub-name").allTextContents()).join() === "QCM,Ancrage,Duels",
+      "S'entraîner : sous-menu QCM, Ancrage et Duels");
+    await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
+    if (!(await page.isVisible("button.chip:text-is('Réponses multiples')"))) await page.click("summary:has-text(\"Plus d'options\")");
     await page.click("button.chip:text-is('Réponses multiples')");
     await page.click("button.chip:text-is('Mode examen (à la fin)')");
     await page.click("button.chip:text-is('10')");
-    await page.click(".settings >> nth=1 >> button.chip:text-is('Oui')");
+    await page.click(".settings >> nth=0 >> button.chip:text-is('Oui')");
     await page.click("text=Commencer (10 QCM)");
     await page.waitForSelector(".session-head");
     check(await page.isVisible(".timer"), "chronomètre affiché");
@@ -350,7 +363,7 @@ function check(cond, msg) {
       await page.waitForSelector(".quests");
       const before = backend.db.attempts.length;
       const savedCards = JSON.parse(JSON.stringify(backend.db.cards));
-      await page.click(".nav >> text=S'entraîner");
+      await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
       check(!(await page.isVisible(".resume-card")), "pas de session en cours au départ");
       await page.click("button:has-text('Commencer (')");
       await page.waitForSelector(".session-head");
@@ -364,7 +377,7 @@ function check(cond, msg) {
       if (await page.locator(".opt").count()) await page.click(".opt >> nth=0"); else await page.fill(".qroc-input", "test");
       await page.click(".nav >> text=Accueil");
       await page.waitForSelector(".quests");
-      await page.click(".nav >> text=S'entraîner");
+      await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
       await page.waitForSelector(".resume-card");
       check((await page.textContent(".resume-card")).includes(`1 / ${total} QCM faits`), "S'entraîner : session en cours proposée (1 QCM fait)");
       await shot("09b-reprendre-session");
@@ -426,8 +439,8 @@ function check(cond, msg) {
     await page.waitForSelector(".badge:has-text('Ancrage')");
     check(true, "le bouton de l'accueil lance directement l'ancrage");
     await page.click("text=Quitter");
-    await page.click(".nav >> text=S'entraîner");
-    await page.click(".modes >> text=Ancrage");
+    await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
+    await page.click(".train-tabs >> text=Ancrage");
     await page.waitForSelector("text=Réviser maintenant");
     await shot("13-ancrage");
 
@@ -552,12 +565,25 @@ function check(cond, msg) {
     dp.article_path = "lca/td-article-test.pdf";
     backend.db.questions.push(extraQ);
     backend.db.question_tags.push({ question_id: extraQ.id, tag_id: ueCardio.id });
-    await page.click(".nav >> text=S'entraîner");
-    await page.click(".modes >> text=Dossiers");
+    await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
+    await page.goto(`${BASE}/dossiers`);
     await page.waitForSelector(".case-group-title:has-text('UE 2 - Cardio')");
     check(await page.isVisible(".case-group-title:has-text('Autres')"), "dossiers rangés par matière (dossier sans UE dans « Autres »)");
     await page.click(".case-filter button.chip:has-text('UE 2 - Cardio')");
     check(await page.locator(".case-tile").count() === 1 && await page.isVisible(".case-tile:has-text('Syncope')"), "filtre des dossiers par matière");
+    // S'entraîner → Format « Dossiers progressifs » : liste des dossiers, ouverture directe, « Retour » garde les choix.
+    await page.goto(`${BASE}/libre`);
+    await page.click(".pick:has-text('Dossiers progressifs')");
+    await page.waitForSelector(".train-case");
+    await shot("06c-entrainer-dossiers");
+    await page.click(".train-case:has-text('Syncope')");
+    await page.waitForSelector(".correction-choice:has-text('Syncope')");
+    check(true, "S'entraîner : un dossier choisi s'ouvre directement");
+    await page.click(".correction-choice button:text-is('Retour')");
+    await page.waitForSelector(".train-case");
+    check(await page.isVisible(".pick.on:has-text('Dossiers progressifs')"), "S'entraîner : retour d'un dossier, le format choisi est gardé");
+    await page.goto(`${BASE}/dossiers`);
+    await page.waitForSelector(".case-filter");
     await shot("17b-dossiers-matieres");
     await page.click(".case-filter button.chip:has-text('Toutes les matières')");
     backend.db.case_files = backend.db.case_files.filter((c) => c.id !== extraCase.id);
@@ -778,7 +804,7 @@ function check(cond, msg) {
       dp.available_until = new Date(t0 + 86400000).toISOString();
       dp.time_limit_min = 90;
       await page.reload();
-      await page.click(".modes >> text=Dossiers");
+      await page.goto(`${BASE}/dossiers`);
       await page.click(".case-tile:has-text('Douleur thoracique')");
       await page.waitForSelector("button:has-text(\"Commencer l'épreuve\")");
       check(!(await page.isVisible("text=Comment veux-tu être corrigé ?")), "épreuve : seul le mode examen est proposé");
@@ -1295,6 +1321,13 @@ function check(cond, msg) {
     else await page.fill("[placeholder='Ta réponse']", "furosémide");
     await page.click("button:has-text('Valider')");
     await shot("14-bureau-libre");
+    await page.click("button.end-btn").catch(() => {});
+    await page.goto(`${BASE}/libre`);
+    await page.waitForSelector(".subject-grid");
+    await page.click(".nav >> text=S'entraîner");
+    await page.waitForSelector(".nav-sub");
+    await shot("14b-bureau-sous-menu");
+    await page.keyboard.press("Escape");
     // Colonne de droite : « Récupérer mes récompenses » fait défiler jusqu'aux quêtes du jour de l'accueil.
     await page.goto(`${BASE}/`);
     await page.waitForSelector(".rail-quests");
