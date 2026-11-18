@@ -16,7 +16,7 @@ export function CasesAdmin() {
 
   async function save() {
     if (!editing?.title.trim() || !editing.intro.trim()) { setProblem("Titre et énoncé obligatoires."); return; }
-    await saveCase(editing.id, { title: editing.title.trim(), intro: editing.intro.trim() });
+    await saveCase(editing.id, { title: editing.title.trim(), intro: editing.intro.trim(), no_ancrage: Boolean(editing.no_ancrage) });
     setEditing(null);
     setProblem(null);
     reload();
@@ -43,6 +43,10 @@ export function CasesAdmin() {
                 </label>
                 <label className="field"><span>Énoncé</span>
                   <textarea className="input" rows={6} value={editing.intro} onChange={(e) => setEditing({ ...editing, intro: e.target.value })} />
+                </label>
+                <label className="select-all">
+                  <input type="checkbox" checked={Boolean(editing.no_ancrage)} onChange={(e) => setEditing({ ...editing, no_ancrage: e.target.checked })} />
+                  <span>Pas d'ancrage : les questions de ce dossier ne partent pas en ancrage (TD de LCA…)</span>
                 </label>
                 {problem && <ErrorBox message={problem} />}
                 <div className="actions">

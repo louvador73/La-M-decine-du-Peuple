@@ -563,6 +563,7 @@ function check(cond, msg) {
     // Lien vers l'article du TD (PDF privé, lien signé)
     const dp = backend.db.case_files.find((c) => c.title.includes("Douleur thoracique"));
     dp.article_path = "lca/td-article-test.pdf";
+    dp.no_ancrage = true; // dossier sans ancrage (TD de LCA), vérifié plus bas
     backend.db.questions.push(extraQ);
     backend.db.question_tags.push({ question_id: extraQ.id, tag_id: ueCardio.id });
     await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
@@ -715,9 +716,14 @@ function check(cond, msg) {
     await page.click("text=Question suivante");
     await page.waitForSelector("text=Quel territoire");
     check(await page.isVisible(".case-intro:has-text('62 ans')"), "l'énoncé du dossier reste affiché");
+    // Dossier sans ancrage (TD de LCA) : une réponse fausse ne part pas en ancrage
     await page.click(".opt >> text=Antérieur");
     await page.click("button:has-text('Valider')");
+    check((await page.textContent(".fb-line")).includes("ne part pas en ancrage") && !(await page.isVisible(".fb-line button:has-text(\"Pas besoin d'ancrage\")")),
+      "dossier sans ancrage : message et pas de bouton « Pas besoin d'ancrage »");
     await page.click("text=Question suivante");
+    check(!backend.db.cards.some((c) => c.question_id === dpQs[1].id), "dossier sans ancrage : aucune carte créée pour la réponse fausse");
+    delete dp.no_ancrage;
     await page.click(".opt >> text=Aspirine");
     await page.click(".opt >> text=Coronarographie en urgence");
     await page.click("button:has-text('Valider')");

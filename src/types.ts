@@ -184,6 +184,8 @@ export interface CaseFile {
   available_until?: string | null;
   // Durée maximale de l'épreuve en minutes (compte à rebours, envoi automatique à la fin du temps).
   time_limit_min?: number | null;
+  // Pas d'ancrage pour les questions de ce dossier (TD de LCA).
+  no_ancrage?: boolean;
 }
 
 // Une ligne du classement d'une épreuve (fonction case_ranking).

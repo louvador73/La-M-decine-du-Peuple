@@ -161,7 +161,7 @@ export async function ensureBank(name: string, banks: Bank[]): Promise<Bank> {
 // ---------- Dossiers progressifs ----------
 
 export async function listCases(): Promise<CaseFile[]> {
-  return must(await supabase.from("case_files").select("id, bank_id, title, intro, image_url, source, article_path, available_from, available_until, time_limit_min")
+  return must(await supabase.from("case_files").select("id, bank_id, title, intro, image_url, source, article_path, available_from, available_until, time_limit_min, no_ancrage")
     .order("created_at")) as CaseFile[];
 }
 
@@ -170,7 +170,7 @@ export async function caseRanking(caseId: string): Promise<CaseRank[]> {
   return (must(await supabase.rpc("case_ranking", { p_case: caseId })) ?? []) as CaseRank[];
 }
 
-export async function saveCase(id: string, c: Pick<CaseFile, "title" | "intro">) {
+export async function saveCase(id: string, c: Pick<CaseFile, "title" | "intro" | "no_ancrage">) {
   must(await supabase.from("case_files").update(c).eq("id", id));
 }
 

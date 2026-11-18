@@ -165,10 +165,13 @@ export function StudySession({ mode, questions: rawQuestions, tags, timed, seque
     setSlots((s) => s.map((x, j) => (j === i ? { ...x, ...p } : x)));
   }
 
+  // Dossiers sans ancrage (TD de LCA) : la réponse compte, mais le QCM ne part jamais en ancrage.
+  const caseNoAnchor = (x: Question) => Boolean(x.case_id && caseById?.get(x.case_id)?.no_ancrage);
+
   async function commit(i: number, s: Slot = slots[i]): Promise<void> {
     if (s.committed || !s.result || !schedules) return;
     const question = questions[i];
-    const saved = await recordAnswer(question, schedules.get(question.id) ?? null, s.answer, s.result, s.adjust, mode, Date.now() - startedAt, s.noAnchor);
+    const saved = await recordAnswer(question, schedules.get(question.id) ?? null, s.answer, s.result, s.adjust, mode, Date.now() - startedAt, s.noAnchor || caseNoAnchor(question));
     if (resumeKey) markCommitted(resumeKey, question.id);
     if (saved) setSchedules((m) => new Map(m!).set(question.id, saved));
     else if (s.noAnchor) setSchedules((m) => { const n = new Map(m!); n.delete(question.id); return n; });
@@ -384,6 +387,7 @@ export function StudySession({ mode, questions: rawQuestions, tags, timed, seque
               : nextSchedule(q, schedules.get(q.id) ?? null, slot.result, slot.adjust, mode)}
             current={schedules.get(q.id) ?? null}
             noAnchor={Boolean(slot.noAnchor)}
+            caseNoAnchor={caseNoAnchor(q)}
             onNoAnchor={dropAnchor}
             onAdjust={(a) => patch(idx, { adjust: slot.adjust === a ? null : a })}
             onOverride={() => patch(idx, { result: overrideCorrect() })}
@@ -445,7 +449,7 @@ export function StudySession({ mode, questions: rawQuestions, tags, timed, seque
   );
 }
 
-function Feedback({ question, result, adjust, committed, preview, current, noAnchor, onNoAnchor, onAdjust, onOverride }: {
+function Feedback({ question, result, adjust, committed, preview, current, noAnchor, caseNoAnchor, onNoAnchor, onAdjust, onOverride }: {
   question: Question;
   result: Result;
   adjust: Adjust;
@@ -453,13 +457,15 @@ function Feedback({ question, result, adjust, committed, preview, current, noAnc
   preview: Schedule | null;
   current: Schedule | null;
   noAnchor: boolean;
+  caseNoAnchor?: boolean;
   onNoAnchor: () => void;
   onAdjust: (a: Adjust) => void;
   onOverride: () => void;
 }) {
   let line: React.ReactNode;
   const target = preview ?? current;
-  if (noAnchor) line = "Pas d'ancrage pour ce QCM : il ne reviendra pas en révision.";
+  if (caseNoAnchor) line = "Ce dossier ne part pas en ancrage.";
+  else if (noAnchor) line = "Pas d'ancrage pour ce QCM : il ne reviendra pas en révision.";
   else if (preview?.state === "ancre") line = <>QCM <strong>ancré</strong> ✓ Il sort de l'ancrage.</>;
   else if (preview) line = <>{current?.state === "ancrage" ? "Prochaine révision" : "Part en ancrage · prochaine révision"} <strong>{whenLabel(preview.due)}</strong>.</>;
   else if (target?.state === "ancrage") line = <>Déjà en ancrage · prochaine révision <strong>{whenLabel(target.due)}</strong>.</>;
@@ -475,11 +481,11 @@ function Feedback({ question, result, adjust, committed, preview, current, noAnc
       </div>
       <div className="fb-line">
         <span>{line}</span>
-        {!noAnchor && target?.state === "ancrage" && (
+        {!noAnchor && !caseNoAnchor && target?.state === "ancrage" && (
           <button type="button" className="chip no-anchor" onClick={onNoAnchor}
             title="Erreur d'inattention ou QCM sans intérêt : il ne sera pas proposé en ancrage">Pas besoin d'ancrage</button>
         )}
-        {noAnchor && !committed && <button type="button" className="chip no-anchor" onClick={onNoAnchor}>Annuler</button>}
+        {noAnchor && !caseNoAnchor && !committed && <button type="button" className="chip no-anchor" onClick={onNoAnchor}>Annuler</button>}
       </div>
       {!committed && (
         <div className="adjust">
