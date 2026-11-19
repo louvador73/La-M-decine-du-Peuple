@@ -1,0 +1,90 @@
+// Flashcards (migration 20261119010000_flashcards.sql) : paquets officiels (owner null) et personnels,
+// état de révision par joueur, historique des révisions (XP fixée par la base).
+import { must, supabase } from "../lib/supabase";
+import type { Schedule } from "../lib/srs";
+
+export interface FlashDeck {
+  id: string;
+  owner: string | null;
+  title: string;
+  description: string | null;
+  ue_tag_id: string | null;
+  sepi_tag_id: string | null;
+  source: string | null;
+  created_at: string;
+}
+export interface DeckStats { deck_id: string; cards: number; seen: number; due: number }
+export interface FlashCard { id: string; pos: number; front: string; back: string; schedule: Schedule | null }
+
+interface SessionRow {
+  id: string; pos: number; front: string; back: string;
+  stability: number | null; difficulty: number | null; due: string | null; last_review: string | null;
+  ivl: number | null; reps: number | null; lapses: number | null;
+}
+
+export async function listDecks(): Promise<FlashDeck[]> {
+  return must(await supabase.from("flash_decks").select("*").order("title")) as FlashDeck[];
+}
+
+export async function deckStats(): Promise<DeckStats[]> {
+  return (must(await supabase.rpc("flash_deck_stats")) ?? []) as DeckStats[];
+}
+
+export async function deckCards(deckId: string): Promise<FlashCard[]> {
+  const rows = (must(await supabase.rpc("flash_session", { p_deck: deckId })) ?? []) as SessionRow[];
+  return rows.map((r) => ({
+    id: r.id, pos: r.pos, front: r.front, back: r.back,
+    schedule: r.due ? {
+      state: "ancrage", stability: r.stability, difficulty: r.difficulty, due: Date.parse(r.due),
+      lastReview: r.last_review ? Date.parse(r.last_review) : null, interval: r.ivl, reps: r.reps ?? 0, lapses: r.lapses ?? 0, streak: 0,
+    } : null,
+  }));
+}
+
+// Une révision : état de la carte (pour la prochaine date) et ligne d'historique, dont la base fixe l'XP.
+export async function recordFlash(cardId: string, grade: number, s: Schedule): Promise<number> {
+  must(await supabase.from("flash_reviews").upsert({
+    card_id: cardId, stability: s.stability, difficulty: s.difficulty, due: new Date(s.due).toISOString(),
+    last_review: s.lastReview ? new Date(s.lastReview).toISOString() : null, interval: s.interval, reps: s.reps, lapses: s.lapses,
+  }, { onConflict: "user_id,card_id" }));
+  const row = must(await supabase.from("flash_logs").insert({ card_id: cardId, grade }).select("xp").single()) as { xp: number };
+  return Number(row?.xp ?? 0);
+}
+
+export async function myFlashXp(): Promise<number> {
+  return Number(must(await supabase.rpc("my_flash_xp")) ?? 0);
+}
+
+export async function createDeck(d: { title: string; description?: string | null; ue_tag_id?: string | null; sepi_tag_id?: string | null; source?: string | null; official: boolean; owner: string }): Promise<FlashDeck> {
+  const { official, owner, ...rest } = d;
+  return must(await supabase.from("flash_decks").insert({ ...rest, owner: official ? null : owner }).select("*").single()) as FlashDeck;
+}
+
+export async function updateDeck(id: string, patch: Partial<Pick<FlashDeck, "title" | "description" | "ue_tag_id" | "sepi_tag_id">>) {
+  must(await supabase.from("flash_decks").update(patch).eq("id", id));
+}
+
+export async function addCards(deckId: string, cards: { front: string; back: string }[], onProgress?: (done: number) => void) {
+  for (let i = 0; i < cards.length; i += 400) {
+    const chunk = cards.slice(i, i + 400).map((c, k) => ({ deck_id: deckId, position: i + k, front: c.front, back: c.back }));
+    must(await supabase.from("flash_cards").insert(chunk));
+    onProgress?.(Math.min(cards.length, i + 400));
+  }
+}
+
+export async function deleteDeck(id: string) {
+  must(await supabase.from("flash_decks").delete().eq("id", id));
+}
+
+const MIME: Record<string, string> = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp", svg: "image/svg+xml" };
+export const imageType = (name: string) => MIME[name.split(".").pop()?.toLowerCase() ?? ""] ?? null;
+
+// Image d'une carte → espace public « flashcards » (dossier du joueur ou « officiel »). Renvoie son adresse.
+export async function uploadFlashImage(folder: string, name: string, data: Uint8Array): Promise<string> {
+  const type = imageType(name);
+  if (!type) throw new Error(`Format d'image non pris en charge : ${name}`);
+  const path = `${folder}/${crypto.randomUUID()}.${name.split(".").pop()!.toLowerCase()}`;
+  const { error } = await supabase.storage.from("flashcards").upload(path, new Blob([data as BlobPart], { type }), { contentType: type, upsert: false });
+  if (error) throw new Error(error.message);
+  return supabase.storage.from("flashcards").getPublicUrl(path).data.publicUrl;
+}

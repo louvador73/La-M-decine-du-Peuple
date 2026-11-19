@@ -18,6 +18,7 @@ import { AuthProvider, useAuth } from "./auth/AuthProvider";
 import { Layout } from "./components/Layout";
 import { Spinner } from "./components/ui";
 import { isConfigured } from "./lib/supabase";
+import { FlashcardsPage } from "./pages/FlashcardsPage";
 import { AncragePage } from "./pages/AncragePage";
 import { EcgAtlasPage } from "./pages/EcgAtlasPage";
 import { VocabPage } from "./pages/VocabPage";
@@ -100,6 +101,7 @@ export function App() {
               <Route path="libre" element={<StudyPage />} />
               <Route path="colle" element={<Navigate to="/libre?examen=1" replace />} />
               <Route path="ancrage" element={<AncragePage />} />
+              <Route path="flashcards" element={<FlashcardsPage />} />
               <Route path="outils" element={<ToolsPage />} />
               <Route path="outils/ecg" element={<EcgAtlasPage />} />
               <Route path="outils/vocabulaire" element={<VocabPage />} />

@@ -3,6 +3,7 @@
 import { must, supabase } from "../lib/supabase";
 import type { Equipment, ItemKind, Purchase, ShopItem } from "../types";
 import { listClaims } from "./quests";
+import { myFlashXp } from "./flash";
 import { myDuelXp } from "./social";
 import { listFreezePrices } from "./streak";
 
@@ -50,7 +51,7 @@ export async function claimLevelRewards(): Promise<number> {
 // Porte-monnaie du joueur : pièces gagnées et offertes moins pièces dépensées (cosmétiques et gels de série), articles possédés et équipés.
 export async function loadWallet(): Promise<Wallet> {
   await claimLevelRewards().catch(() => 0); // niveaux passés ailleurs (duels, quêtes) : pièces versées avant le calcul
-  const [claims, items, purchases, equipment, bonuses, freezes, duelXp] = await Promise.all([listClaims(), listItems(), listPurchases(), getEquipment(), listBonuses(), listFreezePrices(), myDuelXp()]);
+  const [claims, items, purchases, equipment, bonuses, freezes, duelXp, flashXp] = await Promise.all([listClaims(), listItems(), listPurchases(), getEquipment(), listBonuses(), listFreezePrices(), myDuelXp(), myFlashXp().catch(() => 0)]);
   const byId = new Map(items.map((i) => [i.id, i]));
   const equipped: Wallet["equipped"] = {};
   for (const [kind, id] of Object.entries(equipment) as [ItemKind, string | null][]) {
@@ -60,7 +61,7 @@ export async function loadWallet(): Promise<Wallet> {
   return {
     coins: claims.reduce((n, c) => n + c.coins, 0) + bonuses.reduce((n, b) => n + b.coins, 0)
       - purchases.reduce((n, p) => n + p.price, 0) - freezes.reduce((n, p) => n + p, 0),
-    earnedXp: claims.reduce((n, c) => n + c.xp, 0) + duelXp, // quêtes et duels gagnés
+    earnedXp: claims.reduce((n, c) => n + c.xp, 0) + duelXp + flashXp, // quêtes, duels et flashcards
     bonuses: bonuses.map((b) => b.id),
     items,
     owned: new Set(purchases.map((p) => p.item_id)),

@@ -93,7 +93,7 @@ export interface CourseSheet {
   created_at: string;
 }
 
-export type QuestMetric = "answers" | "perfect" | "ancrage" | "colle" | "reads";
+export type QuestMetric = "answers" | "perfect" | "ancrage" | "colle" | "reads" | "flash";
 
 export interface DailyQuest {
   id: string;

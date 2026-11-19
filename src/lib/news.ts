@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-19", icon: "🃏", title: "Les flashcards arrivent", to: "/flashcards",
+    text: "S'entraîner → Flashcards : révise tes cartes au bon moment, comme dans Anki, avec l'XP, les combos et la série en plus. Les paquets Anki de la corpo (SEPI 1 à 12 d'infectio, méningites) sont déjà là, et tu peux importer tes propres paquets Anki en quelques clics." },
   { date: "2026-11-19", icon: "⚖️", title: "Nouvelle matière : Médecine légale", ue: "Médecine légale", to: "/libre",
     text: "Les QCM de médecine légale (certificats, secret médical, autopsie, plaies, déontologie…) quittent la LCA et ont leur propre matière dans S'entraîner : le partiel de médecine légale D1 2025-2026 et les annales UNESS." },
   { date: "2026-11-19", icon: "🪙", title: "Des pièces à chaque niveau", to: "/boutique",

@@ -334,8 +334,8 @@ function check(cond, msg) {
     // Mode examen (ex-colle) de 10 QCM, chronométré, corrigé à la fin : choisi avant la session
     const attemptsBeforeColle = backend.db.attempts.length;
     await page.click(".nav >> text=S'entraîner");
-    check((await page.locator(".nav-sub .nav-sub-name").allTextContents()).join() === "QCM,Ancrage,Duels",
-      "S'entraîner : sous-menu QCM, Ancrage et Duels");
+    check((await page.locator(".nav-sub .nav-sub-name").allTextContents()).join() === "QCM,Flashcards,Ancrage,Duels",
+      "S'entraîner : sous-menu QCM, Flashcards, Ancrage et Duels");
     await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
     if (!(await page.isVisible("button.chip:text-is('Réponses multiples')"))) await page.click("summary:has-text(\"Plus d'options\")");
     await page.click("button.chip:text-is('Réponses multiples')");
@@ -1372,6 +1372,73 @@ function check(cond, msg) {
       await page.waitForFunction(() => !document.querySelector(".rail")?.textContent?.includes("Récupérer mes récompenses") || document.querySelectorAll("#quetes-du-jour .daily-claim").length > 0);
       check(true, "colonne de droite mise à jour après la réclamation");
     } else console.log("(aucune quête à réclamer : test du bouton de la colonne de droite non joué)");
+
+    // Flashcards : paquet officiel, import d'un paquet Anki (.apkg ancien format, image + texte à trous), révision et XP.
+    {
+      const initSqlJs = require("sql.js");
+      const { zipSync, strToU8 } = require("fflate");
+      const SQL = await initSqlJs();
+      const adb = new SQL.Database();
+      adb.run("create table col (decks text); create table notes (id integer primary key, flds text); create table cards (id integer, nid integer, did integer);");
+      adb.run("insert into col values (?)", [JSON.stringify({ 7: { id: 7, name: "Cardio::SEPI 4 test" } })]);
+      adb.run("insert into notes values (1, ?)", ["Quelle onde ?<img src=\"onde p.png\">\x1fL'onde <b>P</b><script>alert(1)</script>"]);
+      adb.run("insert into notes values (2, ?)", ["Le {{c1::nœud sinusal}} est le {{c2::pacemaker}}\x1fCours ECG"]);
+      adb.run("insert into cards values (1, 1, 7), (2, 2, 7), (3, 2, 7)");
+      const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=", "base64");
+      const apkg = path.join(OUT, "test.apkg");
+      fs.writeFileSync(apkg, zipSync({ "collection.anki2": adb.export(), media: strToU8(JSON.stringify({ 0: "onde p.png" })), 0: new Uint8Array(png) }));
+      const ue = backend.db.tags.find((t) => t.category === "UE");
+      backend.db.flash_decks.push({ id: "11111111-1111-4111-8111-111111111111", owner: null, title: "Paquet officiel test", description: null, ue_tag_id: ue ? ue.id : null, sepi_tag_id: null, source: "Corpo", created_at: new Date().toISOString() });
+      backend.db.flash_cards.push({ id: "22222222-2222-4222-8222-222222222222", deck_id: "11111111-1111-4111-8111-111111111111", position: 0, front: "Recto officiel", back: "Verso officiel", created_at: new Date().toISOString() });
+
+      await page.goto(`${BASE}/flashcards`);
+      await page.waitForSelector(".flash-deck:has-text('Paquet officiel test')");
+      check(await page.isVisible(".train-tabs >> text=Flashcards"), "flashcards : onglet dans S'entraîner, paquet officiel affiché");
+      await page.click("button:has-text(\"+ Importer d'Anki\")");
+      await page.waitForSelector(".anki-guide");
+      await page.setInputFiles(".anki-import input[type=file]", apkg);
+      await page.waitForSelector(".anki-preview");
+      check((await page.textContent(".anki-preview")).includes("3 cartes") && await page.inputValue(".anki-preview input.input") === "SEPI 4 test",
+        "import Anki : 3 cartes lues (1 basique + 2 trous), nom du paquet repris");
+      await shot("30-flash-import");
+      await page.click(".anki-preview button:has-text('Importer 3 cartes')");
+      await page.waitForSelector(".flash-card");
+      const mineDeck = backend.db.flash_decks.find((d) => d.title === "SEPI 4 test");
+      const imported = backend.db.flash_cards.filter((c) => c.deck_id === mineDeck?.id);
+      check(imported.length === 3 && !imported.some((c) => /script|alert/.test(c.front + c.back))
+        && imported[0].front.includes("/storage/v1/object/public/flashcards/"), `import Anki : cartes nettoyées, image envoyée dans l'espace flashcards (${imported.length} ${JSON.stringify(imported.map((c) => c.front)).slice(0, 400)})`);
+      check(imported.some((c) => c.front.includes('<span class="cloze">[…]</span> est le pacemaker')), "import Anki : texte à trous converti");
+      await shot("31-flash-recto");
+      await page.click(".flash-card");
+      await page.waitForSelector(".flash-grades");
+      await shot("32-flash-verso");
+      const logs0 = backend.db.flash_logs.length;
+      await page.click(".flash-grade.good");
+      await page.waitForFunction(() => document.querySelector(".flash-card") && !document.querySelector(".flash-grades"));
+      check(backend.db.flash_logs.length === logs0 + 1 && backend.db.flash_logs.at(-1).xp === 3
+        && backend.db.flash_reviews.some((r) => r.card_id === backend.db.flash_logs.at(-1).card_id), "révision « Bien » : +3 XP et prochaine date enregistrée");
+      await page.keyboard.press(" ");
+      await page.keyboard.press("1");
+      await page.waitForFunction(() => !document.querySelector(".flash-grades"));
+      check(backend.db.flash_logs.at(-1).xp === 1, "« À revoir » (touche 1) : +1 XP, la carte revient dans la séance");
+      for (let i = 0; i < 4 && !(await page.isVisible(".flash-done")); i++) {
+        await page.click(".flash-card");
+        await page.click(".flash-grade.easy");
+        await page.waitForTimeout(150);
+      }
+      await page.waitForSelector(".flash-done");
+      check((await page.textContent(".flash-done")).includes("Séance terminée"), "flashcards : bilan de fin de séance");
+      await shot("33-flash-fin");
+      const newLogs = backend.db.flash_logs.slice(logs0);
+      const twice = [...new Set(newLogs.map((f) => f.card_id))].map((id) => newLogs.filter((f) => f.card_id === id)).find((l) => l.length === 2);
+      check(newLogs.length === 4 && twice && twice[0].xp === 1 && twice[1].xp === 0, "une carte revue deux fois le même jour ne rapporte qu'une fois");
+      await page.click("button:has-text('Retour aux paquets')");
+      await page.waitForSelector(".flash-deck:has-text('SEPI 4 test')");
+      await page.click(".flash-deck:has-text('SEPI 4 test') .flash-deck-del");
+      await page.waitForFunction(() => !document.body.textContent.includes("SEPI 4 test"));
+      check(!backend.db.flash_decks.some((d) => d.title === "SEPI 4 test") && backend.db.flash_logs.length >= logs0 + 3,
+        "supprimer son paquet : cartes retirées, XP gardée");
+    }
 
     check(errors.length === 0, `aucune erreur JavaScript (${errors.join(" | ")})`);
     console.log("\nTOUS LES TESTS PASSENT");

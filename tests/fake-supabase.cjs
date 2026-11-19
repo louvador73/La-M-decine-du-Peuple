@@ -5,7 +5,7 @@
 const { randomUUID } = require("node:crypto");
 
 function createBackend() {
-  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], ecg_cards: [], question_reports: [], feedback: [], vocab_words: [], sheet_reads: [], quest_claims: [], bonuses: [], streak_freezes: [], friendships: [], duels: [],
+  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], ecg_cards: [], question_reports: [], feedback: [], vocab_words: [], sheet_reads: [], quest_claims: [], bonuses: [], streak_freezes: [], friendships: [], duels: [], flash_decks: [], flash_cards: [], flash_reviews: [], flash_logs: [],
     // Extrait du catalogue de la migration 20261025050000_shop.sql.
     shop_items: [
       { id: "cadre-soutien", kind: "frame", name: "Soutien", description: "Offert aux personnes qui soutiennent le site par un don.", price: 0, style: { a: "#0f766e", b: "#5eead4", emblem: "soutien", exclusive: true }, available: false, position: 0 },
@@ -149,6 +149,7 @@ function createBackend() {
     claim_level_rewards: (me) => {
       const xp = db.attempts.filter((a) => a.user_id === me).reduce((n, a) => n + 10 + Math.round(10 * a.score), 0)
         + db.quest_claims.filter((c) => c.user_id === me).reduce((n, c) => n + (c.xp || 0), 0)
+        + db.flash_logs.filter((f) => f.user_id === me).reduce((n, f) => n + f.xp, 0)
         + db.duels.filter((d) => d.finished_at && [d.challenger, d.opponent].includes(me)).reduce((n, d) => n + (d.winner === me ? 30 : d.winner ? 5 : 10), 0);
       let lvl = 0, rest = xp;
       while (rest >= 100 * Math.max(1, lvl)) { rest -= 100 * Math.max(1, lvl); lvl++; }
@@ -163,11 +164,30 @@ function createBackend() {
       db.level_rewards[me] = Math.max(last, lvl);
       return total;
     },
+    // Flashcards : mêmes règles que la migration 20261119010000_flashcards.sql.
+    my_flash_xp: (me) => db.flash_logs.filter((f) => f.user_id === me).reduce((n, f) => n + f.xp, 0),
+    flash_deck_stats: (me) => {
+      const tomorrow = new Date(shiftDay(today(), 1) + "T00:00:00+01:00").getTime();
+      return db.flash_decks.filter((d) => d.owner === null || d.owner === me).map((d) => {
+        const cards = db.flash_cards.filter((c) => c.deck_id === d.id);
+        const revs = cards.map((c) => db.flash_reviews.find((r) => r.user_id === me && r.card_id === c.id)).filter(Boolean);
+        return { deck_id: d.id, cards: cards.length, seen: revs.length, due: revs.filter((r) => Date.parse(r.due) < tomorrow).length };
+      });
+    },
+    flash_session: (me, b) => {
+      const d = db.flash_decks.find((x) => x.id === b.p_deck && (x.owner === null || x.owner === me));
+      if (!d) return [];
+      return db.flash_cards.filter((c) => c.deck_id === d.id).sort((x, y) => x.position - y.position).map((c) => {
+        const r = db.flash_reviews.find((x) => x.user_id === me && x.card_id === c.id) || {};
+        return { id: c.id, pos: c.position, front: c.front, back: c.back, stability: r.stability ?? null, difficulty: r.difficulty ?? null,
+          due: r.due ?? null, last_review: r.last_review ?? null, ivl: r.interval ?? null, reps: r.reps ?? null, lapses: r.lapses ?? null };
+      });
+    },
     my_duel_xp: (me) => db.duels.filter((d) => d.finished_at && [d.challenger, d.opponent].includes(me)).reduce((n, d) => n + (d.winner === me ? 30 : d.winner ? 5 : 10), 0),
   };
   function streakStatus(uid) {
     const t = today();
-    const active = new Set(db.attempts.filter((a) => a.user_id === uid).map((a) => parisDay(a.created_at)));
+    const active = new Set([...db.attempts, ...db.flash_logs].filter((a) => a.user_id === uid).map((a) => parisDay(a.created_at)));
     const mine = db.streak_freezes.filter((f) => f.user_id === uid);
     const frozenOn = (d) => mine.some((f) => f.used_on === d);
     let d = active.has(t) ? t : shiftDay(t, -1), n = 0;
@@ -292,6 +312,60 @@ function createBackend() {
       }
     }
 
+    // Flashcards : paquets officiels (owner null, rédacteurs) ou personnels ; XP fixée comme flash_log_xp().
+    if (table.startsWith("flash_")) {
+      const visibleDeck = (id) => db.flash_decks.find((d) => d.id === id && (d.owner === null || d.owner === user.id));
+      const writableDeck = (id) => db.flash_decks.find((d) => d.id === id && (d.owner === user.id || (d.owner === null && canEdit)));
+      if (table === "flash_decks") {
+        if (method === "POST") {
+          const row = { id: randomUUID(), description: null, ue_tag_id: null, sepi_tag_id: null, source: null, created_at: new Date().toISOString(), ...body };
+          if (!(row.owner === user.id || (row.owner === null && canEdit))) return [403, { message: 'new row violates row-level security policy for table "flash_decks"' }];
+          db.flash_decks.push(row);
+          return [201, (headers.accept || "").includes("vnd.pgrst.object") ? row : [row]];
+        }
+        if (method === "PATCH" || method === "DELETE") {
+          const id = (new Map(params).get("id") || "").replace(/^eq\./, "");
+          if (!writableDeck(id)) return [method === "DELETE" ? 204 : 200, method === "DELETE" ? null : []];
+          if (method === "DELETE") {
+            const cards = new Set(db.flash_cards.filter((c) => c.deck_id === id).map((c) => c.id));
+            db.flash_cards = db.flash_cards.filter((c) => c.deck_id !== id);
+            db.flash_reviews = db.flash_reviews.filter((r) => !cards.has(r.card_id));
+            db.flash_decks = db.flash_decks.filter((d) => d.id !== id);
+            return [204, null];
+          }
+        }
+      }
+      if (table === "flash_cards" && method === "POST") {
+        const list = Array.isArray(body) ? body : [body];
+        if (!list.every((c) => writableDeck(c.deck_id))) return [403, { message: 'new row violates row-level security policy for table "flash_cards"' }];
+        for (const c of list) db.flash_cards.push({ id: randomUUID(), created_at: new Date().toISOString(), position: 0, ...c });
+        return [201, null];
+      }
+      if (table === "flash_reviews" && method === "POST") {
+        const row = { ...body, user_id: user.id };
+        const i = db.flash_reviews.findIndex((r) => r.user_id === user.id && r.card_id === row.card_id);
+        if (i >= 0) db.flash_reviews[i] = { ...db.flash_reviews[i], ...row }; else db.flash_reviews.push(row);
+        return [201, null];
+      }
+      if (table === "flash_logs" && method === "POST") {
+        const card = db.flash_cards.find((c) => c.id === body.card_id);
+        if (!card || !visibleDeck(card.deck_id)) return [400, { message: "Carte introuvable" }];
+        const mineToday = db.flash_logs.filter((f) => f.user_id === user.id && parisDay(f.created_at) === today());
+        const already = mineToday.some((f) => f.card_id === body.card_id && f.xp > 0);
+        const used = mineToday.reduce((n, f) => n + f.xp, 0);
+        const xp = already ? 0 : Math.max(0, Math.min(body.grade === 1 ? 1 : 3, 150 - used));
+        const row = { id: db.flash_logs.length + 1, user_id: user.id, card_id: body.card_id, grade: body.grade, xp, created_at: new Date().toISOString() };
+        db.flash_logs.push(row);
+        return [201, (headers.accept || "").includes("vnd.pgrst.object") ? { xp } : [{ xp }]];
+      }
+      if (method === "GET" && table === "flash_decks") {
+        return [200, db.flash_decks.filter((d) => d.owner === null || d.owner === user.id).sort((a, b) => a.title.localeCompare(b.title))];
+      }
+      if (["flash_reviews", "flash_logs", "flash_cards"].includes(table) && method === "GET") {
+        return [200, db[table].filter((r) => table === "flash_cards" ? visibleDeck(r.deck_id) : r.user_id === user.id)];
+      }
+      return [403, { message: `opération non gérée sur ${table}` }];
+    }
     let rows = table === "questions_with_tags" ? view() : db[table];
     if (!rows) return [404, { message: `table ${table} inconnue` }];
     // Comme la RLS : un dossier programmé et ses questions restent invisibles tant que l'heure
@@ -534,7 +608,8 @@ function createBackend() {
     }
     if (p.startsWith("/storage/v1/object/")) {
       const key = p.replace("/storage/v1/object/", "");
-      if (!["admin", "editor"].includes(db.profiles.find((x) => x.id === user?.id)?.role)) return reply(403, { message: "new row violates row-level security policy" });
+      const ownFlash = user && key.startsWith(`flashcards/${user.id}/`);
+      if (!ownFlash && !["admin", "editor"].includes(db.profiles.find((x) => x.id === user?.id)?.role)) return reply(403, { message: "new row violates row-level security policy" });
       let data = req.postDataBuffer();
       let type = headers["content-type"] || "image/jpeg";
       const boundary = type.match(/boundary=(.+)$/);
