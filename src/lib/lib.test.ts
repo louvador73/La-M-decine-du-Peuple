@@ -416,6 +416,16 @@ describe("nouveautés", () => {
   });
 });
 
+describe("pictogramme des matières", () => {
+  it("Médecine légale a sa balance, distincte de la LCA et du livre par défaut", async () => {
+    const { subjectStyle } = await import("../components/SubjectIcon");
+    const legale = subjectStyle("Médecine légale");
+    expect(legale).toBe(subjectStyle("Medecine legale"));
+    expect(legale).not.toBe(subjectStyle("LCA"));
+    expect(legale).not.toBe(subjectStyle("Une matière inconnue"));
+  });
+});
+
 describe("succès et combos", async () => {
   const { achievements } = await import("./achievements");
   const { bestRun } = await import("./fx");

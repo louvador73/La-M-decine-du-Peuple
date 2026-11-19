@@ -12,6 +12,8 @@ const SUBJECTS: { match: RegExp; color: string; path: string }[] = [
   { match: /locomoteur|loco/i, color: "#d97706", path: "M8.2 15.8 15.8 8.2M8.2 15.8a2.6 2.6 0 1 1-3.6.4 2.6 2.6 0 1 1 .4-3.6M15.8 8.2a2.6 2.6 0 1 1 3.6-.4 2.6 2.6 0 1 1-.4 3.6M8.2 15.8l-2.8-3.2M15.8 8.2l2.8 3.2" },
   // Fiole
   { match: /endocrino|pharmaco|biophy|anapath/i, color: "#7c3aed", path: "M9.5 3.5h5M10.5 3.5v5.2L5.4 18a2 2 0 0 0 1.8 2.9h9.6a2 2 0 0 0 1.8-2.9l-5.1-9.3V3.5M7.6 14.5h8.8" },
+  // Balance de la justice
+  { match: /l[ée]gal/i, color: "#475569", path: "M12 4v16M8 20h8M4 7h16M4 7l-2.5 7a2.5 2.5 0 0 0 5 0zM20 7l-2.5 7a2.5 2.5 0 0 0 5 0z" },
 ];
 const BOOK = { color: "#0f766e", path: "M4 5.5C6.5 4.3 9.5 4.3 12 6c2.5-1.7 5.5-1.7 8-.5V19c-2.5-1.2-5.5-1.2-8 .5-2.5-1.7-5.5-1.7-8-.5zM12 6v13.5" };
 // « Toutes les matières » : quatre carrés

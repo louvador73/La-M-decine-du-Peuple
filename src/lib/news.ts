@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-19", icon: "⚖️", title: "Nouvelle matière : Médecine légale", ue: "Médecine légale", to: "/libre",
+    text: "Les QCM de médecine légale (certificats, secret médical, autopsie, plaies, déontologie…) quittent la LCA et ont leur propre matière dans S'entraîner : le partiel de médecine légale D1 2025-2026 et les annales UNESS." },
   { date: "2026-11-19", icon: "🪙", title: "Des pièces à chaque niveau", to: "/boutique",
     text: "Chaque passage de niveau te rapporte maintenant des pièces : 5 au début, jusqu'à 10 pièces par niveau quand tu montes plus haut. De quoi t'offrir plus vite un avatar ou un gel de série dans la boutique." },
   { date: "2026-11-18", icon: "🔀", title: "Les propositions sont mélangées", to: "/libre",
