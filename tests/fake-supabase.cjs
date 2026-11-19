@@ -145,6 +145,24 @@ function createBackend() {
       return { other_progress: d[mineC ? "opponent_progress" : "challenger_progress"] || 0,
         other_finished: (mineC ? d.opponent_score : d.challenger_score) !== null, total: d.question_ids.length };
     },
+    // Pièces de passage de niveau : même règle que claim_level_rewards() (migration 20261119000000_level_rewards.sql).
+    claim_level_rewards: (me) => {
+      const xp = db.attempts.filter((a) => a.user_id === me).reduce((n, a) => n + 10 + Math.round(10 * a.score), 0)
+        + db.quest_claims.filter((c) => c.user_id === me).reduce((n, c) => n + (c.xp || 0), 0)
+        + db.duels.filter((d) => d.finished_at && [d.challenger, d.opponent].includes(me)).reduce((n, d) => n + (d.winner === me ? 30 : d.winner ? 5 : 10), 0);
+      let lvl = 0, rest = xp;
+      while (rest >= 100 * Math.max(1, lvl)) { rest -= 100 * Math.max(1, lvl); lvl++; }
+      db.level_rewards = db.level_rewards || {};
+      const last = db.level_rewards[me] ?? 0;
+      let total = 0;
+      for (let n = Math.max(1, last + 1); n <= lvl; n++) {
+        const coins = Math.min(10, 5 + Math.floor((n - 1) / 2));
+        if (!db.bonuses.some((x) => x.user_id === me && x.id === `niveau-${n}`)) db.bonuses.push({ user_id: me, id: `niveau-${n}`, label: `Niveau ${n}`, coins, created_at: new Date().toISOString() });
+        total += coins;
+      }
+      db.level_rewards[me] = Math.max(last, lvl);
+      return total;
+    },
     my_duel_xp: (me) => db.duels.filter((d) => d.finished_at && [d.challenger, d.opponent].includes(me)).reduce((n, d) => n + (d.winner === me ? 30 : d.winner ? 5 : 10), 0),
   };
   function streakStatus(uid) {

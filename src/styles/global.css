@@ -1468,3 +1468,12 @@ a.news-item:hover { background: var(--accent-soft); }
 .train-case-name { font-weight: 800; }
 .train-case .muted { grid-column: 1; }
 .train-case-go { grid-column: 2; grid-row: 1 / span 2; font-size: 26px; color: var(--accent); }
+
+/* Pièces gagnées au passage de niveau */
+.celebrate-reward {
+  display: inline-block; margin: 2px auto 12px; padding: 6px 14px; border-radius: 999px;
+  background: #fef3c7; color: #92400e; font-weight: 800; font-size: 1.05rem;
+  animation: reward-pop .5s .3s both cubic-bezier(.2, 1.6, .4, 1);
+}
+@keyframes reward-pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .celebrate-reward { animation: none; } }

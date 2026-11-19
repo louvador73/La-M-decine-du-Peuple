@@ -19,6 +19,11 @@ export function levelFor(xp: number) {
   return { level, into: rest, needed: cost(level) };
 }
 
+// Pièces gagnées en atteignant le niveau n : 5, +1 tous les 2 niveaux, 10 au plus (même règle que level_coins() en base).
+export function levelCoins(n: number): number {
+  return Math.min(10, 5 + Math.floor(Math.max(0, n - 1) / 2));
+}
+
 // XP totale à atteindre pour arriver au niveau n.
 export function xpForLevel(n: number): number {
   let xp = 0;

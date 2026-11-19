@@ -30,8 +30,10 @@ function check(cond, msg) {
   await ctx.route("http://fake.supabase.test/**", backend.route);
   // Écrans de fête (passage de niveau, nouveau succès) : on les ferme dès qu'ils recouvrent la page, et on les compte.
   const celebrations = [];
+  const rewards = [];
   const closeFx = (p) => p.addLocatorHandler(p.locator(".celebrate"), async () => {
     celebrations.push(await p.textContent(".celebrate-title").catch(() => ""));
+    if (await p.isVisible(".celebrate-reward")) rewards.push(await p.textContent(".celebrate-reward"));
     if (celebrations.length <= 2) await p.waitForTimeout(900).then(() => p.screenshot({ path: path.join(OUT, `23-fete-${celebrations.length}.png`) }));
     // Plusieurs écrans peuvent s'enchaîner (succès débloqués ensemble) : on les ferme tous.
     for (let i = 0; i < 10 && await p.isVisible(".celebrate"); i++) {
@@ -1164,6 +1166,8 @@ function check(cond, msg) {
     check(/Succès caché/.test(await page.textContent("[data-ach=noctambule]")) || await page.isVisible("[data-ach=noctambule].on"), "succès : les succès cachés gardent leur secret");
     await page.screenshot({ path: path.join(OUT, "22-succes.png"), fullPage: true });
     check(celebrations.some((t) => /Niveau|grade/.test(t)), `écran de passage de niveau affiché (${celebrations.join(" | ")})`);
+    check(rewards.some((t) => /\+(5|6|7|8|9|10) pièces/.test(t)), `écran de niveau : pièces gagnées affichées (${rewards.join(" | ")})`);
+    check(backend.db.bonuses.some((b) => /^niveau-\d+$/.test(b.id) && b.coins >= 5 && b.coins <= 10), "passage de niveau : pièces versées (bonus « niveau-N »)");
 
     // Onglet « Nouveautés » : un bouton avec le nombre d'annonces nouvelles, la liste s'ouvre au clic
     await page.goto(BASE + "/");

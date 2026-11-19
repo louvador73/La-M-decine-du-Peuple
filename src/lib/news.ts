@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-19", icon: "🪙", title: "Des pièces à chaque niveau", to: "/boutique",
+    text: "Chaque passage de niveau te rapporte maintenant des pièces : 5 au début, jusqu'à 10 pièces par niveau quand tu montes plus haut. De quoi t'offrir plus vite un avatar ou un gel de série dans la boutique." },
   { date: "2026-11-18", icon: "🔀", title: "Les propositions sont mélangées", to: "/libre",
     text: "En QCM et en ancrage, l'ordre des propositions change à chaque session : fini de retenir « c'est B et D », il faut connaître le cours. « Toutes les propositions précédentes sont fausses » reste à la fin, et les dossiers progressifs gardent l'ordre des annales." },
   { date: "2026-11-18", icon: "🎯", title: "S'entraîner, en plus simple", to: "/libre",

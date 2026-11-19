@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { listAttempts, listCards, nextSchedule, recordAnswer, removeFromAncrage, toSchedule } from "../api/progress";
-import { loadWallet } from "../api/shop";
+import { claimLevelRewards, loadWallet } from "../api/shop";
 import { useAuth } from "../auth/AuthProvider";
 import { Celebration, XpPop } from "../components/Celebrate";
 import { ArticleLink } from "../components/ArticleLink";
@@ -8,7 +8,7 @@ import { QuestionView } from "../components/QuestionView";
 import { Spinner } from "../components/ui";
 import { clock, fmtScore, plural, whenLabel } from "../lib/format";
 import { bestRun, COMBO_STEPS, comboLabel, play, setSoundOn, soundOn } from "../lib/fx";
-import { levelFor, rankFor, xpFor } from "../lib/game";
+import { levelCoins, levelFor, rankFor, xpFor } from "../lib/game";
 import { emptyAnswer, isAnswered, overrideCorrect, scoreAnswer, type Adjust, type AnswerValue, type Result } from "../lib/scoring";
 import type { Schedule } from "../lib/srs";
 import { shuffleOptions } from "../lib/shuffle";
@@ -101,6 +101,17 @@ export function StudySession({ mode, questions: rawQuestions, tags, timed, seque
   }, []);
 
   const sessionXp = xpFor(slots.filter((s) => s.result && !s.skipped).map((s) => s.result!));
+  // Pièces de niveau : demandées à la base dès qu'une réponse enregistrée fait passer un niveau.
+  const claimedLevel = useRef<number | null>(null);
+  const committedXp = xpFor(slots.filter((s) => s.committed && s.result && !s.skipped).map((s) => s.result!));
+  useEffect(() => {
+    if (baseXp === null) return;
+    if (claimedLevel.current === null) claimedLevel.current = levelFor(baseXp).level;
+    const lvl = levelFor(baseXp + committedXp).level;
+    if (lvl <= claimedLevel.current) return;
+    claimedLevel.current = lvl;
+    claimLevelRewards().catch(() => undefined); // sinon versées au prochain chargement du portefeuille
+  }, [baseXp, committedXp]);
   useEffect(() => {
     if (baseXp === null) return;
     const lvl = levelFor(baseXp + sessionXp).level;
@@ -295,6 +306,7 @@ export function StudySession({ mode, questions: rawQuestions, tags, timed, seque
       text={rankFor(levelUp) !== rankFor(levelUp - 1)
         ? <>Tu passes <strong>{rankFor(levelUp)}</strong>. Continue comme ça 💪</>
         : <>Tu es toujours <strong>{rankFor(levelUp)}</strong>, encore un peu pour le grade suivant 💪</>}
+      reward={<>+{levelCoins(levelUp)} pièces 🪙</>}
       share={{ pill: "NIVEAU SUPÉRIEUR", big: String(levelUp), title: rankFor(levelUp), subtitle: `${name} vient de passer niveau ${levelUp} sur La Médecine du Peuple 🔥` }}
       message={`🔥 Je viens de passer niveau ${levelUp} (${rankFor(levelUp)}) sur La Médecine du Peuple ! Viens réviser avec moi et me défier en duel ⚔️`}
       fileName={`niveau-${levelUp}.png`}

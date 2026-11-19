@@ -31,8 +31,8 @@ export function XpPop({ amount, good }: { amount: number; good: boolean }) {
 }
 
 // Plein écran de fête : passage de niveau, nouveau succès… avec partage à ses amis.
-export function Celebration({ pill, big, title, text, share, message, fileName, onClose }: {
-  pill: string; big: ReactNode; title: string; text: ReactNode; share?: ShareCard; message?: string; fileName?: string; onClose: () => void;
+export function Celebration({ pill, big, title, text, reward, share, message, fileName, onClose }: {
+  pill: string; big: ReactNode; title: string; text: ReactNode; reward?: ReactNode; share?: ShareCard; message?: string; fileName?: string; onClose: () => void;
 }) {
   const [msg, setMsg] = useState<string | null>(null);
   useEffect(() => {
@@ -48,6 +48,7 @@ export function Celebration({ pill, big, title, text, share, message, fileName, 
         <div className="celebrate-big">{big}</div>
         <h2 className="celebrate-title">{title}</h2>
         <p className="celebrate-text">{text}</p>
+        {reward && <div className="celebrate-reward">{reward}</div>}
         <div className="celebrate-actions">
           {message && <ShareButton message={message} card={share} fileName={fileName} onDone={setMsg} />}
           <button type="button" className="btn primary" onClick={onClose} autoFocus>Continuer</button>
