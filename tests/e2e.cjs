@@ -1395,6 +1395,17 @@ function check(cond, msg) {
       await page.goto(`${BASE}/flashcards`);
       await page.waitForSelector(".flash-deck:has-text('Paquet officiel test')");
       check(await page.isVisible(".train-tabs >> text=Flashcards"), "flashcards : onglet dans S'entraîner, paquet officiel affiché");
+      const titles = await page.locator(".flash-section > h2, .flash-section-head > h2").allTextContents();
+      check(titles.join() === "Mes paquets,Paquets suggérés"
+        && await page.isVisible(".flash-section:has(h2:text-is('Paquets suggérés')) .flash-deck:has-text('Paquet officiel test')"),
+        "flashcards : « Mes paquets » en premier, paquet officiel dans « Paquets suggérés »");
+      await shot("29-flash-suggeres");
+      await page.click(".flash-deck:has-text('Paquet officiel test') button:has-text('+ Ajouter à mes paquets')");
+      await page.waitForSelector(".flash-section:has(.flash-section-head h2:text-is('Mes paquets')) .flash-deck:has-text('Paquet officiel test')");
+      check(backend.db.flash_follows.length === 1, "paquet suggéré ajouté à « Mes paquets »");
+      await page.click(".flash-deck:has-text('Paquet officiel test') button:has-text('Retirer de mes paquets')");
+      await page.waitForSelector(".flash-section:has(h2:text-is('Paquets suggérés')) .flash-deck:has-text('Paquet officiel test')");
+      check(backend.db.flash_follows.length === 0, "« Retirer de mes paquets » : le paquet repart dans les suggestions");
       await page.click("button:has-text(\"+ Importer d'Anki\")");
       await page.waitForSelector(".anki-guide");
       await page.setInputFiles(".anki-import input[type=file]", apkg);

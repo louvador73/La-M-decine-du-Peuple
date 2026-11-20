@@ -5,7 +5,7 @@
 const { randomUUID } = require("node:crypto");
 
 function createBackend() {
-  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], ecg_cards: [], question_reports: [], feedback: [], vocab_words: [], sheet_reads: [], quest_claims: [], bonuses: [], streak_freezes: [], friendships: [], duels: [], flash_decks: [], flash_cards: [], flash_reviews: [], flash_logs: [],
+  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], ecg_cards: [], question_reports: [], feedback: [], vocab_words: [], sheet_reads: [], quest_claims: [], bonuses: [], streak_freezes: [], friendships: [], duels: [], flash_decks: [], flash_cards: [], flash_reviews: [], flash_logs: [], flash_follows: [],
     // Extrait du catalogue de la migration 20261025050000_shop.sql.
     shop_items: [
       { id: "cadre-soutien", kind: "frame", name: "Soutien", description: "Offert aux personnes qui soutiennent le site par un don.", price: 0, style: { a: "#0f766e", b: "#5eead4", emblem: "soutien", exclusive: true }, available: false, position: 0 },
@@ -357,6 +357,19 @@ function createBackend() {
         const row = { id: db.flash_logs.length + 1, user_id: user.id, card_id: body.card_id, grade: body.grade, xp, created_at: new Date().toISOString() };
         db.flash_logs.push(row);
         return [201, (headers.accept || "").includes("vnd.pgrst.object") ? { xp } : [{ xp }]];
+      }
+      if (table === "flash_follows") {
+        if (method === "GET") return [200, db.flash_follows.filter((f) => f.user_id === user.id)];
+        if (method === "POST") {
+          if (!db.flash_decks.some((d) => d.id === body.deck_id && d.owner === null)) return [403, { message: "new row violates row-level security policy" }];
+          if (!db.flash_follows.some((f) => f.user_id === user.id && f.deck_id === body.deck_id)) db.flash_follows.push({ user_id: user.id, deck_id: body.deck_id, created_at: new Date().toISOString() });
+          return [201, null];
+        }
+        if (method === "DELETE") {
+          const id = (new Map(params).get("deck_id") || "").replace(/^eq\./, "");
+          db.flash_follows = db.flash_follows.filter((f) => !(f.user_id === user.id && f.deck_id === id));
+          return [204, null];
+        }
       }
       if (method === "GET" && table === "flash_decks") {
         return [200, db.flash_decks.filter((d) => d.owner === null || d.owner === user.id).sort((a, b) => a.title.localeCompare(b.title))];

@@ -1558,3 +1558,9 @@ a.news-item:hover { background: var(--accent-soft); }
 .anki-preview { margin-top: 14px; display: grid; gap: 10px; }
 .anki-preview-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
 .anki-preview-card { border: 1px solid var(--line); border-radius: 12px; padding: 10px; font-size: .9rem; max-height: 180px; overflow: hidden; }
+.flash-deck-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+.flash-deck-actions .flash-deck-del { margin: 0 0 0 auto; }
+.flash-add { padding: 6px 12px; font-size: .85rem; }
+.flash-deck.suggested .flash-deck-main { border-style: dashed; border-bottom-style: solid; }
+.flash-deck-ue { display: flex; align-items: center; gap: 6px; font-size: .75rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+.flash-deck-ue svg { width: 18px; height: 18px; }

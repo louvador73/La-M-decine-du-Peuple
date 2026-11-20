@@ -88,3 +88,17 @@ export async function uploadFlashImage(folder: string, name: string, data: Uint8
   if (error) throw new Error(error.message);
   return supabase.storage.from("flashcards").getPublicUrl(path).data.publicUrl;
 }
+
+// Paquets officiels ajoutés à « Mes paquets » (migration 20261120000000_flash_follows.sql).
+export async function listFollows(): Promise<Set<string>> {
+  const rows = must(await supabase.from("flash_follows").select("deck_id")) as { deck_id: string }[];
+  return new Set(rows.map((r) => r.deck_id));
+}
+
+export async function followDeck(deckId: string) {
+  must(await supabase.from("flash_follows").upsert({ deck_id: deckId }, { onConflict: "user_id,deck_id", ignoreDuplicates: true }));
+}
+
+export async function unfollowDeck(deckId: string) {
+  must(await supabase.from("flash_follows").delete().eq("deck_id", deckId));
+}
