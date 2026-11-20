@@ -1,5 +1,6 @@
 // Lecture et écriture du contenu : QCM, tags, banques.
 import { must, supabase } from "../lib/supabase";
+import { invalidate, LIBRARY } from "../lib/dataCache";
 import type { TagRef } from "../lib/importFormat";
 import type { Bank, CaseFile, CaseRank, Question, QuestionOption, QuestionType, Tag } from "../types";
 
@@ -61,15 +62,18 @@ export async function saveQuestion(id: string | null, input: QuestionInput, tagI
   const row: { id: string } = id
     ? must(await supabase.from("questions").update(input).eq("id", id).select("id").single())
     : must(await supabase.from("questions").insert(input).select("id").single());
+  invalidate(LIBRARY);
   await setQuestionTags(row.id, tagIds);
   return row.id;
 }
 
 export async function setQuestionTags(questionId: string, tagIds: string[]) {
-  must(await supabase.from("question_tags").delete().eq("question_id", questionId));
-  if (tagIds.length) {
-    must(await supabase.from("question_tags").insert(tagIds.map((tag_id) => ({ question_id: questionId, tag_id }))));
-  }
+  try {
+    must(await supabase.from("question_tags").delete().eq("question_id", questionId));
+    if (tagIds.length) {
+      must(await supabase.from("question_tags").insert(tagIds.map((tag_id) => ({ question_id: questionId, tag_id }))));
+    }
+  } finally { invalidate(LIBRARY); }
 }
 
 // Ajoute et retire des tags sur plusieurs QCM d'un coup. Les tags actuels de chaque QCM (tag_ids)
@@ -78,21 +82,25 @@ export async function bulkSetTags(
   questions: { id: string; tag_ids: string[] }[], add: string[], remove: string[],
 ) {
   const rows = questions.flatMap((q) => add.filter((t) => !q.tag_ids.includes(t)).map((tag_id) => ({ question_id: q.id, tag_id })));
-  for (let i = 0; i < rows.length; i += CHUNK * 5) {
-    must(await supabase.from("question_tags").insert(rows.slice(i, i + CHUNK * 5)));
-  }
-  if (remove.length) {
-    const ids = questions.map((q) => q.id);
-    for (let i = 0; i < ids.length; i += CHUNK) {
-      must(await supabase.from("question_tags").delete().in("question_id", ids.slice(i, i + CHUNK)).in("tag_id", remove));
+  try {
+    for (let i = 0; i < rows.length; i += CHUNK * 5) {
+      must(await supabase.from("question_tags").insert(rows.slice(i, i + CHUNK * 5)));
     }
-  }
+    if (remove.length) {
+      const ids = questions.map((q) => q.id);
+      for (let i = 0; i < ids.length; i += CHUNK) {
+        must(await supabase.from("question_tags").delete().in("question_id", ids.slice(i, i + CHUNK)).in("tag_id", remove));
+      }
+    }
+  } finally { invalidate(LIBRARY); }
 }
 
 export async function deleteQuestions(ids: string[]) {
-  for (let i = 0; i < ids.length; i += CHUNK) {
-    must(await supabase.from("questions").delete().in("id", ids.slice(i, i + CHUNK)));
-  }
+  try {
+    for (let i = 0; i < ids.length; i += CHUNK) {
+      must(await supabase.from("questions").delete().in("id", ids.slice(i, i + CHUNK)));
+    }
+  } finally { invalidate(LIBRARY); }
 }
 
 // ---------- Tags ----------
@@ -110,11 +118,14 @@ export async function tagUsage(): Promise<Map<string, number>> {
 
 export async function saveTag(id: string | null, t: Omit<Tag, "id">): Promise<Tag> {
   const q = id ? supabase.from("tags").update(t).eq("id", id) : supabase.from("tags").insert(t);
-  return must(await q.select("id, name, category, color").single()) as Tag;
+  const saved = must(await q.select("id, name, category, color").single()) as Tag;
+  invalidate(LIBRARY);
+  return saved;
 }
 
 export async function deleteTag(id: string) {
   must(await supabase.from("tags").delete().eq("id", id));
+  invalidate(LIBRARY);
 }
 
 // Retrouve les tags par catégorie + nom, et crée ceux qui n'existent pas.
@@ -127,6 +138,7 @@ export async function ensureTags(refs: TagRef[], existing: Tag[]): Promise<Tag[]
       .insert(missing.map((r) => ({ name: r.name, category: r.category })))
       .select("id, name, category, color")) as Tag[];
     created.forEach((t) => known.set(key(t), t));
+    invalidate(LIBRARY);
   }
   return refs.map((r) => known.get(key(r))!).filter(Boolean);
 }
@@ -146,11 +158,14 @@ export async function bankUsage(): Promise<Map<string, number>> {
 
 export async function saveBank(id: string | null, b: Omit<Bank, "id">): Promise<Bank> {
   const q = id ? supabase.from("banks").update(b).eq("id", id) : supabase.from("banks").insert(b);
-  return must(await q.select("id, name, description").single()) as Bank;
+  const saved = must(await q.select("id, name, description").single()) as Bank;
+  invalidate(LIBRARY);
+  return saved;
 }
 
 export async function deleteBank(id: string) {
   must(await supabase.from("banks").delete().eq("id", id));
+  invalidate(LIBRARY);
 }
 
 export async function ensureBank(name: string, banks: Bank[]): Promise<Bank> {
@@ -172,11 +187,13 @@ export async function caseRanking(caseId: string): Promise<CaseRank[]> {
 
 export async function saveCase(id: string, c: Pick<CaseFile, "title" | "intro" | "no_ancrage">) {
   must(await supabase.from("case_files").update(c).eq("id", id));
+  invalidate(LIBRARY);
 }
 
 // Supprime aussi les questions du dossier.
 export async function deleteCase(id: string) {
   must(await supabase.from("case_files").delete().eq("id", id));
+  invalidate(LIBRARY);
 }
 
 // Questions d'un dossier, dans l'ordre où elles se débloquent.

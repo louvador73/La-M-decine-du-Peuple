@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { deckCards, recordFlash, type FlashCard, type FlashDeck } from "../api/flash";
 import { claimLevelRewards, loadWallet } from "../api/shop";
-import { listAttempts } from "../api/progress";
+import { loadProgress } from "../api/progress";
 import { useAuth } from "../auth/AuthProvider";
 import { Celebration, XpPop } from "../components/Celebrate";
 import { ErrorBox, Spinner } from "../components/ui";
@@ -62,7 +62,7 @@ export function FlashReview({ deck, onExit }: { deck: FlashDeck; onExit: () => v
 
   useEffect(() => { start().catch((e: Error) => setError(e.message)); }, [start]);
   useEffect(() => {
-    Promise.all([listAttempts(), loadWallet()]).then(([a, w]) => {
+    Promise.all([loadProgress(profile?.id), loadWallet()]).then(([{ attempts: a }, w]) => {
       const xp = xpFor(a) + w.earnedXp;
       shownLevel.current = levelFor(xp).level;
       setBaseXp(xp);

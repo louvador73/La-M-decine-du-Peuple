@@ -1,5 +1,6 @@
 // Signalements de QCM : envoyés par les joueurs, traités par les rédacteurs.
 import { must, supabase } from "../lib/supabase";
+import { invalidate, LIBRARY } from "../lib/dataCache";
 
 export type ReportReason = "correction" | "inexact" | "hors_cours" | "ambigu" | "inutile" | "autre";
 export type ReportStatus = "ouvert" | "corrige" | "rejete";
@@ -26,6 +27,7 @@ export interface QuestionReport {
 export async function reportQuestion(questionId: string, reason: ReportReason, comment: string): Promise<void> {
   const { error } = await supabase.from("question_reports").insert({ question_id: questionId, reason, comment: comment.trim() || null });
   // Déjà signalé par ce joueur et pas encore traité : on considère que c'est noté.
+  invalidate(LIBRARY); // le QCM signalé sort de la bibliothèque du joueur
   if (error && error.code !== "23505") throw new Error(error.message);
 }
 
@@ -42,4 +44,5 @@ export async function listReports(status: ReportStatus = "ouvert"): Promise<Ques
 
 export async function resolveReports(ids: string[], status: Exclude<ReportStatus, "ouvert">): Promise<void> {
   must(await supabase.from("question_reports").update({ status, resolved_at: new Date().toISOString() }).in("id", ids));
+  invalidate(LIBRARY);
 }

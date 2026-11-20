@@ -2,11 +2,12 @@ import { useMemo } from "react";
 import { useAuth } from "../auth/AuthProvider";
 import { listBanks, listCases, listQuestions, listTags } from "../api/content";
 import { getMySettings, listPromos } from "../api/leaderboard";
-import { listAttempts, listCards } from "../api/progress";
+import { fetchProgress, progressKey } from "../api/progress";
 import type { Attempt, Bank, Card, CaseFile, Profile, Question, Tag } from "../types";
 import { myOpenReports } from "../api/reports";
 import { DEFAULT_LEVEL, scopeLibrary, withoutReported } from "./levels";
-import { useAsync } from "./useAsync";
+import { useCachedAsync } from "./useAsync";
+import { LIBRARY } from "./dataCache";
 
 export interface Library {
   questions: Question[];
@@ -40,12 +41,14 @@ export async function hiddenUeNames(profile: Profile | null): Promise<Set<string
 // les QCM qu'il a signalés (non traités) sont mis de côté. Les pages d'administration passent { all: true } pour tout voir.
 export function useLibrary({ all = false }: { all?: boolean } = {}) {
   const { profile } = useAuth();
-  const res = useAsync(async () => {
+  // Gardée en mémoire entre les pages (src/lib/dataCache.ts) : un seul téléchargement de la bibliothèque par session,
+  // refait après 5 minutes ou dès qu'un contenu / un signalement change.
+  const res = useCachedAsync(`${LIBRARY}${profile?.id ?? "anon"}:${profile?.role ?? ""}:${all ? "all" : "own"}`, async () => {
     const [questions, tags, banks, cases, level, reported] = await Promise.all(
       [listQuestions(), listTags(), listBanks(), listCases(), all ? null : myLevel(profile),
         all || !profile ? new Set<string>() : myOpenReports(profile.id)] as const);
     return withoutReported(scopeLibrary({ questions, tags, banks, cases }, level), reported);
-  }, [all, profile?.id, profile?.role]);
+  });
   const lib = useMemo<Library | null>(() => res.data && {
     ...res.data,
     tagById: new Map(res.data.tags.map((t) => [t.id, t])),
@@ -61,10 +64,10 @@ export interface Progress {
 }
 
 export function useProgress() {
-  const res = useAsync(async () => {
-    const [cards, attempts] = await Promise.all([listCards(), listAttempts()]);
-    return { cards, attempts };
-  }, []);
+  const { profile } = useAuth();
+  // Idem : cartes et historique chargés une fois, puis réutilisés ; toute réponse enregistrée ou changement d'ancrage
+  // (api/progress.ts) les invalide, et reload() force un rechargement.
+  const res = useCachedAsync(progressKey(profile?.id), fetchProgress);
   const progress = useMemo<Progress | null>(() => {
     if (!res.data) return null;
     const lastByQuestion = new Map<string, Attempt>();

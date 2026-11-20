@@ -5,6 +5,7 @@ import { QuestionView } from "../components/QuestionView";
 import { ErrorBox, Spinner } from "../components/ui";
 import { CLAUDE_PROMPT, parseImport, parseTag, tagLabel, type CaseDraft, type QuestionDraft } from "../lib/importFormat";
 import { plural } from "../lib/format";
+import { invalidate, LIBRARY } from "../lib/dataCache";
 import { must, supabase } from "../lib/supabase";
 import { useLibrary } from "../lib/useLibrary";
 import type { Question } from "../types";
@@ -96,6 +97,7 @@ export function ImportAdmin() {
         + `${b ? ` dans « ${b.name} »` : ""}.`);
       setText("");
       setImages([]);
+      invalidate(LIBRARY);
       reload();
     } catch (e) {
       setFailure(`Import interrompu : ${(e as Error).message}. Les QCM déjà enregistrés restent dans la banque.`);

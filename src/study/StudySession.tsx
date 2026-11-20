@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { listAttempts, listCards, nextSchedule, recordAnswer, removeFromAncrage, toSchedule } from "../api/progress";
+import { loadProgress, nextSchedule, recordAnswer, removeFromAncrage, toSchedule } from "../api/progress";
 import { claimLevelRewards, loadWallet } from "../api/shop";
 import { useAuth } from "../auth/AuthProvider";
 import { Celebration, XpPop } from "../components/Celebrate";
@@ -91,8 +91,9 @@ export function StudySession({ mode, questions: rawQuestions, tags, timed, seque
   const [sound, setSound] = useState(soundOn);
 
   useEffect(() => {
-    Promise.all([listAttempts(), loadWallet()])
-      .then(([attempts, wallet]) => {
+    // Historique et cartes : ceux déjà en mémoire (cache partagé avec les pages), sans retélécharger tout l'historique.
+    Promise.all([loadProgress(profile?.id), loadWallet()])
+      .then(([{ attempts }, wallet]) => {
         const xp = xpFor(attempts) + wallet.earnedXp;
         shownLevel.current = levelFor(xp).level;
         setBaseXp(xp);
@@ -123,8 +124,8 @@ export function StudySession({ mode, questions: rawQuestions, tags, timed, seque
   }, [baseXp, sessionXp]);
 
   useEffect(() => {
-    listCards()
-      .then((cards) => setSchedules(new Map(cards.map((c) => [c.question_id, toSchedule(c)]))))
+    loadProgress(profile?.id)
+      .then(({ cards }) => setSchedules(new Map(cards.map((c) => [c.question_id, toSchedule(c)]))))
       .catch((e: Error) => setError(e.message));
   }, []);
 

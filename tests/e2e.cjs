@@ -401,6 +401,7 @@ function check(cond, msg) {
 
     // Ancrage : on avance le temps en rendant toutes les cartes dues
     backend.db.cards.forEach((c) => { c.due = new Date(Date.now() - 86400000).toISOString(); });
+    await page.reload(); // modification faite directement en base : le cache en mémoire du navigateur repart de zéro
     await page.click(".nav >> text=Accueil");
     await page.waitForSelector("[data-quest=ancrage] .quest-count");
     const due = Number(await page.textContent("[data-quest=ancrage] .quest-count"));
@@ -412,6 +413,15 @@ function check(cond, msg) {
     check(Number(await page.textContent(".player-badge")) >= 0, "niveau du joueur affiché");
     // Parcours façon jeu (onglet à part, pas sur l'accueil) : unités de l'UE, leçons de 10 QCM, la leçon en cours se lance depuis l'onglet.
     check(!(await page.isVisible(".path")), "accueil : le parcours n'encombre plus l'accueil");
+    // Cache en mémoire : changer de page ne retélécharge ni la bibliothèque de QCM ni la progression (cartes, historique).
+    const refetch = { library: 0, cards: 0, attempts: 0 };
+    const onRequest = (r) => {
+      const u = r.url();
+      if (u.includes("/questions_with_tags")) refetch.library++;
+      else if (u.includes("/rest/v1/cards")) refetch.cards++;
+      else if (u.includes("/rest/v1/attempts")) refetch.attempts++;
+    };
+    page.on("request", onRequest);
     await page.click(".nav >> text=Parcours");
     await page.waitForSelector(".path");
     check(await page.isVisible(".path .unit-banner") && await page.isVisible(".node.current"), "onglet Parcours : la leçon en cours");
@@ -419,6 +429,10 @@ function check(cond, msg) {
     await page.click(".node.current");
     await page.waitForSelector(".session >> text=leçon");
     check(true, "parcours : la leçon se lance en mode libre");
+    // (en quittant, la page redemande volontairement ses données : une écriture peut encore être en cours)
+    page.off("request", onRequest);
+    check(refetch.library === 0 && refetch.cards === 0 && refetch.attempts === 0,
+      `cache : Accueil → Parcours → lancement d'une leçon sans retélécharger la bibliothèque ni la progression (${JSON.stringify(refetch)})`);
     await page.click(".session button.link:has-text('Quitter')");
     await page.waitForSelector(".path");
     await page.click(".nav >> text=Accueil");
