@@ -27,6 +27,11 @@ Règles validées par Lounis (03/11/2026). À suivre pour toute nouvelle série 
 - Dans le fichier texte, une ligne `% Facile`, `% Moyen` ou `% Difficile` s'applique aux questions qui suivent (tag de catégorie « Difficulté »). Si le fichier en contient une, toutes les questions doivent en avoir.
 - Sur le site, S'entraîner → QCM propose l'étape « Difficulté » (Toutes / Facile / Moyen / Difficile). Les QCM déjà en ligne au 15/11 ont été classés par `seed/qcm-ia/difficulte-existants.sql` : annales des profs et dossiers progressifs → Difficile, le reste → Moyen.
 
+## 3 ter. Nombre de bonnes réponses (règle de Lounis du 20/11/2026)
+- Les QCM à réponses multiples avaient trop souvent 4 ou 5 bonnes réponses (moyenne 3,1) : trop faciles. Viser la répartition des annales des profs : **surtout 1 à 3 bonnes réponses (moyenne ~2,5)**, 4 bonnes réponses rare (≤ 15 % d'un chapitre), **5 bonnes réponses jamais** (préférer « toutes les propositions précédentes sont fausses » ou un vrai piège).
+- Les fausses propositions sont des pièges plausibles tirés du cours (inversion, mauvais chiffre ou seuil, mauvais germe, mauvais traitement, « toujours / jamais »), jamais une absurdité.
+- `import_qcm_ia.py` refuse un QRM à 5 bonnes réponses et un chapitre où plus de 15 % des QRM en ont 4.
+
 ## 4. Correction
 - Chaque proposition a son explication : « Vrai : … » ou « Faux : … », en une phrase, qui cite la notion du cours.
 - Les propositions des QCM isolés sont mélangées sur le site (18/11) : ne jamais citer la lettre d'un item dans un corrigé ou un commentaire (« l'item est faux », ou nommer la proposition par son contenu). Seuls les dossiers progressifs gardent leur ordre.

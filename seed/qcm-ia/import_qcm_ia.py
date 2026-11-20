@@ -39,6 +39,12 @@ for b in blocks:
         if x['single']: assert len(good) == 1, (n, 'QRU à plusieurs réponses')
         for o in x['opts']:
             assert o[2] and o[2].startswith('Vrai' if o[1] else 'Faux'), (n, 'explication', o[0][:40])
+        # Règle du 20/11 : pas de QRM à 5 bonnes réponses (voir GUIDE.md § 3 ter).
+        if not x['single']: assert len(good) < 5, (n, '5 bonnes réponses : trop facile', x['stem'][:50])
+# Règle du 20/11 : au plus 15 % des QRM du chapitre avec 4 bonnes réponses.
+_qrm = [x for b in blocks for x in b['qs'] if x['kind'] != 'R' and not x['single']]
+_four = [x for x in _qrm if sum(1 for o in x['opts'] if o[1]) == 4]
+assert not _qrm or len(_four) <= max(1, round(0.15 * len(_qrm))), ('trop de QRM à 4 bonnes réponses', len(_four), 'sur', len(_qrm))
 if '--json' in sys.argv:
     qs, cs, pos = [], [], 0
     for bi, b in enumerate(blocks):
