@@ -9,6 +9,7 @@ import { sanitizeHtml } from "../lib/sanitize";
 import { DAY, startOfDay } from "../lib/srs";
 import { CardEditor } from "./CardEditor";
 import { CardMenu } from "./CardMenu";
+import { inSubdeck, subdeckTree } from "../lib/subdecks";
 
 type Filter = "all" | "new" | "due" | "learned" | "suspended";
 export type CardState = "new" | "due" | "learned" | "suspended";
@@ -33,20 +34,27 @@ export function DeckBrowser({ deck, onExit, onReview }: { deck: FlashDeck; onExi
   const [editing, setEditing] = useState<string | "new" | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [limit, setLimit] = useState(100);
+  const [sub, setSub] = useState("");
 
   const load = () => deckCards(deck.id).then(setCards).catch((e: Error) => setError(e.message));
   useEffect(() => { load(); }, [deck.id]);
 
+  const subRows = useMemo(() => {
+    const n = new Map<string, number>();
+    for (const c of cards ?? []) if (c.subdeck) n.set(c.subdeck, (n.get(c.subdeck) ?? 0) + 1);
+    return subdeckTree([...n].map(([subdeck, k]) => ({ subdeck, cards: k, seen: 0, due: 0 })));
+  }, [cards]);
+  const inSub = (c: FlashCard) => !sub || inSubdeck(c.subdeck, sub);
   const counts = useMemo(() => {
     const n = { all: 0, new: 0, due: 0, learned: 0, suspended: 0 } as Record<Filter, number>;
-    for (const c of cards ?? []) { n.all++; n[cardState(c)]++; }
+    for (const c of cards ?? []) if (inSub(c)) { n.all++; n[cardState(c)]++; }
     return n;
-  }, [cards]);
+  }, [cards, sub]);
   const shown = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return (cards ?? []).filter((c) => (filter === "all" || cardState(c) === filter)
+    return (cards ?? []).filter((c) => inSub(c) && (filter === "all" || cardState(c) === filter)
       && (!needle || text(c.front + " " + c.back).toLowerCase().includes(needle)));
-  }, [cards, q, filter]);
+  }, [cards, q, filter, sub]);
 
   if (error && !cards) return <ErrorBox message={error} />;
   if (!cards) return <Spinner />;
@@ -85,6 +93,12 @@ export function DeckBrowser({ deck, onExit, onReview }: { deck: FlashDeck; onExi
       {error && <div className="alert bad">{error}</div>}
 
       <div className="flash-browser-tools">
+        {subRows.length > 0 && (
+          <select className="input flash-browser-sub" value={sub} onChange={(e) => setSub(e.target.value)} aria-label="Sous-paquet">
+            <option value="">Tous les sous-paquets</option>
+            {subRows.map((r) => <option key={r.path} value={r.path}>{"\u00a0\u00a0".repeat(r.depth) + r.name} ({r.cards})</option>)}
+          </select>
+        )}
         <input className="input" type="search" placeholder="Rechercher dans les cartes…" value={q} onChange={(e) => setQ(e.target.value)} />
         {writable && editing !== "new" && <button type="button" className="btn" onClick={() => setEditing("new")}>+ Ajouter une carte</button>}
       </div>
@@ -100,8 +114,9 @@ export function DeckBrowser({ deck, onExit, onReview }: { deck: FlashDeck; onExi
         <CardEditor title="Nouvelle carte" front="" back="" saveLabel="Ajouter" onCancel={() => setEditing(null)}
           onSave={async (front, back) => {
             const pos = cards.reduce((m, c) => Math.max(m, c.pos), -1) + 1;
-            const id = await addCard(deck.id, pos, front, back);
-            setCards((l) => [...(l ?? []), { id, pos, front, back, schedule: null, suspended: false }]);
+            const subdeck = sub || null;
+            const id = await addCard(deck.id, pos, front, back, subdeck);
+            setCards((l) => [...(l ?? []), { id, pos, front, back, schedule: null, suspended: false, subdeck }]);
             setEditing(null);
           }} />
       )}
@@ -130,6 +145,7 @@ export function DeckBrowser({ deck, onExit, onReview }: { deck: FlashDeck; onExi
               </div>
               <div className="flash-browser-actions">
                 <span className={`flash-state ${st}`}>{STATE_LABEL[st]}</span>
+                {c.subdeck && !sub && <span className="muted small flash-browser-subname">{c.subdeck.split("::").join(" › ")}</span>}
               </div>
               <CardMenu disabled={busy === c.id} items={[
                 ...(writable ? [{ label: "✏️ Modifier", onClick: () => setEditing(c.id) }] : []),

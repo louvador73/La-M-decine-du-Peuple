@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { deckStats, deleteDeck, followDeck, listDecks, listFollows, unfollowDeck, type DeckStats, type FlashDeck } from "../api/flash";
+import { deckStats, deleteDeck, followDeck, listDecks, listFollows, subdeckStats, unfollowDeck, type DeckStats, type FlashDeck } from "../api/flash";
 import { useAuth } from "../auth/AuthProvider";
 import { SubjectIcon } from "../components/SubjectIcon";
 import { TrainingHeader } from "../components/TrainingHeader";
@@ -8,6 +8,7 @@ import { Empty, ErrorBox, Spinner } from "../components/ui";
 import { DeckBrowser } from "../flash/DeckBrowser";
 import { FlashReview, NEW_PER_SESSION } from "../flash/FlashReview";
 import { plural } from "../lib/format";
+import { subdeckTree, type SubdeckRow } from "../lib/subdecks";
 import { useAsync } from "../lib/useAsync";
 import { useLibrary } from "../lib/useLibrary";
 
@@ -19,8 +20,11 @@ export function FlashcardsPage() {
   const { profile } = useAuth();
   const { lib, error: libError } = useLibrary();
   const data = useAsync(async () => {
-    const [decks, stats, follows] = await Promise.all([listDecks(), deckStats(), listFollows()]);
-    return { decks, stats: new Map(stats.map((s) => [s.deck_id, s])), follows };
+    const [decks, stats, follows, subs] = await Promise.all([listDecks(), deckStats(), listFollows(), subdeckStats()]);
+    const byDeck = new Map<string, typeof subs>();
+    for (const s of subs) byDeck.set(s.deck_id, [...(byDeck.get(s.deck_id) ?? []), s]);
+    const trees = new Map([...byDeck].map(([id, list]) => [id, subdeckTree(list)]));
+    return { decks, stats: new Map(stats.map((s) => [s.deck_id, s])), follows, trees };
   }, []);
   const [params, setParams] = useSearchParams();
   const [importing, setImporting] = useState(false);
@@ -50,7 +54,8 @@ export function FlashcardsPage() {
   if (!lib || !data.data) return <Spinner />;
 
   if (running) {
-    return <FlashReview key={running.id} deck={running} onExit={() => { setParams({}); data.reload(); }}
+    const sous = params.getAll("sous");
+    return <FlashReview key={running.id + sous.join("|")} deck={running} subdecks={sous} onExit={() => { setParams({}); data.reload(); }}
       onBrowse={() => setParams({ cartes: running.id })} />;
   }
   if (browsing) {
@@ -106,7 +111,9 @@ export function FlashcardsPage() {
         <div className="flash-decks">
           {mine.map((d) => (
             <DeckTile key={d.id} deck={d} stats={stats.get(d.id)} label={d.owner === null ? ueName(d) : undefined}
+              subdecks={data.data!.trees.get(d.id)}
               onOpen={() => setParams({ paquet: d.id })}
+              onOpenSub={(paths) => setParams({ paquet: d.id, sous: paths })}
               actions={<>
                 <button type="button" className="link flash-deck-cards" onClick={() => setParams({ cartes: d.id })}>📋 Cartes</button>
                 {d.owner === null
@@ -141,8 +148,9 @@ export function FlashcardsPage() {
   );
 }
 
-function DeckTile({ deck, stats, label, suggested, onOpen, actions }: {
-  deck: FlashDeck; stats?: DeckStats; label?: string; suggested?: boolean; onOpen: () => void; actions?: React.ReactNode;
+function DeckTile({ deck, stats, label, suggested, subdecks, onOpen, onOpenSub, actions }: {
+  deck: FlashDeck; stats?: DeckStats; label?: string; suggested?: boolean; subdecks?: SubdeckRow[];
+  onOpen: () => void; onOpenSub?: (paths: string[]) => void; actions?: React.ReactNode;
 }) {
   const total = stats?.cards ?? 0;
   const due = stats?.due ?? 0;
@@ -164,7 +172,54 @@ function DeckTile({ deck, stats, label, suggested, onOpen, actions }: {
           </>
         )}
       </button>
+      {!suggested && subdecks && subdecks.length > 0 && onOpenSub && <SubdeckList rows={subdecks} onOpen={onOpenSub} />}
+      {suggested && subdecks && subdecks.length > 0 && (
+        <span className="flash-deck-meta">{plural(subdecks.filter((r) => r.depth === 0).length, "sous-paquet")}</span>
+      )}
       {actions && <div className="flash-deck-actions">{actions}</div>}
+    </div>
+  );
+}
+
+// Sous-paquets d'un paquet, comme l'arbre d'Anki : réviser un sous-paquet seul (avec les siens),
+// ou cocher plusieurs sous-paquets pour les réviser ensemble.
+function SubdeckList({ rows, onOpen }: { rows: SubdeckRow[]; onOpen: (paths: string[]) => void }) {
+  const [open, setOpen] = useState(false);
+  const [picked, setPicked] = useState<string[]>([]);
+  const top = rows.filter((r) => r.depth === 0).length;
+  // Cocher un sous-paquet couvre déjà ses enfants : on ne garde que les plus hauts cochés.
+  const covered = (path: string) => picked.some((p) => path !== p && path.startsWith(p + "::"));
+  const toggle = (path: string) => setPicked((l) => l.includes(path) ? l.filter((p) => p !== path) : [...l.filter((p) => !p.startsWith(path + "::")), path]);
+  return (
+    <div className="flash-subdecks">
+      <button type="button" className="link flash-subdecks-toggle" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        {open ? "▾" : "▸"} {plural(top, "sous-paquet")}
+      </button>
+      {open && (
+        <>
+          <ul className="flash-subdeck-list">
+            {rows.map((r) => {
+              const fresh = r.cards - r.seen;
+              return (
+                <li key={r.path} className="flash-subdeck" style={{ paddingLeft: `${r.depth * 18}px` }}>
+                  <input type="checkbox" aria-label={`Choisir ${r.name}`} checked={picked.includes(r.path) || covered(r.path)}
+                    disabled={covered(r.path)} onChange={() => toggle(r.path)} />
+                  <button type="button" className="flash-subdeck-name" title="Réviser ce sous-paquet" onClick={() => onOpen([r.path])}>{r.name}</button>
+                  <span className="flash-subdeck-counts">
+                    <span className={"flash-due" + (r.due ? " on" : "")} title="À revoir">{r.due}</span>
+                    <span className="flash-fresh" title="Nouvelles">{fresh}</span>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="flash-subdeck-actions">
+            {picked.length
+              ? <button type="button" className="btn primary flash-add" onClick={() => onOpen(picked)}>Réviser la sélection ({plural(picked.length, "sous-paquet")})</button>
+              : <span className="muted small">Touche un nom pour le réviser seul, ou coche plusieurs sous-paquets pour les réviser ensemble.</span>}
+          </div>
+        </>
+      )}
     </div>
   );
 }

@@ -81,7 +81,7 @@ export function AnkiImport({ ues, onDone, onCancel }: { ues: Tag[]; onDone: (dec
       };
       const cards = parsed.cards
         .filter((c) => !(skipQcm && isQcmCard(c)))
-        .map((c) => ({ front: sanitizeHtml(c.front, img).slice(0, 20000), back: sanitizeHtml(c.back, img).slice(0, 20000) }))
+        .map((c) => ({ front: sanitizeHtml(c.front, img).slice(0, 20000), back: sanitizeHtml(c.back, img).slice(0, 20000), subdeck: c.deck ?? null }))
         .filter((c) => c.front.replace(/<[^>]*>/g, "").trim() || /<img/.test(c.front));
       setBusy("Création du paquet…");
       const deck = await createDeck({
@@ -100,6 +100,7 @@ export function AnkiImport({ ues, onDone, onCancel }: { ues: Tag[]; onDone: (dec
   const qcmCount = parsed ? parsed.cards.filter(isQcmCard).length : 0;
   const kept = parsed ? parsed.cards.length - (skipQcm ? qcmCount : 0) : 0;
   const preview = parsed?.cards.filter((c) => !(skipQcm && isQcmCard(c))).slice(0, 3) ?? [];
+  const subCount = parsed ? new Set(parsed.cards.map((c) => c.deck?.split("::")[0]).filter(Boolean)).size : 0;
   const missing = parsed ? [...parsed.media.keys()].filter((n) => !imageType(n)).length : 0;
   return (
     <section className="card anki-import">
@@ -118,6 +119,7 @@ export function AnkiImport({ ues, onDone, onCancel }: { ues: Tag[]; onDone: (dec
         <div className="anki-preview">
           <p><strong>{parsed.cards.length} cartes</strong> trouvées{parsed.media.size ? `, ${parsed.media.size} image${parsed.media.size > 1 ? "s" : ""}` : ""}
             {parsed.skipped ? ` · ${parsed.skipped} note${parsed.skipped > 1 ? "s" : ""} vide${parsed.skipped > 1 ? "s" : ""} ignorée${parsed.skipped > 1 ? "s" : ""}` : ""}
+            {subCount ? ` · ${subCount} sous-paquets (gardés : tu pourras les réviser séparément)` : ""}
             {missing ? ` · ${missing} média${missing > 1 ? "s" : ""} non pris en charge` : ""}.</p>
           <label className="field"><span>Nom du paquet</span>
             <input className="input" value={title} maxLength={120} onChange={(e) => setTitle(e.target.value)} />

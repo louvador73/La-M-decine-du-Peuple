@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { clozeNumbers, clozeSide, isQcmCard, noteToCards, parseMediaEntries } from "./anki";
+import { clozeNumbers, clozeSide, deckPaths, isQcmCard, noteToCards, parseMediaEntries } from "./anki";
 import { buildQueue, intervalLabel, queueCounts } from "../flash/FlashReview";
+import { inSubdecks, subdeckTree } from "./subdecks";
 import { review } from "./srs";
 
 describe("anki", () => {
@@ -33,9 +34,9 @@ describe("anki", () => {
     const now = Date.now();
     const seen = review(null, 3, now - 5 * 86400000);
     const cards = [
-      ...Array.from({ length: 25 }, (_, i) => ({ id: `n${i}`, pos: i, front: "f", back: "b", schedule: null, suspended: i === 0 })),
-      { id: "due", pos: 99, front: "f", back: "b", schedule: { ...seen, due: now - 86400000 }, suspended: false },
-      { id: "later", pos: 100, front: "f", back: "b", schedule: { ...seen, due: now + 10 * 86400000 }, suspended: false },
+      ...Array.from({ length: 25 }, (_, i) => ({ id: `n${i}`, pos: i, front: "f", back: "b", schedule: null, suspended: i === 0, subdeck: null })),
+      { id: "due", pos: 99, front: "f", back: "b", schedule: { ...seen, due: now - 86400000 }, suspended: false, subdeck: null },
+      { id: "later", pos: 100, front: "f", back: "b", schedule: { ...seen, due: now + 10 * 86400000 }, suspended: false, subdeck: null },
     ];
     const q = buildQueue(cards, now);
     expect(q[0].id).toBe("due");
@@ -43,5 +44,28 @@ describe("anki", () => {
     expect(q.some((c) => c.id === "later" || c.id === "n0")).toBe(false);
     expect(queueCounts(q, new Set(["n1"]))).toEqual({ fresh: 19, learning: 1, due: 1 });
     expect(intervalLabel(review(null, 1, now), 1)).toBe("< 10 min");
+  });
+  it("sous-paquets : parent commun, chemin de chaque carte, arbre et sélection", () => {
+    const p = (n: string) => n.split("::");
+    const info = deckPaths([
+      { id: 1, n: 10, path: p("Infectio::SEPI 1::01. Amœbose") },
+      { id: 2, n: 5, path: p("Infectio::SEPI 1::02. Nématodes::Ascaris") },
+      { id: 3, n: 3, path: p("Infectio::SEPI 1::10. Teignes") },
+    ]);
+    expect(info.title).toBe("SEPI 1");
+    expect([...info.sub.values()]).toEqual(["01. Amœbose", "02. Nématodes::Ascaris", "10. Teignes"]);
+    expect(deckPaths([{ id: 1, n: 4, path: p("Cardio::ECG") }])).toEqual({ title: "ECG", sub: new Map([[1, null]]) });
+    const tree = subdeckTree([
+      { subdeck: "10. Teignes", cards: 3, seen: 1, due: 1 },
+      { subdeck: "02. Nématodes::Ascaris", cards: 5, seen: 0, due: 0 },
+      { subdeck: "02. Nématodes", cards: 2, seen: 2, due: 2 },
+    ]);
+    expect(tree.map((r) => [r.path, r.depth, r.cards, r.due])).toEqual([
+      ["02. Nématodes", 0, 7, 2], ["02. Nématodes::Ascaris", 1, 5, 0], ["10. Teignes", 0, 3, 1],
+    ]);
+    expect(inSubdecks("02. Nématodes::Ascaris", ["02. Nématodes"])).toBe(true);
+    expect(inSubdecks("02. Nématodes bis", ["02. Nématodes"])).toBe(false);
+    expect(inSubdecks(null, [])).toBe(true);
+    expect(inSubdecks(null, ["10. Teignes"])).toBe(false);
   });
 });

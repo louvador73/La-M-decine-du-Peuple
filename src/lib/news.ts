@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-20", icon: "🗂️", title: "Flashcards : les sous-paquets", to: "/flashcards",
+    text: "Comme dans Anki, chaque paquet garde ses sous-paquets (les chapitres des paquets de la corpo, ou ceux de tes paquets importés). Révise tout le paquet, un seul chapitre, ou coche plusieurs chapitres pour les réviser ensemble." },
   { date: "2026-11-20", icon: "✏️", title: "Flashcards : modifier, suspendre, supprimer", to: "/flashcards",
     text: "Comme dans Anki : en bas de la séance, le nombre de cartes nouvelles, en cours et à revoir ; « 📋 Cartes » sur chaque paquet pour chercher, modifier, ajouter ou supprimer une carte de tes paquets, et « Suspendre » une carte que tu ne veux plus revoir (même dans un paquet suggéré)." },
   { date: "2026-11-19", icon: "🃏", title: "Les flashcards arrivent", to: "/flashcards",

@@ -1394,11 +1394,11 @@ function check(cond, msg) {
       const SQL = await initSqlJs();
       const adb = new SQL.Database();
       adb.run("create table col (decks text); create table notes (id integer primary key, flds text); create table cards (id integer, nid integer, did integer);");
-      adb.run("insert into col values (?)", [JSON.stringify({ 7: { id: 7, name: "Cardio::SEPI 4 test" } })]);
+      adb.run("insert into col values (?)", [JSON.stringify({ 7: { id: 7, name: "Cardio::SEPI 4 test::1. Onde P" }, 8: { id: 8, name: "Cardio::SEPI 4 test::2. Nœud sinusal" } })]);
       adb.run("insert into notes values (1, ?)", ["Quelle onde ?<img src=\"onde p.png\">\x1fL'onde <b>P</b><script>alert(1)</script>"]);
       adb.run("insert into notes values (2, ?)", ["Le {{c1::nœud sinusal}} est le {{c2::pacemaker}}\x1fCours ECG"]);
       adb.run("insert into notes values (3, ?)", ["2024 · DP1 Q2 Quel germe ?<br>A. Pneumocoque<br>B. Listeria\x1f<b>Réponse : A</b><br>✔ A. Pneumocoque"]);
-      adb.run("insert into cards values (1, 1, 7), (2, 2, 7), (3, 2, 7), (4, 3, 7)");
+      adb.run("insert into cards values (1, 1, 7), (2, 2, 8), (3, 2, 8), (4, 3, 7)");
       const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=", "base64");
       const apkg = path.join(OUT, "test.apkg");
       fs.writeFileSync(apkg, zipSync({ "collection.anki2": adb.export(), media: strToU8(JSON.stringify({ 0: "onde p.png" })), 0: new Uint8Array(png) }));
@@ -1435,6 +1435,8 @@ function check(cond, msg) {
       check(imported.length === 3 && !imported.some((c) => /script|alert/.test(c.front + c.back))
         && imported[0].front.includes("/storage/v1/object/public/flashcards/"), `import Anki : cartes nettoyées, image envoyée dans l'espace flashcards (${imported.length} ${JSON.stringify(imported.map((c) => c.front)).slice(0, 400)})`);
       check(imported.some((c) => c.front.includes('<span class="cloze">[…]</span> est le pacemaker')), "import Anki : texte à trous converti");
+      check(imported.filter((c) => c.subdeck === "2. Nœud sinusal").length === 2 && imported.filter((c) => c.subdeck === "1. Onde P").length === 1,
+        `import Anki : sous-paquets gardés (${JSON.stringify(imported.map((c) => c.subdeck))})`);
       const countsText = () => page.textContent(".flash-counts");
       check(/3\s*nouvelles.*0\s*en cours.*0\s*à revoir.*0\s*faite/.test(await countsText()), `compteurs du bas : 3 nouvelles, 0 en cours, 0 à revoir, 0 faite (${await countsText()})`);
       await page.click(".flash-card .card-menu-btn");
@@ -1469,6 +1471,21 @@ function check(cond, msg) {
       const twice = [...new Set(newLogs.map((f) => f.card_id))].map((id) => newLogs.filter((f) => f.card_id === id)).find((l) => l.length === 2);
       check(newLogs.length === 4 && twice && twice[0].xp === 1 && twice[1].xp === 0, "une carte revue deux fois le même jour ne rapporte qu'une fois");
       await page.click("button:has-text('Retour aux paquets')");
+      await page.waitForSelector(".flash-deck:has-text('SEPI 4 test')");
+      // Sous-paquets : liste dépliable, réviser un sous-paquet seul ou une sélection.
+      await page.click(".flash-deck:has-text('SEPI 4 test') .flash-subdecks-toggle");
+      await page.waitForSelector(".flash-subdeck");
+      check((await page.locator(".flash-deck:has-text('SEPI 4 test') .flash-subdeck-name").allTextContents()).join("|") === "1. Onde P|2. Nœud sinusal",
+        "sous-paquets du paquet listés dans l'ordre");
+      await shot("33b-flash-sous-paquets");
+      await page.check(".flash-subdeck:has-text('Onde P') input");
+      check((await page.textContent(".flash-subdeck-actions button")).includes("1 sous-paquet"), "sélection de sous-paquets");
+      const logsBefore = backend.db.flash_logs.length;
+      await page.click(".flash-subdeck-name:has-text('Nœud sinusal')");
+      await page.waitForSelector(".flash-done, .flash-card");
+      check(page.url().includes("sous=") && (await page.textContent(".flash-deck-name, .flash-done-deck")).includes("Nœud sinusal"), "réviser un seul sous-paquet");
+      check(backend.db.flash_logs.length === logsBefore, "ouvrir un sous-paquet n'enregistre rien");
+      await page.click("button:has-text('Retour aux paquets'), button:has-text('✕ Quitter')");
       await page.waitForSelector(".flash-deck:has-text('SEPI 4 test')");
       // Liste des cartes, comme le « Parcourir » d'Anki : modifier, suspendre, supprimer, ajouter.
       await page.click(".flash-deck:has-text('SEPI 4 test') .flash-deck-cards");

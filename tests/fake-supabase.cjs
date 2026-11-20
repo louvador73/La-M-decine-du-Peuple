@@ -174,6 +174,20 @@ function createBackend() {
         return { deck_id: d.id, cards: cards.length, seen: revs.length, due: revs.filter((r) => Date.parse(r.due) < tomorrow).length };
       });
     },
+    flash_subdeck_stats: (me) => {
+      const tomorrow = new Date(shiftDay(today(), 1) + "T00:00:00+01:00").getTime();
+      const out = new Map();
+      for (const c of db.flash_cards) {
+        if (!c.subdeck || !db.flash_decks.some((d) => d.id === c.deck_id && (d.owner === null || d.owner === me))) continue;
+        if (db.flash_suspended.some((s) => s.user_id === me && s.card_id === c.id)) continue;
+        const k = c.deck_id + "\u0000" + c.subdeck;
+        const row = out.get(k) || { deck_id: c.deck_id, subdeck: c.subdeck, cards: 0, seen: 0, due: 0 };
+        const r = db.flash_reviews.find((x) => x.user_id === me && x.card_id === c.id);
+        row.cards++; if (r) { row.seen++; if (Date.parse(r.due) < tomorrow) row.due++; }
+        out.set(k, row);
+      }
+      return [...out.values()];
+    },
     flash_session: (me, b) => {
       const d = db.flash_decks.find((x) => x.id === b.p_deck && (x.owner === null || x.owner === me));
       if (!d) return [];
@@ -181,7 +195,7 @@ function createBackend() {
         const r = db.flash_reviews.find((x) => x.user_id === me && x.card_id === c.id) || {};
         return { id: c.id, pos: c.position, front: c.front, back: c.back, stability: r.stability ?? null, difficulty: r.difficulty ?? null,
           due: r.due ?? null, last_review: r.last_review ?? null, ivl: r.interval ?? null, reps: r.reps ?? null, lapses: r.lapses ?? null,
-          suspended: db.flash_suspended.some((s) => s.user_id === me && s.card_id === c.id) };
+          suspended: db.flash_suspended.some((s) => s.user_id === me && s.card_id === c.id), subdeck: c.subdeck ?? null };
       });
     },
     my_duel_xp: (me) => db.duels.filter((d) => d.finished_at && [d.challenger, d.opponent].includes(me)).reduce((n, d) => n + (d.winner === me ? 30 : d.winner ? 5 : 10), 0),

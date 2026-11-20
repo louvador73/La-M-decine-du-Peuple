@@ -14,12 +14,13 @@ export interface FlashDeck {
   created_at: string;
 }
 export interface DeckStats { deck_id: string; cards: number; seen: number; due: number }
-export interface FlashCard { id: string; pos: number; front: string; back: string; schedule: Schedule | null; suspended: boolean }
+export interface SubdeckStats extends DeckStats { subdeck: string }
+export interface FlashCard { id: string; pos: number; front: string; back: string; schedule: Schedule | null; suspended: boolean; subdeck: string | null }
 
 interface SessionRow {
   id: string; pos: number; front: string; back: string;
   stability: number | null; difficulty: number | null; due: string | null; last_review: string | null;
-  ivl: number | null; reps: number | null; lapses: number | null; suspended?: boolean | null;
+  ivl: number | null; reps: number | null; lapses: number | null; suspended?: boolean | null; subdeck?: string | null;
 }
 
 export async function listDecks(): Promise<FlashDeck[]> {
@@ -28,6 +29,11 @@ export async function listDecks(): Promise<FlashDeck[]> {
 
 export async function deckStats(): Promise<DeckStats[]> {
   return (must(await supabase.rpc("flash_deck_stats")) ?? []) as DeckStats[];
+}
+
+// Compteurs par sous-paquet (migration 20261120020000_flash_subdecks.sql).
+export async function subdeckStats(): Promise<SubdeckStats[]> {
+  return (must(await supabase.rpc("flash_subdeck_stats")) ?? []) as SubdeckStats[];
 }
 
 export async function deckCards(deckId: string): Promise<FlashCard[]> {
@@ -39,6 +45,7 @@ export async function deckCards(deckId: string): Promise<FlashCard[]> {
       lastReview: r.last_review ? Date.parse(r.last_review) : null, interval: r.ivl, reps: r.reps ?? 0, lapses: r.lapses ?? 0, streak: 0,
     } : null,
     suspended: !!r.suspended,
+    subdeck: r.subdeck ?? null,
   }));
 }
 
@@ -65,9 +72,9 @@ export async function updateDeck(id: string, patch: Partial<Pick<FlashDeck, "tit
   must(await supabase.from("flash_decks").update(patch).eq("id", id));
 }
 
-export async function addCards(deckId: string, cards: { front: string; back: string }[], onProgress?: (done: number) => void) {
+export async function addCards(deckId: string, cards: { front: string; back: string; subdeck?: string | null }[], onProgress?: (done: number) => void) {
   for (let i = 0; i < cards.length; i += 400) {
-    const chunk = cards.slice(i, i + 400).map((c, k) => ({ deck_id: deckId, position: i + k, front: c.front, back: c.back }));
+    const chunk = cards.slice(i, i + 400).map((c, k) => ({ deck_id: deckId, position: i + k, front: c.front, back: c.back, subdeck: c.subdeck ?? null }));
     must(await supabase.from("flash_cards").insert(chunk));
     onProgress?.(Math.min(cards.length, i + 400));
   }
@@ -114,8 +121,8 @@ export async function deleteCard(id: string) {
   must(await supabase.from("flash_cards").delete().eq("id", id));
 }
 
-export async function addCard(deckId: string, position: number, front: string, back: string): Promise<string> {
-  const row = must(await supabase.from("flash_cards").insert({ deck_id: deckId, position, front, back }).select("id").single()) as { id: string };
+export async function addCard(deckId: string, position: number, front: string, back: string, subdeck: string | null = null): Promise<string> {
+  const row = must(await supabase.from("flash_cards").insert({ deck_id: deckId, position, front, back, subdeck }).select("id").single()) as { id: string };
   return row.id;
 }
 

@@ -1609,3 +1609,20 @@ a.news-item:hover { background: var(--accent-soft); }
 .card-menu-list button { text-align: left; padding: 9px 10px; border: 0; border-radius: 8px; background: transparent; color: inherit; font: inherit; cursor: pointer; white-space: nowrap; }
 .card-menu-list button:hover { background: var(--accent-soft); }
 .card-menu-list button.danger { color: #dc2626; }
+
+/* Sous-paquets des flashcards. */
+.flash-sub-name { color: var(--muted); font-weight: 600; }
+.flash-subdecks { margin-top: 6px; }
+.flash-subdecks-toggle { margin: 0; font-size: .88rem; font-weight: 700; }
+.flash-subdeck-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; max-height: 360px; overflow: auto; }
+.flash-subdeck { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 8px; }
+.flash-subdeck:hover { background: var(--accent-soft); }
+.flash-subdeck input { flex: none; margin: 0; }
+.flash-subdeck-name { flex: 1; min-width: 0; text-align: left; border: 0; background: none; color: inherit; font: inherit; font-size: .88rem; cursor: pointer; padding: 2px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.flash-subdeck-name:hover { color: var(--accent); text-decoration: underline; }
+.flash-subdeck-counts { display: flex; gap: 10px; font-size: .85rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.flash-subdeck-counts span { min-width: 22px; text-align: right; }
+.flash-subdeck-actions { margin-top: 6px; }
+.flash-subdeck-actions .btn:disabled { opacity: .55; }
+.flash-browser-sub { flex: 0 1 260px; }
+.flash-browser-subname { margin-right: auto; }

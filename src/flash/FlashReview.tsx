@@ -12,6 +12,7 @@ import { sanitizeHtml } from "../lib/sanitize";
 import { DAY, review, startOfDay, type Grade, type Schedule } from "../lib/srs";
 import { CardEditor } from "./CardEditor";
 import { CardMenu } from "./CardMenu";
+import { inSubdecks, selectionLabel } from "../lib/subdecks";
 
 // Nouvelles cartes par séance (comme Anki : 20 par défaut), puis « Encore 20 nouvelles ».
 export const NEW_PER_SESSION = 20;
@@ -51,7 +52,8 @@ export function queueCounts(queue: FlashCard[], relearning: Set<string>) {
   return { fresh, learning, due };
 }
 
-export function FlashReview({ deck, onExit, onBrowse }: { deck: FlashDeck; onExit: () => void; onBrowse?: () => void }) {
+// `subdecks` : sous-paquets à réviser (vide = tout le paquet).
+export function FlashReview({ deck, subdecks = [], onExit, onBrowse }: { deck: FlashDeck; subdecks?: string[]; onExit: () => void; onBrowse?: () => void }) {
   const [cards, setCards] = useState<FlashCard[] | null>(null);
   const [queue, setQueue] = useState<FlashCard[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -72,12 +74,12 @@ export function FlashReview({ deck, onExit, onBrowse }: { deck: FlashDeck; onExi
   const [cardBusy, setCardBusy] = useState(false);
 
   const start = useCallback(async (newCount = NEW_PER_SESSION) => {
-    const list = await deckCards(deck.id);
+    const list = (await deckCards(deck.id)).filter((c) => inSubdecks(c.subdeck, subdecks));
     setCards(list);
     setQueue(buildQueue(list, Date.now(), newCount));
     again.current.clear();
     setFlipped(false);
-  }, [deck.id]);
+  }, [deck.id, subdecks.join("\n")]);
 
   useEffect(() => { start().catch((e: Error) => setError(e.message)); }, [start]);
   useEffect(() => {
@@ -172,6 +174,7 @@ export function FlashReview({ deck, onExit, onBrowse }: { deck: FlashDeck; onExi
         {levelUpView}
         <div className="flash-done-icon" aria-hidden>{stats.reviewed ? "🎉" : "✅"}</div>
         <h2>{stats.reviewed ? "Séance terminée !" : "Rien à revoir pour l'instant"}</h2>
+        <p className="muted flash-done-deck">{deck.title}{subdecks.length ? ` › ${selectionLabel(subdecks)}` : ""}</p>
         {stats.reviewed > 0 && (
           <div className="flash-done-stats">
             <div><strong>{stats.reviewed}</strong><span>{stats.reviewed > 1 ? "cartes revues" : "carte revue"}</span></div>
@@ -224,7 +227,7 @@ export function FlashReview({ deck, onExit, onBrowse }: { deck: FlashDeck; onExi
       {levelUpView}
       <div className="session-head">
         <button type="button" className="link" onClick={onExit}>✕ Quitter</button>
-        <span className="flash-deck-name">{deck.title}</span>
+        <span className="flash-deck-name">{deck.title}{subdecks.length ? <span className="flash-sub-name"> › {selectionLabel(subdecks)}</span> : null}</span>
         {combo >= 2 && <span key={combo} className={"combo-pill" + (combo >= 5 ? " hot" : "")}>🔥 x{combo}</span>}
         <span className="muted">{queue.length} restante{queue.length > 1 ? "s" : ""}</span>
         <button type="button" className="link sound-btn" onClick={() => { setSoundOn(!sound); setSound(!sound); }}

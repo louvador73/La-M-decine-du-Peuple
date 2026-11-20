@@ -4,9 +4,10 @@
 // On en tire des cartes recto / verso en HTML :
 // - note « Basique » : recto = 1er champ, verso = 2e champ (+ les autres champs non vides) ;
 // - note « Texte à trous » ({{c1::…}}) : une carte par numéro de trou.
+// Chaque carte garde son sous-paquet (« SEPI 1::01. Amœbose » → paquet « SEPI 1 », sous-paquet « 01. Amœbose »).
 import { unzipSync } from "fflate";
 
-export interface AnkiCard { front: string; back: string }
+export interface AnkiCard { front: string; back: string; deck?: string | null }
 export interface AnkiDeck { title: string; cards: AnkiCard[]; media: Map<string, Uint8Array>; skipped: number }
 
 const ZSTD_MAGIC = [0x28, 0xb5, 0x2f, 0xfd];
@@ -119,13 +120,14 @@ export async function readApkg(file: ArrayBuffer, wasmUrl: string): Promise<Anki
     if (notes.length <= 1 && files["collection.anki21b"] === undefined && /update|mettre à jour|anki 2\.1\.50/i.test(notes[0]?.[0] ?? "")) {
       throw new Error("Ce paquet a été exporté dans un format trop récent : réexporte-le depuis Anki en cochant « Prise en charge des anciennes versions d'Anki ».");
     }
-    const title = deckTitle(db, notes);
+    const { title, sub } = deckInfo(db, notes);
     const cards: AnkiCard[] = [];
     let skipped = 0;
-    for (const [flds] of notes) {
+    for (const [flds, did] of notes) {
       const made = noteToCards(flds.split("\x1f"));
       if (!made.length) skipped++;
-      cards.push(...made);
+      const deck = did != null ? sub.get(Number(did)) ?? null : null;
+      cards.push(...made.map((c) => ({ ...c, deck })));
     }
 
     // Médias : seulement les images citées par les cartes.
@@ -156,11 +158,14 @@ export async function readApkg(file: ArrayBuffer, wasmUrl: string): Promise<Anki
 
 type SqlDb = { exec: (sql: string) => { values: unknown[][] }[] };
 
-// Nom du paquet le plus fourni (« Parent::Enfant » → « Enfant »).
-function deckTitle(db: SqlDb, notes: [string, number | null][]): string {
+const split = (n: string) => n.split(/::|\x1f/).map((x) => x.trim()).filter(Boolean);
+
+// Nom du paquet et sous-paquet de chaque carte. Plusieurs sous-paquets (« SEPI 1::01. … », « SEPI 1::02. … ») :
+// le paquet prend le nom de leur parent commun, chaque carte garde le reste du chemin (« 01. … »).
+// Un seul paquet (« Parent::Enfant ») : son dernier nom, sans sous-paquet.
+export function deckInfo(db: SqlDb, notes: [string, number | null][]): { title: string; sub: Map<number, string | null> } {
   const counts = new Map<number, number>();
-  for (const [, did] of notes) if (did != null) counts.set(did, (counts.get(did) ?? 0) + 1);
-  const best = [...counts].sort((a, b) => b[1] - a[1])[0]?.[0];
+  for (const [, did] of notes) if (did != null) counts.set(Number(did), (counts.get(Number(did)) ?? 0) + 1);
   const names = new Map<number, string>();
   try {
     for (const [id, name] of (db.exec("select id, name from decks")[0]?.values ?? []) as [number, string][]) names.set(Number(id), name);
@@ -170,15 +175,23 @@ function deckTitle(db: SqlDb, notes: [string, number | null][]): string {
       for (const d of Object.values(JSON.parse(json) as Record<string, { id: number; name: string }>)) names.set(Number(d.id), d.name);
     } catch { /* pas de nom */ }
   }
-  // Plusieurs sous-paquets (« SEPI 1::01. … », « SEPI 1::02. … ») : on prend leur parent commun.
-  const paths = [...counts.keys()].map((id) => names.get(id)).filter(Boolean).map((n) => n!.split(/::|\x1f/).map((x) => x.trim()));
-  if (paths.length > 1) {
-    const common: string[] = [];
-    for (let i = 0; paths.every((p) => p.length > i && p[i] === paths[0][i]); i++) common.push(paths[0][i]);
-    if (common.length && common.at(-1) !== "Default") return common.at(-1)!.slice(0, 120);
+  return deckPaths([...counts].map(([id, n]) => ({ id, n, path: split(names.get(id) ?? "") })));
+}
+
+export function deckPaths(decks: { id: number; n: number; path: string[] }[]): { title: string; sub: Map<number, string | null> } {
+  const sub = new Map<number, string | null>(decks.map((d) => [d.id, null]));
+  const named = decks.filter((d) => d.path.length);
+  const best = [...named].sort((a, b) => b.n - a.n)[0];
+  const fallback = (best?.path.at(-1) || "Paquet importé").slice(0, 120);
+  if (named.length < 2) return { title: fallback, sub };
+  const common: string[] = [];
+  for (let i = 0; named.every((d) => d.path.length > i && d.path[i] === named[0].path[i]); i++) common.push(named[0].path[i]);
+  const rooted = common.length > 0 && common.at(-1) !== "Default";
+  for (const d of named) {
+    const rest = rooted ? d.path.slice(common.length) : d.path;
+    sub.set(d.id, rest.length && !(rest.length === 1 && rest[0] === "Default") ? rest.join("::").slice(0, 300) : null);
   }
-  const name = (best != null && names.get(best)) || "Paquet importé";
-  return name.split(/::|\x1f/).pop()!.trim().slice(0, 120) || "Paquet importé";
+  return { title: rooted ? common.at(-1)!.slice(0, 120) : fallback, sub };
 }
 
 // Carte qui est en fait un QCM d'annale (énoncé avec A, B, C… et « Réponse : A B E » au verso) :
