@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { clozeNumbers, clozeSide, isQcmCard, noteToCards, parseMediaEntries } from "./anki";
-import { buildQueue, intervalLabel } from "../flash/FlashReview";
+import { buildQueue, intervalLabel, queueCounts } from "../flash/FlashReview";
 import { review } from "./srs";
 
 describe("anki", () => {
@@ -33,14 +33,15 @@ describe("anki", () => {
     const now = Date.now();
     const seen = review(null, 3, now - 5 * 86400000);
     const cards = [
-      ...Array.from({ length: 25 }, (_, i) => ({ id: `n${i}`, pos: i, front: "f", back: "b", schedule: null })),
-      { id: "due", pos: 99, front: "f", back: "b", schedule: { ...seen, due: now - 86400000 } },
-      { id: "later", pos: 100, front: "f", back: "b", schedule: { ...seen, due: now + 10 * 86400000 } },
+      ...Array.from({ length: 25 }, (_, i) => ({ id: `n${i}`, pos: i, front: "f", back: "b", schedule: null, suspended: i === 0 })),
+      { id: "due", pos: 99, front: "f", back: "b", schedule: { ...seen, due: now - 86400000 }, suspended: false },
+      { id: "later", pos: 100, front: "f", back: "b", schedule: { ...seen, due: now + 10 * 86400000 }, suspended: false },
     ];
     const q = buildQueue(cards, now);
     expect(q[0].id).toBe("due");
     expect(q).toHaveLength(21);
-    expect(q.some((c) => c.id === "later")).toBe(false);
+    expect(q.some((c) => c.id === "later" || c.id === "n0")).toBe(false);
+    expect(queueCounts(q, new Set(["n1"]))).toEqual({ fresh: 19, learning: 1, due: 1 });
     expect(intervalLabel(review(null, 1, now), 1)).toBe("< 10 min");
   });
 });

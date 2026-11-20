@@ -5,7 +5,7 @@
 const { randomUUID } = require("node:crypto");
 
 function createBackend() {
-  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], ecg_cards: [], question_reports: [], feedback: [], vocab_words: [], sheet_reads: [], quest_claims: [], bonuses: [], streak_freezes: [], friendships: [], duels: [], flash_decks: [], flash_cards: [], flash_reviews: [], flash_logs: [], flash_follows: [],
+  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], ecg_cards: [], question_reports: [], feedback: [], vocab_words: [], sheet_reads: [], quest_claims: [], bonuses: [], streak_freezes: [], friendships: [], duels: [], flash_decks: [], flash_cards: [], flash_reviews: [], flash_logs: [], flash_follows: [], flash_suspended: [],
     // Extrait du catalogue de la migration 20261025050000_shop.sql.
     shop_items: [
       { id: "cadre-soutien", kind: "frame", name: "Soutien", description: "Offert aux personnes qui soutiennent le site par un don.", price: 0, style: { a: "#0f766e", b: "#5eead4", emblem: "soutien", exclusive: true }, available: false, position: 0 },
@@ -169,7 +169,7 @@ function createBackend() {
     flash_deck_stats: (me) => {
       const tomorrow = new Date(shiftDay(today(), 1) + "T00:00:00+01:00").getTime();
       return db.flash_decks.filter((d) => d.owner === null || d.owner === me).map((d) => {
-        const cards = db.flash_cards.filter((c) => c.deck_id === d.id);
+        const cards = db.flash_cards.filter((c) => c.deck_id === d.id && !db.flash_suspended.some((s) => s.user_id === me && s.card_id === c.id));
         const revs = cards.map((c) => db.flash_reviews.find((r) => r.user_id === me && r.card_id === c.id)).filter(Boolean);
         return { deck_id: d.id, cards: cards.length, seen: revs.length, due: revs.filter((r) => Date.parse(r.due) < tomorrow).length };
       });
@@ -180,7 +180,8 @@ function createBackend() {
       return db.flash_cards.filter((c) => c.deck_id === d.id).sort((x, y) => x.position - y.position).map((c) => {
         const r = db.flash_reviews.find((x) => x.user_id === me && x.card_id === c.id) || {};
         return { id: c.id, pos: c.position, front: c.front, back: c.back, stability: r.stability ?? null, difficulty: r.difficulty ?? null,
-          due: r.due ?? null, last_review: r.last_review ?? null, ivl: r.interval ?? null, reps: r.reps ?? null, lapses: r.lapses ?? null };
+          due: r.due ?? null, last_review: r.last_review ?? null, ivl: r.interval ?? null, reps: r.reps ?? null, lapses: r.lapses ?? null,
+          suspended: db.flash_suspended.some((s) => s.user_id === me && s.card_id === c.id) };
       });
     },
     my_duel_xp: (me) => db.duels.filter((d) => d.finished_at && [d.challenger, d.opponent].includes(me)).reduce((n, d) => n + (d.winner === me ? 30 : d.winner ? 5 : 10), 0),
@@ -338,8 +339,37 @@ function createBackend() {
       if (table === "flash_cards" && method === "POST") {
         const list = Array.isArray(body) ? body : [body];
         if (!list.every((c) => writableDeck(c.deck_id))) return [403, { message: 'new row violates row-level security policy for table "flash_cards"' }];
-        for (const c of list) db.flash_cards.push({ id: randomUUID(), created_at: new Date().toISOString(), position: 0, ...c });
-        return [201, null];
+        const rows = list.map((c) => ({ id: randomUUID(), created_at: new Date().toISOString(), position: 0, ...c }));
+        db.flash_cards.push(...rows);
+        const accept = headers.accept || "";
+        return [201, accept.includes("vnd.pgrst.object") ? { id: rows[0].id } : (new Map(params).get("select") ? rows.map((r) => ({ id: r.id })) : null)];
+      }
+      // Modifier / supprimer une carte : seulement dans un paquet qu'on peut écrire (sinon 0 ligne, comme la RLS).
+      if (table === "flash_cards" && (method === "PATCH" || method === "DELETE")) {
+        const id = (new Map(params).get("id") || "").replace(/^eq\./, "");
+        const card = db.flash_cards.find((c) => c.id === id);
+        if (card && writableDeck(card.deck_id)) {
+          if (method === "PATCH") Object.assign(card, body.front !== undefined ? { front: body.front } : {}, body.back !== undefined ? { back: body.back } : {});
+          else {
+            db.flash_cards = db.flash_cards.filter((c) => c.id !== id);
+            db.flash_reviews = db.flash_reviews.filter((r) => r.card_id !== id);
+            db.flash_suspended = db.flash_suspended.filter((r) => r.card_id !== id);
+          }
+        }
+        return [method === "DELETE" ? 204 : 200, method === "DELETE" ? null : []];
+      }
+      if (table === "flash_suspended") {
+        if (method === "POST") {
+          const card = db.flash_cards.find((c) => c.id === body.card_id);
+          if (!card || !visibleDeck(card.deck_id)) return [403, { message: "new row violates row-level security policy" }];
+          if (!db.flash_suspended.some((r) => r.user_id === user.id && r.card_id === body.card_id)) db.flash_suspended.push({ user_id: user.id, card_id: body.card_id, created_at: new Date().toISOString() });
+          return [201, null];
+        }
+        if (method === "DELETE") {
+          const id = (new Map(params).get("card_id") || "").replace(/^eq\./, "");
+          db.flash_suspended = db.flash_suspended.filter((r) => !(r.user_id === user.id && r.card_id === id));
+          return [204, null];
+        }
       }
       if (table === "flash_reviews" && method === "POST") {
         const row = { ...body, user_id: user.id };

@@ -5,6 +5,7 @@ import { useAuth } from "../auth/AuthProvider";
 import { SubjectIcon } from "../components/SubjectIcon";
 import { TrainingHeader } from "../components/TrainingHeader";
 import { Empty, ErrorBox, Spinner } from "../components/ui";
+import { DeckBrowser } from "../flash/DeckBrowser";
 import { FlashReview, NEW_PER_SESSION } from "../flash/FlashReview";
 import { plural } from "../lib/format";
 import { useAsync } from "../lib/useAsync";
@@ -36,6 +37,7 @@ export function FlashcardsPage() {
   const mine = [...decks.filter((d) => d.owner !== null), ...official.filter((d) => follows.has(d.id))];
   const suggested = official.filter((d) => !follows.has(d.id));
   const running = decks.find((d) => d.id === params.get("paquet"));
+  const browsing = decks.find((d) => d.id === params.get("cartes"));
 
   // Un paquet officiel ouvert directement (lien) rejoint « Mes paquets ».
   useEffect(() => {
@@ -48,7 +50,12 @@ export function FlashcardsPage() {
   if (!lib || !data.data) return <Spinner />;
 
   if (running) {
-    return <FlashReview key={running.id} deck={running} onExit={() => { setParams({}); data.reload(); }} />;
+    return <FlashReview key={running.id} deck={running} onExit={() => { setParams({}); data.reload(); }}
+      onBrowse={() => setParams({ cartes: running.id })} />;
+  }
+  if (browsing) {
+    return <DeckBrowser key={browsing.id} deck={browsing} onExit={() => { setParams({}); data.reload(); }}
+      onReview={() => setParams({ paquet: browsing.id })} />;
   }
 
   const stats = data.data.stats;
@@ -100,9 +107,12 @@ export function FlashcardsPage() {
           {mine.map((d) => (
             <DeckTile key={d.id} deck={d} stats={stats.get(d.id)} label={d.owner === null ? ueName(d) : undefined}
               onOpen={() => setParams({ paquet: d.id })}
-              actions={d.owner === null
-                ? <button type="button" className="link flash-deck-del" disabled={busy === d.id} onClick={() => unfollow(d)}>Retirer de mes paquets</button>
-                : <button type="button" className="link danger flash-deck-del" disabled={busy === d.id} onClick={() => remove(d)}>Supprimer</button>} />
+              actions={<>
+                <button type="button" className="link flash-deck-cards" onClick={() => setParams({ cartes: d.id })}>📋 Cartes</button>
+                {d.owner === null
+                  ? <button type="button" className="link flash-deck-del" disabled={busy === d.id} onClick={() => unfollow(d)}>Retirer de mes paquets</button>
+                  : <button type="button" className="link danger flash-deck-del" disabled={busy === d.id} onClick={() => remove(d)}>Supprimer</button>}
+              </>} />
           ))}
         </div>
       </section>

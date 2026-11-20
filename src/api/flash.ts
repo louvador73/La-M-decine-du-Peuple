@@ -14,12 +14,12 @@ export interface FlashDeck {
   created_at: string;
 }
 export interface DeckStats { deck_id: string; cards: number; seen: number; due: number }
-export interface FlashCard { id: string; pos: number; front: string; back: string; schedule: Schedule | null }
+export interface FlashCard { id: string; pos: number; front: string; back: string; schedule: Schedule | null; suspended: boolean }
 
 interface SessionRow {
   id: string; pos: number; front: string; back: string;
   stability: number | null; difficulty: number | null; due: string | null; last_review: string | null;
-  ivl: number | null; reps: number | null; lapses: number | null;
+  ivl: number | null; reps: number | null; lapses: number | null; suspended?: boolean | null;
 }
 
 export async function listDecks(): Promise<FlashDeck[]> {
@@ -38,6 +38,7 @@ export async function deckCards(deckId: string): Promise<FlashCard[]> {
       state: "ancrage", stability: r.stability, difficulty: r.difficulty, due: Date.parse(r.due),
       lastReview: r.last_review ? Date.parse(r.last_review) : null, interval: r.ivl, reps: r.reps ?? 0, lapses: r.lapses ?? 0, streak: 0,
     } : null,
+    suspended: !!r.suspended,
   }));
 }
 
@@ -102,3 +103,27 @@ export async function followDeck(deckId: string) {
 export async function unfollowDeck(deckId: string) {
   must(await supabase.from("flash_follows").delete().eq("deck_id", deckId));
 }
+
+// Modifier, supprimer, ajouter une carte (paquets qu'on peut écrire) ; suspendre une carte pour soi
+// (migration 20261120010000_flash_edit.sql).
+export async function updateCard(id: string, front: string, back: string) {
+  must(await supabase.from("flash_cards").update({ front, back }).eq("id", id));
+}
+
+export async function deleteCard(id: string) {
+  must(await supabase.from("flash_cards").delete().eq("id", id));
+}
+
+export async function addCard(deckId: string, position: number, front: string, back: string): Promise<string> {
+  const row = must(await supabase.from("flash_cards").insert({ deck_id: deckId, position, front, back }).select("id").single()) as { id: string };
+  return row.id;
+}
+
+export async function setSuspended(cardId: string, suspended: boolean) {
+  if (suspended) must(await supabase.from("flash_suspended").upsert({ card_id: cardId }, { onConflict: "user_id,card_id", ignoreDuplicates: true }));
+  else must(await supabase.from("flash_suspended").delete().eq("card_id", cardId));
+}
+
+// Écriture permise : son propre paquet, ou un paquet officiel pour les rédacteurs (comme la RLS).
+export const deckWritable = (deck: FlashDeck, userId: string | undefined, canEdit: boolean) =>
+  deck.owner === null ? canEdit : deck.owner === userId;

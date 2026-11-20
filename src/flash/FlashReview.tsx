@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { deckCards, recordFlash, type FlashCard, type FlashDeck } from "../api/flash";
+import { deckCards, deckWritable, deleteCard, recordFlash, setSuspended, updateCard, type FlashCard, type FlashDeck } from "../api/flash";
 import { claimLevelRewards, loadWallet } from "../api/shop";
 import { loadProgress } from "../api/progress";
 import { useAuth } from "../auth/AuthProvider";
@@ -10,6 +10,7 @@ import { COMBO_STEPS, comboLabel, play, setSoundOn, soundOn } from "../lib/fx";
 import { levelCoins, levelFor, rankFor, xpFor } from "../lib/game";
 import { sanitizeHtml } from "../lib/sanitize";
 import { DAY, review, startOfDay, type Grade, type Schedule } from "../lib/srs";
+import { CardEditor } from "./CardEditor";
 
 // Nouvelles cartes par séance (comme Anki : 20 par défaut), puis « Encore 20 nouvelles ».
 export const NEW_PER_SESSION = 20;
@@ -25,6 +26,7 @@ const isDueToday = (s: Schedule | null, now: number) => !!s && s.due < startOfDa
 
 // File de la séance : cartes dues (les plus en retard d'abord), puis des nouvelles dans l'ordre du paquet.
 export function buildQueue(cards: FlashCard[], now: number, newCount = NEW_PER_SESSION): FlashCard[] {
+  cards = cards.filter((c) => !c.suspended);
   const due = cards.filter((c) => isDueToday(c.schedule, now)).sort((a, b) => a.schedule!.due - b.schedule!.due);
   const fresh = cards.filter((c) => !c.schedule).slice(0, newCount);
   return [...due, ...fresh];
@@ -36,7 +38,19 @@ export function intervalLabel(s: Schedule, grade: Grade): string {
   return d < 30 ? `${d} j` : d < 365 ? `${Math.round(d / 30)} mois` : "1 an";
 }
 
-export function FlashReview({ deck, onExit }: { deck: FlashDeck; onExit: () => void }) {
+// Compteurs du bas, comme Anki : nouvelles (jamais vues), en cours (ratées dans la séance, elles reviennent),
+// à revoir (dues aujourd'hui), et cartes déjà faites dans la séance.
+export function queueCounts(queue: FlashCard[], relearning: Set<string>) {
+  let fresh = 0, learning = 0, due = 0;
+  for (const c of queue) {
+    if (relearning.has(c.id)) learning++;
+    else if (!c.schedule) fresh++;
+    else due++;
+  }
+  return { fresh, learning, due };
+}
+
+export function FlashReview({ deck, onExit, onBrowse }: { deck: FlashDeck; onExit: () => void; onBrowse?: () => void }) {
   const [cards, setCards] = useState<FlashCard[] | null>(null);
   const [queue, setQueue] = useState<FlashCard[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -52,11 +66,15 @@ export function FlashReview({ deck, onExit }: { deck: FlashDeck; onExit: () => v
   const shownLevel = useRef(0);
   const again = useRef(new Map<string, number>());
   const { profile } = useAuth();
+  const writable = deckWritable(deck, profile?.id, profile?.role === "admin" || profile?.role === "editor");
+  const [editing, setEditing] = useState(false);
+  const [cardBusy, setCardBusy] = useState(false);
 
   const start = useCallback(async (newCount = NEW_PER_SESSION) => {
     const list = await deckCards(deck.id);
     setCards(list);
     setQueue(buildQueue(list, Date.now(), newCount));
+    again.current.clear();
     setFlipped(false);
   }, [deck.id]);
 
@@ -117,7 +135,8 @@ export function FlashReview({ deck, onExit }: { deck: FlashDeck; onExit: () => v
   // Clavier : espace / Entrée pour retourner, 1 à 4 pour noter.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (levelUp !== null || (e.target as HTMLElement)?.tagName === "INPUT") return;
+      const el = e.target as HTMLElement | null;
+      if (levelUp !== null || editing || el?.tagName === "INPUT" || el?.tagName === "TEXTAREA" || el?.isContentEditable) return;
       if ((e.key === " " || e.key === "Enter") && !flipped) { e.preventDefault(); setFlipped(true); }
       else if (flipped && ["1", "2", "3", "4"].includes(e.key)) grade(Number(e.key) as Grade);
     };
@@ -174,8 +193,30 @@ export function FlashReview({ deck, onExit }: { deck: FlashDeck; onExit: () => v
     );
   }
 
+  // Carte retirée de la séance (suspendue ou supprimée).
+  const drop = (id: string) => { setQueue((q) => q.filter((x) => x.id !== id)); setFlipped(false); };
+  async function cardAction(fn: () => Promise<void>) {
+    setCardBusy(true);
+    setError(null);
+    try { await fn(); } catch (e) { setError((e as Error).message); } finally { setCardBusy(false); }
+  }
+  const suspend = () => cardAction(async () => {
+    await setSuspended(card.id, true);
+    setCards((l) => l?.map((x) => (x.id === card.id ? { ...x, suspended: true } : x)) ?? null);
+    drop(card.id);
+  });
+  const remove = () => {
+    if (!confirm(`Supprimer cette carte du paquet${deck.owner === null ? " pour tous les inscrits" : ""} ? Cette action est définitive.`)) return;
+    cardAction(async () => {
+      await deleteCard(card.id);
+      setCards((l) => l?.filter((x) => x.id !== card.id) ?? null);
+      drop(card.id);
+    });
+  };
+
   const done = stats.reviewed;
   const total = done + queue.length;
+  const counts = queueCounts(queue, new Set(again.current.keys()));
   const html = (s: string) => ({ __html: sanitizeHtml(s) });
   return (
     <section className="flash-session">
@@ -195,6 +236,16 @@ export function FlashReview({ deck, onExit }: { deck: FlashDeck; onExit: () => v
         </div>
       )}
 
+      {editing ? (
+        <CardEditor title="Modifier la carte" front={card.front} back={card.back} onCancel={() => setEditing(false)}
+          onSave={async (front, back) => {
+            await updateCard(card.id, front, back);
+            const patch = (x: FlashCard) => (x.id === card.id ? { ...x, front, back } : x);
+            setCards((l) => l?.map(patch) ?? null);
+            setQueue((q) => q.map(patch));
+            setEditing(false);
+          }} />
+      ) : <>
       <div className={"flash-card" + (flipped ? " flipped" : "")} onClick={() => !flipped && setFlipped(true)}
         role="button" tabIndex={0} aria-label={flipped ? "Verso de la carte" : "Retourner la carte"}>
         {pop && <XpPop key={pop.k} amount={pop.amount} good={pop.good} />}
@@ -225,6 +276,22 @@ export function FlashReview({ deck, onExit }: { deck: FlashDeck; onExit: () => v
           </div>
         )}
       </div>
+      </>}
+
+      <div className="flash-counts" aria-label="Cartes de la séance">
+        <span className="flash-count new" title="Nouvelles cartes"><strong>{counts.fresh}</strong> nouvelle{counts.fresh > 1 ? "s" : ""}</span>
+        <span className="flash-count learning" title="Ratées dans la séance : elles reviennent"><strong>{counts.learning}</strong> en cours</span>
+        <span className="flash-count due" title="Cartes déjà vues, à revoir aujourd'hui"><strong>{counts.due}</strong> à revoir</span>
+        <span className="flash-count done" title="Cartes déjà faites dans cette séance"><strong>{done}</strong> faite{done > 1 ? "s" : ""}</span>
+      </div>
+      {!editing && (
+        <div className="flash-card-tools">
+          {writable && <button type="button" className="link" disabled={cardBusy} onClick={() => setEditing(true)}>✏️ Modifier</button>}
+          <button type="button" className="link" disabled={cardBusy} onClick={suspend} title="Ne plus revoir cette carte (réactivable dans la liste des cartes)">⏸ Suspendre</button>
+          {writable && <button type="button" className="link danger" disabled={cardBusy} onClick={remove}>🗑 Supprimer</button>}
+          {onBrowse && <button type="button" className="link" onClick={onBrowse}>📋 Toutes les cartes</button>}
+        </div>
+      )}
       <p className="muted small center flash-keys">Clavier : espace pour retourner, 1 à 4 pour noter.</p>
     </section>
   );

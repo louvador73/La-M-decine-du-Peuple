@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-20", icon: "✏️", title: "Flashcards : modifier, suspendre, supprimer", to: "/flashcards",
+    text: "Comme dans Anki : en bas de la séance, le nombre de cartes nouvelles, en cours et à revoir ; « 📋 Cartes » sur chaque paquet pour chercher, modifier, ajouter ou supprimer une carte de tes paquets, et « Suspendre » une carte que tu ne veux plus revoir (même dans un paquet suggéré)." },
   { date: "2026-11-19", icon: "🃏", title: "Les flashcards arrivent", to: "/flashcards",
     text: "S'entraîner → Flashcards : révise tes cartes au bon moment, comme dans Anki, avec l'XP, les combos et la série en plus. Les paquets Anki de la corpo (SEPI 1 à 12 d'infectio, méningites) sont déjà là, et tu peux importer tes propres paquets Anki en quelques clics." },
   { date: "2026-11-19", icon: "⚖️", title: "Nouvelle matière : Médecine légale", ue: "Médecine légale", to: "/libre",

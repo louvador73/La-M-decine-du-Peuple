@@ -1435,6 +1435,8 @@ function check(cond, msg) {
       check(imported.length === 3 && !imported.some((c) => /script|alert/.test(c.front + c.back))
         && imported[0].front.includes("/storage/v1/object/public/flashcards/"), `import Anki : cartes nettoyées, image envoyée dans l'espace flashcards (${imported.length} ${JSON.stringify(imported.map((c) => c.front)).slice(0, 400)})`);
       check(imported.some((c) => c.front.includes('<span class="cloze">[…]</span> est le pacemaker')), "import Anki : texte à trous converti");
+      const countsText = () => page.textContent(".flash-counts");
+      check(/3\s*nouvelles.*0\s*en cours.*0\s*à revoir.*0\s*faite/.test(await countsText()), `compteurs du bas : 3 nouvelles, 0 en cours, 0 à revoir, 0 faite (${await countsText()})`);
       await shot("31-flash-recto");
       await page.click(".flash-card");
       await page.waitForSelector(".flash-grades");
@@ -1448,6 +1450,7 @@ function check(cond, msg) {
       await page.keyboard.press("1");
       await page.waitForFunction(() => !document.querySelector(".flash-grades"));
       check(backend.db.flash_logs.at(-1).xp === 1, "« À revoir » (touche 1) : +1 XP, la carte revient dans la séance");
+      check(/1\s*nouvelle.*1\s*en cours.*0\s*à revoir.*2\s*faites/.test(await countsText()), `compteurs du bas après « À revoir » : 1 nouvelle, 1 en cours, 2 faites (${await countsText()})`);
       for (let i = 0; i < 4 && !(await page.isVisible(".flash-done")); i++) {
         await page.click(".flash-card");
         await page.click(".flash-grade.easy");
@@ -1460,6 +1463,33 @@ function check(cond, msg) {
       const twice = [...new Set(newLogs.map((f) => f.card_id))].map((id) => newLogs.filter((f) => f.card_id === id)).find((l) => l.length === 2);
       check(newLogs.length === 4 && twice && twice[0].xp === 1 && twice[1].xp === 0, "une carte revue deux fois le même jour ne rapporte qu'une fois");
       await page.click("button:has-text('Retour aux paquets')");
+      await page.waitForSelector(".flash-deck:has-text('SEPI 4 test')");
+      // Liste des cartes, comme le « Parcourir » d'Anki : modifier, suspendre, supprimer, ajouter.
+      await page.click(".flash-deck:has-text('SEPI 4 test') .flash-deck-cards");
+      await page.waitForSelector(".flash-browser-card");
+      check(await page.locator(".flash-browser-card").count() === 3, "liste des cartes du paquet : 3 cartes");
+      await page.click(".flash-browser-card:has-text('Quelle onde') button:has-text('Modifier')");
+      await page.locator(".card-editor-input[data-field=front]").fill("Quelle onde reflète la dépolarisation auriculaire ?");
+      await page.click(".card-editor-save");
+      await page.waitForSelector(".flash-browser-card:has-text('dépolarisation auriculaire')");
+      check(imported.some((c) => c.front === "Quelle onde reflète la dépolarisation auriculaire ?"), "modifier une carte : recto enregistré");
+      await page.click(".flash-browser-card:has-text('pacemaker') >> nth=0 >> button:has-text('Suspendre')");
+      await page.waitForSelector(".flash-browser-card.suspended");
+      check(backend.db.flash_suspended.length === 1, "suspendre une carte");
+      await page.click(".flash-browser-card.suspended button:has-text('Réactiver')");
+      await page.waitForFunction(() => !document.querySelector(".flash-browser-card.suspended"));
+      check(backend.db.flash_suspended.length === 0, "réactiver une carte suspendue");
+      await page.click(".flash-browser-card:has-text('dépolarisation') button:has-text('Supprimer')");
+      await page.waitForFunction(() => document.querySelectorAll(".flash-browser-card").length === 2);
+      check(backend.db.flash_cards.filter((c) => c.deck_id === mineDeck.id).length === 2, "supprimer une carte du paquet");
+      await page.click("button:has-text('+ Ajouter une carte')");
+      await page.locator(".card-editor-input[data-field=front]").fill("Durée normale du PR ?");
+      await page.locator(".card-editor-input[data-field=back]").fill("0,12 à 0,20 s");
+      await page.click(".card-editor-save");
+      await page.waitForFunction(() => document.querySelectorAll(".flash-browser-card").length === 3);
+      check(backend.db.flash_cards.some((c) => c.deck_id === mineDeck.id && c.front === "Durée normale du PR ?" && c.back === "0,12 à 0,20 s"), "ajouter une carte au paquet");
+      await shot("34-flash-cartes");
+      await page.click("button:has-text('← Mes paquets')");
       await page.waitForSelector(".flash-deck:has-text('SEPI 4 test')");
       await page.click(".flash-deck:has-text('SEPI 4 test') .flash-deck-del");
       await page.waitForFunction(() => !document.body.textContent.includes("SEPI 4 test"));
