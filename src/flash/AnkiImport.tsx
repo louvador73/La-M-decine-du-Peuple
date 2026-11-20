@@ -4,7 +4,7 @@ import { useState } from "react";
 import wasmUrl from "sql.js/dist/sql-wasm.wasm?url";
 import { addCards, createDeck, uploadFlashImage, imageType, type FlashDeck } from "../api/flash";
 import { useAuth } from "../auth/AuthProvider";
-import { readApkg, type AnkiDeck } from "../lib/anki";
+import { isQcmCard, readApkg, type AnkiDeck } from "../lib/anki";
 import { sanitizeHtml } from "../lib/sanitize";
 import type { Tag } from "../types";
 
@@ -37,6 +37,7 @@ export function AnkiImport({ ues, onDone, onCancel }: { ues: Tag[]; onDone: (dec
   const [ue, setUe] = useState("");
   const [official, setOfficial] = useState(false);
   const [source, setSource] = useState("");
+  const [skipQcm, setSkipQcm] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -79,6 +80,7 @@ export function AnkiImport({ ues, onDone, onCancel }: { ues: Tag[]; onDone: (dec
         return urls.get(name) ?? urls.get(src) ?? (/^https:\/\//.test(src) ? src : null);
       };
       const cards = parsed.cards
+        .filter((c) => !(skipQcm && isQcmCard(c)))
         .map((c) => ({ front: sanitizeHtml(c.front, img).slice(0, 20000), back: sanitizeHtml(c.back, img).slice(0, 20000) }))
         .filter((c) => c.front.replace(/<[^>]*>/g, "").trim() || /<img/.test(c.front));
       setBusy("Création du paquet…");
@@ -95,7 +97,9 @@ export function AnkiImport({ ues, onDone, onCancel }: { ues: Tag[]; onDone: (dec
     }
   }
 
-  const preview = parsed?.cards.slice(0, 3) ?? [];
+  const qcmCount = parsed ? parsed.cards.filter(isQcmCard).length : 0;
+  const kept = parsed ? parsed.cards.length - (skipQcm ? qcmCount : 0) : 0;
+  const preview = parsed?.cards.filter((c) => !(skipQcm && isQcmCard(c))).slice(0, 3) ?? [];
   const missing = parsed ? [...parsed.media.keys()].filter((n) => !imageType(n)).length : 0;
   return (
     <section className="card anki-import">
@@ -124,6 +128,12 @@ export function AnkiImport({ ues, onDone, onCancel }: { ues: Tag[]; onDone: (dec
               {ues.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
             </select>
           </label>
+          {qcmCount > 0 && (
+            <label className="select-all">
+              <input type="checkbox" checked={skipQcm} onChange={(e) => setSkipQcm(e.target.checked)} />
+              <span>Ne pas importer {qcmCount > 1 ? `les ${qcmCount} cartes QCM` : "la carte QCM"} (énoncé avec A, B, C… et « Réponse : … » au verso) : elles ont leur place dans les QCM</span>
+            </label>
+          )}
           {canEdit && (
             <>
               <label className="select-all">
@@ -149,7 +159,7 @@ export function AnkiImport({ ues, onDone, onCancel }: { ues: Tag[]; onDone: (dec
           </div>
           <div className="actions">
             <button type="button" className="btn" onClick={onCancel} disabled={!!busy}>Annuler</button>
-            <button type="button" className="btn primary chunky" onClick={save} disabled={!!busy || !title.trim()}>Importer {parsed.cards.length} cartes</button>
+            <button type="button" className="btn primary chunky" onClick={save} disabled={!!busy || !title.trim() || !kept}>Importer {kept} cartes</button>
           </div>
         </div>
       )}

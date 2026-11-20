@@ -1383,7 +1383,8 @@ function check(cond, msg) {
       adb.run("insert into col values (?)", [JSON.stringify({ 7: { id: 7, name: "Cardio::SEPI 4 test" } })]);
       adb.run("insert into notes values (1, ?)", ["Quelle onde ?<img src=\"onde p.png\">\x1fL'onde <b>P</b><script>alert(1)</script>"]);
       adb.run("insert into notes values (2, ?)", ["Le {{c1::nœud sinusal}} est le {{c2::pacemaker}}\x1fCours ECG"]);
-      adb.run("insert into cards values (1, 1, 7), (2, 2, 7), (3, 2, 7)");
+      adb.run("insert into notes values (3, ?)", ["2024 · DP1 Q2 Quel germe ?<br>A. Pneumocoque<br>B. Listeria\x1f<b>Réponse : A</b><br>✔ A. Pneumocoque"]);
+      adb.run("insert into cards values (1, 1, 7), (2, 2, 7), (3, 2, 7), (4, 3, 7)");
       const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=", "base64");
       const apkg = path.join(OUT, "test.apkg");
       fs.writeFileSync(apkg, zipSync({ "collection.anki2": adb.export(), media: strToU8(JSON.stringify({ 0: "onde p.png" })), 0: new Uint8Array(png) }));
@@ -1398,8 +1399,9 @@ function check(cond, msg) {
       await page.waitForSelector(".anki-guide");
       await page.setInputFiles(".anki-import input[type=file]", apkg);
       await page.waitForSelector(".anki-preview");
-      check((await page.textContent(".anki-preview")).includes("3 cartes") && await page.inputValue(".anki-preview input.input") === "SEPI 4 test",
-        "import Anki : 3 cartes lues (1 basique + 2 trous), nom du paquet repris");
+      check((await page.textContent(".anki-preview")).includes("4 cartes") && await page.inputValue(".anki-preview input.input") === "SEPI 4 test"
+        && await page.isChecked(".anki-preview label:has-text('Ne pas importer la carte QCM') input"),
+        "import Anki : 4 cartes lues (1 basique + 2 trous + 1 QCM d'annale écarté par défaut), nom du paquet repris");
       await shot("30-flash-import");
       await page.click(".anki-preview button:has-text('Importer 3 cartes')");
       await page.waitForSelector(".flash-card");

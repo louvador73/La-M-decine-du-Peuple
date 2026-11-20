@@ -180,3 +180,10 @@ function deckTitle(db: SqlDb, notes: [string, number | null][]): string {
   const name = (best != null && names.get(best)) || "Paquet importé";
   return name.split(/::|\x1f/).pop()!.trim().slice(0, 120) || "Paquet importé";
 }
+
+// Carte qui est en fait un QCM d'annale (énoncé avec A, B, C… et « Réponse : A B E » au verso) :
+// elle a sa place dans les QCM du site, pas dans les flashcards.
+export function isQcmCard(c: AnkiCard): boolean {
+  const back = c.back.replace(/<[^>]*>/g, " ");
+  return /^\s*Réponses?\s*:/i.test(back);
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clozeNumbers, clozeSide, noteToCards, parseMediaEntries } from "./anki";
+import { clozeNumbers, clozeSide, isQcmCard, noteToCards, parseMediaEntries } from "./anki";
 import { buildQueue, intervalLabel } from "../flash/FlashReview";
 import { review } from "./srs";
 
@@ -17,6 +17,10 @@ describe("anki", () => {
     expect(cards[0].front).toContain('<span class="cloze">[…]</span> a 4');
     expect(cards[0].back).toContain('<span class="cloze">cœur</span>');
     expect(cards[0].back).toContain("<hr>Anatomie");
+  });
+  it("repère les cartes QCM d'annales", () => {
+    expect(isQcmCard({ front: "DP1 Q2 … A. x<br>B. y", back: "<b>Réponse : A C</b><br>✔ A." })).toBe(true);
+    expect(isQcmCard({ front: "Définition ?", back: "Présence de bactéries… Réponse rapide." })).toBe(false);
   });
   it("liste des médias du nouveau format (protobuf)", () => {
     const enc = new TextEncoder();
