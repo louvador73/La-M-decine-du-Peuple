@@ -11,6 +11,7 @@ import { levelCoins, levelFor, rankFor, xpFor } from "../lib/game";
 import { sanitizeHtml } from "../lib/sanitize";
 import { DAY, review, startOfDay, type Grade, type Schedule } from "../lib/srs";
 import { CardEditor } from "./CardEditor";
+import { CardMenu } from "./CardMenu";
 
 // Nouvelles cartes par séance (comme Anki : 20 par défaut), puis « Encore 20 nouvelles ».
 export const NEW_PER_SESSION = 20;
@@ -249,6 +250,12 @@ export function FlashReview({ deck, onExit, onBrowse }: { deck: FlashDeck; onExi
       <div className={"flash-card" + (flipped ? " flipped" : "")} onClick={() => !flipped && setFlipped(true)}
         role="button" tabIndex={0} aria-label={flipped ? "Verso de la carte" : "Retourner la carte"}>
         {pop && <XpPop key={pop.k} amount={pop.amount} good={pop.good} />}
+        <CardMenu disabled={cardBusy} items={[
+          ...(writable ? [{ label: "✏️ Modifier", onClick: () => setEditing(true) }] : []),
+          { label: "⏸ Suspendre", onClick: suspend, title: "Ne plus revoir cette carte (réactivable dans la liste des cartes)" },
+          ...(writable ? [{ label: "🗑 Supprimer", onClick: remove, danger: true }] : []),
+          ...(onBrowse ? [{ label: "📋 Toutes les cartes", onClick: onBrowse }] : []),
+        ]} />
         <div className="flash-face flash-front">
           {!card.schedule && <span className="flash-new">Nouvelle</span>}
           <div className="flash-content" dangerouslySetInnerHTML={html(card.front)} />
@@ -284,14 +291,6 @@ export function FlashReview({ deck, onExit, onBrowse }: { deck: FlashDeck; onExi
         <span className="flash-count due" title="Cartes déjà vues, à revoir aujourd'hui"><strong>{counts.due}</strong> à revoir</span>
         <span className="flash-count done" title="Cartes déjà faites dans cette séance"><strong>{done}</strong> faite{done > 1 ? "s" : ""}</span>
       </div>
-      {!editing && (
-        <div className="flash-card-tools">
-          {writable && <button type="button" className="link" disabled={cardBusy} onClick={() => setEditing(true)}>✏️ Modifier</button>}
-          <button type="button" className="link" disabled={cardBusy} onClick={suspend} title="Ne plus revoir cette carte (réactivable dans la liste des cartes)">⏸ Suspendre</button>
-          {writable && <button type="button" className="link danger" disabled={cardBusy} onClick={remove}>🗑 Supprimer</button>}
-          {onBrowse && <button type="button" className="link" onClick={onBrowse}>📋 Toutes les cartes</button>}
-        </div>
-      )}
       <p className="muted small center flash-keys">Clavier : espace pour retourner, 1 à 4 pour noter.</p>
     </section>
   );

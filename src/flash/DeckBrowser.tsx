@@ -8,6 +8,7 @@ import { plural } from "../lib/format";
 import { sanitizeHtml } from "../lib/sanitize";
 import { DAY, startOfDay } from "../lib/srs";
 import { CardEditor } from "./CardEditor";
+import { CardMenu } from "./CardMenu";
 
 type Filter = "all" | "new" | "due" | "learned" | "suspended";
 export type CardState = "new" | "due" | "learned" | "suspended";
@@ -129,12 +130,12 @@ export function DeckBrowser({ deck, onExit, onReview }: { deck: FlashDeck; onExi
               </div>
               <div className="flash-browser-actions">
                 <span className={`flash-state ${st}`}>{STATE_LABEL[st]}</span>
-                {writable && <button type="button" className="link" disabled={busy === c.id} onClick={() => setEditing(c.id)}>✏️ Modifier</button>}
-                <button type="button" className="link" disabled={busy === c.id} onClick={() => toggleSuspend(c)}>
-                  {c.suspended ? "▶ Réactiver" : "⏸ Suspendre"}
-                </button>
-                {writable && <button type="button" className="link danger" disabled={busy === c.id} onClick={() => remove(c)}>🗑 Supprimer</button>}
               </div>
+              <CardMenu disabled={busy === c.id} items={[
+                ...(writable ? [{ label: "✏️ Modifier", onClick: () => setEditing(c.id) }] : []),
+                { label: c.suspended ? "▶ Réactiver" : "⏸ Suspendre", onClick: () => toggleSuspend(c) },
+                ...(writable ? [{ label: "🗑 Supprimer", onClick: () => remove(c), danger: true }] : []),
+              ]} />
             </li>
           );
         })}
