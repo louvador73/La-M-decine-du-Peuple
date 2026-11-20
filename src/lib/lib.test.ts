@@ -535,3 +535,44 @@ describe("shuffleOptions", () => {
     expect(shuffleOptions(mk(["a", "b", "c", "A et B"]), 1).options.map((o) => o.key).join("")).toBe("ABCD");
   });
 });
+
+describe("cache en mémoire des gros chargements", () => {
+  it("partage un chargement en cours, réutilise la donnée tant qu'elle est valable, puis recharge", async () => {
+    const { load, peek, invalidate } = await import("./dataCache");
+    invalidate();
+    let calls = 0;
+    const fn = () => new Promise<number>((r) => setTimeout(() => r(++calls), 5));
+    const [a, b] = await Promise.all([load("t:a", fn, 60_000), load("t:a", fn, 60_000)]);
+    expect([a, b, calls]).toEqual([1, 1, 1]); // deux pages en même temps : un seul téléchargement
+    expect(peek<number>("t:a", 60_000)).toBe(1);
+    expect(await load("t:a", fn, 60_000)).toBe(1); // page suivante : aucun nouveau chargement
+    expect(calls).toBe(1);
+    await new Promise((r) => setTimeout(r, 15));
+    expect(peek<number>("t:a", 5)).toBeUndefined(); // périmée
+    expect(await load("t:a", fn, 5)).toBe(2);
+  });
+
+  it("invalidate vide par préfixe, et une erreur n'est pas gardée", async () => {
+    const { load, peek, invalidate } = await import("./dataCache");
+    invalidate();
+    await load("lib:x", async () => 1);
+    await load("progress:x", async () => 2);
+    invalidate("lib:");
+    expect(peek("lib:x")).toBeUndefined();
+    expect(peek("progress:x")).toBe(2);
+    await expect(load("lib:err", async () => { throw new Error("réseau"); })).rejects.toThrow("réseau");
+    expect(peek("lib:err")).toBeUndefined();
+    expect(await load("lib:err", async () => 3)).toBe(3); // la tentative suivante repart de zéro
+    invalidate();
+    expect(peek("progress:x")).toBeUndefined();
+  });
+
+  it("une écriture pendant un chargement : le résultat n'est pas gardé", async () => {
+    const { load, peek, invalidate } = await import("./dataCache");
+    invalidate();
+    const slow = load("progress:y", () => new Promise<string>((r) => setTimeout(() => r("ancien"), 10)));
+    invalidate("progress:"); // une réponse est enregistrée pendant ce temps
+    expect(await slow).toBe("ancien"); // celui qui attendait le reçoit…
+    expect(peek("progress:y")).toBeUndefined(); // …mais la page suivante recharge des données fraîches
+  });
+});

@@ -2,6 +2,7 @@
 import { gradeFor, type Adjust, type AnswerValue, type Result } from "../lib/scoring";
 import { isDue, review, startOfDay, DAY, type Schedule } from "../lib/srs";
 import { must, supabase } from "../lib/supabase";
+import { invalidate, load, PROGRESS } from "../lib/dataCache";
 import type { Attempt, Card, Question, StudyMode } from "../types";
 
 export async function listCards(): Promise<Card[]> {
@@ -13,6 +14,15 @@ export async function listCards(): Promise<Card[]> {
   }
   return out;
 }
+
+// Progression du joueur (cartes + historique), partagée par les pages et les séances grâce au cache en mémoire
+// (src/lib/dataCache.ts). Toute réponse enregistrée ou changement d'ancrage ci-dessous l'invalide.
+export const progressKey = (userId: string | undefined) => `${PROGRESS}${userId ?? "anon"}`;
+export async function fetchProgress(): Promise<{ cards: Card[]; attempts: Attempt[] }> {
+  const [cards, attempts] = await Promise.all([listCards(), listAttempts()]);
+  return { cards, attempts };
+}
+export const loadProgress = (userId: string | undefined) => load(progressKey(userId), fetchProgress);
 
 export async function listAttempts(): Promise<Attempt[]> {
   const out: Attempt[] = [];
@@ -104,7 +114,9 @@ export async function recordAnswer(
     // réponses sont enregistrées d'un coup à la fin : c'est la seule mesure fiable du temps (classement des épreuves).
     answer: { ...answer, adjust, overridden: result.overridden ?? false, ...(elapsedMs != null ? { elapsed_ms: Math.round(elapsedMs) } : {}) },
   }));
+  invalidate(PROGRESS);
   if (next) must(await supabase.from("cards").upsert(toRow(q.id, next)));
+  invalidate(PROGRESS);
   if (noAnchor) {
     if (prev?.state === "ancrage") await removeFromAncrage(q.id);
     return prev?.state === "ancre" ? prev : null;
@@ -126,8 +138,10 @@ export async function addToAncrage(questionIds: string[]) {
       return toRow(id, { ...base, state: "ancrage", due: now, streak: 0 });
     });
   if (rows.length) must(await supabase.from("cards").upsert(rows));
+  invalidate(PROGRESS);
 }
 
 export async function removeFromAncrage(questionId: string) {
   must(await supabase.from("cards").delete().eq("question_id", questionId));
+  invalidate(PROGRESS);
 }

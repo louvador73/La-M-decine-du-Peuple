@@ -1,5 +1,6 @@
 // Classement par promo (migration 20261025060000_leaderboard.sql). Les profils des autres joueurs
 // ne sont pas lisibles : tout passe par la fonction leaderboard(), qui ne renvoie que le nécessaire.
+import { invalidate, LIBRARY } from "../lib/dataCache";
 import { must, supabase } from "../lib/supabase";
 import type { LeaderboardPeriod, LeaderboardRow, LeaderboardScope, Prize, Promo } from "../types";
 
@@ -22,6 +23,7 @@ export async function getMySettings(userId: string): Promise<{ promo_id: string 
 
 export async function setMyPromo(promoId: string | null): Promise<void> {
   must(await supabase.rpc("set_my_promo", { p_promo: promoId }));
+  invalidate(LIBRARY); // la promo (donc l'année) change les QCM visibles
 }
 
 export async function leaderboard(scope: LeaderboardScope, period: LeaderboardPeriod): Promise<LeaderboardRow[]> {

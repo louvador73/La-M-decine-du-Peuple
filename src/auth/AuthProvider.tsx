@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import type { Session } from "@supabase/supabase-js";
+import { invalidate } from "../lib/dataCache";
 import { LOGIN_DOMAIN, supabase } from "../lib/supabase";
 import type { Profile } from "../types";
 
@@ -68,6 +69,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     },
     async signOut() {
       await supabase.auth.signOut();
+      invalidate(); // plus aucune donnée du compte en mémoire
     },
     async changePassword(newPassword, currentPassword) {
       if (currentPassword !== undefined) {
