@@ -31,6 +31,8 @@ Règles validées par Lounis (03/11/2026). À suivre pour toute nouvelle série 
 
 L'énoncé commence directement par la question : jamais « Érysipèle — Concernant l'érysipèle… » ni « Cycle du VIH — Concernant le cycle du VIH… ». Le thème est déjà donné par le chapitre et par la question elle-même.
 
+Une proposition ne renvoie jamais aux autres (« ces quatre signes », « ces signes sont spécifiques… ») : les propositions sont mélangées sur le site, il faut nommer ce dont on parle (« les nodules d'Osler, les lésions de Janeway… sont systématiquement présents »). Seule exception : « Toutes les propositions précédentes sont fausses », gardée à la fin.
+
 ## 3 ter. Nombre de bonnes réponses (règle de Lounis du 20/11/2026)
 - Les QCM à réponses multiples avaient trop souvent 4 ou 5 bonnes réponses (moyenne 3,1) : trop faciles. Viser la répartition des annales des profs : **surtout 1 à 3 bonnes réponses (moyenne ~2,5)**, 4 bonnes réponses rare (≤ 15 % d'un chapitre), **5 bonnes réponses jamais** (préférer « toutes les propositions précédentes sont fausses » ou un vrai piège).
 - Les fausses propositions sont des pièges plausibles tirés du cours (inversion, mauvais chiffre ou seuil, mauvais germe, mauvais traitement, « toujours / jamais »), jamais une absurdité.
