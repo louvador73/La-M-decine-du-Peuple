@@ -1484,14 +1484,18 @@ function check(cond, msg) {
       await page.keyboard.press("1");
       await page.waitForFunction(() => !document.querySelector(".flash-grades"));
       check(backend.db.flash_logs.at(-1).xp === 1, "« À revoir » (touche 1) : +1 XP, la carte revient dans la séance");
-      check(/1\s*nouvelle.*1\s*en cours.*0\s*à revoir.*2\s*faites/.test(await countsText()), `compteurs du bas après « À revoir » : 1 nouvelle, 1 en cours, 2 faites (${await countsText()})`);
+      check(/1\s*nouvelle.*2\s*en cours.*0\s*à revoir.*2\s*faites/.test(await countsText()), `compteurs du bas après « Bien » puis « À revoir » sur deux nouvelles : 1 nouvelle, 2 en cours (étapes d'apprentissage), 2 faites (${await countsText()})`);
       const gradesKb = [];
-      for (let i = 0; i < 4 && !(await page.isVisible(".flash-done")); i++) {
+      for (let i = 0; i < 8 && !(await page.isVisible(".flash-done")); i++) {
         const n0 = backend.db.flash_logs.length;
         if (i < 2) {
           // Clavier : espace retourne la carte, puis espace = « Bien » (3) ; P = « Facile » (4).
           await page.keyboard.press(" ");
           await page.waitForSelector(".flash-grades");
+          if (i === 0) {
+            const when = (await page.locator(".flash-grade-when").allTextContents()).join("|");
+            check(when === "< 1 min|< 6 min|< 10 min|5 j", `nouvelle carte : délais comme Anki (${when})`);
+          }
           await page.keyboard.press(i === 0 ? " " : "p");
           await page.waitForFunction((n) => !document.querySelector(".flash-grades"), null);
           await page.waitForTimeout(150);
@@ -1507,8 +1511,9 @@ function check(cond, msg) {
       check((await page.textContent(".flash-done")).includes("Séance terminée"), "flashcards : bilan de fin de séance");
       await shot("33-flash-fin");
       const newLogs = backend.db.flash_logs.slice(logs0);
-      const twice = [...new Set(newLogs.map((f) => f.card_id))].map((id) => newLogs.filter((f) => f.card_id === id)).find((l) => l.length === 2);
-      check(newLogs.length === 4 && twice && twice[0].xp === 1 && twice[1].xp === 0, "une carte revue deux fois le même jour ne rapporte qu'une fois");
+      const byCard = [...new Set(newLogs.map((f) => f.card_id))].map((id) => newLogs.filter((f) => f.card_id === id));
+      check(byCard.length === 3 && newLogs.length > 3 && byCard.every((l) => l.filter((f) => f.xp > 0).length === 1),
+        `étapes d'apprentissage : les cartes reviennent dans la séance, chaque carte ne rapporte de l'XP qu'une fois par jour (${newLogs.length} révisions)`);
       await page.click("button:has-text('Retour aux paquets')");
       await page.waitForSelector(".flash-deck:has-text('SEPI 4 test')");
       // Sous-paquets : liste dépliable, réviser un sous-paquet seul ou une sélection.

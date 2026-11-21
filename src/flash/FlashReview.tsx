@@ -9,7 +9,8 @@ import { plural } from "../lib/format";
 import { COMBO_STEPS, comboLabel, play, setSoundOn, soundOn } from "../lib/fx";
 import { levelCoins, levelFor, rankFor, xpFor } from "../lib/game";
 import { sanitizeHtml } from "../lib/sanitize";
-import { DAY, review, startOfDay, type Grade, type Schedule } from "../lib/srs";
+import { answer, answerLabel, learningOf, type Learning } from "../lib/flashSteps";
+import { DAY, startOfDay, type Grade, type Schedule } from "../lib/srs";
 import { CardEditor } from "./CardEditor";
 import { CardMenu } from "./CardMenu";
 import { inSubdecks, selectionLabel } from "../lib/subdecks";
@@ -37,10 +38,14 @@ export function buildQueue(cards: FlashCard[], now: number, newCount = NEW_PER_S
   return [...due, ...fresh];
 }
 
-export function intervalLabel(s: Schedule, grade: Grade): string {
-  if (grade === 1) return "< 10 min";
-  const d = s.interval ?? 1;
-  return d < 30 ? `${d} j` : d < 365 ? `${Math.round(d / 30)} mois` : "1 an";
+// Ordre de la séance, comme Anki : d'abord les cartes en apprentissage dont l'étape est échue, puis les autres
+// (révisions et nouvelles), et en dernier les cartes en apprentissage pas encore échues (montrées en avance
+// quand il ne reste qu'elles).
+export function orderQueue(cards: FlashCard[], isLearning: (c: FlashCard) => boolean, now: number): FlashCard[] {
+  const learn = cards.filter(isLearning).sort((a, b) => (a.schedule?.due ?? 0) - (b.schedule?.due ?? 0));
+  const ready = learn.filter((c) => (c.schedule?.due ?? 0) <= now);
+  const later = learn.filter((c) => (c.schedule?.due ?? 0) > now);
+  return [...ready, ...cards.filter((c) => !isLearning(c)), ...later];
 }
 
 // Compteurs du bas, comme Anki : nouvelles (jamais vues), en cours (ratées dans la séance, elles reviennent),
@@ -70,7 +75,11 @@ export function FlashReview({ deck, subdecks = [], onExit, onBrowse }: { deck: F
   const [baseXp, setBaseXp] = useState<number | null>(null);
   const [levelUp, setLevelUp] = useState<number | null>(null);
   const shownLevel = useRef(0);
-  const again = useRef(new Map<string, number>());
+  // Étape d'apprentissage des cartes de la séance (nouvelles ou oubliées), comme Anki.
+  const steps = useRef(new Map<string, Learning | null>());
+  const learningFor = (c: FlashCard): Learning | null =>
+    steps.current.has(c.id) ? steps.current.get(c.id)! : c.schedule ? learningOf(c.schedule) : null;
+  const inLearning = (c: FlashCard) => !!c.schedule && !!learningFor(c);
   const { profile } = useAuth();
   const writable = deckWritable(deck, profile?.id, profile?.role === "admin" || profile?.role === "editor");
   const [editing, setEditing] = useState(false);
@@ -79,8 +88,8 @@ export function FlashReview({ deck, subdecks = [], onExit, onBrowse }: { deck: F
   const start = useCallback(async (newCount = NEW_PER_SESSION) => {
     const list = (await deckCards(deck.id)).filter((c) => inSubdecks(c.subdeck, subdecks));
     setCards(list);
-    setQueue(buildQueue(list, Date.now(), newCount));
-    again.current.clear();
+    steps.current.clear();
+    setQueue(orderQueue(buildQueue(list, Date.now(), newCount), (c) => !!c.schedule && !!learningOf(c.schedule), Date.now()));
     setFlipped(false);
   }, [deck.id, subdecks.join("\n")]);
 
@@ -95,14 +104,16 @@ export function FlashReview({ deck, subdecks = [], onExit, onBrowse }: { deck: F
 
   const card = queue[0];
   const now = Date.now();
-  const previews = useMemo(() => card ? GRADES.map(({ g }) => review(card.schedule, g, now)) : [], [card, now]);
+  const previews = useMemo(() => card ? GRADES.map(({ g }) => answer(card.schedule, learningFor(card), g, now)) : [], [card, now]);
 
   async function grade(g: Grade) {
     if (!card || saving) return;
     setSaving(true);
     setError(null);
     try {
-      const next = review(card.schedule, g, Date.now());
+      const at = Date.now();
+      const res = answer(card.schedule, learningFor(card), g, at);
+      const next = res.schedule;
       const xp = await recordFlash(card.id, g, next);
       const ok = g >= 3;
       play(ok ? "good" : "bad");
@@ -121,15 +132,11 @@ export function FlashReview({ deck, subdecks = [], onExit, onBrowse }: { deck: F
           claimLevelRewards().catch(() => undefined);
         }
       }
-      // « À revoir » : la carte revient en fin de séance (3 fois au plus), comme les étapes d'apprentissage d'Anki.
+      // Carte en apprentissage (étapes en minutes) : elle revient dans la séance à son échéance, comme dans Anki.
       const updated = { ...card, schedule: next };
+      steps.current.set(card.id, res.learning);
       setCards((list) => list?.map((x) => (x.id === card.id ? updated : x)) ?? null);
-      const times = again.current.get(card.id) ?? 0;
-      setQueue((q) => {
-        const rest = q.slice(1);
-        if (g === 1 && times < 3) { again.current.set(card.id, times + 1); return [...rest, updated]; }
-        return rest;
-      });
+      setQueue((q) => orderQueue(res.learning ? [...q.slice(1), updated] : q.slice(1), inLearning, Date.now()));
       setFlipped(false);
     } catch (e) {
       setError(`Révision non enregistrée : ${(e as Error).message}`);
@@ -230,7 +237,7 @@ export function FlashReview({ deck, subdecks = [], onExit, onBrowse }: { deck: F
 
   const done = stats.reviewed;
   const total = done + queue.length;
-  const counts = queueCounts(queue, new Set(again.current.keys()));
+  const counts = queueCounts(queue, new Set(queue.filter(inLearning).map((c) => c.id)));
   const html = (s: string) => ({ __html: sanitizeHtml(s) });
   return (
     <section className="flash-session">
@@ -290,7 +297,7 @@ export function FlashReview({ deck, subdecks = [], onExit, onBrowse }: { deck: F
             {GRADES.map(({ g, label, cls }, i) => (
               <button key={g} type="button" className={`flash-grade ${cls}`} disabled={saving} onClick={() => grade(g)}>
                 <span className="flash-grade-label">{label}</span>
-                <span className="flash-grade-when">{intervalLabel(previews[i], g)}</span>
+                <span className="flash-grade-when">{answerLabel(previews[i], now)}</span>
               </button>
             ))}
           </div>
@@ -300,7 +307,7 @@ export function FlashReview({ deck, subdecks = [], onExit, onBrowse }: { deck: F
 
       <div className="flash-counts" aria-label="Cartes de la séance">
         <span className="flash-count new" title="Nouvelles cartes"><strong>{counts.fresh}</strong> nouvelle{counts.fresh > 1 ? "s" : ""}</span>
-        <span className="flash-count learning" title="Ratées dans la séance : elles reviennent"><strong>{counts.learning}</strong> en cours</span>
+        <span className="flash-count learning" title="En cours d'apprentissage : elles reviennent dans quelques minutes"><strong>{counts.learning}</strong> en cours</span>
         <span className="flash-count due" title="Cartes déjà vues, à revoir aujourd'hui"><strong>{counts.due}</strong> à revoir</span>
         <span className="flash-count done" title="Cartes déjà faites dans cette séance"><strong>{done}</strong> faite{done > 1 ? "s" : ""}</span>
       </div>

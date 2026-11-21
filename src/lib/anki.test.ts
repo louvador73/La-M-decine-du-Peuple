@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { clozeNumbers, clozeSide, deckPaths, isQcmCard, noteToCards, parseMediaEntries } from "./anki";
-import { buildQueue, intervalLabel, queueCounts } from "../flash/FlashReview";
+import { buildQueue, orderQueue, queueCounts } from "../flash/FlashReview";
+import { answer, answerLabel, learningOf } from "./flashSteps";
 import { inSubdecks, subdeckTree } from "./subdecks";
 import { review } from "./srs";
 
@@ -43,7 +44,9 @@ describe("anki", () => {
     expect(q).toHaveLength(21);
     expect(q.some((c) => c.id === "later" || c.id === "n0")).toBe(false);
     expect(queueCounts(q, new Set(["n1"]))).toEqual({ fresh: 19, learning: 1, due: 1 });
-    expect(intervalLabel(review(null, 1, now), 1)).toBe("< 10 min");
+    const later = { id: "l", pos: 0, front: "f", back: "b", schedule: { ...seen, due: now + 600000, interval: 0 }, suspended: false, subdeck: null };
+    const ready = { ...later, id: "r", schedule: { ...later.schedule, due: now - 1000 } };
+    expect(orderQueue([later, q[0], ready], (c) => c.schedule?.interval === 0, now).map((c) => c.id)).toEqual(["r", "due", "l"]);
   });
   it("sous-paquets : parent commun, chemin de chaque carte, arbre et sélection", () => {
     const p = (n: string) => n.split("::");
@@ -67,5 +70,31 @@ describe("anki", () => {
     expect(inSubdecks("02. Nématodes bis", ["02. Nématodes"])).toBe(false);
     expect(inSubdecks(null, [])).toBe(true);
     expect(inSubdecks(null, ["10. Teignes"])).toBe(false);
+  });
+  it("étapes d'apprentissage comme Anki : nouvelle carte, oubli, reprise", () => {
+    const now = Date.UTC(2026, 10, 21, 10);
+    const labels = (s: Parameters<typeof answer>[0], l: Parameters<typeof answer>[1]) =>
+      ([1, 2, 3, 4] as const).map((g) => answerLabel(answer(s, l, g, now), now));
+    // Nouvelle carte : < 1 min, < 6 min, < 10 min, 5 j (capture d'Anki de Lounis).
+    expect(labels(null, null)).toEqual(["< 1 min", "< 6 min", "< 10 min", "5 j"]);
+    // Après « Bien » : 2e étape (10 min), puis « Bien » la fait passer à 1 jour.
+    const step2 = answer(null, null, 3, now);
+    expect(step2.learning).toEqual({ phase: "learn", step: 1 });
+    expect(labels(step2.schedule, step2.learning)).toEqual(["< 1 min", "< 15 min", "1 j", "5 j"]);
+    const grad = answer(step2.schedule, step2.learning, 3, now);
+    expect(grad.learning).toBeNull();
+    expect(grad.schedule.interval).toBe(1);
+    // Carte en révision oubliée : réapprentissage à 10 min, puis 1 jour.
+    const reviewCard = { ...grad.schedule, interval: 8, due: now };
+    const lapse = answer(reviewCard, null, 1, now);
+    expect(lapse.learning).toEqual({ phase: "relearn", step: 0 });
+    expect(answerLabel(lapse, now)).toBe("< 10 min");
+    expect(labels(lapse.schedule, lapse.learning)).toEqual(["< 10 min", "< 15 min", "1 j", "2 j"]);
+    // Reprise après rechargement : l'étape se déduit de l'intervalle 0.
+    expect(learningOf(step2.schedule)).toEqual({ phase: "learn", step: 0 });
+    expect(learningOf(lapse.schedule)).toEqual({ phase: "relearn", step: 0 });
+    expect(learningOf(grad.schedule)).toBeNull();
+    // Carte en révision : « Bien » reste en jours (FSRS).
+    expect(answer(reviewCard, null, 3, now).learning).toBeNull();
   });
 });

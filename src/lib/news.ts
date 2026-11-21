@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-21", icon: "⏱️", title: "Flashcards : les étapes d'apprentissage d'Anki", to: "/flashcards",
+    text: "Une nouvelle carte revient maintenant comme dans Anki : À revoir dans moins d'1 minute, Difficile dans 6 minutes, Bien dans 10 minutes avant de passer à 1 jour, Facile directement à 5 jours. Fini les cartes envoyées à plusieurs jours dès la première fois." },
   { date: "2026-11-21", icon: "🏷️", title: "Change ton pseudo (une fois)", to: "/mot-de-passe",
     text: "Tu regrettes ton pseudo, ou tu as mis ton vrai nom à l'inscription ? Dans « Mon compte » (ton nom en haut à droite), tu peux le changer une seule fois. Il sert aussi à te connecter : ton mot de passe ne change pas." },
   { date: "2026-11-20", icon: "🗂️", title: "Flashcards : les sous-paquets", to: "/flashcards",
