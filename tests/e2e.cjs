@@ -1485,11 +1485,24 @@ function check(cond, msg) {
       await page.waitForFunction(() => !document.querySelector(".flash-grades"));
       check(backend.db.flash_logs.at(-1).xp === 1, "« À revoir » (touche 1) : +1 XP, la carte revient dans la séance");
       check(/1\s*nouvelle.*1\s*en cours.*0\s*à revoir.*2\s*faites/.test(await countsText()), `compteurs du bas après « À revoir » : 1 nouvelle, 1 en cours, 2 faites (${await countsText()})`);
+      const gradesKb = [];
       for (let i = 0; i < 4 && !(await page.isVisible(".flash-done")); i++) {
-        await page.click(".flash-card");
-        await page.click(".flash-grade.easy");
-        await page.waitForTimeout(150);
+        const n0 = backend.db.flash_logs.length;
+        if (i < 2) {
+          // Clavier : espace retourne la carte, puis espace = « Bien » (3) ; P = « Facile » (4).
+          await page.keyboard.press(" ");
+          await page.waitForSelector(".flash-grades");
+          await page.keyboard.press(i === 0 ? " " : "p");
+          await page.waitForFunction((n) => !document.querySelector(".flash-grades"), null);
+          await page.waitForTimeout(150);
+          gradesKb.push(backend.db.flash_logs.length > n0 ? backend.db.flash_logs.at(-1).grade : null);
+        } else {
+          await page.click(".flash-card");
+          await page.click(".flash-grade.easy");
+          await page.waitForTimeout(150);
+        }
       }
+      check(gradesKb[0] === 3 && (gradesKb.length < 2 || gradesKb[1] === 4), `clavier : espace sur le verso = Bien, P = Facile (${JSON.stringify(gradesKb)})`);
       await page.waitForSelector(".flash-done");
       check((await page.textContent(".flash-done")).includes("Séance terminée"), "flashcards : bilan de fin de séance");
       await shot("33-flash-fin");

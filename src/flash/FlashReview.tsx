@@ -24,6 +24,9 @@ const GRADES: { g: Grade; label: string; cls: string; key: string }[] = [
   { g: 4, label: "Facile", cls: "easy", key: "4" },
 ];
 
+// Touches de notation : 1-4, U I O P (même ordre), espace et Entrée = « Bien ».
+const KEY_GRADE: Record<string, Grade> = { "1": 1, "2": 2, "3": 3, "4": 4, u: 1, i: 2, o: 3, p: 4, " ": 3, enter: 3 };
+
 const isDueToday = (s: Schedule | null, now: number) => !!s && s.due < startOfDay(now) + DAY;
 
 // File de la séance : cartes dues (les plus en retard d'abord), puis des nouvelles dans l'ordre du paquet.
@@ -140,8 +143,15 @@ export function FlashReview({ deck, subdecks = [], onExit, onBrowse }: { deck: F
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null;
       if (levelUp !== null || editing || el?.tagName === "INPUT" || el?.tagName === "TEXTAREA" || el?.isContentEditable) return;
-      if ((e.key === " " || e.key === "Enter") && !flipped) { e.preventDefault(); setFlipped(true); }
-      else if (flipped && ["1", "2", "3", "4"].includes(e.key)) grade(Number(e.key) as Grade);
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const k = e.key.toLowerCase();
+      if (!flipped) {
+        if (k === " " || k === "enter") { e.preventDefault(); setFlipped(true); }
+        return;
+      }
+      // Verso : 1-4 ou U I O P pour noter, espace (ou Entrée) = « Bien », comme dans Anki.
+      const g = KEY_GRADE[k];
+      if (g) { e.preventDefault(); if (!e.repeat) grade(g); }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -294,7 +304,7 @@ export function FlashReview({ deck, subdecks = [], onExit, onBrowse }: { deck: F
         <span className="flash-count due" title="Cartes déjà vues, à revoir aujourd'hui"><strong>{counts.due}</strong> à revoir</span>
         <span className="flash-count done" title="Cartes déjà faites dans cette séance"><strong>{done}</strong> faite{done > 1 ? "s" : ""}</span>
       </div>
-      <p className="muted small center flash-keys">Clavier : espace pour retourner, 1 à 4 pour noter.</p>
+      <p className="muted small center flash-keys">Clavier : espace pour retourner, puis espace = Bien ; 1 à 4 ou U, I, O, P pour noter.</p>
     </section>
   );
 }
