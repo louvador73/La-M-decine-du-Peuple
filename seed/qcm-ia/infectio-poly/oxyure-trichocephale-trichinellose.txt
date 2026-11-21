@@ -1,0 +1,101 @@
+# SQI
+% Facile
+Q* Quel est l'agent de l'oxyurose ?
++ Enterobius vermicularis | Vrai : petit ver rond de 0,5 à 1 cm.
+- Trichuris trichiura | Faux : c'est l'agent de la trichocéphalose.
+- Ascaris lumbricoides | Faux : c'est l'agent de l'ascaridiose.
+- Strongyloides stercoralis | Faux : c'est l'anguillule.
+- Taenia saginata | Faux : c'est un ver plat (cestode).
+! Oxyurose : Enterobius vermicularis, petit ver rond, parasitose fréquente et bénigne de l'enfant.
+Q* Quel examen permet de rechercher les œufs d'oxyure ?
++ Le Scotch®-test sur la marge anale | Vrai : les femelles pondent dans les plis radiés de l'anus.
+- La sérologie | Faux : elle n'a pas sa place dans l'oxyurose.
+- L'hémoculture | Faux : l'oxyure ne passe pas dans le sang.
+- L'examen cytobactériologique des urines | Faux : aucun intérêt.
+- La recherche de microfilaires dans le sang | Faux : c'est un examen des filarioses (loase, filarioses lymphatiques).
+! Oxyurose : Scotch®-test anal (œufs), ou vers adultes vus par l'entourage ; PCR possible dans les selles.
+Q* Quel symptôme est le plus évocateur d'oxyurose chez l'enfant ?
++ Un prurit anal le soir au moment du coucher | Vrai : les femelles pondent sur la marge anale en début de nuit.
+- Une fièvre élevée | Faux : l'oxyurose est une parasitose bénigne, non fébrile.
+- Une toux sèche | Faux : ce n'est pas un signe d'oxyurose.
+- Un œdème du visage | Faux : c'est un signe de trichinellose.
+- Un prolapsus rectal | Faux : il se voit dans les trichocéphaloses à forte charge parasitaire.
+! Oxyurose : prurit anal vespéral, au coucher.
+Q* Quel est le traitement de l'oxyurose ?
++ Flubendazole en prise unique, renouvelé 15 à 21 jours après | Vrai : pour l'enfant et son entourage proche.
+- Praziquantel | Faux : c'est le traitement des bilharzioses et des ténias.
+- Ivermectine en première intention | Faux : le poly retient le flubendazole.
+- Métronidazole | Faux : traitement de protozooses (giardiose, amœbose, trichomonose).
+- Aucun traitement, guérison spontanée | Faux : on traite l'enfant et son cercle familial.
+! Oxyurose : flubendazole, prise unique, à renouveler 15 à 21 jours plus tard, enfant ET famille.
+Q* Quel est l'agent de la trichocéphalose ?
++ Trichuris trichiura | Vrai : ver rond vivant dans le côlon.
+- Enterobius vermicularis | Faux : c'est l'oxyure.
+- Trichinella spiralis | Faux : la trichine donne la trichinellose.
+- Trichomonas vaginalis | Faux : protozoaire de la trichomonose.
+- Ancylostoma duodenale | Faux : c'est un ankylostome.
+! Trichocéphalose : Trichuris trichiura, parasite strict de l'humain, dans le côlon.
+% Moyen
+Q À propos de l'oxyurose, quelles sont les propositions exactes ?
++ Les œufs sont embryonnés dès la ponte, ce qui permet l'auto-infestation | Vrai : c'est ce qui explique les récidives.
++ La contamination se fait par ingestion d'œufs | Vrai : mains portées à la bouche.
+- Les vers adultes vivent dans l'intestin grêle proximal | Faux : ils vivent dans la région iléo-cæcale.
+- C'est une parasitose limitée aux pays tropicaux | Faux : elle est cosmopolite.
+- Les femelles pondent dans le rectum, d'où un examen parasitologique des selles très sensible | Faux : elles pondent sur la marge anale, d'où le Scotch®-test.
+! Oxyure : œufs embryonnés à la ponte (auto-infestation), adultes iléo-cæcaux, ponte sur la marge anale.
+Q Une fillette de 6 ans a un prurit anal le soir au coucher et des cauchemars. Sa mère a vu de petits vers blancs à la surface des selles. Quelles sont les propositions exactes ?
++ Une oxyurose est probable | Vrai : prurit anal vespéral, petits vers blancs vus par l'entourage.
++ Une vulvite peut s'associer chez la fille | Vrai : par migration erratique de la femelle oxyure.
++ Le traitement concerne l'enfant et son cercle familial proche, même sans symptôme | Vrai : traitement collectif familial.
+- Une sérologie est nécessaire pour confirmer le diagnostic | Faux : vers vus par l'entourage ou Scotch®-test.
+- Le flubendazole se prend en une prise unique, sans renouvellement | Faux : à renouveler 15 à 21 jours après.
+! Oxyurose : prurit anal du coucher, troubles du sommeil, vulvite chez la fille ; flubendazole à renouveler, toute la famille.
+Q Concernant la prévention des récidives d'oxyurose, quelles sont les propositions exactes ?
++ Le lavage du linge de lit et les pyjamas fermés font partie des mesures associées | Vrai : mesures associées +++.
++ L'hygiène des mains est essentielle | Vrai : la contamination se fait par ingestion d'œufs.
+- Il suffit de traiter l'enfant symptomatique | Faux : le cercle familial proche est traité aussi.
+- La cuisson des viandes à cœur prévient l'oxyurose | Faux : c'est la prévention de la trichinellose.
+! Oxyurose : traitement familial, hygiène des mains, linge lavé, pyjamas fermés.
+Q À propos de la trichocéphalose, quelles sont les propositions exactes ?
++ Elle est le plus souvent asymptomatique | Vrai : signes seulement en cas de forte charge parasitaire.
++ La contamination se fait par ingestion d'œufs (péril fécal) | Vrai : parasitose liée au péril fécal.
++ Le diagnostic de certitude repose sur la recherche d'œufs dans les selles | Vrai : examen parasitologique des selles.
+- L'albendazole est plus efficace que le flubendazole | Faux : le flubendazole est cité en premier, l'albendazole est moins efficace.
+- Elle donne une hyperéosinophilie majeure, supérieure à 10 G/L | Faux : l'éosinophilie est modérée.
+! Trichocéphalose : péril fécal, souvent asymptomatique, éosinophilie modérée, œufs dans les selles, flubendazole.
+Q À propos de la trichinellose, quelles sont les propositions exactes ?
++ C'est une anthropozoonose grave, intestinale et tissulaire | Vrai : due aux trichines, petits vers ronds.
++ La contamination se fait par ingestion de viande peu cuite de carnivore ou d'omnivore | Vrai : sanglier, ours, porc… ou cheval nourri de déchets carnés.
+- Les larves s'enkystent dans le foie | Faux : elles s'enkystent dans les muscles.
+- Le diagnostic est confirmé par l'examen parasitologique des selles | Faux : il est confirmé par la sérologie.
+- La congélation de la viande est inefficace | Faux : la congélation 15 jours à -20 °C fait partie de la prévention.
+! Trichinellose : viande peu cuite (sanglier, porc, cheval), larves dans les muscles, sérologie, albendazole.
+% Difficile
+Q Au retour d'une partie de chasse, plusieurs membres d'une même famille ayant mangé une terrine de sanglier présentent fièvre, douleurs musculaires et œdème du visage. Quelles sont les propositions exactes ?
++ Une trichinellose est probable | Vrai : cas groupés, viande de sanglier hors contrôle vétérinaire, œdème fébrile.
++ On s'attend à une éosinophilie très importante, supérieure à 10 à 15 G/L | Vrai : éosinophilie massive.
++ Des complications cardiaques peuvent être mortelles | Vrai : complication de la dissémination larvaire.
+- Le diagnostic est confirmé par la recherche d'œufs dans les selles | Faux : la confirmation se fait par la sérologie.
+- Le traitement est le praziquantel | Faux : albendazole, avec antalgiques et corticoïdes.
+! Trichinellose : cas groupés après viande de gibier, œdème fébrile, myalgies, éosinophilie massive, sérologie, albendazole + corticoïdes.
+Q Concernant le traitement et la prévention de la trichinellose, quelles sont les propositions exactes ?
++ L'albendazole est associé aux antalgiques et aux anti-inflammatoires stéroïdiens | Vrai : c'est le traitement du poly.
++ La cuisson des viandes à cœur fait partie de la prévention | Vrai : avec la congélation 15 jours à -20 °C.
+- L'ivermectine est le traitement de référence | Faux : c'est l'albendazole.
+- La prévention repose sur le traitement de masse des populations | Faux : elle repose sur les contrôles vétérinaires et la cuisson des viandes.
+- La viande de cheval ne peut pas transmettre la maladie | Faux : un cheval nourri de déchets carnés peut être infesté.
+! Trichinellose : albendazole + antalgiques + corticoïdes ; prévention : contrôles vétérinaires, cuisson à cœur, congélation.
+Q Un homme de 30 ans, originaire d'Afrique centrale, a une anémie et un prolapsus rectal. L'examen montre de petits vers fixés à la muqueuse rectale. Quelles sont les propositions exactes ?
++ Une trichocéphalose massive est probable | Vrai : prolapsus rectal et anémie en cas de forte charge parasitaire prolongée.
++ L'examen parasitologique des selles peut montrer les œufs du parasite | Vrai : c'est le diagnostic de certitude.
+- L'agent est un protozoaire | Faux : Trichuris trichiura est un ver rond (nématode).
+- La contamination se fait par pénétration transcutanée des larves | Faux : par ingestion d'œufs (péril fécal).
+- Le traitement de choix est l'albendazole, plus efficace que le flubendazole | Faux : l'albendazole est moins efficace.
+! Trichocéphalose massive (pays tropicaux) : anémie, prolapsus rectal ; œufs dans les selles ; flubendazole.
+Q Concernant l'oxyurose, quelles sont les propositions exactes ?
++ Une PCR peut détecter l'ADN parasitaire dans les selles | Vrai : en plus du Scotch®-test.
+- L'émission d'œufs commence 2 à 4 jours après la contamination | Faux : 2 à 4 semaines après.
+- Les femelles pondent surtout le matin au réveil | Faux : le soir, en début de nuit.
+- Un prurit nasal exclut le diagnostic | Faux : le prurit nasal fait partie des signes possibles.
+- Seuls les sujets symptomatiques de l'entourage sont traités | Faux : le cercle familial proche est traité même sans preuve ni symptôme.
+! Oxyurose : œufs émis 2 à 4 semaines après la contamination, ponte le soir ; PCR possible ; traitement de tout le cercle familial.

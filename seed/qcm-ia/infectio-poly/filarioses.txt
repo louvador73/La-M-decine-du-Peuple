@@ -1,0 +1,126 @@
+# SQI
+% Facile
+Q* Quel est le vecteur de la loase ?
++ Le taon (piqûre surtout le jour) | Vrai : Loa loa est transmise par un taon.
+- La simulie (mouche noire) | Faux : c'est le vecteur de l'onchocercose.
+- Un moustique Aedes ou Culex | Faux : vecteurs des filarioses lymphatiques.
+- La glossine (mouche tsé-tsé) | Faux : vecteur de la maladie du sommeil.
+- Le phlébotome | Faux : vecteur des leishmanioses.
+! Loase : Loa loa, transmise par un taon le jour, en Afrique centrale forestière.
+Q* Quel est le vecteur de l'onchocercose ?
++ La simulie (mouche noire) | Vrai : ses larves se développent dans les eaux hyperoxygénées des rivières.
+- Le taon | Faux : c'est le vecteur de la loase.
+- Le moustique Culex | Faux : vecteur des filarioses lymphatiques.
+- La réduve | Faux : vecteur de la maladie de Chagas.
+- L'anophèle | Faux : vecteur du paludisme.
+! Onchocercose (« cécité des rivières ») : Onchocerca volvulus, transmise par la simulie.
+Q* Quelle est la complication majeure des filarioses lymphatiques ?
++ L'éléphantiasis | Vrai : des membres inférieurs ou des organes génitaux externes.
+- La cécité | Faux : c'est la gravité de l'onchocercose.
+- L'œdème de Calabar | Faux : signe de la loase, fugace et sans gravité.
+- L'encéphalite | Faux : ce n'est pas la complication majeure.
+- La cirrhose | Faux : aucun lien.
+! Filarioses lymphatiques : la complication majeure est l'éléphantiasis, maladie invalidante.
+Q* Quel examen confirme une onchocercose ?
++ La biopsie cutanée exsangue, qui montre les microfilaires dans la peau | Vrai : les microfilaires d'Onchocerca sont dans le derme.
+- La recherche de microfilaires dans le sang la nuit | Faux : c'est le diagnostic des filarioses lymphatiques.
+- L'examen parasitologique des selles | Faux : aucun intérêt.
+- Le Scotch®-test | Faux : c'est l'examen de l'oxyurose.
+- La culture sur milieu de Sabouraud | Faux : milieu des champignons.
+! Onchocercose : microfilaires dans la peau → biopsie cutanée exsangue (BCE).
+Q* Quel médicament est commun au traitement de la loase, de l'onchocercose et des filarioses lymphatiques ?
++ L'ivermectine | Vrai : citée pour les trois filarioses du poly.
+- Le praziquantel | Faux : bilharzioses et ténias.
+- Le triclabendazole | Faux : grande douve du foie.
+- Le flubendazole | Faux : oxyurose et trichocéphalose.
+- L'amphotéricine B | Faux : antifongique, et traitement des leishmanioses viscérales.
+! Filarioses : ivermectine (± diéthylcarbamazine pour la loase, cyclines anti-Wolbachia pour onchocercose et filarioses lymphatiques).
+% Moyen
+Q À propos de la loase, quelles sont les propositions exactes ?
++ L'humain est le seul réservoir du parasite | Vrai : Loa loa est une filaire spécifiquement humaine.
++ Les microfilaires sont présentes dans le sang avec une périodicité diurne | Vrai : à la différence des filarioses lymphatiques (nocturne).
+- Elle sévit surtout dans les savanes d'Afrique de l'Ouest | Faux : grandes forêts équatoriales d'Afrique centrale (Gabon, Cameroun…).
+- C'est une maladie grave à court terme | Faux : maladie sans gravité à court terme, parfois asymptomatique.
+- Le passage du ver adulte sous la conjonctive impose une chirurgie oculaire en urgence | Faux : spectaculaire mais sans gravité.
+! Loase : forêt d'Afrique centrale, humain seul réservoir, microfilaires sanguines diurnes, maladie bénigne.
+Q Concernant les signes cliniques de la loase, quelles sont les propositions exactes ?
++ Des œdèmes fugaces et migrateurs (œdèmes de Calabar) | Vrai : allergiques, aux poignets et au dos des mains.
++ Le passage sous-conjonctival du ver adulte | Vrai : spectaculaire mais sans gravité.
+- Des nodules sous-cutanés sur les crêtes iliaques | Faux : ce sont les nodules onchocerquiens.
+- Un éléphantiasis des membres inférieurs | Faux : complication des filarioses lymphatiques.
+- Une lymphangite centrifuge des membres | Faux : signe des filarioses lymphatiques.
+! Loase : œdèmes de Calabar, migration sous-cutanée, passage sous-conjonctival du ver adulte.
+Q À propos de l'onchocercose, quelles sont les propositions exactes ?
++ Elle reste une des principales causes de cécité dans le monde | Vrai : un programme d'éradication de l'OMS est en cours.
++ Les microfilaires sont les éléments pathogènes, au niveau de la peau et de l'œil | Vrai : les adultes sont dans les nodules.
++ Le traitement associe ivermectine et cyclines, actives sur la bactérie symbiotique Wolbachia | Vrai : les cyclines visent Wolbachia.
+- Le foyer le plus important est asiatique | Faux : le foyer africain intertropical est le plus important.
+- Le diagnostic de certitude repose sur la recherche de microfilaires dans le sang | Faux : elles sont dans la peau (biopsie cutanée exsangue).
+! Onchocercose : microfilaires dermiques (peau, œil), cécité ; BCE ; ivermectine + cyclines (Wolbachia).
+Q À propos des filarioses lymphatiques, quelles sont les propositions exactes ?
++ Ce sont les filarioses les plus répandues | Vrai : dans toutes les zones intertropicales.
++ La contamination se fait la nuit, par piqûre de moustique (Aedes, Culex) | Vrai : vecteurs nocturnes.
+- L'incubation est courte, de quelques jours | Faux : elle est longue, environ 1 an.
+- Elles sont le plus souvent très symptomatiques | Faux : le plus souvent asymptomatiques.
+- L'éosinophilie est majeure, supérieure à 10 G/L | Faux : elle est constante mais modérée.
+! Filarioses lymphatiques : les plus répandues, moustiques nocturnes, incubation ~1 an, souvent asymptomatiques, éosinophilie modérée.
+Q Concernant l'onchocercose, quelles sont les propositions exactes ?
++ En Afrique, les nodules onchocerquiens siègent sur les crêtes iliaques, le grand trochanter et le gril costal | Vrai : localisation africaine typique.
++ Le prurit intense est appelé « gale filarienne » | Vrai : manifestation cutanée.
+- En Amérique, les nodules siègent surtout aux membres inférieurs | Faux : en Amérique, ils siègent dans la région céphalique.
+- Les atteintes oculaires sont plus fréquentes en zone de forêt | Faux : elles sont plus fréquentes en zone de savane.
+! Onchocercose : nodules (Afrique : crêtes iliaques, trochanter, gril costal ; Amérique : tête), gale filarienne, atteinte oculaire surtout en savane.
+% Difficile
+Q Pourquoi faut-il une posologie progressive d'ivermectine en cas d'hyper-infestation par Loa loa ?
++ Pour éviter une encéphalopathie | Vrai : complication grave de la destruction massive de microfilaires.
++ Pour éviter une réaction de Mazzotti | Vrai : réaction inflammatoire à la destruction massive des microfilaires.
+- Parce que l'ivermectine est inactive sur les microfilaires | Faux : c'est justement leur destruction massive qui est dangereuse.
+- Pour éviter une résistance de Wolbachia | Faux : Wolbachia est la cible des cyclines dans l'onchocercose et les filarioses lymphatiques.
+- Parce que la loase est une maladie grave à court terme | Faux : elle est sans gravité à court terme ; le risque vient du traitement.
+! Loase hyper-infestée : posologie progressive (ivermectine, diéthylcarbamazine) pour éviter encéphalopathie et réaction de Mazzotti.
+Q Concernant la réaction de Mazzotti, quelles sont les propositions exactes ?
++ Elle est liée à la destruction massive de microfilaires | Vrai : réaction inflammatoire au traitement.
++ Elle associe prurit, malaise, adénopathies, fièvre, tachycardie et hypotension | Vrai : c'est sa définition dans le poly.
+- C'est un signe diagnostique de l'onchocercose avant tout traitement | Faux : elle survient lors du traitement.
+- Elle est due à la bactérie Wolbachia | Faux : elle est due à la destruction des microfilaires.
+- Elle est prévenue par une forte dose d'emblée | Faux : on la prévient par une posologie progressive.
+! Réaction de Mazzotti : inflammation liée à la destruction massive de microfilaires sous traitement ; prévention par posologie progressive.
+Q Comment rechercher les microfilaires d'une filariose lymphatique chez un patient ?
++ Par un prélèvement de sang en tenant compte de la périodicité nocturne | Vrai : microfilaires sanguicoles à périodicité nocturne.
+- Par un prélèvement de sang à midi | Faux : c'est l'horaire adapté à la loase (périodicité diurne).
+- Par une biopsie cutanée exsangue | Faux : c'est l'examen de l'onchocercose.
+- Par un examen parasitologique des selles | Faux : aucun intérêt.
+- Par un Scotch®-test | Faux : examen de l'oxyurose.
+! Filarioses lymphatiques : microfilaires dans le sang, prélevé la nuit ; parfois sérologie, TDR en zone d'endémie.
+Q Concernant les trois filarioses du poly, quelles associations sont exactes ?
++ Loase – microfilaires sanguines diurnes | Vrai : prélèvement de jour.
++ Filarioses lymphatiques – microfilaires sanguines nocturnes | Vrai : prélèvement de nuit.
+- Onchocercose – microfilaires sanguines nocturnes | Faux : les microfilaires d'Onchocerca sont dans la peau.
+- Loase – vecteur simulie | Faux : le vecteur de la loase est le taon.
+- Filarioses lymphatiques – vecteur taon | Faux : moustiques Aedes et Culex.
+! Loase : taon, sang de jour ; onchocercose : simulie, peau (BCE) ; filarioses lymphatiques : moustiques, sang de nuit.
+# DP Œdèmes migrateurs au retour du Cameroun
+@ Un homme de 42 ans, expatrié 3 ans au Cameroun en zone de forêt équatoriale, consulte pour des gonflements fugaces et prurigineux du dos des mains et des poignets, qui disparaissent en quelques jours et changent de place. La numération montre une éosinophilie.
+% Moyen
+Q Quel diagnostic évoquez-vous en premier ?
++ Une loase | Vrai : œdèmes de Calabar fugaces et migrateurs, séjour en forêt d'Afrique centrale, éosinophilie.
+- Une onchocercose | Faux : prurit et nodules, atteinte oculaire ; pas d'œdèmes migrateurs.
+- Une filariose lymphatique | Faux : lymphangite, adénopathies, éléphantiasis.
+- Une trichinellose | Faux : contexte de viande de gibier, œdème du visage fébrile.
+! Loase : œdèmes de Calabar fugaces et migrateurs (poignets, dos des mains) après séjour en forêt d'Afrique centrale.
+% Difficile
+Q Quels examens confirment ce diagnostic ?
++ La recherche de microfilaires dans un prélèvement de sang fait dans la journée | Vrai : périodicité diurne des microfilaires de Loa loa.
++ La mise en évidence du ver adulte lors d'un passage sous-conjonctival | Vrai : diagnostic de certitude.
+- Une biopsie cutanée exsangue | Faux : c'est l'examen de l'onchocercose.
+- Un prélèvement de sang à minuit | Faux : c'est l'horaire des filarioses lymphatiques.
+- Un examen parasitologique des selles | Faux : aucun intérêt.
+! Loase : microfilaires dans le sang (de jour) ou ver adulte vu sous la conjonctive.
+% Difficile
+Q La microfilarémie est très élevée. Concernant le traitement, quelles sont les propositions exactes ?
++ L'ivermectine et la diéthylcarbamazine sont les traitements cités | Vrai : traitements de la loase.
++ Une posologie progressive est nécessaire | Vrai : pour éviter encéphalopathie et réaction de Mazzotti.
+- La lutte contre le vecteur est la prévention la plus simple | Faux : la lutte contre le taon est difficile.
+- Le praziquantel est le traitement de référence | Faux : bilharzioses et ténias.
+- La forte microfilarémie impose une dose maximale d'emblée | Faux : c'est l'inverse, on augmente progressivement.
+! Loase hyper-infestée : ivermectine ou diéthylcarbamazine à dose progressive ; prévention vectorielle difficile.

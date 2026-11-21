@@ -1,0 +1,73 @@
+# SQI
+% Facile
+Q* Quelle distomatose se rencontre en France ?
++ La fasciolose à Fasciola hepatica (grande douve du foie) | Vrai : seule distomatose présente en France.
+- La bilharziose à Schistosoma mansoni | Faux : ce n'est pas une distomatose et elle est tropicale.
+- La téniasis à Taenia saginata | Faux : c'est un cestode, pas une douve.
+- L'échinococcose alvéolaire | Faux : c'est un cestode (Echinococcus multilocularis).
+- L'onchocercose | Faux : c'est une filariose.
+! Distomatoses : surtout exotiques ; en France, seule la grande douve du foie (Fasciola hepatica).
+Q* Comment se contamine-t-on par la grande douve du foie ?
++ En mangeant du cresson sauvage ou du pissenlit | Vrai : végétaux aquatiques porteurs de métacercaires.
+- En marchant pieds nus sur un sol souillé | Faux : c'est la contamination des ankylostomes et de l'anguillule.
+- En se baignant en eau douce | Faux : c'est la contamination des bilharzioses.
+- Par la piqûre d'un insecte | Faux : pas de vecteur pour la douve.
+- En mangeant de la viande de sanglier peu cuite | Faux : c'est la trichinellose.
+! Fasciolose : ingestion de végétaux crus porteurs de métacercaires (cresson sauvage, pissenlit).
+Q* Quel est le traitement le plus efficace de la fasciolose ?
++ Le triclabendazole | Vrai : traitement le plus efficace actuellement.
+- Le praziquantel | Faux : traitement des bilharzioses et des ténias.
+- L'ivermectine | Faux : anguillulose, gale, filarioses.
+- Le métronidazole | Faux : protozooses (amœbose, giardiose, trichomonose).
+- Le flubendazole | Faux : oxyurose, trichocéphalose.
+! Fasciolose (grande douve du foie) : triclabendazole.
+Q* Quel signe biologique est constant dans la fasciolose ?
++ Une éosinophilie sanguine importante | Vrai : signe biologique constant.
+- Une neutropénie | Faux : ce n'est pas un signe de la fasciolose.
+- Une hypoglycémie | Faux : aucun lien.
+- Une thrombocytose isolée | Faux : aucun lien.
+! Fasciolose : éosinophilie sanguine importante, constante.
+% Moyen
+Q À propos de Fasciola hepatica, quelles sont les propositions exactes ?
++ C'est un ver plat en forme de feuille, hermaphrodite | Vrai : de 15 à 30 mm de long.
++ L'humain est un hôte accidentel | Vrai : le ver vit dans les canaux biliaires des bovins et des ovins.
+- L'adulte vit dans l'intestin grêle | Faux : il vit dans les canaux biliaires.
+- C'est un nématode | Faux : c'est un ver plat.
+- Le cycle ne comporte qu'un seul hôte | Faux : cycle complexe à plusieurs hôtes, dont un mollusque.
+! Fasciola hepatica : ver plat hermaphrodite des canaux biliaires du bétail ; humain = hôte accidentel.
+Q Concernant le cycle de la grande douve du foie, quelles sont les propositions exactes ?
++ Il passe par un mollusque | Vrai : œufs → miracidium → mollusque → cercaires.
++ Les formes infestantes sont des métacercaires fixées sur des végétaux | Vrai : on se contamine en les mangeant.
+- Les cercaires pénètrent à travers la peau | Faux : c'est la bilharziose ; ici les métacercaires sont ingérées.
+- Il dure environ 3 jours | Faux : il dure environ 3 mois.
+- Il n'a pas de caractère saisonnier | Faux : il a un caractère saisonnier.
+! Fasciolose : cycle saisonnier d'environ 3 mois, œufs → miracidium → mollusque → cercaires → métacercaires sur végétaux.
+Q À propos de la clinique de la fasciolose, quelles sont les propositions exactes ?
++ Elle est le plus souvent inapparente | Vrai : symptômes frustes.
++ La phase toxi-infectieuse associe asthénie, fièvre et hépatalgies | Vrai : première phase de la forme aiguë.
+- Elle guérit toujours spontanément sans traitement | Faux : non traitée, elle devient chronique.
+- La phase d'état est une angiocholite aiguë suppurée à germes digestifs | Faux : angiocholite chronique liée aux douves dans les canaux biliaires.
+- C'est une maladie toujours individuelle, jamais familiale | Faux : parasitose familiale ou des petites collectivités.
+! Fasciolose : souvent inapparente ; phase toxi-infectieuse puis angiocholite chronique ; cas familiaux ; chronique si non traitée.
+% Difficile
+Q Concernant le diagnostic de la fasciolose, quelles sont les propositions exactes ?
++ En phase d'invasion, il repose sur l'éosinophilie et la sérologie | Vrai : les œufs ne sont pas encore pondus.
++ En phase d'état, des œufs sont retrouvés dans les selles dans environ 30 % des cas | Vrai : la douve pond de rares œufs.
+- En phase d'invasion, l'examen parasitologique des selles est l'examen de référence | Faux : il n'y a pas encore d'œufs.
+- La présence d'œufs dans les selles est constante en phase d'état | Faux : seulement dans environ 30 % des cas.
+- La sérologie n'a aucun intérêt | Faux : elle est utile en phase d'invasion et en phase d'état.
+! Fasciolose : invasion → éosinophilie + sérologie ; phase d'état → œufs dans les selles (~30 %) ± sérologie.
+Q Une famille de quatre personnes a mangé une salade de cresson sauvage cueilli au bord d'un pré où paissent des moutons. Trois semaines plus tard, deux d'entre eux ont fièvre, fatigue et douleurs de l'hypochondre droit, avec une éosinophilie importante. Quelles sont les propositions exactes ?
++ Une fasciolose (grande douve du foie) est probable | Vrai : cresson sauvage, région d'élevage, cas familiaux, hépatalgies, éosinophilie.
++ La sérologie est l'examen clé à ce stade | Vrai : phase d'invasion, pas encore d'œufs dans les selles.
+- Les autres membres de la famille, sans symptôme, ne peuvent pas être atteints | Faux : la maladie est le plus souvent inapparente.
+- Le praziquantel est le traitement le plus efficace | Faux : c'est le triclabendazole.
+- Le diagnostic sera confirmé par l'œuf retrouvé dans les urines | Faux : les œufs, rares, sont dans les selles et pas avant la phase d'état.
+! Fasciolose : cresson sauvage en région d'élevage, cas familiaux, phase d'invasion (sérologie, éosinophilie), triclabendazole.
+Q Concernant la prévention de la fasciolose, quelles sont les propositions exactes ?
++ Se méfier des crudités sauvages dans les pays d'élevage | Vrai : cresson sauvage, pissenlit.
++ Le dépistage vétérinaire fait partie de la prévention | Vrai : le bétail entretient le cycle.
+- Éviter les baignades en eau douce stagnante | Faux : c'est la prévention de la bilharziose.
+- Bien cuire la viande de bœuf | Faux : on ne se contamine pas par la viande mais par les végétaux.
+- Se protéger des piqûres d'insectes | Faux : il n'y a pas de vecteur.
+! Fasciolose : prévention par la méfiance envers les crudités sauvages et le dépistage vétérinaire.

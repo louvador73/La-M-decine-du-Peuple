@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-21", icon: "🪱", title: "Le poly de parasito-myco des profs", ue: "Infectiologie", to: "/fiches",
+    text: "Le polycopié de parasitologie-mycologie 2026-2027 des profs est dans Fiches de cours → Infectiologie. Et 46 nouveaux QCM tirés du poly, en trois niveaux : filarioses (loase, onchocercose, filarioses lymphatiques), grande douve du foie, trypanosomoses, oxyure, trichocéphale et trichinellose." },
   { date: "2026-11-21", icon: "⏱️", title: "Flashcards : les étapes d'apprentissage d'Anki", to: "/flashcards",
     text: "Une nouvelle carte revient maintenant comme dans Anki : À revoir dans moins d'1 minute, Difficile dans 6 minutes, Bien dans 10 minutes avant de passer à 1 jour, Facile directement à 5 jours. Fini les cartes envoyées à plusieurs jours dès la première fois." },
   { date: "2026-11-21", icon: "🏷️", title: "Change ton pseudo (une fois)", to: "/mot-de-passe",

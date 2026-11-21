@@ -1,0 +1,38 @@
+# SQI
+% Facile
+Q* Quel est le vecteur de la trypanosomose humaine africaine (maladie du sommeil) ?
++ La glossine (mouche tsé-tsé) | Vrai : piqûre d'une glossine infectée.
+- La réduve | Faux : c'est le vecteur de la maladie de Chagas.
+- L'anophèle | Faux : vecteur du paludisme.
+- Le phlébotome | Faux : vecteur des leishmanioses.
+- La simulie | Faux : vecteur de l'onchocercose.
+! Maladie du sommeil : Trypanosoma brucei gambiense et rhodesiense, transmis par la glossine (tsé-tsé).
+Q* Quel est l'agent de la maladie de Chagas ?
++ Trypanosoma cruzi | Vrai : trypanosomose humaine américaine.
+- Trypanosoma brucei gambiense | Faux : agent de la maladie du sommeil (Afrique).
+- Leishmania infantum | Faux : agent de la leishmaniose viscérale.
+- Toxoplasma gondii | Faux : agent de la toxoplasmose.
+- Plasmodium falciparum | Faux : agent du paludisme.
+! Maladie de Chagas : Trypanosoma cruzi, Amérique latine (bassin amazonien).
+% Moyen
+Q À propos de la maladie de Chagas, quelles sont les propositions exactes ?
++ Le parasite est transmis par les déjections des réduves, punaises hématophages | Vrai : transmission vectorielle.
++ Il peut aussi être transmis directement par voie sanguine (transfusion) | Vrai : transmission transfusionnelle.
++ Elle reste un problème de santé publique pour 18 pays d'Amérique latine | Vrai : notamment le bassin amazonien.
+- Elle est due à un helminthe | Faux : Trypanosoma cruzi est un parasite unicellulaire (protozoaire).
+- Elle est transmise par la piqûre de la mouche tsé-tsé | Faux : la glossine transmet la maladie du sommeil, en Afrique.
+! Chagas : T. cruzi, réduves (déjections) ou transfusion, Amérique latine.
+Q Concernant les trypanosomoses humaines, quelles sont les propositions exactes ?
++ Ce sont des parasitoses dues à des parasites unicellulaires | Vrai : les trypanosomes sont des protozoaires.
++ La trypanosomose africaine sévit en Afrique subsaharienne | Vrai : maladie du sommeil.
+- Trypanosoma brucei rhodesiense est l'agent de la maladie de Chagas | Faux : il donne la maladie du sommeil.
+- Les deux trypanosomoses ont le même vecteur | Faux : glossine en Afrique, réduves en Amérique.
+! Trypanosomoses : un parasite, deux continents ; Afrique = T. brucei (glossine), Amérique = T. cruzi (réduves).
+% Difficile
+Q Concernant les associations entre trypanosomose, agent et mode de transmission, quelles sont les propositions exactes ?
++ Maladie du sommeil – Trypanosoma brucei gambiense ou rhodesiense – piqûre de glossine | Vrai : trypanosomose humaine africaine.
++ Maladie de Chagas – Trypanosoma cruzi – déjections de réduves ou transfusion | Vrai : trypanosomose humaine américaine.
+- Maladie de Chagas – Trypanosoma cruzi – piqûre de glossine | Faux : la glossine est le vecteur africain.
+- Maladie du sommeil – Trypanosoma cruzi – piqûre de phlébotome | Faux : agent et vecteur erronés.
+- Maladie du sommeil – transmission par ingestion de viande crue | Faux : transmission vectorielle par la glossine.
+! Afrique : T. brucei, glossine ; Amérique : T. cruzi, réduves ou transfusion.
