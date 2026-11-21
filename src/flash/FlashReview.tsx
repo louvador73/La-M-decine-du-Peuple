@@ -304,7 +304,7 @@ export function FlashReview({ deck, subdecks = [], onExit, onBrowse }: { deck: F
         <span className="flash-count due" title="Cartes déjà vues, à revoir aujourd'hui"><strong>{counts.due}</strong> à revoir</span>
         <span className="flash-count done" title="Cartes déjà faites dans cette séance"><strong>{done}</strong> faite{done > 1 ? "s" : ""}</span>
       </div>
-      <p className="muted small center flash-keys">Clavier : espace pour retourner, puis espace = Bien ; 1 à 4 ou U, I, O, P pour noter.</p>
+      <p className="muted small center flash-keys">Clavier : espace pour retourner, puis espace = Bien ; 1 à 4 pour noter.</p>
     </section>
   );
 }
