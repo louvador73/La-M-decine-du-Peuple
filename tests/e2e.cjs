@@ -1026,6 +1026,25 @@ function check(cond, msg) {
     check(sara && sara.first_name === "Sara" && sara.contact_email === "sara@example.com" && sara.promo_id === backend.db.promos[0].id
       && backend.db.invite_links[0].uses === 1, "compte créé par le lien, connecté directement, dans la bonne promo");
 
+    // Changer son pseudo une seule fois (c'est aussi l'identifiant de connexion).
+    await page.goto(`${BASE}/mot-de-passe`);
+    await page.fill(".username-form input", "Sara.Pseudo");
+    await page.click(".username-form button:has-text('Changer mon pseudo')");
+    await page.waitForSelector(".username-form .alert.ok");
+    check(sara.username === "sara.pseudo" && sara.username_changed_at && !(await page.isVisible(".username-form input")),
+      "pseudo changé (en minuscules), plus de second changement proposé");
+    await shot("17b-pseudo-change");
+    await page.click("button:has-text('Déconnexion')");
+    await page.waitForSelector("input[autocomplete=username]");
+    await page.fill("input[autocomplete=username]", "sara.b");
+    await page.fill("input[type=password]", "sara-secret1");
+    await page.click("button:has-text('Se connecter')");
+    await page.waitForSelector(".alert.bad");
+    await page.fill("input[autocomplete=username]", "sara.pseudo");
+    await page.click("button:has-text('Se connecter')");
+    await page.waitForSelector("text=Bonjour sara.pseudo");
+    check(true, "connexion avec le nouveau pseudo (l'ancien ne marche plus)");
+
     // Espaces par année : le lien P2 range en P2, et chaque promo ne voit que les QCM et les outils de ses UE.
     {
       const now = new Date().toISOString();

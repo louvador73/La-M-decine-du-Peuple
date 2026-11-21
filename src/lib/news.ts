@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-21", icon: "🏷️", title: "Change ton pseudo (une fois)", to: "/mot-de-passe",
+    text: "Tu regrettes ton pseudo, ou tu as mis ton vrai nom à l'inscription ? Dans « Mon compte » (ton nom en haut à droite), tu peux le changer une seule fois. Il sert aussi à te connecter : ton mot de passe ne change pas." },
   { date: "2026-11-20", icon: "🗂️", title: "Flashcards : les sous-paquets", to: "/flashcards",
     text: "Comme dans Anki, chaque paquet garde ses sous-paquets (les chapitres des paquets de la corpo, ou ceux de tes paquets importés). Révise tout le paquet, un seul chapitre, ou coche plusieurs chapitres pour les réviser ensemble." },
   { date: "2026-11-20", icon: "✏️", title: "Flashcards : modifier, suspendre, supprimer", to: "/flashcards",

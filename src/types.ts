@@ -72,6 +72,8 @@ export interface Profile {
   display_name: string | null;
   role: Role;
   must_change_password: boolean;
+  /** Pseudo déjà changé une fois (migration 20261121000000_change_username.sql). */
+  username_changed_at?: string | null;
 }
 
 export interface ManagedUser extends Profile {

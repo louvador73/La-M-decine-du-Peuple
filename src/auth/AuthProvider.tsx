@@ -15,6 +15,8 @@ interface AuthState {
   signOut: () => Promise<void>;
   /** Sans mot de passe actuel : premier changement, juste après la connexion. */
   changePassword: (newPassword: string, currentPassword?: string) => Promise<void>;
+  /** Une seule fois : change le pseudo, qui est aussi l'identifiant de connexion. */
+  changeUsername: (newUsername: string) => Promise<string>;
 }
 
 const AuthContext = createContext<AuthState | null>(null);
@@ -48,7 +50,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const userId = session?.user.id;
   useEffect(() => {
     if (!userId) return;
-    supabase.from("profiles").select("id, username, display_name, role, must_change_password").eq("id", userId).single()
+    supabase.from("profiles").select("id, username, display_name, role, must_change_password, username_changed_at").eq("id", userId).single()
       .then(({ data }) => {
         setProfile(data as Profile | null);
         setLoading(false);
@@ -82,6 +84,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       await supabase.rpc("password_changed");
       setProfile((p) => (p ? { ...p, must_change_password: false } : p));
+    },
+    async changeUsername(newUsername) {
+      const { data, error } = await supabase.rpc("change_username", { p_new: newUsername.trim().toLowerCase() });
+      if (error) throw new Error(error.message);
+      const username = String(data);
+      // L'adresse du compte a changé : on rafraîchit la session (sinon l'ancien identifiant reste en mémoire).
+      await supabase.auth.refreshSession().catch(() => undefined);
+      setProfile((p) => (p ? { ...p, username, display_name: null, username_changed_at: new Date().toISOString() } : p));
+      invalidate();
+      return username;
     },
   };
 

@@ -595,11 +595,19 @@ function createBackend() {
     const p = url.pathname;
 
     if (p === "/auth/v1/token") {
+      // Rafraîchissement de session (après un changement de pseudo) : le jeton de rafraîchissement porte l'id.
+      if (url.searchParams.get("grant_type") === "refresh_token") {
+        const id = String((json() || {}).refresh_token || "").replace(/^r-/, "");
+        const entry = [...users.entries()].find(([, v]) => v.id === id);
+        if (!entry) return reply(400, { error: "invalid_grant", msg: "Invalid Refresh Token" });
+        const authUser = { id, email: entry[0], aud: "authenticated", role: "authenticated", app_metadata: {}, user_metadata: {}, created_at: new Date().toISOString() };
+        return reply(200, { access_token: `tok-${id}`, token_type: "bearer", expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, refresh_token: `r-${id}`, user: authUser });
+      }
       const { email, password } = json();
       const u = users.get(email);
       if (!u || u.password !== password) return reply(400, { error: "invalid_grant", error_description: "Invalid login credentials", msg: "Invalid login credentials", code: "invalid_credentials" });
       const authUser = { id: u.id, email, aud: "authenticated", role: "authenticated", app_metadata: {}, user_metadata: {}, created_at: new Date().toISOString() };
-      return reply(200, { access_token: `tok-${u.id}`, token_type: "bearer", expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, refresh_token: "r", user: authUser });
+      return reply(200, { access_token: `tok-${u.id}`, token_type: "bearer", expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, refresh_token: `r-${u.id}`, user: authUser });
     }
     if (p === "/auth/v1/user") {
       if (!user) return reply(401, { msg: "invalid" });
@@ -849,6 +857,21 @@ function createBackend() {
       const sec = (x) => (x.seconds == null ? Infinity : x.seconds);
       rows.sort((a, b) => b.score - a.score || sec(a) - sec(b) || new Date(a.finished_at) - new Date(b.finished_at));
       return reply(200, rows);
+    }
+    // Comme change_username() : une seule fois (sauf admin), pseudo libre, identifiant de connexion changé aussi.
+    if (p === "/rest/v1/rpc/change_username") {
+      const me = user && db.profiles.find((x) => x.id === user.id);
+      if (!me) return reply(401, { message: "JWT manquant" });
+      const next = String((json() || {}).p_new || "").trim().toLowerCase();
+      if (me.username_changed_at && me.role !== "admin") return reply(400, { message: "Tu as déjà changé ton pseudo une fois : écris-nous via « Avis » si besoin" });
+      if (!/^[a-z0-9._-]{3,32}$/.test(next)) return reply(400, { message: "Pseudo invalide : 3 à 32 caractères, lettres sans accent, chiffres, . _ -" });
+      if (next === me.username) return reply(400, { message: "C'est déjà ton pseudo" });
+      if (db.profiles.some((x) => x.username === next)) return reply(400, { message: "Ce pseudo est déjà pris" });
+      const [oldEmail, u] = [...users.entries()].find(([, v]) => v.id === me.id);
+      users.delete(oldEmail);
+      users.set(`${next}@${oldEmail.split("@")[1]}`, u);
+      Object.assign(me, { username: next, display_name: null, username_changed_at: new Date().toISOString() });
+      return reply(200, next);
     }
     if (p === "/rest/v1/rpc/password_changed") {
       const me = user && db.profiles.find((x) => x.id === user.id);

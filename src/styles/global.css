@@ -1635,3 +1635,4 @@ a.news-item:hover { background: var(--accent-soft); }
 .support-notice-card p { margin: 8px 0; line-height: 1.5; }
 .support-notice-card .celebrate-actions { justify-content: center; }
 .support-notice-sign { text-align: right; margin-top: 10px; }
+.username-form { margin-bottom: 16px; }
