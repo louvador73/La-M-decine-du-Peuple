@@ -30,8 +30,15 @@ function check(cond, msg) {
   await ctx.route("http://fake.supabase.test/**", backend.route);
   // Écrans de fête (passage de niveau, nouveau succès) : on les ferme dès qu'ils recouvrent la page, et on les compte.
   const celebrations = [];
+  let noticeSeen = 0;
   const rewards = [];
-  const closeFx = (p) => p.addLocatorHandler(p.locator(".celebrate"), async () => {
+  // Message de retour (appel aux dons, une fois par compte) : fermé par « Plus tard ».
+  const closeNotice = (p) => p.addLocatorHandler(p.locator(".support-notice"), async () => {
+    noticeSeen++;
+    if (noticeSeen === 1) await p.waitForTimeout(600).then(() => p.screenshot({ path: path.join(OUT, "00-message-dons.png") }));
+    await p.click(".support-notice-later");
+  });
+  const closeFx = (p) => p.addLocatorHandler(p.locator(".celebrate:not(.support-notice)"), async () => {
     celebrations.push(await p.textContent(".celebrate-title").catch(() => ""));
     if (await p.isVisible(".celebrate-reward")) rewards.push(await p.textContent(".celebrate-reward"));
     if (celebrations.length <= 2) await p.waitForTimeout(900).then(() => p.screenshot({ path: path.join(OUT, `23-fete-${celebrations.length}.png`) }));
@@ -43,7 +50,7 @@ function check(cond, msg) {
     }
   });
   const page = await ctx.newPage();
-  await closeFx(page);
+  await closeFx(page); await closeNotice(page);
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("dialog", (d) => d.accept());
   const shot = (name) => page.screenshot({ path: path.join(OUT, `${name}.png`), fullPage: true });
@@ -614,7 +621,7 @@ function check(cond, msg) {
     // Lecteur d'article : PDF affiché, traduction au clic, liste de vocabulaire, export Anki
     {
       const maker = await browser.newPage();
-      await closeFx(maker);
+      await closeFx(maker); await closeNotice(maker);
       await maker.setContent("<p style='font:20px Arial'>The adjusted odds ratio was striking for the banana cohort.</p><p style='font:20px Arial'>Acute myocar-<br>dial infarction was ruled out.</p><p style='font:20px Arial'>Smoking increases severe pulmonary fibrosis (PF). PF risk was high (NPV 99%).</p>");
       backend.files.set("fiches/lca/td-article-test.pdf", { data: await maker.pdf({ format: "A5" }), type: "application/pdf" });
       await maker.close();
@@ -622,7 +629,7 @@ function check(cond, msg) {
         headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ responseData: { translatedText: "Banana Republic" }, responseStatus: 200,
           matches: [{ segment: "banana", translation: "Banana Republic", quality: 80, "created-by": "Wikipedia" }, { segment: "banana", translation: "banane", quality: 70, "created-by": "MT!" }] }) }));
       const reader = await ctx.newPage();
-      await closeFx(reader);
+      await closeFx(reader); await closeNotice(reader);
       reader.on("pageerror", (e) => errors.push(e.message));
       await reader.goto(`${BASE}/lecture/${dp.id}`);
       await reader.waitForSelector(".article-page canvas");
@@ -669,7 +676,7 @@ function check(cond, msg) {
     // Jeu Gram + / Gram − : 20 germes, correction à chaque réponse, score final
     {
       const game = await ctx.newPage();
-      await closeFx(game);
+      await closeFx(game); await closeNotice(game);
       game.on("pageerror", (e) => errors.push(e.message));
       await game.goto(`${BASE}/outils`);
       await game.click(".tool-card:has-text('Gram + ou Gram')");
@@ -688,7 +695,7 @@ function check(cond, msg) {
     // Atlas de radiologie : images du cours par thème, schéma explicatif pour les cas importants, quiz
     {
       const rx = await ctx.newPage();
-      await closeFx(rx);
+      await closeFx(rx); await closeNotice(rx);
       rx.on("pageerror", (e) => errors.push(e.message));
       await rx.goto(`${BASE}/outils`);
       await rx.click(".tool-card:has-text('Atlas de radiologie')");
@@ -1267,7 +1274,7 @@ function check(cond, msg) {
       const lctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
       await lctx.route("http://fake.supabase.test/**", backend.route);
       const lp = await lctx.newPage();
-      await closeFx(lp);
+      await closeFx(lp); await closeNotice(lp);
       lp.on("pageerror", (e) => errors.push(e.message));
       lp.on("dialog", (d) => d.accept());
       await lp.goto(BASE + "/duels");
@@ -1344,7 +1351,7 @@ function check(cond, msg) {
       const gctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
       await gctx.route("http://fake.supabase.test/**", backend.route);
       const gp = await gctx.newPage();
-      await closeFx(gp);
+      await closeFx(gp); await closeNotice(gp);
       await gp.goto(BASE + "/duel/code2");
       await gp.waitForSelector(".duel-invite");
       check(/rejoindre\/inscription\?suite=\/duel\/code2/.test(await gp.getAttribute(".duel-invite a", "href")), "duel par lien : invitation à s'inscrire si pas connecté");
@@ -1524,6 +1531,7 @@ function check(cond, msg) {
         "supprimer son paquet : cartes retirées, XP gardée");
     }
 
+    check(noticeSeen > 0, `message de retour (appel aux dons) affiché à la connexion (${noticeSeen} fois)`);
     check(errors.length === 0, `aucune erreur JavaScript (${errors.join(" | ")})`);
     console.log("\nTOUS LES TESTS PASSENT");
   } catch (e) {

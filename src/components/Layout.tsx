@@ -5,6 +5,7 @@ import { TRAINING_MENU, TRAINING_PATHS } from "./TrainingHeader";
 import { SideRail } from "./SideRail";
 import { DuelBell } from "./DuelBell";
 import { AvisLink } from "./AvisLink";
+import { SupportNotice } from "./SupportNotice";
 import { useAuth } from "../auth/AuthProvider";
 
 // Icônes maison de la navigation (traits épais, arrondis, dans la couleur du lien).
@@ -115,6 +116,7 @@ export function Layout() {
         </nav>
       </header>
       <DuelBell />
+      <SupportNotice />
       <div className={wide ? "shell with-rail" : "shell"}>
         <main className="wrap">
           <Outlet />

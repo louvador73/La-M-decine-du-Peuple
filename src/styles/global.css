@@ -1625,3 +1625,13 @@ a.news-item:hover { background: var(--accent-soft); }
 .flash-subdeck-actions .btn:disabled { opacity: .55; }
 .flash-browser-sub { flex: 0 1 260px; }
 .flash-browser-subname { margin-right: auto; }
+
+/* Message de retour (appel aux dons, une fois par compte). */
+.support-notice { z-index: 110; }
+.support-notice-card { width: min(440px, 100%); text-align: left; max-height: calc(100vh - 32px); overflow: auto; animation: none; }
+.support-notice-card .celebrate-pill, .support-notice-card .celebrate-title, .support-notice-heart { text-align: center; display: block; }
+.support-notice-card .celebrate-pill { width: fit-content; margin: 0 auto; }
+.support-notice-heart { font-size: 44px; margin: 6px 0 2px; }
+.support-notice-card p { margin: 8px 0; line-height: 1.5; }
+.support-notice-card .celebrate-actions { justify-content: center; }
+.support-notice-sign { text-align: right; margin-top: 10px; }
