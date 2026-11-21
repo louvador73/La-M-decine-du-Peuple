@@ -1,0 +1,221 @@
+# Format : « # DP Titre » + « @ énoncé » pour un dossier progressif, « # SQI » pour des questions isolées, « Q » (QRM) / « Q* » (QRU), « + » juste / « - » fausse, « | » explication, « ! » commentaire, « % » image.
+# « Épreuve blanche de cardiologie n° 1 » rédigée par Claude le 21/11/2026, à la manière des SQI de cardio (UNESS et débriefs de la corpo 2021-2025), d'après les cours du Drive d'Amine. 1 heure, 30 questions.
+# DP Douleur thoracique au petit matin
+@ M. R., 58 ans, chauffeur routier, est réveillé à 6 h par une douleur thoracique. Antécédents : tabagisme actif à 30 paquets-années, hypertension artérielle traitée, dyslipidémie non traitée ; son père est décédé d'un infarctus à 52 ans. La douleur est rétrosternale, constrictive, irradie dans la mâchoire et le bras gauche ; elle dure depuis 40 minutes et n'a pas cédé après deux bouffées de trinitrine que lui a données son épouse. Il est en sueurs et a vomi une fois. À l'arrivée du SAMU (6 h 50) : pression artérielle 105/65 mmHg aux deux bras, fréquence cardiaque 52/min, SpO2 97 % en air ambiant, auscultation cardiaque et pulmonaire normale, pas de signe d'insuffisance cardiaque droite. Un ECG 12 dérivations est réalisé au domicile.
+Q Quels éléments de l'histoire sont en faveur d'une douleur infarctoïde plutôt que d'une crise d'angor stable ?
++ La durée prolongée, au-delà de 20 minutes | Vrai : la crise d'angor stable cède en 2 à 3 minutes à l'arrêt de l'effort ; la douleur infarctoïde est prolongée.
++ La survenue spontanée, au repos | Vrai : la douleur angineuse de l'angor stable est déclenchée par l'effort ; la douleur infarctoïde est le plus souvent spontanée.
+- L'irradiation à la mâchoire et au bras gauche | Faux : ces irradiations sont communes à la douleur angineuse et à la douleur infarctoïde ; elles signent l'origine coronaire, pas l'infarctus.
++ La résistance à la trinitrine | Vrai : caractère essentiel de la douleur infarctoïde, qui ne cède jamais complètement après un dérivé nitré (l'angor cède en 1 à 2 minutes).
++ Les sueurs et les vomissements | Vrai : signes neurovégétatifs associés (sueurs, troubles digestifs, agitation), absents dans la crise d'angor stable.
+! Douleur infarctoïde : rétrosternale, constrictive, irradiations classiques (comme l'angor), mais spontanée, prolongée, résistante à la trinitrine, avec signes neurovégétatifs.
+Q Voici l'ECG réalisé au domicile (25 mm/s, 10 mm/mV ; les deux premières dérivations sont DI et aVL, les trois suivantes DII, DIII et aVF). Quelles sont les propositions exactes ?
+% eb-cardio-1-ecg-dp1.png
++ Le sous-décalage du ST en DI et aVL correspond à une image en miroir | Vrai : les signes « en miroir » accompagnent le sus-décalage de l'infarctus ST+ et renforcent le diagnostic.
++ Il existe un sus-décalage du segment ST en DII, DIII et aVF | Vrai : sus-décalage convexe englobant l'onde T (onde de Pardee) dans les trois dérivations inférieures.
+- Pour être significatif, le sus-décalage doit dépasser 2 mm dans ces dérivations | Faux : le seuil est de 1 mm dans les dérivations standard (frontales) et de 2 mm dans les précordiales, dans au moins deux dérivations contiguës.
++ L'aspect est celui d'un infarctus du territoire inférieur | Vrai : DII, DIII et aVF explorent la paroi inférieure (diaphragmatique), territoire le plus fréquent.
+- L'onde Q de nécrose est déjà constituée en DIII | Faux : à moins d'une heure du début, l'onde Q n'est pas encore apparue (en général vers la 24e heure) ; on voit ici l'onde de Pardee de la phase aiguë.
+! Infarctus ST+ inférieur : onde de Pardee en DII, DIII, aVF (> 1 mm en dérivations standard), miroir en DI et aVL ; l'onde Q de nécrose, définitive, apparaît plus tard.
+Q* Quelle artère est la plus probablement occluse chez ce patient ?
+- La première diagonale | Faux : branche de l'IVA, territoire antérolatéral.
+- Le tronc commun de la coronaire gauche | Faux : atteinte antérieure et latérale massive, avec un tableau de choc ; ce n'est pas un aspect inférieur isolé.
+- L'interventriculaire antérieure proximale | Faux : son occlusion donne un infarctus antérieur étendu (V1 à V6, DI, aVL).
++ La coronaire droite | Vrai : le territoire inférieur dépend de la coronaire droite (ou de la circonflexe) ; la bradycardie et l'absence d'atteinte latérale rendent la coronaire droite la plus probable.
+- L'artère pulmonaire | Faux : ce n'est pas une artère coronaire.
+! Territoire inférieur (DII, DIII, aVF) = coronaire droite ou circonflexe ; la coronaire droite vascularise aussi le ventricule droit et la paroi postéro-inférieure du VG.
+Q Le centre de cardiologie interventionnelle le plus proche est à 25 minutes. Quelles sont les mesures de la prise en charge initiale ?
++ Orienter directement le patient vers une angioplastie primaire | Vrai : c'est la meilleure stratégie de reperfusion lorsqu'elle peut être réalisée aussi rapidement que la thrombolyse, ce qui est le cas ici.
+- Réaliser d'abord un coroscanner pour localiser la lésion | Faux : les tests fonctionnels et le coroscanner n'ont pas leur place à la phase aiguë.
++ Calmer la douleur par la morphine | Vrai : premier principe du traitement de l'infarctus.
+- Attendre le résultat de la troponine pour décider de la reperfusion | Faux : l'ECG suffit à poser le diagnostic d'infarctus ST+ ; la troponine le confirme a posteriori et ne doit pas retarder la reperfusion (« le temps, c'est du muscle »).
++ Administrer un antiagrégant plaquettaire et un anticoagulant (héparine) | Vrai : il faut éviter la reformation du thrombus et maintenir l'artère perméable.
+! Infarctus ST+ : morphine, antiagrégants + héparine, reperfusion la plus précoce possible (angioplastie primaire si elle est aussi rapide, sinon thrombolyse avant la 6e heure, encore efficace jusqu'à la 12e) ; bêtabloquants et IEC pour limiter les conséquences de l'ischémie.
+Q L'angioplastie de la coronaire droite est réalisée à 7 h 40. Quelles sont les propositions exactes concernant la troponine I cardiaque ?
+- Elle est présente dans tous les muscles striés | Faux : c'est la myoglobine qui est présente dans tous les muscles striés ; la troponine I cardiaque est une isoforme spécifique du cœur.
++ Un dosage de haute sensibilité peut la détecter dès les 2 premières heures | Vrai : les dosages actuels (HS ou US) détectent des concentrations 100 fois plus faibles qu'en 1995, d'où un diagnostic dès la 2e heure.
+- Sa libération est très rapide car elle est libre dans le cytoplasme | Faux : sa libération est lente car elle est située dans les myofibrilles et doit en être désolidarisée enzymatiquement.
++ Son seuil de positivité est fixé au 99e percentile d'une population de référence | Vrai : avec un coefficient de variation inférieur à 10 % à ce niveau.
++ Elle reste élevée plusieurs jours après l'infarctus | Vrai : pic vers la 12e heure, plateau jusqu'à 24 h, retour à la normale en 3 à 6 jours.
+! Troponine I cardiaque : marqueur de référence, spécifique du cœur, seuil au 99e percentile (CV < 10 %), détectable dès la 2e heure en haute sensibilité, pic ≈ 12 h, normalisation en 3 à 6 jours.
+Q Après la désobstruction de l'artère, l'échocardiographie montre une akinésie de la paroi inférieure. Concernant les phénomènes liés à la reperfusion, quelles sont les propositions exactes ?
+- Le post-conditionnement consiste à réaliser de brefs épisodes d'ischémie avant l'occlusion prolongée | Faux : ce serait le pré-conditionnement ; le post-conditionnement applique de brèves séquences d'ischémie-reperfusion juste après la levée de l'occlusion.
++ Une sidération myocardique peut expliquer une dysfonction contractile réversible sans nécrose | Vrai : la contraction récupère avec un délai, car les cellules ne sont pas nécrosées.
++ L'ouverture du pore de transition de perméabilité mitochondriale (MPTP) au moment de la reperfusion participe à la mort cellulaire | Vrai : surcharge calcique, stress oxydatif et correction brutale du pH l'ouvrent, avec libération de cytochrome C et apoptose.
++ Le phénomène de non-reflow correspond à un défaut de perfusion de la microcirculation malgré une artère épicardique perméable | Vrai : le « gros tuyau » est débouché, mais le sang n'arrive pas aux cellules.
+- Le pore MPTP est déjà ouvert pendant la phase d'ischémie | Faux : il reste fermé pendant l'ischémie (pH acide, absence d'oxygène) et s'ouvre précisément à la reperfusion.
+! Reperfusion : 4 composantes (sidération, non-reflow, arythmies de reperfusion, lésion de reperfusion létale, seule responsable directe de mort cellulaire) ; MPTP fermé pendant l'ischémie, ouvert à la reperfusion ; pré- et post-conditionnement réduisent la taille de l'infarctus.
+Q Au troisième jour, M. R. devient brutalement dyspnéique. Vous entendez un souffle holosystolique maximal à la pointe, irradiant vers l'aisselle, et des crépitants aux deux bases. Quelles sont les propositions exactes ?
++ Une rupture de pilier mitral est une complication mécanique de la phase aiguë de l'infarctus | Vrai : avec la rupture de la paroi libre et la rupture septale.
+- Ce souffle est typiquement losangique, maximal à la base et irradiant vers les carotides | Faux : c'est la description du rétrécissement aortique, souffle d'éjection mésosystolique.
++ Ce souffle évoque une insuffisance mitrale | Vrai : souffle holosystolique de régurgitation, maximal à la pointe, irradiant vers l'aisselle gauche, de forme rectangulaire.
++ Les crépitants des bases témoignent d'une insuffisance ventriculaire gauche | Vrai : stase dans les veines pulmonaires et œdème alvéolaire.
+- Le syndrome de Dressler est la cause la plus probable de cette dyspnée | Faux : le syndrome de Dressler est une péricardite de la 3e semaine, sans souffle de régurgitation.
+! Complications de l'infarctus : phase aiguë = réthrombose, complications mécaniques (pilier mitral, paroi libre, septum), rythmiques (TV, FV, BAV), hémodynamiques (IC, choc), péricardite réactionnelle ; à distance = Dressler (3e semaine), récidive, mort subite, IC chronique, anévrisme du VG.
+# DP Essoufflement et malaises chez une femme de 81 ans
+@ Mme L., 81 ans, veuve, vit seule. Elle consulte son médecin traitant pour un essoufflement qui s'aggrave depuis six mois : elle devait d'abord s'arrêter dans les escaliers, et depuis un mois elle s'essouffle en faisant sa toilette, en s'habillant ou en préparant ses repas. Elle a fait deux malaises avec perte de connaissance brève au cours d'un effort (en portant ses courses), avec reprise de conscience complète en moins d'une minute. Elle signale aussi une oppression thoracique à la marche rapide. Elle dort avec trois oreillers. Antécédents : hypertension artérielle. Examen : pression artérielle 125/80 mmHg, fréquence cardiaque 92/min régulière. Vous entendez un souffle systolique intense, rude, maximal au 2e espace intercostal droit, irradiant vers les deux carotides, avec un frémissement palpable ; le deuxième bruit n'est pas entendu au foyer aortique. Il existe des crépitants aux deux bases, une turgescence jugulaire, un reflux hépato-jugulaire et des œdèmes des deux chevilles.
+Q Concernant le souffle de Mme L., quelles sont les propositions exactes ?
+- Il est maximal à la pointe et irradie vers l'aisselle | Faux : c'est le souffle de l'insuffisance mitrale (holosystolique, rectangulaire).
++ Il est typiquement mésosystolique et de forme losangique | Vrai : crescendo-decrescendo entre le click d'éjection et B2 sur le phonocardiogramme.
+- À cet âge, il est le plus souvent dû à une valve bicuspide congénitale | Faux : l'origine est parfois congénitale (bicuspidie, surtout chez le sujet plus jeune), mais le plus souvent acquise, par calcifications progressives de la valve.
++ Il évoque un rétrécissement aortique | Vrai : souffle d'éjection maximal à la base (foyer aortique), irradiant vers les carotides, rude, intense avec frémissement.
++ L'abolition du deuxième bruit est un argument de sévérité | Vrai : B2 est souvent aboli dans le rétrécissement aortique serré, car la valve calcifiée ne se ferme plus de façon audible.
+! Rétrécissement aortique : souffle d'éjection le plus fréquent, mésosystolique, losangique, base du cœur, irradiation carotidienne, rude, intense (thrill), B2 souvent aboli ; le plus souvent par calcification de la valve.
+Q Concernant les malaises de Mme L., quelles sont les propositions exactes ?
+- Une lipothymie se distingue d'une syncope par une perte de connaissance plus longue | Faux : la lipothymie est un malaise sans perte de connaissance complète.
+- Une syncope déclenchée par la chaleur, le stress ou la miction est typique du rétrécissement aortique | Faux : ce sont les circonstances de la syncope vaso-vagale, par réflexe vagal.
++ Leur survenue à l'effort est évocatrice d'un rétrécissement aortique sévère | Vrai : la syncope d'effort est typique du rétrécissement aortique serré.
+- La reprise de conscience rapide permet d'écarter une origine cardiaque | Faux : une syncope est par définition résolutive ; la récupération rapide n'écarte pas une cause cardiaque, et le rétrécissement aortique expose au risque de mort subite.
++ Il s'agit de syncopes | Vrai : perte de connaissance transitoire, spontanée et résolutive, en rapport avec une hypoxie cérébrale globale.
+! Triade fonctionnelle du rétrécissement aortique serré : angor, dyspnée, syncope d'effort ; risque de mort subite.
+Q* Quel est le stade de la classification de la NYHA de Mme L. aujourd'hui ?
+- Stade I | Faux : aucune gêne sauf pour des efforts importants et inhabituels.
+- Stade II | Faux : limitation à l'effort (marche rapide, escaliers) : c'était son stade il y a six mois.
++ Stade III | Vrai : limitation lors des gestes de la vie courante (toilette, habillage, préparation des repas) ; survie à un an d'environ 75 %.
+- Stade IV | Faux : gêne au moindre effort, dyspnée permanente au repos.
+- Le stade ne peut pas être déterminé sans la mesure de la FEVG | Faux : la classification de la NYHA est purement fonctionnelle, fondée sur l'interrogatoire.
+! NYHA : I aucune gêne (survie à 1 an 95 %), II limitation à l'effort (85 %), III gestes de la vie courante (75 %), IV moindre effort ou repos (50 %).
+Q Concernant l'examen clinique de Mme L., quelles sont les propositions exactes ?
+- Les œdèmes d'origine cardiaque sont typiquement unilatéraux et douloureux | Faux : ils sont bilatéraux, symétriques, déclives, blancs, mous et indolores, prenant le godet ; un œdème unilatéral douloureux fait évoquer une phlébite.
++ Le tableau est celui d'une insuffisance cardiaque globale | Vrai : association de signes gauches et droits.
+- L'hépatomégalie de l'insuffisance cardiaque droite est typiquement dure et indolore | Faux : elle est mousse et douloureuse.
++ Les crépitants des deux bases témoignent d'une insuffisance cardiaque gauche | Vrai : stase veineuse pulmonaire et œdème alvéolaire, crépitants prédominant aux bases et symétriques.
++ La turgescence jugulaire et le reflux hépato-jugulaire témoignent d'une insuffisance cardiaque droite | Vrai : signes de stase veineuse systémique.
+! IC gauche : dyspnée, orthopnée, crépitants ; IC droite : turgescence jugulaire, reflux hépato-jugulaire, hépatomégalie douloureuse, œdèmes ; les deux = IC globale. L'orthopnée (trois oreillers) est un signe d'IC gauche.
+Q La radiographie thoracique de face montre un rapport cardiothoracique de 0,58, une redistribution vasculaire vers les sommets, des lignes de Kerley B et des opacités floconneuses périhilaires bilatérales et symétriques. Quelles sont les propositions exactes ?
+- Dans l'insuffisance cardiaque gauche, la redistribution vasculaire se fait vers les bases | Faux : elle se fait vers les sommets.
++ Il existe une cardiomégalie | Vrai : au-delà de 0,5, on parle de cardiomégalie.
++ Les opacités floconneuses périhilaires traduisent un œdème alvéolaire | Vrai : aspect en « ailes de papillon », bilatéral et symétrique.
++ Les lignes de Kerley B traduisent un œdème interstitiel | Vrai : stade d'œdème interstitiel (opacités réticulaires, lignes B).
+- Le rapport cardiothoracique se mesure sur une radiographie de profil | Faux : il se mesure sur une radiographie de face (plus grand diamètre transversal du cœur / plus grand diamètre interne du thorax).
+! Radiographie de l'IC gauche, par ordre de gravité : redistribution vers les sommets, œdème interstitiel (Kerley B), œdème alvéolaire (ailes de papillon) ; cardiomégalie si RCT > 0,5.
+Q L'échocardiographie-Doppler transthoracique trouve une valve aortique très calcifiée, une vitesse maximale transaortique de 4,6 m/s, un gradient moyen de 52 mmHg, une surface valvulaire de 0,7 cm², un ventricule gauche non dilaté aux parois épaissies et une FEVG à 58 %. Quelles sont les propositions exactes ?
++ Ces trois critères Doppler définissent un rétrécissement aortique serré | Vrai : Vmax > 4 m/s, gradient moyen > 40-50 mmHg, surface < 1 cm².
+- La surface valvulaire aortique normale est de l'ordre de 1 cm² | Faux : elle est de 3 à 4 cm² ; une surface < 1 cm² définit le rétrécissement serré.
++ L'épaississement des parois du VG est une hypertrophie concentrique, adaptation à la surcharge de pression | Vrai : le ventricule éjecte contre un obstacle : épaisseur augmentée, cavité réduite.
++ D'après l'équation de Bernoulli simplifiée, le gradient maximal est d'environ 85 mmHg | Vrai : ΔP = 4 V² = 4 × 4,6² ≈ 85 mmHg.
+- Une FEVG à 58 % élimine le diagnostic d'insuffisance cardiaque | Faux : il existe une insuffisance cardiaque à FE préservée (FEVG ≥ 50 %), fréquente chez le sujet âgé hypertendu.
+! RA serré : Vmax > 4 m/s, gradient moyen > 40-50 mmHg, surface < 1 cm² (normale 3 à 4 cm², Vmax ≈ 1 m/s) ; Bernoulli simplifiée ΔP = 4V² ; HVG concentrique ; FEVG normale 60-70 %, ICFEp si ≥ 50 %.
+Q Le NT-proBNP est à 4 200 ng/L. Mme L. est hospitalisée et reçoit du furosémide par voie intraveineuse, en attendant un avis sur le traitement de la valve. Quelles sont les propositions exactes ?
+- Le BNP est plus stable que le NT-proBNP dans le tube de prélèvement | Faux : c'est l'inverse, le NT-proBNP est plus stable au cours du temps.
++ Une hypokaliémie doit être surveillée sous furosémide | Vrai : les diurétiques de l'anse sont hypokaliémiants.
+- Un NT-proBNP inférieur à 300 ng/L aurait confirmé le diagnostic d'insuffisance cardiaque | Faux : 300 ng/L est le seuil d'exclusion, de sensibilité très élevée (99 %) : en dessous, le diagnostic est très peu probable.
++ Le furosémide agit sur la branche ascendante large de l'anse de Henlé | Vrai : il bloque le cotransporteur Na+/K+/2Cl−, c'est un diurétique de l'anse.
++ Le seuil d'inclusion du NT-proBNP pour une insuffisance cardiaque après 75 ans est de 1 800 ng/L | Vrai : seuils adaptés à l'âge (450 ng/L avant 50 ans, 900 entre 50 et 75 ans, 1 800 après 75 ans).
+! NT-proBNP : exclusion < 300 ng/L (tout âge) ; inclusion 450 / 900 / 1 800 ng/L selon l'âge (< 50, 50-75, > 75 ans) ; BNP moins stable. Furosémide : diurétique de l'anse, hypokaliémiant.
+# SQI
+Q Chez un patient de 66 ans, la pression artérielle systolique est de 150 mmHg aux deux bras et de 90 mmHg à la cheville droite (Doppler sur l'artère pédieuse). Quelles sont les propositions exactes ?
+- L'IPS est indépendant de la sévérité de l'AOMI | Faux : il est d'autant plus bas que l'AOMI est sévère.
++ Cette valeur affirme une AOMI | Vrai : un IPS inférieur à 0,9 affirme une AOMI.
++ La mesure doit être faite en décubitus strict, après 5 minutes de repos | Vrai : protocole de mesure, brassard sus-malléolaire, Doppler de poche.
+- Un IPS supérieur à 1,4 indiquerait des artères parfaitement saines | Faux : il témoigne d'artères incompressibles (médiacalcose, fréquente chez le diabétique et l'insuffisant rénal) et rend la mesure ininterprétable.
++ L'index de pression systolique droit est de 0,6 | Vrai : IPS = PAS cheville / PAS bras = 90 / 150 = 0,6.
+! IPS = PAS cheville / PAS bras ; normal 0,9 à 1,4 ; < 0,9 = AOMI ; > 1,4 = artères incompressibles (médiacalcose).
+Q Voici un tracé enregistré en DII chez une patiente de 74 ans qui se plaint de palpitations (25 mm/s, 10 mm/mV). Quelles sont les propositions exactes ?
+% eb-cardio-1-ecg-fa.png
++ Les intervalles RR sont irréguliers | Vrai : QRS non équidistants, rythme ventriculaire irrégulier.
++ Il n'y a pas d'onde P identifiable | Vrai : l'activité atriale est remplacée par une trémulation de la ligne de base.
+- Il s'agit d'un flutter atrial | Faux : le flutter donne des ondes F régulières en dents de scie à environ 300/min, avec un rythme ventriculaire souvent régulier (2/1, 3/1, 4/1).
+- Les QRS sont larges, signant une origine ventriculaire | Faux : les QRS sont fins ; le rythme est d'origine supraventriculaire.
++ Il s'agit d'une fibrillation atriale | Vrai : désynchronisation de l'activité atriale (activité anarchique).
+! FA : pas d'onde P, trémulation de la ligne de base, RR irréguliers, QRS fins ; flutter : ondes F en dents de scie à 300/min, régulier.
+Q Voici les dérivations V1 et V6 d'un homme de 70 ans (25 mm/s, 10 mm/mV ; durée du QRS mesurée à 0,14 s). Quelles sont les propositions exactes ?
+% eb-cardio-1-ecg-bbg.png
++ Un bloc de branche gauche récent associé à une douleur thoracique doit faire évoquer un infarctus | Vrai : de plus, les ondes Q de nécrose n'y sont plus analysables.
+- Il s'agit d'un bloc de branche droit complet | Faux : le BBD donne un aspect RSR' (« en M ») en V1 et une onde S large en V6.
++ Il s'agit d'un bloc de branche gauche complet | Vrai : QRS ≥ 0,12 s, complexes QS larges en V1, onde R large et crochetée sans onde q en V6.
++ Les troubles de la repolarisation qui l'accompagnent sont secondaires au trouble de conduction | Vrai : ils sont constants dans le BBG.
+- Ce trouble de conduction est fréquent chez le sujet au cœur sain | Faux : le BBG traduit presque toujours une cardiopathie ; c'est le BBD qui peut se voir chez le sujet sain.
+! BBG : QRS ≥ 0,12 s, QS larges en V1-V2, R larges crochetées sans q en DI, aVL, V5, V6, troubles secondaires de la repolarisation ; presque toujours une cardiopathie.
+Q* Sur l'ECG d'un patient hypertendu, l'onde S mesure 19 mm en V2 et l'onde R mesure 23 mm en V5. Que concluez-vous ?
+- L'indice de Sokolow ne peut pas être calculé sans l'onde R de V1 | Faux : il se calcule avec l'onde S de V2 et l'onde R de V5 (ou V6).
+- L'indice de Sokolow est de 4 mm, normal | Faux : l'indice additionne les deux ondes, il ne les soustrait pas.
++ L'indice de Sokolow est de 42 mm, en faveur d'une hypertrophie ventriculaire gauche | Vrai : SV2 + RV5 = 19 + 23 = 42 mm > 35 mm.
+- L'indice de Sokolow est de 42 mm, normal | Faux : la normale est inférieure à 35 mm.
+- L'indice de Sokolow est de 42 mm, en faveur d'une hypertrophie ventriculaire droite | Faux : le critère de l'HVD est un rapport R/S ≥ 1 en V1.
+! Indice de Sokolow : SV2 + RV5 (ou RV6) ; > 35 mm = HVG ; HVD : R/S ≥ 1 en V1.
+Q Concernant le cycle cardiaque du ventricule gauche, quelles sont les propositions exactes ?
+- L'ouverture de la valve aortique produit le deuxième bruit (B2) | Faux : B2 correspond à la fermeture de la valve aortique, qui marque le début de la relaxation isovolumétrique.
+- La diastole est physiologiquement plus courte que la systole | Faux : la diastole est plus longue que la systole.
+- Le remplissage ventriculaire commence à la fermeture de la valve aortique | Faux : il commence à l'ouverture de la valve mitrale, lorsque la pression ventriculaire devient inférieure à la pression auriculaire.
++ La fermeture de la valve mitrale marque le début de la contraction isovolumétrique | Vrai : elle correspond au premier bruit (B1).
++ Pendant la contraction isovolumétrique, toutes les valves du ventricule gauche sont fermées | Vrai : la pression monte fortement à volume constant, jusqu'à l'ouverture de la valve aortique.
+! Cycle : fermeture mitrale (B1) → contraction isovolumétrique → ouverture aortique → éjection → fermeture aortique (B2) → relaxation isovolumétrique → ouverture mitrale → remplissage.
+Q Au cours d'une hémorragie aiguë, la pression artérielle reste d'abord maintenue. Concernant le baroréflexe mis en jeu, quelles sont les propositions exactes ?
+- Il entraîne une bradycardie réflexe | Faux : il entraîne une tachycardie et une augmentation de la contractilité.
++ Il entraîne une veinoconstriction qui mobilise le volume non contraint vers le volume contraint | Vrai : c'est une véritable autotransfusion.
+- Il agit en quelques heures, par l'intermédiaire de l'ADH | Faux : le baroréflexe agit en quelques secondes, battement par battement ; les hormones (SRAA, ADH) interviennent en quelques minutes à quelques heures.
++ Les barorécepteurs sont situés dans la paroi du sinus carotidien et de la crosse aortique | Vrai : ils sont sensibles à l'étirement de la paroi.
++ La baisse de pression diminue la fréquence de décharge des barorécepteurs | Vrai : ce qui lève le frein exercé sur le système sympathique.
+! Baroréflexe : PA ↓ → décharge des barorécepteurs ↓ → sympathique ↑, parasympathique ↓ → tachycardie, inotropisme, vasoconstriction artériolaire, veinoconstriction, redistribution vers les organes vitaux.
+Q Concernant la paroi des artères, quelles sont les propositions exactes ?
+- La limitante élastique interne sépare la média de l'adventice | Faux : elle est à la frontière entre l'intima et la média ; c'est la limitante élastique externe qui sépare la média de l'adventice.
+- Les limitantes élastiques sont mieux visibles dans les artères élastiques que dans les artères musculaires | Faux : elles sont plus visibles dans les artères musculaires ; dans l'aorte, la limitante interne se confond avec les lames élastiques de la média.
+- La résistance vasculaire est principalement due aux grosses artères élastiques | Faux : elle est principalement due aux petites artères musculaires et aux artérioles.
++ Les vasa vasorum sont de petits vaisseaux nourriciers situés dans l'adventice | Vrai : « vaisseaux des vaisseaux ».
++ L'aorte est une artère élastique, dont la média contient de nombreuses lames élastiques fenêtrées | Vrai : artère de conduction, rôle d'amortissement.
+! Paroi artérielle : intima (endothélium, lame basale, couche sous-endothéliale), média (LEI, CML ± fibres élastiques, LEE), adventice (vasa vasorum, nerfs vasomoteurs).
+Q Concernant la plaque d'athérome, quelles sont les propositions exactes ?
+- Une lésion compliquée (type VI) ne peut jamais revenir au stade de fibro-athérome | Faux : une lésion compliquée peut revenir au stade de fibro-athérome.
++ Une cellule spumeuse est un macrophage, ou une cellule musculaire lisse, ayant internalisé des LDL oxydées | Vrai : les lipides accumulés donnent au cytoplasme son aspect spumeux.
+- La chape fibreuse est formée de macrophages et de lymphocytes T | Faux : elle est faite de cellules musculaires lisses et de tissu conjonctif dense ; macrophages et lymphocytes T forment la zone cellulaire sous-jacente.
++ Elle comporte un centre lipidique mou recouvert d'une chape fibreuse | Vrai : centre riche en cholestérol et en esters de cholestérol, séparé de la lumière par la chape.
+- La strie lipidique n'apparaît pas avant 40 ans | Faux : elle apparaît dès 10 ans (type II de l'AHA) et reste asymptomatique.
+! AHA : I macrophages spumeux isolés, II strie lipidique (dès 10 ans), III intermédiaire, IV athérome (dès 30 ans), V fibro-athérome (dès 40 ans), VI lésion compliquée (thrombose, hématome).
+Q Concernant les antiarythmiques, quelles sont les propositions exactes ?
++ Les antiarythmiques de classe III allongent la durée du potentiel d'action par blocage du courant IKr | Vrai : amiodarone, sotalol, dronédarone.
++ L'amiodarone expose à une dysthyroïdie | Vrai : analogue iodé des hormones thyroïdiennes, elle peut donner une hypo- ou une hyperthyroïdie par surcharge iodée ; autres toxicités dose-dépendantes : poumon (fibrose), foie, peau (photosensibilité), cornée.
++ Le vérapamil et le diltiazem ralentissent la conduction atrioventriculaire | Vrai : classe IV, effet prédominant sur le tissu nodal à dépolarisation calcique, d'où un allongement du PR.
+- La flécaïnide est indiquée en cas d'altération de la fonction ventriculaire gauche | Faux : les antiarythmiques de classe Ic sont réservés aux patients sans altération de la fonction ventriculaire gauche, car ils peuvent être pro-arythmogènes.
++ Les antiarythmiques de classe I bloquent les canaux sodiques | Vrai : ils agissent sur la phase 0 du potentiel d'action.
+! Vaughan Williams : I bloqueurs Na+ (Ic : flécaïnide, propafénone, cœur sain), II β-bloquants, III bloqueurs IKr (amiodarone, sotalol), IV bloqueurs calciques bradycardisants (vérapamil, diltiazem). Amiodarone : la plus efficace, sans effet pro-arythmogène notable malgré l'allongement du QT, toxicité extracardiaque (thyroïde, poumon, foie, peau, cornée) ; sotalol : torsades de pointes.
+Q Concernant les inhibiteurs de l'enzyme de conversion (IEC) et les antagonistes des récepteurs de l'angiotensine II (ARA II), quelles sont les propositions exactes ?
+- Leur effet hypotenseur s'accompagne d'une tachycardie réflexe | Faux : il ne s'accompagne ni d'une augmentation de la fréquence cardiaque ni d'une augmentation du tonus sympathique.
++ La toux sèche est plus fréquente sous IEC que sous ARA II | Vrai : l'IEC augmente les concentrations de bradykinine, autre substrat de l'enzyme de conversion ; la toux cède à l'arrêt du traitement.
+- Les ARA II augmentent plus les concentrations d'angiotensine I que les IEC | Faux : ce sont les IEC qui augmentent le plus l'angiotensine I.
++ Une hyperkaliémie est favorisée par une insuffisance rénale ou un diurétique épargneur de potassium | Vrai : de même que par la prise concomitante de potassium.
++ Ils peuvent entraîner une insuffisance rénale aiguë en cas de sténose bilatérale des artères rénales | Vrai : la filtration glomérulaire dépend alors de l'angiotensine II.
+! IEC : toux (bradykinine), hyperkaliémie, IRA si sténose bilatérale des artères rénales ; pas de tachycardie réflexe ; IEC préférés dans l'insuffisance cardiaque.
+Q Concernant les héparines, quelles sont les propositions exactes ?
+- Une thrombose sous héparine écarte le diagnostic de TIH de type II | Faux : la TIH de type II s'accompagne souvent de thromboses (AVC, phlébite), parfois avant la thrombopénie ; il faut arrêter l'héparine sans attendre la confirmation biologique.
+- La thrombopénie induite de type II survient typiquement dès le premier jour de traitement | Faux : elle survient au-delà du 5e jour (plus tôt en cas d'exposition récente à l'héparine) ; c'est la TIH de type I qui est précoce et sans gravité.
++ Le traitement par héparine non fractionnée (HNF) se surveille par le TCA, avec un objectif de 1,5 à 3 fois le témoin | Vrai : TCA 4 à 6 heures après la première dose puis tous les jours.
++ La protamine est l'antidote de l'HNF | Vrai : elle agit mal en cas d'hémorragie sous HBPM, et le fondaparinux n'a pas d'antidote.
++ Les héparines ne passent pas la barrière placentaire | Vrai : elles sont les anticoagulants de choix chez la femme enceinte.
+! HNF : TCA 1,5 à 3 × témoin (ou anti-Xa), antidote protamine ; HBPM : anti-Xa si poids extrême ou IR modérée ; TIH II : > J5, immuno-allergique (anticorps anti-héparine-PF4), thromboses, arrêt immédiat de l'héparine.
+Q Concernant les antiagrégants plaquettaires, quelles sont les propositions exactes ?
+- Le clopidogrel est directement actif, sans métabolisation | Faux : c'est une prodrogue (thiénopyridine), activée par le métabolisme hépatique (CYP).
++ L'effet de l'aspirine persiste pendant toute la durée de vie de la plaquette, soit 7 à 10 jours | Vrai : la plaquette, sans noyau, ne resynthétise pas de COX-1.
+- Le ticagrélor bloque de façon irréversible le récepteur P2Y12 | Faux : le ticagrélor est directement actif et son antagonisme est réversible ; ce sont les thiénopyridines (clopidogrel, prasugrel) qui bloquent P2Y12 de façon irréversible.
+- Le principal produit de la COX-1 plaquettaire est la prostacycline (PGI2) | Faux : c'est le thromboxane A2 ; la PGI2 est produite par l'endothélium.
++ L'aspirine bloque de façon irréversible la cyclo-oxygénase 1 plaquettaire | Vrai : acétylation irréversible d'un résidu sérine proche du site actif.
+! Aspirine : COX-1 irréversible, 7 à 10 jours ; thiénopyridines (clopidogrel, prasugrel) : prodrogues, P2Y12 irréversible ; ticagrélor : actif d'emblée, réversible.
+Q Concernant les dérivés nitrés, quelles sont les propositions exactes ?
++ Ce sont des prodrogues sources de monoxyde d'azote (NO) | Vrai : le NO augmente le GMPc des cellules musculaires lisses.
++ Ils dilatent préférentiellement les veines | Vrai : d'où une baisse de la précharge et de la consommation en oxygène du myocarde.
+- La prise continue renforce progressivement leur effet | Faux : elle entraîne une tolérance en quelques heures, d'où la nécessité de fenêtres thérapeutiques.
++ Leur association avec un inhibiteur de la phosphodiestérase de type 5 est contre-indiquée | Vrai : risque d'hypotension sévère.
+- La forme sublinguale est utilisée parce que leur effet de premier passage hépatique est négligeable | Faux : c'est l'inverse, l'effet de premier passage hépatique est important, d'où les formes sublinguales (crise) et transdermiques (fond).
+! Dérivés nitrés : donneurs de NO, veinodilatateurs, effet de premier passage important (sublingual, transdermique), tolérance (fenêtres), céphalées puis hypotension orthostatique, contre-indication avec les IPDE5.
+Q Un patient de 84 ans, amaigri, traité par digoxine pour une fibrillation atriale, reçoit depuis une semaine un diurétique thiazidique. Il présente des nausées et des vomissements. Quelles sont les propositions exactes ?
+- La digoxine augmente l'inotropisme en activant la pompe Na+/K+-ATPase | Faux : elle inhibe la Na+/K+-ATPase, ce qui augmente le calcium intracellulaire via l'échangeur Na+/Ca2+ et donc l'inotropisme.
++ L'âge et l'amaigrissement favorisent l'intoxication | Vrai : la marge thérapeutique est très étroite chez le sujet âgé.
++ Les nausées et les vomissements sont souvent les premiers signes d'un surdosage digitalique | Vrai : signes digestifs du surdosage.
+- Un sous-décalage du ST en cupule signe à lui seul l'intoxication | Faux : il traduit une imprégnation digitalique, pas un surdosage.
++ L'hypokaliémie induite par le diurétique augmente la toxicité de la digoxine | Vrai : les médicaments hypokaliémiants majorent l'effet bathmotrope positif.
+! Digoxine : inhibition de la Na+/K+-ATPase (inotrope +, bradycardisant, bathmotrope +) ; toxicité favorisée par l'hypokaliémie, l'hypercalcémie, l'âge, l'insuffisance rénale ; cupule = imprégnation ; ESV = signe d'alerte.
+Q Un angioscanner thoracique réalisé pour une douleur thoracique brutale montre, dans l'aorte ascendante et descendante, un volet intimal séparant deux chenaux. Quelles sont les propositions exactes ?
+- Le traitement endovasculaire est la règle pour cette forme | Faux : le traitement endovasculaire concerne surtout le type B (aorte descendante seule), en particulier compliqué.
++ Elle relève d'un traitement chirurgical en urgence | Vrai : c'est la règle pour le type A.
+- Un hématome intramural se distingue de la dissection par une porte d'entrée intimale bien visible | Faux : l'hématome intramural est un saignement dans la média sans porte d'entrée intimale visible.
++ Selon la classification de Stanford, c'est une dissection de type A | Vrai : elle atteint l'aorte ascendante.
++ Il s'agit d'une dissection aortique | Vrai : déchirure de l'intima (porte d'entrée), le sang pénètre dans la média et crée un faux chenal séparé de la vraie lumière par le volet intimal.
+! Stanford A (aorte ascendante) : chirurgie en urgence ; Stanford B (après la sous-clavière gauche) : traitement médical ou endovasculaire si compliqué.
+Q Concernant le cathétérisme cardiaque droit, quelles sont les propositions exactes ?
+- La sonde de Swan-Ganz est montée par voie artérielle | Faux : le cathétérisme droit se fait par voie veineuse (oreillette droite, ventricule droit, artère pulmonaire).
++ Le débit cardiaque peut être mesuré par thermodilution | Vrai : principe de Stewart-Hamilton, méthode la plus utilisée en pratique ; le principe de Fick est plus contraignant.
++ La pression capillaire pulmonaire bloquée reflète indirectement la pression de l'oreillette gauche | Vrai : sa courbe a une morphologie proche de celle de l'oreillette gauche.
+- Dans l'insuffisance cardiaque gauche, l'index cardiaque est typiquement supérieur à 4 L/min/m² | Faux : il est abaissé, inférieur à 2,5 L/min/m².
++ La pression diastolique de l'artère pulmonaire est plus élevée que celle du ventricule droit | Vrai : du fait de la résistance vasculaire pulmonaire.
+! Cathétérisme droit (Swan-Ganz, voie veineuse) : pressions OD, VD, AP, capillaire bloquée (≈ OG), débit par thermodilution ou Fick ; IC gauche : PTDVG > 12 mmHg, index < 2,5 L/min/m².
+
