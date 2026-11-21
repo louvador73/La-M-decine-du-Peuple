@@ -29,19 +29,20 @@ export function SupportNotice() {
         <span className="celebrate-pill">Le site est de retour</span>
         <div className="support-notice-heart" aria-hidden="true">💚</div>
         <h2 id="support-notice-title" className="celebrate-title">Merci de ta patience !</h2>
+        <p><strong>Toutes nos excuses pour la coupure du site.</strong></p>
         <p>
           La Médecine du Peuple a pris de l'ampleur : vous êtes <strong>plus de 200</strong> à réviser ici, et les données
           à stocker et à envoyer sont devenues si importantes que le site a été coupé quelques heures.
         </p>
         <p>
           Pour qu'il tienne le coup, il passe sur un hébergement payant : <strong>environ 30 € par mois</strong>,
-          sans compter l'abonnement à l'IA (Claude) qui aide à préparer les QCM, et le temps passé chaque soir à convertir les annales.
+          sans compter l'abonnement à l'IA (Claude) qui aide à préparer les QCM.
         </p>
         <p>
           Le site restera <strong>gratuit et sans pub</strong>. Si tu peux, fais un petit don, <strong>même 2 €</strong> :
           c'est ce qui lui permet de continuer à vivre. 🙏
         </p>
-        <p className="muted small">Écris ton pseudo <code>{profile.username}</code> dans le message du don : tu recevras le cadre exclusif « Soutien ».</p>
+        <p className="muted small">Écris ton pseudo dans le message du don : tu recevras le cadre exclusif « Soutien ».</p>
         <div className="celebrate-actions">
           <a className="btn primary support-notice-give" href={DONATE_URL} target="_blank" rel="noopener noreferrer" onClick={close}>💚 Faire un don</a>
           <button type="button" className="btn support-notice-later" onClick={close}>Plus tard</button>
