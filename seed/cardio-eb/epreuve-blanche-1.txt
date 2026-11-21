@@ -9,13 +9,13 @@ Q Quels éléments de l'histoire sont en faveur d'une douleur infarctoïde plut�
 + La résistance à la trinitrine | Vrai : caractère essentiel de la douleur infarctoïde, qui ne cède jamais complètement après un dérivé nitré (l'angor cède en 1 à 2 minutes).
 + Les sueurs et les vomissements | Vrai : signes neurovégétatifs associés (sueurs, troubles digestifs, agitation), absents dans la crise d'angor stable.
 ! Douleur infarctoïde : rétrosternale, constrictive, irradiations classiques (comme l'angor), mais spontanée, prolongée, résistante à la trinitrine, avec signes neurovégétatifs.
-Q Voici l'ECG réalisé au domicile (25 mm/s, 10 mm/mV ; les deux premières dérivations sont DI et aVL, les trois suivantes DII, DIII et aVF). Quelles sont les propositions exactes ?
+Q Voici l'ECG 12 dérivations réalisé au domicile (25 mm/s, 10 mm/mV ; tracé : e-cardiogram.com, © Cardiologs Technologies). Quelles sont les propositions exactes ?
 % eb-cardio-1-ecg-dp1.png
 + Le sous-décalage du ST en DI et aVL correspond à une image en miroir | Vrai : les signes « en miroir » accompagnent le sus-décalage de l'infarctus ST+ et renforcent le diagnostic.
 + Il existe un sus-décalage du segment ST en DII, DIII et aVF | Vrai : sus-décalage convexe englobant l'onde T (onde de Pardee) dans les trois dérivations inférieures.
 - Pour être significatif, le sus-décalage doit dépasser 2 mm dans ces dérivations | Faux : le seuil est de 1 mm dans les dérivations standard (frontales) et de 2 mm dans les précordiales, dans au moins deux dérivations contiguës.
 + L'aspect est celui d'un infarctus du territoire inférieur | Vrai : DII, DIII et aVF explorent la paroi inférieure (diaphragmatique), territoire le plus fréquent.
-- L'onde Q de nécrose est déjà constituée en DIII | Faux : à moins d'une heure du début, l'onde Q n'est pas encore apparue (en général vers la 24e heure) ; on voit ici l'onde de Pardee de la phase aiguë.
+- Les QRS sont larges, en faveur d'un bloc de branche gauche | Faux : les QRS sont fins ; un bloc de branche gauche rendrait d'ailleurs l'analyse du ST et des ondes Q très difficile.
 ! Infarctus ST+ inférieur : onde de Pardee en DII, DIII, aVF (> 1 mm en dérivations standard), miroir en DI et aVL ; l'onde Q de nécrose, définitive, apparaît plus tard.
 Q* Quelle artère est la plus probablement occluse chez ce patient ?
 - La première diagonale | Faux : branche de l'IVA, territoire antérolatéral.
