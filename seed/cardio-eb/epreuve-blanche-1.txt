@@ -111,14 +111,14 @@ Q Chez un patient de 66 ans, la pression artérielle systolique est de 150 mmHg 
 - Un IPS supérieur à 1,4 indiquerait des artères parfaitement saines | Faux : il témoigne d'artères incompressibles (médiacalcose, fréquente chez le diabétique et l'insuffisant rénal) et rend la mesure ininterprétable.
 + L'index de pression systolique droit est de 0,6 | Vrai : IPS = PAS cheville / PAS bras = 90 / 150 = 0,6.
 ! IPS = PAS cheville / PAS bras ; normal 0,9 à 1,4 ; < 0,9 = AOMI ; > 1,4 = artères incompressibles (médiacalcose).
-Q Voici un tracé enregistré en DII chez une patiente de 74 ans qui se plaint de palpitations (25 mm/s, 10 mm/mV). Quelles sont les propositions exactes ?
+Q Une patiente de 74 ans, hospitalisée pour un sepsis sévère, se plaint de palpitations. Voici son ECG 12 dérivations (fréquence ventriculaire moyenne d'environ 220/min ; tracé : e-cardiogram.com, © Cardiologs Technologies). Quelles sont les propositions exactes ?
 % eb-cardio-1-ecg-fa.png
 + Les intervalles RR sont irréguliers | Vrai : QRS non équidistants, rythme ventriculaire irrégulier.
 + Il n'y a pas d'onde P identifiable | Vrai : l'activité atriale est remplacée par une trémulation de la ligne de base.
 - Il s'agit d'un flutter atrial | Faux : le flutter donne des ondes F régulières en dents de scie à environ 300/min, avec un rythme ventriculaire souvent régulier (2/1, 3/1, 4/1).
 - Les QRS sont larges, signant une origine ventriculaire | Faux : les QRS sont fins ; le rythme est d'origine supraventriculaire.
-+ Il s'agit d'une fibrillation atriale | Vrai : désynchronisation de l'activité atriale (activité anarchique).
-! FA : pas d'onde P, trémulation de la ligne de base, RR irréguliers, QRS fins ; flutter : ondes F en dents de scie à 300/min, régulier.
++ Il s'agit d'une fibrillation atriale rapide (tachyarythmie) | Vrai : désynchronisation de l'activité atriale (activité anarchique), ici avec une réponse ventriculaire très rapide, favorisée par le sepsis (hyperadrénergie).
+! FA : pas d'onde P, trémulation de la ligne de base, RR irréguliers, QRS fins, forme lente (brady-arythmie) ou rapide (tachyarythmie) ; flutter : ondes F en dents de scie à 300/min, régulier.
 Q Voici les dérivations V1 et V6 d'un homme de 70 ans (25 mm/s, 10 mm/mV ; durée du QRS mesurée à 0,14 s). Quelles sont les propositions exactes ?
 % eb-cardio-1-ecg-bbg.png
 + Un bloc de branche gauche récent associé à une douleur thoracique doit faire évoquer un infarctus | Vrai : de plus, les ondes Q de nécrose n'y sont plus analysables.
