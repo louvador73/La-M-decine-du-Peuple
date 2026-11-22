@@ -306,6 +306,58 @@ export const EMBLEMS: Record<string, ReactNode> = {
         fill="#f9a8d4" stroke={INK} strokeWidth="1.6" paintOrder="stroke" strokeLinejoin="round" transform="rotate(-6 29 59)">slayyyy</text>
     </>
   ),
+  // Pr Bélier : parodie (avec son accord, 22/11) d'un prof d'anatomie pathologique : brun, cheveux coiffés vers le haut,
+  // barbe courte, sourire en coin, chemise blanche, cornes de bélier ; fond de coupe histologique en HES et lame de microscope.
+  belier: (
+    <>
+      <defs>
+        <linearGradient id="bel-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fce7f3"/><stop offset="1" stopColor="#f5b6d0"/></linearGradient>
+        <linearGradient id="bel-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f1c7a8"/><stop offset="1" stopColor="#e0a987"/></linearGradient>
+        <linearGradient id="bel-horn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f5e6c8"/><stop offset="1" stopColor="#c9a46a"/></linearGradient>
+      </defs>
+      <rect width="64" height="64" fill="url(#bel-bg)"/>
+      <g stroke="#e58fb4" strokeWidth=".8" fill="#f9c9dd">
+        <path d="M0 6l7-2 6 5-2 7-8 1-3-4zM13 9l8-4 6 4-1 7-7 2-6-2zM40 4l8-2 6 5-2 6-8 1-4-4zM54 9l9-1 1 9-6 4-6-4zM0 21l7-4 6 5-1 8-7 2-5-3zM53 22l8-2 3 8-5 6-7-3z"/>
+      </g>
+      <g fill="#6d28d9" opacity=".8">
+        <circle cx="5" cy="10" r="1.7"/><circle cx="19" cy="11" r="1.6"/><circle cx="47" cy="8" r="1.7"/><circle cx="58" cy="14" r="1.6"/><circle cx="6" cy="25" r="1.7"/><circle cx="58" cy="28" r="1.6"/><circle cx="33" cy="3" r="1.4"/><circle cx="10" cy="38" r="1.5"/><circle cx="55" cy="40" r="1.5"/>
+      </g>
+      <g fill="#a855f7" opacity=".45"><circle cx="26" cy="4" r="1"/><circle cx="2" cy="33" r="1"/><circle cx="62" cy="36" r="1"/><circle cx="14" cy="20" r="1"/><circle cx="50" cy="19" r="1"/></g>
+      <path d="M2 66q1-14 18-18l12 4 12-4q17 4 18 18z" fill="#f8fafc" stroke={INK} strokeWidth="2.6" strokeLinejoin="round"/>
+      <path d="M24 48.5l8 9 8-9" fill="#e9b08f" stroke={INK} strokeWidth="1.8" strokeLinejoin="round"/>
+      <path d="M22 47.5l5 9 5-5M42 47.5l-5 9-5-5" fill="#f8fafc" stroke={INK} strokeWidth="1.8" strokeLinejoin="round"/>
+      <path d="M14 56q2 4 2 10M50 56q-2 4-2 10M32 58v8" stroke="#cbd5e1" strokeWidth="1.4" fill="none" strokeLinecap="round"/>
+      <circle cx="32" cy="61" r=".8" fill="#cbd5e1"/>
+      <path d="M26.5 40h11v8q-5.5 3-11 0z" fill="#e0a987" stroke={INK} strokeWidth="2" strokeLinejoin="round"/>
+      <path d="M23 14C15 8 4 12 4 22c0 8 7 12 12 8 4-3 2-9-2-8-3 1-3 4-1 5" fill="none" stroke={INK} strokeWidth="7" strokeLinecap="round"/>
+      <path d="M23 14C15 8 4 12 4 22c0 8 7 12 12 8 4-3 2-9-2-8-3 1-3 4-1 5" fill="none" stroke="url(#bel-horn)" strokeWidth="3.6" strokeLinecap="round"/>
+      <path d="M41 14c8-6 19-2 19 8 0 8-7 12-12 8-4-3-2-9 2-8 3 1 3 4 1 5" fill="none" stroke={INK} strokeWidth="6.4" strokeLinecap="round"/>
+      <path d="M41 14c8-6 19-2 19 8 0 8-7 12-12 8-4-3-2-9 2-8 3 1 3 4 1 5" fill="none" stroke="url(#bel-horn)" strokeWidth="3.6" strokeLinecap="round"/>
+      <path d="M17 11.6l-.6 2.2M12 11.4l.4 2.2M7.6 14.4l1.4 1.6M5 19.4l2 .6M5.2 25l2-.4M47 11.6l.6 2.2M52 11.4l-.4 2.2M56.4 14.4l-1.4 1.6M59 19.4l-2 .6M58.8 25l-2-.4" stroke="#a07a45" strokeWidth="1.1" strokeLinecap="round"/>
+      <ellipse cx="17.8" cy="29" rx="3.2" ry="4.2" fill="url(#bel-skin)" stroke={INK} strokeWidth="2.2"/>
+      <ellipse cx="46.2" cy="29" rx="3.2" ry="4.2" fill="url(#bel-skin)" stroke={INK} strokeWidth="2.2"/>
+      <path d="M32 11c-8.6 0-14 6.2-14 15 0 6.2 1.6 11 4.6 14.2 2.7 2.9 5.9 4.2 9.4 4.2s6.7-1.3 9.4-4.2c3-3.2 4.6-8 4.6-14.2C46 17.2 40.6 11 32 11z" fill="url(#bel-skin)" stroke={INK} strokeWidth="2.2" strokeLinejoin="round"/>
+      <path d="M19 30q.6 6 3.6 9.6c2.7 3.2 5.9 4.4 9.4 4.4s6.7-1.2 9.4-4.4q3-3.6 3.6-9.6-1 3.4-2.4 5-1.6 3.4-4.8 3.4-2.4-1.2-5.8-1.2t-5.8 1.2q-3.2 0-4.8-3.4-1.4-1.6-2.4-5z" fill="#3b2a20" opacity=".55"/>
+      <path d="M27.4 35.6q4.6-2.2 9.2 0-1.4.8-4.6.8t-4.6-.8z" fill="#3b2a20" opacity=".7"/>
+      <path d="M18 25q-1.6-8 3-12 3-4.6 9-5.4 5-1.8 9.6.8 5 1 6.6 5.4 2.2 4.6-.2 10.6-1.2-4.4-3.4-6.2-5 1.4-10.6-.2-5.4 1.4-9.8-.6-2.8 2.4-4.2 7.6z" fill="#3b2a20" stroke={INK} strokeWidth="2.2" strokeLinejoin="round"/>
+      <path d="M24 11q5-3.4 12-2.6M27 13.6q4-2 9.6-1.2M38.6 10.4q3.4 1.4 4.8 4.2" stroke="#6b4c3a" strokeWidth="1.3" fill="none" strokeLinecap="round"/>
+      <path d="M22.6 23.6q3.2-1.8 6.6-.8M41.4 23q-3.2-2.2-6.6-.6" stroke="#2a1d16" strokeWidth="2.2" fill="none" strokeLinecap="round"/>
+      <ellipse cx="26.4" cy="27.4" rx="2.3" ry="1.7" fill="#fff" stroke={INK} strokeWidth=".8"/>
+      <ellipse cx="37.6" cy="27.2" rx="2.3" ry="1.7" fill="#fff" stroke={INK} strokeWidth=".8"/>
+      <circle cx="26.7" cy="27.5" r="1.3" fill="#3b2314"/><circle cx="37.9" cy="27.3" r="1.3" fill="#3b2314"/>
+      <circle cx="27.1" cy="27" r=".45" fill="#fff"/><circle cx="38.3" cy="26.8" r=".45" fill="#fff"/>
+      <path d="M24.2 29.4q2.2.8 4.4 0M35.4 29.2q2.2.8 4.4 0" stroke="#b07a5a" strokeWidth=".8" fill="none" strokeLinecap="round"/>
+      <path d="M32.2 28.4q.6 3.2-.8 4.4 1 .6 2.2 0" stroke="#9a5b3c" strokeWidth="1.1" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M28.6 38q3.6 1.4 7-.8" stroke="#7c3f2c" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
+      <g transform="rotate(-18 52 55)">
+        <rect x="41" y="50" width="22" height="9" rx="1" fill="#e0f2fe" fillOpacity=".9" stroke={INK} strokeWidth="1.4"/>
+        <rect x="41" y="50" width="6" height="9" rx="1" fill="#fff" stroke={INK} strokeWidth="1.4"/>
+        <path d="M42.4 53h3.2M42.4 55.2h2.4" stroke="#64748b" strokeWidth=".8" strokeLinecap="round"/>
+        <ellipse cx="55" cy="54.5" rx="5.6" ry="3" fill="#f472b6" stroke="#be185d" strokeWidth=".8"/>
+        <g fill="#6d28d9"><circle cx="52.6" cy="53.8" r=".7"/><circle cx="55.4" cy="55.6" r=".7"/><circle cx="57.6" cy="53.6" r=".7"/><circle cx="54.6" cy="53" r=".6"/></g>
+      </g>
+    </>
+  ),
   // Stéthoscope : porté autour du cou, les embouts de part et d'autre du badge et le pavillon qui pend dessous.
   stetho: (
     <>
