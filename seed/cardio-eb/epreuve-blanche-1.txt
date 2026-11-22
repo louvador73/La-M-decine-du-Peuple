@@ -119,11 +119,11 @@ Q Une patiente de 74 ans, hospitalisée pour un sepsis sévère, se plaint de pa
 - Les QRS sont larges, signant une origine ventriculaire | Faux : les QRS sont fins ; le rythme est d'origine supraventriculaire.
 + Il s'agit d'une fibrillation atriale rapide (tachyarythmie) | Vrai : désynchronisation de l'activité atriale (activité anarchique), ici avec une réponse ventriculaire très rapide, favorisée par le sepsis (hyperadrénergie).
 ! FA : pas d'onde P, trémulation de la ligne de base, RR irréguliers, QRS fins, forme lente (brady-arythmie) ou rapide (tachyarythmie) ; flutter : ondes F en dents de scie à 300/min, régulier.
-Q Voici les dérivations V1 et V6 d'un homme de 70 ans (25 mm/s, 10 mm/mV ; durée du QRS mesurée à 0,14 s). Quelles sont les propositions exactes ?
+Q Voici l'ECG 12 dérivations d'un homme de 70 ans (25 mm/s, 10 mm/mV ; durée des QRS mesurée à 0,14 s ; tracé : e-cardiogram.com, © Cardiologs Technologies). Quelles sont les propositions exactes ?
 % eb-cardio-1-ecg-bbg.png
 + Un bloc de branche gauche récent associé à une douleur thoracique doit faire évoquer un infarctus | Vrai : de plus, les ondes Q de nécrose n'y sont plus analysables.
 - Il s'agit d'un bloc de branche droit complet | Faux : le BBD donne un aspect RSR' (« en M ») en V1 et une onde S large en V6.
-+ Il s'agit d'un bloc de branche gauche complet | Vrai : QRS ≥ 0,12 s, complexes QS larges en V1, onde R large et crochetée sans onde q en V6.
++ Il s'agit d'un bloc de branche gauche complet | Vrai : QRS ≥ 0,12 s, complexes larges et négatifs (QS ou rS) en V1-V2, ondes R larges et crochetées sans onde q en DI, aVL, V5 et V6.
 + Les troubles de la repolarisation qui l'accompagnent sont secondaires au trouble de conduction | Vrai : ils sont constants dans le BBG.
 - Ce trouble de conduction est fréquent chez le sujet au cœur sain | Faux : le BBG traduit presque toujours une cardiopathie ; c'est le BBD qui peut se voir chez le sujet sain.
 ! BBG : QRS ≥ 0,12 s, QS larges en V1-V2, R larges crochetées sans q en DI, aVL, V5, V6, troubles secondaires de la repolarisation ; presque toujours une cardiopathie.
