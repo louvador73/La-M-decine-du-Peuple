@@ -307,7 +307,7 @@ export const EMBLEMS: Record<string, ReactNode> = {
     </>
   ),
   // Pr Bélier : parodie (avec son accord, 22/11) d'un prof d'anatomie pathologique : brun, cheveux coiffés vers le haut,
-  // barbe courte, sourire en coin, chemise blanche, cornes de bélier ; fond de coupe histologique en HES et lame de microscope.
+  // barbe courte, sourire en coin, chemise blanche, cornes de bélier ; fond de coupe histologique en HES et petit squelette.
   belier: (
     <>
       <defs>
@@ -349,12 +349,18 @@ export const EMBLEMS: Record<string, ReactNode> = {
       <path d="M24.2 29.4q2.2.8 4.4 0M35.4 29.2q2.2.8 4.4 0" stroke="#b07a5a" strokeWidth=".8" fill="none" strokeLinecap="round"/>
       <path d="M32.2 28.4q.6 3.2-.8 4.4 1 .6 2.2 0" stroke="#9a5b3c" strokeWidth="1.1" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
       <path d="M28.6 38q3.6 1.4 7-.8" stroke="#7c3f2c" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
-      <g transform="rotate(-18 52 55)">
-        <rect x="41" y="50" width="22" height="9" rx="1" fill="#e0f2fe" fillOpacity=".9" stroke={INK} strokeWidth="1.4"/>
-        <rect x="41" y="50" width="6" height="9" rx="1" fill="#fff" stroke={INK} strokeWidth="1.4"/>
-        <path d="M42.4 53h3.2M42.4 55.2h2.4" stroke="#64748b" strokeWidth=".8" strokeLinecap="round"/>
-        <ellipse cx="55" cy="54.5" rx="5.6" ry="3" fill="#f472b6" stroke="#be185d" strokeWidth=".8"/>
-        <g fill="#6d28d9"><circle cx="52.6" cy="53.8" r=".7"/><circle cx="55.4" cy="55.6" r=".7"/><circle cx="57.6" cy="53.6" r=".7"/><circle cx="54.6" cy="53" r=".6"/></g>
+      <g transform="translate(55.4 43) scale(.92)">
+        <g stroke={INK} strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round" fill="#fef3c7">
+          <path d="M-4.4-7.2q0-5 4.4-5t4.4 5q0 2.4-1.6 3.4v1.6h-5.6v-1.6q-1.6-1-1.6-3.4z"/>
+          <path d="M0-2.2v9.6" fill="none" strokeWidth="1.6"/>
+          <path d="M-4 .2q4-1.4 8 0M-4.4 2.4q4.4-1.4 8.8 0M-4 4.6q4-1.2 8 0" fill="none"/>
+          <path d="M-4.2-.6l-3.4 4.6-1 4.4M4.2-.6l3.4 4.6 1 4.4" fill="none" strokeWidth="1.3"/>
+          <path d="M-3 7.4q3 1.6 6 0l.6 1.6q-3.6 1.6-7.2 0z"/>
+          <path d="M-2 9.2l-1.4 5.4M2 9.2l1.4 5.4" fill="none" strokeWidth="1.4"/>
+        </g>
+        <ellipse cx="-1.8" cy="-7" rx="1.2" ry="1.4" fill={INK}/><ellipse cx="1.8" cy="-7" rx="1.2" ry="1.4" fill={INK}/>
+        <path d="M0-5.2l-.6 1.2h1.2z" fill={INK}/>
+        <path d="M-1.6-2.8v1.2M0-2.8v1.2M1.6-2.8v1.2" stroke={INK} strokeWidth=".6"/>
       </g>
     </>
   ),
