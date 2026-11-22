@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Attempt, Question } from "../types";
 import { caseRuns } from "./caseRuns";
+import { partFor } from "./caseParts";
 import { parseImport, parseTag } from "./importFormat";
 import { gradeFor, normalize, scoreAnswer } from "./scoring";
 import { DAY, isDue, review, startOfDay, type Grade, type Schedule } from "./srs";
@@ -574,5 +575,19 @@ describe("cache en mémoire des gros chargements", () => {
     invalidate("progress:"); // une réponse est enregistrée pendant ce temps
     expect(await slow).toBe("ancien"); // celui qui attendait le reçoit…
     expect(peek("progress:y")).toBeUndefined(); // …mais la page suivante recharge des données fraîches
+  });
+});
+
+describe("épreuve en plusieurs parties", () => {
+  const file = { parts: [{ from: 15, title: "SQI", intro: "c" }, { from: 1, title: "DP 1", intro: "a" }, { from: 8, title: "DP 2", intro: "b" }] };
+  it("trouve la partie de chaque étape", () => {
+    expect(partFor(file, 1)?.part.title).toBe("DP 1");
+    expect(partFor(file, 7)?.part.title).toBe("DP 1");
+    expect(partFor(file, 8)).toMatchObject({ index: 1, count: 3 });
+    expect(partFor(file, 30)?.part.title).toBe("SQI");
+  });
+  it("sans parties ou sans étape : énoncé général", () => {
+    expect(partFor({ parts: null }, 3)).toBeNull();
+    expect(partFor(file, null)).toBeNull();
   });
 });

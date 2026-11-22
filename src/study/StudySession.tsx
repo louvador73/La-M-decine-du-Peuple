@@ -12,6 +12,7 @@ import { levelCoins, levelFor, rankFor, xpFor } from "../lib/game";
 import { emptyAnswer, isAnswered, overrideCorrect, scoreAnswer, type Adjust, type AnswerValue, type Result } from "../lib/scoring";
 import type { Schedule } from "../lib/srs";
 import { shuffleOptions } from "../lib/shuffle";
+import { partFor } from "../lib/caseParts";
 import { clearSession, markCommitted, saveSession, type SavedSlot } from "../lib/savedSession";
 import type { CaseFile, Question, StudyMode, Tag } from "../types";
 
@@ -520,11 +521,12 @@ function Feedback({ question, result, adjust, committed, preview, current, noAnc
 // Énoncé commun du dossier progressif, rappelé au-dessus de chaque question.
 function CaseIntro({ file, step }: { file: CaseFile; step?: number | null }) {
   const [zoom, setZoom] = useState(false);
+  const p = partFor(file, step);
   return (
     <section className="card case-intro">
-      <div className="eyebrow">Dossier progressif{step ? ` · question ${step}` : ""}</div>
-      <h3 className="case-title">{file.title}</h3>
-      <p className="case-text">{file.intro}</p>
+      <div className="eyebrow">{p ? `${file.title} · partie ${p.index + 1}/${p.count}` : "Dossier progressif"}{step ? ` · question ${step}` : ""}</div>
+      <h3 className="case-title">{p ? p.part.title : file.title}</h3>
+      <p className="case-text">{p ? p.part.intro : file.intro}</p>
       {file.article_path && <ArticleLink caseId={file.id} />}
       {file.image_url && (
         <button type="button" className="q-img" onClick={() => setZoom(true)}>

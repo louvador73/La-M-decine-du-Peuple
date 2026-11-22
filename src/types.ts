@@ -188,7 +188,12 @@ export interface CaseFile {
   time_limit_min?: number | null;
   // Pas d'ancrage pour les questions de ce dossier (TD de LCA).
   no_ancrage?: boolean;
+  // Épreuve en plusieurs parties (DP 1, DP 2, questions isolées) : chaque partie a son énoncé, affiché
+  // au-dessus de ses questions à la place de l'énoncé général (from = première étape de la partie).
+  parts?: CasePart[] | null;
 }
+
+export interface CasePart { from: number; title: string; intro: string }
 
 // Une ligne du classement d'une épreuve (fonction case_ranking).
 export interface CaseRank {

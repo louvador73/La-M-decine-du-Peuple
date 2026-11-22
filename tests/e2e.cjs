@@ -726,7 +726,9 @@ function check(cond, msg) {
       await rx.close();
     }
     delete dp.article_path;
-    await page.click("button:has-text('Retour')");
+    // Épreuve en plusieurs parties : chaque partie affiche son propre énoncé au-dessus de ses questions.
+    dp.parts = [{ from: 1, title: "Partie A : arrivée aux urgences", intro: dp.intro }, { from: 2, title: "Partie B : la suite", intro: dp.intro + " Suite du dossier." }];
+    await page.goto(`${BASE}/dossiers`); await page.reload();
     await page.click(".case-tile:has-text('Douleur thoracique')");
     await page.waitForSelector("text=Comment veux-tu être corrigé ?");
     await page.click("button:has-text('Commencer le dossier')");
@@ -739,6 +741,8 @@ function check(cond, msg) {
     await page.click("text=Question suivante");
     await page.waitForSelector("text=Quel territoire");
     check(await page.isVisible(".case-intro:has-text('62 ans')"), "l'énoncé du dossier reste affiché");
+    check(await page.isVisible(".case-intro .case-title:text-is('Partie B : la suite')") && (await page.textContent(".case-intro .eyebrow")).includes("partie 2/2"),
+      "épreuve en parties : la question 2 affiche l'énoncé de la partie 2");
     // Dossier sans ancrage (TD de LCA) : une réponse fausse ne part pas en ancrage
     await page.click(".opt >> text=Antérieur");
     await page.click("button:has-text('Valider')");
