@@ -178,8 +178,9 @@ export function StudySession({ mode, questions: rawQuestions, tags, timed, seque
     setSlots((s) => s.map((x, j) => (j === i ? { ...x, ...p } : x)));
   }
 
-  // Dossiers sans ancrage (TD de LCA) : la réponse compte, mais le QCM ne part jamais en ancrage.
-  const caseNoAnchor = (x: Question) => Boolean(x.case_id && caseById?.get(x.case_id)?.no_ancrage);
+  // Questions de dossiers progressifs (23/11, demande de Lounis : sorties de leur dossier, elles n'ont pas de sens) :
+  // la réponse compte (XP, stats, classement), mais la question ne part jamais en ancrage.
+  const caseNoAnchor = (x: Question) => Boolean(x.case_id);
 
   async function commit(i: number, s: Slot = slots[i]): Promise<void> {
     if (s.committed || !s.result || !schedules) return;
@@ -478,7 +479,7 @@ function Feedback({ question, result, adjust, committed, preview, current, noAnc
 }) {
   let line: React.ReactNode;
   const target = preview ?? current;
-  if (caseNoAnchor) line = "Ce dossier ne part pas en ancrage.";
+  if (caseNoAnchor) line = "Les questions de dossier ne partent pas en ancrage.";
   else if (noAnchor) line = "Pas d'ancrage pour ce QCM : il ne reviendra pas en révision.";
   else if (preview?.state === "ancre") line = <>QCM <strong>ancré</strong> ✓ Il sort de l'ancrage.</>;
   else if (preview) line = <>{current?.state === "ancrage" ? "Prochaine révision" : "Part en ancrage · prochaine révision"} <strong>{whenLabel(preview.due)}</strong>.</>;

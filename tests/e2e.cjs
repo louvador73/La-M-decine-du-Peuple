@@ -744,10 +744,10 @@ function check(cond, msg) {
     check(await page.isVisible(".case-intro .case-title:text-is('Partie B : la suite')") && (await page.textContent(".case-intro .eyebrow")).includes("partie 2/2"),
       "épreuve en parties : la question 2 affiche l'énoncé de la partie 2");
     check(await page.isVisible(".case-new-part:has-text('Nouveau dossier')"), "épreuve en parties : repère « Nouveau dossier » au début de la partie 2");
-    // Dossier sans ancrage (TD de LCA) : une réponse fausse ne part pas en ancrage
+    // Questions de dossier : jamais en ancrage, même après une réponse fausse
     await page.click(".opt >> text=Antérieur");
     await page.click("button:has-text('Valider')");
-    check((await page.textContent(".fb-line")).includes("ne part pas en ancrage") && !(await page.isVisible(".fb-line button:has-text(\"Pas besoin d'ancrage\")")),
+    check((await page.textContent(".fb-line")).includes("ne partent pas en ancrage") && !(await page.isVisible(".fb-line button:has-text(\"Pas besoin d'ancrage\")")),
       "dossier sans ancrage : message et pas de bouton « Pas besoin d'ancrage »");
     await page.click("text=Question suivante");
     check(!backend.db.cards.some((c) => c.question_id === dpQs[1].id), "dossier sans ancrage : aucune carte créée pour la réponse fausse");
