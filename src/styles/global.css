@@ -1636,3 +1636,6 @@ a.news-item:hover { background: var(--accent-soft); }
 .support-notice-card .celebrate-actions { justify-content: center; }
 .support-notice-sign { text-align: right; margin-top: 10px; }
 .username-form { margin-bottom: 16px; }
+
+/* Épreuve en parties : repère au début d'un nouveau dossier */
+.case-new-part { display: inline-block; margin: 6px 0 2px; padding: 4px 10px; border-radius: 999px; background: #fef3c7; color: #92400e; font-weight: 800; font-size: .88rem; border: 1px solid #fcd34d; }

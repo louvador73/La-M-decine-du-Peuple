@@ -13,7 +13,7 @@ Q Voici l'ECG 12 dérivations réalisé au domicile (25 mm/s, 10 mm/mV ; tracé 
 % eb-cardio-1-ecg-dp1.png
 + Le sous-décalage du ST en DI et aVL correspond à une image en miroir | Vrai : les signes « en miroir » accompagnent le sus-décalage de l'infarctus ST+ et renforcent le diagnostic.
 + Il existe un sus-décalage du segment ST en DII, DIII et aVF | Vrai : sus-décalage convexe englobant l'onde T (onde de Pardee) dans les trois dérivations inférieures.
-- Pour être significatif, le sus-décalage doit dépasser 2 mm dans ces dérivations | Faux : le seuil est de 1 mm dans les dérivations standard (frontales) et de 2 mm dans les précordiales, dans au moins deux dérivations contiguës.
+- Dans les dérivations inférieures (DII, DIII, aVF), le sus-décalage doit dépasser 2 mm pour être significatif | Faux : DII, DIII et aVF sont des dérivations standard (frontales) : le seuil y est de 1 mm ; le seuil de 2 mm concerne les précordiales, toujours dans au moins deux dérivations contiguës.
 + L'aspect est celui d'un infarctus du territoire inférieur | Vrai : DII, DIII et aVF explorent la paroi inférieure (diaphragmatique), territoire le plus fréquent.
 - Les QRS sont larges, en faveur d'un bloc de branche gauche | Faux : les QRS sont fins ; un bloc de branche gauche rendrait d'ailleurs l'analyse du ST et des ondes Q très difficile.
 ! Infarctus ST+ inférieur : onde de Pardee en DII, DIII, aVF (> 1 mm en dérivations standard), miroir en DI et aVL ; l'onde Q de nécrose, définitive, apparaît plus tard.
@@ -54,7 +54,7 @@ Q Au troisième jour, M. R. devient brutalement dyspnéique. Vous entendez un so
 ! Complications de l'infarctus : phase aiguë = réthrombose, complications mécaniques (pilier mitral, paroi libre, septum), rythmiques (TV, FV, BAV), hémodynamiques (IC, choc), péricardite réactionnelle ; à distance = Dressler (3e semaine), récidive, mort subite, IC chronique, anévrisme du VG.
 # DP Essoufflement et malaises chez une femme de 81 ans
 @ Mme L., 81 ans, veuve, vit seule. Elle consulte son médecin traitant pour un essoufflement qui s'aggrave depuis six mois : elle devait d'abord s'arrêter dans les escaliers, et depuis un mois elle s'essouffle en faisant sa toilette, en s'habillant ou en préparant ses repas. Elle a fait deux malaises avec perte de connaissance brève au cours d'un effort (en portant ses courses), avec reprise de conscience complète en moins d'une minute. Elle signale aussi une oppression thoracique à la marche rapide. Elle dort avec trois oreillers. Antécédents : hypertension artérielle. Examen : pression artérielle 125/80 mmHg, fréquence cardiaque 92/min régulière. Vous entendez un souffle systolique intense, rude, maximal au 2e espace intercostal droit, irradiant vers les deux carotides, avec un frémissement palpable ; le deuxième bruit n'est pas entendu au foyer aortique. Il existe des crépitants aux deux bases, une turgescence jugulaire, un reflux hépato-jugulaire et des œdèmes des deux chevilles.
-Q Concernant le souffle de Mme L., quelles sont les propositions exactes ?
+Q Nouveau dossier : Mme L., 81 ans (lis le nouvel énoncé ci-dessus). Concernant son souffle, quelles sont les propositions exactes ?
 - Il est maximal à la pointe et irradie vers l'aisselle | Faux : c'est le souffle de l'insuffisance mitrale (holosystolique, rectangulaire).
 + Il est typiquement mésosystolique et de forme losangique | Vrai : crescendo-decrescendo entre le click d'éjection et B2 sur le phonocardiogramme.
 - À cet âge, il est le plus souvent dû à une valve bicuspide congénitale | Faux : l'origine est parfois congénitale (bicuspidie, surtout chez le sujet plus jeune), mais le plus souvent acquise, par calcifications progressives de la valve.
@@ -191,11 +191,11 @@ Q Concernant les antiagrégants plaquettaires, quelles sont les propositions exa
 + L'aspirine bloque de façon irréversible la cyclo-oxygénase 1 plaquettaire | Vrai : acétylation irréversible d'un résidu sérine proche du site actif.
 ! Aspirine : COX-1 irréversible, 7 à 10 jours ; thiénopyridines (clopidogrel, prasugrel) : prodrogues, P2Y12 irréversible ; ticagrélor : actif d'emblée, réversible.
 Q Concernant les dérivés nitrés, quelles sont les propositions exactes ?
-+ Ce sont des prodrogues sources de monoxyde d'azote (NO) | Vrai : le NO augmente le GMPc des cellules musculaires lisses.
+- Ils diminuent la concentration de GMPc dans les cellules musculaires lisses | Faux : ce sont des prodrogues sources de monoxyde d'azote (NO), qui active la guanylate cyclase et augmente le GMPc, d'où la relaxation des cellules musculaires lisses.
 + Ils dilatent préférentiellement les veines | Vrai : d'où une baisse de la précharge et de la consommation en oxygène du myocarde.
 - La prise continue renforce progressivement leur effet | Faux : elle entraîne une tolérance en quelques heures, d'où la nécessité de fenêtres thérapeutiques.
 + Leur association avec un inhibiteur de la phosphodiestérase de type 5 est contre-indiquée | Vrai : risque d'hypotension sévère.
-- La forme sublinguale est utilisée parce que leur effet de premier passage hépatique est négligeable | Faux : c'est l'inverse, l'effet de premier passage hépatique est important, d'où les formes sublinguales (crise) et transdermiques (fond).
++ La prise sublinguale permet d'éviter l'effet de premier passage hépatique | Vrai : la trinitrine et l'isosorbide dinitrate subissent un important effet de premier passage hépatique, que court-circuitent la voie sublinguale (traitement de la crise) et la voie transdermique (traitement de fond).
 ! Dérivés nitrés : donneurs de NO, veinodilatateurs, effet de premier passage important (sublingual, transdermique), tolérance (fenêtres), céphalées puis hypotension orthostatique, contre-indication avec les IPDE5.
 Q Un patient de 84 ans, amaigri, traité par digoxine pour une fibrillation atriale, reçoit depuis une semaine un diurétique thiazidique. Il présente des nausées et des vomissements. Quelles sont les propositions exactes ?
 - La digoxine augmente l'inotropisme en activant la pompe Na+/K+-ATPase | Faux : elle inhibe la Na+/K+-ATPase, ce qui augmente le calcium intracellulaire via l'échangeur Na+/Ca2+ et donc l'inotropisme.

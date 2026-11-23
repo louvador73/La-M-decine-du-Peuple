@@ -525,6 +525,7 @@ function CaseIntro({ file, step }: { file: CaseFile; step?: number | null }) {
   return (
     <section className="card case-intro">
       <div className="eyebrow">{p ? `${file.title} · partie ${p.index + 1}/${p.count}` : "Dossier progressif"}{step ? ` · question ${step}` : ""}</div>
+      {p && p.index > 0 && step === p.part.from && <div className="case-new-part" role="status">🆕 Nouveau dossier : lis bien ce nouvel énoncé</div>}
       <h3 className="case-title">{p ? p.part.title : file.title}</h3>
       <p className="case-text">{p ? p.part.intro : file.intro}</p>
       {file.article_path && <ArticleLink caseId={file.id} />}

@@ -743,6 +743,7 @@ function check(cond, msg) {
     check(await page.isVisible(".case-intro:has-text('62 ans')"), "l'énoncé du dossier reste affiché");
     check(await page.isVisible(".case-intro .case-title:text-is('Partie B : la suite')") && (await page.textContent(".case-intro .eyebrow")).includes("partie 2/2"),
       "épreuve en parties : la question 2 affiche l'énoncé de la partie 2");
+    check(await page.isVisible(".case-new-part:has-text('Nouveau dossier')"), "épreuve en parties : repère « Nouveau dossier » au début de la partie 2");
     // Dossier sans ancrage (TD de LCA) : une réponse fausse ne part pas en ancrage
     await page.click(".opt >> text=Antérieur");
     await page.click("button:has-text('Valider')");
