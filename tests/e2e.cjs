@@ -332,8 +332,9 @@ function check(cond, msg) {
     await page.click("button.chip:has-text('QROC')");
     await page.click("text=Commencer (1 QCM)");
     await page.fill(".qroc-input", "FUROSEMIDE");
-    await page.click("button:has-text('Valider')");
-    check((await page.textContent(".feedback")).includes("Sans faute"), "QROC « FUROSEMIDE » acceptée");
+    await page.press(".qroc-input", "Control+Enter"); // Ctrl + Entrée valide la réponse
+    await page.waitForSelector(".feedback");
+    check((await page.textContent(".feedback")).includes("Sans faute"), "QROC « FUROSEMIDE » acceptée, validée par Ctrl + Entrée");
     await shot("09-qroc");
     await page.click("text=Terminer");
     await page.click("button:has-text('Terminer')");

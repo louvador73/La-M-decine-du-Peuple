@@ -261,6 +261,23 @@ export function StudySession({ mode, questions: rawQuestions, tags, timed, seque
     }
   }
 
+  // Ctrl + Entrée dans une QROC : le bouton principal, sans jamais terminer la session d'un coup
+  // (la fin d'un examen ou d'un dossier demande toujours un clic).
+  function submitShortcut() {
+    if (saving) return;
+    const last = idx >= questions.length - 1;
+    if (exam) {
+      if (!slot.locked) { if (isAnswered(q, slot.answer)) patch(idx, { locked: true }); }
+      else if (!last) void go(idx + 1);
+    } else if (isColle) {
+      if (!last) void go(idx + 1);
+    } else if (corrected) {
+      void go(idx + 1);
+    } else if (isAnswered(q, slot.answer)) {
+      validate();
+    }
+  }
+
   async function finish(skippedNow?: number) {
     setSaving(true);
     setError(null);
@@ -390,6 +407,7 @@ export function StudySession({ mode, questions: rawQuestions, tags, timed, seque
           reportable
           onSkip={!sequential && !corrected ? skip : undefined}
           skipDisabled={saving}
+          onSubmit={submitShortcut}
         />
 
         {corrected && slot.result && (

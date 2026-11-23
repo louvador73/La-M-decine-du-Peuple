@@ -15,9 +15,10 @@ interface Props {
   reportable?: boolean; // affiche « Signaler ce QCM » (pas dans les aperçus de l'admin)
   onSkip?: () => void;  // affiche « Passer » en haut à droite, à côté des tags
   skipDisabled?: boolean;
+  onSubmit?: () => void; // Ctrl + Entrée (⌘ + Entrée sur Mac) dans le champ d'une QROC : même effet que le bouton principal
 }
 
-export function QuestionView({ question: q, answer, onChange, corrected, result, tags, meta, reportable, onSkip, skipDisabled }: Props) {
+export function QuestionView({ question: q, answer, onChange, corrected, result, tags, meta, reportable, onSkip, skipDisabled, onSubmit }: Props) {
   const [zoom, setZoom] = useState(false);
   const readOnly = corrected || !onChange;
 
@@ -65,6 +66,12 @@ export function QuestionView({ question: q, answer, onChange, corrected, result,
             className={"input qroc-input" + (corrected ? (result?.correct ? " ok" : " bad") : "")}
             value={answer.text}
             onChange={(e) => onChange?.({ ...answer, text: e.target.value })}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && onSubmit) {
+                e.preventDefault();
+                onSubmit();
+              }
+            }}
             placeholder="Ta réponse"
             readOnly={readOnly}
             autoFocus={!readOnly}
