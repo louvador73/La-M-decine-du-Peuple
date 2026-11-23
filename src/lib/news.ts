@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-23", icon: "📑", title: "Fiches de synthèse de parasito-myco", ue: "Infectiologie", to: "/fiches",
+    text: "Toutes les maladies du poly des profs résumées en une page chacune : agent et transmission, clinique, diagnostic, traitement, prévention et l'essentiel à retenir. 6 PDF par grand groupe (ectoparasites, nématodes, vers plats, protozoaires intestinaux, protozoaires sanguins, champignons) dans Fiches de cours → Infectiologie." },
   { date: "2026-11-21", icon: "🪱", title: "Le poly de parasito-myco des profs", ue: "Infectiologie", to: "/fiches",
     text: "Le polycopié de parasitologie-mycologie 2026-2027 des profs est dans Fiches de cours → Infectiologie. Et 46 nouveaux QCM tirés du poly, en trois niveaux : filarioses (loase, onchocercose, filarioses lymphatiques), grande douve du foie, trypanosomoses, oxyure, trichocéphale et trichinellose." },
   { date: "2026-11-21", icon: "⏱️", title: "Flashcards : les étapes d'apprentissage d'Anki", to: "/flashcards",
