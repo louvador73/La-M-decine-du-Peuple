@@ -306,23 +306,22 @@ export const EMBLEMS: Record<string, ReactNode> = {
         fill="#f9a8d4" stroke={INK} strokeWidth="1.6" paintOrder="stroke" strokeLinejoin="round" transform="rotate(-6 29 59)">slayyyy</text>
     </>
   ),
-  // Pr Bélier : parodie (avec son accord, 22/11) d'un prof d'anatomie pathologique : brun, cheveux coiffés vers le haut,
-  // barbe courte, sourire en coin, chemise blanche, cornes de bélier ; fond de coupe histologique en HES et petit squelette.
+  // Pr Bélier : parodie (avec son accord, 22/11) d'un prof d'anatomie : brun, cheveux coiffés vers le haut,
+  // barbe courte, sourire en coin, chemise blanche, cornes de bélier ; fond de planche d'anatomie (os) et petit squelette.
   belier: (
     <>
       <defs>
-        <linearGradient id="bel-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fce7f3"/><stop offset="1" stopColor="#f5b6d0"/></linearGradient>
+        <linearGradient id="bel-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#e0f2fe"/><stop offset="1" stopColor="#bae6fd"/></linearGradient>
         <linearGradient id="bel-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f1c7a8"/><stop offset="1" stopColor="#e0a987"/></linearGradient>
         <linearGradient id="bel-horn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f5e6c8"/><stop offset="1" stopColor="#c9a46a"/></linearGradient>
       </defs>
       <rect width="64" height="64" fill="url(#bel-bg)"/>
-      <g stroke="#e58fb4" strokeWidth=".8" fill="#f9c9dd">
-        <path d="M0 6l7-2 6 5-2 7-8 1-3-4zM13 9l8-4 6 4-1 7-7 2-6-2zM40 4l8-2 6 5-2 6-8 1-4-4zM54 9l9-1 1 9-6 4-6-4zM0 21l7-4 6 5-1 8-7 2-5-3zM53 22l8-2 3 8-5 6-7-3z"/>
+      <path d="M0 8h64M0 16h64M0 24h64M0 32h64M0 40h64M8 0v64M16 0v64M24 0v64M32 0v64M40 0v64M48 0v64M56 0v64" stroke="#7dd3fc" strokeWidth=".4" opacity=".7"/>
+      <g fill="#fffbeb" stroke="#64748b" strokeWidth=".8" opacity=".85">
+        <path d="M6 5.5a1.6 1.6 0 1 1 1.6 2.2l5.2 5.2a1.6 1.6 0 1 1-2.2 1.6 1.6 1.6 0 1 1-1.6-2.2L3.8 7.1A1.6 1.6 0 1 1 6 5.5z"/>
+        <path d="M50 5.5a1.6 1.6 0 1 0-1.6 2.2l-5.2 5.2a1.6 1.6 0 1 0 2.2 1.6 1.6 1.6 0 1 0 1.6-2.2l5.2-5.2A1.6 1.6 0 1 0 50 5.5z" transform="translate(9 0)"/>
+        <path d="M3 40a1.5 1.5 0 1 1 1.4-2l7 2a1.5 1.5 0 1 1 .4 2 1.5 1.5 0 1 1-1.8.8l-7-2A1.5 1.5 0 1 1 3 40z"/>
       </g>
-      <g fill="#6d28d9" opacity=".8">
-        <circle cx="5" cy="10" r="1.7"/><circle cx="19" cy="11" r="1.6"/><circle cx="47" cy="8" r="1.7"/><circle cx="58" cy="14" r="1.6"/><circle cx="6" cy="25" r="1.7"/><circle cx="58" cy="28" r="1.6"/><circle cx="33" cy="3" r="1.4"/><circle cx="10" cy="38" r="1.5"/><circle cx="55" cy="40" r="1.5"/>
-      </g>
-      <g fill="#a855f7" opacity=".45"><circle cx="26" cy="4" r="1"/><circle cx="2" cy="33" r="1"/><circle cx="62" cy="36" r="1"/><circle cx="14" cy="20" r="1"/><circle cx="50" cy="19" r="1"/></g>
       <path d="M2 66q1-14 18-18l12 4 12-4q17 4 18 18z" fill="#f8fafc" stroke={INK} strokeWidth="2.6" strokeLinejoin="round"/>
       <path d="M24 48.5l8 9 8-9" fill="#e9b08f" stroke={INK} strokeWidth="1.8" strokeLinejoin="round"/>
       <path d="M22 47.5l5 9 5-5M42 47.5l-5 9-5-5" fill="#f8fafc" stroke={INK} strokeWidth="1.8" strokeLinejoin="round"/>
