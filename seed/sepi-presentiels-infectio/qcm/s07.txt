@@ -1,0 +1,55 @@
+# SQI
+% Facile
+Q Quels problèmes médicaux sont directement liés à la grande variabilité du VIH ?
++ Des faux négatifs en sérologie ou en biologie moléculaire | Vrai : un variant peut échapper aux réactifs (antigènes, amorces de PCR).
++ L'émergence de résistances aux antiviraux | Vrai : surtout si le traitement est mal pris.
++ La difficulté à mettre au point un vaccin protégeant contre toutes les souches | Vrai : beaucoup d'antiviraux, pas de vaccin.
+- Une transmission materno-fœtale plus fréquente | Faux : sans lien avec la variabilité.
+! VIH, virus à ARN très variable (erreurs de la transcriptase inverse) : problèmes diagnostique, thérapeutique et vaccinal.
+Q Concernant les phases de l'infection par le VIH, quelles sont les propositions exactes ?
++ La primo-infection survient quelques semaines après la contamination, avec une réplication virale intense | Vrai : chute brutale des CD4.
++ La phase chronique peut durer des années sans symptôme | Vrai : les CD4 baissent progressivement.
++ Le stade SIDA correspond à des CD4 inférieurs à 200/mm³ | Vrai : effondrement immunitaire, infections opportunistes.
+- La primo-infection est toujours asymptomatique | Faux : elle est symptomatique environ une fois sur deux, et impose un traitement urgent.
+! VIH : primo-infection → phase chronique → SIDA (CD4 < 200).
+% Moyen
+Q Concernant le dépistage de l'infection par le VIH en France, quelles sont les propositions exactes ?
++ Les tests de dépistage sont des tests combinés (ELISA de 4e génération) | Vrai : anticorps anti-VIH-1/2 et antigène p24 du VIH-1, utile pendant la primo-infection (virus présent, anticorps pas encore).
++ Un test de dépistage positif doit être confirmé par un Western blot ou un immunoblot | Vrai : test de confirmation, sur un second prélèvement.
++ L'ARN du VIH est détectable par PCR dans le sang dès 10 jours après le contage | Vrai : avant l'apparition des anticorps (environ 21 jours).
++ Les TROD détectent les anticorps anti-VIH sur une goutte de sang prélevée au bout du doigt | Vrai : à confirmer ensuite en laboratoire.
+- Toutes les propositions précédentes sont fausses | Faux : au moins une des autres propositions est juste.
+! Dépistage VIH : ELISA combiné (Ac + p24), confirmation par Western blot ; TROD = anticorps seuls.
+Q Concernant le traitement antirétroviral, quelles sont les propositions exactes ?
+- Un patient infecté n'est traité que lorsque ses CD4 baissent sous 500/mm³ | Faux : on traite tous les patients, sans attendre.
++ Avant le traitement, un séquençage viral vérifie la sensibilité de la souche aux antirétroviraux | Vrai : génotypage de résistance.
+- Une réaugmentation de la charge virale sous traitement est toujours liée à une résistance | Faux : elle peut venir d'une mauvaise observance ou d'une interaction médicamenteuse.
++ Une personne traitée avec une charge virale indétectable depuis au moins 6 mois ne transmet pas le virus par voie sexuelle, même sans préservatif | Vrai : I = I (indétectable = intransmissible).
+! ARV : traitement de tous les patients, génotypage initial, I = I ; antirétroviraux ciblant transcriptase inverse, intégrase, protéase.
+Q* Concernant les méthodes de prévention de l'infection par le VIH, quelle est la proposition exacte ?
+- La PrEP antirétrovirale protège aussi contre les autres IST | Faux : elle ne contient que des antirétroviraux.
+- Le traitement post-exposition n'est prescrit qu'après un accident d'exposition au sang | Faux : aussi après une exposition sexuelle (durée d'environ un mois).
+- Tous les bébés de mères séropositives sont traités par antirétroviraux pendant 1 an | Faux : le traitement du nouveau-né dure quelques semaines.
+- Les préservatifs font partie des méthodes de prévention dites médicales | Faux : la prévention médicale regroupe PrEP, TPE et traitement (TasP).
++ Toutes les propositions précédentes sont fausses | Vrai : aucune n'est exacte.
+! Prévention : préservatif, PrEP (prescrite par le médecin généraliste, remboursée), TPE (sang ou sexe), traitement des personnes infectées (I = I).
+% Difficile
+Q Un enfant naît d'une mère séropositive pour le VIH. Quelles sont les propositions exactes ?
+- Il est toujours infecté | Faux : sans traitement, la transmission est d'environ 25 % ; elle est quasi nulle si la mère est bien traitée.
++ Il est toujours séropositif à la naissance | Vrai : il porte les anticorps de sa mère.
++ Son infection se recherche par la charge virale (PCR) | Vrai : la sérologie serait faussement positive.
+- Une PCR VIH-1 négative élimine une infection par le VIH-2 | Faux : la PCR VIH-1 est négative chez une personne infectée par le VIH-2.
+! Nouveau-né de mère VIH + : sérologie toujours positive (anticorps maternels) → diagnostic par PCR.
+Q À propos des infections virales respiratoires, quelles sont les propositions exactes ?
++ Chaque année, plusieurs virus grippaux co-circulent | Vrai : 2 virus A (H1N1, H3N2) et 2 virus B.
++ Le VRS est responsable de bronchiolites chez le nourrisson | Vrai : prévention par anticorps monoclonal (nirsévimab).
++ Avant le SARS, certains coronavirus humains étaient connus pour des infections respiratoires hautes bénignes | Vrai : 229E, OC43, HKU1…
+- Le cytomégalovirus est fréquemment responsable de pneumopathies chez l'immunocompétent | Faux : chez l'immunodéprimé (greffé).
+! Virus respiratoires : grippe, VRS, rhinovirus, métapneumovirus, coronavirus, adénovirus ; CMV chez le greffé.
+Q Concernant le diagnostic et la prévention des infections virales, quelles sont les propositions exactes ?
++ La PCR multiplex détecte plusieurs virus ou bactéries à la fois | Vrai : plusieurs couples d'amorces dans le même tube.
++ La métagénomique shotgun séquence tout le contenu génétique du prélèvement, puis retire le génome humain | Vrai : coûteuse, réservée aux cas graves non élucidés par PCR.
+- La culture cellulaire reste la méthode diagnostique de routine | Faux : trop longue, presque abandonnée sauf pour les virus nouveaux.
++ Les immunoglobulines protègent immédiatement en attendant l'effet d'un vaccin | Vrai : par exemple rage, hépatite B, varicelle chez la femme enceinte.
+- Les vaccins à ARN messager sont des vaccins vivants atténués | Faux : ils sont classés parmi les vaccins sous-unitaires.
+! Diagnostic viral : direct (antigène, PCR, séquençage) ou indirect (sérologie) ; prévention : vaccins, immunoglobulines, anticorps monoclonaux, antiviraux.
