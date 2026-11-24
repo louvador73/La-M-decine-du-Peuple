@@ -1,0 +1,37 @@
+# DP Lésions génitales chez une femme enceinte
+@ Mme X, enceinte, consulte pour des lésions génitales ulcérées douloureuses. Vous évoquez un herpès génital.
+% Facile
+Q Quelles sont les premières questions et démarches utiles ?
++ Lui demander s'il s'agit d'un premier épisode ou de récurrences | Vrai : la prise en charge en dépend.
++ Lui proposer une sérologie VIH | Vrai : toute IST en fait rechercher d'autres.
+- Faire une sérologie HSV pour confirmer le diagnostic | Faux : l'examen de première intention est la PCR.
++ Prescrire une PCR HSV sur les lésions | Vrai : confirme et distingue HSV-1 et HSV-2.
+! Herpès génital : PCR sur les lésions, premier épisode ou récurrence, dépistage des autres IST.
+% Moyen
+Q La PCR est positive pour HSV-2 et la sérologie montre des IgG anti-HSV-2 déjà présentes. Quelles sont les propositions exactes ?
+- Il s'agit d'une primo-infection à HSV-2 | Faux : les anticorps sont déjà présents.
++ Il s'agit probablement d'une infection ancienne avec un premier épisode de récurrence | Vrai : infection initiale non primaire ou récurrence.
++ Le risque d'herpès néonatal est plus faible que lors d'une primo-infection | Vrai : la mère transmet ses anticorps à l'enfant et excrète moins de virus.
+- Une infection ancienne à HSV-1 protégerait contre HSV-2 | Faux : pas d'immunité croisée.
+! Récurrence : anticorps maternels transmis et moins de virus excrété que lors d'une primo-infection.
+Q Quel traitement proposez-vous ?
++ Le valaciclovir par voie orale | Vrai : prodrogue de l'aciclovir, bien absorbée par voie orale.
+- L'aciclovir par voie orale, mieux absorbé que le valaciclovir | Faux : l'aciclovir est mal absorbé par voie orale.
++ L'aciclovir cible l'ADN polymérase virale | Vrai : après phosphorylation par la thymidine kinase virale.
+- Le ganciclovir en première intention | Faux : réservé au CMV.
+! Valaciclovir oral ; l'aciclovir est phosphorylé par la thymidine kinase virale et inhibe l'ADN polymérase.
+% Difficile
+Q Dix ans plus tard, Mme X présente des récurrences qui ne répondent plus au valaciclovir. Comment confirmer une résistance ?
++ Par séquençage du gène de la thymidine kinase virale | Vrai : une des deux cibles de l'aciclovir.
++ Par séquençage du gène de l'ADN polymérase virale | Vrai.
+- Par une sérologie HSV | Faux.
+- Par une culture sur gélose au sang | Faux : un virus ne pousse pas sur gélose.
+! Résistance à l'aciclovir : mutations de la thymidine kinase ou de l'ADN polymérase, recherchées par séquençage.
+# SQI
+% Moyen
+Q Comment diminuer le risque de transmission de l'hépatite B de la mère à l'enfant ?
++ En mesurant la charge virale du VHB chez la mère en fin de grossesse | Vrai : question tombée à l'examen.
++ En traitant la mère en fin de grossesse si la charge virale est élevée | Vrai.
++ En vaccinant le nouveau-né dès la naissance | Vrai : avec des immunoglobulines anti-HBs.
+- En interdisant l'accouchement par voie basse dans tous les cas | Faux.
+! Une femme enceinte VIH+ dont la charge virale est indétectable à l'accouchement ne transmet pas le VIH.

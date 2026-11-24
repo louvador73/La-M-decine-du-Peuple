@@ -1,0 +1,70 @@
+# DP Fièvre au retour d'une zone d'endémie chez un enfant
+@ Un enfant revient d'un séjour en zone d'endémie palustre et présente une fièvre.
+% Facile
+Q Quel diagnostic évoquez-vous en priorité ?
++ Un paludisme | Vrai : toute fièvre au retour d'une zone d'endémie est un paludisme jusqu'à preuve du contraire.
+- Une gastro-entérite virale, puisque l'enfant vomit | Faux : fièvre et troubles digestifs sont communs à tout accès palustre.
+- Une grippe | Faux : le paludisme est à éliminer en urgence.
+- Une dengue, sans rechercher de paludisme | Faux : la recherche de paludisme doit être demandée au laboratoire.
+! La recherche de Plasmodium doit être demandée explicitement au laboratoire.
+% Moyen
+Q Quels éléments cliniques orientent vers un accès palustre grave ?
++ Une hypotension | Vrai : défaillance cardiocirculatoire.
++ Une polypnée | Vrai : défaillance respiratoire.
++ Un ictère | Vrai.
++ Une conscience fluctuante | Vrai : défaillance neurologique.
+- La fièvre et les vomissements | Faux : communs à tous les accès palustres.
+! Les critères de gravité sont les éléments associés au décès : défaillances neurologique, respiratoire, cardiocirculatoire, ictère, hémorragie.
+Q Quel est le mécanisme physiopathologique principal du paludisme grave ?
+- Une destruction massive des globules rouges par toutes les espèces | Faux : c'est le mécanisme des autres espèces.
++ La séquestration des hématies parasitées dans la microcirculation | Vrai : P. falciparum fait exprimer des protéines qui adhèrent à l'endothélium.
+- Une inflammation du tissu cérébral (encéphalite) | Faux : le neuropaludisme est une microangiopathie par adhésion des hématies parasitées.
+- Une réaction allergique au parasite | Faux.
+! Séquestration → obstruction vasculaire → anoxie → glycolyse anaérobie : hyperlactatémie et hypoglycémie.
+Q Quels examens permettent d'affirmer le diagnostic d'accès palustre ?
++ Le frottis mince | Vrai : microscopie, identifie l'espèce et mesure la parasitémie.
++ La goutte épaisse | Vrai : microscopie.
++ La PCR | Vrai : technique la plus sensible.
++ La recherche d'antigènes parasitaires | Vrai : tests rapides, performances pas toujours optimales.
+- La sérologie | Faux : jamais de sérologie pour un accès palustre.
+! Diagnostic direct seulement (microscopie, PCR, antigènes) ; pas de sérologie.
+Q Bilan de l'enfant : parasitémie à 5 %, thrombopénie, hémoglobine à 50 g/L. Quel(s) élément(s) oriente(nt) vers un accès grave ?
+- La thrombopénie | Faux : elle est quasi constante dans tout accès palustre.
+- La parasitémie à 5 % | Faux : le seuil de gravité est de 4 % chez l'adulte mais de 10 % chez l'enfant.
++ L'anémie profonde à 50 g/L | Vrai : critère biologique de gravité.
+- Une parasitémie inférieure à 10 % élimine toujours un accès grave chez l'enfant | Faux : l'anémie, l'hyperlactatémie ou l'hypoglycémie suffisent.
+! Critères biologiques : anémie profonde, hyperlactatémie, hypoglycémie, parasitémie élevée (4 % adulte, 10 % enfant).
+# SQI
+% Facile
+Q Mme A consulte pour un prurit. Quels éléments font penser à une gale ?
++ Le prurit | Vrai : maître symptôme, à recrudescence nocturne.
++ La localisation des lésions aux zones de peau fine | Vrai : espaces interdigitaux, poignets…
++ Un prurit conjugal | Vrai : le conjoint est atteint.
+- Des lésions du visage chez l'adulte | Faux : le visage est épargné dans la gale commune de l'adulte.
+! Gale : prurit nocturne, zones de peau fine, prurit familial ou conjugal.
+% Moyen
+Q Quels signes cliniques sont caractéristiques de la gale commune chez l'adulte ?
++ Les sillons | Vrai : galeries creusées par la femelle.
++ Les vésicules perlées | Vrai.
+- Des croûtes épaisses généralisées | Faux : c'est la gale hyperkératosique, pas la gale commune.
+- Une fièvre | Faux.
+! Au dermatoscope : signe du « delta » (la femelle au bout du sillon).
+Q Quel est l'agent responsable de la gale ?
++ Sarcoptes scabiei var. hominis | Vrai : acarien.
+- Pediculus humanus | Faux : agent de la pédiculose.
+- Demodex folliculorum | Faux.
+- Un dermatophyte | Faux.
+! Gale : acarien Sarcoptes scabiei, transmission par contact cutané prolongé.
+Q Le diagnostic de gale est posé. Quelles mesures doivent être mises en œuvre simultanément ?
++ Le traitement de Mme A par ivermectine orale ou scabicide local (benzoate de benzyle) | Vrai.
++ Le traitement de tous les contacts proches, même asymptomatiques | Vrai : en même temps.
++ Le lavage de la literie, des vêtements et du linge à 60 °C | Vrai.
+- Un traitement des seuls contacts symptomatiques, une semaine plus tard | Faux : simultanément, tous les contacts proches.
+! Traiter en même temps le malade, tous les contacts proches et le linge.
+Q Une femme enceinte non immunisée contre la toxoplasmose (sérologie négative). Quelles sont les propositions exactes ?
++ Elle aura un contrôle sérologique pendant toute la grossesse | Vrai : sérologie mensuelle.
++ Elle doit bien cuire la viande | Vrai.
++ Elle doit bien laver les fruits et légumes et éviter de les consommer crus | Vrai.
++ Elle doit éviter de manipuler la litière du chat | Vrai.
+- Elle peut être vaccinée | Faux : il n'existe pas de vaccin.
+! Femme enceinte séronégative : sérologie mensuelle et règles hygiéno-diététiques.

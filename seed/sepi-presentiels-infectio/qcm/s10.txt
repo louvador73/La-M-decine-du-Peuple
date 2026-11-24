@@ -1,0 +1,61 @@
+# SQI
+% Facile
+Q Quelles sérologies sont obligatoires, obligatoirement proposées ou fortement recommandées pendant la grossesse ?
++ La rubéole | Vrai : risque de malformations au 1er trimestre.
++ L'antigène HBs | Vrai : prévention de la transmission du VHB au nouveau-né.
++ Le VIH | Vrai : traitement de la mère et du nouveau-né.
++ Le CMV, en début de grossesse | Vrai : nouvelle recommandation de la HAS (2025).
+- La rougeole | Faux : elle ne fait pas partie des sérologies de la grossesse.
+! Grossesse : rubéole, toxoplasmose, Ag HBs, VIH, VHC, et désormais CMV en début de grossesse.
+Q Concernant les infections virales et la femme enceinte, quelles sont les propositions exactes ?
++ Les vaccins vivants atténués sont contre-indiqués pendant la grossesse | Vrai : ROR, varicelle, BCG, fièvre jaune…
++ Le parvovirus B19 et la rubéole exposent à un risque fœtal | Vrai : anémie fœtale avec anasarque (parvovirus), malformations (rubéole).
+- Il existe une immunité croisée entre HSV-1 et HSV-2 | Faux : pas d'immunité croisée.
++ Une primo-infection herpétique génitale expose davantage le nouveau-né qu'une récurrence | Vrai : plus de virus excrété, pas d'anticorps maternels transmis.
+- Le zona de la mère s'accompagne d'une virémie à risque pour le fœtus | Faux : pas de virémie lors d'un zona, donc pas de risque fœtal.
+! Femme enceinte : pas de vaccin vivant ; virus à risque fœtal : CMV, rubéole, parvovirus B19, varicelle, herpès en fin de grossesse.
+% Moyen
+Q Une femme enceinte de 38 SA, séronégative pour le VZV, a été en contact avec un enfant atteint de varicelle. Quelles sont les propositions exactes ?
++ La période de contagiosité de la varicelle va de 1 à 2 jours avant l'éruption jusqu'à la disparition des vésicules | Vrai : contagiosité jusqu'au stade des croûtes.
++ La période d'incubation de la varicelle est en moyenne de 14 jours | Vrai : la mère déclarerait sa varicelle environ 2 semaines après le contact.
++ Une varicelle maternelle survenant peu avant ou peu après l'accouchement expose à une varicelle néonatale grave | Vrai : virus présent dans le sang maternel sans anticorps encore transmis à l'enfant.
+- On peut prévenir la varicelle maternelle par une vaccination associée aux immunoglobulines | Faux : le vaccin (vivant atténué) est contre-indiqué ; on utilise les immunoglobulines spécifiques anti-VZV.
+! Varicelle et grossesse : primo-infection grave au début (varicelle congénitale) et autour de l'accouchement (varicelle néonatale) ; immunoglobulines, pas de vaccin.
+# DP Sérologie CMV en début de grossesse
+@ Une patiente enceinte de 16 SA reçoit ses résultats de sérologie CMV : IgG à 2,5 UA/mL (seuil de positivité 0,6) et IgM à 45 (seuil 30).
+% Moyen
+Q Que pensez-vous de ces résultats ?
+- La patiente a certainement une infection ancienne à CMV | Faux : les IgM positives font évoquer une infection récente.
++ Ce profil sérologique peut évoquer une primo-infection à CMV | Vrai : IgG et IgM positives.
++ Un test d'avidité des IgG faible serait en faveur d'une infection récente | Vrai : les anticorps récents ont une faible avidité.
++ Un test d'avidité élevé permettrait d'exclure une primo-infection récente | Vrai : anticorps anciens, de forte avidité.
++ Une réinfection à CMV s'accompagnerait d'un test d'avidité élevé | Vrai : les IgG préexistent.
+! IgM + : faire un test d'avidité des IgG (faible = primo-infection récente).
+% Difficile
+Q L'avidité des IgG est de 16 % (faible). Quelle conduite à tenir proposez-vous ?
+- Une IMG est fortement recommandée en raison d'un risque important de malformations | Faux : la plupart des infections congénitales à CMV sont asymptomatiques.
++ Une PCR CMV positive sur liquide amniotique permettrait de prouver l'infection congénitale | Vrai : amniocentèse.
++ Un suivi échographique régulier tous les 15 jours doit être mis en place | Vrai : recherche de signes d'atteinte fœtale.
++ Un traitement par valaciclovir peut être donné à la mère pour diminuer le risque de transmission | Vrai : d'où l'intérêt d'un dépistage précoce.
+! Primo-infection CMV en début de grossesse : valaciclovir, amniocentèse (PCR), échographies répétées.
+Q Une PCR CMV est positive dans le liquide amniotique. Elle :
++ Signifie dans tous les cas une infection congénitale à CMV | Vrai : le fœtus est infecté.
+- Est exclusivement retrouvée lors d'une primo-infection maternelle | Faux : aussi après une réinfection ou une réactivation maternelle.
+- Est toujours associée à une maladie congénitale | Faux : 90 % des infections congénitales sont asymptomatiques.
+- Impose une interruption médicale de grossesse sans attendre | Faux : on surveille.
++ Nécessite un suivi échographique pendant la grossesse puis un suivi clinique du nouveau-né | Vrai : notamment de l'audition.
+! CMV congénital : 90 % asymptomatiques, risque de surdité ; surveillance échographique puis auditive.
+Q Théo naît le 20/06 ; sa virurie à 3 jours de vie est négative par PCR. Quelles sont les propositions exactes ?
++ Il n'y a pas eu d'infection congénitale à CMV | Vrai : une infection congénitale se prouve par une PCR positive dans les premiers jours de vie.
+- Un risque de séquelles neurosensorielles lié au CMV persiste pour cet enfant | Faux : pas d'infection congénitale.
+- Une PCR dans le sang et une recherche d'IgM anti-CMV sont recommandées | Faux : examens inutiles.
+- Un traitement par ganciclovir lui est administré | Faux : il n'est pas infecté.
++ Un test audiométrique est fait à la naissance | Vrai : dépistage systématique, la surdité ayant d'autres causes.
+! Infection congénitale : PCR (urine, salive) positive dans les premiers jours de vie.
+Q Chez un autre enfant de 22 mois, on découvre une surdité profonde bilatérale et des anomalies IRM évocatrices de séquelles d'une infection congénitale à CMV. Quels examens préconisez-vous ?
++ Une sérologie CMV négative chez la mère exclurait le diagnostic | Vrai : une mère jamais infectée n'a pu transmettre le virus. Point discuté : réponse non donnée dans la retrans, établie d'après le cours.
+- Une PCR CMV positive dans les urines ou la salive à 22 mois prouve une infection congénitale | Faux : l'infection peut avoir été acquise après la naissance.
+- Des IgM positives à 22 mois prouvent une infection congénitale | Faux : elles n'en datent pas l'origine.
+- Une PCR CMV positive dans le LCR confirmera le diagnostic | Faux : le LCR n'est pas positif à 22 mois.
++ Une PCR CMV positive sur le carton de Guthrie a une bonne valeur prédictive positive | Vrai : sang séché prélevé à la naissance, analysé a posteriori.
+! Diagnostic rétrospectif d'un CMV congénital : PCR sur le buvard de Guthrie.

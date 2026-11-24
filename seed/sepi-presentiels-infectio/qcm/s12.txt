@@ -1,0 +1,71 @@
+# SQI
+% Moyen
+Q Concernant les aminosides, quelles sont les propositions exactes ?
++ Ils sont utilisés en association pour rechercher une synergie | Vrai : les antibiotiques qui altèrent la paroi (bêtalactamines, glycopeptides) facilitent leur pénétration.
++ Ils sont utilisés en association pour prévenir l'apparition de résistances | Vrai.
++ Ils sont actifs sur les staphylocoques | Vrai.
+- Ils sont actifs sur les bactéries anaérobies strictes | Faux : leur pénétration exige un transport actif dépendant de l'oxygène.
+- Ils sont actifs seuls sur les streptocoques | Faux : bas niveau de résistance naturelle (chaîne de transport d'électrons incomplète).
+! Aminosides : pénétration énergie- et oxygène-dépendante → inactifs sur anaérobies et streptocoques seuls ; synergie avec les bêtalactamines.
+# DP Bactériémie à staphylocoque
+@ M. Labert est hospitalisé en médecine polyvalente. 48 h après son transfert, il présente brutalement une désaturation avec frissons. Les premières hémocultures montrent des staphylocoques. En attendant l'antibiogramme, l'interne a introduit de la vancomycine en perfusion continue et un aminoside.
+% Moyen
+Q Concernant les glycopeptides, quelles sont les propositions exactes ?
++ Une dose de charge est nécessaire car leur action est temps-dépendante | Vrai : atteindre vite le plateau d'efficacité.
++ La dose de charge de vancomycine doit être perfusée lentement | Vrai : risque de « red man syndrome ».
+- On les surveille en dosant la concentration maximale (pic) | Faux : on dose la concentration résiduelle ou au plateau de la perfusion continue.
++ La fonction rénale doit être surveillée car leur élimination est rénale | Vrai.
+- Ils peuvent être donnés par voie orale pour une bactériémie | Faux : ils ne sont pas absorbés par le tube digestif.
+! Vancomycine : dose de charge lente, perfusion continue, dosage au plateau, surveillance rénale.
+Q Quels sont les points communs entre glycopeptides et aminosides ?
+- Ils agissent sur la synthèse protéique bactérienne | Faux : seuls les aminosides ; les glycopeptides agissent sur la paroi.
++ Ils nécessitent un suivi thérapeutique pharmacologique | Vrai : dosages sanguins (toxicité rénale).
+- Ils sont en général utilisés par voie orale | Faux.
++ Ils sont éliminés sans biotransformation par excrétion rénale | Vrai.
+- Ils ont une efficacité temps-dépendante | Faux : les aminosides sont concentration-dépendants.
+! Glycopeptides et aminosides : élimination rénale sans métabolisme, néphrotoxicité, suivi des concentrations.
+Q L'antibiogramme montre un staphylocoque sensible à la méticilline. Que faites-vous ?
+- Rien ne change, la vancomycine est active | Faux : l'oxacilline est plus efficace sur un staphylocoque sensible.
+- Remplacer la vancomycine par le linézolide, plus pratique par voie orale | Faux.
++ Remplacer la vancomycine par l'oxacilline (ou la cloxacilline) | Vrai : bactéricidie plus rapide que les glycopeptides.
+- Remplacer la vancomycine par la teicoplanine, une injection par jour | Faux.
+! Staphylocoque méti-S : pénicilline M plutôt que glycopeptide.
+# SQI
+% Facile
+Q Quelles techniques permettent de tester la sensibilité des bactéries aux antibiotiques ?
++ La microdilution en milieu liquide | Vrai.
++ La dilution en agar | Vrai.
++ La diffusion en milieu gélosé | Vrai : antibiogramme par disques.
++ Les bandelettes à gradient de concentration (E-test®) | Vrai.
+! Tests de sensibilité : dilution (liquide ou agar), diffusion (disques), E-test.
+Q Concernant la CMI, quelles sont les propositions exactes ?
+- Il s'agit de la concentration minimale inférieure | Faux.
++ Il s'agit de la concentration minimale inhibitrice | Vrai.
++ C'est la plus faible concentration d'antibiotique qui inhibe toute croissance bactérienne visible | Vrai.
++ Elle détermine la catégorisation S, I ou R | Vrai : comparée aux concentrations critiques.
+! S = sensible, I = sensible à forte posologie, R = résistant (CA-SFM, EUCAST).
+% Moyen
+Q Quelles techniques permettent de déterminer la CMI d'un antibiotique ?
++ La microdilution en milieu liquide | Vrai.
++ Les bandelettes à gradient de concentration (E-test®) | Vrai.
+- La mesure de la CMB | Faux : la CMB se déduit de sous-cultures après la CMI, elle ne la détermine pas.
+- La diffusion en milieu gélosé (disques) | Faux : elle mesure un diamètre d'inhibition, pas une CMI. Point discuté : la dilution en agar donne aussi une CMI mais n'a pas été retenue dans la correction du SEPI ; elle n'est pas proposée ici.
+! CMI : méthodes par dilution ou E-test ; les disques donnent un diamètre d'inhibition.
+Q Concernant l'antibiogramme réalisé en situation clinique, quelles sont les propositions exactes ?
+- Il évalue l'activité bactéricide des antibiotiques | Faux.
++ Il évalue l'activité bactériostatique des antibiotiques | Vrai : inhibition de la croissance.
+- Il sert à rechercher les résistances naturelles | Faux : elles sont connues d'avance pour chaque espèce.
++ Il sert à rechercher les résistances acquises | Vrai.
+! L'antibiogramme mesure une inhibition de croissance (bactériostase) et détecte les résistances acquises.
+Q Concernant la CMB, quelles sont les propositions exactes ?
+- Il s'agit de la concentration minimale bactériostatique | Faux.
++ Il s'agit de la concentration minimale bactéricide | Vrai.
++ C'est la plus petite concentration d'antibiotique qui réduit de 99,9 % la population bactérienne | Vrai.
+- Elle est déterminée par E-test® | Faux : l'E-test donne une CMI.
+! CMB : réduction de 99,9 % de l'inoculum ; CMI : absence de croissance visible.
+Q Quels facteurs peuvent modifier les résultats de l'antibiogramme, quelle que soit la technique ?
++ L'inoculum bactérien | Vrai.
++ Le temps d'incubation | Vrai.
++ La température d'incubation | Vrai.
++ L'atmosphère d'incubation | Vrai. Point discuté : réponse peu lisible dans la retrans, établie d'après le cours (conditions standardisées).
+! Antibiogramme : conditions standardisées (inoculum, milieu, durée, température, atmosphère).

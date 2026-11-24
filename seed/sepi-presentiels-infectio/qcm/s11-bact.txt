@@ -1,0 +1,38 @@
+# DP Fièvre et douleur lombaire chez une femme enceinte
+@ Une femme enceinte (6e mois de grossesse), âgée de 25 ans, consulte aux urgences pour une fièvre à 39 °C, une douleur lombaire droite, des brûlures mictionnelles et des vomissements répétés. Elle a eu plusieurs cystites aiguës. Son médecin traitant lui a donné depuis 48 h de l'Augmentin® (amoxicilline-acide clavulanique), sans amélioration. L'examen montre une douleur vive à la palpation de la fosse lombaire droite et des douleurs abdominales modérées diffuses. Une voie veineuse périphérique est posée.
+% Facile
+Q Vous évoquez en priorité :
+- Une cystite aiguë non compliquée | Faux : la fièvre et la douleur lombaire signent l'atteinte du rein.
++ Une pyélonéphrite aiguë | Vrai : fièvre, douleur lombaire, signes urinaires ; la grossesse favorise les pyélonéphrites (compression des voies urinaires par l'utérus).
+- Une cholécystite aiguë | Faux : douleur lombaire et signes urinaires.
+- Une entérite aiguë | Faux.
+- Une appendicite | Faux.
+! Fièvre + douleur lombaire + signes urinaires = pyélonéphrite, jamais une cystite.
+% Moyen
+Q Quels sont les examens bactériologiques utiles dans ce contexte ?
++ L'examen cytobactériologique des urines (ECBU) | Vrai : identifie la bactérie et donne l'antibiogramme.
+- La recherche d'antigènes urinaires | Faux : utile pour la légionelle (et le pneumocoque) dans les pneumonies, pas ici.
+- La recherche d'anticorps spécifiques | Faux : pas de sérologie pour une infection urinaire.
+- Une PCR sur les urines | Faux : la culture suffit.
++ Des hémocultures | Vrai : toute fièvre chez une femme enceinte justifie des hémocultures.
+! Pyélonéphrite de la femme enceinte : ECBU et hémocultures.
+Q La patiente est hospitalisée et on réalise des hémocultures (2 sets aérobies et anaérobies). Un flacon sur les quatre isole après 24 h un Staphylococcus epidermidis résistant à la méticilline. Quelle est votre attitude ?
+- Bactériémie à S. epidermidis nécessitant le retrait de la voie veineuse et de la vancomycine | Faux : un seul flacon sur quatre.
++ Prélever deux autres sets d'hémocultures de contrôle | Vrai : bactérie commensale de la peau, probable souillure lors du prélèvement.
+- Poursuivre sans changement immédiat ni contrôle | Faux : on vérifie par de nouvelles hémocultures.
+- Ajouter de la daptomycine en urgence | Faux : rien ne prouve une bactériémie à staphylocoque.
+! S. epidermidis, peu virulent, dans 1 flacon sur 4 = souillure probable ; plusieurs flacons = bactériémie (souvent sur cathéter).
+Q Un flacon d'hémoculture parmi les quatre prélevés isole un Escherichia coli. Quelle est votre interprétation ?
+- Souillure probable d'origine cutanée, sans bactériémie | Faux : une entérobactérie n'est jamais considérée comme une souillure.
+- Bactériémie à confirmer par deux autres sets d'hémocultures | Faux : un seul flacon suffit pour E. coli.
++ Bactériémie à E. coli | Vrai : éventuellement transitoire.
++ D'origine urinaire probable | Vrai : point de départ de la pyélonéphrite.
+! Un flacon positif à E. coli = bactériémie ; tous les flacons positifs = bactériémie continue d'une infection endovasculaire (staphylocoque doré, streptocoques, entérocoque).
+% Difficile
+Q L'antibiogramme de la souche d'E. coli est : amoxicilline R, amoxicilline-clavulanate R, pipéracilline R, pipéracilline-tazobactam I, ceftriaxone S, imipénème S, gentamicine S, amikacine S, lévofloxacine S, ciprofloxacine S, cotrimoxazole R, colistine S. Quelle conduite proposez-vous ?
+- Le traitement initial par Augmentin® est bien adapté | Faux : la souche est résistante à l'amoxicilline-clavulanate.
++ Arrêt de l'Augmentin® | Vrai : souche résistante, d'où l'échec clinique.
+- Traitement par colistine ou amikacine | Faux : molécules de réserve ou en association, pas en traitement seul de première intention ici.
++ Traitement par ciprofloxacine | Vrai : les fluoroquinolones restent possibles dans la pyélonéphrite, sur souche sensible.
++ Traitement par ceftriaxone | Vrai : C3G injectable (IV), souche sensible.
+! Après l'antibiogramme : molécule active, qui diffuse dans le site infecté, à bonne dose, la plus simple et selon les recommandations.

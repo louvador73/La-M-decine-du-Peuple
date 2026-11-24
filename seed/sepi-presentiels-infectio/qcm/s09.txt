@@ -1,0 +1,53 @@
+# SQI
+% Facile
+Q Concernant les virus des hépatites, quelles sont les propositions exactes ?
++ Les 5 virus hépatotropes (A, B, C, D, E) donnent des hépatites aiguës | Vrai : c'est surtout la réaction immunitaire qui détruit les hépatocytes.
+- Tous peuvent donner une hépatite chronique | Faux : tous sauf le virus de l'hépatite A.
++ La chronicité de l'hépatite B se définit par la persistance de l'antigène HBs plus de 6 mois | Vrai : marqueur de chronicité du VHB.
++ La chronicité des hépatites C et D se définit par la persistance de l'ARN viral (PCR) plus de 6 mois | Vrai : marqueur moléculaire.
+- Le virus de l'hépatite C est un virus défectif qui a besoin de l'antigène HBs | Faux : c'est le virus de l'hépatite D (delta).
+! Hépatites chroniques : B, C, D, et E chez l'immunodéprimé ; risque de cirrhose et de cancer.
+Q Concernant la transmission des hépatites virales, quelles sont les propositions exactes ?
++ Le VHA se transmet par voie oro-fécale, et aussi par voie sexuelle chez les hommes ayant des rapports avec des hommes | Vrai : épidémies dans ces communautés.
++ En France, le VHC se transmet surtout par le partage de matériel de drogue, y compris les pailles de cocaïne | Vrai : avant, surtout par transfusion.
+- La transmission sexuelle et materno-fœtale du VHC est fréquente | Faux : elle est rare.
++ Le VHB se transmet par voie sexuelle, sanguine, materno-fœtale et au sein d'un même foyer | Vrai : transmission horizontale intrafamiliale.
+- Il existe un vaccin contre l'hépatite C | Faux : pas de vaccin, mais des traitements très efficaces.
+! VHA : oro-fécal (+ sexuel) ; VHB : sexe, sang, mère-enfant, foyer ; VHC : drogue (seringues, pailles).
+% Moyen
+Q* Quel est le risque qu'un nouveau-né contaminé par sa mère porteuse d'une hépatite B chronique développe lui-même une hépatite B chronique ?
+- Environ 5 % | Faux : c'est le risque d'un adulte contaminé par voie sexuelle.
+- Environ 25 à 30 % | Faux : c'est le risque d'un enfant contaminé plus tard.
++ Environ 90 % | Vrai : chiffre à retenir, d'où la sérovaccination à la naissance.
+- Environ 50 % | Faux : le risque est bien plus élevé.
+- Il est nul si l'enfant est asymptomatique | Faux : l'infection est le plus souvent asymptomatique.
+! Passage à la chronicité du VHB : 90 % chez le nouveau-né, 25-30 % chez l'enfant, 5 % chez l'adulte.
+Q Concernant le traitement des hépatites virales chroniques, quelles sont les propositions exactes ?
+- On doit traiter toutes les infections chroniques | Faux : on traite surtout en cas d'atteinte du foie (transaminases, fibrose) ; l'élargissement est discuté.
+- Les antiviraux de l'hépatite B inhibent la protéase virale | Faux : ils inhibent la réplication (transcription inverse), comme certains antirétroviraux du VIH.
++ Le VHB ne peut pas être totalement éliminé de l'organisme | Vrai : son ADN persiste dans le foie, d'où un risque de réactivation sous immunosuppression.
++ Le VHC peut être éliminé après un traitement de quelques semaines | Vrai : guérison virologique, mais une réinfection reste possible.
++ Le ténofovir agit à la fois sur le VIH et sur le VHB | Vrai : ne pas l'arrêter chez un patient co-infecté sans vérifier son statut VHB.
+! VHB : contrôle mais pas d'élimination ; VHC : guérison possible ; ténofovir = VIH + VHB.
+% Difficile
+Q Un patient a des anticorps anti-HBs et anti-HBc, sans antigène HBs, et doit recevoir une greffe. Quelles sont les propositions exactes ?
+- Ce profil correspond à une vaccination contre l'hépatite B | Faux : la vaccination donne des anti-HBs seuls ; anti-HBs + anti-HBc = infection ancienne guérie.
++ Le virus peut persister dans les hépatocytes malgré la guérison apparente | Vrai : ADN viral dans le foie.
++ L'immunosuppression liée à la greffe peut réactiver le VHB | Vrai : risque de réactivation.
++ Une surveillance par PCR (ADN du VHB) ou un traitement antiviral préventif est nécessaire | Vrai : selon le risque de réactivation.
+- Des anticorps anti-HBc isolés n'ont jamais de signification | Faux : ils peuvent témoigner d'une infection ancienne ou occulte, à explorer.
+! Sérologie VHB : anti-HBs seuls = vaccin ; anti-HBs + anti-HBc = guérison ; Ag HBs > 6 mois = chronique ; risque de réactivation sous immunosuppression.
+Q Une femme enceinte originaire d'une zone d'endémie a un antigène HBs positif et des anticorps anti-HBs négatifs. Quelles sont les propositions exactes ?
++ Elle est infectée par le VHB, probablement de façon chronique | Vrai : chronique si l'Ag HBs persiste plus de 6 mois.
++ Si sa charge virale est élevée, un traitement antiviral en fin de grossesse peut être indiqué | Vrai : pour diminuer la transmission.
+- L'allaitement est proscrit | Faux : il est possible si l'enfant est correctement vacciné.
++ Une recherche de virus delta est nécessaire | Vrai : à faire chez toute personne Ag HBs positive.
++ Le nouveau-né reçoit à la naissance le vaccin et des immunoglobulines anti-HBs | Vrai : les immunoglobulines protègent tout de suite, le vaccin en 15 jours à 3 semaines.
+! Mère Ag HBs + : charge virale, traitement en fin de grossesse si élevée, sérovaccination du nouveau-né, recherche du delta.
+Q Concernant les hépatites A et E, quelles sont les propositions exactes ?
++ En France, l'hépatite E se contracte souvent en mangeant du porc ou du sanglier mal cuits | Vrai : c'est une zoonose.
++ Dans les zones d'endémie, l'hépatite E se transmet par l'eau contaminée | Vrai : transmission oro-fécale.
++ L'hépatite E peut devenir chronique chez l'immunodéprimé | Vrai : diagnostic par PCR, traitement possible par ribavirine.
+- Des IgG anti-VHE isolées signent une infection aiguë | Faux : les IgM signent une infection récente ; les IgG seules un contact ancien.
+- Aucune vaccination n'est utile avant un voyage en zone d'endémie de l'hépatite A | Faux : la vaccination contre l'hépatite A est recommandée.
+! VHE : porc, sanglier, eau ; chronique chez l'immunodéprimé ; dépistage chez les donneurs de sang. VHA : vacciner avant le voyage.
