@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { createPortal } from "react-dom";
 import { STANDINGS_PATHS } from "./StandingsHeader";
 import { TRAINING_MENU, TRAINING_PATHS } from "./TrainingHeader";
 import { SideRail } from "./SideRail";
@@ -33,18 +34,21 @@ const LINKS: [string, string][] = [
 
 const WIDE = "(min-width: 1200px)";
 
-// Colonne de droite (série, pièces, classement, quêtes) : seulement sur grand écran et sur l'accueil, pour ne rien charger sur téléphone.
-function useWide(): boolean {
-  const [wide, setWide] = useState(() => typeof window !== "undefined" && window.matchMedia?.(WIDE).matches === true);
+function useMedia(query: string): boolean {
+  const [on, setOn] = useState(() => typeof window !== "undefined" && window.matchMedia?.(query).matches === true);
   useEffect(() => {
-    const m = window.matchMedia?.(WIDE);
+    const m = window.matchMedia?.(query);
     if (!m) return;
-    const on = () => setWide(m.matches);
-    m.addEventListener("change", on);
-    return () => m.removeEventListener("change", on);
-  }, []);
-  return wide;
+    const change = () => setOn(m.matches);
+    change();
+    m.addEventListener("change", change);
+    return () => m.removeEventListener("change", change);
+  }, [query]);
+  return on;
 }
+
+// Colonne de droite (série, pièces, classement, quêtes) : seulement sur grand écran et sur l'accueil, pour ne rien charger sur téléphone.
+const useWide = () => useMedia(WIDE);
 
 function NavIcon({ to }: { to: string }) {
   return (
@@ -63,15 +67,22 @@ export function Layout() {
   const wide = useWide() && pathname === "/";
   const [trainOpen, setTrainOpen] = useState(false);
   const trainRef = useRef<HTMLDivElement>(null);
+  const subRef = useRef<HTMLDivElement>(null);
+  // Sur téléphone, le sous-menu est rendu hors de la barre d'onglets (qui défile) : Safari sur iPhone
+  // rogne ou ignore un panneau fixe placé dans un conteneur qui défile.
+  const phone = useMedia("(max-width: 999px)");
   // Le sous-menu se ferme quand on change de page ou qu'on clique ailleurs.
   useEffect(() => setTrainOpen(false), [pathname]);
   useEffect(() => {
     if (!trainOpen) return;
-    const close = (e: MouseEvent) => { if (!trainRef.current?.contains(e.target as Node)) setTrainOpen(false); };
+    const close = (e: Event) => {
+      const t = e.target as Node;
+      if (!trainRef.current?.contains(t) && !subRef.current?.contains(t)) setTrainOpen(false);
+    };
     const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setTrainOpen(false); };
-    document.addEventListener("mousedown", close);
+    document.addEventListener("pointerdown", close);
     document.addEventListener("keydown", esc);
-    return () => { document.removeEventListener("mousedown", close); document.removeEventListener("keydown", esc); };
+    return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", esc); };
   }, [trainOpen]);
   const active = (to: string, isActive: boolean) => isActive || (to === "/libre" && TRAINING_PATHS.includes(pathname))
     || (to === "/classement" && (STANDINGS_PATHS.includes(pathname) || pathname.startsWith("/duel/")))
@@ -98,15 +109,18 @@ export function Layout() {
                 onClick={() => setTrainOpen((o) => !o)}>
                 <NavIcon to={to} /><span className="nav-label">{label}</span>
               </button>
-              {trainOpen && (
-                <div className="nav-sub" role="menu">
-                  {TRAINING_MENU.map(([sub, name, hint]) => (
-                    <NavLink key={sub} to={sub} role="menuitem" onClick={() => setTrainOpen(false)}>
-                      <span className="nav-sub-name">{name}</span><span className="nav-sub-hint">{hint}</span>
-                    </NavLink>
-                  ))}
-                </div>
-              )}
+              {trainOpen && (() => {
+                const menu = (
+                  <div className="nav-sub" role="menu" ref={subRef}>
+                    {TRAINING_MENU.map(([sub, name, hint]) => (
+                      <NavLink key={sub} to={sub} role="menuitem" onClick={() => setTrainOpen(false)}>
+                        <span className="nav-sub-name">{name}</span><span className="nav-sub-hint">{hint}</span>
+                      </NavLink>
+                    ))}
+                  </div>
+                );
+                return phone ? createPortal(menu, document.body) : menu;
+              })()}
             </div>
           ) : (
             <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => (active(to, isActive) ? "active" : "")}>

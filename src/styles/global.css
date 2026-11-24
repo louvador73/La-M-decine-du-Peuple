@@ -1399,7 +1399,7 @@ a.news-item:hover { background: var(--accent-soft); }
   background: none; color: var(--muted); font: inherit; font-size: 15px; cursor: pointer;
 }
 .nav-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-.nav .nav-sub a { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left; text-transform: none; letter-spacing: 0; }
+.nav-sub a { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left; text-transform: none; letter-spacing: 0; text-decoration: none; color: var(--muted); }
 .nav-sub-name { font-weight: 800; font-size: 15px; color: var(--text, inherit); }
 .nav-sub a.active .nav-sub-name { color: var(--accent); }
 .nav-sub-hint { font-weight: 500; font-size: 12px; color: var(--muted); }
@@ -1407,11 +1407,12 @@ a.news-item:hover { background: var(--accent-soft); }
   .nav-group { flex: 1 0 60px; }
   .nav-btn { flex-direction: column; gap: 2px; padding: 5px 2px; border-radius: 12px; font-size: 11px; line-height: 1.15; font-weight: 700; width: 100%; }
   .nav-sub {
-    position: fixed; left: 12px; right: 12px; bottom: calc(var(--tabbar) + 10px); z-index: 20;
+    position: fixed; left: 12px; right: 12px; bottom: calc(var(--tabbar) + 10px + env(safe-area-inset-bottom)); z-index: 40;
     display: grid; gap: 4px; padding: 8px; border-radius: 18px; background: var(--surface);
     border: 2px solid var(--line); box-shadow: 0 12px 30px rgba(0,0,0,.18);
   }
-  .nav .nav-sub a { flex: none; padding: 10px 14px; border-radius: 12px; }
+  .nav-sub a { flex: none; padding: 10px 14px; border-radius: 12px; }
+  .nav-sub a.active { background: var(--accent-soft); }
 }
 @media (min-width: 1000px) {
   .nav-btn {
