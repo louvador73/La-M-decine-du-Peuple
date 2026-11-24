@@ -339,7 +339,7 @@ export function StudySession({ mode, questions: rawQuestions, tags, timed, seque
       <>
         {timedOut && <div className="alert">⏱️ Temps écoulé : tes réponses ont été envoyées automatiquement (une question sans réponse compte 0).</div>}
         {stopped && <div className="alert duel-stopped">🏁 {stopped}</div>}
-        <Summary mode={mode} label={label} questions={questions} slots={slots} tags={tags} duration={duration} onExit={onExit} />
+        <Summary mode={mode} label={label} questions={questions} slots={slots} tags={tags} caseById={caseById} duration={duration} onExit={onExit} />
         {levelUpView}
       </>
     );
@@ -541,13 +541,13 @@ function Feedback({ question, result, adjust, committed, preview, current, noAnc
 }
 
 // Énoncé commun du dossier progressif, rappelé au-dessus de chaque question.
-function CaseIntro({ file, step }: { file: CaseFile; step?: number | null }) {
+export function CaseIntro({ file, step, recall }: { file: CaseFile; step?: number | null; recall?: boolean }) {
   const [zoom, setZoom] = useState(false);
   const p = partFor(file, step);
   return (
-    <section className="card case-intro">
-      <div className="eyebrow">{p ? `${file.title} · partie ${p.index + 1}/${p.count}` : "Dossier progressif"}{step ? ` · question ${step}` : ""}</div>
-      {p && p.index > 0 && step === p.part.from && <div className="case-new-part" role="status">🆕 Nouveau dossier : lis bien ce nouvel énoncé</div>}
+    <section className={"card case-intro" + (recall ? " case-recall" : "")}>
+      <div className="eyebrow">{recall ? "📋 Énoncé du cas · " : ""}{p ? `${file.title} · partie ${p.index + 1}/${p.count}` : recall ? file.title : "Dossier progressif"}{step && !recall ? ` · question ${step}` : ""}</div>
+      {!recall && p && p.index > 0 && step === p.part.from && <div className="case-new-part" role="status">🆕 Nouveau dossier : lis bien ce nouvel énoncé</div>}
       <h3 className="case-title">{p ? p.part.title : file.title}</h3>
       <p className="case-text">{p ? p.part.intro : file.intro}</p>
       {file.article_path && <ArticleLink caseId={file.id} />}
@@ -566,8 +566,9 @@ function CaseIntro({ file, step }: { file: CaseFile; step?: number | null }) {
   );
 }
 
-function Summary({ mode, label, questions, slots, tags, duration, onExit }: {
+function Summary({ mode, label, questions, slots, tags, caseById, duration, onExit }: {
   mode: StudyMode;
+  caseById?: Map<string, CaseFile>;
   label?: string;
   questions: Question[];
   slots: Slot[];
@@ -614,6 +615,7 @@ function Summary({ mode, label, questions, slots, tags, duration, onExit }: {
             </button>
             {open === i && (
               <div className="res-body">
+                {q.case_id && caseById?.get(q.case_id) && <CaseIntro file={caseById.get(q.case_id)!} step={q.case_step} recall />}
                 <QuestionView question={q} answer={s.answer} corrected result={s.result} tags={tags} reportable />
               </div>
             )}

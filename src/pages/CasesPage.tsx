@@ -10,7 +10,7 @@ import { caseRuns, type CaseRun } from "../lib/caseRuns";
 import { fmtScore, plural } from "../lib/format";
 import { scoreAnswer, type AnswerValue, type Result } from "../lib/scoring";
 import { useLibrary, useProgress } from "../lib/useLibrary";
-import { StudySession } from "../study/StudySession";
+import { CaseIntro, StudySession } from "../study/StudySession";
 import type { Attempt, CaseFile, CaseRank, Question, Tag } from "../types";
 
 type Correction = "each" | "exam";
@@ -130,6 +130,7 @@ function CaseCorrection({ file, questions, tags, keep, what, onExit }: Review & 
             </button>
             {open === i && (
               <div className="res-body">
+                <CaseIntro file={file} step={q.case_step} recall />
                 <QuestionView question={q} answer={answer} corrected result={result} tags={tags} reportable />
               </div>
             )}

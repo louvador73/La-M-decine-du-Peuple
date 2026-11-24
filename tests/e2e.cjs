@@ -793,6 +793,10 @@ function check(cond, msg) {
     await page.waitForSelector(".res-head");
     check((await page.textContent(".hero .big")).includes("2 / 3") && await page.locator(".res-head").count() === 3,
       "dossier terminé : correction du dernier essai (2 / 3, 3 questions)");
+    await page.click(".res-head >> nth=0");
+    await page.waitForSelector(".res-body .case-recall");
+    check(/Énoncé du cas/.test(await page.textContent(".res-body .case-recall")) && /62 ans/.test(await page.textContent(".res-body .case-recall")),
+      "correction d'un dossier : l'énoncé du cas est rappelé au-dessus de la question");
     await page.click("button:has-text('Retour')");
     await page.click(".choice:has-text('Mode examen')");
     await page.click("button:has-text('Refaire le dossier')");

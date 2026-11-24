@@ -1642,3 +1642,6 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
 /* Épreuve en parties : repère au début d'un nouveau dossier */
 .case-new-part { display: inline-block; margin: 6px 0 2px; padding: 4px 10px; border-radius: 999px; background: #fef3c7; color: #92400e; font-weight: 800; font-size: .88rem; border: 1px solid #fcd34d; }
 .prize-note { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--accent-soft, #e0f2ef); color: inherit; }
+
+/* Énoncé du cas rappelé dans la correction d'un dossier */
+.case-intro.case-recall { margin: 0 0 12px; box-shadow: none; border: 2px dashed var(--line); }

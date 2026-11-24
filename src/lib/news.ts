@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-24", icon: "📋", title: "L'énoncé du cas dans la correction des dossiers", to: "/libre",
+    text: "Vous l'avez demandé : dans la correction d'un dossier progressif (à la fin du mode examen ou avec « Voir la correction »), chaque question dépliée rappelle maintenant l'énoncé du cas clinique au-dessus. Plus besoin de se souvenir du contexte après une grosse série." },
   { date: "2026-11-24", icon: "🫀", title: "Où trouver l'épreuve blanche de cardio ?", ue: "Cardiologie", to: "/dossiers?dossier=3a7ce75e-bc01-401d-950f-795ef3435722",
     text: "Touche cette annonce pour l'ouvrir directement. Sinon : S'entraîner → QCM → Cardiologie → Format « Dossiers progressifs » → « Épreuve blanche de cardiologie n° 1 ». 30 questions en 1 heure (2 dossiers progressifs + 16 questions isolées), en mode examen. Classement jusqu'au mardi 24/11 à 17 h 30, ensuite elle reste ouverte en entraînement." },
   { date: "2026-11-24", icon: "📝", title: "Les annales par sujet", to: "/libre",
