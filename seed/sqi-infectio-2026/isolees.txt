@@ -38,7 +38,7 @@ Q Quelles sont les réponses exactes ?
 ! Capside toujours présente, enveloppe facultative ; virus nus plus résistants ; traitement préemptif du CMV chez le transplanté.
 Q La transcriptase inverse du VIH fait beaucoup d'erreurs lors de la rétrotranscription de l'ARN en ADN :
 + C'est une des explications de la variabilité du virus | Vrai : source majeure de variabilité génétique.
-+ Cela peut aboutir à des tests de dépistage et de suivi faussement positifs | Vrai d'après le corrigé. Point discuté : la variabilité expose surtout à des tests faussement négatifs (variants mal reconnus) ; la formulation de l'énoncé retranscrit par les étudiants est peut-être inexacte.
++ Cela peut aboutir à des tests de dépistage et de suivi faussement négatifs | Vrai : les variants du virus peuvent être mal reconnus par les réactifs (antigènes de la sérologie, amorces et sondes de la PCR), d'où des faux négatifs possibles en sérologie comme en biologie moléculaire (cours SEPI 9). Le débrief étudiant avait retranscrit « faussement positifs », probablement par erreur : la variabilité n'explique pas de faux positifs.
 + Cela rend difficile l'élaboration d'un vaccin anti-VIH | Vrai : la variabilité gêne la mise au point d'un vaccin.
 - Cela augmente le risque de transmission materno-fœtale du VIH | Faux : sans lien avec la transmission materno-fœtale.
 - Toutes les propositions sont fausses | Faux : A, B et C sont retenues.
