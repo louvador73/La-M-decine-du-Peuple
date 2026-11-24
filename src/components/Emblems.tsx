@@ -363,6 +363,48 @@ export const EMBLEMS: Record<string, ReactNode> = {
       </g>
     </>
   ),
+  // Le Cérébelleux (24/11, demande de Lounis) : étudiant lambda de 3e année, brun, cheveux courts, peau claire,
+  // dos et cou très voûtés (cyphose), qui rigole en se frottant les mains ; petit cervelet en haut à gauche.
+  cerebelleux: (
+    <>
+      <defs>
+        <linearGradient id="cer-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ecfdf5"/><stop offset="1" stopColor="#a7f3d0"/></linearGradient>
+        <linearGradient id="cer-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fde2cf"/><stop offset="1" stopColor="#f3c6a8"/></linearGradient>
+        <linearGradient id="cer-hood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#94a3b8"/><stop offset="1" stopColor="#64748b"/></linearGradient>
+      </defs>
+      <rect width="64" height="64" fill="url(#cer-bg)"/>
+      <g transform="translate(10.5 11)">
+        <path d="M0-3.6q-3-2.4-6.4-.6-2.6 1.8-1.8 5 1 3 4.6 3.4 2.4.2 3.6-1.4 1.2 1.6 3.6 1.4 3.6-.4 4.6-3.4.8-3.2-1.8-5-3.4-1.8-6.4.6z" fill="#fbcfe8" stroke={INK} strokeWidth="1.2" strokeLinejoin="round"/>
+        <path d="M-6.6-1.4q2.8-1 5.6 0M-7-.2q3 .6 6 .6M-6.4 1.8q2.6 .8 5.2.2M6.6-1.4q-2.8-1-5.6 0M7-.2q-3 .6-6 .6M6.4 1.8q-2.6 .8-5.2.2M0-3.4v6.6" stroke="#be185d" strokeWidth=".7" fill="none" strokeLinecap="round"/>
+        <path d="M-1.2 3.6q1.2 2.6 1.2 4.4" stroke={INK} strokeWidth="1.2" fill="none" strokeLinecap="round"/>
+      </g>
+      <path d="M4 66 Q4 50 10 42 Q16 33 26 33 Q32 34 34 40 L34 44 Q40 46 44 52 Q48 58 48 66 Z" fill="url(#cer-hood)" stroke={INK} strokeWidth="2.4" strokeLinejoin="round"/>
+      <path d="M12 46q3-8 11-10" stroke="#cbd5e1" strokeWidth="1.6" fill="none" strokeLinecap="round"/>
+      <path d="M27 34 Q31 32 35 35 L36 42 Q32 44 29 41 Z" fill="url(#cer-skin)" stroke={INK} strokeWidth="2" strokeLinejoin="round"/>
+      <path d="M30 30 Q29 18 39 16 Q50 15 53 24 Q56 31 52 38 Q48 44 41 43 Q33 42 30 30 Z" fill="url(#cer-skin)" stroke={INK} strokeWidth="2.2" strokeLinejoin="round"/>
+      <path d="M29.6 30 Q27 17 38 14 Q48 12 52.4 19 Q53.6 22 52 24 Q48 20 43 21 Q41 24 37 23 Q35 27 33 30 Z" fill="#5b3a29" stroke={INK} strokeWidth="2" strokeLinejoin="round"/>
+      <path d="M33 18q4-3 9-3M44 15.4q4 .8 6.6 3.6" stroke="#8a5a40" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
+      <ellipse cx="34" cy="31" rx="2.6" ry="3.4" fill="url(#cer-skin)" stroke={INK} strokeWidth="1.8"/>
+      <path d="M40.8 24.2l3.8 1.8M47.4 26l3.8-1.8" stroke="#3b2414" strokeWidth="1.7" strokeLinecap="round"/>
+      <path d="M41.6 29q1.6-1.8 3.4 0M47.6 28.8q1.6-1.8 3.2 0" stroke={INK} strokeWidth="1.5" fill="none" strokeLinecap="round"/>
+      <path d="M50.6 30.4q3 2.4 1.4 3.8-1 .4-2 0" stroke="#c98a69" strokeWidth="1.2" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+      <ellipse cx="44" cy="33.6" rx="2.4" ry="1.3" fill="#f43f5e" opacity=".3"/>
+      <path d="M43 36.2q4.6-.6 8.6-.2-.8 5-4.4 5.2-3.4.2-4.2-5z" fill="#9f1239" stroke={INK} strokeWidth="1.3" strokeLinejoin="round"/>
+      <path d="M43.4 36.4q4.2-.2 8 0l-.3 1.3q-3.8.4-7.4 0z" fill="#fff"/>
+      <path d="M45 40.2q1.6-1.4 3.6-.2" fill="#fb7185"/>
+      <path d="M24 46 Q30 54 40 53" fill="none" stroke={INK} strokeWidth="6.4" strokeLinecap="round"/>
+      <path d="M24 46 Q30 54 40 53" fill="none" stroke="#475569" strokeWidth="3.6" strokeLinecap="round"/>
+      <path d="M30 52 Q36 58 44 55.6" fill="none" stroke={INK} strokeWidth="6.4" strokeLinecap="round"/>
+      <path d="M30 52 Q36 58 44 55.6" fill="none" stroke="#64748b" strokeWidth="3.6" strokeLinecap="round"/>
+      <g stroke={INK} strokeWidth="1.4" strokeLinejoin="round" strokeLinecap="round">
+        <path d="M40.6 50.4 Q42 47 45.6 45.2 L50.4 43.2 Q52 42.8 52.2 44.2 Q52.4 45.4 50.8 46 L53 45.6 Q54.6 45.6 54.4 47 Q54.2 48.2 52.6 48.4 L53.4 48.6 Q54.6 49.2 54 50.4 Q53.4 51.2 52 51 Q50 53.4 46.4 54 Q42.6 54.4 40.6 50.4 Z" fill="#f3c6a8"/>
+        <path d="M43.4 54.6 Q44.6 51 48.2 49.4 L53 47.8 Q54.6 47.4 54.8 48.8 Q55 50 53.4 50.6 L55.6 50.4 Q57.2 50.6 56.8 52 Q56.4 53.2 54.8 53.2 L55.6 53.6 Q56.6 54.4 55.8 55.4 Q55 56 53.6 55.6 Q51.2 57.8 47.8 58 Q44.4 58 43.4 54.6 Z" fill="url(#cer-skin)"/>
+        <path d="M47 50.8q1.6-1.2 3.2-1.2" fill="none" strokeWidth="1"/>
+      </g>
+      <path d="M57.4 44q2.2 1.8 1.8 4.4M59.4 41.8q3 2.8 2.2 7.2M40 57.4q1.6 2.4 4.6 2.8" stroke={INK} strokeWidth="1.2" fill="none" strokeLinecap="round"/>
+      <text x="52" y="11"  textAnchor="middle" fontSize="7" fontWeight="900" fontFamily="'Arial Black', Impact, system-ui, sans-serif" fill="#fde047" stroke={INK} strokeWidth="1.5" paintOrder="stroke" strokeLinejoin="round" transform="rotate(8 52 9)">héhé</text>
+    </>
+  ),
   // Stéthoscope : porté autour du cou, les embouts de part et d'autre du badge et le pavillon qui pend dessous.
   stetho: (
     <>
