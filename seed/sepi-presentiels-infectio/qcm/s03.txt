@@ -1,0 +1,120 @@
+# DP Septicémie après une fracture ouverte
+@ Madame M, 30 ans, est hospitalisée pour une fracture ouverte de la jambe droite après un accident de scooter. Une voie veineuse périphérique est posée lors de l'anesthésie. Après l'intervention, l'évolution immédiate est favorable. Trois jours plus tard, elle présente des frissons et une fièvre à 38,5 °C. Vous prescrivez des hémocultures.
+% Moyen
+Q Une infirmière stagiaire vous demande comment prélever les hémocultures. Quelles sont les propositions exactes ?
++ La sensibilité est optimale pour un volume total de 40 à 60 mL | Vrai : la bactériémie est souvent inférieure à 1 bactérie par mL de sang.
++ On prélève 4 à 6 flacons en une seule fois | Vrai : 2 à 3 paires (aérobie + anaérobie) d'un coup, sans attendre entre les paires.
++ Chaque flacon doit être rempli de 8 à 10 mL | Vrai : un flacon mal rempli fait perdre de la sensibilité.
+- L'opercule du flacon n'a pas besoin d'être désinfecté | Faux : on désinfecte l'opercule juste avant le prélèvement pour éviter une contamination par la flore cutanée.
+- L'antisepsie cutanée est inutile si le flacon est bien rempli | Faux : une antisepsie soigneuse évite les faux positifs par la flore commensale.
+! Hémocultures : antisepsie, 40 à 60 mL en 4 à 6 flacons prélevés en une fois, 8 à 10 mL par flacon, identification au lit.
+Q Comment le laboratoire prend-il en charge les flacons d'hémocultures ?
++ Incubation des flacons à 37 °C dans un automate | Vrai : sous agitation, l'automate détecte la croissance (production de CO2).
++ Coloration de Gram dès qu'un flacon est positif | Vrai : premier résultat rendu au clinicien.
++ Subculture des flacons positifs sur boîtes de Petri | Vrai : pour identifier l'espèce et faire l'antibiogramme.
+- Incubation des flacons à 37 °C dans une simple étuve, lue tous les 5 jours | Faux : l'incubation se fait dans un automate qui signale la positivité en continu.
+! Flacon incubé en automate (jusqu'à 5 jours) → positif → Gram + subculture → identification et antibiogramme.
+Q* Quatre heures après la mise en incubation, tous les flacons sont positifs. L'examen direct montre des cocci à Gram positif en amas. Quelle bactérie suspectez-vous ?
++ Un staphylocoque | Vrai : cocci à Gram positif en amas (en grappe).
+- Un streptocoque | Faux : cocci à Gram positif en chaînettes.
+- Un entérocoque | Faux : cocci à Gram positif en courtes chaînettes ou en diplocoques.
+- //Neisseria// | Faux : cocci à Gram négatif.
+- Un bacille à Gram négatif | Faux : ce sont des cocci.
+! Cocci Gram + en amas = staphylocoque ; en chaînettes = streptocoque ou entérocoque.
+Q Quels tests peuvent être utilisés pour identifier l'espèce de staphylocoque ?
++ La catalase | Vrai : catalase positive = staphylocoque (négative = streptocoque) ; test d'orientation rapide.
++ La coagulase (libre et liée) | Vrai : coagulase positive = //S. aureus//, négative = autres staphylocoques.
++ La galerie biochimique API Staph | Vrai : identification biochimique, aujourd'hui peu utilisée.
++ La spectrométrie de masse MALDI-TOF | Vrai : technique actuelle, spectre protéique comparé à une base de données.
+- Le test à l'optochine | Faux : il distingue le pneumocoque des autres streptocoques alpha-hémolytiques.
+! Staphylocoque : catalase +, coagulase + pour //S. aureus//, identification par MALDI-TOF.
+% Difficile
+Q* //S. aureus// est identifié. Sur l'antibiogramme en diffusion, le diamètre autour du disque de céfoxitine est de 21 mm (seuil : sensible si ≥ 22 mm). Qu'en concluez-vous ?
+- La souche est sensible à l'oxacilline | Faux : 21 mm est en dessous du seuil de 22 mm.
++ La souche est résistante à l'oxacilline (SARM) | Vrai : la céfoxitine est le meilleur marqueur de la résistance à la méticilline (gène //mecA//, PLP2a).
+- On ne peut pas conclure car la méticilline n'a pas été testée | Faux : la céfoxitine est utilisée à la place, plus fiable que la méticilline (plus commercialisée).
+- Elle est résistante à l'oxacilline parce qu'elle est résistante à la pénicilline G | Faux : 90 % des staphylocoques produisent une pénicillinase (résistance à la pénicilline G) tout en restant sensibles à l'oxacilline.
+- Un grand diamètre d'inhibition prouve toujours la sensibilité | Faux : l'interprétation se fait avec les seuils de référence propres à chaque molécule.
+! Résistance à la méticilline : gène //mecA// → PLP2a, détectée par la céfoxitine ; SARM = résistant à toutes les bêta-lactamines.
+Q Quelles précautions prenez-vous dans le service où Madame M est hospitalisée ?
++ La mettre en chambre seule | Vrai : précautions complémentaires de type contact pour une bactérie multirésistante.
+- Lui faire porter un masque | Faux : le SARM se transmet par contact (manuporté), pas par gouttelettes.
+- Interdire les visites | Faux : mesure non justifiée.
++ Porter une surblouse lors des soins | Vrai : protection de la tenue.
++ Renforcer l'hygiène des mains | Vrai : la transmission est manuportée.
+! SARM = BMR : précautions contact (chambre seule, hygiène des mains, surblouse), pas de masque.
+Q Quelles analyses permettent de rattacher la bactériémie au cathéter ?
+- L'écouvillonnage de la surface du cathéter | Faux : les bactéries sont à l'intérieur de la canule.
++ L'ablation aseptique du cathéter et sa culture quantitative | Vrai : seuil de 1 000 UFC/mL.
++ Des hémocultures différentielles | Vrai : hémoculture sur cathéter positive plus de 2 heures avant l'hémoculture périphérique.
+- Aucune analyse ne peut valider cette hypothèse | Faux : culture du cathéter et hémocultures différentielles le permettent.
+- Une sérologie staphylococcique | Faux : examen inutile ici.
+! Infection sur cathéter : culture quantitative du cathéter (≥ 1 000 UFC/mL) ou délai différentiel de positivité > 2 h.
+# DP Érysipèle de la jambe
+@ Une femme de 76 ans est adressée aux urgences pour une fièvre à 40 °C avec frissons et une asthénie intense depuis 24 heures. La jambe droite est érythémateuse, chaude et douloureuse jusqu'au genou. Vous suspectez un érysipèle.
+% Facile
+Q* Quelle bactérie est le plus souvent responsable de cette infection ?
++ //Streptococcus pyogenes// (streptocoque du groupe A) | Vrai : agent principal de l'érysipèle.
+- //Staphylococcus aureus// | Faux : il donne plutôt des infections suppurées (panaris, abcès).
+- //Streptococcus pneumoniae// | Faux : pneumopathies, méningites.
+- //Pseudomonas aeruginosa// | Faux : bacille à Gram négatif de l'environnement.
+- //Escherichia coli// | Faux : infections urinaires et digestives.
+! Érysipèle = streptocoque bêta-hémolytique du groupe A.
+% Moyen
+Q* L'isolement sur gélose au sang frais montre une hémolyse totale, avec un halo clair autour des colonies. Il s'agit :
++ De colonies bêta-hémolytiques | Vrai : hémolyse complète, halo transparent.
+- De colonies alpha-hémolytiques | Faux : hémolyse incomplète, aspect verdâtre.
+- De colonies gamma-hémolytiques | Faux : absence d'hémolyse.
+- De colonies non hémolytiques | Faux : il y a une hémolyse.
+- D'une hémolyse lisible aussi sur gélose chocolat | Faux : la gélose chocolat est du sang cuit, l'hémolyse ne s'y lit pas.
+! Hémolyse lue sur gélose au sang frais : bêta = totale (halo clair), alpha = partielle (verdâtre), gamma = absente.
+Q Concernant l'identification de ce streptocoque, quelles sont les propositions exactes ?
++ La catalase permet de distinguer un staphylocoque doré d'un streptocoque bêta-hémolytique | Vrai : catalase + (bulles avec l'eau oxygénée) pour le staphylocoque, − pour le streptocoque.
+- Il n'existe qu'une seule espèce de streptocoque bêta-hémolytique | Faux : streptocoques des groupes A, B (//S. agalactiae//), C, G…
++ Une agglutination avec l'immunsérum anti-A oriente vers //S. pyogenes// | Vrai : agglutination de particules de latex.
+- Les streptocoques sont classés selon la classification de Kauffmann-White | Faux : c'est la classification de Lancefield (polysaccharide C de la paroi) ; Kauffmann-White concerne les salmonelles.
+! Streptocoques bêta-hémolytiques : catalase −, groupage de Lancefield (A, B, C, G).
+% Difficile
+Q Sur l'antibiogramme (Mueller-Hinton au sang), la souche est résistante à bas niveau aux aminosides. Ce streptocoque :
++ Présente un phénotype sauvage | Vrai : la résistance de bas niveau aux aminosides est naturelle.
++ Présente une résistance naturelle aux aminosides | Vrai : sans chaîne respiratoire, l'aminoside ne pénètre pas activement dans la bactérie.
+- Présente une résistance acquise aux aminosides | Faux : résistance naturelle de bas niveau.
+- Ne peut jamais être traité par un aminoside | Faux : l'association bêta-lactamine + aminoside est synergique (la bêta-lactamine facilite la pénétration).
+! Streptocoques et entérocoques : résistance naturelle de bas niveau aux aminosides, levée par l'association avec une bêta-lactamine.
+# DP Fièvre prolongée et souffle cardiaque
+@ Un homme de 68 ans consulte pour une fatigue et une fièvre persistantes. Seul antécédent : l'exérèse de polypes coliques il y a 8 ans. Depuis 4 mois, il est fatigué, a perdu 7 kg, a des sueurs le soir et plusieurs accès de fièvre à 38,5 °C ; l'amoxicilline prescrite 8 jours a fait tomber la fièvre quelques jours avant sa réapparition. Examen : 38,2 °C, FC 100/min, splénomégalie, souffle systolique 2/6 au foyer mitral. Hb 9,5 g/dL, leucocytes 12 000/mm³, CRP 150 mg/L.
+% Moyen
+Q* Quel est le diagnostic le plus probable ?
++ Une endocardite infectieuse subaiguë sur valve mitrale native | Vrai : fièvre prolongée récidivant à l'arrêt de l'antibiotique, altération de l'état général, splénomégalie, souffle de fuite mitrale.
+- Une pneumopathie franche lobaire aiguë | Faux : évolution sur 4 mois, sans signe respiratoire initial.
+- Une pyélonéphrite aiguë | Faux : aucun signe urinaire.
+- Une tuberculose pulmonaire | Faux : le souffle et la splénomégalie orientent vers l'endocarde.
+- Une infection virale | Faux : CRP élevée, polynucléose, fièvre prolongée.
+! Fièvre prolongée + souffle + splénomégalie → endocardite jusqu'à preuve du contraire.
+Q Quels examens demandez-vous pour confirmer le diagnostic ?
++ Des hémocultures | Vrai : examen clé.
++ Une échographie cardiaque transthoracique, voire transœsophagienne | Vrai : recherche de végétations.
+- Une opération de remplacement valvulaire | Faux : ce n'est pas un acte diagnostique.
++ Une sérologie | Vrai : pour les germes non cultivables (Coxiella, Bartonella) si les hémocultures restent négatives.
+! Endocardite : hémocultures + échographie (ETT ± ETO) ; sérologies si hémocultures négatives.
+% Difficile
+Q* Comment réaliser les hémocultures dans ce contexte ?
+- Une seule paire d'hémocultures | Faux : sensibilité insuffisante.
+- Trois paires espacées dans le temps, au moment des pics fébriles | Faux : dans l'endocardite, la bactériémie est continue, inutile d'attendre les pics. Point discuté : c'est l'ancienne recommandation encore écrite dans le cours, corrigée au SEPI.
+- Trois paires en une seule fois | Faux : pas nécessaire selon le SEPI.
++ Deux paires en une seule fois, en prévenant le laboratoire de la suspicion d'endocardite | Vrai : le laboratoire prolonge l'incubation (germes exigeants, groupe HACCEK).
+- Uniquement après 48 heures d'antibiothérapie probabiliste | Faux : les hémocultures se prélèvent avant tout antibiotique.
+! Endocardite : bactériémie continue → 2 paires en une fois, préciser la suspicion au laboratoire (incubation prolongée).
+Q* Les hémocultures poussent à un streptocoque du groupe D (groupe //bovis//). Où se trouve-t-il normalement, et quelle exploration en découle ?
+- Dans la cavité buccale : avis dentaire | Faux : c'est le cas des streptocoques //viridans//.
++ Dans le tube digestif : rechercher une lésion colique (coloscopie) | Vrai : polype ou cancer colique, ici chez un patient aux antécédents de polypes.
+- Sur la peau : rechercher une plaie | Faux : porte d'entrée cutanée = //S. aureus//.
+- Au niveau génital : prélèvement vaginal | Faux : c'est le cas du streptocoque B.
+- Dans les voies urinaires : ECBU | Faux : c'est plutôt le cas de l'entérocoque.
+! Devant une hémoculture positive, toujours chercher la porte d'entrée ; strepto D (//bovis//) → lésion colique.
+Q* Pourquoi le laboratoire détermine-t-il les CMI des bêta-lactamines ?
+- Parce que c'est la seule technique disponible pour ces molécules | Faux : la diffusion en gélose est possible.
++ Pour mieux adapter le traitement | Vrai : posologies et durée dépendent de la CMI (infection d'accès difficile : endocarde peu vascularisé, inoculum élevé).
+- Parce que la diffusion ne donne jamais de résultat fiable | Faux : elle est fiable mais moins précise.
+- Uniquement parce que le clinicien l'a demandé | Faux : c'est la règle dans l'endocardite.
+! Endocardite : antibiothérapie bactéricide, synergique, prolongée ; durée adaptée à la CMI de la pénicilline G.

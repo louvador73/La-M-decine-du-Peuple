@@ -6,7 +6,8 @@ p = json.load(open(sys.argv[1]))
 Q = lambda s: 'null' if s is None else "'" + s.replace("'", "''") + "'"
 src = f"{p['ue']} · {p['chapitre']}"
 out = ["begin;", f"do $$ begin if exists (select 1 from questions where source={Q(src)}) then raise exception 'déjà importé'; end if; end $$;"]
-for cat, name in (('Matière', p['matiere']), ('SEPI', p['sepi']), ('Chapitre', p['chapitre'])):
+SOURCE = p.get('source', 'Claude')
+for cat, name in (('Matière', p['matiere']), ('SEPI', p['sepi']), ('Chapitre', p['chapitre']), ('Source', SOURCE)):
     out.append(f"insert into tags(category,name) select {Q(cat)},{Q(name)} where not exists (select 1 from tags where category={Q(cat)} and name={Q(name)});")
 out.append("create temp table imp(k text, step int, pos int, type text, stem text, o text[], acc text[], expl text, lvl text) on commit drop;")
 out.append("create temp table cs(k text, id uuid default gen_random_uuid(), title text, intro text) on commit drop;")
@@ -24,7 +25,7 @@ with q as (insert into questions(bank_id,type,stem,options,accepted_answers,expl
  imp.acc,imp.expl,{Q(src)},imp.pos,cs.id,imp.step from imp left join cs on cs.k=imp.k returning id, position)
 insert into ins select id, position from q;
 insert into question_tags(question_id,tag_id) select ins.id,t.id from ins cross join (select id from tags where (category='UE' and name={Q(p['ue'])})
- or (category='Matière' and name={Q(p['matiere'])}) or (category='SEPI' and name={Q(p['sepi'])}) or (category='Chapitre' and name={Q(p['chapitre'])}) or (category='Source' and name='Claude')) t;
+ or (category='Matière' and name={Q(p['matiere'])}) or (category='SEPI' and name={Q(p['sepi'])}) or (category='Chapitre' and name={Q(p['chapitre'])}) or (category='Source' and name={Q(SOURCE)})) t;
 insert into question_tags(question_id,tag_id) select ins.id,t.id from ins join imp on imp.pos=ins.pos join tags t on t.category='Difficulté' and t.name=imp.lvl;
 commit;""")
 print("\n".join(out))

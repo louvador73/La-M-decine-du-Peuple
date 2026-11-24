@@ -1,0 +1,80 @@
+# SQI
+% Facile
+Q Quels sont les modes de transmission de la gale humaine à //Sarcoptes scabiei// ?
+- Le plus souvent par contact indirect (linge, literie) | Faux : la transmission est le plus souvent directe, peau à peau ; l'indirecte concerne surtout la gale hyperkératosique.
++ Par contact cutané au cours d'une relation sexuelle | Vrai : la gale peut être une IST.
++ Lors des soins portés à un enfant par ses parents | Vrai : contact peau à peau prolongé.
++ Lors des soins d'un soignant à un malade | Vrai : contact direct, d'où les gales nosocomiales.
++ Le plus souvent par contact direct | Vrai : contact peau à peau, intime et prolongé.
+! Gale : transmission surtout directe peau à peau (famille, couple, soignant-soigné).
+Q Parmi les spécialités suivantes, lesquelles peuvent être utilisées pour le traitement de la gale ?
++ Ivermectine (Stromectol) | Vrai : traitement oral de la gale.
++ Benzoate de benzyle (Ascabiol) | Vrai : scabicide local.
+- Albendazole (Zentel) | Faux : antihelminthique, sans action sur la gale.
+- Spiramycine (Rovamycine) | Faux : antibiotique (macrolide), utilisé par exemple dans la toxoplasmose de la femme enceinte.
++ Perméthrine (Topiscab) | Vrai : scabicide local.
+! Gale : ivermectine per os, perméthrine ou benzoate de benzyle en local, traitement des contacts et du linge.
+Q Concernant la gale à //Sarcoptes scabiei//, quelles sont les propositions exactes ?
+- Elle est commune aux animaux | Faux : la gale humaine est due à une variété propre à l'homme, différente des gales animales.
++ Elle peut être à l'origine d'infections nosocomiales | Vrai : épidémies en EHPAD et à l'hôpital, surtout avec la gale hyperkératosique. Point discuté : la retrans ne garde que la complication par impétigo, mais le SEPI cite aussi les gales nosocomiales.
++ Elle peut se compliquer d'un impétigo | Vrai : surinfection bactérienne des lésions de grattage.
+- C'est une maladie à déclaration obligatoire | Faux : la gale n'est pas à déclaration obligatoire.
+! Gale : pas de déclaration obligatoire, épidémies en collectivité (EHPAD), impétiginisation possible.
+% Moyen
+Q À propos des leishmanioses cutanées, quelles sont les propositions exactes ?
++ Les lésions siègent le plus souvent sur les zones découvertes | Vrai : au point de piqûre du phlébotome.
+- Les lésions sont très douloureuses | Faux : non surinfectées, elles sont indolores, sans fièvre ni adénopathie.
++ Les lésions peuvent être ulcérées | Vrai : ulcération croûteuse typique.
++ Les lésions peuvent guérir spontanément | Vrai : guérison spontanée possible en quelques mois, avec cicatrice.
++ Les lésions sont habituellement bien circonscrites | Vrai : lésion arrondie, à bords nets.
+! Leishmaniose cutanée : lésion indolore des zones découvertes, ulcérée, bien limitée, pouvant guérir seule.
+Q Quels prélèvements permettent le diagnostic d'une leishmaniose cutanée ?
++ Une biopsie cutanée | Vrai : examen direct, culture, PCR, histologie.
++ L'écouvillonnage de la lésion | Vrai : réponse retenue au SEPI.
++ Le grattage des bords de la lésion avec un tire-nerf | Vrai : les parasites se trouvent dans le bourrelet inflammatoire, en bordure.
+- Un prélèvement de sang pour recherche d'antigènes circulants | Faux : la forme cutanée se diagnostique sur la lésion.
+- L'exérèse complète de la lésion | Faux : geste inutile pour le diagnostic.
+! Diagnostic de la leishmaniose cutanée : prélever en bordure de lésion (grattage, biopsie).
+Q Concernant les leishmanioses, quelles sont les propositions exactes ?
+- //Leishmania// est un helminthe | Faux : c'est un protozoaire flagellé.
++ Les leishmanioses sont transmises par la piqûre d'un insecte vecteur | Vrai : le phlébotome.
+- Elles sont transmises par la piqûre du moustique anophèle | Faux : l'anophèle transmet le paludisme.
+- La leishmaniose viscérale n'existe pas en France métropolitaine | Faux : elle existe sur le pourtour méditerranéen.
++ Dans un bon nombre de cas, l'infection reste asymptomatique | Vrai : beaucoup d'infections ne s'expriment pas.
+! Leishmanioses : protozoaire, phlébotome, présente dans le Sud de la France, souvent asymptomatique.
+% Difficile
+Q Concernant la leishmaniose viscérale, quelles sont les propositions exactes ?
+- L'incubation est courte, de 1 à 2 semaines | Faux : 3 à 6 mois pour la viscérale (1 à 4 mois pour la cutanée).
+- La triade classique associe fièvre périodique, pâleur et splénomégalie | Faux : la fièvre est « folle », non périodique.
+- Les leishmanies ne sont pas observables au microscope | Faux : la forme amastigote s'observe sur le prélèvement (moelle).
++ La forme observable au microscope sur le prélèvement est la forme amastigote | Vrai : la promastigote s'observe en culture.
++ Le traitement de première intention est l'amphotéricine B liposomale | Vrai : un antifongique utilisé ici comme antiparasitaire.
+! Leishmaniose viscérale : incubation de plusieurs mois, fièvre folle + pâleur + splénomégalie, amastigotes dans la moelle, amphotéricine B liposomale ; penser au diagnostic différentiel de leucémie aiguë.
+Q Parmi les nématodoses intestinales suivantes, lesquelles se contractent par voie transcutanée ?
+- L'oxyurose | Faux : ingestion d'œufs.
+- L'ascaridiose | Faux : ingestion d'œufs.
+- La trichocéphalose | Faux : ingestion d'œufs.
++ L'ankylostomose | Vrai : larves pénétrant la peau (marche pieds nus).
++ L'anguillulose | Vrai : larves pénétrant la peau.
+! Transcutané : ankylostomes (//Necator americanus//, //Ancylostoma duodenale//) et anguillule (//Strongyloides stercoralis//).
+Q Quels nématodes intestinaux peuvent donner un syndrome de Löffler ou une auto-infestation ?
++ //Ascaris lumbricoides// peut donner un syndrome de Löffler | Vrai : passage pulmonaire des larves.
++ //Strongyloides stercoralis// peut donner un syndrome de Löffler et une auto-infestation | Vrai : d'où la persistance pendant des décennies et le risque de dissémination chez l'immunodéprimé.
++ //Enterobius vermicularis// est responsable d'auto-infestation | Vrai : œufs embryonnés dès la ponte, portés à la bouche après grattage.
+- //Trichuris trichiura// donne un syndrome de Löffler | Faux : pas de cycle pulmonaire.
+- Les ankylostomes sont responsables d'auto-infestation | Faux : leur cycle passe par le milieu extérieur.
+! Löffler : ascaris, ankylostomes, anguillule ; auto-infestation : oxyure et anguillule.
+Q Concernant les cestodoses, quelles sont les propositions exactes ?
+- La téniose est caractérisée par la présence de cysticerques | Faux : la téniose est l'infection intestinale par le ténia adulte ; les cysticerques définissent la cysticercose.
++ //Taenia saginata// est le ténia du bœuf | Vrai : //T. solium// est celui du porc.
+- Les œufs de //T. saginata// sont directement infectieux pour l'homme | Faux : seuls les œufs de //T. solium// le sont (cysticercose humaine).
++ La cysticercose humaine est à l'origine de nombreux syndromes épileptiques dans les pays endémiques | Vrai : neurocysticercose.
+- La France est épargnée par l'échinococcose alvéolaire | Faux : plus forte densité dans l'Est de la France.
+! Ténioses : //T. saginata// (bœuf), //T. solium// (porc, cysticercose humaine) ; échinococcose alvéolaire présente dans l'Est de la France.
+Q* Concernant les protozooses intestinales, quelle est la proposition exacte ?
+- Toutes les amibes intestinales sont pathogènes | Faux : seule //Entamoeba histolytica// est pathogène.
+- Le kyste est la forme invasive d'//E. histolytica// | Faux : le kyste est la forme de résistance, le trophozoïte la forme invasive.
+- L'abcès amibien pulmonaire est la forme la plus typique d'amibiase tissulaire | Faux : c'est l'abcès amibien du foie.
+- La giardiose donne des diarrhées glairo-sanglantes | Faux : c'est l'amibiase intestinale ; la giardiose donne une diarrhée couleur chamois.
++ Le traitement de l'amibiase intestinale associe successivement deux molécules | Vrai : métronidazole (trophozoïtes) puis tiliquinol (kystes).
+! Amibiase : seule //E. histolytica// est pathogène, trophozoïte invasif, abcès du foie, métronidazole puis amœbicide de contact.

@@ -1,0 +1,17 @@
+# SQI
+% Facile
+Q À propos de l'oxyurose, quelles sont les propositions exactes ?
+- Elle touche principalement les personnes âgées | Faux : c'est une parasitose de l'enfant, fréquente en crèche.
++ Elle se traduit par un prurit anal vespéral | Vrai : les femelles pondent le soir dans les plis radiés de l'anus.
++ Elle nécessite le traitement du patient et de son entourage | Vrai : le traitement est familial, pour éviter les récidives.
++ Elle est due à un parasite dont les adultes sont visibles à l'œil nu | Vrai : vers ronds blancs de 0,5 à 1 cm, visibles dans les selles ou à la marge anale.
+- C'est une parasitose transmise par un vecteur | Faux : la contamination se fait par ingestion d'œufs, sans vecteur.
+! Oxyurose : enfant, prurit anal du soir, vers visibles, traitement de toute la famille.
+% Moyen
+Q Concernant le traitement et la prévention de l'oxyurose, quelles sont les propositions exactes ?
++ L'un des médicaments à utiliser est le flubendazole | Vrai : traitement de première intention.
++ Le traitement peut se donner à l'enfant de moins de 6 ans sous forme de suspension buvable | Vrai : forme adaptée au jeune enfant.
+- La durée minimale du traitement est de 15 jours consécutifs | Faux : une prise, renouvelée 2 à 3 semaines plus tard.
++ Il faut traiter l'ensemble du foyer en même temps | Vrai : sinon recontamination.
++ Il faut faire une seconde cure identique 2 à 3 semaines après la première | Vrai : pour tuer les vers issus des œufs ingérés entre-temps.
+! Flubendazole en 2 cures à 2-3 semaines d'intervalle, tout le foyer en même temps, mesures d'hygiène.
