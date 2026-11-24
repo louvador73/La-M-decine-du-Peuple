@@ -37,6 +37,7 @@ const DEFAULTS: Config = { ueId: "all", sourceId: "all", format: "qcm", sepiId: 
 const SOURCES: Record<string, { label: string; hint: string; icon: string }> = {
   "Faculté": { label: "Annales des profs", hint: "Débriefs et UNESS, avec le corrigé", icon: "🎓" },
   Claude: { label: "Générés par IA", hint: "Rédigés d'après le cours, en 3 niveaux", icon: "✨" },
+  "SEPI présentiel": { label: "SEPI présentiels", hint: "Les questions posées en SEPI présentiel, d'après les retrans", icon: "🏫" },
 };
 const sourceInfo = (name: string) => SOURCES[name] ?? { label: name, hint: "Proposés par un étudiant", icon: "🧑‍🎓" };
 const sourceRank = (name: string) => { const i = Object.keys(SOURCES).indexOf(name); return i < 0 ? 9 : i; };

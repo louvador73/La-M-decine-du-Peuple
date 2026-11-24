@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-24", icon: "🏫", title: "Les SEPI présentiels d'infectio", ue: "Infectiologie", to: "/fiches",
+    text: "Une synthèse par SEPI présentiel (SEPI 0 à 12) dans Fiches de cours → Infectiologie → « SEPI présentiels », faite d'après les retrans de la corpo. Et 150 QCM : les questions posées pendant les SEPI, avec leur correction, dans S'entraîner → QCM → Infectiologie → origine « SEPI présentiels » (dont 17 dossiers progressifs)." },
   { date: "2026-11-24", icon: "🍀", title: "Un coffre de bonne chance pour les partiels", to: "/",
     text: "Pour les partiels de jeudi, chaque inscrit reçoit un coffre de bonne chance en ouvrant le site (jusqu'à jeudi soir) : plus de pièces que d'habitude, souvent un gel de série, et peut-être Le Cérébelleux. Inch'Allah on valide tous 💚" },
   { date: "2026-11-24", icon: "🎁", title: "Les coffres arrivent !", to: "/",
