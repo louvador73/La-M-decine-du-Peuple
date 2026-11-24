@@ -9,6 +9,7 @@ function createBackend() {
     // Extrait du catalogue de la migration 20261025050000_shop.sql.
     shop_items: [
       { id: "cadre-soutien", kind: "frame", name: "Soutien", description: "Offert aux personnes qui soutiennent le site par un don.", price: 0, style: { a: "#0f766e", b: "#5eead4", emblem: "soutien", exclusive: true }, available: false, position: 0 },
+      { id: "cadre-tresor", kind: "frame", name: "Trésor", description: "Exclusif : ne s'obtient que dans un coffre 🎁", price: 0, style: { a: "#b45309", b: "#fde68a", emblem: "tresor", exclusive: true, chest: true }, available: false, position: 20 },
       { id: "cadre-pionnier", kind: "frame", name: "Pionnier", description: "Offert aux membres arrivés avant la saison 1.", price: 0, style: { a: "#ca8a04", b: "#fde68a", emblem: "pionnier", exclusive: true }, available: false, position: 0 },
       { id: "cadre-kylian", kind: "frame", name: "Kylian", description: "Avatar cartoon de l'attaquant en bleu, n° 10 dans le dos.", price: 120, style: { a: "#1e3a8a", b: "#fbbf24", emblem: "kylian", emblemPos: "avatar" }, available: true, position: 5 },
       { id: "cadre-president-ecg", kind: "frame", name: "Président de l'ECG", description: "Cadre rouge qui bat comme un cœur.", price: 80, style: { a: "#dc2626", b: "#fca5a5", pulse: true, emblem: "faluche", emblemPos: "top" }, available: true, position: 2 },
@@ -16,7 +17,7 @@ function createBackend() {
       { id: "titre-67ers", kind: "title", name: "67ers", description: "Fierté du Bas-Rhin.", price: 30, style: { a: "#b91c1c" }, available: true, position: 8 },
       { id: "theme-crous", kind: "theme", name: "Abonné du Crous", description: "Bientôt disponible.", price: 150, style: { a: "#0369a1", b: "#7dd3fc" }, available: false, position: 2 },
     ],
-    purchases: [], equipment: [], invite_links: [], user_achievements: [],
+    purchases: [], equipment: [], invite_links: [], user_achievements: [], chests: [],
     promos: [{ id: randomUUID(), name: "D1 2026-2027", created_at: new Date().toISOString() }],
     leaderboard_prizes: [{ rank: 1, label: "Un Collège (livre de médecine) au choix" }, { rank: 2, label: "Lot surprise" }, { rank: 3, label: "Lot surprise" }] };
   const users = new Map(); // email → { id, password }
@@ -145,7 +146,7 @@ function createBackend() {
       return { other_progress: d[mineC ? "opponent_progress" : "challenger_progress"] || 0,
         other_finished: (mineC ? d.opponent_score : d.challenger_score) !== null, total: d.question_ids.length };
     },
-    // Pièces de passage de niveau : même règle que claim_level_rewards() (migration 20261119000000_level_rewards.sql).
+    // Passage de niveau : un coffre par niveau, même règle que claim_level_rewards() (migration 20261124020000_chests.sql).
     claim_level_rewards: (me) => {
       const xp = db.attempts.filter((a) => a.user_id === me).reduce((n, a) => n + 10 + Math.round(10 * a.score), 0)
         + db.quest_claims.filter((c) => c.user_id === me).reduce((n, c) => n + (c.xp || 0), 0)
@@ -155,14 +156,48 @@ function createBackend() {
       while (rest >= 100 * Math.max(1, lvl)) { rest -= 100 * Math.max(1, lvl); lvl++; }
       db.level_rewards = db.level_rewards || {};
       const last = db.level_rewards[me] ?? 0;
-      let total = 0;
+      let made = 0;
       for (let n = Math.max(1, last + 1); n <= lvl; n++) {
-        const coins = Math.min(10, 5 + Math.floor((n - 1) / 2));
-        if (!db.bonuses.some((x) => x.user_id === me && x.id === `niveau-${n}`)) db.bonuses.push({ user_id: me, id: `niveau-${n}`, label: `Niveau ${n}`, coins, created_at: new Date().toISOString() });
-        total += coins;
+        if (!db.chests.some((c) => c.user_id === me && c.source === `niveau-${n}`)) {
+          db.chests.push({ id: randomUUID(), user_id: me, kind: "level", source: `niveau-${n}`, level: n, created_at: new Date().toISOString(), opened_at: null, reward: null });
+          made++;
+        }
       }
       db.level_rewards[me] = Math.max(last, lvl);
-      return total;
+      return made;
+    },
+    // Coffre du jour : quand les 4 quêtes du jour sont réclamées.
+    claim_daily_chest: (me) => {
+      const qs = dailyQuests(me);
+      if (!qs.length || qs.some((q) => !q.claimed)) return 0;
+      if (db.chests.some((c) => c.user_id === me && c.source === `quetes-${today()}`)) return 0;
+      db.chests.push({ id: randomUUID(), user_id: me, kind: "daily", source: `quetes-${today()}`, level: null, created_at: new Date().toISOString(), opened_at: null, reward: null });
+      return 1;
+    },
+    sync_chests: (me) => {
+      SOCIAL.claim_level_rewards(me);
+      SOCIAL.claim_daily_chest(me);
+      return db.chests.filter((c) => c.user_id === me && !c.opened_at);
+    },
+    // Ouverture : contenu fixe pour des tests reproductibles (pièces du niveau, ou 10 pour le coffre du jour) ;
+    // un test peut imposer un skin ou un gel avec db.chestRig = { skin: "<id>" } ou { gel: true }.
+    open_chest: (me, b) => {
+      const c = db.chests.find((x) => x.id === b.p_chest && x.user_id === me) || fail("Coffre introuvable");
+      if (c.opened_at) return c.reward;
+      const coins = c.kind === "level" ? Math.min(10, 5 + Math.floor((c.level - 1) / 2)) : 10;
+      const reward = { coins, jackpot: false };
+      const rig = db.chestRig; db.chestRig = null;
+      if (rig?.skin) {
+        const item = db.shop_items.find((i) => i.id === rig.skin);
+        db.purchases.push({ user_id: me, item_id: item.id, price: 0, created_at: new Date().toISOString() });
+        reward.skin = { id: item.id, name: item.name, style: item.style, exclusive: !!item.style.chest };
+      } else if (rig?.gel) {
+        db.streak_freezes.push({ id: db.streak_freezes.length + 1, user_id: me, price: 0, bought_at: new Date().toISOString(), used_on: null });
+        reward.gel = true;
+      }
+      db.bonuses.push({ user_id: me, id: `coffre-${c.id}`, label: c.kind === "level" ? `Coffre du niveau ${c.level}` : "Coffre du jour", coins, created_at: new Date().toISOString() });
+      c.opened_at = new Date().toISOString(); c.reward = reward;
+      return reward;
     },
     // Flashcards : mêmes règles que la migration 20261119010000_flashcards.sql.
     my_flash_xp: (me) => db.flash_logs.filter((f) => f.user_id === me).reduce((n, f) => n + f.xp, 0),

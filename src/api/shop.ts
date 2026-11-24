@@ -42,15 +42,15 @@ export interface Wallet {
   equipped: Partial<Record<ItemKind, ShopItem>>;
 }
 
-// Pièces de passage de niveau (migration 20261119000000_level_rewards.sql) : la base calcule le niveau
-// d'après l'XP enregistrée et ajoute les pièces des niveaux pas encore récompensés. Renvoie les pièces gagnées.
+// Récompenses de passage de niveau : la base calcule le niveau d'après l'XP enregistrée et crée un coffre
+// par niveau pas encore récompensé (migration 20261124020000_chests.sql ; avant : des pièces). Renvoie le nombre de coffres.
 export async function claimLevelRewards(): Promise<number> {
   return Number(must(await supabase.rpc("claim_level_rewards")) ?? 0);
 }
 
 // Porte-monnaie du joueur : pièces gagnées et offertes moins pièces dépensées (cosmétiques et gels de série), articles possédés et équipés.
 export async function loadWallet(): Promise<Wallet> {
-  await claimLevelRewards().catch(() => 0); // niveaux passés ailleurs (duels, quêtes) : pièces versées avant le calcul
+  await claimLevelRewards().catch(() => 0); // niveaux passés ailleurs (duels, quêtes) : coffres créés
   const [claims, items, purchases, equipment, bonuses, freezes, duelXp, flashXp] = await Promise.all([listClaims(), listItems(), listPurchases(), getEquipment(), listBonuses(), listFreezePrices(), myDuelXp(), myFlashXp().catch(() => 0)]);
   const byId = new Map(items.map((i) => [i.id, i]));
   const equipped: Wallet["equipped"] = {};

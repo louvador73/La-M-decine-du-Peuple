@@ -3,6 +3,8 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { syncAchievements } from "../api/player";
 import { claimQuest, dailyQuests } from "../api/quests";
 import { loadWallet } from "../api/shop";
+import { syncChests } from "../api/chests";
+import { ChestCard } from "../components/Chests";
 import { getStreak } from "../api/streak";
 import { listSheets } from "../api/sheets";
 import { createDuel, myDuels, myFriends, removeFriend, requestFriend, DUEL_LOSS_XP, DUEL_SIZE, DUEL_WIN_XP, type Player } from "../api/social";
@@ -77,6 +79,8 @@ export function HomePage() {
   useEffect(() => {
     if (ready && hash === `#${QUESTS_ANCHOR}`) requestAnimationFrame(() => scrollToQuests());
   }, [ready, hash]);
+  // Coffres à ouvrir (niveaux atteints, quêtes du jour toutes réclamées) : chargés à part, comme les amis.
+  const chests = useAsync(syncChests, []);
   // Amis et duels : chargés à part, la page s'affiche même si cette partie échoue.
   const social = useAsync(async () => {
     const [friends, duels] = await Promise.all([myFriends(), myDuels()]);
@@ -181,6 +185,8 @@ export function HomePage() {
 
       {wallet.bonuses.includes("welcome-pack") && <WelcomePack equipped={equipped.frame?.id === "cadre-pionnier"} />}
 
+      {chests.data && <ChestCard chests={chests.data} onOpened={() => { chests.reload(); daily.reload(); }} />}
+
       <h2 className="quest-heading">Choisis ta quête</h2>
       <div className="quests">
         {quests.map((q) => (
@@ -199,7 +205,7 @@ export function HomePage() {
 
       {social.data && <HomeFriends friends={friends} onChange={social.reload} />}
 
-      <DailyQuests quests={todayQuests} onClaimed={daily.reload} />
+      <DailyQuests quests={todayQuests} onClaimed={() => { daily.reload(); chests.reload(); }} />
 
       <p className="center muted small">
         <Link to="/classement">Voir le classement de ma promo</Link> · <Link to="/progression">Ma progression détaillée</Link>

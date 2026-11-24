@@ -1244,8 +1244,43 @@ function check(cond, msg) {
     check(/Succès caché/.test(await page.textContent("[data-ach=noctambule]")) || await page.isVisible("[data-ach=noctambule].on"), "succès : les succès cachés gardent leur secret");
     await page.screenshot({ path: path.join(OUT, "22-succes.png"), fullPage: true });
     check(celebrations.some((t) => /Niveau|grade/.test(t)), `écran de passage de niveau affiché (${celebrations.join(" | ")})`);
-    check(rewards.some((t) => /\+(5|6|7|8|9|10) pièces/.test(t)), `écran de niveau : pièces gagnées affichées (${rewards.join(" | ")})`);
-    check(backend.db.bonuses.some((b) => /^niveau-\d+$/.test(b.id) && b.coins >= 5 && b.coins <= 10), "passage de niveau : pièces versées (bonus « niveau-N »)");
+    check(rewards.some((t) => /coffre/i.test(t)), `écran de niveau : un coffre annoncé (${rewards.join(" | ")})`);
+    check(backend.db.chests.some((c) => c.kind === "level" && /^niveau-\d+$/.test(c.source)), "passage de niveau : un coffre de niveau créé (plus de pièces directes)");
+
+    // Coffres : carte sur l'accueil, ouverture à toucher, gains versés (pièces, skin exclusif imposé par le test)
+    {
+      // Compte connecté ici : karim. On lui donne un coffre de niveau et un coffre du jour en plus des siens.
+      const karim = backend.db.profiles.find((x) => x.username === "karim").id;
+      for (const [kind, source, level] of [["level", "niveau-99", 99], ["daily", "quetes-test", null]])
+        backend.db.chests.push({ id: require("crypto").randomUUID(), user_id: karim, kind, source, level, created_at: new Date().toISOString(), opened_at: null, reward: null });
+      const mine = backend.db.chests.filter((c) => c.user_id === karim && !c.opened_at);
+      const coinsBefore = backend.db.bonuses.filter((x) => x.id.startsWith("coffre-")).length;
+      backend.db.chestRig = { skin: "cadre-tresor" };
+      await page.goto(BASE + "/");
+      await page.waitForSelector(".chest-card");
+      check(Number(await page.getAttribute(".chest-card", "data-chests")) === mine.length, `coffres : ${mine.length} à ouvrir sur l'accueil`);
+      await page.click(".chest-card button");
+      await page.waitForSelector(".chest-screen .chest-hint:has-text('Touche le coffre')");
+      await page.click(".chest-tap");
+      await page.waitForSelector(".chest-reward .chest-gain.coins");
+      await page.screenshot({ path: path.join(OUT, "23-coffre.png") });
+      check(/Trésor/.test(await page.textContent(".chest-reward")) && /Exclusif coffre/.test(await page.textContent(".chest-reward")),
+        "coffres : skin exclusif gagné et affiché");
+      check(backend.db.purchases.some((x) => x.item_id === "cadre-tresor"), "coffres : le skin gagné est possédé");
+      for (let k = 1; k < mine.length; k++) {
+        await page.click(".chest-screen button:has-text('Coffre suivant')");
+        await page.click(".chest-tap");
+        await page.waitForSelector(".chest-reward .chest-gain.coins");
+      }
+      await page.click(".chest-screen button:has-text('Super')");
+      await page.waitForSelector(".chest-screen", { state: "detached" });
+      await page.waitForSelector(".chest-card", { state: "detached", timeout: 5000 }).catch(() => {});
+      check(backend.db.bonuses.filter((x) => x.id.startsWith("coffre-")).length === coinsBefore + mine.length && await page.locator(".chest-card").count() === 0,
+        "coffres : tous ouverts, pièces versées, la carte disparaît");
+      await page.goto(BASE + "/boutique");
+      await page.waitForSelector("[data-item=cadre-tresor]");
+      check(await page.isVisible("[data-item=cadre-tresor] button:has-text('Équiper')"), "coffres : le skin gagné s'équipe dans la boutique");
+    }
 
     // Onglet « Nouveautés » : un bouton avec le nombre d'annonces nouvelles, la liste s'ouvre au clic
     await page.goto(BASE + "/");

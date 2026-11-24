@@ -126,7 +126,7 @@ export interface ShopItem {
   name: string;
   description: string;
   price: number;
-  style: { a?: string; b?: string; pulse?: boolean; emblem?: string; emblemPos?: "top" | "corner" | "avatar" | "neck"; exclusive?: boolean };
+  style: { a?: string; b?: string; pulse?: boolean; emblem?: string; emblemPos?: "top" | "corner" | "avatar" | "neck"; exclusive?: boolean; chest?: boolean };
   available: boolean;
   available_from?: string | null;
   position: number;
@@ -218,4 +218,21 @@ export interface InviteLink {
   expires_at: string | null;
   active: boolean;
   created_at: string;
+}
+
+// Coffres (migration 20261124020000_chests.sql) : un par niveau atteint, un quand les 4 quêtes du jour sont réclamées.
+export interface Chest {
+  id: string;
+  kind: "level" | "daily";
+  source: string;
+  level: number | null;
+  created_at: string;
+}
+
+export interface ChestReward {
+  coins: number;
+  jackpot?: boolean;
+  gel?: boolean;
+  gel_full?: boolean;
+  skin?: { id: string; name: string; style: ShopItem["style"]; exclusive: boolean };
 }

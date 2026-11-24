@@ -10,7 +10,7 @@ export function setSoundOn(on: boolean) {
   try { localStorage.setItem(KEY, on ? "1" : "0"); } catch { /* navigation privée */ }
 }
 
-export type Fx = "good" | "bad" | "combo" | "level" | "badge";
+export type Fx = "good" | "bad" | "combo" | "level" | "badge" | "chest";
 
 // Notes (Hz) jouées l'une après l'autre pour chaque effet.
 const TUNES: Record<Fx, number[]> = {
@@ -19,6 +19,7 @@ const TUNES: Record<Fx, number[]> = {
   combo: [660, 880, 1175],
   level: [523, 659, 784, 1047],
   badge: [784, 988, 1319],
+  chest: [392, 523, 659, 784, 1047, 1319],
 };
 
 let ctx: AudioContext | null = null;
@@ -30,7 +31,7 @@ export function play(fx: Fx) {
     const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!Ctor) return;
     ctx ??= new Ctor();
-    const step = fx === "level" ? 0.12 : 0.08;
+    const step = fx === "level" || fx === "chest" ? 0.11 : 0.08;
     TUNES[fx].forEach((freq, i) => {
       const osc = ctx!.createOscillator();
       const gain = ctx!.createGain();

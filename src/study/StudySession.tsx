@@ -8,7 +8,7 @@ import { QuestionView } from "../components/QuestionView";
 import { Spinner } from "../components/ui";
 import { clock, fmtScore, plural, whenLabel } from "../lib/format";
 import { bestRun, COMBO_STEPS, comboLabel, play, setSoundOn, soundOn } from "../lib/fx";
-import { levelCoins, levelFor, rankFor, xpFor } from "../lib/game";
+import { levelFor, rankFor, xpFor } from "../lib/game";
 import { emptyAnswer, isAnswered, overrideCorrect, scoreAnswer, type Adjust, type AnswerValue, type Result } from "../lib/scoring";
 import type { Schedule } from "../lib/srs";
 import { shuffleOptions } from "../lib/shuffle";
@@ -326,7 +326,7 @@ export function StudySession({ mode, questions: rawQuestions, tags, timed, seque
       text={rankFor(levelUp) !== rankFor(levelUp - 1)
         ? <>Tu passes <strong>{rankFor(levelUp)}</strong>. Continue comme ça 💪</>
         : <>Tu es toujours <strong>{rankFor(levelUp)}</strong>, encore un peu pour le grade suivant 💪</>}
-      reward={<>+{levelCoins(levelUp)} pièces 🪙</>}
+      reward={<>🎁 Un coffre t'attend sur l'accueil</>}
       share={{ pill: "NIVEAU SUPÉRIEUR", big: String(levelUp), title: rankFor(levelUp), subtitle: `${name} vient de passer niveau ${levelUp} sur La Médecine du Peuple 🔥` }}
       message={`🔥 Je viens de passer niveau ${levelUp} (${rankFor(levelUp)}) sur La Médecine du Peuple ! Viens réviser avec moi et me défier en duel ⚔️`}
       fileName={`niveau-${levelUp}.png`}

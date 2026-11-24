@@ -406,6 +406,35 @@ export const EMBLEMS: Record<string, ReactNode> = {
       <text x="52" y="11"  textAnchor="middle" fontSize="7" fontWeight="900" fontFamily="'Arial Black', Impact, system-ui, sans-serif" fill="#fde047" stroke={INK} strokeWidth="1.5" paintOrder="stroke" strokeLinejoin="round" transform="rotate(8 52 9)">héhé</text>
     </>
   ),
+  // Trésor (exclusif coffres) : coffre ouvert qui déborde de pièces d'or.
+  tresor: (
+    <>
+      <path d="M8 34h48v18a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z" fill="#b45309" {...line} />
+      <path d="M8 42h48M18 34v23M46 34v23" stroke="#fbbf24" strokeWidth="3.4" />
+      <path d="M8 42h48" stroke={INK} strokeWidth="1.4" />
+      <rect x="27" y="38" width="10" height="11" rx="2" fill="#fbbf24" stroke={INK} strokeWidth="2.2" />
+      <circle cx="32" cy="43" r="1.6" fill={INK} />
+      <path d="M10 33q2-11 22-11t22 11" fill="#fde68a" stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+      <g fill="#fbbf24" stroke={INK} strokeWidth="1.8">
+        <ellipse cx="20" cy="28" rx="5" ry="3.4" /><ellipse cx="32" cy="24" rx="5" ry="3.4" /><ellipse cx="44" cy="28" rx="5" ry="3.4" />
+        <ellipse cx="26" cy="20" rx="5" ry="3.4" /><ellipse cx="38" cy="19" rx="5" ry="3.4" />
+      </g>
+      <path d="M8 13q2-8 24-9t24 9l-4 4q-6-5-20-5t-20 5z" fill="#b45309" {...line} strokeWidth="2.4" />
+      <path d="m53 36 1.4 3 3.2.5-2.3 2.2.6 3.2-2.9-1.5-2.9 1.5.6-3.2-2.3-2.2 3.2-.5z" fill="#fff" stroke={INK} strokeWidth="1.2" strokeLinejoin="round" />
+    </>
+  ),
+  // Diamant (exclusif coffres, très rare) : gros diamant bleu glacier qui scintille.
+  diamant: (
+    <>
+      <path d="M14 22 22 10h20l8 12-18 30z" fill="#67e8f9" {...line} />
+      <path d="M14 22h36M22 10l6 12 4-12 4 12 6-12M28 22l4 30 4-30" fill="none" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <path d="M22 10l6 12H14zM36 22l6-12 8 12z" fill="#a5f3fc" />
+      <path d="M28 22h8l-4 30z" fill="#22d3ee" />
+      <path d="M14 22 22 10h20l8 12-18 30z" fill="none" {...line} />
+      <path d="M19 19l4-6" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="m52 8 1.2 2.8 2.8 1.2-2.8 1.2L52 16l-1.2-2.8L48 12l2.8-1.2zM10 40l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z" fill="#fff" stroke={INK} strokeWidth="1" strokeLinejoin="round" />
+    </>
+  ),
   // Stéthoscope : porté autour du cou, les embouts de part et d'autre du badge et le pavillon qui pend dessous.
   stetho: (
     <>
