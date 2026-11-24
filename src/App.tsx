@@ -49,6 +49,7 @@ const ShopPage = lazy(() => import("./pages/ShopPage").then((m) => ({ default: m
 const FeedbackPage = lazy(() => import("./pages/FeedbackPage").then((m) => ({ default: m.FeedbackPage })));
 const RadioAtlasPage = lazy(() => import("./pages/RadioAtlasPage").then((m) => ({ default: m.RadioAtlasPage })));
 const ArticlePage = lazy(() => import("./pages/ArticlePage").then((m) => ({ default: m.ArticlePage })));
+const ReadinessPage = lazy(() => import("./pages/ReadinessPage").then((m) => ({ default: m.ReadinessPage })));
 const SupportPage = lazy(() => import("./pages/SupportPage").then((m) => ({ default: m.SupportPage })));
 
 function Gate() {
@@ -93,6 +94,7 @@ export function App() {
             <Route element={<Layout />}>
               <Route index element={<HomePage />} />
               <Route path="parcours" element={<ParcoursPage />} />
+              <Route path="pret" element={<ReadinessPage />} />
               <Route path="progression" element={<ProgressPage />} />
               <Route path="rangs" element={<RanksPage />} />
               <Route path="succes" element={<AchievementsPage />} />

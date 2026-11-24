@@ -419,6 +419,18 @@ function check(cond, msg) {
       "le QCM signalé (non traité) est retiré de l'ancrage du joueur");
     check(await page.isVisible(".quest.advised[data-quest=ancrage]"), "l'accueil conseille l'ancrage quand des QCM sont dus");
     check(Number(await page.textContent(".player-badge")) >= 0, "niveau du joueur affiché");
+    // « Prêt pour le partiel ? » (25/11) : jauge par UE sur l'accueil, détail par SEPI sur /pret, session « point faible ».
+    await page.waitForSelector("[data-testid=readiness-card]");
+    check(await page.isVisible("[data-testid=readiness-card] .ready-bar"), "accueil : jauge « Prêt pour le partiel ? » par UE");
+    await page.click("[data-testid=readiness-card] >> text=Détail par SEPI");
+    await page.waitForSelector("[data-testid=readiness-ue] .ready-part");
+    check((await page.locator("[data-testid=readiness-ue] .ready-part").count()) > 0, "page « Prêt pour le partiel ? » : une jauge par SEPI");
+    await shot("09b-pret-pour-le-partiel");
+    await page.click("[data-testid=readiness-ue] .ready-part .btn >> nth=0");
+    await page.waitForSelector(".stem");
+    check((await page.textContent("body")).includes("Point faible ·"), "« Travailler » lance une session point faible");
+    await page.click(".nav >> text=Accueil");
+    await page.waitForSelector("[data-quest=ancrage] .quest-count");
     // Parcours façon jeu (onglet à part, pas sur l'accueil) : unités de l'UE, leçons de 10 QCM, la leçon en cours se lance depuis l'onglet.
     check(!(await page.isVisible(".path")), "accueil : le parcours n'encombre plus l'accueil");
     // Cache en mémoire : changer de page ne retélécharge ni la bibliothèque de QCM ni la progression (cartes, historique).

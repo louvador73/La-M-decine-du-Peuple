@@ -1682,3 +1682,31 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
   position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px;
   background: radial-gradient(circle at 50% 30%, rgba(20,137,127,.92), rgba(11,79,74,.96)); animation: fade-in .25s ease-out;
 }
+
+/* « Prêt pour le partiel ? » (25/11) : jauges de maîtrise par UE et par SEPI (src/components/Readiness.tsx). */
+.readiness-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.readiness-head h2 { margin-bottom: 8px; }
+.ready-list, .ready-parts { list-style: none; margin: 0; padding: 0; }
+.ready-list li + li { border-top: 1px solid var(--line); }
+.ready-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; color: inherit; text-decoration: none; }
+.ready-row:hover .ready-title strong { color: var(--accent); }
+.ready-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.ready-title { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.ready-pct { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ready-pct.ready-red { color: var(--bad); }
+.ready-pct.ready-orange { color: var(--warn); }
+.ready-pct.ready-green { color: var(--ok); }
+.ready-bar { height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.ready-bar > span { display: block; height: 100%; border-radius: inherit; transition: width .6s ease; }
+.ready-bar.ready-red > span { background: var(--bad); }
+.ready-bar.ready-orange > span { background: var(--warn); }
+.ready-bar.ready-green > span { background: var(--ok); }
+.ready-countdown { color: var(--text); }
+.ready-go { display: block; text-align: center; margin-top: 10px; white-space: normal; }
+.ready-ue { padding-top: 0; }
+.ready-part { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.ready-part .btn { flex: none; }
+@media (max-width: 520px) {
+  .ready-part { flex-wrap: wrap; }
+  .ready-part .btn { width: 100%; }
+}

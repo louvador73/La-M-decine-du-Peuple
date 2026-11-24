@@ -1,4 +1,6 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { ReadinessCard } from "../components/Readiness";
+import { buildReadiness } from "../lib/readiness";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { syncAchievements } from "../api/player";
 import { claimQuest, dailyQuests } from "../api/quests";
@@ -186,6 +188,8 @@ export function HomePage() {
       {wallet.bonuses.includes("welcome-pack") && <WelcomePack equipped={equipped.frame?.id === "cadre-pionnier"} />}
 
       {chests.data && <ChestCard chests={chests.data} onOpened={() => { chests.reload(); daily.reload(); }} />}
+
+      <ReadinessCard list={buildReadiness(lib.questions, lib.tags, progress.attempts, progress.cards)} />
 
       <h2 className="quest-heading">Choisis ta quête</h2>
       <div className="quests">
