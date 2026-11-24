@@ -127,7 +127,8 @@ export function StudyPage() {
   const set = (p: Partial<Config>) => setCfg((c) => ({ ...c, ...p }));
   const size = cfg.count ? Math.min(cfg.count, pool.length) : pool.length;
   const ueName = cfg.ueId === "all" ? null : lib.tagById.get(cfg.ueId)?.name ?? null;
-  const sepiLabel = (t: Tag) => (ueName ? `SEPI ${sepiNum(t.name)}` : t.name);
+  // « Cardio · SEPI 3 » → « SEPI 3 » ; un tag sans numéro (« Infectio · Poly des profs ») garde son nom après le « · ».
+  const sepiLabel = (t: Tag) => (!ueName ? t.name : /SEPI\s*\d+/i.test(t.name) ? `SEPI ${sepiNum(t.name)}` : t.name.split(" · ").slice(1).join(" · ") || t.name);
 
   function start() {
     // Aléatoire (par défaut) : nouveau tirage à chaque session, les QCM jamais faits passent devant.
