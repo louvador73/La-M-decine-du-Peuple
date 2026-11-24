@@ -11,7 +11,7 @@ export interface NewsItem {
 
 export const NEWS: NewsItem[] = [
   { date: "2026-11-25", icon: "🎯", title: "Prêt pour le partiel ?", to: "/pret",
-    text: "Sur l'accueil, une jauge par matière te montre où tu en es : chaque QCM fait la monter. Touche-la pour le détail par SEPI (rouge, orange, vert) et lance « Point faible » : 20 QCM du SEPI que tu maîtrises le moins, ceux que tu as ratés d'abord. Et le site devrait être nettement plus rapide à charger." },
+    text: "Sur l'accueil, une jauge par matière te montre où tu en es : chaque QCM fait la monter. Avec le compte à rebours jusqu'au partiel de jeudi 9 h. Touche-la pour le détail par SEPI (rouge, orange, vert) et lance « Point faible » : 20 QCM du SEPI que tu maîtrises le moins, ceux que tu as ratés d'abord. Et le site devrait être nettement plus rapide à charger." },
   { date: "2026-11-24", icon: "🏫", title: "Les SEPI présentiels d'infectio", ue: "Infectiologie", to: "/fiches",
     text: "Une synthèse par SEPI présentiel (SEPI 0 à 12) dans Fiches de cours → Infectiologie → « SEPI présentiels », faite d'après les retrans de la corpo. Et 150 QCM : les questions posées pendant les SEPI, avec leur correction, dans S'entraîner → QCM → Infectiologie → origine « SEPI présentiels » (dont 17 dossiers progressifs)." },
   { date: "2026-11-24", icon: "🍀", title: "Un coffre de bonne chance pour les partiels", to: "/",

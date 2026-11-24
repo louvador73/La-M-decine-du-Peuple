@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { ReadinessCard } from "../components/Readiness";
 import { buildReadiness } from "../lib/readiness";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -67,6 +67,8 @@ export function HomePage() {
   const { profile } = useAuth();
   const { lib, error: e1 } = useLibrary();
   const { progress, error: e2 } = useProgress();
+  // Jauge « Prêt pour le partiel ? » : recalculée seulement quand les QCM ou les réponses changent.
+  const readiness = useMemo(() => (lib && progress ? buildReadiness(lib.questions, lib.tags, progress.attempts, progress.cards) : []), [lib, progress]);
   // Accueil épuré : la série et les nouveautés tiennent dans deux pastilles, leur détail s'ouvre au clic.
   const [pop, setPop] = useState<"streak" | "news" | null>(null);
   const [newsSeen] = useState(seenNewsDate);
@@ -189,7 +191,7 @@ export function HomePage() {
 
       {chests.data && <ChestCard chests={chests.data} onOpened={() => { chests.reload(); daily.reload(); }} />}
 
-      <ReadinessCard list={buildReadiness(lib.questions, lib.tags, progress.attempts, progress.cards)} />
+      <ReadinessCard list={readiness} />
 
       <h2 className="quest-heading">Choisis ta quête</h2>
       <div className="quests">

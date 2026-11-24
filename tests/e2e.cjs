@@ -409,6 +409,8 @@ function check(cond, msg) {
 
     // Ancrage : on avance le temps en rendant toutes les cartes dues
     backend.db.cards.forEach((c) => { c.due = new Date(Date.now() - 86400000).toISOString(); });
+    // Partiel dans 2 jours pour les UE (compte à rebours de « Prêt pour le partiel ? », vérifié plus bas).
+    backend.db.tags.filter((t) => t.category === "UE").forEach((t) => { t.exam_at = new Date(Date.now() + 2 * 86400000 + 3600000).toISOString(); });
     await page.reload(); // modification faite directement en base : le cache en mémoire du navigateur repart de zéro
     await page.click(".nav >> text=Accueil");
     await page.waitForSelector("[data-quest=ancrage] .quest-count");
@@ -422,6 +424,11 @@ function check(cond, msg) {
     // « Prêt pour le partiel ? » (25/11) : jauge par UE sur l'accueil, détail par SEPI sur /pret, session « point faible ».
     await page.waitForSelector("[data-testid=readiness-card]");
     check(await page.isVisible("[data-testid=readiness-card] .ready-bar"), "accueil : jauge « Prêt pour le partiel ? » par UE");
+    const cd1 = await page.textContent("[data-testid=exam-countdown] .exam-cd-digits");
+    await page.waitForTimeout(1200);
+    const cd2 = await page.textContent("[data-testid=exam-countdown] .exam-cd-digits");
+    check(/^2jours/.test(cd1.replace(/\s/g, "")) && cd1 !== cd2, `compte à rebours du partiel (jours, heures, minutes, secondes) qui avance : ${cd1.replace(/\s+/g, " ")}`);
+    await shot("09a-accueil-compte-a-rebours");
     await page.click("[data-testid=readiness-card] >> text=Détail par SEPI");
     await page.waitForSelector("[data-testid=readiness-ue] .ready-part");
     check((await page.locator("[data-testid=readiness-ue] .ready-part").count()) > 0, "page « Prêt pour le partiel ? » : une jauge par SEPI");

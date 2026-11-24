@@ -1710,3 +1710,14 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
   .ready-part { flex-wrap: wrap; }
   .ready-part .btn { width: 100%; }
 }
+
+/* Compte à rebours du partiel (25/11) : `ExamCountdown` de src/components/Readiness.tsx. */
+.exam-countdown { text-align: center; background: var(--accent-soft); border-radius: var(--radius); padding: 14px 10px 12px; margin: 4px 0 8px; }
+.exam-cd-title { font-weight: 800; color: var(--accent); margin-bottom: 8px; }
+.exam-cd-digits { display: flex; justify-content: center; gap: 8px; }
+.exam-cd-cell { display: flex; flex-direction: column; align-items: center; min-width: 64px; background: var(--surface); border-radius: 12px; padding: 8px 6px; box-shadow: var(--shadow); }
+.exam-cd-cell strong { font-size: 32px; line-height: 1; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--text); }
+.exam-cd-cell small { margin-top: 4px; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.exam-cd-when { margin-top: 8px; }
+.exam-cd-when::first-letter { text-transform: uppercase; }
+@media (max-width: 420px) { .exam-cd-cell { min-width: 0; flex: 1; } .exam-cd-cell strong { font-size: 26px; } }

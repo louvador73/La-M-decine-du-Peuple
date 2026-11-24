@@ -1,4 +1,4 @@
-import { lazy } from "react";
+import { lazy, useEffect } from "react";
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { AuthProvider, useAuth } from "./auth/AuthProvider";
 import { Layout } from "./components/Layout";
@@ -52,6 +52,56 @@ const ArticlePage = lazy(() => import("./pages/ArticlePage").then((m) => ({ defa
 const ReadinessPage = lazy(() => import("./pages/ReadinessPage").then((m) => ({ default: m.ReadinessPage })));
 const SupportPage = lazy(() => import("./pages/SupportPage").then((m) => ({ default: m.SupportPage })));
 
+// Préchargement (25/11) : une fois l'accueil affiché, le navigateur télécharge les autres pages pendant qu'il ne fait rien,
+// pour que la première ouverture de chaque page soit instantanée (sans le rond de chargement du découpage en pages).
+const PAGES = [
+  () => import("./admin/AdminLayout"),
+  () => import("./admin/BanksAdmin"),
+  () => import("./admin/CasesAdmin"),
+  () => import("./admin/EcgAdmin"),
+  () => import("./admin/FeedbackAdmin"),
+  () => import("./admin/ImportAdmin"),
+  () => import("./admin/InvitesAdmin"),
+  () => import("./admin/PromosAdmin"),
+  () => import("./admin/QuestionEditor"),
+  () => import("./admin/QuestionsAdmin"),
+  () => import("./admin/ReportsAdmin"),
+  () => import("./admin/SheetsAdmin"),
+  () => import("./admin/TagsAdmin"),
+  () => import("./admin/UsersAdmin"),
+  () => import("./pages/AchievementsPage"),
+  () => import("./pages/AncragePage"),
+  () => import("./pages/ArticlePage"),
+  () => import("./pages/CasesPage"),
+  () => import("./pages/DuelPlayPage"),
+  () => import("./pages/DuelsPage"),
+  () => import("./pages/EcgAtlasPage"),
+  () => import("./pages/FeedbackPage"),
+  () => import("./pages/FlashcardsPage"),
+  () => import("./pages/GramGamePage"),
+  () => import("./pages/LeaderboardPage"),
+  () => import("./pages/ParcoursPage"),
+  () => import("./pages/PlayerPage"),
+  () => import("./pages/ProgressPage"),
+  () => import("./pages/RadioAtlasPage"),
+  () => import("./pages/RanksPage"),
+  () => import("./pages/ReadinessPage"),
+  () => import("./pages/RecapPage"),
+  () => import("./pages/SheetsPage"),
+  () => import("./pages/ShopPage"),
+  () => import("./pages/SupportPage"),
+  () => import("./pages/ToolsPage"),
+  () => import("./pages/VocabPage"),
+];
+function usePreloadPages() {
+  useEffect(() => {
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+    const idle = (cb: () => void) => (w.requestIdleCallback ? w.requestIdleCallback(cb, { timeout: 4000 }) : window.setTimeout(cb, 1500));
+    const t = window.setTimeout(() => idle(() => { PAGES.forEach((load) => { load().catch(() => undefined); }); }), 1500);
+    return () => window.clearTimeout(t);
+  }, []);
+}
+
 function Gate() {
   const { loading, session, profile } = useAuth();
   if (loading) return <div className="wrap"><Spinner /></div>;
@@ -84,6 +134,7 @@ function NotConfigured() {
 }
 
 export function App() {
+  usePreloadPages();
   if (!isConfigured) return <NotConfigured />;
   return (
     <AuthProvider>

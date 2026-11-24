@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { Attempt, Card, Question, Tag } from "../types";
-import { buildReadiness, daysUntil, readyLevel, weakSession } from "./readiness";
+import { buildReadiness, examTime, readyLevel, weakSession } from "./readiness";
 
-const ue: Tag = { id: "ue", name: "Cardiologie", category: "UE", color: null, level: "D1", exam_date: "2026-12-10" };
+const ue: Tag = { id: "ue", name: "Cardiologie", category: "UE", color: null, level: "D1", exam_at: "2026-12-10T08:00:00Z" };
 const s1: Tag = { id: "s1", name: "Cardio · SEPI 1", category: "SEPI", color: null };
 const s2: Tag = { id: "s2", name: "Cardio · SEPI 2", category: "SEPI", color: null };
 const q = (id: string, tags: string[], case_id: string | null = null): Question => ({
@@ -40,7 +40,7 @@ describe("prêt pour le partiel", () => {
     expect(sepi1.total).toBe(10);
     expect(sepi1.mastery).toBeCloseTo(0.15);
     expect(r.parts.find((p) => p.key === "autres")?.title).toBe("Autres QCM");
-    expect(r.daysLeft).toBe(15);
+    expect(r.examAt).toBe(Date.parse("2026-12-10T08:00:00Z"));
   });
 
   it("point faible = SEPI le moins maîtrisé d'au moins 5 QCM ; session : ratés, puis jamais faits, puis réussis", () => {
@@ -58,8 +58,8 @@ describe("prêt pour le partiel", () => {
 
   it("UE trop petite : pas de jauge ; partiel passé : pas de compte à rebours", () => {
     expect(buildReadiness(questions.slice(0, 5), tags, [], [], NOW)).toEqual([]);
-    expect(daysUntil("2026-11-20", NOW)).toBeNull();
-    expect(daysUntil("2026-11-25", NOW)).toBe(0);
-    expect(daysUntil(null, NOW)).toBeNull();
+    expect(examTime("2026-11-20T08:00:00Z", NOW.getTime())).toBeNull();
+    expect(examTime("2026-11-26T08:00:00Z", NOW.getTime())).toBe(Date.parse("2026-11-26T08:00:00Z"));
+    expect(examTime(null, NOW.getTime())).toBeNull();
   });
 });

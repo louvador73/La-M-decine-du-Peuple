@@ -1,6 +1,6 @@
 // « Prêt pour le partiel ? » (25/11, demande de Lounis) : une jauge de maîtrise par UE et par SEPI, et un bouton
 // « Travailler mon point faible ». Tout est calculé dans le navigateur à partir de la bibliothèque et des réponses
-// du joueur (aucune table) ; seule la date du partiel vient de la base (tags.exam_date, sur les tags d'UE).
+// du joueur (aucune table) ; seule la date du partiel vient de la base (tags.exam_at, sur les tags d'UE).
 //
 // Maîtrise d'un QCM : la note de la dernière réponse (0 à 1) ; jamais fait = 0 ; ancré = 1.
 // Maîtrise d'un SEPI ou d'une UE : moyenne sur ses QCM isolés (les questions de dossiers progressifs n'y entrent pas,
@@ -26,7 +26,7 @@ export interface UeReadiness {
   done: number;
   mastery: number;
   level: ReadyLevel;
-  daysLeft: number | null; // jours avant le partiel (0 = aujourd'hui), null si pas de date ou partiel passé
+  examAt: number | null;   // heure du partiel (ms), null si pas de date ou partiel passé
   parts: ReadyPart[];      // du plus faible au plus fort
   weakest: ReadyPart | null;
 }
@@ -57,15 +57,10 @@ function partTitle(name: string): string {
 
 const byName = (a: string, b: string) => a.localeCompare(b, "fr", { numeric: true, sensitivity: "base" });
 
-/** Jours entiers (heure de Paris non nécessaire : on compare des dates de calendrier locales) entre aujourd'hui et la date du partiel. */
-export function daysUntil(examDate: string | null | undefined, now = new Date()): number | null {
-  if (!examDate) return null;
-  const [y, m, d] = examDate.slice(0, 10).split("-").map(Number);
-  if (!y || !m || !d) return null;
-  const exam = Date.UTC(y, m - 1, d);
-  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-  const days = Math.round((exam - today) / 86_400_000);
-  return days < 0 ? null : days;
+/** Heure du partiel (ms) si elle est à venir, sinon null. */
+export function examTime(examAt: string | null | undefined, now = Date.now()): number | null {
+  const t = examAt ? Date.parse(examAt) : NaN;
+  return Number.isFinite(t) && t > now ? t : null;
 }
 
 function summarize(questions: Question[], last: Map<string, Attempt>, cards: Map<string, Card>) {
@@ -104,10 +99,10 @@ export function buildReadiness(questions: Question[], tags: Tag[], attempts: Att
       .sort((a, b) => a.mastery - b.mastery || byName(a.title, b.title));
     const s = summarize(qs, last, cards);
     const weakest = parts.find((p) => p.total >= MIN_PART_QCM && p.mastery < 1) ?? null;
-    out.push({ ue, ...s, daysLeft: daysUntil(ue.exam_date, now), parts, weakest });
+    out.push({ ue, ...s, examAt: examTime(ue.exam_at, now.getTime()), parts, weakest });
   }
   // Partiel le plus proche d'abord, puis l'UE la moins maîtrisée.
-  return out.sort((a, b) => (a.daysLeft ?? 9999) - (b.daysLeft ?? 9999) || a.mastery - b.mastery || byName(a.ue.name, b.ue.name));
+  return out.sort((a, b) => (a.examAt ?? Infinity) - (b.examAt ?? Infinity) || a.mastery - b.mastery || byName(a.ue.name, b.ue.name));
 }
 
 /**

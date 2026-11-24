@@ -31,7 +31,7 @@ export interface Tag {
   category: string;
   color: string | null;
   level?: string | null; // année d'études (D1, P2…) pour les tags d'UE
-  exam_date?: string | null; // date du partiel (AAAA-MM-JJ), tags d'UE seulement : compte à rebours de « Prêt pour le partiel ? »
+  exam_at?: string | null; // date et heure du partiel (tags d'UE) : compte à rebours de « Prêt pour le partiel ? »
 }
 
 export interface Bank {

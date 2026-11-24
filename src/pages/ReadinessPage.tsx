@@ -3,7 +3,7 @@
 // ?travailler=<clé du SEPI> lance directement la session (bouton de l'accueil).
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { UeDetail } from "../components/Readiness";
+import { ExamCountdown, UeDetail } from "../components/Readiness";
 import { ErrorBox, Spinner } from "../components/ui";
 import { buildReadiness, weakSession, type ReadyPart, type UeReadiness } from "../lib/readiness";
 import { useLibrary, useProgress } from "../lib/useLibrary";
@@ -55,6 +55,10 @@ export function ReadinessPage() {
         100 %). Chaque QCM fait monter la jauge. « Point faible » lance 20 QCM du SEPI le moins maîtrisé : ceux que tu as ratés
         d'abord, puis ceux que tu n'as jamais faits.
       </p>
+      {(() => {
+        const at = list.reduce<number | null>((m, u) => (u.examAt !== null && (m === null || u.examAt < m) ? u.examAt : m), null);
+        return at !== null && <div className="card"><ExamCountdown at={at} ues={list.filter((u) => u.examAt === at).map((u) => u.ue.name)} /></div>;
+      })()}
       {!list.length && <div className="card muted">Pas encore assez de QCM dans tes matières pour calculer une jauge.</div>}
       {ordered.map((u) => <UeDetail key={u.ue.id} u={u} onWork={(p) => work(u, p)} />)}
     </>
