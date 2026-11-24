@@ -10,8 +10,10 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-24", icon: "🍀", title: "Un coffre de bonne chance pour les partiels", to: "/",
+    text: "Pour les partiels de jeudi, chaque inscrit reçoit un coffre de bonne chance en ouvrant le site (jusqu'à jeudi soir) : plus de pièces que d'habitude, souvent un gel de série, et peut-être Le Cérébelleux. Inch'Allah on valide tous 💚" },
   { date: "2026-11-24", icon: "🎁", title: "Les coffres arrivent !", to: "/",
-    text: "Chaque niveau gagné et chaque journée où tu réclames tes 4 quêtes du jour te donnent un coffre à ouvrir sur l'accueil. Dedans : des pièces (parfois un jackpot ×3), des gels de série… et avec de la chance un skin de la boutique, voire un des skins exclusifs aux coffres (Trésor, Diamant)." },
+    text: "Chaque niveau gagné et chaque journée où tu réclames tes 4 quêtes du jour te donnent un coffre à ouvrir sur l'accueil. Dedans : des pièces (parfois un jackpot ×3), des gels de série… et avec de la chance un skin de la boutique, voire le skin exclusif aux coffres : Le Cérébelleux 🧠🤭." },
   { date: "2026-11-24", icon: "📋", title: "L'énoncé du cas dans la correction des dossiers", to: "/libre",
     text: "Vous l'avez demandé : dans la correction d'un dossier progressif (à la fin du mode examen ou avec « Voir la correction »), chaque question dépliée rappelle maintenant l'énoncé du cas clinique au-dessus. Plus besoin de se souvenir du contexte après une grosse série." },
   { date: "2026-11-24", icon: "🫀", title: "Où trouver l'épreuve blanche de cardio ?", ue: "Cardiologie", to: "/dossiers?dossier=3a7ce75e-bc01-401d-950f-795ef3435722",

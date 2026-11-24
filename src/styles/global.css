@@ -1656,10 +1656,12 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
 .chest-tap.closed .chest-art { animation: chest-wiggle 1.4s ease-in-out infinite; }
 .chest-tap.opening .chest-art { animation: chest-shake .12s linear infinite; }
 .chest-tap:disabled { cursor: default; }
-.chest-art .chest-lid { transform-box: fill-box; transform-origin: 0% 100%; transition: transform .45s cubic-bezier(.2,1.6,.4,1); }
-.chest-art.open .chest-lid { transform: rotate(-38deg) translate(-2px, -6px); }
-.chest-art .chest-glow { transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .5s ease-out; }
+.chest-art .chest-lid { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .45s cubic-bezier(.2,1.6,.4,1); }
+.chest-art.open .chest-lid { transform: translate(0, -10px) rotate(-12deg); }
+.chest-art .chest-glow { transform-box: fill-box; transform-origin: center; transform: scale(.55, .3); opacity: .85; transition: transform .5s ease-out; }
 .chest-art.open .chest-glow { transform: scale(1.15); animation: chest-glow 1.6s ease-in-out infinite alternate; }
+.chest-art .chest-seam { stroke-width: 1.4; transition: stroke-width .3s; }
+.chest-art.open .chest-seam { stroke-width: 2.8; }
 @keyframes chest-wiggle { 0%, 70%, 100% { transform: rotate(0); } 75% { transform: rotate(-6deg); } 80% { transform: rotate(6deg); } 85% { transform: rotate(-4deg); } 90% { transform: rotate(3deg); } }
 @keyframes chest-shake { 0% { transform: translate(0, 0) rotate(0); } 25% { transform: translate(-2px, 1px) rotate(-3deg); } 50% { transform: translate(2px, -1px) rotate(3deg); } 75% { transform: translate(-1px, -1px) rotate(-2deg); } }
 @keyframes chest-glow { from { opacity: .6; } to { opacity: 1; } }

@@ -9,7 +9,7 @@ function createBackend() {
     // Extrait du catalogue de la migration 20261025050000_shop.sql.
     shop_items: [
       { id: "cadre-soutien", kind: "frame", name: "Soutien", description: "Offert aux personnes qui soutiennent le site par un don.", price: 0, style: { a: "#0f766e", b: "#5eead4", emblem: "soutien", exclusive: true }, available: false, position: 0 },
-      { id: "cadre-tresor", kind: "frame", name: "Trésor", description: "Exclusif : ne s'obtient que dans un coffre 🎁", price: 0, style: { a: "#b45309", b: "#fde68a", emblem: "tresor", exclusive: true, chest: true }, available: false, position: 20 },
+      { id: "cadre-cerebelleux", kind: "frame", name: "Le Cérébelleux", description: "Exclusif : ne s'obtient que dans un coffre 🎁", price: 0, style: { a: "#059669", b: "#a7f3d0", emblem: "cerebelleux", emblemPos: "avatar", exclusive: true, chest: true }, available: false, position: 20 },
       { id: "cadre-pionnier", kind: "frame", name: "Pionnier", description: "Offert aux membres arrivés avant la saison 1.", price: 0, style: { a: "#ca8a04", b: "#fde68a", emblem: "pionnier", exclusive: true }, available: false, position: 0 },
       { id: "cadre-kylian", kind: "frame", name: "Kylian", description: "Avatar cartoon de l'attaquant en bleu, n° 10 dans le dos.", price: 120, style: { a: "#1e3a8a", b: "#fbbf24", emblem: "kylian", emblemPos: "avatar" }, available: true, position: 5 },
       { id: "cadre-president-ecg", kind: "frame", name: "Président de l'ECG", description: "Cadre rouge qui bat comme un cœur.", price: 80, style: { a: "#dc2626", b: "#fca5a5", pulse: true, emblem: "faluche", emblemPos: "top" }, available: true, position: 2 },
@@ -184,7 +184,7 @@ function createBackend() {
     open_chest: (me, b) => {
       const c = db.chests.find((x) => x.id === b.p_chest && x.user_id === me) || fail("Coffre introuvable");
       if (c.opened_at) return c.reward;
-      const coins = c.kind === "level" ? Math.min(10, 5 + Math.floor((c.level - 1) / 2)) : 10;
+      const coins = c.kind === "level" ? Math.min(10, 5 + Math.floor((c.level - 1) / 2)) : c.kind === "gift" ? 20 : 10;
       const reward = { coins, jackpot: false };
       const rig = db.chestRig; db.chestRig = null;
       if (rig?.skin) {
@@ -195,7 +195,7 @@ function createBackend() {
         db.streak_freezes.push({ id: db.streak_freezes.length + 1, user_id: me, price: 0, bought_at: new Date().toISOString(), used_on: null });
         reward.gel = true;
       }
-      db.bonuses.push({ user_id: me, id: `coffre-${c.id}`, label: c.kind === "level" ? `Coffre du niveau ${c.level}` : "Coffre du jour", coins, created_at: new Date().toISOString() });
+      db.bonuses.push({ user_id: me, id: `coffre-${c.id}`, label: c.kind === "level" ? `Coffre du niveau ${c.level}` : c.kind === "gift" ? (c.title || "Coffre cadeau") : "Coffre du jour", coins, created_at: new Date().toISOString() });
       c.opened_at = new Date().toISOString(); c.reward = reward;
       return reward;
     },

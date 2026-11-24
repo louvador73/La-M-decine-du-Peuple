@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Link } from "react-router-dom";
 import { openChest } from "../api/chests";
 import { play } from "../lib/fx";
@@ -7,22 +7,65 @@ import type { Chest, ChestReward, ShopItem } from "../types";
 import { Confetti } from "./Celebrate";
 import { LevelBadge } from "./Cosmetics";
 
-// Coffre dessiné : couvercle qui s'ouvre (classe « open »), or pour un coffre de niveau, vert canard pour le coffre du jour.
-export function ChestArt({ kind, open = false, size = 140 }: { kind: Chest["kind"]; open?: boolean; size?: number }) {
-  const [wood, band] = kind === "level" ? ["#b45309", "#fbbf24"] : ["#0f766e", "#e2e8f0"];
-  const ink = "#1e1b2e";
+// Coffres dessinés : caisse à cadre métallique cloutée, lumière qui s'échappe, posée sur un coussin.
+// Or pour le coffre de niveau, vert canard pour le coffre du jour, bleu glacier avec un trèfle pour le coffre cadeau.
+const LOOK: Record<Chest["kind"], { panel: [string, string]; metal: [string, string]; glow: string; cushion: [string, string]; mark: "star" | "check" | "clover" }> = {
+  level: { panel: ["#fde68a", "#f59e0b"], metal: ["#a16207", "#713f12"], glow: "#fef08a", cushion: ["#dc2626", "#7f1d1d"], mark: "star" },
+  daily: { panel: ["#99f6e4", "#14b8a6"], metal: ["#475569", "#1e293b"], glow: "#5eead4", cushion: ["#e11d48", "#881337"], mark: "check" },
+  gift: { panel: ["#e0f2fe", "#7dd3fc"], metal: ["#64748b", "#334155"], glow: "#67e8f9", cushion: ["#2563eb", "#1e3a8a"], mark: "clover" },
+};
+const INK = "#1e1b2e";
+
+function Stud({ x, y, metal }: { x: number; y: number; metal: [string, string] }) {
   return (
-    <svg className={"chest-art" + (open ? " open" : "")} width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
-      <g className="chest-glow"><circle cx="32" cy="34" r="26" fill="#fde68a" opacity=".55" /></g>
-      <path d="M10 32h44v20a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z" fill={wood} stroke={ink} strokeWidth="2.6" strokeLinejoin="round" />
-      <path d="M10 40h44M18 32v24M46 32v24" stroke={band} strokeWidth="3" />
-      <rect x="27" y="36" width="10" height="11" rx="2" fill={band} stroke={ink} strokeWidth="2" />
-      <circle cx="32" cy="41" r="1.6" fill={ink} />
+    <g>
+      <rect x={x} y={y} width="6" height="6" rx="1" fill={metal[1]} stroke={INK} strokeWidth="1.1" />
+      <path d={`M${x} ${y}L${x + 3} ${y + 3}L${x + 6} ${y}Z`} fill="#fff" opacity=".45" />
+      <path d={`M${x} ${y}L${x + 3} ${y + 3}L${x} ${y + 6}Z`} fill={metal[0]} opacity=".9" />
+    </g>
+  );
+}
+
+function Mark({ kind }: { kind: "star" | "check" | "clover" }) {
+  if (kind === "star") return <path d="M36 45.6l1 2.2 2.4.3-1.8 1.6.5 2.4-2.1-1.2-2.1 1.2.5-2.4-1.8-1.6 2.4-.3z" fill="#fff" stroke={INK} strokeWidth=".7" />;
+  if (kind === "check") return <path d="M33.6 49l1.8 1.8 3.2-3.6" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />;
+  return (
+    <g>
+      {[[0, -1.4], [1.4, 0], [0, 1.4], [-1.4, 0]].map(([dx, dy]) => <circle key={`${dx}${dy}`} cx={36 + dx} cy={49 + dy} r="1.55" fill="#4ade80" stroke={INK} strokeWidth=".6" />)}
+      <circle cx="36" cy="49" r=".7" fill="#166534" />
+    </g>
+  );
+}
+
+export function ChestArt({ kind, open = false, size = 140 }: { kind: Chest["kind"]; open?: boolean; size?: number }) {
+  const k = LOOK[kind] ?? LOOK.gift;
+  const u = useId().replace(/:/g, "");
+  return (
+    <svg className={"chest-art" + (open ? " open" : "")} width={size} height={size * 80 / 72} viewBox="0 0 72 80" aria-hidden="true">
+      <defs>
+        <linearGradient id={`pn${u}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={k.panel[0]} /><stop offset="1" stopColor={k.panel[1]} /></linearGradient>
+        <linearGradient id={`mt${u}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={k.metal[0]} /><stop offset="1" stopColor={k.metal[1]} /></linearGradient>
+        <linearGradient id={`cu${u}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={k.cushion[0]} /><stop offset="1" stopColor={k.cushion[1]} /></linearGradient>
+        <radialGradient id={`gl${u}`} cx=".5" cy=".5" r=".5"><stop offset="0" stopColor="#fff" /><stop offset=".35" stopColor={k.glow} /><stop offset="1" stopColor={k.glow} stopOpacity="0" /></radialGradient>
+      </defs>
+      <path d="M6 66q30-7 60 0l2 6q-32 6-64 0z" fill={`url(#cu${u})`} stroke={INK} strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M7 67q29-5 58 0" stroke="#fbbf24" strokeWidth="1.2" fill="none" />
+      <g fill="#fbbf24" stroke={INK} strokeWidth=".7"><path d="M4 70l-2 6 3-1z" /><path d="M68 70l2 6-3-1z" /></g>
+      <ellipse className="chest-glow" cx="36" cy="38" rx="30" ry="16" fill={`url(#gl${u})`} />
+      <path d="M10 39h52v22a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z" fill={`url(#mt${u})`} stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M16 42h40v17H16z" fill={`url(#pn${u})`} stroke={INK} strokeWidth="1.2" />
+      <path d="M16 42h40l-3 3H19z" fill="#fff" opacity=".35" />
+      <path d="M30 42h12v12l-6 4-6-4z" fill={`url(#mt${u})`} stroke={INK} strokeWidth="1.2" strokeLinejoin="round" />
+      <Mark kind={k.mark} />
+      <Stud x={10.5} y={39.5} metal={k.metal} /><Stud x={55.5} y={39.5} metal={k.metal} />
+      <Stud x={10.5} y={57.5} metal={k.metal} /><Stud x={55.5} y={57.5} metal={k.metal} />
       <g className="chest-lid">
-        <path d="M10 32v-6q0-12 22-12t22 12v6z" fill={wood} stroke={ink} strokeWidth="2.6" strokeLinejoin="round" />
-        <path d="M18 31V17.6M46 31V17.6" stroke={band} strokeWidth="3" />
-        <path d="M14 22q6-6 14-6.6" stroke="#fff" strokeWidth="2" opacity=".45" fill="none" strokeLinecap="round" />
+        <path d="M10 38V27q0-12 26-12t26 12v11z" fill={`url(#mt${u})`} stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+        <path d="M17 36V28q0-7 19-7t19 7v8z" fill={`url(#pn${u})`} stroke={INK} strokeWidth="1.2" />
+        <path d="M19 29q4-5 15-5.6" stroke="#fff" strokeWidth="1.6" opacity=".6" fill="none" strokeLinecap="round" />
+        <Stud x={10.5} y={30.5} metal={k.metal} /><Stud x={55.5} y={30.5} metal={k.metal} /><Stud x={33} y={14.5} metal={k.metal} />
       </g>
+      <path className="chest-seam" d="M12 38.6h48" stroke={k.glow} strokeWidth="1.6" strokeLinecap="round" />
     </svg>
   );
 }
@@ -30,6 +73,7 @@ export function ChestArt({ kind, open = false, size = 140 }: { kind: Chest["kind
 const TITLE: Record<Chest["kind"], (c: Chest) => string> = {
   level: (c) => `Coffre du niveau ${c.level}`,
   daily: () => "Coffre des quêtes du jour",
+  gift: (c) => c.title ?? "Coffre cadeau",
 };
 
 // Carte de l'accueil : les coffres à ouvrir, puis l'écran d'ouverture.
@@ -98,7 +142,7 @@ export function ChestOpener({ chests, onClose }: { chests: Chest[]; onClose: () 
       <div className="celebrate-card chest-box">
         <span className="celebrate-pill">{TITLE[chest.kind](chest)}{list.length > 1 ? ` · ${i + 1}/${list.length}` : ""}</span>
         <button type="button" className={`chest-tap ${phase}`} onClick={open} disabled={phase !== "closed"} aria-label="Ouvrir le coffre">
-          <ChestArt kind={chest.kind} open={phase === "open"} />
+          <ChestArt kind={chest.kind} open={phase === "open"} size={180} />
         </button>
         {phase === "closed" && <p className="chest-hint">Touche le coffre pour l'ouvrir</p>}
         {phase === "opening" && <p className="chest-hint">…</p>}

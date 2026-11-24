@@ -223,9 +223,10 @@ export interface InviteLink {
 // Coffres (migration 20261124020000_chests.sql) : un par niveau atteint, un quand les 4 quêtes du jour sont réclamées.
 export interface Chest {
   id: string;
-  kind: "level" | "daily";
+  kind: "level" | "daily" | "gift";
   source: string;
   level: number | null;
+  title?: string | null;
   created_at: string;
 }
 
