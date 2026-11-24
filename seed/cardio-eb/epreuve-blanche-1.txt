@@ -68,7 +68,7 @@ Q Concernant les malaises de Mme L., quelles sont les propositions exactes ?
 - La reprise de conscience rapide permet d'écarter une origine cardiaque | Faux : une syncope est par définition résolutive ; la récupération rapide n'écarte pas une cause cardiaque, et le rétrécissement aortique expose au risque de mort subite.
 + Il s'agit de syncopes | Vrai : perte de connaissance transitoire, spontanée et résolutive, en rapport avec une hypoxie cérébrale globale.
 ! Triade fonctionnelle du rétrécissement aortique serré : angor, dyspnée, syncope d'effort ; risque de mort subite.
-Q* Quel est le stade de la classification de la NYHA de Mme L. aujourd'hui ?
+Q* Quel est le stade de la classification de la NYHA (New York Heart Association) de Mme L. aujourd'hui ?
 - Stade I | Faux : aucune gêne sauf pour des efforts importants et inhabituels.
 - Stade II | Faux : limitation à l'effort (marche rapide, escaliers) : c'était son stade il y a six mois.
 + Stade III | Vrai : limitation lors des gestes de la vie courante (toilette, habillage, préparation des repas) ; survie à un an d'environ 75 %.
