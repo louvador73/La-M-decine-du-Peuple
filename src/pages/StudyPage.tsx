@@ -205,7 +205,7 @@ export function StudyPage() {
                   onClick={() => set({ ueId: u.id, sourceId: "all", sepiId: "all", difficulty: "all", annaleId: "" })}>
                   <SubjectIcon name={u.name} />
                   <span className="subject-name">{u.label}</span>
-                  <span className="muted small">{plural(u.n, "QCM")}</span>
+                  <span className="muted small">{u.n > 0 ? plural(u.n, "QCM") : plural(new Set(all.filter((q) => q.case_id && has(q, u.id)).map((q) => q.case_id)).size, "dossier")}</span>
                 </button>
               ))}
           </div>
