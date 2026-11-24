@@ -210,7 +210,7 @@ export const EMBLEMS: Record<string, ReactNode> = {
     </>
   ),
   // Oussama version Saiyan (25/11, demande de Lounis) : même visage qu'« Oussama » (lunettes, barbe), cheveux dorés
-  // en pics, yeux qui brillent, aura verte de puissance et maillot vert déchiré, pierres qui s'envolent.
+  // en pics, yeux qui brillent, aura verte de puissance, tenue verte à col, pierres qui s'envolent.
   oussama_saiyan: (
     <>
       <defs>
@@ -226,12 +226,11 @@ export const EMBLEMS: Record<string, ReactNode> = {
       <path d="M12 8l2 5-2 3 3 4M54 10l-2 4 3 3-2 5M6 30l3 2-1 4 3 2M58 32l-3 2 2 3-3 3" stroke="#f0fdf4" strokeWidth="1" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
       <path d="M10 40q-3-8 1-15-1 5 2 7 0-6 4-9-1 6 1 9zM54 40q3-8-1-15 1 5-2 7 0-6-4-9 1 6-1 9z" fill="#bbf7d0" opacity=".85"/>
       <g fill="#a8a29e" stroke={INK} strokeWidth="1" strokeLinejoin="round"><path d="M5 50l3-2 3 1-1 3-4 1z"/><path d="M55 46l3-1 2 2-2 3-3-1z"/><path d="M50 6l2-1 1.6 1.4-1 1.8-2-.2z"/></g>
-      <path d="M2 66q0-12 9-16 5-2 9-2l12 5 12-5q4 0 9 2 9 4 9 16z" fill="url(#ssj-skin)" stroke={INK} strokeWidth="2.4" strokeLinejoin="round"/>
-      <path d="M2 66q1-9 7-13l4 3 2-4 3 5 2-3 3 6 3-3 3 4 1-3 2 8zM62 66q-1-9-7-13l-4 3-2-4-3 5-2-3-3 6-3-3-3 4-1-3-2 8z" fill="#15803d" stroke={INK} strokeWidth="2" strokeLinejoin="round"/>
-      <path d="M20 58q6 4 11 1M44 58q-6 4-11 1" stroke="#9a5b3c" strokeWidth="1.1" fill="none" strokeLinecap="round"/>
-      <path d="M32 58v6" stroke="#9a5b3c" strokeWidth="1.2" strokeLinecap="round"/>
+      <path d="M2 66q0-12 9-16 5-2 9-2l12 5 12-5q4 0 9 2 9 4 9 16z" fill="#15803d" stroke={INK} strokeWidth="2.4" strokeLinejoin="round"/>
+      <path d="M21 49l11 6 11-6 2 3-13 7-13-7z" fill="#166534" stroke={INK} strokeWidth="1.6" strokeLinejoin="round"/>
+      <path d="M32 59v7M14 54q-2 5-2 12M50 54q2 5 2 12" stroke="#14532d" strokeWidth="1.4" fill="none" strokeLinecap="round"/>
+      <path d="M7 55q3-4 8-5" stroke="#4ade80" strokeWidth="1.2" fill="none" strokeLinecap="round" opacity=".8"/>
       <path d="M26.5 40h11v9.5q-5.5 2.5-11 0z" fill="#d49a73" stroke={INK} strokeWidth="2" strokeLinejoin="round"/>
-      <path d="M26 48l-2 4M38 48l2 4" stroke="#9a5b3c" strokeWidth="1.2" strokeLinecap="round"/>
       <ellipse cx="17.8" cy="29" rx="3.4" ry="4.4" fill="url(#ssj-skin)" stroke={INK} strokeWidth="2.3"/>
       <ellipse cx="46.2" cy="29" rx="3.4" ry="4.4" fill="url(#ssj-skin)" stroke={INK} strokeWidth="2.3"/>
       <path d="M32 12c-8.6 0-14 5.4-14 13.4 0 6.2 1.6 11 4.6 14.2 2.7 2.9 5.9 4.2 9.4 4.2s6.7-1.3 9.4-4.2c3-3.2 4.6-8 4.6-14.2C46 17.4 40.6 12 32 12z" fill="url(#ssj-skin)" stroke={INK} strokeWidth="2.2" strokeLinejoin="round"/>
