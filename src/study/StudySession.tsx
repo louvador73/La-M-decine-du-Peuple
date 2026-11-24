@@ -346,12 +346,15 @@ export function StudySession({ mode, questions: rawQuestions, tags, timed, seque
   }
 
   const corrected = !isColle && slot.result !== null;
+  // Questions de dossier : leur vrai numéro dans le dossier (étape), même à la reprise où seules les questions restantes sont chargées.
+  const num = (q: Question, i: number) => (q.case_id && q.case_step ? q.case_step : i + 1);
+  const total = questions.length && questions[questions.length - 1].case_id ? Math.max(questions.length, ...questions.map((x, i) => num(x, i))) : questions.length;
 
   return (
     <div className="session" ref={topRef}>
       <div className="session-head">
         <span className="badge">{label ?? MODE_LABEL[mode]}</span>
-        <span className="muted">{idx + 1} / {questions.length}</span>
+        <span className="muted">{num(q, idx)} / {total}</span>
         {left !== null
           ? <span className={"timer" + (left < 5 * 60000 ? " timer-low" : "")} title="Temps restant">⏳ {clock(Math.max(0, left))}</span>
           : timed && <span className="timer">{clock(now - startedAt)}</span>}
@@ -473,7 +476,7 @@ export function StudySession({ mode, questions: rawQuestions, tags, timed, seque
           return (
             <button type="button" key={qq.id} className={`strip-n ${state}${i === idx ? " cur" : ""}${locked ? " locked" : ""}`}
               onClick={() => go(i)} disabled={locked} title={locked ? "Valide la question précédente pour débloquer" : undefined}>
-              {locked ? "🔒" : i + 1}
+              {locked ? "🔒" : num(qq, i)}
             </button>
           );
         })}
@@ -606,7 +609,7 @@ function Summary({ mode, label, questions, slots, tags, duration, onExit }: {
           <div key={q.id} className="res">
             <button type="button" className="res-head" onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i}>
               <span className={"dot " + (s.result!.correct ? "g" : s.result!.score > 0 ? "o" : "r")} />
-              <span className="res-title">{i + 1}. {q.stem}</span>
+              <span className="res-title">{q.case_id && q.case_step ? q.case_step : i + 1}. {q.stem}</span>
               <span className="muted small">{fmtScore(s.result!.score)}</span>
             </button>
             {open === i && (

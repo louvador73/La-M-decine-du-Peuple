@@ -816,6 +816,9 @@ function check(cond, msg) {
     await page.click("button:has-text('Reprendre à la question 2')");
     await page.waitForSelector("text=Quel territoire");
     check(await page.isVisible(".badge:has-text('reprise')") && await page.isVisible(".case-intro:has-text('62 ans')"), "reprise du dossier à la question 2, avec l'énoncé");
+    { const strip = await page.locator(".strip-n").allTextContents(); const head = await page.locator(".session-head").textContent();
+      check(strip.length === 2 && strip[0].trim() === "2" && head.includes("2 / 3"),
+        "reprise : les questions gardent leur numéro dans le dossier (2 / 3, et 2 en bas) "); }
     await page.click(".opt >> text=Antérieur");
     await page.click("button:has-text('Valider')");
     await page.click("text=Question suivante");
