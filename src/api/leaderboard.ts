@@ -5,7 +5,7 @@ import { must, supabase } from "../lib/supabase";
 import type { LeaderboardPeriod, LeaderboardRow, LeaderboardScope, Prize, Promo } from "../types";
 
 export async function listPromos(): Promise<Promo[]> {
-  return must(await supabase.from("promos").select("id, name, level, open").order("name")) as Promo[];
+  return must(await supabase.from("promos").select("id, name, level, open, prizes, prize_note").order("name")) as Promo[];
 }
 
 export async function savePromo(name: string): Promise<void> {

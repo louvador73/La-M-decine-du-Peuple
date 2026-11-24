@@ -39,13 +39,15 @@ export function LeaderboardPage() {
 
   if (setup.error || board.error) return <ErrorBox message={(setup.error || board.error)!} />;
   if (!setup.data) return <Spinner />;
-  const { promos, settings, items, prizes } = setup.data;
+  const { promos, settings, items, prizes: commonPrizes } = setup.data;
   const { days, month, last, season, lastSeason } = monthInfo();
   const warmup = season === 0;
   // Pendant l'échauffement, pas de lots ; et ses « gagnants » ne sont pas affichés le mois suivant.
-  const prizeFor = (rank: number) => (period === "month" && !warmup ? prizes.find((p) => p.rank === rank)?.label : undefined);
   const lastWinners = lastSeason > 0 ? (winners.data ?? []).filter((r) => r.rank <= 3) : [];
   const myPromo = promos.find((p) => p.id === settings.promo_id);
+  // Une promo peut avoir ses propres lots (les P2, encore peu nombreux : lots surprise), sinon les lots communs.
+  const prizes = myPromo?.prizes?.length ? [...myPromo.prizes].sort((a, b) => a.rank - b.rank) : commonPrizes;
+  const prizeFor = (rank: number) => (period === "month" && !warmup ? prizes.find((p) => p.rank === rank)?.label : undefined);
 
   async function change(fn: () => Promise<void>) {
     setSaving(true);
@@ -106,7 +108,7 @@ export function LeaderboardPage() {
               il repart à zéro et la <strong>saison 1</strong> est lancée : les 3 premiers de chaque promo gagneront :
             </p>
           ) : (
-            <p className="muted small">Une saison par mois, remise à zéro le 1er. Les 3 premiers de chaque promo gagnent :</p>
+            <p className="muted small">Une saison par mois, remise à zéro le 1er. Les 3 premiers {myPromo?.prizes?.length ? "de ta promo" : "de chaque promo"} gagnent :</p>
           )}
           <ol className="prize-list">
             {prizes.map((p) => (
@@ -115,6 +117,7 @@ export function LeaderboardPage() {
               </li>
             ))}
           </ol>
+          {myPromo?.prize_note && <p className="prize-note small">{myPromo.prize_note}</p>}
         </section>
       )}
 

@@ -146,6 +146,9 @@ export interface Promo {
   name: string;
   level?: string | null;
   open?: boolean;
+  // Lots propres à la promo (sinon les lots communs) et message affiché dessous.
+  prizes?: Prize[] | null;
+  prize_note?: string | null;
 }
 
 export type LeaderboardScope = "promo" | "all";

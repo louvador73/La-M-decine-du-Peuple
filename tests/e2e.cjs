@@ -1059,7 +1059,8 @@ function check(cond, msg) {
       const now = new Date().toISOString();
       for (const t of backend.db.tags) if (t.category === "UE") t.level = "D1";
       backend.db.promos[0].level = "D1";
-      const promoP2 = { id: "promo-p2", name: "P2 2026-2027", level: "P2", open: true, created_at: now };
+      const promoP2 = { id: "promo-p2", name: "P2 2026-2027", level: "P2", open: true, created_at: now, prize_note: "De vrais lots quand vous serez plus nombreux.",
+        prizes: [{ rank: 1, label: "Lot surprise P2" }, { rank: 2, label: "Lot surprise" }, { rank: 3, label: "Lot surprise" }] };
       backend.db.promos.push(promoP2);
       const ueP2 = { id: "ue-p2", name: "Endocrinologie", category: "UE", color: null, level: "P2" };
       backend.db.tags.push(ueP2);
@@ -1105,6 +1106,10 @@ function check(cond, msg) {
       await page.goto(`${BASE}/outils`);
       await page.waitForSelector("text=Les outils de ton année arrivent bientôt");
       check(!(await page.isVisible("text=Atlas ECG")), "P2 : les outils de D1 sont masqués");
+      await page.goto(`${BASE}/classement`);
+      await page.waitForSelector(".prize-list");
+      check((await page.textContent(".prize-list")).includes("Lot surprise P2") && await page.isVisible(".prize-note:has-text('plus nombreux')"),
+        "P2 : lots et message propres à la promo au classement");
       // Le reste du parcours suppose que ces UE n'existent pas (annonces filtrées par UE).
       for (const name of ["Cardiologie", "Infectiologie", "LCA"]) backend.db.tags.splice(backend.db.tags.findIndex((t) => t.id === `ue-${name}`), 1);
     }
