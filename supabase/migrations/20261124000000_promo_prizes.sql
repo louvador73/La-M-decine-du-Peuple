@@ -5,5 +5,5 @@ alter table promos add column if not exists prize_note text;
 comment on column promos.prizes is 'Lots du classement de cette promo : [{"rank": 1, "label": "…"}, …] ; NULL = lots communs de leaderboard_prizes.';
 comment on column promos.prize_note is 'Message affiché sous les lots de cette promo (facultatif).';
 update promos set prizes = '[{"rank":1,"label":"Lot surprise"},{"rank":2,"label":"Lot surprise"},{"rank":3,"label":"Lot surprise"}]'::jsonb,
-  prize_note = 'Vous êtes encore peu nombreux en P2 : quand la promo aura grandi, vous aurez de vrais lots, comme les D1 (un Collège au choix pour le 1er…). Parlez du site autour de vous 😉'
+  prize_note = 'Vous êtes encore peu nombreux en P2 : quand la promo aura grandi, vous aurez de vrais lots, comme les D1 (un Collège pour le 1er…). Parlez du site autour de vous 😉'
 where name = 'P2 2026-2027';
