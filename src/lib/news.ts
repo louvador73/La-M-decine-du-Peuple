@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-24", icon: "🫀", title: "Où trouver l'épreuve blanche de cardio ?", ue: "Cardiologie", to: "/dossiers?dossier=3a7ce75e-bc01-401d-950f-795ef3435722",
+    text: "Touche cette annonce pour l'ouvrir directement. Sinon : S'entraîner → QCM → Cardiologie → Format « Dossiers progressifs » → « Épreuve blanche de cardiologie n° 1 ». 30 questions en 1 heure (2 dossiers progressifs + 16 questions isolées), en mode examen. Classement jusqu'au mardi 24/11 à 17 h 30, ensuite elle reste ouverte en entraînement." },
   { date: "2026-11-24", icon: "📝", title: "Les annales par sujet", to: "/libre",
     text: "S'entraîner → QCM → Format « Annales par sujet » : choisis une SQI d'une année (SQI Cardio 2022, SQI Infectio 2026…), une annale UNESS ou un partiel, et fais-la en entier, dans l'ordre du sujet, avec ou sans mode examen et chrono. Les dossiers progressifs de ces sujets restent dans « Dossiers progressifs »." },
   { date: "2026-11-24", icon: "🧴", title: "QCM de médecine légale, hygiène et santé publique", to: "/libre",
