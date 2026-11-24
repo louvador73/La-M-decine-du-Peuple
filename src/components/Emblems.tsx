@@ -209,6 +209,49 @@ export const EMBLEMS: Record<string, ReactNode> = {
       <ellipse cx="22.6" cy="32.4" rx="2" ry="1.1" fill="#e11d48" opacity=".14"/><ellipse cx="41.4" cy="32.4" rx="2" ry="1.1" fill="#e11d48" opacity=".14"/>
     </>
   ),
+  // Oussama version Saiyan (25/11, demande de Lounis) : même visage qu'« Oussama » (lunettes, barbe), cheveux dorés
+  // en pics, yeux qui brillent, aura verte de puissance et maillot vert déchiré, pierres qui s'envolent.
+  oussama_saiyan: (
+    <>
+      <defs>
+        <radialGradient id="ssj-bg" cx=".5" cy=".55" r=".75"><stop offset="0" stopColor="#166534"/><stop offset=".6" stopColor="#14532d"/><stop offset="1" stopColor="#022c22"/></radialGradient>
+        <radialGradient id="ssj-aura" cx=".5" cy=".6" r=".55"><stop offset="0" stopColor="#f0fdf4"/><stop offset=".45" stopColor="#86efac"/><stop offset="1" stopColor="#22c55e" stopOpacity=".85"/></radialGradient>
+        <linearGradient id="ssj-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e7b48f"/><stop offset="1" stopColor="#d49a73"/></linearGradient>
+        <linearGradient id="ssj-hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fef08a"/><stop offset=".55" stopColor="#facc15"/><stop offset="1" stopColor="#eab308"/></linearGradient>
+        <radialGradient id="ssj-eye" cx=".5" cy=".5" r=".5"><stop offset="0" stopColor="#fff"/><stop offset=".5" stopColor="#ecfccb"/><stop offset="1" stopColor="#a3e635" stopOpacity="0"/></radialGradient>
+      </defs>
+      <rect width="64" height="64" fill="url(#ssj-bg)"/>
+      <g fill="#4ade80" opacity=".28"><rect x="3" y="0" width="2.4" height="64"/><rect x="9" y="0" width="1.2" height="64"/><rect x="56" y="0" width="2.6" height="64"/><rect x="61" y="0" width="1.2" height="64"/></g>
+      <path d="M32 2q2 5 0 8 4-6 9-7-2 5 0 8 5-4 10-3-4 4-3 8 4-1 7 1-4 3-4 7 4 1 5 5-4 1-5 5 4 3 4 8-4-1-6 2 3 5 2 11-3-3-6-2 1 5-1 10H8q-2-5-1-10-3-1-6 2-1-6 2-11-2-3-6-2 0-5 4-8-1-4-5-5 1-4 5-5 0-4-4-7 3-2 7-1 1-4-3-8 5-1 10 3 2-3 0-8 5 1 9 7-2-3 0-8z" fill="url(#ssj-aura)" opacity=".95"/>
+      <path d="M12 8l2 5-2 3 3 4M54 10l-2 4 3 3-2 5M6 30l3 2-1 4 3 2M58 32l-3 2 2 3-3 3" stroke="#f0fdf4" strokeWidth="1" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M10 40q-3-8 1-15-1 5 2 7 0-6 4-9-1 6 1 9zM54 40q3-8-1-15 1 5-2 7 0-6-4-9 1 6-1 9z" fill="#bbf7d0" opacity=".85"/>
+      <g fill="#a8a29e" stroke={INK} strokeWidth="1" strokeLinejoin="round"><path d="M5 50l3-2 3 1-1 3-4 1z"/><path d="M55 46l3-1 2 2-2 3-3-1z"/><path d="M50 6l2-1 1.6 1.4-1 1.8-2-.2z"/></g>
+      <path d="M2 66q0-12 9-16 5-2 9-2l12 5 12-5q4 0 9 2 9 4 9 16z" fill="url(#ssj-skin)" stroke={INK} strokeWidth="2.4" strokeLinejoin="round"/>
+      <path d="M2 66q1-9 7-13l4 3 2-4 3 5 2-3 3 6 3-3 3 4 1-3 2 8zM62 66q-1-9-7-13l-4 3-2-4-3 5-2-3-3 6-3-3-3 4-1-3-2 8z" fill="#15803d" stroke={INK} strokeWidth="2" strokeLinejoin="round"/>
+      <path d="M20 58q6 4 11 1M44 58q-6 4-11 1" stroke="#9a5b3c" strokeWidth="1.1" fill="none" strokeLinecap="round"/>
+      <path d="M32 58v6" stroke="#9a5b3c" strokeWidth="1.2" strokeLinecap="round"/>
+      <path d="M26.5 40h11v9.5q-5.5 2.5-11 0z" fill="#d49a73" stroke={INK} strokeWidth="2" strokeLinejoin="round"/>
+      <path d="M26 48l-2 4M38 48l2 4" stroke="#9a5b3c" strokeWidth="1.2" strokeLinecap="round"/>
+      <ellipse cx="17.8" cy="29" rx="3.4" ry="4.4" fill="url(#ssj-skin)" stroke={INK} strokeWidth="2.3"/>
+      <ellipse cx="46.2" cy="29" rx="3.4" ry="4.4" fill="url(#ssj-skin)" stroke={INK} strokeWidth="2.3"/>
+      <path d="M32 12c-8.6 0-14 5.4-14 13.4 0 6.2 1.6 11 4.6 14.2 2.7 2.9 5.9 4.2 9.4 4.2s6.7-1.3 9.4-4.2c3-3.2 4.6-8 4.6-14.2C46 17.4 40.6 12 32 12z" fill="url(#ssj-skin)" stroke={INK} strokeWidth="2.2" strokeLinejoin="round"/>
+      <path d="M18.4 27q.4 6.4 3.6 11.2c2.8 4 6.2 5.8 10 5.8s7.2-1.8 10-5.8q3.2-4.8 3.6-11.2-1.4 3-2.6 4.4-.8 4.2-3.8 5.8-2.6-1.6-7.2-1.6t-7.2 1.6q-3-1.6-3.8-5.8-1.2-1.4-2.6-4.4z" fill="#1c1917" stroke={INK} strokeWidth="1.8" strokeLinejoin="round"/>
+      <path d="M26 37.4q6-2.6 12 0l-.8 3.2q-5.2 1.8-10.4 0z" fill="#fff" stroke={INK} strokeWidth="1.3" strokeLinejoin="round"/>
+      <path d="M28.6 37v3.6M31.2 36.6v4.2M33.8 36.6v4.2M36.4 37v3.6M26.4 38.9h11.2" stroke={INK} strokeWidth=".6"/>
+      <path d="M16.6 24q-4-3-4.6-9 3.4 2.4 6 2.6-2.4-5-1-11 3 4.6 6.4 6.2-.6-5.4 2.6-10.4 1.4 5.2 4.4 7.4 1.2-5.2 5.6-8.6.2 5.6 2.4 8.4 3-4.6 7.6-6-1.8 5-.6 8.4 3.6-2.6 8.2-2.4-3 3.6-3.4 7.4 3-.8 5.6.6-3.6 2.4-4.8 6.4-1.6-3.4-4.4-5-3.4 1.4-7.4.4-3.6 1.4-7.6 0-3.8 1.4-7.4-.4-2.4 1.8-3.4 5.4z" fill="url(#ssj-hair)" stroke={INK} strokeWidth="2" strokeLinejoin="round"/>
+      <path d="M22 11.6q1.4 2.6 3.6 3.6M30 6.4q.6 3.8 2.6 5.6M39.6 6.4q-1.4 3.4-.6 6M47.6 12q-2.4 2-2.8 4.4" stroke="#fefce8" strokeWidth=".8" opacity=".75" fill="none" strokeLinecap="round"/>
+      <path d="M21.8 22.4l8 2.4M42.2 22.4l-8 2.4" stroke="#1c1917" strokeWidth="2.6" fill="none" strokeLinecap="round"/>
+      
+      <ellipse cx="26.6" cy="27.6" rx="2.3" ry="1.7" fill="#fff" stroke={INK} strokeWidth=".8"/>
+      <ellipse cx="37.4" cy="27.6" rx="2.3" ry="1.7" fill="#fff" stroke={INK} strokeWidth=".8"/>
+      <rect x="21.6" y="24.6" width="9.4" height="6.2" rx="2" fill="#d9f99d" fillOpacity=".45" stroke="#78716c" strokeWidth="1.2"/>
+      <rect x="33" y="24.6" width="9.4" height="6.2" rx="2" fill="#d9f99d" fillOpacity=".45" stroke="#78716c" strokeWidth="1.2"/>
+      <path d="M31 26.6q1-.8 2 0M21.6 26.2l-3.4-1.2M42.4 26.2l3.4-1.2" stroke="#78716c" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
+      <circle cx="26.3" cy="27.6" r="6.2" fill="url(#ssj-eye)"/><circle cx="37.7" cy="27.6" r="6.2" fill="url(#ssj-eye)"/>
+      <path d="M32.4 28.8q.6 3.2-.6 4.4 1 .6 2 0" stroke="#9a5b3c" strokeWidth="1.1" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M20.6 33.6l2.4 1.4M43.4 33.6l-2.4 1.4" stroke="#9a5b3c" strokeWidth="1" strokeLinecap="round"/>
+    </>
+  ),
   // Goggins : coureur de l'extrême en cartoon, crâne rasé, torse nu et musclé, qui te parle droit dans les yeux,
   // sur une pelouse sous un grand ciel bleu.
   goggins: (
