@@ -1,0 +1,46 @@
+# SQI
+% Facile
+Q Quelles associations entre une exposition et une parasitose ou une mycose sont exactes ?
++ Personnel de crèche et oxyurose | Vrai : parasitose des jeunes enfants en collectivité.
++ Berger et échinococcose kystique | Vrai : cycle chien-mouton.
++ Chasseur et trichinellose | Vrai : consommation de gibier (sanglier) mal cuit.
+- Nageur professionnel et paludisme | Faux : le nageur est exposé à l'onyxis dermatophytique ; le paludisme concerne par exemple le personnel navigant.
+- Rapports sexuels à risque et échinococcose alvéolaire | Faux : les rapports à risque exposent à la gale et à la trichomonose.
+! Anamnèse : crèche → oxyure ; berger → échinococcose kystique ; chasseur → trichinellose ; nageur → onyxis ; navigant → paludisme.
+Q* Dans quel contexte plusieurs personnes d'un même entourage sont-elles typiquement atteintes d'une trichinellose ?
++ La consommation du même gibier par plusieurs personnes | Vrai : cas groupés après un repas commun.
+- Le partage de la même salle de bain | Faux : c'est l'onyxis dermatophytique familial.
+- Le contact peau à peau | Faux : c'est la gale.
+- La baignade en eau douce | Faux : c'est la bilharziose.
+- La garde d'enfants en crèche | Faux : c'est l'oxyurose.
+! Cas groupés : gale, pédiculose, oxyurose, giardiose, et trichinellose (repas de gibier commun).
+% Moyen
+Q Quelles parasitoses ou mycoses donnent typiquement une atteinte respiratoire ?
++ L'ascaridiose, lors du passage pulmonaire des larves | Vrai : syndrome de Löffler.
++ L'anguillulose | Vrai : syndrome de Löffler, et dissémination grave chez l'immunodéprimé.
++ L'aspergillose invasive chez l'immunodéprimé | Vrai : contamination par inhalation de spores.
+- L'oxyurose | Faux : atteinte digestive et prurit anal.
+- La trichomonose | Faux : atteinte urogénitale.
+! Atteinte respiratoire : nématodes à passage pulmonaire (ascaris, anguillule), aspergillose, pneumocystose.
+Q Concernant l'imagerie des infections parasitaires et fongiques, quelles sont les propositions exactes ?
++ Un nodule pulmonaire entouré d'un halo évoque une aspergillose invasive | Vrai : signe du halo chez l'immunodéprimé.
++ Une image en grelot évoque une aspergillose pulmonaire chronique | Vrai : aspergillome dans une cavité.
++ Des plages en verre dépoli bilatérales évoquent une pneumocystose | Vrai : surtout au cours du VIH.
+- Une lésion cérébrale en cocarde chez l'immunodéprimé évoque une neurocysticercose | Faux : elle évoque la toxoplasmose cérébrale ; les lésions multiples similaires évoquent la neurocysticercose.
+- Une membrane à l'intérieur d'une lésion hépatique évoque un abcès amibien | Faux : elle est caractéristique de l'échinococcose kystique.
+! Imagerie : halo = aspergillose invasive, grelot = aspergillome, verre dépoli = pneumocystose, cocarde = toxoplasmose, membrane = kyste hydatique.
+% Difficile
+Q Concernant la prévention des parasitoses et des mycoses, quelles sont les propositions exactes ?
+- Les solutions hydro-alcooliques sont efficaces contre les parasites | Faux : elles sont inefficaces, il faut se laver les mains à l'eau et au savon.
++ La prévention vise à couper le cycle parasitaire | Vrai : à l'échelle individuelle et collective.
++ La lutte contre le péril fécal repose sur l'eau potable, l'hygiène des mains et les installations sanitaires | Vrai : les trois piliers.
++ La protection antivectorielle fait partie de la prophylaxie individuelle | Vrai : moustiquaires imprégnées, répulsifs.
+- Le port de chaussures est inutile en zone tropicale | Faux : il prévient les nématodoses transcutanées (ankylostomes, anguillule).
+! Prévention : hygiène alimentaire et des mains (savon, pas de SHA), chaussures, protection antivectorielle, chimioprophylaxie selon le cas.
+Q Quels éléments cliniques orientent vers une gale commune ?
++ Les sillons scabieux | Vrai : signe caractéristique (plis interdigitaux, face antérieure des poignets et des aisselles).
++ Les vésicules perlées | Vrai : signe caractéristique.
++ Le prurit conjugal ou familial | Vrai : contagion de l'entourage.
+- Une atteinte prédominante du visage chez l'adulte | Faux : la gale commune respecte le visage.
+- Une fièvre élevée | Faux : la gale ne donne pas de fièvre (sauf surinfection).
+! Gale : prurit à recrudescence nocturne, sillons, vésicules perlées, prurit de l'entourage ; le nourrisson a une atteinte palmo-plantaire.
