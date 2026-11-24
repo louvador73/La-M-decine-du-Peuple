@@ -1,51 +1,55 @@
-import { lazy, Suspense } from "react";
+import { lazy } from "react";
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
-import { AdminLayout } from "./admin/AdminLayout";
-import { BanksAdmin } from "./admin/BanksAdmin";
-import { CasesAdmin } from "./admin/CasesAdmin";
-import { ImportAdmin } from "./admin/ImportAdmin";
-import { InvitesAdmin } from "./admin/InvitesAdmin";
-import { QuestionEditor } from "./admin/QuestionEditor";
-import { PromosAdmin } from "./admin/PromosAdmin";
-import { QuestionsAdmin } from "./admin/QuestionsAdmin";
-import { SheetsAdmin } from "./admin/SheetsAdmin";
-import { FeedbackAdmin } from "./admin/FeedbackAdmin";
-import { ReportsAdmin } from "./admin/ReportsAdmin";
-import { EcgAdmin } from "./admin/EcgAdmin";
-import { TagsAdmin } from "./admin/TagsAdmin";
-import { UsersAdmin } from "./admin/UsersAdmin";
 import { AuthProvider, useAuth } from "./auth/AuthProvider";
 import { Layout } from "./components/Layout";
 import { Spinner } from "./components/ui";
 import { isConfigured } from "./lib/supabase";
-import { FlashcardsPage } from "./pages/FlashcardsPage";
-import { AncragePage } from "./pages/AncragePage";
-import { EcgAtlasPage } from "./pages/EcgAtlasPage";
-import { VocabPage } from "./pages/VocabPage";
-import { GramGamePage } from "./pages/GramGamePage";
-// Lecteur d'article chargé à part : pdf.js est lourd et ne sert qu'aux TD.
-const RadioAtlasPage = lazy(() => import("./pages/RadioAtlasPage").then((m) => ({ default: m.RadioAtlasPage })));
-const ArticlePage = lazy(() => import("./pages/ArticlePage").then((m) => ({ default: m.ArticlePage })));
-import { ToolsPage } from "./pages/ToolsPage";
-import { CasesPage } from "./pages/CasesPage";
 import { HomePage } from "./pages/HomePage";
-import { ParcoursPage } from "./pages/ParcoursPage";
-import { DuelPlayPage } from "./pages/DuelPlayPage";
-import { DuelsPage } from "./pages/DuelsPage";
-import { LeaderboardPage } from "./pages/LeaderboardPage";
-import { ProgressPage } from "./pages/ProgressPage";
-import { RanksPage } from "./pages/RanksPage";
-import { AchievementsPage } from "./pages/AchievementsPage";
-import { PlayerPage } from "./pages/PlayerPage";
-import { RecapPage } from "./pages/RecapPage";
 import { LoginPage } from "./pages/LoginPage";
 import { FirstPasswordPage, PasswordPage } from "./pages/PasswordPage";
-import { SheetsPage, SheetView } from "./pages/SheetsPage";
-import { ShopPage } from "./pages/ShopPage";
-import { FeedbackPage } from "./pages/FeedbackPage";
-import { SupportPage } from "./pages/SupportPage";
 import { SignupPage } from "./pages/SignupPage";
 import { StudyPage } from "./pages/StudyPage";
+
+// Pages chargées à la demande (25/11) : avant, tout le site (administration comprise) partait dans un seul fichier
+// de 786 Ko à l'ouverture. Seules l'accueil, la connexion et S'entraîner restent dans le fichier principal ;
+// le Suspense est dans Layout (et AdminLayout), autour de l'Outlet : la navigation reste affichée pendant le chargement.
+const AdminLayout = lazy(() => import("./admin/AdminLayout").then((m) => ({ default: m.AdminLayout })));
+const BanksAdmin = lazy(() => import("./admin/BanksAdmin").then((m) => ({ default: m.BanksAdmin })));
+const CasesAdmin = lazy(() => import("./admin/CasesAdmin").then((m) => ({ default: m.CasesAdmin })));
+const ImportAdmin = lazy(() => import("./admin/ImportAdmin").then((m) => ({ default: m.ImportAdmin })));
+const InvitesAdmin = lazy(() => import("./admin/InvitesAdmin").then((m) => ({ default: m.InvitesAdmin })));
+const QuestionEditor = lazy(() => import("./admin/QuestionEditor").then((m) => ({ default: m.QuestionEditor })));
+const PromosAdmin = lazy(() => import("./admin/PromosAdmin").then((m) => ({ default: m.PromosAdmin })));
+const QuestionsAdmin = lazy(() => import("./admin/QuestionsAdmin").then((m) => ({ default: m.QuestionsAdmin })));
+const SheetsAdmin = lazy(() => import("./admin/SheetsAdmin").then((m) => ({ default: m.SheetsAdmin })));
+const FeedbackAdmin = lazy(() => import("./admin/FeedbackAdmin").then((m) => ({ default: m.FeedbackAdmin })));
+const ReportsAdmin = lazy(() => import("./admin/ReportsAdmin").then((m) => ({ default: m.ReportsAdmin })));
+const EcgAdmin = lazy(() => import("./admin/EcgAdmin").then((m) => ({ default: m.EcgAdmin })));
+const TagsAdmin = lazy(() => import("./admin/TagsAdmin").then((m) => ({ default: m.TagsAdmin })));
+const UsersAdmin = lazy(() => import("./admin/UsersAdmin").then((m) => ({ default: m.UsersAdmin })));
+const FlashcardsPage = lazy(() => import("./pages/FlashcardsPage").then((m) => ({ default: m.FlashcardsPage })));
+const AncragePage = lazy(() => import("./pages/AncragePage").then((m) => ({ default: m.AncragePage })));
+const EcgAtlasPage = lazy(() => import("./pages/EcgAtlasPage").then((m) => ({ default: m.EcgAtlasPage })));
+const VocabPage = lazy(() => import("./pages/VocabPage").then((m) => ({ default: m.VocabPage })));
+const GramGamePage = lazy(() => import("./pages/GramGamePage").then((m) => ({ default: m.GramGamePage })));
+const ToolsPage = lazy(() => import("./pages/ToolsPage").then((m) => ({ default: m.ToolsPage })));
+const CasesPage = lazy(() => import("./pages/CasesPage").then((m) => ({ default: m.CasesPage })));
+const ParcoursPage = lazy(() => import("./pages/ParcoursPage").then((m) => ({ default: m.ParcoursPage })));
+const DuelPlayPage = lazy(() => import("./pages/DuelPlayPage").then((m) => ({ default: m.DuelPlayPage })));
+const DuelsPage = lazy(() => import("./pages/DuelsPage").then((m) => ({ default: m.DuelsPage })));
+const LeaderboardPage = lazy(() => import("./pages/LeaderboardPage").then((m) => ({ default: m.LeaderboardPage })));
+const ProgressPage = lazy(() => import("./pages/ProgressPage").then((m) => ({ default: m.ProgressPage })));
+const RanksPage = lazy(() => import("./pages/RanksPage").then((m) => ({ default: m.RanksPage })));
+const AchievementsPage = lazy(() => import("./pages/AchievementsPage").then((m) => ({ default: m.AchievementsPage })));
+const PlayerPage = lazy(() => import("./pages/PlayerPage").then((m) => ({ default: m.PlayerPage })));
+const RecapPage = lazy(() => import("./pages/RecapPage").then((m) => ({ default: m.RecapPage })));
+const SheetsPage = lazy(() => import("./pages/SheetsPage").then((m) => ({ default: m.SheetsPage })));
+const SheetView = lazy(() => import("./pages/SheetsPage").then((m) => ({ default: m.SheetView })));
+const ShopPage = lazy(() => import("./pages/ShopPage").then((m) => ({ default: m.ShopPage })));
+const FeedbackPage = lazy(() => import("./pages/FeedbackPage").then((m) => ({ default: m.FeedbackPage })));
+const RadioAtlasPage = lazy(() => import("./pages/RadioAtlasPage").then((m) => ({ default: m.RadioAtlasPage })));
+const ArticlePage = lazy(() => import("./pages/ArticlePage").then((m) => ({ default: m.ArticlePage })));
+const SupportPage = lazy(() => import("./pages/SupportPage").then((m) => ({ default: m.SupportPage })));
 
 function Gate() {
   const { loading, session, profile } = useAuth();
@@ -106,8 +110,8 @@ export function App() {
               <Route path="outils/ecg" element={<EcgAtlasPage />} />
               <Route path="outils/vocabulaire" element={<VocabPage />} />
               <Route path="outils/gram" element={<GramGamePage />} />
-              <Route path="outils/radio" element={<Suspense fallback={<Spinner />}><RadioAtlasPage /></Suspense>} />
-              <Route path="lecture/:caseId" element={<Suspense fallback={<Spinner />}><ArticlePage /></Suspense>} />
+              <Route path="outils/radio" element={<RadioAtlasPage />} />
+              <Route path="lecture/:caseId" element={<ArticlePage />} />
               <Route path="dossiers" element={<CasesPage />} />
               <Route path="fiches" element={<SheetsPage />} />
               <Route path="fiches/:id" element={<SheetView />} />

@@ -1,6 +1,6 @@
 // Classement par promo (migration 20261025060000_leaderboard.sql). Les profils des autres joueurs
 // ne sont pas lisibles : tout passe par la fonction leaderboard(), qui ne renvoie que le nécessaire.
-import { invalidate, LIBRARY } from "../lib/dataCache";
+import { invalidate, LIBRARY, load } from "../lib/dataCache";
 import { must, supabase } from "../lib/supabase";
 import type { LeaderboardPeriod, LeaderboardRow, LeaderboardScope, Prize, Promo } from "../types";
 
@@ -24,11 +24,19 @@ export async function getMySettings(userId: string): Promise<{ promo_id: string 
 export async function setMyPromo(promoId: string | null): Promise<void> {
   must(await supabase.rpc("set_my_promo", { p_promo: promoId }));
   invalidate(LIBRARY); // la promo (donc l'année) change les QCM visibles
+  invalidate(BOARD);
 }
 
+// Classement gardé 2 minutes en mémoire (25/11) : la colonne de droite de l'accueil, la page Classement et le récap
+// le demandaient à chaque affichage (≈ 0,3 à 1,3 s de calcul en base, jusqu'à 24 s quand la base était chargée).
+const BOARD = "lb:";
+const BOARD_TTL = 2 * 60_000;
+
 export async function leaderboard(scope: LeaderboardScope, period: LeaderboardPeriod): Promise<LeaderboardRow[]> {
-  const rows = must(await supabase.rpc("leaderboard", { p_scope: scope, p_period: period })) as LeaderboardRow[];
-  return rows.map((r) => ({ ...r, rank: Number(r.rank), xp: Number(r.xp), answers: Number(r.answers) }));
+  return load(`${BOARD}${scope}:${period}`, async () => {
+    const rows = must(await supabase.rpc("leaderboard", { p_scope: scope, p_period: period })) as LeaderboardRow[];
+    return rows.map((r) => ({ ...r, rank: Number(r.rank), xp: Number(r.xp), answers: Number(r.answers) }));
+  }, BOARD_TTL);
 }
 
 // Lots du classement mensuel (rangs 1 à 3).

@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import { NavLink, Outlet } from "react-router-dom";
+import { Spinner } from "../components/ui";
 import { useAuth } from "../auth/AuthProvider";
 
 const TABS: [string, string][] = [
@@ -23,7 +25,7 @@ export function AdminLayout() {
       <nav className="tabs">
         {tabs.map(([to, label]) => <NavLink key={to} to={to} end>{label}</NavLink>)}
       </nav>
-      <Outlet />
+      <Suspense fallback={<Spinner />}><Outlet /></Suspense>
     </>
   );
 }

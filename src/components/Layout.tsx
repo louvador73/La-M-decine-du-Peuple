@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { STANDINGS_PATHS } from "./StandingsHeader";
 import { TRAINING_MENU, TRAINING_PATHS } from "./TrainingHeader";
@@ -7,6 +7,7 @@ import { DuelBell } from "./DuelBell";
 import { AvisLink } from "./AvisLink";
 import { SupportNotice } from "./SupportNotice";
 import { useAuth } from "../auth/AuthProvider";
+import { Spinner } from "./ui";
 
 // Icônes maison de la navigation (traits épais, arrondis, dans la couleur du lien).
 const ICON: Record<string, ReactNode> = {
@@ -119,7 +120,8 @@ export function Layout() {
       <SupportNotice />
       <div className={wide ? "shell with-rail" : "shell"}>
         <main className="wrap">
-          <Outlet />
+          {/* Pages chargées à la demande (voir App.tsx) : la navigation reste affichée pendant le chargement. */}
+          <Suspense fallback={<Spinner />}><Outlet /></Suspense>
         </main>
         {wide && <SideRail />}
       </div>

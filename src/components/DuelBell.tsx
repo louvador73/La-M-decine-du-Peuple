@@ -17,21 +17,38 @@ export function DuelBell() {
   const announced = useRef(new Set<string>());
   const box = useRef<HTMLDivElement>(null);
 
-  // Défis et demandes d'ami : à chaque changement de page et toutes les minutes.
+  // Défis et demandes d'ami : toutes les minutes tant que l'onglet est visible, et au changement de page
+  // au plus une fois toutes les 30 s. Avant (jusqu'au 25/11), chaque changement de page relançait my_duels et
+  // my_friends : 42 000 appels de chaque par jour, une bonne part de la charge de la base.
+  const lastLoad = useRef(0);
+  const loadDuels = useRef<() => void>(() => undefined);
   useEffect(() => {
     let alive = true;
-    const load = () => Promise.all([myDuels(), myFriends()]).then(([d, f]) => {
-      if (!alive) return;
-      setDuels(d);
-      setRequests(f.filter((p) => p.status === "reçue"));
-    }).catch(() => undefined);
-    load();
-    const timer = setInterval(load, 60000);
-    return () => { alive = false; clearInterval(timer); };
+    loadDuels.current = () => {
+      if (document.visibilityState === "hidden") return;
+      lastLoad.current = Date.now();
+      Promise.all([myDuels(), myFriends()]).then(([d, f]) => {
+        if (!alive) return;
+        setDuels(d);
+        setRequests(f.filter((p) => p.status === "reçue"));
+      }).catch(() => undefined);
+    };
+    loadDuels.current();
+    const timer = setInterval(() => loadDuels.current(), 60000);
+    const onVisible = () => { if (document.visibilityState === "visible" && Date.now() - lastLoad.current > 30000) loadDuels.current(); };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => { alive = false; clearInterval(timer); document.removeEventListener("visibilitychange", onVisible); };
+  }, []);
+  useEffect(() => {
+    if (Date.now() - lastLoad.current > 30000) loadDuels.current();
   }, [pathname]);
 
-  // Adversaires qui m'attendent : toutes les 10 s, tant que l'onglet est visible.
+  // Adversaires qui m'attendent : toutes les 10 s, seulement s'il existe un duel où un adversaire peut m'attendre
+  // (adversaire connu, pas fini, pas expiré, je n'ai pas joué). Sans duel en cours, aucune requête :
+  // avant, tous les inscrits interrogeaient duel_waiting toutes les 10 s (120 000 appels par jour).
+  const canWait = duels.some((d) => d.other_id && d.my_score === null && !d.finished && !d.expired);
   useEffect(() => {
+    if (!canWait) { setWaiting([]); return; }
     let alive = true;
     const load = () => {
       if (document.visibilityState === "hidden") return;
@@ -46,7 +63,7 @@ export function DuelBell() {
     load();
     const timer = setInterval(load, 10000);
     return () => { alive = false; clearInterval(timer); };
-  }, [pathname, toast]);
+  }, [canWait, pathname, toast]);
 
   // Fermer le menu en cliquant ailleurs.
   useEffect(() => {
@@ -64,7 +81,7 @@ export function DuelBell() {
     <div className="duel-bell" ref={box}>
       <button type="button" className={count ? "bell-btn on" : "bell-btn"} aria-expanded={open}
         aria-label={count ? `Duels : ${plural(count, "notification")}` : "Duels : aucune notification"}
-        onClick={() => setOpen(!open)}>
+        onClick={() => { if (!open && Date.now() - lastLoad.current > 10000) loadDuels.current(); setOpen(!open); }}>
         <span aria-hidden="true">⚔️</span>
         {count > 0 && <span className="bell-count">{count}</span>}
       </button>
