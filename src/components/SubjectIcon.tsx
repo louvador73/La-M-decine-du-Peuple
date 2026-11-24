@@ -12,6 +12,10 @@ const SUBJECTS: { match: RegExp; color: string; path: string }[] = [
   { match: /locomoteur|loco/i, color: "#d97706", path: "M8.2 15.8 15.8 8.2M8.2 15.8a2.6 2.6 0 1 1-3.6.4 2.6 2.6 0 1 1 .4-3.6M15.8 8.2a2.6 2.6 0 1 1 3.6-.4 2.6 2.6 0 1 1-.4 3.6M8.2 15.8l-2.8-3.2M15.8 8.2l2.8 3.2" },
   // Fiole
   { match: /endocrino|pharmaco|biophy|anapath/i, color: "#7c3aed", path: "M9.5 3.5h5M10.5 3.5v5.2L5.4 18a2 2 0 0 0 1.8 2.9h9.6a2 2 0 0 0 1.8-2.9l-5.1-9.3V3.5M7.6 14.5h8.8" },
+  // Flacon de gel hydroalcoolique et goutte
+  { match: /hygi[èe]ne/i, color: "#0891b2", path: "M9 3.5h4M11 3.5V6M8.5 6h5a1 1 0 0 1 1 1v1.5H7.5V7a1 1 0 0 1 1-1zM7.5 8.5h7l.5 11a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1zM18.5 10.5s-2 2.3-2 3.6a2 2 0 0 0 4 0c0-1.3-2-3.6-2-3.6z" },
+  // Population : trois silhouettes
+  { match: /sant[ée] publique/i, color: "#ca8a04", path: "M12 10a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM7.5 19.5v-1.5a4.5 4.5 0 0 1 9 0v1.5M5.5 11.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18.5 11.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM2.5 18v-.8a3 3 0 0 1 4-2.8M21.5 18v-.8a3 3 0 0 0-4-2.8" },
   // Balance de la justice
   { match: /l[ée]gal/i, color: "#475569", path: "M12 4v16M8 20h8M4 7h16M4 7l-2.5 7a2.5 2.5 0 0 0 5 0zM20 7l-2.5 7a2.5 2.5 0 0 0 5 0z" },
 ];

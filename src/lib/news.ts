@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-24", icon: "🧴", title: "QCM de médecine légale, hygiène et santé publique", to: "/libre",
+    text: "Vous l'avez demandé : 62 nouveaux QCM de médecine légale (phénomènes cadavériques, certificats, réquisitions, prescription, secret, déontologie, responsabilité), et deux nouvelles matières dans S'entraîner : Hygiène (17 QCM) et Santé publique (14 QCM d'épidémiologie). Les QCM tirés des SEPI présentiels sont rangés à part sous « SEPI présentiel 1 »." },
   { date: "2026-11-23", icon: "📑", title: "Fiches de synthèse de parasito-myco", ue: "Infectiologie", to: "/fiches",
     text: "Toutes les maladies du poly des profs résumées en une page chacune : agent et transmission, clinique, diagnostic, traitement, prévention et l'essentiel à retenir. 6 PDF par grand groupe (ectoparasites, nématodes, vers plats, protozoaires intestinaux, protozoaires sanguins, champignons) dans Fiches de cours → Infectiologie." },
   { date: "2026-11-21", icon: "🪱", title: "Le poly de parasito-myco des profs", ue: "Infectiologie", to: "/fiches",

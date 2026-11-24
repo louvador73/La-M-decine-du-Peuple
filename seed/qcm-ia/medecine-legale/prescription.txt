@@ -1,0 +1,81 @@
+# SQI
+% Facile
+Q* De quelle couleur est le cadre d'un médicament de la liste 1 sur son conditionnement ?
++ Rouge | Vrai : liste 1 = cadre rouge, liste 2 = cadre vert.
+- Vert | Faux : c'est la liste 2.
+- Bleu | Faux : pas de cadre bleu pour les listes.
+- Jaune | Faux : pas de cadre jaune pour les listes.
+- Noir | Faux : pas de cadre noir pour les listes.
+! Liste 1 : cadre rouge ; liste 2 : cadre vert.
+Q* Depuis le 1er janvier 2015, quelle mention est obligatoire sur toute prescription de médicament ?
++ La dénomination commune internationale (DCI) | Vrai : la prescription en DCI est obligatoire depuis le 1er janvier 2015.
+- Le nom commercial seul | Faux : la DCI est obligatoire ; elle favorise la délivrance des génériques.
+- Le prix du médicament | Faux : ce n'est pas une mention obligatoire de l'ordonnance.
+- Le numéro de lot du médicament | Faux : ce n'est pas une mention de l'ordonnance.
+- Le nom du laboratoire | Faux : ce n'est pas une mention obligatoire.
+! DCI obligatoire depuis le 01/01/2015, ce qui favorise la délivrance des génériques.
+Q* Un patient en ALD pour un cancer consulte pour une angine. Où le médecin inscrit-il l'antibiotique sur l'ordonnance bizone ?
++ Dans la partie basse | Vrai : la partie basse est réservée aux soins sans rapport avec l'ALD, remboursés aux taux habituels.
+- Dans la partie haute | Faux : la partie haute est réservée aux soins en rapport avec l'ALD, pris en charge à 100 %.
+- Sur une ordonnance sécurisée | Faux : l'ordonnance sécurisée concerne les stupéfiants.
+- Sur une ordonnance de médicament d'exception | Faux : elle concerne les médicaments d'exception (modèle à 4 volets).
+- Il ne peut pas le prescrire, l'ordonnance bizone étant réservée à l'ALD | Faux : la partie basse sert justement aux soins sans rapport avec l'ALD.
+! Ordonnance bizone : partie haute = soins liés à l'ALD (100 %), partie basse = autres soins (taux habituels).
+Q Concernant l'ordonnance de stupéfiants, quelles sont les propositions exactes ?
++ Elle est rédigée sur une ordonnance sécurisée | Vrai : papier filigrané, identification du prescripteur pré-imprimée, numéro de lot.
++ La posologie est écrite en toutes lettres | Vrai : pour éviter les falsifications.
+- Elle est renouvelable sur simple mention du prescripteur | Faux : aucun renouvellement de stupéfiant n'est possible.
+- La durée de prescription peut atteindre 12 mois | Faux : elle est limitée à 28, 14 ou 7 jours selon le produit.
+- Le pharmacien n'a pas à conserver de copie de l'ordonnance | Faux : il conserve une copie pendant 3 ans.
+! Stupéfiants : ordonnance sécurisée, posologie en toutes lettres, 28/14/7 j, pas de renouvellement, pas de chevauchement, copie conservée 3 ans.
+% Moyen
+Q Concernant les médicaments des listes 1 et 2, quelles sont les propositions exactes ?
++ Un médicament de la liste 1 n'est renouvelable que si le prescripteur l'a mentionné | Vrai : renouvellement possible uniquement sur mention du médecin.
++ Un médicament de la liste 2 est renouvelable sauf mention contraire | Vrai : c'est l'inverse de la liste 1.
+- La durée maximale de prescription est de 3 ans | Faux : elle est limitée à 12 mois, avec des exceptions.
+- Les hypnotiques peuvent être prescrits pour 12 semaines | Faux : 4 semaines au plus pour les hypnotiques, 12 semaines pour les anxiolytiques.
+- La quantité délivrée en une fois peut toujours atteindre 3 mois | Faux : jamais plus d'un mois, sauf conditionnements prévus pour 3 mois (antihypertenseurs, contraceptifs oraux).
+! Liste 1 : renouvelable seulement si mentionné ; liste 2 : renouvelable sauf mention contraire ; 12 mois max ; anxiolytiques 12 sem., hypnotiques 4 sem. ; délivrance ≤ 1 mois.
+Q* Un patient présente pour la première fois à la pharmacie une ordonnance de médicaments de la liste 1. Quelle est, en règle générale, l'ancienneté maximale de l'ordonnance ?
++ Moins de 3 mois | Vrai : à la 1re présentation, l'ordonnance doit dater de moins de 3 mois, sauf exception.
+- Moins de 24 heures | Faux : le délai de 24 heures concerne la délivrance des stupéfiants.
+- Moins de 7 jours | Faux : ce n'est pas la règle des listes 1 et 2.
+- Moins d'1 mois | Faux : 1 mois est la quantité maximale délivrée en une fois.
+- Moins de 12 mois | Faux : 12 mois est la durée maximale de prescription.
+! Listes 1 et 2 : ordonnance de moins de 3 mois à la 1re présentation ; délivrance d'un mois au plus.
+Q Un patient présente le mercredi une ordonnance de stupéfiants de 28 jours rédigée le lundi. Quelles sont les propositions exactes ?
++ Il ne recevra le traitement que pour la durée restant à courir | Vrai : passé 24 heures, la délivrance ne couvre que la durée restante, il perd donc 2 jours.
++ Le pharmacien inscrit la délivrance sur un ordonnancier spécifique aux stupéfiants | Vrai : avec le timbre de l'officine, le numéro d'ordonnancier, la date et la quantité délivrée.
+- Le pharmacien délivre la totalité des 28 jours, le délai de 3 mois n'étant pas dépassé | Faux : pour les stupéfiants, la totalité n'est délivrée que si l'ordonnance est présentée dans les 24 heures.
+- Le médecin peut lui faire une seconde ordonnance qui chevauche la première | Faux : le chevauchement d'ordonnances est interdit.
+- Le pharmacien peut renouveler l'ordonnance à la fin des 28 jours | Faux : aucun renouvellement de stupéfiant n'est possible.
+! Stupéfiants : délivrance de la totalité si présentée dans les 24 h, sinon pour la durée restant à courir ; ordonnancier spécifique ; ni chevauchement ni renouvellement.
+Q Concernant les médicaments à prescription restreinte, quelles sont les propositions exactes ?
++ Un médicament réservé à l'usage hospitalier (RH) est administré uniquement au cours de l'hospitalisation | Vrai : prescription en établissement, dispensation en pharmacie à usage intérieur.
++ Un médicament à prescription initiale hospitalière (PIH) peut être renouvelé en ville | Vrai : c'est le sens du terme « initiale ».
+- Un médicament réservé à certains spécialistes ne peut être dispensé qu'à l'hôpital | Faux : la dispensation se fait en officine de ville ou en pharmacie hospitalière (ex. clozapine).
+- Un médicament nécessitant une surveillance particulière (SP) est réservé aux patients hospitalisés | Faux : il est disponible pour les patients ambulatoires, la prescription est subordonnée à des examens périodiques.
+- Un médicament à prescription hospitalière (PH) ne peut jamais être dispensé en officine de ville | Faux : il peut être dispensé en officine de ville.
+! RH (hôpital seulement), PH, PIH (renouvelable en ville), réservé à certains spécialistes, SP (examens périodiques).
+% Difficile
+Q Concernant la méthadone, qui appartient à plusieurs catégories de prescription, quelles sont les propositions exactes ?
++ C'est un médicament stupéfiant, prescrit sur ordonnance sécurisée et limité à 14 jours | Vrai : règles des stupéfiants.
++ Sa délivrance est fractionnée | Vrai : par 1 à 7 jours, voire 14 jours à titre dérogatoire.
++ La prescription initiale se fait en centre de soins pour toxicomanes ou en établissement de santé | Vrai : c'est un médicament à prescription initiale hospitalière, avec relais possible en ville.
+- Elle peut être renouvelée en pharmacie sans nouvelle ordonnance | Faux : le renouvellement est interdit.
+- Aucun contrôle biologique n'est nécessaire | Faux : médicament à surveillance particulière, avec contrôles toxicologiques urinaires réguliers.
+! Méthadone : stupéfiant (14 j, fractionnement), PIH (CSST ou établissement puis ville), SP (contrôles urinaires).
+Q Concernant l'autorisation temporaire d'utilisation (ATU), quelles sont les propositions exactes ?
++ Elle concerne des maladies graves ou rares sans traitement approprié | Vrai : condition de l'ATU.
++ L'ATU nominative est délivrée pour un seul malade nommément désigné | Vrai : à la demande et sous la responsabilité du médecin prescripteur.
+- L'ATU de cohorte concerne un seul patient suivi en ambulatoire | Faux : elle concerne un groupe de patients traités selon un protocole d'utilisation thérapeutique.
+- L'efficacité du médicament doit être démontrée par une AMM | Faux : l'efficacité et la sécurité sont seulement présumées en l'état des connaissances.
+- Elle s'applique aux médicaments déjà commercialisés dans toutes leurs indications | Faux : elle vise des spécialités dans certaines indications, avant toute AMM pour l'indication.
+! ATU : maladie grave ou rare, pas de traitement approprié, efficacité présumée ; nominative (1 malade) ou de cohorte (groupe, protocole).
+Q* Sur quel type d'ordonnance un médicament d'exception est-il prescrit ?
++ Une ordonnance d'un modèle spécifique à 4 volets | Vrai : avec une partie à remplir par le patient, le prescripteur et le pharmacien.
+- Une ordonnance bizone | Faux : elle est destinée aux patients en ALD.
+- Une ordonnance sécurisée | Faux : elle est destinée aux stupéfiants et à certains médicaments de la liste 1.
+- Une ordonnance simple sur papier libre | Faux : un modèle spécifique est imposé.
+- Une ordonnance en double exemplaire | Faux : le modèle est à 4 volets.
+! Médicament d'exception : fiche d'information thérapeutique, ordonnance spécifique à 4 volets, vignette particulière.

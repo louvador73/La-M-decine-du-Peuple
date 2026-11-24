@@ -1,0 +1,104 @@
+# SQI
+% Facile
+Q* Quel indicateur mesure la proportion d'une population atteinte d'une maladie à un moment donné ?
++ La prévalence | Vrai : mesurée par les études transversales.
+- Le taux d'incidence | Faux : c'est la vitesse d'apparition des nouveaux cas.
+- L'incidence cumulée | Faux : c'est la proportion de nouveaux cas apparus pendant un intervalle de temps.
+- La létalité | Faux : c'est la proportion de décès parmi les malades.
+- Le risque relatif | Faux : c'est une mesure d'association.
+! Prévalence : malades (anciens et nouveaux) à un moment donné ; incidence : nouveaux cas.
+Q* Quelle est la valeur neutre d'un risque relatif ?
++ 1 | Vrai : modèle multiplicatif ; si l'IC à 95 % n'inclut pas 1, le RR diffère significativement de 1.
+- 0 | Faux : 0 est la valeur neutre de la différence de risque (modèle additif).
+- 0,5 | Faux : la valeur neutre est 1.
+- 5 % | Faux : sans rapport avec la valeur neutre.
+- 100 | Faux : la valeur neutre est 1.
+! RR et OR : valeur neutre 1 ; différence de risque : valeur neutre 0.
+Q* Quel critère de Hill est indispensable pour conclure à une relation causale ?
++ La séquence temporelle | Vrai : l'exposition doit précéder l'événement de santé.
+- La spécificité de l'association | Faux : critère remis en question.
+- L'analogie | Faux : critère non indispensable.
+- La relation dose-effet | Faux : argument fort mais non indispensable.
+- La plausibilité biologique | Faux : critère non indispensable.
+! Critères de Hill : séquence temporelle (indispensable), intensité, dose-effet, réplicabilité, spécificité (remise en question), plausibilité, cohérence, analogie, preuve expérimentale.
+% Moyen
+Q Concernant le taux d'incidence, quelles sont les propositions exactes ?
++ Il exprime la vitesse d'apparition des nouveaux cas | Vrai : en nombre de nouveaux cas par personne-temps.
++ Son dénominateur est l'effectif cumulé de personnes-temps à risque | Vrai : somme des durées pendant lesquelles les sujets peuvent devenir des cas.
+- C'est une proportion comprise entre 0 et 1 | Faux : ce n'est ni une proportion ni une probabilité ; c'est l'incidence cumulée qui est une proportion.
+- Il augmente avec la durée de l'étude | Faux : c'est l'incidence cumulée qui augmente avec la durée de suivi.
+- Il compte les cas anciens et nouveaux | Faux : il ne compte que les nouveaux cas.
+! Taux d'incidence : nouveaux cas / personnes-temps, taux moyen ; incidence cumulée : proportion (risque), augmente avec la durée.
+Q Concernant les études cas-témoins, quelles sont les propositions exactes ?
++ Les sujets sont sélectionnés selon la présence ou non de la maladie | Vrai : cas atteints, témoins indemnes.
++ L'exposition est évaluée rétrospectivement | Vrai : étude rétrospective.
++ Il est recommandé de recruter des cas incidents | Vrai : les cas prévalents exposent à un biais de survie sélective.
+- Elles permettent de calculer directement un risque relatif | Faux : on y calcule un odds ratio.
+- Les sujets sont sélectionnés selon leur exposition | Faux : c'est le principe de l'étude de cohorte.
+! Cas-témoins : sélection sur la maladie, exposition recherchée rétrospectivement, odds ratio, cas incidents de préférence.
+Q Concernant l'odds ratio, quelles sont les propositions exactes ?
++ Il est une bonne approximation du risque relatif quand la maladie est rare | Vrai : prévalence ou incidence faible, de l'ordre de 1 à 5 %.
++ Son intervalle de confiance à 95 % s'interprète comme celui du risque relatif | Vrai : significatif s'il n'inclut pas 1.
+- Il s'exprime en nombre de cas par personne-année | Faux : il n'a pas d'unité.
+- Sa valeur neutre est 0 | Faux : sa valeur neutre est 1.
+- L'odds ratio d'exposition est différent de l'odds ratio de l'événement de santé | Faux : ils sont égaux.
+! OR : sans unité, valeur neutre 1, ≈ RR si maladie rare, OR d'exposition = OR de l'événement.
+Q Concernant la différence de risque, quelles sont les propositions exactes ?
++ Elle est égale au risque chez les exposés moins le risque chez les non-exposés | Vrai : R1 − R0.
++ Elle a pour valeur neutre 0 | Vrai : modèle additif.
+- Elle n'a pas d'unité, comme le risque relatif | Faux : elle garde l'unité de la mesure d'incidence.
+- Elle est significative si son IC à 95 % n'inclut pas 1 | Faux : elle est significative si son IC n'inclut pas 0.
+- Elle repose sur un modèle multiplicatif | Faux : c'est le risque relatif qui est multiplicatif.
+! Différence de risque : R1 − R0, unité de la mesure d'incidence, modèle additif, valeur neutre 0.
+% Difficile
+Q Concernant les biais, quelles sont les propositions exactes ?
++ Un biais est une erreur systématique qui modifie les valeurs dans une seule direction | Vrai : il sous-estime ou surestime le paramètre.
++ Un biais n'est pas réduit en augmentant la taille de l'échantillon | Vrai : à la différence de l'erreur aléatoire.
+- L'erreur aléatoire est plus problématique qu'un biais | Faux : elle est moins problématique, et réduite par la taille de l'échantillon.
+- La validité externe correspond à l'absence de biais | Faux : c'est la validité interne ; la validité externe est le caractère généralisable.
+- Les perdus de vue d'une cohorte exposent à un biais de confusion | Faux : l'attrition et les perdus de vue exposent à un biais de sélection.
+! Validité interne : biais de sélection, d'information, de confusion ; validité externe : généralisation ; biais ≠ erreur aléatoire.
+Q Dans une cohorte, le risque de maladie est de 3 % chez les exposés et de 1 % chez les non-exposés. Quelles sont les propositions exactes ?
++ Le risque relatif est de 3 | Vrai : 3 % / 1 %.
++ La différence de risque est de 2 % | Vrai : 3 % − 1 %.
+- La fraction étiologique chez les exposés est d'environ 33 % | Faux : (RR − 1)/RR = 2/3, soit environ 67 % des cas des exposés attribuables à l'exposition.
+- Le risque relatif est de 2 | Faux : 2 % est la différence de risque, le RR vaut 3.
+- On ne peut rien calculer sans odds ratio | Faux : une cohorte permet de calculer directement le risque relatif.
+! RR = R1/R0 ; DR = R1 − R0 ; fraction étiologique chez les exposés = (RR − 1)/RR.
+Q Concernant les méthodes pour contrôler un facteur de confusion, quelles sont les propositions exactes ?
++ La stratification | Vrai : stratifier sur n facteurs binaires conduit à 2^n strates.
++ L'analyse multivariée | Vrai : régression logistique (OR ajustés) ou modèle de Cox en analyse de survie.
++ La mesure ajustée est privilégiée quand elle diffère de la mesure brute | Vrai : la différence signe la confusion.
+- Augmenter la taille de l'échantillon supprime la confusion | Faux : la taille réduit l'erreur aléatoire, pas les erreurs systématiques.
+- Une association due à un facteur de confusion est une association causale | Faux : c'est une association indirecte.
+! Confusion : restriction, appariement, stratification, ajustement multivarié ; association indirecte, pas causale.
+Q Concernant les études pronostiques, quelles sont les propositions exactes ?
++ Tous les sujets inclus sont des cas de la maladie | Vrai : on étudie les événements qui surviennent chez des malades.
++ Un facteur pronostique ne cause pas forcément l'événement | Vrai : il lui est seulement associé avec assez d'intensité pour le prédire.
++ La méthode de Kaplan-Meier estime la probabilité de survie à chaque nouveau décès | Vrai : d'où une courbe en marches inégales.
+- La durée médiane de survie est la durée à laquelle 90 % des sujets sont décédés | Faux : c'est la durée à laquelle 50 % des sujets sont décédés.
+- Un sujet perdu de vue est compté comme décédé | Faux : c'est une donnée censurée.
+! Études pronostiques : uniquement des cas, données censurées, Kaplan-Meier, médiane de survie (50 % de décès), modèle de Cox.
+# DP Café et maladie rare
+@ Une équipe veut savoir si la consommation de café est associée à une maladie rare. Elle recrute 200 malades nouvellement diagnostiqués et 400 sujets indemnes, puis interroge chacun sur sa consommation passée de café.
+Q* De quel type d'étude s'agit-il ?
++ Une étude cas-témoins | Vrai : sélection sur la maladie, exposition recueillie rétrospectivement.
+- Une cohorte prospective | Faux : une cohorte sélectionne les sujets sur leur exposition et les suit dans le temps.
+- Une étude transversale | Faux : elle porte sur des individus non sélectionnés.
+- Un essai randomisé | Faux : l'exposition n'est pas attribuée par tirage au sort.
+- Une étude pronostique | Faux : elle n'inclut que des malades.
+! Sélection sur la maladie + exposition passée = étude cas-témoins.
+Q Concernant la mesure d'association de cette étude, quelles sont les propositions exactes ?
++ On calcule un odds ratio | Vrai : mesure des études cas-témoins.
++ L'odds ratio est ici une bonne approximation du risque relatif | Vrai : la maladie est rare.
+- On calcule directement l'incidence de la maladie chez les buveurs de café | Faux : le nombre de cas est fixé par les chercheurs, l'incidence ne peut pas être calculée.
+- Un OR de 1,8 avec un IC à 95 % de 0,9 à 3,1 est significatif | Faux : l'intervalle inclut 1.
+- Le recrutement de cas nouvellement diagnostiqués augmente le biais de survie sélective | Faux : recruter des cas incidents le limite.
+! Cas-témoins : OR ≈ RR si maladie rare ; significatif si l'IC n'inclut pas 1 ; cas incidents contre le biais de survie sélective.
+Q Les malades se souviennent mieux de leur consommation passée de café que les témoins. Quelles sont les propositions exactes ?
++ Il s'agit d'un biais d'information | Vrai : erreur systématique dans le recueil de l'exposition, qui diffère entre cas et témoins.
++ Ce biais menace la validité interne de l'étude | Vrai : comme les biais de sélection et de confusion.
+- Il s'agit d'un biais de sélection | Faux : le problème vient du recueil de l'information, pas de la sélection des sujets.
+- Doubler le nombre de témoins corrigera ce biais | Faux : un biais n'est pas réduit par la taille de l'échantillon.
+- Ce biais rend les résultats plus généralisables | Faux : il altère la validité interne ; il ne concerne pas la validité externe.
+! Recueil différent de l'exposition entre cas et témoins = biais d'information (validité interne).

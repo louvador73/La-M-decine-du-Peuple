@@ -1,0 +1,60 @@
+# SQI
+% Facile
+Q* Quel délai après l'admission retient-on, en règle générale, pour parler d'infection associée aux soins ?
++ 48 heures | Vrai : l'infection n'était ni présente ni en incubation à l'admission.
+- 6 heures | Faux : le délai général est de 48 heures.
+- 24 heures | Faux : le délai général est de 48 heures.
+- 7 jours | Faux : le délai général est de 48 heures.
+- 30 jours | Faux : 30 jours est le délai propre au site opératoire.
+! IAS : apparue au décours d'un soin, absente et non incubée à l'admission, en général après 48 h.
+Q* Quel est le site le plus fréquent des infections associées aux soins en France ?
++ L'infection urinaire | Vrai : environ 29 % des IAS, souvent liée aux sondes urinaires.
+- L'infection du site opératoire | Faux : environ 16 %, au 2e rang avec la pneumonie.
+- La pneumonie | Faux : environ 16 %.
+- La méningite | Faux : elle ne fait pas partie des sites les plus fréquents.
+- L'endocardite | Faux : elle ne fait pas partie des sites les plus fréquents.
+! Sites : infection urinaire (29 %), site opératoire (16 %), pneumonie (16 %).
+Q* Quel micro-organisme est le plus souvent retrouvé dans les infections associées aux soins ?
++ Escherichia coli | Vrai : devant les staphylocoques, Enterococcus faecalis et Pseudomonas aeruginosa.
+- Pseudomonas aeruginosa | Faux : il arrive en 4e position.
+- Enterococcus faecalis | Faux : il arrive en 3e position.
+- Clostridium | Faux : il ne figure pas en tête des germes des IAS.
+- Candida albicans | Faux : il ne figure pas en tête des germes des IAS.
+! Germes des IAS : E. coli > staphylocoques > E. faecalis > P. aeruginosa.
+% Moyen
+Q Concernant les définitions des infections associées aux soins, quelles sont les propositions exactes ?
++ Une infection du site opératoire est retenue jusqu'à 30 jours après l'intervention | Vrai : délai propre au site opératoire.
++ Ce délai va jusqu'à 1 an en cas de pose d'un implant | Vrai : par exemple une prothèse.
+- Une infection nosocomiale peut survenir lors de soins infirmiers à domicile | Faux : nosocomiale = acquise à l'hôpital ; le terme d'IAS, plus large, inclut les soins hors de l'hôpital.
+- Une infection en incubation au moment de l'admission est une IAS | Faux : l'infection ne doit être ni présente ni en incubation à l'admission.
+- Le délai d'une infection du site opératoire avec prothèse est de 48 heures | Faux : il va jusqu'à 1 an.
+! Nosocomiale = acquise à l'hôpital ; IAS = tout lieu de prise en charge ; site opératoire 30 j, 1 an si implant.
+Q Concernant les pneumonies liées à la ventilation assistée, quelles sont les propositions exactes ?
++ Après plus de 5 jours de ventilation, on retrouve surtout Pseudomonas aeruginosa ou des BMR | Vrai : pneumonie tardive.
++ La prévention consiste à éviter les intubations non justifiées et à extuber le plus tôt possible | Vrai : mesures du cours.
+- Avant 5 jours de ventilation, on retrouve surtout Pseudomonas aeruginosa | Faux : avant 5 jours, ce sont surtout Staphylococcus aureus, les streptocoques et la grippe.
+- La durée de ventilation n'influence pas les germes en cause | Faux : le seuil de 5 jours change l'écologie bactérienne.
+- Après 5 jours de ventilation, on retrouve surtout des streptocoques | Faux : ce sont surtout P. aeruginosa et les BMR.
+! Pneumonie sous ventilation : < 5 j staphylocoque doré, streptocoque, grippe ; > 5 j P. aeruginosa, BMR.
+Q Concernant la prévention des infections urinaires sur sonde, quelles sont les propositions exactes ?
++ Retirer la sonde le plus tôt possible | Vrai : mesure de prévention du cours.
++ Utiliser un système de drainage clos | Vrai : mesure de prévention du cours.
+- Changer la sonde en routine à intervalles réguliers | Faux : il ne faut pas la changer en routine.
+- Poser une sonde systématiquement chez tout patient hospitalisé | Faux : pas d'usage inapproprié.
+- La pose peut se faire sans asepsie si la sonde est neuve | Faux : la pose se fait avec asepsie.
+! Prévention : pas de sonde injustifiée, retrait au plus tôt, système clos, asepsie, pas de changement de routine, surveillance.
+% Difficile
+Q Concernant la prévention des infections du site opératoire, quelles sont les propositions exactes ?
++ Une douche préopératoire est recommandée | Vrai : mesure du cours.
++ La peau est préparée avec un antiseptique alcoolique | Vrai : les antiseptiques alcooliques sont les plus efficaces sur peau saine.
++ Avant une chirurgie cardiaque, on décolonise le portage nasal de Staphylococcus aureus | Vrai : le staphylocoque doré est le germe le plus fréquent des ISO.
+- L'antibioprophylaxie est contre-indiquée | Faux : elle fait partie des mesures de prévention.
+- Le germe le plus souvent en cause est Escherichia coli | Faux : dans les ISO, c'est surtout Staphylococcus aureus.
+! ISO : surtout S. aureus ; douche, antiseptique alcoolique, antibioprophylaxie, décolonisation nasale avant chirurgie cardiaque, surveillance.
+Q Concernant le poids des infections associées aux soins, quelles sont les propositions exactes ?
++ Elles allongent la durée d'hospitalisation | Vrai : hausse de la morbidité, signes résiduels.
++ Elles ont un coût direct et indirect | Vrai : il faut traiter les infections.
++ Elles favorisent l'émergence de bactéries résistantes | Vrai : les antibiotiques utilisés sélectionnent les résistances.
+- La mortalité est surtout liée aux infections urinaires | Faux : elle est surtout liée aux infections pulmonaires et aux infections du sang.
+- Leur fréquence est la même dans tous les services et hôpitaux | Faux : elle diffère selon les hôpitaux, les activités et les spécialités.
+! Poids des IAS : morbidité, coût, résistances ; mortalité surtout par infections pulmonaires et du sang.

@@ -1,0 +1,83 @@
+# SQI
+% Facile
+Q* Quel phénomène cadavérique est un signe positif de mort ?
++ Les lividités | Vrai : lividités, rigidité et putréfaction sont les signes positifs de mort.
+- L'absence de mouvements respiratoires | Faux : c'est un signe négatif de vie ; un arrêt cardio-circulatoire peut être réanimé.
+- L'absence de pouls | Faux : signe négatif de vie, pas une preuve de mort.
+- La mydriase | Faux : ce n'est pas un des signes positifs de mort cités par le cours.
+- L'hypotension | Faux : ce n'est pas un signe de mort.
+! Signes négatifs de vie (absence de respiration et de circulation, refroidissement) ; signes positifs de mort : lividités, rigidité, putréfaction.
+Q* Lors d'un décès par intoxication au monoxyde de carbone (chauffe-eau mal réglé), de quelle couleur sont typiquement les lividités ?
++ Rouge vif (« rouge cochenille ») | Vrai : le sang et les muscles sont rouge vif.
+- Foncées, presque noires | Faux : c'est l'aspect des asphyxies (strangulation, pendaison).
+- Très pâles | Faux : c'est l'aspect d'un syndrome hémorragique.
+- Verdâtres | Faux : la tache verte est un signe de putréfaction, pas une couleur de lividité.
+- Jaunâtres | Faux : ce n'est pas un aspect décrit pour les lividités.
+! Couleur des lividités : rouge vif (CO), foncées (asphyxie), pâles (hémorragie, y compris interne).
+Q Concernant la partie inférieure du certificat de décès, quelles sont les propositions exactes ?
++ Elle est anonyme et confidentielle | Vrai : elle sert aux statistiques des causes de décès.
++ Elle décrit l'enchaînement causal ayant conduit au décès | Vrai : sur 4 lignes, avec la durée estimée de chaque phénomène.
+- Elle comporte le nom et l'adresse du défunt | Faux : elle ne mentionne que la commune, les dates de naissance et de décès et le sexe.
+- Elle est utilisée par la mairie pour délivrer le permis d'inhumer | Faux : la mairie utilise la partie supérieure, administrative.
+- Elle est détruite après l'enregistrement à l'état civil | Faux : elle est adressée à l'ARS puis à l'INSERM pour les statistiques.
+! Certificat de décès : partie supérieure administrative (état civil, obstacle médico-légal) ; partie inférieure anonyme (causes de décès) → ARS → INSERM.
+% Moyen
+Q Concernant la rigidité cadavérique, quelles sont les propositions exactes ?
++ Elle apparaît vers la 3e heure post mortem | Vrai : faute d'énergie, la liaison actine-myosine ne peut plus se défaire.
++ Elle commence par les muscles masséters | Vrai : trajet descendant : bouche, cou, ceintures, membres inférieurs, cheville en dernier.
+- Elle est maximale vers la 3e heure | Faux : elle est maximale vers la 13e heure.
+- Elle disparaît selon un trajet ascendant | Faux : elle disparaît selon le même trajet descendant, à partir de la 24e heure.
+- Elle persiste plusieurs jours | Faux : elle a totalement disparu vers la 36e heure.
+! Rigidité : apparition 3e h, maximum 13e h, disparition à partir de 24e h (complète vers 36e h), trajet descendant à l'apparition comme à la disparition.
+Q Un corps est retrouvé allongé sur le dos ; les lividités sont situées sur la face antérieure du thorax. Quelles sont les propositions exactes ?
++ La position des lividités n'est pas compatible avec la position de découverte | Vrai : les lividités suivent la pesanteur et se forment dans les zones déclives.
++ Le corps a probablement été déplacé après le décès | Vrai : un corps déplacé post mortem présente une rupture des lividités.
+- Les lividités se forment dès la première minute après le décès | Faux : elles apparaissent à partir de la 3e heure.
+- Les lividités sont fixées dès la 1re heure | Faux : dans les premières heures, la pression du doigt les chasse ; elles peuvent se reformer jusqu'à la 13e heure environ si on retourne le corps.
+- La position des lividités n'a aucun intérêt médico-légal | Faux : elle renseigne sur la position du corps et sur la datation.
+! Lividités : zones déclives, apparition 3e h, maximum vers 12e h, encore mobiles jusqu'à ~13e h ; utiles pour la position du corps et la datation.
+Q Concernant l'estimation du délai post mortem, quelles sont les propositions exactes ?
++ La température corporelle baisse d'environ 1 °C par heure après un plateau d'environ 3 heures | Vrai : la prise de température est de préférence intrarectale.
++ Le médecin légiste doit donner un intervalle plutôt qu'une heure précise | Vrai : plus on s'éloigne du décès, plus l'imprécision augmente ; une heure affirmée peut induire une erreur judiciaire.
+- Dans l'eau froide, la température du corps décroît plus lentement | Faux : plus l'écart avec l'environnement est grand, plus la décroissance est rapide.
+- La putréfaction commence au niveau des membres inférieurs | Faux : elle débute en fosse iliaque (cæcum) par la tache verte abdominale.
+- Un corps conservé à +4 °C continue à se putréfier rapidement | Faux : à +4 °C le corps est stable, d'où la conservation en chambre froide.
+! Datation : température (plateau 3 h puis −1 °C/h), lividités, rigidité, putréfaction (tache verte en fosse iliaque), entomologie ; toujours un intervalle.
+% Difficile
+Q Concernant l'obstacle médico-légal coché sur un certificat de décès, quelles sont les propositions exactes ?
++ Il interdit toute opération funéraire tant que la justice ne l'a pas levé | Vrai : le corps est mis à la disposition de la justice.
++ Il interdit les prélèvements et le don du corps à la science | Vrai : aucune opération n'est possible sur le corps.
++ L'officier d'état civil doit alors prévenir le procureur | Vrai : la mairie, qui reçoit la partie supérieure, avertit le procureur de la République.
+- Il figure dans la partie inférieure anonyme du certificat | Faux : il figure dans la partie supérieure, administrative.
+- Il est réservé aux morts suicidaires | Faux : il concerne toute mort suspecte ou violente, criminelle ou accidentelle par exemple.
+! Obstacle médico-légal : partie supérieure, corps à disposition de la justice, aucune opération funéraire ni prélèvement, procureur prévenu.
+Q* Dans le circuit du certificat de décès, quel organisme traite les causes de décès pour en faire des statistiques étiologiques ?
++ L'INSERM | Vrai : l'INSERM établit les statistiques des causes de décès.
+- L'INSEE | Faux : l'INSEE tient les statistiques de natalité, de mortalité et démographiques, pas les causes.
+- La mairie | Faux : elle utilise la partie administrative (état civil, permis d'inhumer).
+- L'ARS | Faux : elle analyse la partie médicale pour une éventuelle alerte sanitaire immédiate, sans faire les statistiques étiologiques.
+- Le procureur de la République | Faux : il n'intervient qu'en cas d'obstacle médico-légal.
+! Trajet : famille / chambre funéraire → mairie (partie supérieure) → ARS (alerte sanitaire) → INSEE (démographie) → INSERM (causes de décès).
+# DP Découverte d'un corps à domicile
+@ Vous êtes requis un matin pour un examen de levée de corps : un homme de 45 ans est retrouvé mort à son domicile, allongé sur le dos. La rigidité est présente aux mâchoires, au cou et aux membres supérieurs, mais les muscles des chevilles sont encore souples. Les lividités, nettes, s'effacent encore à la pression du doigt. Plusieurs plaies thoraciques par arme blanche sont visibles, et aucune arme n'est retrouvée à proximité.
+Q Concernant l'estimation du délai post mortem dans ce cas, quelles sont les propositions exactes ?
++ L'atteinte incomplète de la rigidité, qui n'a pas encore gagné les chevilles, est en faveur d'un décès récent de quelques heures | Vrai : la rigidité apparaît vers la 3e heure et progresse de façon descendante jusqu'à son maximum vers la 13e heure.
++ Des lividités encore effaçables à la pression sont en faveur d'un décès de moins d'une douzaine d'heures | Vrai : elles se fixent progressivement et peuvent se reformer jusqu'à la 13e heure environ.
+- Ces constatations permettent d'affirmer l'heure exacte du décès | Faux : le légiste estime un intervalle et ne doit pas hasarder une heure précise.
+- La rigidité permet ici d'affirmer que le décès date de plus de 24 heures | Faux : à 24 heures la rigidité est maximale puis commence à disparaître ; ici elle n'a même pas atteint les chevilles.
+- La température du corps n'apporte rien dans ce contexte | Faux : la température intrarectale fait partie des éléments de datation.
+! Datation par faisceau d'arguments (rigidité, lividités, température), exprimée en intervalle.
+Q Dans quelle catégorie de mort classez-vous ce décès, et quelle est la conduite à tenir ?
++ Mort criminelle | Vrai : plaies multiples par arme blanche sans arme retrouvée à proximité.
++ Cocher l'obstacle médico-légal sur le certificat de décès | Vrai : le corps doit être mis à la disposition de la justice.
++ Une autopsie est indiquée | Vrai : l'autopsie est indiquée dans les morts criminelles et suicidaires.
+- Mort médicale, sans intérêt à la datation | Faux : la mort médicale concerne un décès sans traumatisme ni élément suspect.
+- Le corps peut être confié directement aux pompes funèbres | Faux : l'obstacle médico-légal interdit toute opération funéraire.
+! Après l'examen, toujours classer la mort : médicale, accidentelle, criminelle ou suicidaire ; criminelle → obstacle médico-légal, autopsie.
+Q* Sur le certificat de décès, quelle date de décès devez-vous indiquer ?
++ La date de survenue du décès | Vrai : on indique la date (et l'heure) de survenue estimée, pas celle de la constatation.
+- La date de votre constatation | Faux : le certificat demande la date de survenue, pas celle de la constatation.
+- La date de l'autopsie | Faux : l'autopsie ne date pas le décès sur le certificat.
+- La date de la levée de l'obstacle médico-légal | Faux : sans rapport avec la date du décès.
+- La date de l'inhumation | Faux : sans rapport avec la date du décès.
+! Partie supérieure : date de survenue du décès, mort réelle et constante, obstacle médico-légal, puis date et signature.

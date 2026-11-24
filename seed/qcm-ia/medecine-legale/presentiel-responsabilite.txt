@@ -1,0 +1,53 @@
+# SQI
+% Facile
+Q* Quel organisme indemnise les accidents médicaux graves survenus sans faute (aléa thérapeutique) ?
++ L'ONIAM | Vrai : solidarité nationale depuis 2002, pour les dommages importants seulement.
+- L'Ordre des médecins | Faux : il prononce des sanctions disciplinaires, il n'indemnise pas.
+- L'assurance du chirurgien | Faux : sans faute, ce n'est pas l'assureur du praticien qui indemnise.
+- L'ARS | Faux : elle n'indemnise pas les victimes.
+- Le CCNE | Faux : il rend des avis éthiques.
+! Aléa thérapeutique (accident sans faute) : ONIAM, seuil d'indemnisation élevé.
+Q* Quelle loi a créé en 2002 une procédure de règlement amiable des accidents médicaux, rapide et non onéreuse ?
++ La loi Kouchner | Vrai : procédure non contentieuse par la commission de conciliation et d'indemnisation (CCI).
+- La loi de bioéthique | Faux : elle encadre notamment les prélèvements et l'autopsie scientifique.
+- La loi Leonetti | Faux : ce n'est pas la loi citée dans ce cours.
+- Le code de déontologie | Faux : ce n'est pas une loi.
+- La loi du 17 mai 2011 | Faux : elle réglemente l'autopsie judiciaire.
+! Loi Kouchner (2002) : CCI, ONIAM, obligation d'assurance des professionnels.
+% Moyen
+Q Une patiente souffre d'un textilome (compresse oubliée lors d'une intervention) et veut obtenir réparation. Quelles sont les propositions exactes ?
++ Il faut d'abord savoir si l'intervention a eu lieu dans un établissement public ou privé | Vrai : la juridiction compétente en dépend.
++ Si elle a eu lieu dans un hôpital public, la réparation est demandée devant le tribunal administratif | Vrai : responsabilité administrative.
++ Elle peut saisir la commission de conciliation et d'indemnisation (CCI) | Vrai : procédure non contentieuse, rapide et peu coûteuse.
+- Si elle a eu lieu en clinique, elle relève du tribunal administratif | Faux : en clinique ou chez un libéral, c'est la responsabilité civile.
+- Le médecin doit lui cacher l'erreur pour éviter une plainte | Faux : il faut donner l'information quand on a fait une erreur.
+! SEPI présentiel : informer de l'erreur ; public → tribunal administratif ; privé → responsabilité civile ; voie amiable : CCI.
+Q Pour engager la responsabilité d'un médecin après un dommage, quelles sont les propositions exactes ?
++ Il faut prouver une faute | Vrai : l'imprudence, la négligence ou l'inobservation du règlement constituent une faute.
++ Il faut un lien de causalité entre la faute et le dommage | Vrai : ce lien doit être direct, certain et exclusif.
+- Toute évolution défavorable après une intervention est une faute | Faux : sans faute démontrée, il s'agit d'un aléa.
+- L'expertise n'a pas à distinguer ce qui revient à la maladie | Faux : il faut faire la part entre l'évolution de la maladie et la faute.
+- Le lien de causalité peut être seulement probable | Faux : il doit être certain.
+! Responsabilité : faute + dommage + lien de causalité direct, certain et exclusif.
+% Difficile
+Q Un médecin de garde dans un hôpital public, alcoolisé, commet une faute grave qui blesse un patient. Quelles sont les propositions exactes ?
++ Il s'agit d'une faute détachable du service | Vrai : exemple donné en SEPI présentiel.
++ L'assurance de l'établissement ne couvre plus le médecin, qui doit indemniser par ses propres moyens | Vrai : d'où la nécessité d'une assurance en responsabilité civile personnelle.
++ Sa responsabilité pénale peut être engagée pour blessures involontaires | Vrai : une faute, même involontaire, qui cause un dommage est sanctionnée.
+- Le dommage est forcément indemnisé par l'ONIAM | Faux : l'ONIAM intervient pour les accidents sans faute.
+- Exerçant à l'hôpital public, il n'a jamais à répondre personnellement de ses actes | Faux : une faute détachable du service engage sa responsabilité personnelle.
+! Faute détachable du service : responsabilité personnelle (assurance civile nécessaire) ; pénal : blessures ou homicide involontaires.
+Q Un patient fait une embolie pulmonaire mortelle après la pose d'une prothèse de hanche ; le chirurgien l'avait informé du risque, et la prévention et la surveillance ont été correctes. Quelles sont les propositions exactes ?
++ Il s'agit d'un aléa thérapeutique | Vrai : l'expertise ne retrouve pas de faute.
++ L'ONIAM peut indemniser la famille si le dommage dépasse le seuil d'indemnisation | Vrai : solidarité nationale pour les accidents sans faute graves.
+- Le chirurgien sera condamné pour homicide involontaire | Faux : il n'y a pas de faute, donc pas de responsabilité.
+- L'assureur du chirurgien doit indemniser comme pour une faute | Faux : sans faute, la responsabilité du praticien n'est pas engagée.
+- L'aléa thérapeutique est indemnisé quel que soit le dommage | Faux : l'ONIAM n'indemnise que les dommages importants.
+! SEPI présentiel : complication sans faute = aléa thérapeutique → ONIAM (gros dommages seulement).
+Q* Depuis quand l'assurance en responsabilité est-elle obligatoire pour les professionnels de santé ?
++ 2002 | Vrai : obligation d'assurance depuis 2002.
+- 1983 | Faux : c'est la création du CCNE.
+- 1994 | Faux : ce sont les premières lois de bioéthique.
+- 2011 | Faux : c'est la loi sur l'autopsie judiciaire.
+- 2015 | Faux : c'est l'obligation de prescrire en DCI.
+! Depuis 2002 : obligation d'assurance, CCI et ONIAM (loi Kouchner).

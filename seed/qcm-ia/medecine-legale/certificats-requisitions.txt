@@ -1,0 +1,67 @@
+# SQI
+% Facile
+Q* Un certificat médical doit être rédigé en quelle langue ?
++ En français | Vrai : daté, signé et rédigé en français, même si l'interlocuteur ne parle pas la langue.
+- Dans la langue du patient | Faux : il est rédigé en français même si le patient ne parle pas la langue.
+- En anglais pour un usage international | Faux : il est rédigé en français.
+- En latin pour les termes médicaux | Faux : il doit être compréhensible et rédigé en français.
+- Dans la langue choisie par le médecin | Faux : la règle est le français.
+! Certificat : daté, signé, en français ; circonstances rapportées au conditionnel ; lésions décrites précisément.
+Q* Quelle est la sanction encourue pour un certificat falsifié ou de complaisance ?
++ 1 an d'emprisonnement et 15 000 € d'amende | Vrai : sanction pénale prévue par le cours, en plus des sanctions disciplinaires.
+- Un simple avertissement de l'Ordre | Faux : il existe une sanction pénale de 1 an et 15 000 €.
+- 3 750 € d'amende | Faux : c'est la sanction du refus de déférer à une réquisition.
+- 5 ans d'emprisonnement et 75 000 € d'amende | Faux : ce n'est pas la sanction donnée par le cours.
+- Aucune sanction s'il est fait à la demande du patient | Faux : le certificat de complaisance est interdit, même à la demande du patient.
+! Certificat de complaisance interdit ; faux certificat : 1 an d'emprisonnement et 15 000 € d'amende.
+Q Concernant les réquisitions judiciaires, quelles sont les propositions exactes ?
++ Le médecin requis a l'obligation d'y déférer | Vrai : la réquisition est une obligation légale.
++ Le refus de déférer expose à une amende de 3 750 € | Vrai : sanction prévue en cas de refus injustifié.
+- Elles ne peuvent émaner que d'un juge d'instruction | Faux : elles peuvent émaner d'un officier de police judiciaire, du procureur, du président de la cour d'assises (judiciaires), du préfet ou du directeur d'hôpital (administratives).
+- Les internes peuvent être requis pour tout acte médico-légal | Faux : les internes ne sont pas requis, sauf pour les prises de sang d'alcoolémie.
+- Le médecin requis peut refuser par simple convenance personnelle | Faux : les exceptions sont très rares : incompétence technique ou force majeure, définie strictement.
+! Réquisition : obligation pour tout docteur en médecine (pas les remplaçants ni les internes, sauf alcoolémie), refus = 3 750 €, exceptions : incompétence, force majeure.
+% Moyen
+Q Concernant la rédaction d'un certificat de coups et blessures, quelles sont les propositions exactes ?
++ Les propos de la victime sont rapportés au conditionnel | Vrai : le médecin n'a pas été témoin des faits.
++ Les lésions sont décrites selon leur type, leur localisation, leur forme et leur taille | Vrai : description objective et précise.
++ Il comporte une durée d'ITT | Vrai : l'ITT sert au juge pour qualifier les violences.
+- Il désigne nommément l'agresseur | Faux : le médecin ne désigne jamais d'auteur.
+- Il est remis à toute personne qui en fait la demande au nom de la victime | Faux : il est remis au demandeur lui-même, ou aux parents s'il est mineur ; le remettre à une personne qui ne doit pas l'avoir est une atteinte au secret.
+! Certificat de coups et blessures : faits rapportés au conditionnel, description lésionnelle (nature, dimensions, profondeur, localisation), ITT, remis au demandeur.
+Q Concernant le signalement de maltraitances, quelles sont les propositions exactes ?
++ Il constitue une dérogation légale au secret médical | Vrai : la loi autorise le médecin à lever le secret dans ce cas.
++ Il peut être adressé au procureur de la République | Vrai : signalement judiciaire pour que les faits cessent et que l'auteur soit interrogé.
++ Le médecin qui signale ne peut pas faire l'objet d'une sanction disciplinaire | Vrai : protection prévue depuis janvier 2003.
+- Le signalement est une obligation pour le médecin | Faux : c'est une possibilité et non une obligation, même si le cours préconise de signaler.
+- Le certificat de signalement est remis à la victime | Faux : c'est un certificat particulier, non remis à l'intéressé.
+! Signalement : dérogation au secret (victimes mineures ou vulnérables), possibilité et non obligation, au procureur ou au président du conseil départemental, pas de sanction disciplinaire depuis 2003.
+Q Concernant l'autopsie médico-légale (judiciaire), quelles sont les propositions exactes ?
++ Elle est ordonnée par un magistrat | Vrai : procureur ou juge d'instruction.
++ La famille ne peut pas s'y opposer | Vrai : elle est imposée par la justice.
+- Elle nécessite le consentement de la famille | Faux : c'est l'autopsie scientifique (médicale) qui repose sur le consentement présumé.
+- Elle est pratiquée par le médecin anatomopathologiste à la demande du médecin du service | Faux : c'est l'autopsie scientifique ; l'autopsie judiciaire est faite par un médecin légiste, expert désigné.
+- Le registre national des refus permet de s'y opposer de son vivant | Faux : aucune opposition n'est possible dès qu'elle est ordonnée ; le registre concerne l'autopsie scientifique et les prélèvements.
+! Autopsie judiciaire : magistrat, pas d'opposition possible ; autopsie scientifique : consentement présumé, registre national automatisé, accord écrit des 2 parents pour un mineur.
+% Difficile
+Q Concernant l'autopsie scientifique (médicale), quelles sont les propositions exactes ?
++ Elle repose sur le consentement présumé du défunt | Vrai : sauf refus exprimé de son vivant.
++ Le refus peut être inscrit sur le registre national des refus | Vrai : c'est le moyen principal de s'y opposer.
++ Pour un mineur, il faut le consentement écrit de chacun des titulaires de l'autorité parentale | Vrai : de même pour un majeur sous tutelle.
+- Elle est pratiquée dans plus de la moitié des décès hospitaliers | Faux : elle concerne moins de 5 % des décès.
+- Elle est ordonnée par le procureur | Faux : c'est l'autopsie judiciaire qui est ordonnée par un magistrat.
+! Autopsie scientifique : consentement présumé (loi de bioéthique de 2004), registre national automatisé, accord écrit des 2 parents pour un mineur, < 5 % des décès.
+Q* Lors d'une garde, un officier de police judiciaire réquisitionne un interne pour un examen de garde à vue. Que doit faire l'interne ?
++ Expliquer qu'un interne ne peut pas être requis pour cet acte | Vrai : les internes ne sont requis que pour les prises de sang d'alcoolémie.
+- Pratiquer l'examen sous peine de 3 750 € d'amende | Faux : l'interne n'est pas requis pour cet acte.
+- Pratiquer l'examen seulement si le patient est d'accord | Faux : le problème est la qualité d'interne, pas le consentement.
+- Rédiger un certificat de complaisance pour éviter l'examen | Faux : le certificat de complaisance est interdit.
+- Prévenir le conseil de l'Ordre avant de refuser | Faux : ce n'est pas la démarche prévue.
+! Internes : non requis, sauf pour les prises de sang d'alcoolémie.
+Q Concernant la remise d'un certificat médical, quelles sont les propositions exactes ?
++ Il est remis au patient qui l'a demandé | Vrai : le certificat est rédigé à la demande du patient et lui est remis.
++ Pour un patient mineur, il est remis aux parents | Vrai : la demande est faite par l'autorité parentale.
+- Il peut être remis à l'employeur du patient sans son accord | Faux : ce serait une violation du secret médical.
+- Il peut être remis au conjoint qui le demande | Faux : il est remis au patient lui-même, le secret s'applique aussi aux proches.
+- Le certificat de signalement est remis au patient comme les autres certificats | Faux : le certificat de signalement n'est pas remis à l'intéressé.
+! Certificat remis au demandeur (aux parents si mineur) ; le remettre à une personne qui ne doit pas l'avoir est une atteinte au secret.

@@ -1,0 +1,67 @@
+# SQI
+% Facile
+Q* Quel est le seul procédé efficace contre les spores bactériennes, par exemple celles de Clostridium ?
++ La stérilisation | Vrai : ni le gel hydroalcoolique ni le désinfectant des surfaces ne sont efficaces sur les spores.
+- La friction hydroalcoolique | Faux : inefficace sur les spores.
+- La désinfection des surfaces | Faux : inefficace sur les spores.
+- L'antisepsie à la chlorhexidine alcoolique | Faux : l'antisepsie ne détruit pas les spores.
+- L'asepsie | Faux : ensemble de mesures générales, qui ne détruit pas les spores.
+! Spores (Clostridium) : seule la stérilisation est efficace.
+Q* Lors d'un accident d'exposition au sang par piqûre, quelle est la première chose à faire ?
++ Arrêter l'activité en cours | Vrai : puis nettoyer à l'eau et au savon et faire tremper la plaie dans du Dakin.
+- Faire saigner la plaie en la pressant | Faux : la démarche du cours est arrêter, nettoyer à l'eau et au savon, tremper dans le Dakin.
+- Terminer le soin puis consulter en fin de journée | Faux : il faut arrêter l'activité immédiatement.
+- Appliquer de l'alcool à 70° seul | Faux : on nettoie à l'eau et au savon puis on trempe dans le Dakin.
+- Mettre une deuxième paire de gants | Faux : ce n'est pas la conduite à tenir.
+! AES : arrêter l'activité, nettoyer à l'eau et au savon, tremper dans le Dakin.
+Q Concernant les lunettes de protection, quelles sont les propositions exactes ?
++ Elles protègent le professionnel de santé | Vrai : elles ne visent pas à protéger le patient.
++ Elles sont indiquées en cas de risque de projection de liquide biologique | Vrai : par exemple en chirurgie orthopédique.
+- Elles protègent surtout le patient | Faux : elles protègent le soignant.
+- Elles sont portées pour tous les soins | Faux : seulement s'il y a un risque de projection.
+- Elles sont très portées dans les services | Faux : elles sont au contraire très peu portées.
+! Lunettes : précaution standard, protègent le soignant, indiquées si risque de projection.
+% Moyen
+Q Concernant les définitions utilisées en hygiène, quelles sont les propositions exactes ?
++ L'antisepsie s'applique aux tissus vivants | Vrai : elle réduit temporairement la colonisation bactérienne.
++ La stérilisation ne s'applique qu'aux surfaces inertes | Vrai : objets stérilisés et conservés dans un emballage tant qu'ils ne sont pas ouverts.
+- L'antisepsie élimine définitivement tous les micro-organismes de la peau | Faux : son résultat est momentané, il en restera toujours.
+- La désinfection détruit toutes les formes microbiennes | Faux : elle ne détruit pas toutes les formes, notamment les spores.
+- La stérilisation peut s'appliquer à la peau avant une intervention | Faux : elle ne concerne que le milieu inerte.
+! Asepsie (mesures générales), antisepsie (tissu vivant, momentanée), désinfection (surface inerte, momentanée), stérilisation (inerte, tous les micro-organismes, durable).
+Q Concernant le choix d'un antiseptique, quelles sont les propositions exactes ?
++ Sur peau saine, les antiseptiques alcooliques comme la chlorhexidine alcoolique sont les plus efficaces | Vrai : règle donnée en SEPI présentiel.
++ Pour une injection ou une ponction simple, l'alcool à 70° suffit | Vrai : pas besoin d'antiseptique plus fort.
+- La chlorhexidine alcoolique peut être appliquée sur les muqueuses | Faux : ni chlorhexidine ni alcool sur les muqueuses.
+- Les antiseptiques favorisent la cicatrisation des plaies | Faux : ils vont à l'encontre de la cicatrisation, on les utilise de moins en moins sur les plaies.
+- La détersion au savon est indispensable même sur une peau propre | Faux : si la peau n'est pas souillée à l'œil nu, elle n'est pas forcément utile.
+! Peau saine : antiseptique alcoolique (alcool à 70° pour une injection simple) ; jamais sur muqueuse ; détersion si peau souillée.
+Q Concernant le port de gants, quelles sont les propositions exactes ?
++ Porter des gants ne dispense pas de l'hygiène des mains | Vrai : oubli fréquent.
++ Il faut changer de gants entre 2 soins | Vrai : l'oubli de changer de gants entre 2 soins est récurrent.
++ Ils sont indiqués en cas de risque de contact avec un liquide biologique | Vrai : et pour prévenir les AES.
+- Il faut entrer dans la chambre d'un patient atteint de gastro-entérite virale déjà ganté | Faux : cela empêche l'hygiène des mains et pousse à enchaîner les soins sans changer de gants.
+- Le gel hydroalcoolique est inefficace sur les virus des gastro-entérites | Faux : selon le SEPI présentiel, il est très efficace sur ces virus.
+! Gants : si risque de contact avec un liquide biologique ; changer entre 2 soins ; hygiène des mains avant et après.
+% Difficile
+Q Concernant les bactéries multirésistantes (BMR) et les bactéries hautement résistantes émergentes (BHRe), quelles sont les propositions exactes ?
++ Le SARM et les entérobactéries productrices de BLSE sont des BMR | Vrai : résistantes à certains antibiotiques habituels.
++ Les BHRe sont uniquement des bactéries du tube digestif | Vrai : entérocoques résistants à la vancomycine et entérobactéries productrices de carbapénémases.
++ La résistance des BHRe a toujours un support plasmidique | Vrai : elle peut se transmettre à d'autres bactéries.
+- Les bactéries résistantes donnent des infections plus virulentes | Faux : elles ne sont pas plus virulentes, mais plus difficiles à traiter.
+- La résistance des BMR est toujours chromosomique | Faux : elle peut être plasmidique ou chromosomique.
+! BMR (SARM, BLSE) : support plasmidique ou chromosomique ; BHRe (ERV, EPC) : tube digestif, plasmidique ; résistance = plus difficile à traiter, pas plus virulente.
+Q Dans quelles situations le soignant doit-il porter un masque chirurgical ?
++ Lors de la réfection d'un pansement de plaie | Vrai : les germes de la gorge, comme le streptocoque A, peuvent infecter la plaie.
++ Lors d'une ponction lombaire | Vrai : geste invasif.
++ Quand le soignant présente lui-même des symptômes respiratoires | Vrai : hygiène respiratoire.
+- Pour toute prise de tension artérielle | Faux : pas d'indication pour un soin non invasif sans symptôme.
+- Seulement pour les patients en précautions complémentaires | Faux : le masque est à cheval entre précautions standard et complémentaires.
+! Masque : plaies, gestes invasifs (ponction lombaire), soignant symptomatique ; à cheval entre précautions standard et complémentaires.
+Q Concernant la chaîne de transmission des infections associées aux soins, quelles sont les propositions exactes ?
++ La majorité des infections associées aux soins est d'origine endogène | Vrai : on s'infecte à partir de ses propres micro-organismes.
++ Le réservoir et l'hôte peuvent être le même individu | Vrai : c'est le cas des infections endogènes.
+- Les précautions standard ne concernent que les patients infectés | Faux : elles s'appliquent pour tous les soins, quels que soient le patient et la catégorie professionnelle.
+- La résistance naturelle d'une espèce peut être prévenue par le bon usage des antibiotiques | Faux : on peut agir sur la résistance acquise, pas sur la résistance naturelle, caractéristique de l'espèce.
+- L'hygiène des mains n'est pas indiquée après un contact avec l'environnement du patient | Faux : l'OMS l'indique aussi après contact avec l'environnement du patient.
+! Chaîne : réservoir → porte de sortie → transmission → porte d'entrée → hôte ; IAS surtout endogènes ; précautions standard pour tous.

@@ -1,0 +1,53 @@
+# SQI
+% Facile
+Q* Qui rédige les articles du code de déontologie médicale ?
++ L'Ordre des médecins | Vrai : le texte est ensuite revu par le Conseil d'État, puis entre en application.
+- Le ministère de la Santé seul | Faux : c'est l'Ordre qui écrit les articles.
+- L'ARS | Faux : l'ARS n'écrit pas le code de déontologie.
+- Le CCNE | Faux : le CCNE rend des avis éthiques.
+- La sécurité sociale | Faux : le code de la sécurité sociale régit les relations avec les assurés.
+! Code de déontologie : écrit par l'Ordre, revu par le Conseil d'État, décret annexé au code de la santé publique.
+Q* En quelle année a été créé le Comité consultatif national d'éthique (CCNE) ?
++ 1983 | Vrai : il éclaire les progrès de la science et rend des avis.
+- 1994 | Faux : c'est la date des premières lois de bioéthique.
+- 2002 | Faux : c'est la date de la loi créant les comités locaux d'éthique.
+- 2004 | Faux : c'est la loi de bioéthique sur le consentement présumé aux prélèvements.
+- 2011 | Faux : ce n'est pas la date de création du CCNE.
+! Éthique : CCNE (1983), lois de bioéthique (1994, révisées), comités locaux (loi du 4 mars 2002), espaces régionaux de réflexion éthique (ARS, CHU).
+% Moyen
+Q Un patient porte plainte contre son médecin devant l'Ordre. Quelles sont les propositions exactes ?
++ La plainte est d'abord soumise au conseil départemental | Vrai : pour une phase de conciliation.
++ La phase de conciliation est indispensable | Vrai : on voit si les 2 parties peuvent s'entendre.
++ En cas d'échec, l'affaire va devant la chambre disciplinaire de première instance, au niveau régional | Vrai : elle peut prononcer des sanctions.
+- La chambre disciplinaire de première instance est nationale | Faux : elle est régionale ; l'appel se fait au niveau national, voire devant le Conseil d'État.
+- L'Ordre peut condamner le médecin à une peine de prison | Faux : l'Ordre prononce des sanctions disciplinaires ; la prison relève du juge pénal.
+! Conseil départemental (conciliation obligatoire) → chambre disciplinaire de 1re instance (régionale) → appel national → Conseil d'État.
+Q Quelles sanctions la chambre disciplinaire de première instance peut-elle prononcer ?
++ L'avertissement | Vrai : mise en demeure de ne pas recommencer.
++ Le blâme | Vrai : sanction disciplinaire.
++ La radiation | Vrai : pour les fautes graves, le médecin ne peut plus exercer.
+- Une amende de 3 750 € | Faux : c'est la sanction pénale du refus de déférer à une réquisition.
+- Une peine d'emprisonnement avec sursis | Faux : peine pénale, pas disciplinaire.
+! Sanctions disciplinaires : avertissement, blâme, interdiction temporaire d'exercice, radiation.
+Q Concernant les textes qui encadrent la relation de soin, quelles sont les propositions exactes ?
++ Le code pénal encadre le secret professionnel et les blessures involontaires | Vrai : atteinte involontaire à l'intégrité corporelle.
++ Le code de la santé publique organise l'exercice des professions et des établissements de santé | Vrai : il encadre aussi l'AMP, les greffes et les interruptions de grossesse.
+- Le code de déontologie s'applique uniquement aux médecins | Faux : chaque profession (dentistes, infirmiers, kinés, pharmaciens…) a son propre code.
+- La déontologie relève du code de la sécurité sociale | Faux : le code de la sécurité sociale régit les relations avec les assurés sociaux.
+- Un dommage survenu dans un hôpital public est jugé par le juge civil | Faux : c'est la justice administrative.
+! Code pénal, code de la santé publique, code civil (réparation ; juge administratif à l'hôpital public), code de la sécurité sociale, codes de déontologie par profession.
+% Difficile
+Q Concernant la relation entre le patient et le professionnel de santé, quelles sont les propositions exactes ?
++ Juridiquement, elle est de nature contractuelle | Vrai : un contrat le plus souvent verbal, donc difficile à matérialiser.
++ Elle est par nature déséquilibrée | Vrai : savoir du professionnel face à l'ignorance du patient.
+- Le paternalisme est la position recommandée aujourd'hui | Faux : le professionnel doit trouver le bon dosage entre paternalisme et autonomie selon le patient.
+- Le dosage entre paternalisme et autonomie est le même pour tous les patients | Faux : il varie selon les patients et les moments de la vie.
+- La confiance repose uniquement sur la compétence du médecin | Faux : elle repose aussi sur le secret et la bientraitance, et le médecin doit aussi avoir confiance en son patient.
+! Relation contractuelle (verbale), déséquilibrée ; équilibre paternalisme / autonomie adapté à chaque patient ; confiance (secret, compétence, bientraitance).
+Q Concernant la fin de vie, quelles sont les propositions exactes ?
++ La loi interdit l'acharnement thérapeutique | Vrai : toute thérapeutique injustifiée est interdite.
++ Les décisions de limitation thérapeutique doivent être collégiales | Vrai : règle donnée par le cours.
+- Le médecin peut seul décider d'arrêter les traitements | Faux : la décision est collégiale.
+- Un acte entraînant volontairement le décès est autorisé s'il soulage | Faux : tout acte pouvant entraîner volontairement le décès est interdit.
+- La personne en fin de vie n'est plus considérée comme vulnérable | Faux : elle est au contraire en situation de grande vulnérabilité.
+! Fin de vie : grande vulnérabilité, limiter les souffrances, pas d'acharnement, décisions collégiales, aucun acte entraînant volontairement la mort.

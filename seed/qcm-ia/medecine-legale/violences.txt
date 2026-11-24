@@ -1,0 +1,60 @@
+# SQI
+% Facile
+Q* Quel est le premier aspect, dans les minutes qui suivent un coup, d'une ecchymose ?
++ Rouge | Vrai : rouge, puis noirâtre, violacé, bleuâtre, verdâtre et enfin jaunâtre.
+- Jaunâtre | Faux : c'est le dernier stade de l'évolution.
+- Verdâtre | Faux : stade tardif.
+- Bleuâtre | Faux : stade intermédiaire.
+- Blanche | Faux : ce n'est pas une couleur de l'évolution d'une ecchymose.
+! Évolution des couleurs : rouge → noirâtre → violacé → bleuâtre → verdâtre → jaunâtre ; des couleurs différentes évoquent des traumatismes successifs.
+Q Quels sont les 4 critères de description d'une lésion traumatique ?
++ Le type de lésion | Vrai : premier des 4 critères.
++ La localisation | Vrai : deuxième critère.
++ La forme | Vrai : troisième critère, qui peut orienter vers l'objet (marteau, empoignade).
+- L'auteur présumé | Faux : le médecin décrit les lésions, il ne désigne pas d'auteur.
+- La douleur ressentie | Faux : ce n'est pas un des 4 critères de description (type, localisation, forme, taille).
+! 4 critères : type, localisation, forme, taille.
+Q* Selon le cours, jusqu'à quel âge un enfant n'est-il pas en mesure de consentir à des activités sexuelles ?
++ Moins de 15 ans | Vrai : la minorité de moins de 15 ans est une des formes d'absence de consentement.
+- Moins de 10 ans | Faux : le seuil est de 15 ans.
+- Moins de 13 ans | Faux : le seuil est de 15 ans.
+- Moins de 16 ans | Faux : le seuil est de 15 ans.
+- Moins de 18 ans | Faux : 18 ans est la majorité civile, pas le seuil donné ici.
+! Absence de consentement : refus, contrainte (arme, chantage), vulnérabilité physique ou psychique, mineur de moins de 15 ans.
+% Moyen
+Q Concernant l'incapacité totale de travail (ITT), quelles sont les propositions exactes ?
++ C'est une valeur juridique | Vrai : elle sert au juge pour qualifier et sanctionner les violences.
++ Elle ne peut être fixée que par un professionnel de santé | Vrai : valeur juridique, mais fixée par un professionnel de santé.
++ Elle peut être fixée chez un enfant, un retraité ou un chômeur | Vrai : elle est déconnectée du travail.
+- Elle correspond à la durée de l'arrêt de travail | Faux : c'est la période d'impossibilité de faire les actes essentiels de la vie, sans lien avec l'activité professionnelle.
+- C'est le médecin qui juge la gravité des violences | Faux : le médecin matérialise les blessures et l'ITT, c'est le juge qui juge.
+! ITT : période d'impossibilité d'accomplir les actes essentiels de la vie ; valeur juridique fixée par un professionnel de santé ; elle conditionne la sanction des violences.
+Q Concernant les plaies par arme blanche, quelles sont les propositions exactes ?
++ L'extrémité effilée de la plaie (« queue de rat ») correspond au mouvement de retrait de la lame | Vrai : elle est créée en sortant.
++ Avec un couteau à un seul tranchant, l'autre extrémité de la plaie est plus large | Vrai : l'extrémité correspondant au dos de la lame est plus large.
+- La longueur de la plaie est égale à la longueur de la lame | Faux : il n'y a pas de corrélation entre la longueur de l'arme et la grandeur de la plaie.
+- Une plaie à berges irrégulières évoque une lame lisse et bien aiguisée | Faux : les berges irrégulières évoquent une scie ou un couteau à dents multiples.
+- Les plaies par arme blanche sont toujours simples car la victime reste immobile | Faux : la situation est dynamique, l'agresseur bouge et la victime se défend, d'où des plaies complexes.
+! Arme blanche : berges nettes ou irrégulières, queue de rat au retrait, pas de corrélation longueur de lame / longueur de plaie, trajet = profondeur.
+Q Concernant l'orifice d'entrée d'une plaie par arme à feu, quels éléments sont des caractères constants ?
++ La collerette érosive | Vrai : érosion des couches superficielles par le projectile.
++ La collerette d'essuyage | Vrai : graisses et suie de la munition essuyées sur la peau (ou sur le vêtement si la victime est vêtue).
+- Le tatouage de poudre | Faux : caractère facultatif, absent si le tir est lointain ou à travers un vêtement.
+- La zone d'estompage | Faux : caractère facultatif, liée à la fumée du coup de feu.
+- L'orifice de sortie | Faux : il n'existe pas toujours, le projectile pouvant rester dans le corps.
+! Constants : orifice central (calibre), collerette érosive, ecchymose, collerette d'essuyage ; facultatifs : tatouage de poudre, estompage (selon la distance de tir).
+% Difficile
+Q Une jeune femme consulte quelques heures après un viol. Concernant sa prise en charge médico-légale, quelles sont les propositions exactes ?
++ L'examen doit se faire de préférence en présence d'une tierce personne, comme un infirmier | Vrai : pour éviter que le médecin soit lui-même mis en cause.
++ Les écouvillons destinés aux empreintes génétiques sont des pièces à conviction conservées sous scellés | Vrai : prélèvements vaginaux, anaux et buccaux.
++ On prescrit la contraception d'urgence et une trithérapie en attendant les contrôles | Vrai : les tests, surtout infectieux, sont refaits 8 semaines plus tard.
+- L'absence de lésion à l'examen permet d'exclure un viol | Faux : l'absence de lésion n'exclut rien, en raison de l'emprise psychologique notamment.
+- Un test de grossesse est inutile puisque l'agression vient d'avoir lieu | Faux : la βhCG montre que la victime n'était pas enceinte au moment de l'agression.
+! Viol : examen complet en présence d'un tiers, prélèvements génétiques sous scellés, sérologies et βhCG, contraception d'urgence et trithérapie, contrôles à 8 semaines.
+Q Concernant le viol au sens de la loi, quelles sont les propositions exactes ?
++ Il désigne tout acte de pénétration sexuelle, de quelque nature que ce soit | Vrai : commis par violence, contrainte ou surprise.
++ La pénétration peut concerner la bouche, l'anus ou le vagin | Vrai : tout orifice naturel.
++ L'objet de la pénétration n'est pas forcément le sexe d'un homme | Vrai : il peut s'agir de tout autre objet.
+- Seules les femmes peuvent en être victimes | Faux : il se voit le plus souvent chez des femmes, mais aussi chez des hommes.
+- Le médecin ne peut jamais rompre le secret pour le signaler | Faux : le médecin peut faire un signalement et rompre le secret pour aider la victime.
+! Viol : pénétration sexuelle de tout orifice naturel, par tout objet, sous violence, contrainte ou surprise ; victime femme ou homme.
