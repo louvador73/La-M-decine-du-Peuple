@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-24", icon: "📝", title: "Les annales par sujet", to: "/libre",
+    text: "S'entraîner → QCM → Format « Annales par sujet » : choisis une SQI d'une année (SQI Cardio 2022, SQI Infectio 2026…), une annale UNESS ou un partiel, et fais-la en entier, dans l'ordre du sujet, avec ou sans mode examen et chrono. Les dossiers progressifs de ces sujets restent dans « Dossiers progressifs »." },
   { date: "2026-11-24", icon: "🧴", title: "QCM de médecine légale, hygiène et santé publique", to: "/libre",
     text: "Vous l'avez demandé : 62 nouveaux QCM de médecine légale (phénomènes cadavériques, certificats, réquisitions, prescription, secret, déontologie, responsabilité), et deux nouvelles matières dans S'entraîner : Hygiène (17 QCM) et Santé publique (14 QCM d'épidémiologie). Les QCM tirés des SEPI présentiels sont rangés à part sous « SEPI présentiel 1 »." },
   { date: "2026-11-23", icon: "📑", title: "Fiches de synthèse de parasito-myco", ue: "Infectiologie", to: "/fiches",

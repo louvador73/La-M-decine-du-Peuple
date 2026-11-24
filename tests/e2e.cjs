@@ -607,6 +607,26 @@ function check(cond, msg) {
     await page.click(".correction-choice button:text-is('Retour')");
     await page.waitForSelector(".train-case");
     check(await page.isVisible(".pick.on:has-text('Dossiers progressifs')"), "S'entraîner : retour d'un dossier, le format choisi est gardé");
+    // S'entraîner → Format « Annales par sujet » : une annale (tag « Annales ») se lance en entier, dans son ordre.
+    {
+      const sqi = { id: "tag-sqi-2022", name: "SQI Test 2022", category: "Annales", color: null, level: null };
+      backend.db.tags.push(sqi);
+      const iso = backend.db.questions.filter((q) => !q.case_id).slice(0, 3);
+      iso.forEach((q) => backend.db.question_tags.push({ question_id: q.id, tag_id: sqi.id }));
+      await page.goto(`${BASE}/libre`); await page.reload();
+      await page.click(".pick:has-text('Annales par sujet')");
+      await page.waitForSelector(".train-case:has-text('SQI Test 2022')");
+      check(/3 QCM/.test(await page.textContent(".train-case:has-text('SQI Test 2022')")), "annales par sujet : nombre de QCM de l'annale");
+      await page.click(".train-case:has-text('SQI Test 2022')");
+      await shot("06d-entrainer-annales");
+      await page.click(".start-btn:has-text('annale')");
+      await page.waitForSelector(".badge:has-text('SQI Test 2022')");
+      check(await page.locator(".strip button").count() === 3, "annales par sujet : toute l'annale est lancée");
+      await page.click(".session button.link:has-text('Quitter')");
+      await page.waitForSelector(".train-case");
+      backend.db.tags = backend.db.tags.filter((t) => t.id !== sqi.id);
+      backend.db.question_tags = backend.db.question_tags.filter((qt) => qt.tag_id !== sqi.id);
+    }
     await page.goto(`${BASE}/dossiers`);
     await page.waitForSelector(".case-filter");
     await shot("17b-dossiers-matieres");

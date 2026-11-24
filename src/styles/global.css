@@ -1465,6 +1465,8 @@ a.news-item:hover { background: var(--accent-soft); }
   border: 2px solid var(--line); border-radius: 14px; background: var(--surface); color: inherit; text-decoration: none;
 }
 .train-case:hover { border-color: var(--accent); }
+button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointer; }
+.train-case.on { border-color: var(--accent); background: var(--accent-soft, var(--surface)); }
 .train-case-name { font-weight: 800; }
 .train-case .muted { grid-column: 1; }
 .train-case-go { grid-column: 2; grid-row: 1 / span 2; font-size: 26px; color: var(--accent); }

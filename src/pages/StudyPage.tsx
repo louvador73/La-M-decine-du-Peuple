@@ -14,13 +14,14 @@ import type { Question, QuestionType, Tag } from "../types";
 
 type Seen = "all" | "new" | "failed";
 type Order = "source" | "random";
-type Format = "qcm" | "dossiers";
+type Format = "qcm" | "annales" | "dossiers";
 
 interface Config {
   ueId: string;
   sourceId: string;
   format: Format;
   sepiId: string; // id du tag « SEPI » choisi, ou "all"
+  annaleId: string; // format « annales » : id du tag « Annales » choisi (une SQI d'une année, une annale UNESS…), ou ""
   difficulty: string; // id du tag « Difficulté » choisi, ou "all"
   type: QuestionType | "all";
   seen: Seen;
@@ -30,7 +31,7 @@ interface Config {
   exam: boolean; // mode examen : correction à la fin (ex-« colle »)
 }
 
-const DEFAULTS: Config = { ueId: "all", sourceId: "all", format: "qcm", sepiId: "all", difficulty: "all", type: "all", seen: "all", order: "random", count: 20, timed: false, exam: false };
+const DEFAULTS: Config = { ueId: "all", sourceId: "all", format: "qcm", sepiId: "all", annaleId: "", difficulty: "all", type: "all", seen: "all", order: "random", count: 20, timed: false, exam: false };
 
 // Origine des QCM (tags « Source ») : annales des profs d'abord, puis l'IA, puis les QCM envoyés par des étudiants.
 const SOURCES: Record<string, { label: string; hint: string; icon: string }> = {
@@ -57,6 +58,7 @@ export function StudyPage() {
   const [cfg, setCfg] = useState<Config>(() => (params.get("examen") ? { ...DEFAULTS, exam: true, timed: true } : { ...DEFAULTS, ...back }));
   const mode = cfg.exam ? "colle" : "libre";
   const [running, setRunning] = useState<Question[] | null>(null);
+  const [runLabel, setRunLabel] = useState<string | undefined>(undefined);
   const [resume, setResume] = useState<{ slots: SavedSlot[]; idx: number; startedAt: number } | null>(null);
   const { profile } = useAuth();
   const key = profile ? sessionKey(profile.id) : undefined;
@@ -91,6 +93,18 @@ export function StudyPage() {
       .sort((a, b) => a.file.title.localeCompare(b.file.title, "fr", { numeric: true }));
   }, [lib, inSource]);
 
+  // Annales (tags « Annales » : SQI par année, annales UNESS, partiels) qui ont des QCM isolés pour ces choix :
+  // elles se font en bloc, dans l'ordre de l'annale, comme un sujet.
+  const annales = useMemo(() => (lib?.tags.filter((t) => t.category === "Annales") ?? [])
+    .map((tag) => ({
+      tag,
+      questions: single.filter((q) => q.tag_ids.includes(tag.id)).sort((a, b) => (a.position ?? 0) - (b.position ?? 0)),
+      cases: new Set(inSource.filter((q) => q.case_id && q.tag_ids.includes(tag.id)).map((q) => q.case_id)).size,
+    }))
+    .filter((a) => a.questions.length > 0)
+    .sort((a, b) => a.tag.name.localeCompare(b.tag.name, "fr", { numeric: true })), [lib, single, inSource]);
+  const annale = annales.find((a) => a.tag.id === cfg.annaleId) ?? null;
+
   const sepis = useMemo(() => (lib?.tags.filter((t) => t.category === "SEPI" && single.some((q) => q.tag_ids.includes(t.id))) ?? [])
     .sort((a, b) => (cfg.ueId === "all" ? a.name.localeCompare(b.name, "fr", { numeric: true }) : sepiNum(a.name) - sepiNum(b.name))),
   [lib, single, cfg.ueId]);
@@ -117,9 +131,9 @@ export function StudyPage() {
     return (
       <StudySession
         key={running.map((q) => q.id).join()}
-        mode={mode} questions={running} tags={lib.tagById} timed={cfg.timed}
+        mode={mode} questions={running} tags={lib.tagById} timed={cfg.timed} label={runLabel}
         resumeKey={key} resume={resume ?? undefined}
-        onExit={() => { setRunning(null); setResume(null); setSavedTick((n) => n + 1); reload(); }}
+        onExit={() => { setRunning(null); setRunLabel(undefined); setResume(null); setSavedTick((n) => n + 1); reload(); }}
       />
     );
   }
@@ -135,7 +149,17 @@ export function StudyPage() {
     const ordered = cfg.order === "random" ? unseenFirst(pool, (id) => progress!.lastByQuestion.has(id)) : pool;
     if (key) clearSession(key); // une nouvelle session remplace celle laissée en cours
     setResume(null);
+    setRunLabel(undefined);
     setRunning(cfg.count ? ordered.slice(0, cfg.count) : ordered);
+  }
+
+  // Une annale se fait en entier, dans son ordre (les propositions restent mélangées, comme partout en QCM).
+  function startAnnale() {
+    if (!annale) return;
+    if (key) clearSession(key);
+    setResume(null);
+    setRunLabel(annale.tag.name);
+    setRunning(annale.questions);
   }
 
   function resumeSaved() {
@@ -178,7 +202,7 @@ export function StudyPage() {
               ...ues.map((t) => ({ id: t.id, name: t.name as string | null, label: t.name, n: countWith(all.filter((q) => !q.case_id), t.id) }))]
               .map((u) => (
                 <button type="button" key={u.id} className={"subject-tile" + (cfg.ueId === u.id ? " on" : "")} aria-pressed={cfg.ueId === u.id}
-                  onClick={() => set({ ueId: u.id, sourceId: "all", sepiId: "all", difficulty: "all" })}>
+                  onClick={() => set({ ueId: u.id, sourceId: "all", sepiId: "all", difficulty: "all", annaleId: "" })}>
                   <SubjectIcon name={u.name} />
                   <span className="subject-name">{u.label}</span>
                   <span className="muted small">{plural(u.n, "QCM")}</span>
@@ -189,11 +213,11 @@ export function StudyPage() {
 
         <Step n={++step} title="Origine">
           <div className="pick-row">
-            <Pick on={cfg.sourceId === "all"} icon="📚" label="Toutes" onClick={() => set({ sourceId: "all", sepiId: "all", difficulty: "all" })} />
+            <Pick on={cfg.sourceId === "all"} icon="📚" label="Toutes" onClick={() => set({ sourceId: "all", sepiId: "all", difficulty: "all", annaleId: "" })} />
             {sources.filter((t) => sourceCount(t.id) > 0 || cfg.sourceId === t.id).map((t) => {
               const info = sourceInfo(t.name);
               return <Pick key={t.id} on={cfg.sourceId === t.id} icon={info.icon} label={info.label} hint={info.hint}
-                onClick={() => set({ sourceId: t.id, sepiId: "all", difficulty: "all" })} />;
+                onClick={() => set({ sourceId: t.id, sepiId: "all", difficulty: "all", annaleId: "" })} />;
             })}
           </div>
         </Step>
@@ -201,11 +225,51 @@ export function StudyPage() {
         <Step n={++step} title="Format">
           <div className="pick-row">
             <Pick on={cfg.format === "qcm"} icon="✅" label="QCM" hint={plural(single.length, "QCM isolé")} onClick={() => set({ format: "qcm" })} />
+            {annales.length > 0 && <Pick on={cfg.format === "annales"} icon="📝" label="Annales par sujet" hint={plural(annales.length, "sujet")} onClick={() => set({ format: "annales" })} />}
             <Pick on={cfg.format === "dossiers"} icon="🩺" label="Dossiers progressifs" hint={plural(dossiers.length, "dossier")} onClick={() => set({ format: "dossiers" })} />
           </div>
         </Step>
 
-        {cfg.format === "dossiers" ? (
+        {cfg.format === "annales" ? <>
+          <Step n={++step} title="Annales">
+            {annales.length === 0 ? <p className="muted">Aucune annale pour ces choix.</p> : (
+              <div className="train-cases">
+                {annales.map(({ tag, questions, cases }) => {
+                  const last = questions.map((q) => progress.lastByQuestion.get(q.id));
+                  const done = last.filter(Boolean).length;
+                  const score = last.reduce((n, a) => n + (a?.score ?? 0), 0);
+                  const on = cfg.annaleId === tag.id;
+                  return (
+                    <button type="button" key={tag.id} className={"train-case" + (on ? " on" : "")} aria-pressed={on}
+                      onClick={() => set({ annaleId: on ? "" : tag.id })}>
+                      <span className="train-case-name">{tag.name}</span>
+                      <span className="muted small">
+                        {plural(questions.length, "QCM")}{cases > 0 && ` · + ${plural(cases, "dossier")} dans « Dossiers progressifs »`} · {done === 0 ? "jamais fait" : done < questions.length ? `commencé (${done} / ${questions.length})` : `dernier score ${fmtScore(score)} / ${questions.length}`}
+                      </span>
+                      <span className="train-case-go" aria-hidden="true">{on ? "✓" : "›"}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </Step>
+          {annale && <>
+            <Step n={++step} title="Ta session">
+              <div className="settings">
+                <div className="setting-label">Correction</div>
+                <Chips value={cfg.exam ? 1 : 0} onChange={(v) => set({ exam: v === 1 })} options={[
+                  [0, "Après chaque question"], [1, "Mode examen (à la fin)"]]} />
+                <div className="setting-label">Chronomètre</div>
+                <Chips value={cfg.timed ? 1 : 0} onChange={(v) => set({ timed: v === 1 })} options={[[1, "Oui"], [0, "Non"]]} />
+              </div>
+            </Step>
+            <div className="actions start-bar">
+              <button type="button" className="btn primary block start-btn chunky" onClick={startAnnale}>
+                Commencer l'annale ({plural(annale.questions.length, "QCM")})
+              </button>
+            </div>
+          </>}
+        </> : cfg.format === "dossiers" ? (
           <Step n={++step} title="Dossiers">
             {dossiers.length === 0 ? <p className="muted">Aucun dossier progressif pour ces choix.</p> : (
               <div className="train-cases">
