@@ -8,6 +8,8 @@
 // - deux composants qui demandent la même clé en même temps partagent un seul chargement ;
 // - les écritures (api/content, api/progress, api/reports) appellent `invalidate` : la page suivante recharge des données fraîches ;
 // - une erreur n'est jamais gardée ; la déconnexion vide tout.
+import { dropPersisted } from "./persist";
+
 interface Entry {
   at: number;
   done: boolean;
@@ -20,6 +22,9 @@ const entries = new Map<string, Entry>();
 /** Préfixes des clés : `lib:<compte>…` pour la bibliothèque, `progress:<compte>` pour la progression. */
 export const LIBRARY = "lib:";
 export const PROGRESS = "progress:";
+/** Porte-monnaie, série, quêtes et coffres du joueur (`me:wallet`, `me:streak`, `me:quests`, `me:chests`), gardés 2 minutes (25/11). */
+export const ME = "me:";
+export const ME_TTL = 2 * 60_000;
 /** Durée de validité : 5 minutes (un dossier d'épreuve programmé apparaît donc au plus 5 minutes plus tard, ou au rechargement). */
 export const TTL = 5 * 60_000;
 
@@ -52,4 +57,6 @@ export function load<T>(key: string, fn: () => Promise<T>, ttlMs = TTL): Promise
 /** Oublie les entrées dont la clé commence par ce préfixe (tout, sans argument). */
 export function invalidate(prefix = ""): void {
   for (const key of [...entries.keys()]) if (key.startsWith(prefix)) entries.delete(key);
+  // La liste des QCM est aussi gardée dans le navigateur (src/lib/persist.ts) : on l'oublie avec.
+  if (!prefix || prefix.startsWith(LIBRARY) || LIBRARY.startsWith(prefix)) dropPersisted("raw:");
 }

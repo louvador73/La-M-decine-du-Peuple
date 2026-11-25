@@ -1445,13 +1445,13 @@ function check(cond, msg) {
       await page.click(".duel-new button.chip:has-text('Lounis')");
       await page.click(".duel-launch");
       await page.waitForSelector(".duel-lobby");
-      // Notification en haut à droite chez Lounis, sur n'importe quelle page.
-      await lp.goto(BASE + "/fiches");
+      // Notification en haut à droite chez Lounis (mode allégé du 25/11 : bandeau « t'attend » sur les pages des duels).
+      await lp.goto(BASE + "/duels");
       await lp.waitForSelector(".duel-bell .bell-count");
       check((await lp.textContent(".duel-bell .bell-count")).trim() === "1", "duel : notification du défi en haut à droite");
       // Duel en direct : Karim se déclare prêt, Lounis est prévenu et le rejoint, compte à rebours commun.
       await page.click(".duel-ready");
-      await lp.waitForSelector(".bell-toast >> text=Karim", { timeout: 15000 });
+      await lp.waitForSelector(".bell-toast >> text=Karim", { timeout: 30000 });
       check(true, "duel : bandeau « Karim t'attend » chez Lounis");
       await lp.screenshot({ path: path.join(OUT, "35-duel-notification.png") });
       await lp.click(".bell-toast >> text=Rejoindre");

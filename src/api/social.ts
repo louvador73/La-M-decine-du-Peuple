@@ -1,5 +1,6 @@
 // Amis et duels (migration 20261106020000_friends_duels.sql). Les profils des autres joueurs ne sont pas
 // lisibles : tout passe par des fonctions du serveur, qui ne renvoient que le nom et la promo.
+import { invalidate, ME } from "../lib/dataCache";
 import { must, supabase } from "../lib/supabase";
 
 export type FriendStatus = "ami" | "envoyée" | "reçue" | "aucun";
@@ -73,7 +74,7 @@ export async function joinDuel(code: string): Promise<{ id: string; code: string
 }
 
 export async function submitDuel(id: string, score: number, seconds: number): Promise<void> {
-  must(await supabase.rpc("submit_duel", { p_duel: id, p_score: score, p_seconds: seconds }));
+  try { must(await supabase.rpc("submit_duel", { p_duel: id, p_score: score, p_seconds: seconds })); } finally { invalidate(ME); }
 }
 
 export async function myDuels(): Promise<Duel[]> {

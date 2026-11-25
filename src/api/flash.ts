@@ -1,5 +1,6 @@
 // Flashcards (migration 20261119010000_flashcards.sql) : paquets officiels (owner null) et personnels,
 // état de révision par joueur, historique des révisions (XP fixée par la base).
+import { invalidate, ME } from "../lib/dataCache";
 import { must, supabase } from "../lib/supabase";
 import type { Schedule } from "../lib/srs";
 
@@ -56,6 +57,8 @@ export async function recordFlash(cardId: string, grade: number, s: Schedule): P
     last_review: s.lastReview ? new Date(s.lastReview).toISOString() : null, interval: s.interval, reps: s.reps, lapses: s.lapses,
   }, { onConflict: "user_id,card_id" }));
   const row = must(await supabase.from("flash_logs").insert({ card_id: cardId, grade }).select("xp").single()) as { xp: number };
+  invalidate(`${ME}streak`);
+  invalidate(`${ME}quests`);
   return Number(row?.xp ?? 0);
 }
 

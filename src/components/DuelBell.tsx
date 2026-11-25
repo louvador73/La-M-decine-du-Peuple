@@ -17,8 +17,8 @@ export function DuelBell() {
   const announced = useRef(new Set<string>());
   const box = useRef<HTMLDivElement>(null);
 
-  // Défis et demandes d'ami : toutes les minutes tant que l'onglet est visible, et au changement de page
-  // au plus une fois toutes les 30 s. Avant (jusqu'au 25/11), chaque changement de page relançait my_duels et
+  // Défis et demandes d'ami : toutes les 3 minutes tant que l'onglet est visible, et au changement de page
+  // au plus une fois toutes les 2 minutes (25/11, base saturée ; avant : 1 min et 30 s). Avant (jusqu'au 25/11), chaque changement de page relançait my_duels et
   // my_friends : 42 000 appels de chaque par jour, une bonne part de la charge de la base.
   const lastLoad = useRef(0);
   const loadDuels = useRef<() => void>(() => undefined);
@@ -34,19 +34,20 @@ export function DuelBell() {
       }).catch(() => undefined);
     };
     loadDuels.current();
-    const timer = setInterval(() => loadDuels.current(), 60000);
-    const onVisible = () => { if (document.visibilityState === "visible" && Date.now() - lastLoad.current > 30000) loadDuels.current(); };
+    const timer = setInterval(() => loadDuels.current(), 600000); // mode allégé (25/11) : toutes les 10 min
+    const onVisible = () => { if (document.visibilityState === "visible" && Date.now() - lastLoad.current > 600000) loadDuels.current(); };
     document.addEventListener("visibilitychange", onVisible);
     return () => { alive = false; clearInterval(timer); document.removeEventListener("visibilitychange", onVisible); };
   }, []);
   useEffect(() => {
-    if (Date.now() - lastLoad.current > 30000) loadDuels.current();
+    if (Date.now() - lastLoad.current > 600000) loadDuels.current();
   }, [pathname]);
 
-  // Adversaires qui m'attendent : toutes les 10 s, seulement s'il existe un duel où un adversaire peut m'attendre
+  // Adversaires qui m'attendent : toutes les 20 s (10 s jusqu'au 25/11), seulement s'il existe un duel où un adversaire peut m'attendre
   // (adversaire connu, pas fini, pas expiré, je n'ai pas joué). Sans duel en cours, aucune requête :
   // avant, tous les inscrits interrogeaient duel_waiting toutes les 10 s (120 000 appels par jour).
-  const canWait = duels.some((d) => d.other_id && d.my_score === null && !d.finished && !d.expired);
+  // Mode allégé (25/11) : seulement sur les pages des duels (/duels, /duel/…).
+  const canWait = pathname.startsWith("/duel") && duels.some((d) => d.other_id && d.my_score === null && !d.finished && !d.expired);
   useEffect(() => {
     if (!canWait) { setWaiting([]); return; }
     let alive = true;
@@ -61,7 +62,7 @@ export function DuelBell() {
       }).catch(() => undefined);
     };
     load();
-    const timer = setInterval(load, 10000);
+    const timer = setInterval(load, 20000);
     return () => { alive = false; clearInterval(timer); };
   }, [canWait, pathname, toast]);
 

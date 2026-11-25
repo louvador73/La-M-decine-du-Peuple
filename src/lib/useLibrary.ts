@@ -8,6 +8,7 @@ import { myOpenReports } from "../api/reports";
 import { DEFAULT_LEVEL, scopeLibrary, withoutReported } from "./levels";
 import { useCachedAsync } from "./useAsync";
 import { LIBRARY } from "./dataCache";
+import { getPersisted, setPersisted } from "./persist";
 
 export interface Library {
   questions: Question[];
@@ -44,8 +45,18 @@ export function useLibrary({ all = false }: { all?: boolean } = {}) {
   // Gardée en mémoire entre les pages (src/lib/dataCache.ts) : un seul téléchargement de la bibliothèque par session,
   // refait après 5 minutes ou dès qu'un contenu / un signalement change.
   const res = useCachedAsync(`${LIBRARY}${profile?.id ?? "anon"}:${profile?.role ?? ""}:${all ? "all" : "own"}`, async () => {
-    const [questions, tags, banks, cases, level, reported] = await Promise.all(
-      [listQuestions(), listTags(), listBanks(), listCases(), all ? null : myLevel(profile),
+    // Contenu brut (avant le tri par année) gardé 30 minutes dans le navigateur, par compte (src/lib/persist.ts).
+    const rawKey = `raw:${profile?.id ?? "anon"}:${profile?.role ?? ""}`;
+    const loadRaw = async () => {
+      const hit = await getPersisted<{ questions: Question[]; tags: Tag[]; banks: Bank[]; cases: CaseFile[] }>(rawKey);
+      if (hit) return hit;
+      const [questions, tags, banks, cases] = await Promise.all([listQuestions(), listTags(), listBanks(), listCases()]);
+      const raw = { questions, tags, banks, cases };
+      void setPersisted(rawKey, raw);
+      return raw;
+    };
+    const [{ questions, tags, banks, cases }, level, reported] = await Promise.all(
+      [loadRaw(), all ? null : myLevel(profile),
         all || !profile ? new Set<string>() : myOpenReports(profile.id)] as const);
     return withoutReported(scopeLibrary({ questions, tags, banks, cases }, level), reported);
   });

@@ -2,7 +2,7 @@
 import { gradeFor, type Adjust, type AnswerValue, type Result } from "../lib/scoring";
 import { isDue, review, startOfDay, DAY, type Schedule } from "../lib/srs";
 import { must, supabase } from "../lib/supabase";
-import { invalidate, load, PROGRESS } from "../lib/dataCache";
+import { invalidate, load, ME, PROGRESS } from "../lib/dataCache";
 import type { Attempt, Card, Question, StudyMode } from "../types";
 
 export async function listCards(): Promise<Card[]> {
@@ -115,6 +115,9 @@ export async function recordAnswer(
     answer: { ...answer, adjust, overridden: result.overridden ?? false, ...(elapsedMs != null ? { elapsed_ms: Math.round(elapsedMs) } : {}) },
   }));
   invalidate(PROGRESS);
+  invalidate(`${ME}streak`);
+  invalidate(`${ME}quests`);
+  invalidate(`${ME}chests`);
   if (next) must(await supabase.from("cards").upsert(toRow(q.id, next)));
   invalidate(PROGRESS);
   if (noAnchor) {

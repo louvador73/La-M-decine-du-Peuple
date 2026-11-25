@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { buyItem, equipItem, loadWallet } from "../api/shop";
+import { invalidate, ME } from "../lib/dataCache";
 import { buyStreakFreeze, getStreak, MAX_FREEZES } from "../api/streak";
 import { useAuth } from "../auth/AuthProvider";
 import { LevelBadge, TitleChip } from "../components/Cosmetics";
@@ -33,6 +34,7 @@ function Preview({ item }: { item: ShopItem }) {
 export function ShopPage() {
   const { profile } = useAuth();
   const { data, error, reload } = useAsync(async () => {
+    invalidate(ME); // la boutique montre toujours le solde exact (le porte-monnaie est gardé 2 minutes ailleurs)
     const [wallet, streak] = await Promise.all([loadWallet(), getStreak()]);
     return { wallet, streak };
   }, []);
