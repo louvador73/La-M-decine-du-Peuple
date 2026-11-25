@@ -1722,3 +1722,7 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
 .exam-cd-when { margin-top: 8px; }
 .exam-cd-when::first-letter { text-transform: uppercase; }
 @media (max-width: 420px) { .exam-cd-cell { min-width: 0; flex: 1; } .exam-cd-cell strong { font-size: 26px; } }
+
+/* SEPI présents seulement en dossiers progressifs, sous les pastilles SEPI de S'entraîner (25/11). */
+.case-only-sepis { margin: 10px 0 0; }
+.linklike { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; }

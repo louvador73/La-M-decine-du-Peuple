@@ -109,6 +109,12 @@ export function StudyPage() {
   const sepis = useMemo(() => (lib?.tags.filter((t) => t.category === "SEPI" && single.some((q) => q.tag_ids.includes(t.id))) ?? [])
     .sort((a, b) => (cfg.ueId === "all" ? a.name.localeCompare(b.name, "fr", { numeric: true }) : sepiNum(a.name) - sepiNum(b.name))),
   [lib, single, cfg.ueId]);
+  // SEPI qui n'existent qu'en dossiers progressifs (ex. SEPI présentiel 3 d'infectio : 3 dossiers, aucun QCM isolé) :
+  // signalés à l'étape SEPI pour qu'ils ne semblent pas manquer (25/11, remarque de Lounis).
+  const caseOnlySepis = useMemo(() => (lib?.tags.filter((t) => t.category === "SEPI" && !sepis.some((x) => x.id === t.id)) ?? [])
+    .map((t) => ({ tag: t, cases: new Set(inSource.filter((q) => q.case_id && q.tag_ids.includes(t.id)).map((q) => q.case_id)).size }))
+    .filter((x) => x.cases > 0)
+    .sort((a, b) => sepiNum(a.tag.name) - sepiNum(b.tag.name)), [lib, sepis, inSource]);
   const inSepi = useMemo(() => single.filter((q) => has(q, cfg.sepiId)), [single, cfg.sepiId]);
   const inLevel = useMemo(() => inSepi.filter((q) => has(q, cfg.difficulty)), [inSepi, cfg.difficulty]);
 
@@ -293,7 +299,7 @@ export function StudyPage() {
             )}
           </Step>
         ) : <>
-          {sepis.length > 0 && (
+          {(sepis.length > 0 || caseOnlySepis.length > 0) && (
             <Step n={++step} title="SEPI">
               <div className="chips">
                 {[["all", "Tous", single.length] as const, ...sepis.map((t) => [t.id, sepiLabel(t), countWith(single, t.id)] as const)].map(([id, name, n]) => (
@@ -303,6 +309,12 @@ export function StudyPage() {
                   </button>
                 ))}
               </div>
+              {caseOnlySepis.length > 0 && (
+                <p className="muted small case-only-sepis">
+                  En dossiers progressifs seulement : {caseOnlySepis.map((x) => `${sepiLabel(x.tag)} (${plural(x.cases, "dossier")})`).join(", ")}.{" "}
+                  <button type="button" className="linklike" onClick={() => set({ format: "dossiers" })}>Voir les dossiers ›</button>
+                </p>
+              )}
             </Step>
           )}
 
