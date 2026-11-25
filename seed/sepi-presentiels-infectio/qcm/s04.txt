@@ -1,12 +1,12 @@
 # SQI
 % Facile
 Q Concernant les plasmodiums responsables du paludisme humain, quelles sont les propositions exactes ?
-+ //Plasmodium falciparum// est l'espèce la plus à craindre | Vrai : responsable des formes mortelles, majoritaire en Afrique subsaharienne.
-+ //Plasmodium knowlesi// est une espèce zoonotique | Vrai : espèce du singe pouvant infecter l'homme.
++ Plasmodium falciparum est l'espèce la plus à craindre | Vrai : responsable des formes mortelles, majoritaire en Afrique subsaharienne.
++ Plasmodium knowlesi est une espèce zoonotique | Vrai : espèce du singe pouvant infecter l'homme.
 - Les symptômes apparaissent dès la phase hépatique | Faux : ils apparaissent quand le parasite est dans les globules rouges (phase érythrocytaire).
 + Toute fièvre au retour d'une zone d'endémie est un paludisme jusqu'à preuve du contraire | Vrai : règle absolue.
 - La sérologie est l'examen de référence de l'accès palustre | Faux : diagnostic direct (frottis, goutte épaisse, PCR, antigène) ; pas de sérologie.
-! Paludisme : //P. falciparum// mortel, symptômes en phase érythrocytaire, diagnostic direct en urgence.
+! Paludisme : P. falciparum mortel, symptômes en phase érythrocytaire, diagnostic direct en urgence.
 % Moyen
 Q Une femme enceinte a une sérologie toxoplasmique montrant une séroconversion récente un mois après un premier sérum négatif. Quelles sont les propositions exactes ?
 + Le résultat est en faveur d'une séroconversion toxoplasmique pendant la grossesse | Vrai : apparition d'anticorps sur deux sérums testés dans le même laboratoire.
@@ -15,7 +15,7 @@ Q Une femme enceinte a une sérologie toxoplasmique montrant une séroconversion
 + Un traitement par spiramycine est à débuter | Vrai : il diminue le risque de transmission au fœtus (sans traiter le fœtus).
 ! Toxoplasmose et grossesse : transmission plus fréquente en fin de grossesse, lésions plus graves en début ; spiramycine dès la séroconversion.
 Q Concernant la toxoplasmose, quelles sont les propositions exactes ?
-+ //Toxoplasma gondii// est un protozoaire responsable d'une zoonose | Vrai : parasite unicellulaire, transmis de l'animal à l'homme.
++ Toxoplasma gondii est un protozoaire responsable d'une zoonose | Vrai : parasite unicellulaire, transmis de l'animal à l'homme.
 + L'hôte définitif est le chat | Vrai : les oocystes sont émis dans ses déjections.
 - La transmission au fœtus est plus fréquente en début de grossesse | Faux : plus fréquente en fin de grossesse, mais les lésions sont plus graves en début.
 + La toxoplasmose de l'immunocompétent est le plus souvent asymptomatique | Vrai : plus de 80 % des cas.
@@ -35,37 +35,37 @@ Q Concernant le risque d'aspergillose invasive, quelles sont les propositions ex
 - Seuls les patients d'hématologie sont à risque | Faux : aussi les greffés, les neutropéniques, les corticothérapies prolongées.
 ! Aspergillose invasive : contamination aérienne (travaux), patients d'hématologie, greffés, neutropéniques ; prévention par l'isolement protecteur.
 Q Concernant la candidose invasive, quelles sont les propositions exactes ?
-- L'hémoculture est positive dans la grande majorité des septicémies à //Candida// | Faux : sensibilité de 50 à 70 % seulement, il faut la répéter.
+- L'hémoculture est positive dans la grande majorité des septicémies à Candida | Faux : sensibilité de 50 à 70 % seulement, il faut la répéter.
 - L'ablation des cathéters suffit souvent à contrôler l'infection | Faux : retrait rapide indispensable mais associé à un traitement antifongique.
-+ La colonisation à //Candida// est favorisée par une antibiothérapie à large spectre | Vrai : les levures prennent la place des bactéries.
++ La colonisation à Candida est favorisée par une antibiothérapie à large spectre | Vrai : les levures prennent la place des bactéries.
 - Des troubles oculaires au cours d'une candidémie font redouter une kératite fongique | Faux : il faut redouter une endophtalmie (localisation secondaire par voie sanguine).
-+ Le traitement probabiliste de première intention est une échinocandine | Vrai : le fluconazole n'est plus en première intention (//C. glabrata//, //C. krusei// peu sensibles ou résistants).
++ Le traitement probabiliste de première intention est une échinocandine | Vrai : le fluconazole n'est plus en première intention (C. glabrata, C. krusei peu sensibles ou résistants).
 ! Candidémie : hémoculture positive = toujours sérieuse, retrait du cathéter, échinocandine sans attendre l'antifongigramme (48 h), fond d'œil.
 # DP Fièvre, toux sèche et découverte d'un VIH
 @ Un patient consulte pour une fièvre avec dyspnée d'effort dans un contexte d'altération de l'état général depuis quelques mois : 38,7 °C, toux sèche, saturation à 92 %. Une lymphopénie fait redouter une infection par le VIH, confirmée par la sérologie en urgence. La radiographie montre des opacités en verre dépoli bilatérales.
 % Moyen
 Q* Quel agent opportuniste évoquez-vous en premier ?
-+ //Pneumocystis jirovecii// | Vrai : pneumocystose, triade subaiguë fièvre + dyspnée + toux sèche, verre dépoli bilatéral.
-- //Aspergillus fumigatus// | Faux : nodules avec halo, plutôt chez le neutropénique.
-- //Cryptococcus neoformans// | Faux : atteinte méningée surtout.
-- //Toxoplasma gondii// | Faux : abcès cérébraux en cocarde.
-- //Candida albicans// | Faux : atteintes muqueuses ou candidémie.
++ Pneumocystis jirovecii | Vrai : pneumocystose, triade subaiguë fièvre + dyspnée + toux sèche, verre dépoli bilatéral.
+- Aspergillus fumigatus | Faux : nodules avec halo, plutôt chez le neutropénique.
+- Cryptococcus neoformans | Faux : atteinte méningée surtout.
+- Toxoplasma gondii | Faux : abcès cérébraux en cocarde.
+- Candida albicans | Faux : atteintes muqueuses ou candidémie.
 ! VIH découvert + verre dépoli bilatéral + désaturation = pneumocystose.
 Q* Quel examen réalisez-vous en urgence pour le diagnostic ?
 + Une bronchoscopie avec lavage broncho-alvéolaire pour PCR | Vrai : l'agent est inhalé, non détectable par PCR dans le sang.
-- Une PCR sur sang total | Faux : //Pneumocystis// n'est pas recherché dans le sang.
+- Une PCR sur sang total | Faux : Pneumocystis n'est pas recherché dans le sang.
 - Un examen parasitologique des selles | Faux : sans rapport.
 - Une sérologie de la pneumocystose | Faux : pas d'intérêt diagnostique.
-- Des hémocultures sur milieu fongique | Faux : //Pneumocystis// ne pousse pas en culture.
+- Des hémocultures sur milieu fongique | Faux : Pneumocystis ne pousse pas en culture.
 ! Pneumocystose : diagnostic sur LBA (PCR, colorations).
 % Difficile
 Q* L'examen direct du LBA révèle en fait des levures présentant un halo clair en périphérie. Cette description évoque :
-- //Pneumocystis jirovecii// | Faux : ce n'est pas une levure capsulée.
-- //Candida albicans// | Faux : levure sans capsule.
+- Pneumocystis jirovecii | Faux : ce n'est pas une levure capsulée.
+- Candida albicans | Faux : levure sans capsule.
 + Un cryptocoque | Vrai : capsule polysaccharidique visible en halo clair (encre de Chine), pathognomonique.
 - Un oocyste de cryptosporidie | Faux : parasite digestif.
-- Un //Aspergillus// | Faux : filament mycélien, pas une levure.
-! Levure à halo clair (encre de Chine) = //Cryptococcus//.
+- Un Aspergillus | Faux : filament mycélien, pas une levure.
+! Levure à halo clair (encre de Chine) = Cryptococcus.
 Q Quels examens sont utiles au diagnostic et au bilan d'extension de cette cryptococcose ?
 + La recherche d'antigène cryptococcique dans le sérum | Vrai : très sensible (antigène de la capsule).
 + Une ponction lombaire avec recherche d'antigène dans le LCR | Vrai : rechercher une méningo-encéphalite, qui impose un traitement plus lourd et prolongé.

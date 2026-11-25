@@ -3,7 +3,7 @@
 % Moyen
 Q Vous suspectez une salmonellose non typhique. Quels tests sont utiles ?
 + Une coproculture | Vrai : isolement de la bactérie et antibiogramme.
-+ Une PCR //Salmonella// sur les selles | Vrai : plus sensible que la culture.
++ Une PCR Salmonella sur les selles | Vrai : plus sensible que la culture.
 - Des sérologies | Faux : sans intérêt pour le diagnostic d'une entérite.
 + Des hémocultures en cas de forme sévère ou de terrain immunodéprimé | Vrai : recherche d'une bactériémie.
 ! Salmonellose : œufs et volailles ; coproculture, PCR, hémocultures si forme sévère ou immunodépression.
@@ -13,32 +13,32 @@ Q Quelles sont les caractéristiques des salmonelles ?
 + Leur croissance est rapide, en 24 à 48 heures | Vrai : culture facile.
 - Ce sont des aérobies stricts | Faux : aéro-anaérobies facultatifs.
 - Elles sont sporulées | Faux : pas de spore.
-! //Salmonella// : entérobactérie, BGN, oxydase −, croissance rapide.
+! Salmonella : entérobactérie, BGN, oxydase −, croissance rapide.
 % Difficile
 Q Concernant le diagnostic étiologique des entérites ou des TIAC sévères, quelles sont les propositions exactes ?
 + La PCR est souvent plus sensible que la culture sur les selles | Vrai : PCR multiplex digestive.
 - La coproculture n'est pas indispensable | Faux : elle reste nécessaire pour l'antibiogramme et le typage.
 + L'identification à l'espèce, au sérotype ou au génotype peut être utile | Vrai : enquête épidémiologique des TIAC.
-+ La détection d'entérotoxines est parfois utile | Vrai : par exemple //E. coli// producteurs de shiga-toxines.
++ La détection d'entérotoxines est parfois utile | Vrai : par exemple E. coli producteurs de shiga-toxines.
 - L'antibiogramme est rarement nécessaire | Faux : il guide le traitement des formes sévères.
 ! Entérites sévères : PCR + coproculture (antibiogramme, typage) ; TIAC = déclaration obligatoire.
 # SQI
 % Moyen
-Q Concernant les //Campylobacter//, quelles sont les propositions exactes ?
+Q Concernant les Campylobacter, quelles sont les propositions exactes ?
 - Leur réservoir est strictement humain | Faux : le réservoir est animal (volailles), avec un portage humain possible.
 + Une transmission interhumaine féco-orale est possible | Vrai : mais rare.
 - La transmission est aérienne | Faux : digestive.
 + La contamination est surtout alimentaire | Vrai : volaille insuffisamment cuite.
 + Ce sont des bacilles à Gram négatif microaérophiles | Vrai : culture en atmosphère appauvrie en oxygène.
-! //Campylobacter// : volaille, BGN incurvé microaérophile, première cause d'entérite bactérienne ; Guillain-Barré possible.
-Q Quelles sont les caractéristiques de //Yersinia enterocolitica// ?
+! Campylobacter : volaille, BGN incurvé microaérophile, première cause d'entérite bactérienne ; Guillain-Barré possible.
+Q Quelles sont les caractéristiques de Yersinia enterocolitica ?
 + C'est un bacille à Gram négatif | Vrai : entérobactérie.
 + Son réservoir est animal | Vrai : porc notamment.
 + La contamination est alimentaire | Vrai : viande de porc.
 + C'est une bactérie psychrophile | Vrai : elle se multiplie au froid (réfrigérateur).
-- Elle est responsable d'un syndrome dysentérique | Faux : c'est le cas de //Shigella// ; //Yersinia// donne plutôt un syndrome pseudo-appendiculaire.
-! //Yersinia enterocolitica// : porc, psychrophile, adénolymphite mésentérique (pseudo-appendicite).
-Q Quelles sont les caractéristiques des //Escherichia coli// producteurs de shiga-toxines (STEC) ?
+- Elle est responsable d'un syndrome dysentérique | Faux : c'est le cas de Shigella ; Yersinia donne plutôt un syndrome pseudo-appendiculaire.
+! Yersinia enterocolitica : porc, psychrophile, adénolymphite mésentérique (pseudo-appendicite).
+Q Quelles sont les caractéristiques des Escherichia coli producteurs de shiga-toxines (STEC) ?
 + Ce sont des bacilles à Gram négatif | Vrai : entérobactéries.
 + Leur réservoir est animal | Vrai : bovins.
 + La contamination est alimentaire | Vrai : viande hachée peu cuite, lait cru.
@@ -49,30 +49,30 @@ Q Quelles pathologies peuvent être liées aux bactéries responsables d'entéri
 + Des diarrhées fébriles | Vrai : tableau habituel.
 + Des bactériémies | Vrai : salmonelles notamment.
 + Des arthrites réactionnelles | Vrai : complication post-infectieuse.
-+ Un syndrome de Guillain-Barré | Vrai : après //Campylobacter jejuni//.
++ Un syndrome de Guillain-Barré | Vrai : après Campylobacter jejuni.
 - Une endocardite à staphylocoque | Faux : sans lien avec les entéropathogènes. 
 ! Complications des entérites : bactériémies, arthrites réactionnelles, Guillain-Barré, infections materno-fœtales.
 Q* Concernant les toxi-infections alimentaires collectives (TIAC), quelle est la proposition exacte ?
 + Ce sont des maladies à déclaration obligatoire | Vrai : déclaration à l'ARS pour l'enquête.
 - Elles sont toujours très contagieuses entre personnes | Faux : la contamination vient surtout de l'aliment.
 - Elles imposent toujours une sérologie | Faux : la sérologie n'a pas sa place.
-- Elles ne concernent que les pays tropicaux | Faux : elles sont fréquentes en France (salmonelles, //S. aureus//, //C. perfringens//…).
+- Elles ne concernent que les pays tropicaux | Faux : elles sont fréquentes en France (salmonelles, S. aureus, C. perfringens…).
 - Elles ne donnent jamais de fièvre | Faux : les salmonelles donnent une diarrhée fébrile.
 ! TIAC : au moins 2 cas groupés après un même repas ; déclaration obligatoire.
 % Difficile
-Q Un homme de 65 ans a une douleur épigastrique tenace 2 à 3 heures après les repas, calmée transitoirement par l'alimentation et un antiacide, et a perdu 4 kg. Concernant //Helicobacter pylori//, quelles sont les propositions exactes ?
+Q Un homme de 65 ans a une douleur épigastrique tenace 2 à 3 heures après les repas, calmée transitoirement par l'alimentation et un antiacide, et a perdu 4 kg. Concernant Helicobacter pylori, quelles sont les propositions exactes ?
 + Son réservoir est strictement humain | Vrai : estomac humain.
 - Il colonise principalement la muqueuse colique | Faux : la muqueuse gastrique.
 + La transmission est interhumaine, oro-orale ou féco-orale | Vrai : surtout dans l'enfance.
 + Une fibroscopie avec biopsies gastriques est indiquée en première intention | Vrai : âge > 40 ans, amaigrissement, douleur ulcéreuse.
 - La résistance liée aux mutations de l'ARNr 23S concerne les aminosides | Faux : elle concerne les macrolides (clarithromycine), recherchée par PCR.
-! //H. pylori// : réservoir humain, fibroscopie avec biopsies (culture, PCR de la résistance à la clarithromycine).
-Q Concernant l'infection à //Clostridioides difficile//, quelles sont les propositions exactes ?
+! H. pylori : réservoir humain, fibroscopie avec biopsies (culture, PCR de la résistance à la clarithromycine).
+Q Concernant l'infection à Clostridioides difficile, quelles sont les propositions exactes ?
 + La recherche de GDH dans les selles est un test facile | Vrai : test de dépistage.
 + La recherche de toxines dans les selles montre que la bactérie a sécrété ses toxines | Vrai : test rapide, signe d'infection.
 - La vancomycine orale est de plus en plus utilisée | Faux : on l'utilise moins, du fait de l'émergence d'entérocoques résistants à la vancomycine.
 - Le botulisme infantile est fréquent | Faux : il est rarissime.
-! //C. difficile// : GDH puis toxines ; usage limité de la vancomycine.
+! C. difficile : GDH puis toxines ; usage limité de la vancomycine.
 Q Un patient travaille dans un abattoir, chasse et nage en eau libre. Sans tenir compte du tableau clinique, quelles zoonoses ses activités exposent-elles ?
 + La brucellose | Vrai : contact avec ovins et caprins.
 + La fièvre Q | Vrai : ovins, environnement contaminé par les déjections.
@@ -83,7 +83,7 @@ Q Un patient travaille dans un abattoir, chasse et nage en eau libre. Sans tenir
 Q Ce patient a ramassé un rongeur mort et revient de Madagascar. Il présente un ulcère d'inoculation, une adénopathie axillaire et un syndrome pseudo-grippal. Quelles propositions sont exactes ?
 + Le rongeur mort fait évoquer une rickettsiose, une tularémie ou une peste | Vrai : puces de rongeurs, contact direct.
 + Le séjour à Madagascar fait évoquer la peste | Vrai : encore présente à Madagascar.
-+ L'association ulcère d'inoculation et adénopathie axillaire évoque une tularémie (//Francisella//) | Vrai : forme ulcéro-ganglionnaire.
++ L'association ulcère d'inoculation et adénopathie axillaire évoque une tularémie (Francisella) | Vrai : forme ulcéro-ganglionnaire.
 - La pasteurellose explique bien l'adénopathie axillaire | Faux : la pasteurellose reste locale, sans adénopathie associée.
 - Un isolement strict du patient est nécessaire | Faux : pas de transmission interhumaine.
 ! Zoonoses à déclaration obligatoire : peste, brucellose, charbon, tularémie ; pas d'isolement.
@@ -94,7 +94,7 @@ Q Concernant les sérologies dans le diagnostic des zoonoses, quelles sont les p
 + Elles sont moins chères que la PCR | Vrai : technique peu coûteuse.
 + Il vaut mieux comparer des sérologies faites dans le même laboratoire | Vrai : les techniques ne sont pas comparables entre elles.
 ! Diagnostic des zoonoses : biopsie (ulcère, adénopathie) pour culture, PCR spécifique ou PCR 16S ; hémocultures si fièvre ; sérologies tardives.
-Q Concernant //Coxiella burnetii// (fièvre Q), quelles sont les propositions exactes ?
+Q Concernant Coxiella burnetii (fièvre Q), quelles sont les propositions exactes ?
 + Elle n'est pas colorée par le Gram | Vrai : bactérie intracellulaire.
 + Son réservoir est animal et elle est hautement infectieuse | Vrai : environnement contaminé par les animaux infectés.
 + Elle donne surtout une pneumonie atypique, rarement une endocardite | Vrai : aussi des hépatites, souvent asymptomatiques.

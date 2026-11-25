@@ -18,24 +18,24 @@ Q* Quatre heures après la mise en incubation, tous les flacons sont positifs. L
 + Un staphylocoque | Vrai : cocci à Gram positif en amas (en grappe).
 - Un streptocoque | Faux : cocci à Gram positif en chaînettes.
 - Un entérocoque | Faux : cocci à Gram positif en courtes chaînettes ou en diplocoques.
-- //Neisseria// | Faux : cocci à Gram négatif.
+- Neisseria | Faux : cocci à Gram négatif.
 - Un bacille à Gram négatif | Faux : ce sont des cocci.
 ! Cocci Gram + en amas = staphylocoque ; en chaînettes = streptocoque ou entérocoque.
 Q Quels tests peuvent être utilisés pour identifier l'espèce de staphylocoque ?
 + La catalase | Vrai : catalase positive = staphylocoque (négative = streptocoque) ; test d'orientation rapide.
-+ La coagulase (libre et liée) | Vrai : coagulase positive = //S. aureus//, négative = autres staphylocoques.
++ La coagulase (libre et liée) | Vrai : coagulase positive = S. aureus, négative = autres staphylocoques.
 + La galerie biochimique API Staph | Vrai : identification biochimique, aujourd'hui peu utilisée.
 + La spectrométrie de masse MALDI-TOF | Vrai : technique actuelle, spectre protéique comparé à une base de données.
 - Le test à l'optochine | Faux : il distingue le pneumocoque des autres streptocoques alpha-hémolytiques.
-! Staphylocoque : catalase +, coagulase + pour //S. aureus//, identification par MALDI-TOF.
+! Staphylocoque : catalase +, coagulase + pour S. aureus, identification par MALDI-TOF.
 % Difficile
-Q* //S. aureus// est identifié. Sur l'antibiogramme en diffusion, le diamètre autour du disque de céfoxitine est de 21 mm (seuil : sensible si ≥ 22 mm). Qu'en concluez-vous ?
+Q* S. aureus est identifié. Sur l'antibiogramme en diffusion, le diamètre autour du disque de céfoxitine est de 21 mm (seuil : sensible si ≥ 22 mm). Qu'en concluez-vous ?
 - La souche est sensible à l'oxacilline | Faux : 21 mm est en dessous du seuil de 22 mm.
-+ La souche est résistante à l'oxacilline (SARM) | Vrai : la céfoxitine est le meilleur marqueur de la résistance à la méticilline (gène //mecA//, PLP2a).
++ La souche est résistante à l'oxacilline (SARM) | Vrai : la céfoxitine est le meilleur marqueur de la résistance à la méticilline (gène mecA, PLP2a).
 - On ne peut pas conclure car la méticilline n'a pas été testée | Faux : la céfoxitine est utilisée à la place, plus fiable que la méticilline (plus commercialisée).
 - Elle est résistante à l'oxacilline parce qu'elle est résistante à la pénicilline G | Faux : 90 % des staphylocoques produisent une pénicillinase (résistance à la pénicilline G) tout en restant sensibles à l'oxacilline.
 - Un grand diamètre d'inhibition prouve toujours la sensibilité | Faux : l'interprétation se fait avec les seuils de référence propres à chaque molécule.
-! Résistance à la méticilline : gène //mecA// → PLP2a, détectée par la céfoxitine ; SARM = résistant à toutes les bêta-lactamines.
+! Résistance à la méticilline : gène mecA → PLP2a, détectée par la céfoxitine ; SARM = résistant à toutes les bêta-lactamines.
 Q Quelles précautions prenez-vous dans le service où Madame M est hospitalisée ?
 + La mettre en chambre seule | Vrai : précautions complémentaires de type contact pour une bactérie multirésistante.
 - Lui faire porter un masque | Faux : le SARM se transmet par contact (manuporté), pas par gouttelettes.
@@ -54,11 +54,11 @@ Q Quelles analyses permettent de rattacher la bactériémie au cathéter ?
 @ Une femme de 76 ans est adressée aux urgences pour une fièvre à 40 °C avec frissons et une asthénie intense depuis 24 heures. La jambe droite est érythémateuse, chaude et douloureuse jusqu'au genou. Vous suspectez un érysipèle.
 % Facile
 Q* Quelle bactérie est le plus souvent responsable de cette infection ?
-+ //Streptococcus pyogenes// (streptocoque du groupe A) | Vrai : agent principal de l'érysipèle.
-- //Staphylococcus aureus// | Faux : il donne plutôt des infections suppurées (panaris, abcès).
-- //Streptococcus pneumoniae// | Faux : pneumopathies, méningites.
-- //Pseudomonas aeruginosa// | Faux : bacille à Gram négatif de l'environnement.
-- //Escherichia coli// | Faux : infections urinaires et digestives.
++ Streptococcus pyogenes (streptocoque du groupe A) | Vrai : agent principal de l'érysipèle.
+- Staphylococcus aureus | Faux : il donne plutôt des infections suppurées (panaris, abcès).
+- Streptococcus pneumoniae | Faux : pneumopathies, méningites.
+- Pseudomonas aeruginosa | Faux : bacille à Gram négatif de l'environnement.
+- Escherichia coli | Faux : infections urinaires et digestives.
 ! Érysipèle = streptocoque bêta-hémolytique du groupe A.
 % Moyen
 Q* L'isolement sur gélose au sang frais montre une hémolyse totale, avec un halo clair autour des colonies. Il s'agit :
@@ -70,8 +70,8 @@ Q* L'isolement sur gélose au sang frais montre une hémolyse totale, avec un ha
 ! Hémolyse lue sur gélose au sang frais : bêta = totale (halo clair), alpha = partielle (verdâtre), gamma = absente.
 Q Concernant l'identification de ce streptocoque, quelles sont les propositions exactes ?
 + La catalase permet de distinguer un staphylocoque doré d'un streptocoque bêta-hémolytique | Vrai : catalase + (bulles avec l'eau oxygénée) pour le staphylocoque, − pour le streptocoque.
-- Il n'existe qu'une seule espèce de streptocoque bêta-hémolytique | Faux : streptocoques des groupes A, B (//S. agalactiae//), C, G…
-+ Une agglutination avec l'immunsérum anti-A oriente vers //S. pyogenes// | Vrai : agglutination de particules de latex.
+- Il n'existe qu'une seule espèce de streptocoque bêta-hémolytique | Faux : streptocoques des groupes A, B (S. agalactiae), C, G…
++ Une agglutination avec l'immunsérum anti-A oriente vers S. pyogenes | Vrai : agglutination de particules de latex.
 - Les streptocoques sont classés selon la classification de Kauffmann-White | Faux : c'est la classification de Lancefield (polysaccharide C de la paroi) ; Kauffmann-White concerne les salmonelles.
 ! Streptocoques bêta-hémolytiques : catalase −, groupage de Lancefield (A, B, C, G).
 % Difficile
@@ -105,13 +105,13 @@ Q* Comment réaliser les hémocultures dans ce contexte ?
 + Deux paires en une seule fois, en prévenant le laboratoire de la suspicion d'endocardite | Vrai : le laboratoire prolonge l'incubation (germes exigeants, groupe HACCEK).
 - Uniquement après 48 heures d'antibiothérapie probabiliste | Faux : les hémocultures se prélèvent avant tout antibiotique.
 ! Endocardite : bactériémie continue → 2 paires en une fois, préciser la suspicion au laboratoire (incubation prolongée).
-Q* Les hémocultures poussent à un streptocoque du groupe D (groupe //bovis//). Où se trouve-t-il normalement, et quelle exploration en découle ?
-- Dans la cavité buccale : avis dentaire | Faux : c'est le cas des streptocoques //viridans//.
+Q* Les hémocultures poussent à un streptocoque du groupe D (groupe bovis). Où se trouve-t-il normalement, et quelle exploration en découle ?
+- Dans la cavité buccale : avis dentaire | Faux : c'est le cas des streptocoques viridans.
 + Dans le tube digestif : rechercher une lésion colique (coloscopie) | Vrai : polype ou cancer colique, ici chez un patient aux antécédents de polypes.
-- Sur la peau : rechercher une plaie | Faux : porte d'entrée cutanée = //S. aureus//.
+- Sur la peau : rechercher une plaie | Faux : porte d'entrée cutanée = S. aureus.
 - Au niveau génital : prélèvement vaginal | Faux : c'est le cas du streptocoque B.
 - Dans les voies urinaires : ECBU | Faux : c'est plutôt le cas de l'entérocoque.
-! Devant une hémoculture positive, toujours chercher la porte d'entrée ; strepto D (//bovis//) → lésion colique.
+! Devant une hémoculture positive, toujours chercher la porte d'entrée ; strepto D (bovis) → lésion colique.
 Q* Pourquoi le laboratoire détermine-t-il les CMI des bêta-lactamines ?
 - Parce que c'est la seule technique disponible pour ces molécules | Faux : la diffusion en gélose est possible.
 + Pour mieux adapter le traitement | Vrai : posologies et durée dépendent de la CMI (infection d'accès difficile : endocarde peu vascularisé, inoculum élevé).

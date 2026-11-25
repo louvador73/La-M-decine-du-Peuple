@@ -8,16 +8,16 @@ Q Parmi ces infections, lesquelles sont des infections respiratoires basses ?
 ! Infections respiratoires basses : bronchite, bronchiolite, pneumonie.
 % Moyen
 Q Un patient a une pneumonie avec des opacités interstitielles diffuses et bilatérales. Quelles bactéries sont le plus souvent en cause ?
-- //Streptococcus pneumoniae// | Faux : il donne une pneumonie franche lobaire aiguë.
-- //Staphylococcus aureus// | Faux : non typique de ce tableau.
-+ //Chlamydia pneumoniae// | Vrai : bactérie intracellulaire, pneumonie « atypique ».
-+ //Mycoplasma pneumoniae// | Vrai : pneumonie interstitielle, fréquente chez l'adulte jeune.
-! Pneumonie interstitielle : //Mycoplasma//, //Chlamydia pneumoniae//, //C. psittaci//, //Coxiella burnetii//, et //Pneumocystis// chez l'immunodéprimé. Point discuté : la retrans note « D » (bronchopneumonie) pour l'image, mais l'explication et les germes retenus sont ceux de la pneumonie interstitielle.
+- Streptococcus pneumoniae | Faux : il donne une pneumonie franche lobaire aiguë.
+- Staphylococcus aureus | Faux : non typique de ce tableau.
++ Chlamydia pneumoniae | Vrai : bactérie intracellulaire, pneumonie « atypique ».
++ Mycoplasma pneumoniae | Vrai : pneumonie interstitielle, fréquente chez l'adulte jeune.
+! Pneumonie interstitielle : Mycoplasma, Chlamydia pneumoniae, C. psittaci, Coxiella burnetii, et Pneumocystis chez l'immunodéprimé. Point discuté : la retrans note « D » (bronchopneumonie) pour l'image, mais l'explication et les germes retenus sont ceux de la pneumonie interstitielle.
 Q* Comment fait-on le diagnostic microbiologique d'une pneumonie interstitielle à germe intracellulaire ?
 - Par l'ECBC | Faux : ces bactéries ne poussent pas sur les géloses usuelles.
 + Par une PCR spécifique | Vrai : bactéries intracellulaires non cultivables en routine.
 - Par la sérologie, en urgence | Faux : il faut au moins 15 jours pour produire des anticorps, inutile en phase aiguë.
-- Par la recherche d'antigène urinaire | Faux : utilisée pour //Legionella// et le pneumocoque.
+- Par la recherche d'antigène urinaire | Faux : utilisée pour Legionella et le pneumocoque.
 ! Germes intracellulaires : PCR (multiplex respiratoire), pas de culture standard, sérologie trop tardive.
 # DP Pneumonie chez une jeune fumeuse
 @ Une femme de 28 ans consulte pour une fièvre élevée d'apparition brutale, une toux productive et une douleur thoracique gauche. Elle fume 20 cigarettes par jour depuis 10 ans, sans autre antécédent. Examen : fièvre à 39 °C, râles crépitants et matité de la base pulmonaire gauche ; pas de signe de gravité.
@@ -35,11 +35,11 @@ Q* La radiographie montre une opacité systématisée de la base gauche. Il s'ag
 - D'une bronchopneumonie | Faux : opacités multiples, mal limitées.
 ! Pneumonie franche lobaire aiguë = opacité systématisée, typique du pneumocoque.
 Q Quelles espèces bactériennes sont le plus souvent en cause ?
-+ //Streptococcus pneumoniae// | Vrai : première cause de pneumonie franche lobaire aiguë.
-- //Staphylococcus aureus// | Faux : moins fréquent (post-grippal, nosocomial).
-+ //Haemophilus influenzae// | Vrai : notamment chez le fumeur (bronchopathie).
-- //Mycoplasma pneumoniae// | Faux : pneumonie interstitielle.
-! PFLA : pneumocoque surtout, //Haemophilus// chez le fumeur.
++ Streptococcus pneumoniae | Vrai : première cause de pneumonie franche lobaire aiguë.
+- Staphylococcus aureus | Faux : moins fréquent (post-grippal, nosocomial).
++ Haemophilus influenzae | Vrai : notamment chez le fumeur (bronchopathie).
+- Mycoplasma pneumoniae | Faux : pneumonie interstitielle.
+! PFLA : pneumocoque surtout, Haemophilus chez le fumeur.
 % Difficile
 Q* Elle est finalement hospitalisée et un ECBC est réalisé. Quel élément cellulaire permet d'apprécier la qualité de l'ECBC ?
 - Les hématies | Faux : sans valeur pour la qualité.
@@ -86,19 +86,19 @@ Q Quels tests semblent appropriés chez cette patiente ?
 + La PCR sur prélèvement respiratoire | Vrai : rapide et sensible.
 + La recherche d'antigène urinaire | Vrai : test de première intention, rapide.
 ! Légionellose : antigène urinaire ++, PCR et culture des prélèvements respiratoires.
-Q* À propos de la recherche d'antigène //Legionella// dans les urines :
+Q* À propos de la recherche d'antigène Legionella dans les urines :
 + C'est un test immunochromatographique | Vrai : test rapide.
-- Il détecte toutes les //Legionella// | Faux : il ne détecte que //L. pneumophila// sérogroupe 1.
-- Il détecte toutes les //L. pneumophila// | Faux : seulement le sérogroupe 1.
+- Il détecte toutes les Legionella | Faux : il ne détecte que L. pneumophila sérogroupe 1.
+- Il détecte toutes les L. pneumophila | Faux : seulement le sérogroupe 1.
 - Il est réalisé dans le LBA | Faux : dans les urines.
-! Antigène urinaire : //L. pneumophila// sérogroupe 1 seulement ; une négativité n'exclut pas la légionellose.
+! Antigène urinaire : L. pneumophila sérogroupe 1 seulement ; une négativité n'exclut pas la légionellose.
 % Difficile
-Q À propos de //Legionella pneumophila//, quelles sont les propositions exactes ?
+Q À propos de Legionella pneumophila, quelles sont les propositions exactes ?
 + Elle se multiplie dans les eaux entre 25 et 45 °C | Vrai : réseaux d'eau chaude, climatisations, tours aéroréfrigérantes.
 - Elle se cultive sur gélose au sang | Faux : elle exige un milieu spécial au charbon (BCYE).
 - C'est une entérobactérie | Faux : bacille à Gram négatif de l'environnement.
 + Sa culture nécessite 3 à 10 jours | Vrai : croissance lente.
-! //Legionella// : eau chaude, milieu au charbon, culture lente, antigène urinaire.
+! Legionella : eau chaude, milieu au charbon, culture lente, antigène urinaire.
 Q En cas de légionellose confirmée, quelles mesures de prévention faut-il mettre en place ?
 + Une déclaration obligatoire à l'ARS | Vrai : pour rechercher la source de contamination.
 + Une enquête sur les réseaux d'eau fréquentés par la patiente | Vrai : identification de la source environnementale.
@@ -108,18 +108,18 @@ Q En cas de légionellose confirmée, quelles mesures de prévention faut-il met
 # DP Pneumonie sous ventilation mécanique
 @ Un patient hospitalisé en réanimation sous ventilation mécanique présente une fièvre et une dégradation respiratoire. Un lavage broncho-alvéolaire (LBA) est réalisé.
 % Moyen
-Q L'analyse bactériologique du LBA retrouve //Pseudomonas aeruginosa// à 10⁵ UFC/mL. //P. aeruginosa// :
+Q L'analyse bactériologique du LBA retrouve Pseudomonas aeruginosa à 10⁵ UFC/mL. P. aeruginosa :
 + Est un bacille à Gram négatif | Vrai : bacille de l'environnement.
 - Est une entérobactérie | Faux : les entérobactéries vivent dans le tube digestif.
 - Est un commensal des voies aériennes | Faux : il ne fait pas partie de la flore respiratoire normale.
 + Est considéré comme pathogène dans ce cas | Vrai : 10⁵ UFC/mL dépasse le seuil de significativité du LBA (10⁴).
-! //P. aeruginosa// : BGN non fermentant de l'environnement, fréquent dans les pneumonies acquises sous ventilation.
+! P. aeruginosa : BGN non fermentant de l'environnement, fréquent dans les pneumonies acquises sous ventilation.
 Q Il s'agit :
 - D'une pneumonie aiguë communautaire | Faux : elle est acquise à l'hôpital.
 + D'une pneumonie nosocomiale | Vrai : acquise pendant l'hospitalisation.
 + D'une pneumonie acquise sous ventilation mécanique | Vrai : patient intubé.
 - D'une pneumonie franche lobaire aiguë | Faux : tableau du pneumocoque communautaire.
-! PAVM : pneumonie nosocomiale de réanimation, souvent à //P. aeruginosa// ou à BMR.
+! PAVM : pneumonie nosocomiale de réanimation, souvent à P. aeruginosa ou à BMR.
 # DP Fièvre et caverne chez un jeune homme
 @ Valentine, interne de 28 ans, de garde aux urgences, reçoit sans précaution particulière un étudiant roumain de 23 ans fébrile qui tousse. Il a une fièvre à 39 °C depuis 3 semaines, résistante à l'amoxicilline puis à l'azithromycine, une toux productive, des râles crépitants bilatéraux, un amaigrissement de 2 kg en un mois. Hyperleucocytose, CRP 120 mg/L ; la radiographie montre des infiltrats bilatéraux et une caverne à droite.
 % Moyen
@@ -130,7 +130,7 @@ Q* Quel diagnostic suspectez-vous ?
 - Une coqueluche | Faux : toux quinteuse sans caverne.
 - Une pneumocystose | Faux : verre dépoli chez l'immunodéprimé.
 ! Caverne + fièvre prolongée + amaigrissement = tuberculose jusqu'à preuve du contraire.
-Q Concernant //Mycobacterium tuberculosis// et le diagnostic, quelles sont les propositions exactes ?
+Q Concernant Mycobacterium tuberculosis et le diagnostic, quelles sont les propositions exactes ?
 + La transmission est interhumaine par voie aérienne | Vrai : le patient bacillifère est contagieux.
 - Les mycobactéries se colorent bien au Gram | Faux : ce sont des BAAR, colorés au Ziehl-Neelsen ou à l'auramine.
 + L'examen direct n'est positif que dans 10 à 60 % des cultures positives | Vrai : il faut plus de 10⁴ bacilles/mL ; il précise la contagiosité.
@@ -173,18 +173,18 @@ Q Concernant la prise en charge des contacts et la prévention de la coqueluche,
 @ Mme C., 45 ans, consulte pour une fièvre à 39,5 °C, des frissons, des brûlures mictionnelles et une pollakiurie depuis 2 jours, avec depuis 24 h une douleur intense du flanc droit et des nausées. Elle a pris une dose de 3 g de fosfomycine-trométamol. Antécédents de cystites récidivantes. Hyperleucocytose à 17 000/mm³, CRP 180 mg/L.
 % Moyen
 Q* Quelle bactérie est le plus fréquemment responsable des pyélonéphrites communautaires ?
-- //Klebsiella pneumoniae// | Faux : moins fréquente.
-- //Staphylococcus aureus// | Faux : rare dans les infections urinaires communautaires.
-- //Staphylococcus saprophyticus// | Faux : cystite de la femme jeune, pas première cause de pyélonéphrite.
-- //Pseudomonas aeruginosa// | Faux : infections urinaires associées aux soins.
-+ //Escherichia coli// | Vrai : première cause, grâce à ses adhésines.
-! Pyélonéphrite communautaire : //E. coli// très majoritaire.
+- Klebsiella pneumoniae | Faux : moins fréquente.
+- Staphylococcus aureus | Faux : rare dans les infections urinaires communautaires.
+- Staphylococcus saprophyticus | Faux : cystite de la femme jeune, pas première cause de pyélonéphrite.
+- Pseudomonas aeruginosa | Faux : infections urinaires associées aux soins.
++ Escherichia coli | Vrai : première cause, grâce à ses adhésines.
+! Pyélonéphrite communautaire : E. coli très majoritaire.
 % Difficile
-Q L'ECBU montre une leucocyturie > 10⁵/mL, une bactériurie à 10² UFC/mL et //E. coli//. Quelle est votre interprétation ?
+Q L'ECBU montre une leucocyturie > 10⁵/mL, une bactériurie à 10² UFC/mL et E. coli. Quelle est votre interprétation ?
 + La leucocyturie est significative | Vrai : au-delà de 10⁴/mL.
 - La bactériurie est significative | Faux : 10² UFC/mL est sous le seuil, la fosfomycine a diminué la quantité de bactéries.
 - Un ECBU de contrôle est nécessaire avant de traiter | Faux : la pyélonéphrite est une urgence thérapeutique.
-+ Une pyélonéphrite à //E. coli// est probable | Vrai : tableau clinique typique.
++ Une pyélonéphrite à E. coli est probable | Vrai : tableau clinique typique.
 - Une bactériémie est probable | Faux : rien ne permet de l'affirmer.
 ! Interpréter l'ECBU avec la clinique et les antibiotiques déjà pris.
 # DP Fièvre chez un patient sondé
@@ -198,14 +198,14 @@ Q Vous suspectez une infection urinaire associée à la sonde. Quels arguments s
 - L'absence de brûlures et de douleurs sus-pubiennes | Faux : ce n'est pas un argument ; la lésion médullaire abolit les sensations douloureuses.
 ! Patient paraplégique : signes urinaires absents (lésion médullaire) ; penser à l'infection devant fièvre, urines troubles, spasticité accrue.
 Q Quelles bactéries sont fréquemment en cause dans ce contexte ?
-+ //Escherichia coli// | Vrai : entérobactérie.
-+ //Klebsiella pneumoniae// | Vrai : entérobactérie.
-+ //Proteus mirabilis// | Vrai : entérobactérie.
-+ //Pseudomonas aeruginosa// | Vrai : rare chez le sujet sain, fréquent chez le patient sondé.
-- //Staphylococcus saprophyticus// | Faux : cystite de la femme jeune.
-! Infections urinaires sur sonde : entérobactéries, //P. aeruginosa//, souvent plurimicrobiennes.
++ Escherichia coli | Vrai : entérobactérie.
++ Klebsiella pneumoniae | Vrai : entérobactérie.
++ Proteus mirabilis | Vrai : entérobactérie.
++ Pseudomonas aeruginosa | Vrai : rare chez le sujet sain, fréquent chez le patient sondé.
+- Staphylococcus saprophyticus | Faux : cystite de la femme jeune.
+! Infections urinaires sur sonde : entérobactéries, P. aeruginosa, souvent plurimicrobiennes.
 % Difficile
-Q L'ECBU montre une leucocyturie à 10⁵/mL, //E. coli// et //Klebsiella pneumoniae// chacun à 10⁵ UFC/mL. Quelle est votre interprétation ?
+Q L'ECBU montre une leucocyturie à 10⁵/mL, E. coli et Klebsiella pneumoniae chacun à 10⁵ UFC/mL. Quelle est votre interprétation ?
 + La leucocyturie est significative | Vrai : au-delà de 10⁴/mL.
 + La bactériurie est significative | Vrai : 10⁵ UFC/mL.
 - Un ECBU de contrôle est nécessaire avant de traiter car il y a 2 germes | Faux : chez un patient sondé, les infections sont souvent plurimicrobiennes. Point discuté : réponse non donnée dans la retrans, établie d'après le cours.
