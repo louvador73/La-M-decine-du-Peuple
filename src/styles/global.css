@@ -1726,3 +1726,7 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
 /* SEPI présents seulement en dossiers progressifs, sous les pastilles SEPI de S'entraîner (25/11). */
 .case-only-sepis { margin: 10px 0 0; }
 .linklike { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; }
+
+/* Filtre de l'ancrage par matière et SEPI (25/11). */
+.anchor-filter .chips + .chips { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.anchor-filter-note { margin: 8px 0 0; }

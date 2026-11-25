@@ -486,6 +486,42 @@ function check(cond, msg) {
     await page.click(".train-tabs >> text=Ancrage");
     await page.waitForSelector("text=Réviser maintenant");
     await shot("13-ancrage");
+    // Filtre de l'ancrage par matière puis SEPI (25/11) : « Toutes les matières » par défaut, une matière réduit les QCM à revoir.
+    {
+      const ueTags = backend.db.tags.filter((t) => t.category === "UE");
+      check(!(await page.isVisible("[data-testid=anchor-filter]")) || ueTags.length > 1, "ancrage : pas de filtre avec une seule matière en ancrage");
+      // Un QCM dû passe provisoirement dans une 2e matière, avec un SEPI : le filtre apparaît.
+      const me = backend.db.question_reports[0].user_id; // Lounis
+      const card = backend.db.cards.find((c) => c.user_id === me && c.state === "ancrage" && new Date(c.due) <= new Date()
+        && c.question_id !== backend.db.question_reports[0].question_id);
+      const ue2 = { id: "ue-test-ancrage", name: "Zoologie test", category: "UE", color: null, level: "D1" };
+      const sepi2 = { id: "sepi-test-ancrage", name: "Zoologie · SEPI 7", category: "SEPI", color: null };
+      backend.db.tags.push(ue2, sepi2);
+      const oldLinks = backend.db.question_tags.filter((qt) => qt.question_id === card.question_id && ueTags.some((t) => t.id === qt.tag_id));
+      backend.db.question_tags = backend.db.question_tags.filter((qt) => !oldLinks.includes(qt));
+      backend.db.question_tags.push({ question_id: card.question_id, tag_id: ue2.id }, { question_id: card.question_id, tag_id: sepi2.id });
+      await page.reload();
+      await page.waitForSelector("text=Réviser maintenant");
+      await page.waitForSelector("[data-testid=anchor-filter]");
+      const total = Number(await page.textContent(".hero .big"));
+      check(await page.isVisible("[data-testid=anchor-filter] .chip.on:has-text('Toutes les matières')"), "ancrage : « Toutes les matières » par défaut");
+      await page.click("[data-testid=anchor-filter] .chip:has-text('Zoologie test')");
+      check(Number(await page.textContent(".hero .big")) === 1 && (await page.textContent(".hero .eyebrow")).includes("Zoologie test"),
+        `ancrage filtré sur une matière : 1 QCM à revoir sur ${total}`);
+      check(await page.isVisible("[data-testid=anchor-filter] .anchor-sepis") === false, "une seule catégorie de SEPI : pas de 2e ligne");
+      await page.click("text=Réviser maintenant");
+      await page.waitForSelector(".badge:has-text('Ancrage')");
+      check((await page.locator(".strip-n").count()) === 1, "« Réviser maintenant » ne lance que les QCM de la matière choisie");
+      await page.click("text=Quitter");
+      await page.waitForSelector("[data-testid=anchor-filter]");
+      await page.click("[data-testid=anchor-filter] .chip:has-text('Toutes les matières')");
+      check(Number(await page.textContent(".hero .big")) === total, "ancrage : retour à toutes les matières");
+      await shot("13b-ancrage-filtre");
+      backend.db.question_tags = backend.db.question_tags.filter((qt) => qt.question_id !== card.question_id || (qt.tag_id !== ue2.id && qt.tag_id !== sepi2.id));
+      backend.db.question_tags.push(...oldLinks);
+      backend.db.tags = backend.db.tags.filter((t) => t !== ue2 && t !== sepi2);
+      await page.reload();
+    }
 
     // Classement : Lounis rejoint sa promo, et l'admin ajoute une promo
     await page.click(".nav >> text=Communauté");
