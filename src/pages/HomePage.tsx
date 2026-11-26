@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
-import { ReadinessCard } from "../components/Readiness";
-import { buildReadiness } from "../lib/readiness";
+import { AfterExamCard, ReadinessCard } from "../components/Readiness";
+import { buildReadiness, recentExam } from "../lib/readiness";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { syncAchievements } from "../api/player";
 import { claimQuest, dailyQuests } from "../api/quests";
@@ -69,6 +69,7 @@ export function HomePage() {
   const { lib, error: e1 } = useLibrary();
   const { progress, error: e2 } = useProgress();
   // Jauge « Prêt pour le partiel ? » : recalculée seulement quand les QCM ou les réponses changent.
+  const examDone = useMemo(() => (lib ? recentExam(lib.tags) : null), [lib]);
   const readiness = useMemo(() => (lib && progress ? buildReadiness(lib.questions, lib.tags, progress.attempts, progress.cards) : []), [lib, progress]);
   // Accueil épuré : la série et les nouveautés tiennent dans deux pastilles, leur détail s'ouvre au clic.
   const [pop, setPop] = useState<"streak" | "news" | null>(null);
@@ -192,9 +193,12 @@ export function HomePage() {
 
       {chests.data && <ChestCard chests={chests.data} onOpened={() => { chests.reload(); daily.reload(); }} />}
 
-      {surveyOpen() && !wallet.bonuses.includes(SURVEY_BONUS) && !(profile && surveyOpened(profile.id)) && <SurveyCard />}
-
-      <ReadinessCard list={readiness} />
+      {examDone !== null
+        ? <AfterExamCard examAt={examDone} />
+        : <>
+          {surveyOpen() && !wallet.bonuses.includes(SURVEY_BONUS) && !(profile && surveyOpened(profile.id)) && <SurveyCard />}
+          <ReadinessCard list={readiness} />
+        </>}
 
       <h2 className="quest-heading">Choisis ta quête</h2>
       <div className="quests">

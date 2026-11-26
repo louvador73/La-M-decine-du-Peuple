@@ -1739,3 +1739,10 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
 .survey-landing { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .survey-points { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
 .survey-pseudo strong[data-pseudo] { background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 8px; }
+/* Après le partiel : félicitations et questionnaire (26/11) */
+.after-exam { position: relative; border: 2px solid var(--accent); }
+.after-exam h2 { margin: 0 28px 8px 0; }
+.after-exam-close { position: absolute; top: 10px; right: 12px; font-size: 1.1rem; }
+.after-exam-teaser { margin: 10px 0 4px; font-weight: 600; }
+.after-exam-list { margin: 0 0 14px; padding-left: 4px; list-style: none; display: grid; gap: 4px; }
+.after-exam-sign { margin: 10px 0 0; text-align: right; }

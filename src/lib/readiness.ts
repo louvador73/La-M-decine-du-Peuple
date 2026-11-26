@@ -57,6 +57,14 @@ function partTitle(name: string): string {
 
 const byName = (a: string, b: string) => a.localeCompare(b, "fr", { numeric: true, sensitivity: "base" });
 
+/** Partiel passé depuis moins de `days` jours (et aucun à venir) : heure (ms) du plus récent, sinon null. Sert au message « Bravo ». */
+export function recentExam(tags: Tag[], now = Date.now(), days = 21): number | null {
+  const times = tags.filter((t) => t.category === "UE" && t.exam_at).map((t) => Date.parse(t.exam_at!)).filter(Number.isFinite);
+  if (times.some((t) => t > now)) return null;
+  const past = times.filter((t) => t <= now && now - t < days * 86_400_000);
+  return past.length ? Math.max(...past) : null;
+}
+
 /** Heure du partiel (ms) si elle est à venir, sinon null. */
 export function examTime(examAt: string | null | undefined, now = Date.now()): number | null {
   const t = examAt ? Date.parse(examAt) : NaN;

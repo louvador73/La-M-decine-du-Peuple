@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Attempt, Card, Question, Tag } from "../types";
-import { buildReadiness, examTime, readyLevel, weakSession } from "./readiness";
+import { buildReadiness, examTime, recentExam, readyLevel, weakSession } from "./readiness";
 
 const ue: Tag = { id: "ue", name: "Cardiologie", category: "UE", color: null, level: "D1", exam_at: "2026-12-10T08:00:00Z" };
 const s1: Tag = { id: "s1", name: "Cardio · SEPI 1", category: "SEPI", color: null };
@@ -61,5 +61,16 @@ describe("prêt pour le partiel", () => {
     expect(examTime("2026-11-20T08:00:00Z", NOW.getTime())).toBeNull();
     expect(examTime("2026-11-26T08:00:00Z", NOW.getTime())).toBe(Date.parse("2026-11-26T08:00:00Z"));
     expect(examTime(null, NOW.getTime())).toBeNull();
+  });
+});
+
+describe("recentExam", () => {
+  const ue = (exam_at: string | null) => ({ id: exam_at ?? "x", name: "UE", category: "UE", color: null, exam_at }) as unknown as Tag;
+  const now = Date.parse("2026-11-26T12:00:00Z");
+  it("renvoie le partiel passé récent, rien s'il en reste un à venir ou s'il est trop ancien", () => {
+    expect(recentExam([ue("2026-11-26T08:00:00Z")], now)).toBe(Date.parse("2026-11-26T08:00:00Z"));
+    expect(recentExam([ue("2026-11-26T08:00:00Z"), ue("2026-12-10T08:00:00Z")], now)).toBeNull();
+    expect(recentExam([ue("2026-10-01T08:00:00Z")], now)).toBeNull();
+    expect(recentExam([ue(null)], now)).toBeNull();
   });
 });

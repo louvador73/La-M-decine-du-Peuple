@@ -438,6 +438,17 @@ function check(cond, msg) {
     check((await page.textContent("body")).includes("Point faible ·"), "« Travailler » lance une session point faible");
     await page.click(".nav >> text=Accueil");
     await page.waitForSelector("[data-quest=ancrage] .quest-count");
+    // Partiel passé (26/11) : la jauge laisse la place aux félicitations et au questionnaire, masquables.
+    backend.db.tags.filter((t) => t.category === "UE").forEach((t) => { t.exam_at = new Date(Date.now() - 3 * 3600000).toISOString(); });
+    await page.reload();
+    await page.waitForSelector("[data-testid=after-exam]");
+    check(!(await page.isVisible("[data-testid=readiness-card]")) && (await page.textContent("[data-testid=after-exam]")).includes("devenir payant"),
+      "après le partiel : félicitations et questionnaire à la place de la jauge");
+    await shot("09c-apres-partiel");
+    await page.click("[data-testid=after-exam] .after-exam-close");
+    await page.reload();
+    await page.waitForSelector("[data-quest=ancrage] .quest-count");
+    check(!(await page.isVisible("[data-testid=after-exam]")), "après le partiel : message masqué, il ne revient pas");
     // Parcours façon jeu (onglet à part, pas sur l'accueil) : unités de l'UE, leçons de 10 QCM, la leçon en cours se lance depuis l'onglet.
     check(!(await page.isVisible(".path")), "accueil : le parcours n'encombre plus l'accueil");
     // Cache en mémoire : changer de page ne retélécharge ni la bibliothèque de QCM ni la progression (cartes, historique).

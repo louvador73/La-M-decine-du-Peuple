@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { plural } from "../lib/format";
+import { SURVEY_COINS } from "../lib/survey";
 import type { ReadyPart, UeReadiness } from "../lib/readiness";
 import { SubjectIcon } from "./SubjectIcon";
 
@@ -139,6 +140,38 @@ export function UeDetail({ u, onWork }: { u: UeReadiness; onWork: (part: ReadyPa
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+/**
+ * Après le partiel (26/11, demande de Lounis) : à la place de « Prêt pour le partiel ? », un message de félicitations
+ * et un lien vers le questionnaire (page /avis, qui renvoie au Google Form). Masquable ; le choix est gardé dans le navigateur.
+ */
+export function AfterExamCard({ examAt }: { examAt: number }) {
+  const key = `lmdp-apres-partiel.${examAt}`;
+  const [hidden, setHidden] = useState(() => { try { return localStorage.getItem(key) === "1"; } catch { return false; } });
+  if (hidden) return null;
+  const hide = () => { try { localStorage.setItem(key, "1"); } catch { /* sans importance */ } setHidden(true); };
+  return (
+    <section className="card after-exam" data-testid="after-exam">
+      <button type="button" className="link after-exam-close" aria-label="Masquer" onClick={hide}>✕</button>
+      <h2>🎉 Félicitations, vous avez passé le partiel !</h2>
+      <p>
+        On espère que La Médecine du Peuple vous a été utile pour réviser. Pour la suite, on a besoin de votre avis :
+        ce qui vous a servi, ce qu'il faut améliorer… et une grande question : <strong>le site doit-il devenir payant ?</strong>
+      </p>
+      <p className="after-exam-teaser">Au programme du questionnaire (3 minutes) :</p>
+      <ul className="after-exam-list">
+        <li>⭐ ta note du site et les fonctionnalités que tu utilises le plus</li>
+        <li>🏆 un classement par mois ou par partiel, avec un lot dans la matière ?</li>
+        <li>📚 des polys ultra-essentiels pour la prochaine UE (Pneumo-Hémato) ?</li>
+        <li>🎮 un parcours façon « pass de combat » qui débloque skins et coffres ?</li>
+        <li>💶 gratuit, payant, ou entre les deux ?</li>
+      </ul>
+      <Link className="btn primary chunky" to="/avis">📝 Cliquer ici pour répondre au questionnaire</Link>
+      <p className="muted small">{SURVEY_COINS} pièces offertes pour te remercier 🪙</p>
+      <p className="muted small after-exam-sign">— La Médecine du Peuple</p>
     </section>
   );
 }
