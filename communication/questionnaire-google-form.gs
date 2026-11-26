@@ -56,6 +56,16 @@ function creerQuestionnaire() {
   form.addParagraphTextItem().setTitle('Ce que tu attendrais de ces polys (facultatif)')
     .setHelpText('Format, longueur, schémas, tableaux, « à retenir »…');
 
+  form.addMultipleChoiceItem().setTitle('La page Parcours (les QCM dans l\'ordre des SEPI, façon Duolingo) : on la garde ou on la change ?')
+    .setHelpText("Idée : la remplacer par un parcours façon « passe de combat » des jeux vidéo : l'XP que tu gagnes " +
+      "débloque au fil du chemin des skins, des coffres, des pièces…")
+    .setChoiceValues([
+      'Passe de combat : débloquer des récompenses avec mon XP',
+      'Garder le Parcours actuel (les QCM dans l\'ordre des SEPI)',
+      'Les deux',
+      'Sans avis',
+    ]);
+
   // 4. Si le site devenait payant
   form.addPageBreakItem().setTitle('Si le site devenait en partie payant…')
     .setHelpText("Héberger le site et l'IA qui écrit les QCM coûte chaque mois. Rien n'est décidé : on veut ton avis avant.");
