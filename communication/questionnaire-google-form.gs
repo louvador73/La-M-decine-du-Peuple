@@ -57,7 +57,7 @@ function creerQuestionnaire() {
     .setHelpText('Format, longueur, schémas, tableaux, « à retenir »…');
 
   form.addMultipleChoiceItem().setTitle('La page Parcours (les QCM dans l\'ordre des SEPI, façon Duolingo) : on la garde ou on la change ?')
-    .setHelpText("Idée : la remplacer par un parcours façon « passe de combat » des jeux vidéo : l'XP que tu gagnes " +
+    .setHelpText("Idée : la remplacer par un parcours façon « pass de combat » des jeux vidéo : l'XP que tu gagnes " +
       "débloque au fil du chemin des skins, des coffres, des pièces…")
     .setChoiceValues([
       'Passe de combat : débloquer des récompenses avec mon XP',
