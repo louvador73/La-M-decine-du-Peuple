@@ -21,7 +21,7 @@ begin
   if uid is null then raise exception 'Connexion requise'; end if;
   if p_survey <> 'partiels-2026-11' then raise exception 'Questionnaire inconnu'; end if;
   if now() >= timestamptz '2026-12-15 00:00 Europe/Paris' then raise exception 'Ce questionnaire est terminé, merci !'; end if;
-  if jsonb_typeof(p_answers) <> 'object' or length(p_answers::text) > 8000 then raise exception 'Réponses invalides'; end if;
+  if jsonb_typeof(p_answers) <> 'object' or length(p_answers::text) > 30000 then raise exception 'Réponses invalides'; end if;
   insert into survey_responses (survey, user_id, answers) values (p_survey, uid, p_answers) on conflict do nothing;
   if not found then return 0; end if;
   insert into bonuses (user_id, id, label, coins) values (uid, 'sondage-' || p_survey, 'Questionnaire après les partiels', coins)

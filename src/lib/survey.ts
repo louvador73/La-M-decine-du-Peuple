@@ -1,31 +1,20 @@
-// Questionnaire d'avis après les partiels de novembre 2026 (page /avis, lien partagé en story Instagram).
+// Questionnaire d'avis après les partiels de novembre 2026 : un Google Form (créé par communication/questionnaire-google-form.gs),
+// ouvert depuis la page /avis et la carte de l'accueil. Les 30 pièces sont versées à la main d'après le pseudo indiqué.
 export const SURVEY_ID = "partiels-2026-11";
-/** Dernier jour pour répondre (exclu), même date que dans `submit_survey`. */
+/** Lien du Google Form ; vide = carte de l'accueil cachée et page /avis « bientôt ». */
+export const SURVEY_FORM_URL = "";
+/** Dernier jour pour répondre (exclu). */
 export const SURVEY_END = new Date("2026-12-15T00:00:00+01:00");
 export const SURVEY_COINS = 30;
+/** Ligne `bonuses` des pièces versées après la réponse. */
 export const SURVEY_BONUS = `sondage-${SURVEY_ID}`;
 
-export const HELP_OPTIONS: [string, string][] = [
-  ["beaucoup", "Beaucoup"], ["un-peu", "Un peu"], ["pas-vraiment", "Pas vraiment"], ["pas-utilise", "Je ne l'ai pas utilisé pour réviser"],
-];
-/** UE des partiels de D1 du 26/11 ; « Ressemblaient-ils au partiel ? » pour chacune. */
-export const SURVEY_UES = ["Infectiologie", "Cardiologie", "Médecine légale", "Santé publique et LCA"];
-export const LIKE_OPTIONS: [string, string][] = [
-  ["tres", "Très proches"], ["assez", "Assez"], ["peu", "Peu"], ["pas-fait", "Pas fait / pas passé"],
-];
-export const FEATURES: [string, string][] = [
-  ["qcm", "QCM par matière"], ["annales", "Annales des profs / par sujet"], ["dossiers", "Dossiers progressifs"],
-  ["epreuves", "Épreuves blanches"], ["ancrage", "Ancrage"], ["flashcards", "Flashcards"], ["fiches", "Fiches de cours et synthèses"],
-  ["sepi", "QCM des SEPI présentiels"], ["outils", "Outils (ECG, radio, Gram)"], ["duels", "Duels et classement"],
-];
-
-export interface SurveyAnswers {
-  note: number;
-  aide: string;
-  ue: Record<string, string>;
-  outils: string[];
-  plus: string;
-  manque: string;
-  idee: string;
-  reco: number;
+// Carte de l'accueil masquée une fois le questionnaire ouvert (navigateur).
+const openedKey = (userId: string) => `lmdp-questionnaire-ouvert.${SURVEY_ID}.${userId}`;
+export function surveyOpened(userId: string): boolean {
+  try { return localStorage.getItem(openedKey(userId)) === "1"; } catch { return false; }
 }
+export function markSurveyOpened(userId: string): void {
+  try { localStorage.setItem(openedKey(userId), "1"); } catch { /* navigation privée */ }
+}
+export const surveyOpen = () => !!SURVEY_FORM_URL && Date.now() < SURVEY_END.getTime();

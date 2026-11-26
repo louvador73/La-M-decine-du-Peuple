@@ -1273,34 +1273,10 @@ function check(cond, msg) {
     check(true, "avis : la pastille s'éteint une fois la réponse vue");
     await page.reload();
     await page.waitForSelector(".feedback-reply");
-    // Questionnaire après les partiels : carte sur l'accueil, page /avis, 30 pièces une seule fois
-    await page.goto(BASE + "/");
-    await page.waitForSelector("[data-survey-card]");
-    await page.click("[data-survey-card] >> text=Donner mon avis");
-    await page.waitForSelector(".survey");
-    await page.click(".survey-send");
-    check(await page.isVisible("text=Donne une note au site"), "questionnaire : note obligatoire");
-    await page.click("[data-scale=note] >> text=8");
-    await page.click("[data-choice=aide] [data-value=beaucoup]");
-    await page.click("[data-choice='ue-Infectiologie'] [data-value=tres]");
-    await page.click("[data-feature=qcm]");
-    await page.click("[data-feature=annales]");
-    await page.fill("[data-field=manque]", "Plus de dossiers de cardio");
-    await page.click("[data-scale=reco] >> text=9");
-    await page.screenshot({ path: path.join(OUT, "21c-questionnaire.png"), fullPage: true });
-    await page.click(".survey-send");
-    await page.waitForSelector("[data-survey=done] >> text=+30 pièces");
-    const sr = backend.db.survey_responses[0];
-    check(backend.db.survey_responses.length === 1 && sr.answers.note === 8 && sr.answers.aide === "beaucoup" && sr.answers.ue.Infectiologie === "tres"
-      && sr.answers.outils.join() === "qcm,annales" && sr.answers.manque === "Plus de dossiers de cardio" && sr.answers.reco === 9,
-      "questionnaire : réponses enregistrées");
-    check(backend.db.bonuses.some((b) => b.id === "sondage-partiels-2026-11" && b.coins === 30), "questionnaire : 30 pièces offertes");
-    await page.goto(BASE + "/");
-    await page.waitForSelector(".quests");
-    check(!(await page.isVisible("[data-survey-card]")), "questionnaire : la carte de l'accueil disparaît une fois répondu");
+    // Questionnaire (Google Form) : page /avis ; sans lien renseigné, « bientôt » et pas de carte sur l'accueil
     await page.goto(BASE + "/avis");
-    await page.waitForSelector("[data-survey=done] >> text=Tu as déjà répondu");
-    check(true, "questionnaire : une seule réponse par compte");
+    await page.waitForSelector("[data-survey-landing]");
+    check(await page.isVisible("text=Le questionnaire arrive très bientôt") || await page.isVisible("[data-survey-landing] a.btn"), "questionnaire : page /avis");
     check(!(await page.isVisible(".feedback-reply .new-reply")) && !(await page.isVisible(".avis-dot")), "avis : plus de « Nouvelle » ni de pastille à la visite suivante");
     await page.goto(`${BASE}/boutique`);
     await page.waitForSelector("[data-item=cadre-soutien]");
@@ -1467,11 +1443,6 @@ function check(cond, msg) {
       await lp.waitForSelector(".home-friends .duel-row:has-text('Karim') >> button:has-text('Défier')");
       check(backend.db.friendships.length === 1 && backend.db.friendships[0].accepted, "amis : demande envoyée puis acceptée depuis l'accueil");
       await lp.screenshot({ path: path.join(OUT, "33b-accueil-amis.png"), fullPage: true });
-      // Admin → Questionnaire : synthèse des réponses
-      await lp.goto(BASE + "/admin/questionnaire");
-      await lp.waitForSelector("[data-survey-admin='1']");
-      check(await lp.isVisible("text=8,0 / 10") && await lp.isVisible(".survey-text:has-text('Plus de dossiers de cardio')"), "admin : synthèse du questionnaire (note, textes)");
-      await lp.screenshot({ path: path.join(OUT, "33c-admin-questionnaire.png"), fullPage: true });
       await lp.goto(BASE + "/duels");
       await lp.waitForSelector(".friends >> text=Amis (1)");
       await page.reload();
