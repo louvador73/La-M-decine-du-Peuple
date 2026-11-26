@@ -1730,3 +1730,25 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
 /* Filtre de l'ancrage par matière et SEPI (25/11). */
 .anchor-filter .chips + .chips { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
 .anchor-filter-note { margin: 8px 0 0; }
+
+/* Questionnaire d'avis (/avis) */
+.survey { display: flex; flex-direction: column; gap: 14px; }
+.survey-q h2 { font-size: 16px; margin: 0 0 10px; }
+.survey-q h2 + .muted { margin-top: -6px; }
+.survey-q textarea { width: 100%; margin-bottom: 14px; font: inherit; padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; background: var(--bg); color: inherit; box-sizing: border-box; }
+.survey-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.survey-ue { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); }
+.survey-ue:first-of-type { border-top: 0; }
+.survey-scale { display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; }
+.survey-dot { aspect-ratio: 1; min-width: 0; padding: 0; border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 10px; background: var(--surface); color: inherit; font: inherit; font-weight: 800; cursor: pointer; }
+.survey-dot.on { background: var(--accent); border-color: var(--accent-deep); color: #fff; }
+.survey-send { align-self: stretch; padding: 14px; }
+.survey-thanks { text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.survey-big { font-size: 28px; font-weight: 900; margin: 4px 0; }
+.survey-won { font-size: 18px; }
+.survey-card { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border: 2px solid var(--accent); background: var(--accent-soft); }
+.survey-card > div { flex: 1 1 200px; display: flex; flex-direction: column; gap: 2px; }
+.survey-card-icon { font-size: 30px; }
+.survey-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.survey-table th, .survey-table td { border-bottom: 1px solid var(--line); padding: 6px; text-align: left; }
+.survey-text { margin: 0 0 10px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--bg); border-radius: 0 10px 10px 0; white-space: pre-wrap; }

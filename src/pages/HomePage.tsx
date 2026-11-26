@@ -7,6 +7,7 @@ import { claimQuest, dailyQuests } from "../api/quests";
 import { loadWallet } from "../api/shop";
 import { syncChests } from "../api/chests";
 import { ChestCard } from "../components/Chests";
+import { SURVEY_BONUS, SURVEY_COINS, SURVEY_END } from "../lib/survey";
 import { getStreak } from "../api/streak";
 import { listSheets } from "../api/sheets";
 import { createDuel, myDuels, myFriends, removeFriend, requestFriend, DUEL_LOSS_XP, DUEL_SIZE, DUEL_WIN_XP, type Player } from "../api/social";
@@ -190,6 +191,8 @@ export function HomePage() {
       {wallet.bonuses.includes("welcome-pack") && <WelcomePack equipped={equipped.frame?.id === "cadre-pionnier"} />}
 
       {chests.data && <ChestCard chests={chests.data} onOpened={() => { chests.reload(); daily.reload(); }} />}
+
+      {!wallet.bonuses.includes(SURVEY_BONUS) && Date.now() < SURVEY_END.getTime() && <SurveyCard />}
 
       <ReadinessCard list={readiness} />
 
@@ -406,6 +409,20 @@ function NewAchievements({ list, name }: { list: Achievement[]; name: string }) 
 }
 
 // Début de mois : le récap du mois précédent est prêt (masquable, une fois par mois).
+// Questionnaire après les partiels : affiché tant que l'inscrit n'y a pas répondu (bonus « sondage-… » absent).
+function SurveyCard() {
+  return (
+    <section className="card survey-card" data-survey-card>
+      <span className="survey-card-icon" aria-hidden="true">📝</span>
+      <div>
+        <strong>Ton avis sur les partiels</strong>
+        <span className="muted small">2 minutes pour nous dire ce qui t'a aidé et ce qui manque : {SURVEY_COINS} pièces offertes 🪙</span>
+      </div>
+      <Link className="btn primary chunky" to="/avis">Donner mon avis</Link>
+    </section>
+  );
+}
+
 function RecapBanner({ attempts }: { attempts: { created_at: string }[] }) {
   const last = prevMonth(currentMonth());
   const key = `recap-vu-${last}`;

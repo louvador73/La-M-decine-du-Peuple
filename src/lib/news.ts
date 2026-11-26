@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-26", icon: "📝", title: "Ton avis sur les partiels (+30 pièces)", to: "/avis",
+    text: "Les partiels sont passés : dis-nous en 2 minutes ce qui t'a aidé, ce qui ressemblait au partiel et ce qui manque. 30 pièces offertes pour te remercier." },
   { date: "2026-11-25", icon: "🎯", title: "L'ancrage par matière ou par SEPI", to: "/ancrage",
     text: "Dans S'entraîner → Ancrage, choisis une matière (puis un SEPI si tu veux) avant de lancer ta révision : tu ne revois que ces QCM-là. Par défaut, rien ne change : « Toutes les matières » révise tout ce qui est dû." },
   { date: "2026-11-25", icon: "⚡", title: "Nouveau skin : Oussama Saiyan", to: "/boutique",
