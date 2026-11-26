@@ -2,7 +2,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { plural } from "../lib/format";
-import { SURVEY_COINS } from "../lib/survey";
 import type { ReadyPart, UeReadiness } from "../lib/readiness";
 import { SubjectIcon } from "./SubjectIcon";
 
@@ -170,7 +169,6 @@ export function AfterExamCard({ examAt }: { examAt: number }) {
         <li>💶 gratuit, payant, ou entre les deux ?</li>
       </ul>
       <Link className="btn primary chunky" to="/avis">📝 Cliquer ici pour répondre au questionnaire</Link>
-      <p className="muted small">{SURVEY_COINS} pièces offertes pour te remercier 🪙</p>
       <p className="muted small after-exam-sign">— La Médecine du Peuple</p>
     </section>
   );

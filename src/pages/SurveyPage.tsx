@@ -1,11 +1,10 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
-import { markSurveyOpened, SURVEY_COINS, SURVEY_END, SURVEY_FORM_URL } from "../lib/survey";
+import { markSurveyOpened, SURVEY_END, SURVEY_FORM_URL } from "../lib/survey";
 
 // « Ton avis sur le site » (26/11, demande de Lounis) : page d'accueil du Google Form, lien partagé en story.
 export function SurveyPage() {
   const { profile } = useAuth();
-  const pseudo = profile?.username ?? "";
   const ended = Date.now() >= SURVEY_END.getTime();
   return (
     <>
@@ -23,10 +22,9 @@ export function SurveyPage() {
               <li>🎯 Dis-nous si nos QCM ressemblaient au partiel</li>
               <li>🗳️ Donne ton avis sur nos prochains choix (ancrage, saisons du classement, prix)</li>
             </ul>
-            <p className="survey-pseudo">Pour recevoir tes <strong>{SURVEY_COINS} pièces 🪙</strong>, indique ton pseudo : <strong data-pseudo>{pseudo}</strong></p>
             <a className="btn primary chunky" href={SURVEY_FORM_URL} target="_blank" rel="noopener noreferrer"
               onClick={() => profile && markSurveyOpened(profile.id)}>Ouvrir le questionnaire</a>
-            <p className="muted small">Il s'ouvre dans Google Forms. Les pièces arrivent sur ton compte dans les jours qui suivent.</p>
+            <p className="muted small">Il s'ouvre dans Google Forms. On lit toutes les réponses, merci 💚</p>
           </>
         )}
         <p className="muted small">— La Médecine du Peuple</p>

@@ -7,11 +7,9 @@ function creerQuestionnaire() {
   const form = FormApp.create('Ton avis sur La Médecine du Peuple');
   form.setDescription(
     "Les partiels sont passés : aide-nous à améliorer le site (3 minutes). " +
-    "30 pièces offertes sur ton compte pour te remercier (indique ton pseudo). Seules les questions marquées * sont obligatoires.\n— La Médecine du Peuple");
+    "Seules les questions marquées * sont obligatoires. Merci pour ton aide !\n— La Médecine du Peuple");
   form.setProgressBar(true);
   form.setCollectEmail(false);
-
-  form.addTextItem().setTitle('Ton pseudo sur le site').setHelpText('Pour recevoir tes 30 pièces.').setRequired(true);
 
   // 1. Avis général
   form.addSectionHeaderItem().setTitle('Ton avis général');
@@ -84,7 +82,7 @@ function creerQuestionnaire() {
   form.addParagraphTextItem().setTitle('Une remarque générale, autre chose à nous dire ?');
   form.addScaleItem().setTitle('Conseillerais-tu le site à un ami de ta promo ?').setBounds(0, 10).setLabels('Pas du tout', 'Sans hésiter');
 
-  form.setConfirmationMessage('Merci ! Tes 30 pièces arrivent sur ton compte dans les prochains jours. — La Médecine du Peuple');
+  form.setConfirmationMessage('Merci pour ton aide ! On lit toutes les réponses. — La Médecine du Peuple');
   const sheet = SpreadsheetApp.create('Réponses · Ton avis sur La Médecine du Peuple');
   form.setDestination(FormApp.DestinationType.SPREADSHEET, sheet.getId());
   Logger.log('Lien à partager : ' + form.getPublishedUrl());

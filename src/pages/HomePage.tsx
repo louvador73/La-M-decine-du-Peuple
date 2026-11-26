@@ -7,7 +7,7 @@ import { claimQuest, dailyQuests } from "../api/quests";
 import { loadWallet } from "../api/shop";
 import { syncChests } from "../api/chests";
 import { ChestCard } from "../components/Chests";
-import { SURVEY_BONUS, SURVEY_COINS, surveyOpen, surveyOpened } from "../lib/survey";
+import { surveyOpen, surveyOpened } from "../lib/survey";
 import { getStreak } from "../api/streak";
 import { listSheets } from "../api/sheets";
 import { createDuel, myDuels, myFriends, removeFriend, requestFriend, DUEL_LOSS_XP, DUEL_SIZE, DUEL_WIN_XP, type Player } from "../api/social";
@@ -196,7 +196,7 @@ export function HomePage() {
       {examDone !== null
         ? <AfterExamCard examAt={examDone} />
         : <>
-          {surveyOpen() && !wallet.bonuses.includes(SURVEY_BONUS) && !(profile && surveyOpened(profile.id)) && <SurveyCard />}
+          {surveyOpen() && !(profile && surveyOpened(profile.id)) && <SurveyCard />}
           <ReadinessCard list={readiness} />
         </>}
 
@@ -420,7 +420,7 @@ function SurveyCard() {
       <span className="survey-card-icon" aria-hidden="true">📝</span>
       <div>
         <strong>Ton avis sur le site</strong>
-        <span className="muted small">3 minutes pour noter le site et nous aider à choisir la suite : {SURVEY_COINS} pièces offertes 🪙</span>
+        <span className="muted small">3 minutes pour noter le site et nous aider à choisir la suite (payant ou pas, prochaine UE, pass de combat…)</span>
       </div>
       <Link className="btn primary chunky" to="/avis">Donner mon avis</Link>
     </section>

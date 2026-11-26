@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-26", icon: "📝", title: "Partiels terminés : à vous de décider de la suite", to: "/avis",
+    text: "On espère que vos partiels se sont bien passés, et merci d'avoir révisé avec nous 💚 Le site doit-il devenir payant ? Qu'est-ce qu'on ajoute pour la prochaine UE ? Un pass de combat ? Donnez votre avis en 3 minutes dans le questionnaire (touche cette annonce)." },
   { date: "2026-11-25", icon: "🎯", title: "L'ancrage par matière ou par SEPI", to: "/ancrage",
     text: "Dans S'entraîner → Ancrage, choisis une matière (puis un SEPI si tu veux) avant de lancer ta révision : tu ne revois que ces QCM-là. Par défaut, rien ne change : « Toutes les matières » révise tout ce qui est dû." },
   { date: "2026-11-25", icon: "⚡", title: "Nouveau skin : Oussama Saiyan", to: "/boutique",
