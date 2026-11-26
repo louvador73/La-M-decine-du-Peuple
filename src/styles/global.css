@@ -1746,3 +1746,32 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
 .after-exam-teaser { margin: 10px 0 4px; font-weight: 600; }
 .after-exam-list { margin: 0 0 14px; padding-left: 4px; list-style: none; display: grid; gap: 4px; }
 .after-exam-sign { margin: 10px 0 0; text-align: right; }
+
+/* Questionnaire d'avis (/avis) */
+.survey { display: flex; flex-direction: column; gap: 14px; }
+.survey-q h2 { font-size: 16px; margin: 0 0 10px; }
+.survey-q h3 { font-size: 15px; margin: 16px 0 8px; }
+.survey-q textarea { width: 100%; font: inherit; padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; background: var(--bg); color: inherit; box-sizing: border-box; }
+.survey-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.survey-ue { display: flex; flex-direction: column; gap: 6px; padding: 10px 0; border-top: 1px solid var(--line); }
+.survey-ue:first-of-type { border-top: 0; }
+.survey-scale { display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; }
+.survey-dot { aspect-ratio: 1; min-width: 0; padding: 0; border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 10px; background: var(--surface); color: inherit; font: inherit; font-weight: 800; cursor: pointer; }
+.survey-dot.on { background: var(--accent); border-color: var(--accent-deep); color: #fff; }
+.survey-send { align-self: stretch; padding: 14px; }
+.survey-thanks { text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.survey-feature { padding: 12px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.survey-feature-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.survey-feature-head .muted { margin-left: auto; }
+.survey-stars { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.survey-star { width: 40px; height: 40px; border: 0; background: none; font-size: 30px; line-height: 1; color: var(--line); cursor: pointer; padding: 0; }
+.survey-star.on { color: #f59e0b; }
+.survey-unused { margin-left: 8px; }
+.survey-comment { align-self: flex-start; }
+.survey-pricing { display: flex; flex-direction: column; gap: 8px; }
+.survey-price { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 12px 14px; background: var(--bg); border: 2px solid var(--line); border-radius: 12px; color: inherit; font: inherit; cursor: pointer; }
+.survey-price span { font-size: 13px; color: var(--muted); }
+.survey-price.on { border-color: var(--accent); background: var(--accent-soft); }
+.survey-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.survey-table th, .survey-table td { border-bottom: 1px solid var(--line); padding: 6px; text-align: left; }
+.survey-text { margin: 0 0 10px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--bg); border-radius: 0 10px 10px 0; white-space: pre-wrap; }

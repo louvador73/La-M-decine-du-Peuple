@@ -7,7 +7,7 @@ import { claimQuest, dailyQuests } from "../api/quests";
 import { loadWallet } from "../api/shop";
 import { syncChests } from "../api/chests";
 import { ChestCard } from "../components/Chests";
-import { surveyOpen, surveyOpened } from "../lib/survey";
+import { surveyDone, surveyOpen } from "../lib/survey";
 import { getStreak } from "../api/streak";
 import { listSheets } from "../api/sheets";
 import { createDuel, myDuels, myFriends, removeFriend, requestFriend, DUEL_LOSS_XP, DUEL_SIZE, DUEL_WIN_XP, type Player } from "../api/social";
@@ -196,7 +196,7 @@ export function HomePage() {
       {examDone !== null
         ? <AfterExamCard examAt={examDone} />
         : <>
-          {surveyOpen() && !(profile && surveyOpened(profile.id)) && <SurveyCard />}
+          {surveyOpen() && !(profile && surveyDone(profile.id)) && <SurveyCard />}
           <ReadinessCard list={readiness} />
         </>}
 

@@ -1284,10 +1284,39 @@ function check(cond, msg) {
     check(true, "avis : la pastille s'éteint une fois la réponse vue");
     await page.reload();
     await page.waitForSelector(".feedback-reply");
-    // Questionnaire (Google Form) : page /avis ; sans lien renseigné, « bientôt » et pas de carte sur l'accueil
+    // Questionnaire sur le site : annonce dans Nouveautés → page /avis, une seule réponse par compte
     await page.goto(BASE + "/avis");
-    await page.waitForSelector("[data-survey-landing]");
-    check(await page.isVisible("text=Le questionnaire arrive très bientôt") || await page.isVisible("[data-survey-landing] a.btn"), "questionnaire : page /avis");
+    await page.waitForSelector(".survey");
+    await page.click(".survey-send");
+    check(await page.isVisible("text=Donne une note au site"), "questionnaire : note obligatoire");
+    await page.click("[data-scale=note] >> text=8");
+    await page.click("[data-choice=aide] [data-value=beaucoup]");
+    await page.click("[data-choice='ue-Infectiologie'] [data-value=tres]");
+    await page.click("[data-feature=fiches] [data-stars='4']");
+    await page.click("[data-feature=fiches] >> text=+ Ajouter un commentaire");
+    await page.fill("[data-feature=fiches] textarea", "Les synthèses de parasito sont top");
+    await page.click("[data-feature=coffres] [data-stars='0']");
+    await page.click("[data-choice=saison] [data-value=partiel]");
+    await page.click("[data-choice=polys] [data-value=oui]");
+    await page.fill("[data-field=polys]", "Une page par item");
+    await page.click("[data-choice=parcours] [data-value=pass]");
+    await page.click("[data-choice=formule] [data-value=freemium]");
+    await page.click("[data-choice=budget] [data-value='3']");
+    await page.fill("[data-field=remarque]", "Plus de dossiers de cardio");
+    await page.click("[data-scale=reco] >> text=9");
+    await page.screenshot({ path: path.join(OUT, "21c-questionnaire.png"), fullPage: true });
+    await page.click(".survey-send");
+    await page.waitForSelector("[data-survey=done] >> text=Tes réponses sont bien arrivées");
+    const sr = backend.db.survey_responses[0]?.answers;
+    check(backend.db.survey_responses.length === 1 && sr.note === 8 && sr.aide === "beaucoup" && sr.ue.Infectiologie === "tres"
+      && sr.features.fiches.stars === 4 && sr.features.fiches.comment === "Les synthèses de parasito sont top" && sr.features.coffres.stars === 0
+      && !sr.features.qcm && sr.choix.saison === "partiel" && sr.choix.polys === "oui" && sr.polys_attentes === "Une page par item"
+      && sr.choix.parcours === "pass" && sr.prix.formule === "freemium" && sr.prix.budget === "3" && sr.remarque === "Plus de dossiers de cardio" && sr.reco === 9,
+      "questionnaire : réponses enregistrées");
+    check(!backend.db.bonuses.some((x) => x.id.startsWith("sondage")), "questionnaire : sans récompense");
+    await page.reload();
+    await page.waitForSelector("[data-survey=done] >> text=Tu as déjà répondu");
+    check(true, "questionnaire : une seule réponse par compte");
     check(!(await page.isVisible(".feedback-reply .new-reply")) && !(await page.isVisible(".avis-dot")), "avis : plus de « Nouvelle » ni de pastille à la visite suivante");
     await page.goto(`${BASE}/boutique`);
     await page.waitForSelector("[data-item=cadre-soutien]");
@@ -1454,6 +1483,12 @@ function check(cond, msg) {
       await lp.waitForSelector(".home-friends .duel-row:has-text('Karim') >> button:has-text('Défier')");
       check(backend.db.friendships.length === 1 && backend.db.friendships[0].accepted, "amis : demande envoyée puis acceptée depuis l'accueil");
       await lp.screenshot({ path: path.join(OUT, "33b-accueil-amis.png"), fullPage: true });
+      // Admin → Questionnaire : synthèse des réponses
+      await lp.goto(BASE + "/admin/questionnaire");
+      await lp.waitForSelector("[data-survey-admin='1']");
+      check(await lp.isVisible("text=8,0 / 10") && /4,0/.test(await lp.textContent("[data-feature-row=fiches]"))
+        && await lp.isVisible(".survey-text:has-text('Les synthèses de parasito sont top')") && await lp.isVisible("text=Freemium : 1")
+        && /Une saison par partiel : 1/.test(await lp.textContent("[data-choice-row=saison]")), "admin : synthèse du questionnaire");
       await lp.goto(BASE + "/duels");
       await lp.waitForSelector(".friends >> text=Amis (1)");
       await page.reload();

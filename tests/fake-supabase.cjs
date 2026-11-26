@@ -5,7 +5,7 @@
 const { randomUUID } = require("node:crypto");
 
 function createBackend() {
-  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], ecg_cards: [], question_reports: [], feedback: [], vocab_words: [], sheet_reads: [], quest_claims: [], bonuses: [], streak_freezes: [], friendships: [], duels: [], flash_decks: [], flash_cards: [], flash_reviews: [], flash_logs: [], flash_follows: [], flash_suspended: [],
+  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], ecg_cards: [], question_reports: [], feedback: [], survey_responses: [], vocab_words: [], sheet_reads: [], quest_claims: [], bonuses: [], streak_freezes: [], friendships: [], duels: [], flash_decks: [], flash_cards: [], flash_reviews: [], flash_logs: [], flash_follows: [], flash_suspended: [],
     // Extrait du catalogue de la migration 20261025050000_shop.sql.
     shop_items: [
       { id: "cadre-soutien", kind: "frame", name: "Soutien", description: "Offert aux personnes qui soutiennent le site par un don.", price: 0, style: { a: "#0f766e", b: "#5eead4", emblem: "soutien", exclusive: true }, available: false, position: 0 },
@@ -55,6 +55,13 @@ function createBackend() {
   const fail = (m) => { throw new Error(m); };
   const DAY_MS = 86400000;
   const SOCIAL = {
+    // Questionnaire d'avis (migration 20261126000000_surveys.sql) : une réponse par compte, sans récompense.
+    submit_survey: (me, b) => {
+      if (b.p_survey !== "partiels-2026-11") fail("Questionnaire inconnu");
+      if (db.survey_responses.some((r) => r.user_id === me && r.survey === b.p_survey)) return 0;
+      db.survey_responses.push({ id: randomUUID(), survey: b.p_survey, user_id: me, answers: b.p_answers, created_at: new Date().toISOString() });
+      return 1;
+    },
     search_players: (me, b) => db.profiles.filter((p) => p.id !== me && p.leaderboard_visible !== false && (b.p_query || "").trim().length >= 2
       && [p.username, p.display_name].some((n) => n && n.toLowerCase().includes(b.p_query.trim().toLowerCase())))
       .slice(0, 10).map((p) => { const f = friendship(me, p.id);
@@ -482,7 +489,7 @@ function createBackend() {
     }
     if (scoped) filters.push((r) => r.user_id === user.id);
     if (table === "profiles" && profile?.role !== "admin") filters.push((r) => r.id === user.id);
-    if ((table === "question_reports" || table === "feedback") && !canEdit) filters.push((r) => r.user_id === user.id);
+    if ((table === "question_reports" || table === "feedback" || table === "survey_responses") && !canEdit) filters.push((r) => r.user_id === user.id);
     const match = (r) => filters.every((f) => f(r));
     const wantsObject = (headers.accept || "").includes("vnd.pgrst.object");
     const returning = (headers.prefer || "").includes("return=representation");
