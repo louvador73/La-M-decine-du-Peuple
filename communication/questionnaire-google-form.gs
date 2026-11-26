@@ -49,6 +49,13 @@ function creerQuestionnaire() {
       'Sans avis',
     ]);
 
+  form.addMultipleChoiceItem().setTitle('Prochaine UE Pneumologie-Hématologie : des polys ultra-essentiels ?')
+    .setHelpText("On pense créer, d'ici 1 ou 2 semaines, des polys qui vont droit au but, faits à partir des diapos des profs. " +
+      "On les continuera si vous les utilisez vraiment et que vous les trouvez utiles. Tu serais favorable ?")
+    .setChoiceValues(['Oui, carrément', 'Oui, si ça reste vraiment court', 'Non, je préfère les diapos ou les ronéos', 'Sans avis']);
+  form.addParagraphTextItem().setTitle('Ce que tu attendrais de ces polys (facultatif)')
+    .setHelpText('Format, longueur, schémas, tableaux, « à retenir »…');
+
   // 4. Si le site devenait payant
   form.addPageBreakItem().setTitle('Si le site devenait en partie payant…')
     .setHelpText("Héberger le site et l'IA qui écrit les QCM coûte chaque mois. Rien n'est décidé : on veut ton avis avant.");
