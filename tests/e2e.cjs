@@ -1317,6 +1317,18 @@ function check(cond, msg) {
     await page.reload();
     await page.waitForSelector("[data-survey=done] >> text=Tu as déjà répondu");
     check(true, "questionnaire : une seule réponse par compte");
+    // Cadre « Soutien » offert après un don : remerciement sur l'accueil, puis équipement
+    const donor = backend.db.survey_responses[0].user_id;
+    backend.db.purchases.push({ user_id: donor, item_id: "cadre-soutien", price: 0, created_at: new Date().toISOString() });
+    await page.goto(BASE + "/");
+    await page.reload();
+    await page.waitForSelector("[data-testid=supporter-gift] >> text=Merci pour ton don");
+    await page.click("[data-testid=supporter-gift] >> text=Équiper mon cadre");
+    await page.waitForSelector("[data-testid=supporter-gift]", { state: "detached" });
+    check(backend.db.equipment.some((e) => e.user_id === donor && e.frame === "cadre-soutien"), "soutien : remerciement sur l'accueil et cadre équipé");
+    // On retire le cadre : la suite du test vérifie la boutique d'un joueur qui ne l'a pas.
+    backend.db.purchases = backend.db.purchases.filter((x) => !(x.user_id === donor && x.item_id === "cadre-soutien"));
+    backend.db.equipment.forEach((e) => { if (e.user_id === donor && e.frame === "cadre-soutien") e.frame = null; });
     check(!(await page.isVisible(".feedback-reply .new-reply")) && !(await page.isVisible(".avis-dot")), "avis : plus de « Nouvelle » ni de pastille à la visite suivante");
     await page.goto(`${BASE}/boutique`);
     await page.waitForSelector("[data-item=cadre-soutien]");

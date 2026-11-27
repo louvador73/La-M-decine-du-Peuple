@@ -4,7 +4,7 @@ import { buildReadiness, recentExam } from "../lib/readiness";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { syncAchievements } from "../api/player";
 import { claimQuest, dailyQuests } from "../api/quests";
-import { loadWallet } from "../api/shop";
+import { equipItem, loadWallet } from "../api/shop";
 import { syncChests } from "../api/chests";
 import { ChestCard } from "../components/Chests";
 import { surveyDone, surveyOpen } from "../lib/survey";
@@ -191,6 +191,10 @@ export function HomePage() {
 
       {wallet.bonuses.includes("welcome-pack") && <WelcomePack equipped={equipped.frame?.id === "cadre-pionnier"} />}
 
+      {profile && wallet.owned.has("cadre-soutien") && (
+        <SupporterGift userId={profile.id} equipped={equipped.frame?.id === "cadre-soutien"} onEquipped={() => daily.reload()} />
+      )}
+
       {chests.data && <ChestCard chests={chests.data} onOpened={() => { chests.reload(); daily.reload(); }} />}
 
       {examDone !== null
@@ -372,6 +376,41 @@ function WelcomePack({ equipped }: { equipped: boolean }) {
       </div>
       <div className="welcome-actions">
         {!equipped && <Link className="btn primary" to="/boutique">Équiper mon cadre</Link>}
+        <button type="button" className="link" onClick={close}>Fermer</button>
+      </div>
+    </section>
+  );
+}
+
+// Cadre « Soutien » reçu après un don (offert par un admin) : remerciement sur l'accueil, une fois par compte (navigateur).
+function SupporterGift({ userId, equipped, onEquipped }: { userId: string; equipped: boolean; onEquipped: () => void }) {
+  const key = `lmdp-soutien-vu.${userId}`;
+  const [hidden, setHidden] = useState(() => {
+    try { return localStorage.getItem(key) === "1"; } catch { return false; }
+  });
+  const [busy, setBusy] = useState(false);
+  if (hidden) return null;
+  function close() {
+    try { localStorage.setItem(key, "1"); } catch { /* stockage indisponible */ }
+    setHidden(true);
+  }
+  async function equip() {
+    setBusy(true);
+    try { await equipItem("frame", "cadre-soutien"); onEquipped(); close(); } finally { setBusy(false); }
+  }
+  return (
+    <section className="card welcome-pack supporter-gift" data-testid="supporter-gift">
+      <Emblem name="soutien" className="welcome-emblem" />
+      <div className="welcome-text">
+        <strong>💚 Merci pour ton don !</strong>
+        <span className="muted small">
+          Tu reçois le cadre exclusif <strong className="ink">Soutien</strong>, réservé à celles et ceux qui font vivre le site.
+          Et comme promis : le site t'est offert à vie 🎁
+        </span>
+        <span className="muted small">— La Médecine du Peuple</span>
+      </div>
+      <div className="welcome-actions">
+        {!equipped && <button type="button" className="btn primary" onClick={equip} disabled={busy}>Équiper mon cadre</button>}
         <button type="button" className="link" onClick={close}>Fermer</button>
       </div>
     </section>
