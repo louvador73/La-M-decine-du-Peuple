@@ -27,16 +27,17 @@ export function SupportPage() {
         <span className="support-heart" aria-hidden="true">💚</span>
         <div>
           <p className="support-lead">
-            La Médecine du Peuple est <strong>gratuite et sans pub</strong>. Si le site t'aide à réviser,
-            tu peux nous aider à le faire durer avec un petit don, du montant que tu veux.
+            La Médecine du Peuple fonctionne avec une <strong>adhésion libre, de 1 à 15 €</strong> : tu choisis la somme que tu veux donner,
+            même un euro symbolique, et tu as accès au site <strong>jusqu'en février</strong>. Pense à écrire ton pseudo
+            (<strong>{pseudo}</strong>) dans le message.
           </p>
           {DONATE_URL ? (
-            <a className="btn primary support-btn" href={DONATE_URL} target="_blank" rel="noopener noreferrer">☕ Nous offrir un café</a>
+            <a className="btn primary support-btn" href={DONATE_URL} target="_blank" rel="noopener noreferrer">💚 Adhérer au site</a>
           ) : (
             <span className="btn support-btn" aria-disabled="true">☕ Page de dons bientôt en ligne</span>
           )}
           <p className="support-joke small">🪙 Soutenir le projet aujourd'hui, c'est comme investir dans le bitcoin en 2009… sauf qu'ici, le seul rendement garanti, c'est notre reconnaissance éternelle (et un cadre stylé).</p>
-          <p className="muted small">Paiement sécurisé par Buy Me a Coffee (carte bancaire, Apple Pay ou Google Pay). Aucun don n'est obligatoire.</p>
+          <p className="muted small">Paiement sécurisé par Buy Me a Coffee (carte bancaire, Apple Pay ou Google Pay). Tu as déjà fait un don ? Le site t'est offert à vie 🎁</p>
         </div>
       </section>
 

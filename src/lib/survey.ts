@@ -1,9 +1,8 @@
-// Questionnaire d'avis après les partiels de novembre 2026 : page /avis du site (annonce dans les Nouveautés,
-// carte sur l'accueil). Sans récompense. Réponses dans la table `survey_responses`, synthèse dans Admin → Questionnaire.
+// Questionnaire d'avis après les partiels de novembre 2026 (page /avis, retirée le 27/11 à la demande de Lounis) :
+// questions gardées pour lire les réponses dans Admin → Questionnaire (table `survey_responses`).
 export const SURVEY_ID = "partiels-2026-11";
 /** Dernier jour pour répondre (exclu), même date que dans `submit_survey`. */
 export const SURVEY_END = new Date("2026-12-15T00:00:00+01:00");
-export const surveyOpen = () => Date.now() < SURVEY_END.getTime();
 
 export const HELP_OPTIONS: [string, string][] = [
   ["beaucoup", "Beaucoup"], ["un-peu", "Un peu"], ["pas-vraiment", "Pas vraiment"], ["pas-utilise", "Je ne l'ai pas utilisé pour réviser"],
@@ -70,11 +69,3 @@ export interface SurveyAnswers {
   reco: number;
 }
 
-// Carte de l'accueil masquée une fois le questionnaire envoyé (navigateur ; la page /avis le sait aussi par la base).
-const doneKey = (userId: string) => `lmdp-questionnaire-fait.${SURVEY_ID}.${userId}`;
-export function surveyDone(userId: string): boolean {
-  try { return localStorage.getItem(doneKey(userId)) === "1"; } catch { return false; }
-}
-export function markSurveyDone(userId: string): void {
-  try { localStorage.setItem(doneKey(userId), "1"); } catch { /* navigation privée */ }
-}

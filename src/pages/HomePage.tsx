@@ -7,7 +7,6 @@ import { claimQuest, dailyQuests } from "../api/quests";
 import { equipItem, loadWallet } from "../api/shop";
 import { syncChests } from "../api/chests";
 import { ChestCard } from "../components/Chests";
-import { surveyDone, surveyOpen } from "../lib/survey";
 import { getStreak } from "../api/streak";
 import { listSheets } from "../api/sheets";
 import { createDuel, myDuels, myFriends, removeFriend, requestFriend, DUEL_LOSS_XP, DUEL_SIZE, DUEL_WIN_XP, type Player } from "../api/social";
@@ -200,7 +199,6 @@ export function HomePage() {
       {examDone !== null
         ? <AfterExamCard examAt={examDone} />
         : <>
-          {surveyOpen() && !(profile && surveyDone(profile.id)) && <SurveyCard />}
           <ReadinessCard list={readiness} />
         </>}
 
@@ -452,20 +450,6 @@ function NewAchievements({ list, name }: { list: Achievement[]; name: string }) 
 }
 
 // Début de mois : le récap du mois précédent est prêt (masquable, une fois par mois).
-// Questionnaire après les partiels : affiché tant que l'inscrit n'y a pas répondu (bonus « sondage-… » absent).
-function SurveyCard() {
-  return (
-    <section className="card survey-card" data-survey-card>
-      <span className="survey-card-icon" aria-hidden="true">📝</span>
-      <div>
-        <strong>Ton avis sur le site</strong>
-        <span className="muted small">3 minutes pour noter le site et nous aider à choisir la suite (payant ou pas, prochaine UE, pass de combat…)</span>
-      </div>
-      <Link className="btn primary chunky" to="/avis">Donner mon avis</Link>
-    </section>
-  );
-}
-
 function RecapBanner({ attempts }: { attempts: { created_at: string }[] }) {
   const last = prevMonth(currentMonth());
   const key = `recap-vu-${last}`;

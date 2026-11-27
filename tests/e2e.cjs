@@ -438,12 +438,12 @@ function check(cond, msg) {
     check((await page.textContent("body")).includes("Point faible ·"), "« Travailler » lance une session point faible");
     await page.click(".nav >> text=Accueil");
     await page.waitForSelector("[data-quest=ancrage] .quest-count");
-    // Partiel passé (26/11) : la jauge laisse la place aux félicitations et au questionnaire, masquables.
+    // Partiel passé : la jauge laisse la place à « Changement du site » (adhésion libre), masquable.
     backend.db.tags.filter((t) => t.category === "UE").forEach((t) => { t.exam_at = new Date(Date.now() - 3 * 3600000).toISOString(); });
     await page.reload();
     await page.waitForSelector("[data-testid=after-exam]");
-    check(!(await page.isVisible("[data-testid=readiness-card]")) && (await page.textContent("[data-testid=after-exam]")).includes("devenir payant"),
-      "après le partiel : félicitations et questionnaire à la place de la jauge");
+    check(!(await page.isVisible("[data-testid=readiness-card]")) && (await page.textContent("[data-testid=after-exam]")).includes("adhésion libre, de 1 à 15 €"),
+      "après le partiel : « Changement du site » à la place de la jauge");
     await shot("09c-apres-partiel");
     await page.click("[data-testid=after-exam] .after-exam-close");
     await page.reload();
@@ -1284,39 +1284,14 @@ function check(cond, msg) {
     check(true, "avis : la pastille s'éteint une fois la réponse vue");
     await page.reload();
     await page.waitForSelector(".feedback-reply");
-    // Questionnaire sur le site : annonce dans Nouveautés → page /avis, une seule réponse par compte
+    // Questionnaire retiré (27/11) : /avis renvoie vers la page d'adhésion ; une réponse ancienne reste lisible dans l'admin.
     await page.goto(BASE + "/avis");
-    await page.waitForSelector(".survey");
-    await page.click(".survey-send");
-    check(await page.isVisible("text=Donne une note au site"), "questionnaire : note obligatoire");
-    await page.click("[data-scale=note] >> text=8");
-    await page.click("[data-choice=aide] [data-value=beaucoup]");
-    await page.click("[data-choice='ue-Infectiologie'] [data-value=tres]");
-    await page.click("[data-feature=fiches] [data-stars='4']");
-    await page.click("[data-feature=fiches] >> text=+ Ajouter un commentaire");
-    await page.fill("[data-feature=fiches] textarea", "Les synthèses de parasito sont top");
-    await page.click("[data-feature=coffres] [data-stars='0']");
-    await page.click("[data-choice=saison] [data-value=partiel]");
-    await page.click("[data-choice=polys] [data-value=oui]");
-    await page.fill("[data-field=polys]", "Une page par item");
-    await page.click("[data-choice=parcours] [data-value=pass]");
-    await page.click("[data-choice=formule] [data-value=freemium]");
-    await page.click("[data-choice=budget] [data-value='3']");
-    await page.fill("[data-field=remarque]", "Plus de dossiers de cardio");
-    await page.click("[data-scale=reco] >> text=9");
-    await page.screenshot({ path: path.join(OUT, "21c-questionnaire.png"), fullPage: true });
-    await page.click(".survey-send");
-    await page.waitForSelector("[data-survey=done] >> text=Tes réponses sont bien arrivées");
-    const sr = backend.db.survey_responses[0]?.answers;
-    check(backend.db.survey_responses.length === 1 && sr.note === 8 && sr.aide === "beaucoup" && sr.ue.Infectiologie === "tres"
-      && sr.features.fiches.stars === 4 && sr.features.fiches.comment === "Les synthèses de parasito sont top" && sr.features.coffres.stars === 0
-      && !sr.features.qcm && sr.choix.saison === "partiel" && sr.choix.polys === "oui" && sr.polys_attentes === "Une page par item"
-      && sr.choix.parcours === "pass" && sr.prix.formule === "freemium" && sr.prix.budget === "3" && sr.remarque === "Plus de dossiers de cardio" && sr.reco === 9,
-      "questionnaire : réponses enregistrées");
-    check(!backend.db.bonuses.some((x) => x.id.startsWith("sondage")), "questionnaire : sans récompense");
-    await page.reload();
-    await page.waitForSelector("[data-survey=done] >> text=Tu as déjà répondu");
-    check(true, "questionnaire : une seule réponse par compte");
+    await page.waitForSelector(".support-hero >> text=adhésion libre");
+    check(page.url().endsWith("/soutenir"), "questionnaire retiré : /avis mène à l'adhésion");
+    const me = backend.db.profiles.find((x) => x.username === "karim");
+    backend.db.survey_responses.push({ id: "sr-test", survey: "partiels-2026-11", user_id: me.id, created_at: new Date().toISOString(), answers: {
+      note: 8, aide: "beaucoup", ue: { Infectiologie: "tres" }, features: { fiches: { stars: 4, comment: "Les synthèses de parasito sont top" }, coffres: { stars: 0, comment: "" } },
+      choix: { saison: "partiel" }, polys_attentes: "", prix: { formule: "freemium", budget: "3", comment: "" }, remarque: "Plus de dossiers de cardio", reco: 9 } });
     // Cadre « Soutien » offert après un don : remerciement sur l'accueil, puis équipement
     const donor = backend.db.survey_responses[0].user_id;
     backend.db.purchases.push({ user_id: donor, item_id: "cadre-soutien", price: 0, created_at: new Date().toISOString() });

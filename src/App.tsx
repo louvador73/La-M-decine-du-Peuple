@@ -46,7 +46,6 @@ const RecapPage = lazy(() => import("./pages/RecapPage").then((m) => ({ default:
 const SheetsPage = lazy(() => import("./pages/SheetsPage").then((m) => ({ default: m.SheetsPage })));
 const SheetView = lazy(() => import("./pages/SheetsPage").then((m) => ({ default: m.SheetView })));
 const ShopPage = lazy(() => import("./pages/ShopPage").then((m) => ({ default: m.ShopPage })));
-const SurveyPage = lazy(() => import("./pages/SurveyPage").then((m) => ({ default: m.SurveyPage })));
 const SurveyAdmin = lazy(() => import("./admin/SurveyAdmin").then((m) => ({ default: m.SurveyAdmin })));
 const FeedbackPage = lazy(() => import("./pages/FeedbackPage").then((m) => ({ default: m.FeedbackPage })));
 const RadioAtlasPage = lazy(() => import("./pages/RadioAtlasPage").then((m) => ({ default: m.RadioAtlasPage })));
@@ -79,7 +78,6 @@ const PAGES = [
   () => import("./pages/DuelsPage"),
   () => import("./pages/EcgAtlasPage"),
   () => import("./pages/FeedbackPage"),
-  () => import("./pages/SurveyPage"),
   () => import("./pages/FlashcardsPage"),
   () => import("./pages/GramGamePage"),
   () => import("./pages/LeaderboardPage"),
@@ -174,7 +172,7 @@ export function App() {
               <Route path="mot-de-passe" element={<PasswordPage />} />
               <Route path="soutenir" element={<SupportPage />} />
               <Route path="retours" element={<FeedbackPage />} />
-              <Route path="avis" element={<SurveyPage />} />
+              <Route path="avis" element={<Navigate to="/soutenir" replace />} />
               <Route element={<EditorOnly />}>
                 <Route path="admin" element={<AdminLayout />}>
                   <Route index element={<QuestionsAdmin />} />
