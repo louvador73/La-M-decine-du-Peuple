@@ -32,11 +32,11 @@ function check(cond, msg) {
   const celebrations = [];
   let noticeSeen = 0;
   const rewards = [];
-  // Message de retour (appel aux dons, une fois par compte) : fermé par « Plus tard ».
+  // Pop-up « Adhésion libre » (à chaque connexion d'un compte sans adhésion) : fermé par « Plus tard ».
   const closeNotice = (p) => p.addLocatorHandler(p.locator(".support-notice"), async () => {
     noticeSeen++;
-    if (noticeSeen === 1) await p.waitForTimeout(600).then(() => p.screenshot({ path: path.join(OUT, "00-message-dons.png") }));
-    await p.click(".support-notice-later");
+    if (noticeSeen === 1) await p.waitForTimeout(600).then(() => p.screenshot({ path: path.join(OUT, "00-adhesion-libre.png") }));
+    await p.click(".adhesion-later");
   });
   const closeFx = (p) => p.addLocatorHandler(p.locator(".celebrate:not(.support-notice)"), async () => {
     celebrations.push(await p.textContent(".celebrate-title").catch(() => ""));
@@ -1548,6 +1548,43 @@ function check(cond, msg) {
       await lctx.close();
     }
 
+    // Mode Hess (28/11) : un compte sans adhésion, une fois le Mode Hess commencé.
+    {
+      backend.addUser("hessien", "secret789", "user", null, false);
+      backend.db.hessFrom = new Date(Date.now() - 3600_000).toISOString();
+      const hctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      await hctx.route("http://fake.supabase.test/**", backend.route);
+      const hp = await hctx.newPage();
+      await closeFx(hp);
+      hp.on("pageerror", (e) => errors.push(e.message));
+      await hp.goto(BASE + "/");
+      await hp.fill("input[autocomplete=username]", "hessien");
+      await hp.fill("input[type=password]", "secret789");
+      await hp.click("button:has-text('Se connecter')");
+      await hp.waitForSelector("[data-adhesion-notice] >> text=Continuer en Mode Hess");
+      check(await hp.isVisible("[data-adhesion-notice] >> text=5 QCM d'annales par jour"), "mode Hess : pop-up « Adhésion libre » à la connexion");
+      await hp.screenshot({ path: path.join(OUT, "00-hess-popup.png") });
+      await hp.click(".adhesion-later");
+      await hp.waitForSelector("[data-hess-pill=inline]");
+      check(!(await hp.isVisible(".duel-bell")), "mode Hess : pastille en haut de l'écran à la place de la cloche des duels");
+      for (const url of ["/classement", "/outils", "/ancrage", "/dossiers", "/flashcards", "/boutique", "/parcours", "/duels"]) {
+        await hp.goto(BASE + url);
+        await hp.waitForSelector("[data-hess-lock]");
+      }
+      check(true, "mode Hess : classement, outils, ancrage, dossiers, flashcards, boutique, parcours et duels verrouillés");
+      await hp.goto(BASE + "/libre");
+      await hp.waitForSelector("[data-hess-banner] >> text=5 QCM d'annales restants aujourd'hui");
+      await hp.screenshot({ path: path.join(OUT, "00-hess-libre.png") });
+      // Une fois adhérent (enregistré par un admin), tout se débloque.
+      backend.db.memberships.push({ user_id: backend.db.profiles.find((x) => x.username === "hessien").id, until: "2027-02-28T23:00:00Z" });
+      await hp.reload();
+      await hp.goto(BASE + "/classement");
+      await hp.waitForSelector(".duel-bell");
+      check(!(await hp.isVisible("[data-hess-pill]")) && !(await hp.isVisible("[data-hess-lock]")), "mode Hess : levé après l'adhésion");
+      await hctx.close();
+      backend.db.hessFrom = "2099-01-01T00:00:00Z";
+    }
+
     // Bureau
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(`${BASE}/libre`);
@@ -1734,7 +1771,7 @@ function check(cond, msg) {
         "supprimer son paquet : cartes retirées, XP gardée");
     }
 
-    check(noticeSeen > 0, `message de retour (appel aux dons) affiché à la connexion (${noticeSeen} fois)`);
+    check(noticeSeen > 0, `pop-up « Adhésion libre » affiché à la connexion (${noticeSeen} fois)`);
     check(errors.length === 0, `aucune erreur JavaScript (${errors.join(" | ")})`);
     console.log("\nTOUS LES TESTS PASSENT");
   } catch (e) {

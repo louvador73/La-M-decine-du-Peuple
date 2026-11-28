@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { loadProgress, nextSchedule, recordAnswer, removeFromAncrage, toSchedule } from "../api/progress";
 import { claimLevelRewards, loadWallet } from "../api/shop";
 import { useAuth } from "../auth/AuthProvider";
+import { answeredToday, HESS_DAILY, useAccess } from "../lib/access";
+import { DONATE_URL } from "../lib/support";
 import { Celebration, XpPop } from "../components/Celebrate";
 import { ArticleLink } from "../components/ArticleLink";
 import { QuestionView } from "../components/QuestionView";
@@ -65,7 +67,41 @@ const MODE_DONE: Record<StudyMode, string> = { libre: "Session terminée", colle
 // Moteur commun aux trois modes :
 // - libre et ancrage : correction après chaque question, enregistrée en passant à la suivante ;
 // - colle (mode examen) : aucune correction avant la fin, tout est enregistré en terminant.
-export function StudySession({ mode, questions: rawQuestions, tags, timed, sequential, exam, caseById, label, timeLimitMs, startedAtMs, onFinish, onProgress, stopSignal, headExtra, resumeKey, resume, onExit }: Props) {
+// Mode Hess (src/lib/access.ts) : la session est coupée au nombre de QCM qui restent aujourd'hui (5 par jour),
+// calculé une fois à l'ouverture d'après l'historique ; plus rien → écran « reviens demain ou adhère ».
+export function StudySession(props: Props) {
+  const { hess } = useAccess();
+  const { profile } = useAuth();
+  const [left, setLeft] = useState<number | null>(null);
+  useEffect(() => {
+    if (!hess) return;
+    loadProgress(profile?.id)
+      .then(({ attempts }) => setLeft((l) => l ?? Math.max(0, HESS_DAILY - answeredToday(attempts))))
+      .catch(() => setLeft((l) => l ?? HESS_DAILY));
+  }, [hess, profile?.id]);
+  const questions = useMemo(() => (hess && left !== null ? props.questions.slice(0, left) : props.questions), [hess, left, props.questions]);
+  const resume = useMemo(() => (hess && left !== null && props.resume
+    ? { ...props.resume, slots: props.resume.slots.slice(0, left), idx: Math.min(props.resume.idx, Math.max(0, left - 1)) }
+    : props.resume), [hess, left, props.resume]);
+  if (!hess) return <StudySessionCore {...props} />;
+  if (left === null) return <Spinner />;
+  if (left === 0 || !questions.length) return (
+    <section className="card hess-lock" data-hess-limit>
+      <div className="hess-lock-icon" aria-hidden="true">🔒</div>
+      <h1>Tes {HESS_DAILY} QCM du jour sont faits</h1>
+      <p>En <strong>Mode Hess</strong>, tu as {HESS_DAILY} QCM d'annales par jour. Reviens demain, ou adhère au site
+        (<strong>de 1 à 15 €</strong>, même un euro symbolique) pour tout débloquer jusqu'à la fin des partiels de février.</p>
+      <div className="row-gap">
+        <a className="btn primary chunky" href={DONATE_URL} target="_blank" rel="noopener noreferrer">💚 Adhérer au site</a>
+        <button type="button" className="btn" onClick={props.onExit}>Retour</button>
+      </div>
+    </section>
+  );
+  return <StudySessionCore {...props} questions={questions} resume={resume}
+    headExtra={<>{props.headExtra}<span className="hess-pill static" data-hess-left>🔒 Mode Hess · {questions.length} QCM</span></>} />;
+}
+
+function StudySessionCore({ mode, questions: rawQuestions, tags, timed, sequential, exam, caseById, label, timeLimitMs, startedAtMs, onFinish, onProgress, stopSignal, headExtra, resumeKey, resume, onExit }: Props) {
   const [schedules, setSchedules] = useState<Map<string, Schedule> | null>(null);
   const [slots, setSlots] = useState<Slot[]>(() => resume
     ? resume.slots.map((s) => ({ ...s, saved: null }))

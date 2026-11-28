@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { leaderboard } from "../api/leaderboard";
+import { useAccess } from "../lib/access";
 import { dailyQuests } from "../api/quests";
 import { loadWallet } from "../api/shop";
 import { getStreak, MAX_FREEZES } from "../api/streak";
@@ -13,6 +14,7 @@ import { QUESTS_ANCHOR, QUESTS_CHANGED, scrollToQuests } from "../lib/questsNav"
 export function SideRail() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const { hess } = useAccess();
   const { data, reload } = useAsync(async () => {
     const [wallet, streak, quests, board] = await Promise.all([
       loadWallet(), getStreak(), dailyQuests(), leaderboard("promo", "month").catch(() => []),
@@ -38,7 +40,13 @@ export function SideRail() {
         <Link to="/boutique?onglet=gels" className="rail-stat" title="Gels de série">🧊 {streak.freezes}/{MAX_FREEZES}</Link>
       </div>
 
-      <section className="rail-card">
+      {hess ? (
+        <section className="rail-card">
+          <h2>🔒 Mode Hess</h2>
+          <p className="muted small">Classement, duels, ancrage, outils… réservés aux adhérents.</p>
+          <Link to="/soutenir" className="btn primary block chunky">Adhérer (1 à 15 €)</Link>
+        </section>
+      ) : <section className="rail-card">
         <div className="rail-head"><h2>Classement du mois</h2><Link to="/classement" className="small">Voir tout</Link></div>
         {me && <p className="muted small rail-me">Tu es <strong>{me.rank}<sup>{me.rank === 1 ? "er" : "e"}</sup></strong> de ta promo avec {me.xp} XP.</p>}
         <ol className="rail-board">
@@ -49,7 +57,7 @@ export function SideRail() {
           ))}
         </ol>
         {!top.length && <p className="muted small">Personne n'a encore marqué de points ce mois-ci.</p>}
-      </section>
+      </section>}
 
       <section className="rail-card">
         <div className="rail-head"><h2>Quêtes du jour</h2><span className="muted small">{done}/{quests.length}</span></div>
@@ -69,11 +77,11 @@ export function SideRail() {
         }}>Récupérer mes récompenses</a>}
       </section>
 
-      <section className="rail-card rail-duel">
+      {!hess && <section className="rail-card rail-duel">
         <h2>⚔️ Défie un ami</h2>
         <p className="muted small">{DUEL_SIZE} QCM, les mêmes pour vous deux : +{DUEL_WIN_XP} XP au gagnant.</p>
         <Link to="/duels" className="btn block chunky">Lancer un duel</Link>
-      </section>
+      </section>}
     </aside>
   );
 }

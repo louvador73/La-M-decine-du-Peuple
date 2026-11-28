@@ -11,7 +11,7 @@ export interface NewsItem {
 
 export const NEWS: NewsItem[] = [
   { date: "2026-11-28", icon: "📣", title: "Adhésion libre par matière", to: "/soutenir",
-    text: "Le site passe à l'adhésion : tu paies maintenant une adhésion libre, de 1 à 15 € (tu choisis la somme, même un euro symbolique), et tu as accès au site jusqu'à la fin des partiels de février. Pour la pneumo-hémato, on va vous cook des dingueries 🔥 Tu as déjà fait un don ? Le site t'est offert à vie 🎁" },
+    text: "Le site passe à l'adhésion : tu paies maintenant une adhésion libre, de 1 à 15 € (tu choisis la somme, même un euro symbolique), et tu as accès au site jusqu'à la fin des partiels de février. Pour la pneumo-hémato, on va vous cook des dingueries 🔥 Sans adhésion, à partir du lundi 30 novembre, tu passes en Mode Hess 🔒 : 5 QCM d'annales par jour et la 1re fiche de chaque matière, sans classement, outils, duels, dossiers, ancrage, flashcards, boutique ni parcours. Tu as déjà fait un don ? Le site t'est offert à vie 🎁" },
   { date: "2026-11-25", icon: "🎯", title: "L'ancrage par matière ou par SEPI", to: "/ancrage",
     text: "Dans S'entraîner → Ancrage, choisis une matière (puis un SEPI si tu veux) avant de lancer ta révision : tu ne revois que ces QCM-là. Par défaut, rien ne change : « Toutes les matières » révise tout ce qui est dû." },
   { date: "2026-11-25", icon: "⚡", title: "Nouveau skin : Oussama Saiyan", to: "/boutique",

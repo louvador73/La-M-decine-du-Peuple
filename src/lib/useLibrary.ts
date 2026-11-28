@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { useAuth } from "../auth/AuthProvider";
+import { hessQuestions, useAccess } from "./access";
 import { listBanks, listCases, listQuestions, listTags } from "../api/content";
 import { getMySettings, listPromos } from "../api/leaderboard";
 import { fetchProgress, progressKey } from "../api/progress";
@@ -42,9 +43,12 @@ export async function hiddenUeNames(profile: Profile | null): Promise<Set<string
 // les QCM qu'il a signalés (non traités) sont mis de côté. Les pages d'administration passent { all: true } pour tout voir.
 export function useLibrary({ all = false }: { all?: boolean } = {}) {
   const { profile } = useAuth();
+  // Mode Hess (src/lib/access.ts) : seuls les QCM isolés d'annales restent (pas pour les pages d'admin).
+  const { hess: hessNow } = useAccess();
+  const hess = hessNow && !all;
   // Gardée en mémoire entre les pages (src/lib/dataCache.ts) : un seul téléchargement de la bibliothèque par session,
   // refait après 5 minutes ou dès qu'un contenu / un signalement change.
-  const res = useCachedAsync(`${LIBRARY}${profile?.id ?? "anon"}:${profile?.role ?? ""}:${all ? "all" : "own"}`, async () => {
+  const res = useCachedAsync(`${LIBRARY}${profile?.id ?? "anon"}:${profile?.role ?? ""}:${all ? "all" : "own"}${hess ? ":hess" : ""}`, async () => {
     // Contenu brut (avant le tri par année) gardé 30 minutes dans le navigateur, par compte (src/lib/persist.ts).
     const rawKey = `raw:${profile?.id ?? "anon"}:${profile?.role ?? ""}`;
     const loadRaw = async () => {
@@ -58,7 +62,8 @@ export function useLibrary({ all = false }: { all?: boolean } = {}) {
     const [{ questions, tags, banks, cases }, level, reported] = await Promise.all(
       [loadRaw(), all ? null : myLevel(profile),
         all || !profile ? new Set<string>() : myOpenReports(profile.id)] as const);
-    return withoutReported(scopeLibrary({ questions, tags, banks, cases }, level), reported);
+    const lib = withoutReported(scopeLibrary({ questions, tags, banks, cases }, level), reported);
+    return hess ? { ...lib, questions: hessQuestions(lib.questions, lib.tags), cases: [] } : lib;
   });
   const lib = useMemo<Library | null>(() => res.data && {
     ...res.data,

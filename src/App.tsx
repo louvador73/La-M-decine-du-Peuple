@@ -1,4 +1,5 @@
 import { lazy, useEffect } from "react";
+import { HessGate } from "./components/Hess";
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { AuthProvider, useAuth } from "./auth/AuthProvider";
 import { Layout } from "./components/Layout";
@@ -145,28 +146,31 @@ export function App() {
           <Route element={<Gate />}>
             <Route element={<Layout />}>
               <Route index element={<HomePage />} />
-              <Route path="parcours" element={<ParcoursPage />} />
+              {/* Réservé aux adhérents : en Mode Hess, ces pages affichent HessLock (src/components/Hess.tsx). */}
+              <Route element={<HessGate />}>
+                <Route path="parcours" element={<ParcoursPage />} />
+                <Route path="rangs" element={<RanksPage />} />
+                <Route path="boutique" element={<ShopPage />} />
+                <Route path="classement" element={<LeaderboardPage />} />
+                <Route path="duels" element={<DuelsPage />} />
+                <Route path="duel/:code" element={<DuelPlayPage />} />
+                <Route path="ancrage" element={<AncragePage />} />
+                <Route path="flashcards" element={<FlashcardsPage />} />
+                <Route path="outils" element={<ToolsPage />} />
+                <Route path="outils/ecg" element={<EcgAtlasPage />} />
+                <Route path="outils/vocabulaire" element={<VocabPage />} />
+                <Route path="outils/gram" element={<GramGamePage />} />
+                <Route path="outils/radio" element={<RadioAtlasPage />} />
+                <Route path="lecture/:caseId" element={<ArticlePage />} />
+                <Route path="dossiers" element={<CasesPage />} />
+              </Route>
               <Route path="pret" element={<ReadinessPage />} />
               <Route path="progression" element={<ProgressPage />} />
-              <Route path="rangs" element={<RanksPage />} />
               <Route path="succes" element={<AchievementsPage />} />
               <Route path="joueur/:id" element={<PlayerPage />} />
               <Route path="recap" element={<RecapPage />} />
-              <Route path="boutique" element={<ShopPage />} />
-              <Route path="classement" element={<LeaderboardPage />} />
-              <Route path="duels" element={<DuelsPage />} />
-              <Route path="duel/:code" element={<DuelPlayPage />} />
               <Route path="libre" element={<StudyPage />} />
               <Route path="colle" element={<Navigate to="/libre?examen=1" replace />} />
-              <Route path="ancrage" element={<AncragePage />} />
-              <Route path="flashcards" element={<FlashcardsPage />} />
-              <Route path="outils" element={<ToolsPage />} />
-              <Route path="outils/ecg" element={<EcgAtlasPage />} />
-              <Route path="outils/vocabulaire" element={<VocabPage />} />
-              <Route path="outils/gram" element={<GramGamePage />} />
-              <Route path="outils/radio" element={<RadioAtlasPage />} />
-              <Route path="lecture/:caseId" element={<ArticlePage />} />
-              <Route path="dossiers" element={<CasesPage />} />
               <Route path="fiches" element={<SheetsPage />} />
               <Route path="fiches/:id" element={<SheetView />} />
               <Route path="mot-de-passe" element={<PasswordPage />} />

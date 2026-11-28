@@ -17,7 +17,7 @@ function createBackend() {
       { id: "titre-67ers", kind: "title", name: "67ers", description: "Fierté du Bas-Rhin.", price: 30, style: { a: "#b91c1c" }, available: true, position: 8 },
       { id: "theme-crous", kind: "theme", name: "Abonné du Crous", description: "Bientôt disponible.", price: 150, style: { a: "#0369a1", b: "#7dd3fc" }, available: false, position: 2 },
     ],
-    purchases: [], equipment: [], invite_links: [], user_achievements: [], chests: [],
+    purchases: [], equipment: [], memberships: [], hessFrom: "2099-01-01T00:00:00Z", invite_links: [], user_achievements: [], chests: [],
     promos: [{ id: randomUUID(), name: "D1 2026-2027", created_at: new Date().toISOString() }],
     leaderboard_prizes: [{ rank: 1, label: "Un Collège (livre de médecine) au choix" }, { rank: 2, label: "Lot surprise" }, { rank: 3, label: "Lot surprise" }] };
   const users = new Map(); // email → { id, password }
@@ -772,6 +772,28 @@ function createBackend() {
         frame: eq.frame ?? null, title: eq.title ?? null, color: eq.color ?? null,
         achievements: db.user_achievements.filter((x) => x.user_id === pl.id).map((x) => x.id),
       });
+    }
+    // Adhésion libre et Mode Hess : même règle que la migration 20261128000000_memberships.sql.
+    // db.hessFrom (début du Mode Hess) est très loin par défaut ; un test le met dans le passé pour l'essayer.
+    if (p === "/rest/v1/rpc/my_access") {
+      if (!user) return reply(401, { message: "JWT manquant" });
+      const me = db.profiles.find((x) => x.id === user.id) || {};
+      const level = db.promos?.find((x) => x.id === me.promo_id)?.level;
+      const m = db.memberships.find((x) => x.user_id === user.id);
+      const exempt = ["admin", "editor"].includes(me.role) ? "staff"
+        : db.purchases.some((x) => x.user_id === user.id && x.item_id === "cadre-soutien") ? "soutien"
+        : level === "P2" ? "p2" : m && Date.parse(m.until) > Date.now() ? "adherent" : null;
+      return reply(200, { exempt, member_until: m ? m.until : null, hess_from: db.hessFrom });
+    }
+    if (p === "/rest/v1/rpc/member_list" || p === "/rest/v1/rpc/set_member") {
+      if (!user) return reply(401, { message: "JWT manquant" });
+      const admin = db.profiles.find((x) => x.id === user.id)?.role === "admin";
+      if (p.endsWith("member_list")) return reply(200, admin ? db.memberships.map((m) => ({ user_id: m.user_id, until: m.until })) : []);
+      if (!admin) return reply(400, { message: "Réservé aux administrateurs" });
+      const b = json() || {};
+      db.memberships = db.memberships.filter((x) => x.user_id !== b.p_user);
+      if (b.p_on) db.memberships.push({ user_id: b.p_user, until: "2027-02-28T23:00:00Z" });
+      return reply(200, null);
     }
     // Cadre « Soutien » : même règle que la migration 20261108000000_supporters.sql (admins seulement).
     if (p === "/rest/v1/rpc/supporter_ids" || p === "/rest/v1/rpc/set_supporter") {

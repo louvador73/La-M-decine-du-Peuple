@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { setSupporter, supporterIds } from "../api/support";
+import { memberList, setMember, setSupporter, supporterIds } from "../api/support";
 import { createUser, deleteUser, listUsers, updateUser } from "../api/users";
 import { useAuth } from "../auth/AuthProvider";
 import { Chips, ErrorBox, Spinner } from "../components/ui";
@@ -21,6 +21,7 @@ export function UsersAdmin() {
   const { profile } = useAuth();
   const { data: users, error, reload } = useAsync(listUsers, []);
   const { data: supporters, reload: reloadSupporters } = useAsync(supporterIds, []);
+  const { data: members, reload: reloadMembers } = useAsync(memberList, []);
   const [form, setForm] = useState<NewUser | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [created, setCreated] = useState<{ username: string; password: string } | null>(null);
@@ -157,6 +158,7 @@ export function UsersAdmin() {
                   {u.role === "editor" && <span className="tag">Rédacteur</span>}
                   {me && <span className="tag">Toi</span>}
                   {supporters?.includes(u.id) && <span className="tag t-ok">💚 Soutien</span>}
+                  {members?.has(u.id) && <span className="tag t-ok" title={`Accès complet jusqu'au ${new Date(members.get(u.id)!).toLocaleDateString("fr-FR")}`}>✅ Adhérent</span>}
                   <br />
                   <span className="muted small">
                     {u.last_sign_in_at ? `Dernière connexion le ${new Date(u.last_sign_in_at).toLocaleDateString("fr-FR")}` : "Jamais connecté"}
@@ -164,6 +166,14 @@ export function UsersAdmin() {
                 </span>
                 <span className="qx wrap-x">
                   <button type="button" className="link" onClick={() => resetPassword(u)}>Nouveau mot de passe</button>
+                  {members && (
+                    <button type="button" className="link" data-member={u.username} onClick={() => {
+                      const on = !members.has(u.id);
+                      if (on || confirm(`Retirer l'adhésion de ${u.username} ? Il repassera en Mode Hess.`)) act(() => setMember(u.id, on).then(reloadMembers));
+                    }}>
+                      {members.has(u.id) ? "Retirer l'adhésion" : "Adhérent ✅ (jusqu'au 1er mars)"}
+                    </button>
+                  )}
                   {supporters && (
                     <button type="button" className="link" data-supporter={u.username} onClick={() => {
                       const on = !supporters.includes(u.id);

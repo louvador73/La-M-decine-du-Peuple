@@ -3,6 +3,8 @@ import { LevelBadge } from "../components/Cosmetics";
 import { useAuth } from "../auth/AuthProvider";
 import { DONATE_URL, SUPPORT_FRAME } from "../lib/support";
 import type { ShopItem } from "../types";
+import { HESS_DAILY } from "../lib/access";
+import { HESS_LOCKED } from "../components/Hess";
 
 // Cadre offert aux personnes qui font un don (même style que la ligne `cadre-soutien` de shop_items).
 const FRAME: ShopItem = {
@@ -39,6 +41,16 @@ export function SupportPage() {
           <p className="support-joke small">🪙 Soutenir le projet aujourd'hui, c'est comme investir dans le bitcoin en 2009… sauf qu'ici, le seul rendement garanti, c'est notre reconnaissance éternelle (et un cadre stylé).</p>
           <p className="muted small">Paiement sécurisé par Buy Me a Coffee (carte bancaire, Apple Pay ou Google Pay). Tu as déjà fait un don ? Le site t'est offert à vie 🎁</p>
         </div>
+      </section>
+
+      <section className="card hess-box" data-hess-explain>
+        <p><span className="hess-pill static">🔒 Mode Hess</span> <strong>Sans adhésion, à partir du lundi 30 novembre</strong> :</p>
+        <ul>
+          <li>{HESS_DAILY} QCM d'annales par jour ;</li>
+          <li>la 1re fiche de chaque matière ;</li>
+          <li>pas d'accès : {HESS_LOCKED}.</li>
+        </ul>
+        <p className="muted small">Accès complet sans payer : les donateurs (à vie) et les P2 (jusqu'à la fin de l'année).</p>
       </section>
 
       <h2 className="support-h2">À quoi sert ton don ?</h2>

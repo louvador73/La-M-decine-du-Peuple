@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { recordSheetRead } from "../api/quests";
+import { hessSheetIds, useAccess } from "../lib/access";
+import { HessLock } from "../components/Hess";
 import { getSheet, groupSheets, listSheets, sheetUrl } from "../api/sheets";
 import { Empty, ErrorBox, Spinner } from "../components/ui";
 import { useAuth } from "../auth/AuthProvider";
@@ -51,10 +53,15 @@ function SheetList({ sheets, showPath }: { sheets: CourseSheet[]; showPath?: boo
 export function SheetsPage() {
   const { profile } = useAuth();
   // Seules les fiches des UE de l'année de l'étudiant sont affichées.
+  // Mode Hess (src/lib/access.ts) : seulement la 1re fiche de chaque matière.
+  const { hess } = useAccess();
   const { data: sheets, error } = useAsync(async () => {
     const [all, hidden] = await Promise.all([listSheets(), hiddenUeNames(profile)]);
-    return all.filter((s) => !hidden.has(s.subject));
-  }, [profile?.id]);
+    const mine = all.filter((s) => !hidden.has(s.subject));
+    if (!hess) return mine;
+    const open = hessSheetIds(mine);
+    return mine.filter((s) => open.has(s.id));
+  }, [profile?.id, hess]);
   const [params] = useSearchParams();
   const [search, setSearch] = useState("");
 
@@ -104,6 +111,12 @@ export function SheetsPage() {
   return (
     <>
       <h1 className="page-title">Fiches de cours</h1>
+      {hess && (
+        <p className="card hess-banner" data-hess-banner>
+          <span className="hess-pill static">🔒 Mode Hess</span> 1re fiche de chaque matière seulement ·{" "}
+          <Link to="/soutenir">adhère pour toutes les fiches (1 à 15 €)</Link>
+        </p>
+      )}
       {sheets.length === 0 ? <Empty>Aucune fiche pour l'instant.</Empty> : (
         <section className="card">
           <div className="toolbar">
@@ -125,11 +138,17 @@ export function SheetsPage() {
 // Lecture d'une fiche : le PDF intégré à la page, avec un lien pour l'ouvrir en plein écran.
 export function SheetView() {
   const { id } = useParams();
+  const { profile } = useAuth();
+  const { hess } = useAccess();
   const { data, error } = useAsync(async () => {
     const sheet = await getSheet(id!);
     if (!sheet) throw new Error("Fiche introuvable");
+    if (hess) {
+      const [all, hidden] = await Promise.all([listSheets(), hiddenUeNames(profile)]);
+      if (!hessSheetIds(all.filter((s) => !hidden.has(s.subject))).has(sheet.id)) return { sheet, url: null };
+    }
     return { sheet, url: await sheetUrl(sheet) };
-  }, [id]);
+  }, [id, hess]);
   useEffect(() => {
     if (id) recordSheetRead(id).catch(() => {});
   }, [id]);
@@ -137,6 +156,7 @@ export function SheetView() {
   if (error) return <ErrorBox message={error} />;
   if (!data) return <Spinner />;
   const { sheet, url } = data;
+  if (!url) return <HessLock what="Cette fiche" />;
 
   return (
     <>

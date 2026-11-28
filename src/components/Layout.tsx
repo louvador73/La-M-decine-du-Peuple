@@ -5,8 +5,9 @@ import { STANDINGS_PATHS } from "./StandingsHeader";
 import { TRAINING_MENU, TRAINING_PATHS } from "./TrainingHeader";
 import { SideRail } from "./SideRail";
 import { DuelBell } from "./DuelBell";
+import { AdhesionNotice, HessPill } from "./Hess";
+import { useAccess } from "../lib/access";
 import { AvisLink } from "./AvisLink";
-import { SupportNotice } from "./SupportNotice";
 import { useAuth } from "../auth/AuthProvider";
 import { Spinner } from "./ui";
 
@@ -61,6 +62,7 @@ function NavIcon({ to }: { to: string }) {
 // et colonne de droite avec la série, les pièces, le classement et les quêtes du jour sur grand écran.
 export function Layout() {
   const { profile, canEdit, signOut } = useAuth();
+  const { hess } = useAccess();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   // Colonne de droite seulement sur l'accueil (demande de Lounis, 10/11).
@@ -93,6 +95,7 @@ export function Layout() {
         <div className="top-in">
           <NavLink to="/" className="brand"><img className="logo" src="/favicon.svg" alt="" /><span className="brand-name">La Médecine du Peuple</span></NavLink>
           <div className="user">
+            <HessPill inline />
             <AvisLink />
             <NavLink to="/soutenir" className="support-link" title="Soutenir le site" aria-label="Soutenir le site">💚<span className="support-text"> Soutenir</span></NavLink>
             <NavLink to="/mot-de-passe" className="muted small" title="Changer mon mot de passe">
@@ -130,8 +133,8 @@ export function Layout() {
           {canEdit && <NavLink to="/admin"><NavIcon to="/admin" /><span className="nav-label">Admin</span></NavLink>}
         </nav>
       </header>
-      <DuelBell />
-      <SupportNotice />
+      {hess ? <HessPill /> : <DuelBell />}
+      <AdhesionNotice />
       <div className={wide ? "shell with-rail" : "shell"}>
         <main className="wrap">
           {/* Pages chargées à la demande (voir App.tsx) : la navigation reste affichée pendant le chargement. */}

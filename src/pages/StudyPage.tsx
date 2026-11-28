@@ -4,6 +4,7 @@ import { caseQuestions } from "../api/content";
 import { useAuth } from "../auth/AuthProvider";
 import { SubjectIcon } from "../components/SubjectIcon";
 import { TrainingHeader } from "../components/TrainingHeader";
+import { answeredToday, HESS_DAILY, useAccess } from "../lib/access";
 import { Chips, ErrorBox, Spinner } from "../components/ui";
 import { fmtScore, plural } from "../lib/format";
 import { clearSession, loadSession, restorable, sessionDone, sessionKey, type SavedSlot } from "../lib/savedSession";
@@ -53,6 +54,8 @@ const sepiNum = (name: string) => Number(/SEPI\s*(\d+)/i.exec(name)?.[1] ?? 99);
 export function StudyPage() {
   const { lib, error: e1 } = useLibrary();
   const { progress, error: e2, reload } = useProgress();
+  const { hess } = useAccess();
+  const hessLeft = progress ? Math.max(0, HESS_DAILY - answeredToday(progress.attempts)) : HESS_DAILY;
   const [params] = useSearchParams();
   // Retour d'un dossier : on retrouve la matière, l'origine et le format choisis avant (état de navigation).
   const back = (useLocation().state as { train?: Partial<Config> } | null)?.train;
@@ -185,6 +188,13 @@ export function StudyPage() {
   return (
     <>
       <TrainingHeader />
+      {hess && (
+        <section className="card hess-banner" data-hess-banner>
+          <span className="hess-pill static">🔒 Mode Hess</span>{" "}
+          <strong>{hessLeft} QCM d'annales {hessLeft > 1 ? "restants" : "restant"} aujourd'hui</strong>
+          <span className="muted small"> · <Link to="/soutenir">Adhère pour tout débloquer (1 à 15 €)</Link></span>
+        </section>
+      )}
       {saved && (
         <section className="card resume-card">
           <div>
