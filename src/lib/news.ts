@@ -10,8 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
-  { date: "2026-11-27", icon: "📣", title: "Changement du site : adhésion libre", to: "/soutenir",
-    text: "Merci pour vos retours au questionnaire 💚 Le site fonctionne désormais avec une adhésion libre, de 1 à 15 € : tu choisis la somme que tu veux donner, même un euro symbolique, et tu as accès au site jusqu'en février. Pour la pneumo-hémato, on va vous cook des dingueries 🔥" },
+  { date: "2026-11-28", icon: "📣", title: "Adhésion libre par matière", to: "/soutenir",
+    text: "Le site passe à l'adhésion : tu paies maintenant une adhésion libre, de 1 à 15 € (tu choisis la somme, même un euro symbolique), et tu as accès au site jusqu'à la fin des partiels de février. Pour la pneumo-hémato, on va vous cook des dingueries 🔥 Tu as déjà fait un don ? Le site t'est offert à vie 🎁" },
   { date: "2026-11-25", icon: "🎯", title: "L'ancrage par matière ou par SEPI", to: "/ancrage",
     text: "Dans S'entraîner → Ancrage, choisis une matière (puis un SEPI si tu veux) avant de lancer ta révision : tu ne revois que ces QCM-là. Par défaut, rien ne change : « Toutes les matières » révise tout ce qui est dû." },
   { date: "2026-11-25", icon: "⚡", title: "Nouveau skin : Oussama Saiyan", to: "/boutique",
