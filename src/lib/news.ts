@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-28", icon: "🫃", title: "L'appareil digestif arrive pour les P2", ue: "Appareil digestif", to: "/libre",
+    text: "Nouvelle matière dans S'entraîner : Appareil digestif. 135 questions d'annales (2020-2021 à 2025-2026, dont l'épreuve 2023-2024 avec le corrigé officiel de la fac et 5 dossiers progressifs) et 128 QCM d'entraînement générés par IA en trois niveaux (facile, moyen, difficile) sur les SEPI 1 à 5 : histologie, anatomie pathologique, physiologie, sémiologie chirurgicale et imagerie." },
   { date: "2026-11-26", icon: "📝", title: "Partiels terminés : à vous de décider de la suite", to: "/avis",
     text: "On espère que vos partiels se sont bien passés, et merci d'avoir révisé avec nous 💚 Le site doit-il devenir payant ? Qu'est-ce qu'on ajoute pour la prochaine UE ? Un pass de combat ? Donnez votre avis en 3 minutes dans le questionnaire (touche cette annonce)." },
   { date: "2026-11-25", icon: "🎯", title: "L'ancrage par matière ou par SEPI", to: "/ancrage",
