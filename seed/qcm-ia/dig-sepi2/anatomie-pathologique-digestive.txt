@@ -1,0 +1,158 @@
+# SQI
+% Facile
+Q* Quel prélèvement permet d'établir le stade pTNM d'une tumeur digestive ?
+- Une biopsie endoscopique | Faux : fragment superficiel, il sert au diagnostic mais ne montre ni toute la paroi ni les ganglions.
+- Une ponction d'ascite | Faux : c'est un prélèvement cytologique (cellules mésothéliales).
+- Un brossage biliaire | Faux : prélèvement cytologique de cellules biliaires.
++ Une pièce de résection chirurgicale | Vrai : elle permet d'échantillonner la tumeur, les ganglions et les berges.
+- Une polypectomie | Faux : elle retire la lésion et la sous-muqueuse, mais pas les ganglions.
+! Biopsie = diagnostic ; polypectomie / mucosectomie = résection superficielle avec marges ; pièce opératoire = stade pTNM et berges.
+Q* Quel est le type histologique de la grande majorité des tumeurs malignes du tube digestif ?
++ L'adénocarcinome | Vrai : environ 95 % des tumeurs malignes du tube digestif.
+- Le lymphome | Faux : les lymphomes digestifs sont rares (sauf dans l'estomac, où ils restent minoritaires).
+- La GIST | Faux : c'est la tumeur mésenchymateuse la plus fréquente, mais elle reste rare.
+- La tumeur neuroendocrine | Faux : rare.
+- Le carcinome malpighien | Faux : il est majoritaire dans l'œsophage seulement.
+! Tumeurs malignes du tube digestif : adénocarcinomes surtout ; localisation préférentielle côlon et rectum.
+Q* Quel marqueur immunohistochimique est le principal outil diagnostique d'une GIST ?
+- La cytokératine | Faux : marqueur des tumeurs épithéliales.
+- La chromogranine A | Faux : marqueur neuroendocrine.
++ Le CD117 (c-kit) | Vrai : comme les cellules de Cajal dont dérivent les GIST.
+- Le CD45 | Faux : marqueur leucocytaire (lymphomes).
+- Le CD20 | Faux : marqueur des lymphocytes B.
+! GIST : CD117 (c-kit), CD34 dans 70 à 80 % des cas ; cellules fusiformes ou épithélioïdes.
+Q* Quelle est l'architecture la plus fréquente des adénomes colorectaux ?
++ Tubulée | Vrai : environ 75 %.
+- Villeuse | Faux : environ 5 %, mais la plus à risque de dégénérescence.
+- Tubulo-villeuse | Faux : environ 20 %.
+- Plane | Faux : les adénomes plans représentent environ 10 % des adénomes, l'architecture est une autre notion.
+! Adénomes colorectaux : tubulés 75 %, tubulo-villeux 20 %, villeux 5 % ; polypoïdes dans 90 % des cas.
+Q* Quel est le principal facteur de risque des adénocarcinomes du corps et de l'antre gastriques ?
++ L'infection chronique à Helicobacter pylori | Vrai : gastrite chronique, atrophie, métaplasie intestinale, dysplasie, carcinome.
+- Le reflux gastro-œsophagien chronique | Faux : c'est le facteur de risque des adénocarcinomes du cardia.
+- L'alcool | Faux : facteur de risque du carcinome malpighien de l'œsophage.
+- La maladie cœliaque | Faux : lésion précurseur des lymphomes de l'intestin grêle.
+- Le syndrome de Zollinger-Ellison | Faux : c'est un syndrome lié à une tumeur endocrine à gastrine.
+! Estomac : Helicobacter pylori (corps, antre) ; reflux chronique (cardia).
+Q* Quel type histologique de cancer de l'œsophage est le plus fréquent ?
++ Le carcinome malpighien | Vrai : environ 80 %, favorisé par le tabac et l'alcool.
+- L'adénocarcinome | Faux : environ 20 %, au tiers inférieur, sur œsophage de Barrett.
+- La GIST | Faux : les tumeurs mésenchymateuses de l'œsophage sont surtout des léiomyomes bénins.
+- Le lymphome | Faux : rare.
+! Œsophage : carcinome malpighien 80 % (tabac, alcool, boissons chaudes, HPV) ; adénocarcinome 20 % (Barrett).
+% Moyen
+Q Concernant l'adénome colorectal, quelles propositions sont exactes ?
++ C'est le principal précurseur de l'adénocarcinome colorectal | Vrai : lésion pré-néoplasique.
+- Il infiltre la membrane basale dès qu'il existe une dysplasie de haut grade | Faux : la membrane basale est respectée quel que soit le grade de dysplasie.
++ On retient le degré de dysplasie le plus sévère observé | Vrai : bas ou haut grade.
+- Il siège surtout dans le côlon droit | Faux : il siège surtout dans le côlon distal (sigmoïde) et le rectum.
+- Environ la moitié des adénomes évoluent vers un carcinome | Faux : 10 à 15 % des adénomes progressent vers le carcinome.
+! Adénome : néoplasie intra-épithéliale, dysplasie de bas ou haut grade, membrane basale respectée ; 10-15 % dégénèrent.
+Q Quels sont les facteurs de risque de transformation d'un adénome colorectal en carcinome ?
++ Une taille supérieure à 1 ou 2 cm | Vrai.
++ Une architecture villeuse | Vrai.
+- Une architecture tubulée | Faux : c'est l'architecture la moins à risque.
+- Une dysplasie de bas grade isolée | Faux : c'est la néoplasie de haut grade qui augmente le risque.
++ Un adénome plan | Vrai : il se voit moins bien.
+! Risque de dégénérescence : taille > 1-2 cm, contingent villeux, adénome plan, adénomes multiples, néoplasie de haut grade.
+Q Quels critères morphologiques définissent la dysplasie de haut grade d'un adénome colorectal ?
++ Des noyaux hyperchromatiques, irréguliers, remontant au pôle supérieur | Vrai.
++ La disparition de la mucosécrétion | Vrai.
+- Une rupture de la membrane basale | Faux : la membrane basale reste respectée ; sa rupture signe l'invasion.
+- Des noyaux restant au pôle basal avec une mucosécrétion abondante | Faux : c'est l'aspect des glandes normales.
+- Une prolifération de cellules fusiformes en faisceaux | Faux : c'est l'aspect d'une tumeur mésenchymateuse.
+! Dysplasie : architecture des glandes, stratification et atypies des noyaux, perte de mucosécrétion ; bas grade / haut grade.
+Q Concernant les voies de carcinogenèse colorectale, quelles propositions sont exactes ?
++ L'instabilité chromosomique concerne environ 85 % des adénocarcinomes | Vrai : inactivation d'APC, de p53, activation de k-ras.
+- L'instabilité chromosomique est la voie des syndromes de Lynch | Faux : la voie chromosomique est celle de la polypose adénomateuse familiale.
++ L'instabilité microsatellitaire (MSI) est due à des mutations de gènes réparateurs de l'ADN | Vrai : MSH2/6, MLH1/2, PMS1.
+- L'instabilité microsatellitaire concerne environ 50 % des cancers colorectaux | Faux : environ 15 %.
+- La mutation activatrice d'APC est la lésion initiale de la PAF | Faux : APC est un gène suppresseur de tumeur, il est inactivé.
+! Colorectal : instabilité chromosomique 85 % (APC, p53, k-ras ; PAF) ; instabilité microsatellitaire 15 % (gènes de réparation ; Lynch / HNPCC).
+Q À propos des tumeurs neuroendocrines du tube digestif, quelles propositions sont exactes ?
++ L'appendice est leur localisation la plus fréquente | Vrai : environ 30 %.
++ Elles expriment la chromogranine A et la synaptophysine | Vrai : ainsi que le CD56.
+- Le syndrome carcinoïde est dû à une sécrétion de gastrine | Faux : il est dû à la sérotonine ; la gastrine donne le syndrome de Zollinger-Ellison.
+- Les tumeurs de grade 3 sont bien différenciées | Faux : le grade 3 correspond aux carcinomes neuroendocrines peu différenciés.
+- Elles sont toutes fonctionnelles | Faux : beaucoup sont non fonctionnelles.
+! Néoplasies neuroendocrines : appendice > côlon-rectum > estomac > grêle ; grade 1-2 bien différenciées, grade 3 = carcinome neuroendocrine.
+Q Concernant les tumeurs de l'estomac, quelles propositions sont exactes ?
++ L'estomac est le site principal des lymphomes non ganglionnaires | Vrai : lymphomes B de haut grade ou MALT de bas grade.
++ Le lymphome du MALT survient souvent sur une infection chronique à Helicobacter pylori | Vrai.
+- La linite plastique est une forme précoce de bon pronostic | Faux : c'est une forme avancée, infiltrante, de mauvais pronostic.
+- La classification pTNM gastrique s'applique aussi aux cancers du cardia | Faux : elle ne s'applique pas au cardia.
+- L'adénocarcinome gastrique est plus fréquent chez la femme | Faux : il est plus fréquent chez l'homme.
+! Estomac : adénocarcinome (90 % des malins), GIST (site de prédilection), lymphomes (MALT, Helicobacter pylori).
+% Difficile
+Q Concernant la classification pTNM de l'adénocarcinome colorectal, quelles propositions sont exactes ?
++ Un stade pT1 correspond à une invasion de la sous-muqueuse | Vrai.
+- Un stade pT3 correspond à une invasion de la musculeuse | Faux : pT2 = musculeuse, pT3 = sous-séreuse.
++ Au moins 12 ganglions doivent être analysés pour le côlon | Vrai.
+- Un stade pN1 correspond à plus de 3 ganglions envahis | Faux : N1 = 1 à 3 ganglions, N2 = plus de 3.
+- Un carcinome qui envahit le chorion colique est déjà à risque de métastase ganglionnaire | Faux : le chorion colique est dépourvu de lymphatiques ; il reste intramuqueux (Tis).
+! Côlon : Tis (in situ ou intramuqueux), T1 sous-muqueuse, T2 musculeuse, T3 sous-séreuse, T4 séreuse ou organes ; N1 1-3, N2 > 3 ; 12 ganglions.
+Q Une polypectomie colique montre un adénome tubulo-villeux de 2,5 cm dans lequel un foyer d'adénocarcinome a franchi la musculaire muqueuse et infiltre la sous-muqueuse du pied du polype, avec des emboles lymphatiques. Quelles propositions sont exactes ?
++ Il s'agit d'un adénocarcinome invasif de stade pT1 | Vrai : invasion de la sous-muqueuse.
+- La polypectomie suffit car la lésion est retirée | Faux : invasion vasculaire ou lymphatique, résection incomplète ou foyer peu différencié imposent une résection de la paroi.
++ Une résection chirurgicale complémentaire de la paroi est indiquée | Vrai : en raison des emboles lymphatiques.
+- Il s'agit d'un carcinome in situ | Faux : le franchissement de la musculaire muqueuse avec invasion de la sous-muqueuse définit l'invasion.
+- La taille du polype est un facteur protecteur | Faux : une taille > 1-2 cm augmente le risque de transformation.
+! Adénome transformé : carcinome in situ ou intramuqueux → polypectomie ; invasion sous-muqueuse avec résection incomplète, emboles ou foyer peu différencié → chirurgie.
+Q Quels éléments le pathologiste doit-il préciser dans le compte rendu d'un adénocarcinome colorectal opéré, selon les recommandations de l'INCa ?
++ Le sous-type histologique (lieberkühnien, mucineux, en bague à chaton) | Vrai.
++ La présence d'emboles vasculaires ou d'engainements périnerveux | Vrai : facteurs péjoratifs.
++ La qualité des marges d'exérèse (R0 ou R1) | Vrai.
+- La taille de chaque ganglion analysé | Faux : on compte les ganglions envahis, sans la taille de chacun.
+- Le résultat de la coloscopie de dépistage du conjoint | Faux : sans rapport avec le compte rendu histologique.
+! Compte rendu : type et différenciation, emboles, marges (R0/R1), marge circonférentielle (rectum), réponse au traitement néoadjuvant, pTNM.
+Q Concernant l'adénocarcinome gastrique, quelles propositions sont exactes ?
+- Les carcinomes de type intestinal de Lauren se développent sur une muqueuse gastrique normale | Faux : ils se développent sur une métaplasie intestinale.
++ Les carcinomes diffus de Lauren sont faits de cellules peu différenciées, en bague à chaton, très infiltrantes | Vrai.
+- Pour l'estomac, au moins 12 ganglions doivent être analysés | Faux : 15 ganglions pour l'estomac (12 pour le côlon).
++ Un stade pN3 gastrique correspond à 7 ganglions envahis ou plus | Vrai : N1 1-2, N2 3-6, N3 ≥ 7.
+- Le pronostic dépend surtout de la taille de la tumeur | Faux : il dépend surtout de l'invasion pariétale (T) et de l'envahissement ganglionnaire (N).
+! Lauren : intestinal (sur métaplasie intestinale) / diffus (cellules en bague à chaton) ; 15 ganglions ; pronostic = T et N.
+Q Concernant les GIST, quelles propositions sont exactes ?
++ Elles naissent des cellules interstitielles de Cajal | Vrai : cellules pacemaker de la musculeuse.
+- Leur site de prédilection est le côlon | Faux : c'est l'estomac, puis le grêle.
++ Les biopsies endoscopiques superficielles peuvent être négatives | Vrai : la tumeur se développe dans l'épaisseur de la paroi, sous la muqueuse.
+- Leur classification pronostique repose sur l'index Ki-67 | Faux : elle repose sur la taille, le compte mitotique, la localisation et la présence de métastases.
+- La recherche de mutations de c-kit n'a pas d'intérêt thérapeutique | Faux : elle oriente vers une thérapie ciblée.
+! GIST : cellules de Cajal, estomac surtout, intramurale (biopsies parfois négatives), CD117/CD34, pronostic = taille + mitoses + localisation.
+Q Concernant le carcinome malpighien de l'œsophage, quelles propositions sont exactes ?
++ Il est souvent multifocal | Vrai : dans 15 à 30 % des cas.
+- Le Lugol colore les zones carcinomateuses | Faux : le Lugol colore la muqueuse saine et laisse non colorées les zones de carcinome ou d'inflammation.
++ Le bleu de toluidine colore les zones carcinomateuses | Vrai.
+- Un stade pT1a correspond à une invasion de la sous-muqueuse | Faux : T1a = chorion ou musculaire muqueuse, T1b = sous-muqueuse.
+- Il se développe sur un œsophage de Barrett | Faux : c'est l'adénocarcinome qui se développe sur le Barrett.
+! Carcinome malpighien : homme, tabac-alcool, souvent multifocal, Lugol négatif / bleu de toluidine positif, survie globale ~10 %.
+# DP Polype du sigmoïde
+@ Un homme de 62 ans a une coloscopie après un test de dépistage positif. On découvre un polype pédiculé de 2 cm dans le sigmoïde, retiré par polypectomie.
+Q* L'examen montre une prolifération de glandes formant de longues digitations avec un axe grêle sur plus de 80 % de la surface du polype. Quelle est l'architecture de cet adénome ?
+- Tubulée | Faux : glandes arrondies ou ovalaires sur plus de 80 % de la surface.
++ Villeuse | Vrai : longues digitations à axe grêle sur plus de 80 % de la surface.
+- Tubulo-villeuse | Faux : structure mixte.
+- Hyperplasique | Faux : le polype hyperplasique n'est pas un adénome.
+- Hamartomateuse | Faux : polype non néoplasique.
+! Architecture : tubulée (glandes arrondies), villeuse (digitations), tubulo-villeuse (mixte), seuil de 80 %.
+Q Le pathologiste décrit des foyers où les noyaux sont hyperchromatiques, irréguliers, remontent au pôle supérieur, avec disparition de la mucosécrétion ; la membrane basale est partout respectée. Quelles propositions sont exactes ?
++ Il s'agit d'une dysplasie de haut grade | Vrai.
++ Cette lésion correspond à un carcinome in situ | Vrai : dysplasie de haut grade avec membrane basale respectée.
+- Il existe un risque de métastase ganglionnaire | Faux : sans invasion, pas de risque métastatique.
+- On retient le grade de dysplasie le plus fréquent dans le polype | Faux : on retient le grade le plus sévère.
+- La présence de foyers de haut grade impose une colectomie | Faux : une polypectomie complète suffit pour une lésion in situ.
+! Adénome en dysplasie de haut grade = carcinome in situ ; polypectomie complète suffisante.
+Q* Ce patient a un frère opéré d'un cancer colique à 44 ans, avec des tumeurs « MSI ». Quel mécanisme est en cause dans ce type de cancer ?
+- Une inactivation du gène APC sur toutes les cellules (polypose adénomateuse familiale) | Faux : c'est la voie de l'instabilité chromosomique.
++ Une mutation des gènes de réparation de l'ADN (syndrome de Lynch) | Vrai : MSH2/6, MLH1/2, PMS1.
+- Une mutation activatrice de c-kit | Faux : c'est le mécanisme des GIST.
+- Une infection chronique à Helicobacter pylori | Faux : facteur de risque gastrique.
+- Une mutation de CDH1 | Faux : elle est en cause dans les carcinomes gastriques diffus héréditaires.
+! Cancer MSI : déficit des gènes de réparation de l'ADN ; mode de carcinogenèse des syndromes de Lynch (HNPCC).
+Q Quelques années plus tard, il est opéré d'un adénocarcinome du côlon : la tumeur envahit la sous-séreuse, 4 ganglions sur 14 sont envahis, pas de métastase connue. Quelles propositions sont exactes ?
++ Le stade est pT3 | Vrai : invasion de la sous-séreuse.
+- Le stade est pN1 | Faux : plus de 3 ganglions envahis = pN2.
++ Le stade est pN2 | Vrai.
+- Le nombre de ganglions analysés est insuffisant | Faux : au moins 12 ganglions sont requis pour le côlon ; 14 suffisent.
+- Le stade pT3 correspond à une invasion de la séreuse | Faux : la séreuse ou les organes adjacents définissent le pT4.
+! pT3 = sous-séreuse ; pN2 = plus de 3 ganglions ; 12 ganglions minimum pour le côlon.

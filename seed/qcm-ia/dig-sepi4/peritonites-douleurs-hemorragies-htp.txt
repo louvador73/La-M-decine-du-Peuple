@@ -1,0 +1,126 @@
+# SQI
+% Facile
+Q* Où se situe le point de Mac Burney ?
++ Au tiers externe de la ligne reliant l'ombilic à l'épine iliaque antéro-supérieure droite | Vrai : en regard de l'appendice.
+- Au milieu de la ligne ombilic - épine iliaque droite | Faux.
+- Sous le rebord costal droit | Faux : c'est la zone de Murphy (biliaire).
+- Au creux épigastrique | Faux.
+- Au tiers externe de la ligne ombilic - épine iliaque gauche | Faux : c'est à droite.
+! Point de Mac Burney : tiers externe de la ligne ombilic - épine iliaque antéro-supérieure droite.
+Q* Qu'est-ce qu'un méléna ?
+- Un vomissement de sang rouge | Faux : c'est l'hématémèse.
++ L'émission par l'anus de sang noir digéré, donnant des selles noires et poisseuses | Vrai.
+- L'émission de sang rouge par l'anus | Faux : c'est la rectorragie.
+- Un crachat de sang d'origine bronchique | Faux : c'est l'hémoptysie.
+! Hématémèse (vomissement de sang), méléna (sang noir digéré), rectorragie (sang rouge par l'anus).
+Q* Quelle est la principale cause d'hypertension portale ?
+- La thrombose de la veine porte | Faux : cause pré-hépatique, moins fréquente.
++ La cirrhose | Vrai : cause hépatique sinusoïdale.
+- La péricardite constrictive | Faux : cause post-hépatique.
+- Le syndrome de Budd-Chiari | Faux : cause post-hépatique.
+- La bilharziose | Faux : cause plus rare.
+! Hypertension portale : pré-hépatique (thrombose porte), hépatique (cirrhose surtout), post-hépatique (Budd-Chiari, cœur droit).
+Q* Quel est le premier signe d'hypertension portale décrit dans le cours ?
++ L'hypersplénisme (splénomégalie, thrombopénie) | Vrai.
+- L'ascite | Faux : elle est plus tardive.
+- La tête de méduse | Faux : anastomose porto-cave plus tardive.
+- L'ictère | Faux : c'est un signe d'insuffisance hépatocellulaire ou de cholestase.
+! HTP : hypersplénisme d'abord, puis anastomoses porto-caves (varices œsophagiennes, circulation collatérale), ascite.
+Q* Quelle irradiation oriente vers une origine biliaire d'une douleur abdominale ?
+- Une douleur transfixiante | Faux : pancréas, duodénum, aorte.
++ Une irradiation postérieure et ascendante vers la pointe de l'omoplate droite | Vrai.
+- Une irradiation vers l'épaule gauche | Faux : rate, hémopéritoine, queue du pancréas.
+- Une irradiation descendante vers les organes génitaux | Faux : colique néphrétique.
+! Irradiations : omoplate droite (foie, voies biliaires), épaule gauche (rate), transfixiante (pancréas, duodénum, aorte), organes génitaux (rein).
+Q* Quelle est la première mesure devant une hémorragie digestive grave ?
+- La pose d'une sonde nasogastrique | Faux : le cours la déconseille (risque d'inhalation).
++ La pose de deux voies veineuses périphériques de bon calibre | Vrai : pour restaurer la volémie.
+- Une coloscopie immédiate sans préparation | Faux : l'endoscopie vient une fois le patient conditionné.
+- Une alimentation précoce | Faux : le patient reste à jeun.
+! HD grave : à jeun, 2 VVP, bilan dont coagulation et prétransfusionnel, remplissage, puis endoscopie.
+% Moyen
+Q Quels éléments biologiques orientent vers une péritonite généralisée plutôt qu'une appendicite simple ?
++ Une CRP supérieure à 100 mg/L | Vrai : 20 à 50 dans une appendicite débutante.
++ Une leucocytose supérieure à 12 000/mm³ | Vrai.
+- Une CRP normale | Faux : elle oriente contre une infection péritonéale.
+- Une lipasémie élevée | Faux : elle oriente vers une pancréatite.
+- Une hyperkaliémie isolée | Faux : sans rapport.
+! Infection péritonéale : CRP > 100, leucocytose > 12 000 ; appendicite : CRP 20-50, leucocytose > 10 000.
+Q Concernant les formes de l'appendicite selon la localisation, quelles propositions sont exactes ?
++ L'appendicite rétrocæcale donne un psoïtis marqué | Vrai : avec moins de péritonite généralisée.
++ L'appendicite pelvienne peut donner des signes urinaires | Vrai : dysurie, pollakiurie.
+- L'appendicite sous-hépatique donne une douleur de la fosse iliaque gauche | Faux : elle donne une douleur de l'hypochondre droit.
+- L'appendicite mésocœliaque est la forme la plus facile à diagnostiquer | Faux : douleur péri-ombilicale, diagnostic difficile, péritonite généralisée fréquente.
+- L'appendicite d'Amyand siège dans l'hypochondre gauche | Faux : l'appendice est dans une hernie, la douleur est à l'aine.
+! Appendicite : rétrocæcale (psoïtis), sous-hépatique (HCD), pelvienne (signes urinaires), mésocœliaque (péri-ombilicale, péritonite), Amyand (hernie).
+Q Concernant l'ulcère gastroduodénal perforé, quelles propositions sont exactes ?
++ Les AINS et le tabac sont des facteurs favorisants | Vrai.
++ La douleur est épigastrique, brutale, d'emblée maximale | Vrai.
+- La percussion trouve une matité préhépatique conservée | Faux : la sonorité préhépatique traduit le pneumopéritoine.
+- Un tableau de contracture généralisée peut être traité médicalement par la méthode de Taylor | Faux : une contracture généralisée impose la chirurgie ; Taylor concerne les tableaux moins marqués.
+- Une gastroscopie de contrôle est inutile | Faux : elle est faite à 1 mois (Helicobacter pylori, cancer).
+! Ulcère perforé : douleur brutale, contracture, pneumopéritoine ; chirurgie (cœlioscopie) si contracture ; arrêt AINS et tabac, gastroscopie à 1 mois.
+Q Concernant l'interrogatoire d'une douleur abdominale aiguë, quelles propositions sont exactes ?
++ Une douleur soulagée par l'antéflexion évoque le pancréas | Vrai.
++ Une douleur atroce et permanente évoque une ischémie artérielle digestive | Vrai : infarctus mésentérique.
+- Une douleur colique est une crampe fixe et permanente | Faux : la colique est faite de torsions croissantes jusqu'à une acmé, puis d'une accalmie brutale.
+- Une douleur aggravée par l'inspiration profonde évoque une cause pelvienne | Faux : elle évoque une cause sus-mésocolique, surtout vésiculaire ; la marche aggrave les causes pelviennes.
+- Les morphiniques n'ont aucune influence sur l'examen | Faux : les antalgiques et les corticoïdes modifient l'examen de l'abdomen.
+! Interrogatoire = 80 % du diagnostic : siège, irradiation, type, intensité, évolution, facteurs aggravants et soulageants.
+Q Concernant les hémorragies digestives hautes, quelles propositions sont exactes ?
++ Leurs deux principales causes sont l'ulcère gastroduodénal et l'hypertension portale | Vrai.
++ Un ulcère de la face postérieure du bulbe est grave car il peut éroder l'artère gastroduodénale | Vrai.
+- Un patient cirrhotique sous bêtabloquant a toujours une tachycardie en cas d'hémorragie | Faux : les bêtabloquants masquent la tachycardie.
+- Une rectorragie dans une hémorragie haute est rassurante | Faux : c'est un signe de gravité (débit important).
+- Le syndrome de Mallory-Weiss est une rupture de varices œsophagiennes | Faux : c'est une ulcération de la jonction œsocardiale après des efforts de vomissements.
+! HD haute : ulcère (30 %), HTP (20 %), Mallory-Weiss, œsophagite, cancer ; rectorragie = gravité ; bêtabloquants masquent la tachycardie.
+Q Concernant les hémorragies digestives basses, quelles propositions sont exactes ?
++ L'hémorragie diverticulaire est indolore et s'arrête spontanément dans environ 80 % des cas | Vrai.
+- L'angiodysplasie est douloureuse et survient chez la femme jeune | Faux : elle est indolore, chez l'homme âgé, insuffisant rénal, porteur de valve ou sous AVK.
++ La colite ischémique est douloureuse et survient sur un terrain athéromateux | Vrai : souffrance de l'artère mésentérique inférieure.
+- Dans les hémorroïdes, le sang précède les selles | Faux : les selles précèdent le sang, qui éclabousse.
+- Une rectorragie après 50 ans peut être négligée si elle est peu abondante | Faux : il faut rechercher un cancer colorectal.
+! HD basse : diverticules (indolore, s'arrête seule), angiodysplasie, colite ischémique (douloureuse) ; rectorragie après 50 ans = cancer à éliminer.
+% Difficile
+Q Concernant la classification de Forrest des ulcères hémorragiques, quelles propositions sont exactes ?
++ Un saignement actif en jet correspond au stade Ia | Vrai : risque de récidive d'environ 55 %.
+- Un cratère propre correspond au stade Ia | Faux : c'est le stade III, à risque de récidive d'environ 5 %.
++ Un vaisseau visible correspond au stade IIa | Vrai : risque de récidive d'environ 43 %.
+- Un caillot adhérent a un risque de récidive plus élevé qu'un vaisseau visible | Faux : 22 % pour le caillot (IIb) contre 43 % pour le vaisseau visible (IIa).
+- La classification de Forrest est une classification radiologique | Faux : c'est une classification endoscopique.
+! Forrest : Ia jet, Ib nappe (55 %), IIa vaisseau visible (43 %), IIb caillot (22 %), IIc taches pigmentées (10 %), III cratère propre (5 %).
+Q Concernant l'hypertension portale, quelles propositions sont exactes ?
++ Elle est définie par un gradient de pression veineuse hépatique (HVPG) supérieur à 5 mmHg | Vrai.
+- Elle devient cliniquement visible dès que l'HVPG dépasse 5 mmHg | Faux : elle n'est visible cliniquement qu'au-delà de 10 mmHg.
++ Les varices œsophagiennes correspondent à une anastomose entre la veine gastrique gauche et la veine azygos | Vrai.
+- La thrombose de la veine porte est une cause post-hépatique | Faux : c'est une cause pré-hépatique.
+- La circulation hyperkinétique associe une vasoconstriction systémique et une augmentation des résistances | Faux : vasodilatation systémique et baisse des résistances vasculaires.
+! HTP : HVPG > 5 mmHg, clinique > 10 ; varices œsophagiennes (gastrique gauche - azygos), tête de méduse (para-ombilicales), circulation hyperkinétique.
+Q Concernant l'ascite, quelles propositions sont exactes ?
++ Une ascite de grade 1 n'est visible qu'en imagerie | Vrai : échographie, scanner ou IRM.
++ La matité déclive et mobile est un signe d'ascite | Vrai : elle se déplace quand le patient se tourne.
+- Une ascite chyleuse correspond à la présence de bile dans le péritoine | Faux : c'est de la lymphe (liquide laiteux) ; la bile donne un cholépéritoine.
+- La ponction se fait dans le quadrant inférieur droit, au milieu de la ligne ombilic - épine iliaque | Faux : en fosse iliaque gauche, à la jonction des 2e et 3e tiers de la ligne ombilic - épine iliaque antéro-supérieure gauche.
+- La cirrhose donne typiquement un exsudat riche en protéines | Faux : la cirrhose donne un transsudat ; les tumeurs donnent des exsudats.
+! Ascite : grades 1 à 3, matité mobile, ponction en FIG ; transsudat (cirrhose) / exsudat (tumeur, tuberculose, pancréatite).
+Q Une femme de 35 ans, tabagique, appendicectomisée, prenant des AINS, consulte pour des douleurs de la fosse iliaque droite chroniques avec gonflement et gargouillements qui cèdent brutalement. Quelles propositions sont exactes ?
++ Il s'agit d'un syndrome de Koenig | Vrai : douleur de lutte contre une sténose iléale qui se lève brutalement.
++ Une maladie de Crohn est l'hypothèse principale | Vrai : terrain typique.
+- Ce terrain est typique de la rectocolite hémorragique | Faux : la RCH concerne plutôt l'homme de 30-40 ans, sevré du tabac, non appendicectomisé.
+- Une douleur pariétale se reconnaît par une douleur diminuée lors de la contraction des abdominaux (signe de Carnett) | Faux : le signe de Carnett est une douleur majorée par la contraction de la paroi.
+- La lésion siège dans le côlon sigmoïde | Faux : le syndrome de Koenig traduit une sténose de l'iléon terminal.
+! Syndrome de Koenig : sténose iléale (Crohn) ; signe de Carnett : douleur pariétale majorée par la contraction des abdominaux.
+Q Devant une douleur abdominale aiguë diffuse, quelles situations peuvent s'accompagner d'un abdomen souple alors que le patient va mal ?
++ Une ischémie mésentérique aiguë | Vrai : douleur intense avec un examen pauvre.
++ Une pancréatite aiguë grave | Vrai.
++ Un infarctus du myocarde | Vrai : cause extradigestive.
+- Une péritonite par perforation d'ulcère | Faux : elle donne une contracture (« ventre de bois »).
+- Une hernie étranglée | Faux : la tuméfaction herniaire est palpable et douloureuse.
+! Abdomen souple mais patient grave : ischémie mésentérique, pancréatite grave, causes extradigestives (infarctus, pneumopathie, dissection aortique).
+Q Concernant la prise en charge d'une hémorragie digestive haute, quelles propositions sont exactes ?
++ L'endoscopie est diagnostique et thérapeutique | Vrai.
++ L'érythromycine avant l'endoscopie améliore la visibilité de la muqueuse | Vrai : elle stimule la phase III du CMM et vide l'estomac.
+- L'endoscopie doit être réalisée chez un patient instable avant tout remplissage | Faux : on conditionne et stabilise d'abord le patient.
+- Une fistule aorto-digestive se diagnostique par une endoscopie en première intention | Faux : un scanner en urgence est demandé avant l'endoscopie.
+- La surveillance de la récidive précoce dure 2 heures | Faux : elle dure 48 à 72 heures (pouls, tension, conscience).
+! HD haute : conditionnement, IPP IV si ulcère, érythromycine, endoscopie < 12-24 h, surveillance 48-72 h.

@@ -1,0 +1,266 @@
+# Format : voir seed/p2-endocrino/2025-2026.txt. Source : Drive P2 corpo, UE 4 Dig / debrief / UE 4, « Retranscription Debriefing 2020-2021 UE 4 » (2 DP de 7 et 6 questions, SQI de 26 questions ; SQI Q2 inexistante, Q9 (classification de Hinchey, absente du cours actuel, corrigé incohérent) écartée).
+# « Point discuté » : corrigé étudiant corrigé dans 3 cas d'erreur manifeste (DP1 Q4, SQI Q3, SQI Q14) et signalé quand il surprend (SQI Q15, Q16). Q8 et Q12 : une proposition tronquée dans le débrief retirée.
+# DP Douleurs abdominales après le réveillon
+@ Madame S, 66 ans, consulte un lendemain de réveillon pour des douleurs abdominales.
+Q* Si les douleurs s'intègrent dans le cadre d'un syndrome ulcéreux, vous retiendrez :
+- Des douleurs à type de pyrosis | Faux. Le pyrosis (brûlure rétrosternale ascendante) est le signe du reflux gastro-œsophagien.
++ Des douleurs à type de crampes | Vrai. La douleur ulcéreuse est une crampe (ou faim douloureuse) épigastrique.
+- L'irradiation vers l'hypochondre gauche | Faux. La douleur ulcéreuse est épigastrique et n'a pas d'irradiation typique.
+- Le caractère post-prandial précoce | Faux. Elle est post-prandiale tardive et calmée par l'alimentation.
+- Leur caractère transfixiant | Faux. La douleur transfixiante oriente vers le pancréas.
+! Syndrome ulcéreux : crampe épigastrique, post-prandiale tardive, calmée par l'alimentation, rythmée et périodique (poussées de quelques semaines), sans irradiation typique.
+Q Si les douleurs s'intègrent dans le cadre d'un syndrome de reflux gastro-œsophagien, vous retenez :
+- Une irradiation descendante vers l'ombilic | Faux. La douleur du reflux est ascendante (pyrosis).
+- Le caractère transfixiant | Faux. C'est la douleur pancréatique.
++ Des douleurs à type de brûlures | Vrai. Brûlure rétrosternale.
+- Le soulagement par l'alimentation | Faux. C'est la douleur ulcéreuse qui est calmée par l'alimentation ; le reflux est favorisé par le repas et le décubitus.
++ Un pyrosis | Vrai. Brûlure rétrosternale ascendante, signe typique du reflux.
+! RGO : pyrosis (brûlure ascendante rétrosternale) et régurgitations, favorisés par l'antéflexion et le décubitus.
+Q* La patiente, après des repas très festifs, rapporte la veille l'apparition d'une douleur atroce à type d'étau sous la côte droite, qui s'étendait « comme une ceinture », « en bande », « vers l'arrière », très forte d'emblée mais augmentant en intensité, lui bloquant la respiration. Vous retenez le diagnostic de :
+- Colite cæcale infectieuse | Faux. Douleur de la fosse iliaque droite, avec diarrhée et fièvre.
+- Pancréatite aiguë | Faux. Douleur épigastrique transfixiante, calmée par l'antéflexion.
++ Colique biliaire | Vrai. Douleur de l'hypochondre droit en étau, brutale, irradiant vers l'épaule ou le dos, avec inhibition respiratoire, après un repas riche.
+- Infarctus du myocarde de topographie inférieure | Faux. À évoquer devant une douleur épigastrique, mais le tableau décrit est typique d'une colique biliaire.
+- Colique néphrétique | Faux. Douleur lombaire irradiant vers les organes génitaux, avec agitation.
+! Colique biliaire : douleur de l'hypochondre droit ou épigastrique, en étau, brutale, avec inhibition respiratoire (signe de Murphy), irradiant en bretelle vers l'épaule droite ou le dos.
+Q Un bilan biologique a été réalisé à son arrivée la veille : ALAT 8N, ASAT 6N, gamma-GT normales, phosphatases alcalines normales, bilirubine totale normale, TP normal. Il existe :
+- Une cirrhose | Faux. Rien ne l'évoque (TP normal, pas d'insuffisance hépatocellulaire).
+- Une hémolyse | Faux. Point discuté : le corrigé étudiant la cochait, mais la bilirubine normale et la prédominance des ALAT orientent vers une souffrance hépatocytaire, pas vers une hémolyse.
+- Une hépatite | Faux. Une cytolyse brève dans un contexte de colique biliaire évoque une migration lithiasique, pas une hépatite.
+- Une cholestase | Faux. Gamma-GT, PAL et bilirubine sont normales.
++ Une cytolyse | Vrai. Élévation des transaminases (ALAT > ASAT).
+! Cytolyse = élévation des transaminases ; cholestase = élévation des PAL et des gamma-GT (± bilirubine conjuguée).
+Q* Quand vous évaluez votre patiente le lendemain, la douleur s'est bien amendée sous antalgiques, elle est apyrétique, sans ictère, et le bilan biologique montre ALAT 2N, ASAT 3N, le reste est normal. Vous posez le diagnostic de :
++ Migration lithiasique | Vrai. Colique biliaire sans fièvre ni ictère avec cytolyse rapidement régressive.
+- Angiocholite | Faux. Triade douleur, fièvre puis ictère.
+- Cholécystite | Faux. Colique biliaire fébrile, sans ictère.
+- Hydrocholécyste | Faux. Le tableau évoque le passage d'un calcul dans la voie biliaire.
+! Colique biliaire + cytolyse rapidement régressive, sans fièvre ni ictère = migration lithiasique ; + fièvre = cholécystite ; + fièvre et ictère = angiocholite.
+Q Votre externe vous demande les arguments qui vous font évoquer une migration lithiasique :
++ L'absence d'ictère et de cholestase | Vrai selon le corrigé. Pas d'obstacle persistant de la voie biliaire principale.
++ Le type de douleur | Vrai. Colique biliaire typique.
++ Il s'agit d'une senior | Vrai. L'âge est un facteur de risque de lithiase.
++ La cytolyse rapidement régressive | Vrai. C'est la signature biologique de la migration d'un calcul.
++ Il s'agit d'une femme | Vrai. Le sexe féminin est un facteur de risque de lithiase cholestérolique.
+! Arguments : terrain (femme, âge, repas riche), colique biliaire typique, cytolyse brève et régressive, pas de fièvre ni d'ictère.
+Q Votre patiente va maintenant tout à fait bien ; elle est asymptomatique. Que proposez-vous pour la suite de la prise en charge ?
+- Un cathétérisme des voies biliaires par CPRE | Faux. Inutile chez une patiente asymptomatique sans obstacle persistant.
++ Des conseils diététiques | Vrai. Éviter les repas riches en graisses.
+- Des antibiotiques | Faux. Il n'y a pas d'infection.
++ Un avis chirurgical pour organisation d'une cholécystectomie | Vrai. La lithiase vésiculaire symptomatique se traite par cholécystectomie.
++ Une échographie de la vésicule | Vrai. Examen de première intention pour confirmer la lithiase vésiculaire.
+! Lithiase vésiculaire symptomatique (colique ou migration) : échographie puis cholécystectomie programmée.
+# DP Pancréatite aiguë en imagerie
+@ Un patient est hospitalisé pour une pancréatite aiguë. Plusieurs examens d'imagerie sont réalisés.
+Q Concernant le scanner ci-dessous, cochez les réponses exactes :
+% dig-2021-dp2-q1.jpg
++ Il s'agit d'une TDM réalisée après injection de produit de contraste | Vrai. Les vaisseaux et les reins sont rehaussés.
+- Cet examen montre une nécrose de la tête du pancréas | Faux. La glande se rehausse normalement.
++ Cet examen montre une infiltration liquidienne autour du pancréas | Vrai. Infiltration de la graisse péripancréatique.
+- Cet examen montre une dilatation du canal pancréatique | Faux. Pas de dilatation visible.
+- Cet examen montre une nécrose de la queue du pancréas | Faux. Pas de zone non rehaussée.
+! Pancréatite aiguë au scanner injecté : infiltration péripancréatique ; la nécrose est une zone de pancréas qui ne se rehausse pas.
+Q Sur les 2 coupes ci-dessous, le radiologue a signalé par des flèches une image anormale en rapport avec la pancréatite présentée par ce patient :
+% dig-2021-dp2-q2.jpg
++ Ces 2 coupes scanner, à gauche et à droite, ont été acquises respectivement avant et après injection | Vrai. Les vaisseaux ne sont rehaussés que sur la coupe de droite.
++ Cette image anormale est probablement un calcul biliaire | Vrai. Image spontanément dense dans le bas cholédoque : cause biliaire de la pancréatite.
++ L'image anormale est mieux visualisée sur l'acquisition faite avant injection | Vrai. Un calcul spontanément dense se voit mieux sans produit de contraste.
+- Sur la coupe scanner de gauche, l'image anormale apparaît spontanément hyperéchogène | Faux. En scanner on parle de densité (hyperdense) ; l'échogénicité concerne l'échographie.
+- D'après ces coupes scanner, l'image anormale mesure entre 3 et 4 cm environ | Faux. Il s'agit d'un petit calcul de quelques millimètres.
+! Un calcul radio-opaque se recherche sur l'acquisition sans injection ; vocabulaire : densité en TDM, échogénicité en échographie, signal en IRM.
+R Comment s'appelle le canal dans lequel se trouve l'image anormale signalée par les flèches ? (1 mot)
+= cholédoque; canal cholédoque; le cholédoque; voie biliaire principale
+! Le calcul est dans le cholédoque (voie biliaire principale), cause de la pancréatite aiguë biliaire.
+Q* Concernant la structure anatomique désignée par les flèches sur la coupe ci-contre :
+% dig-2021-dp2-q4.jpg
+- Il s'agit d'une branche biliaire | Faux. Les voies biliaires ne se rehaussent pas.
+- Son aspect est normal | Faux selon le corrigé.
+- Il s'agit d'une branche d'une veine sus-hépatique | Faux. Les veines sus-hépatiques convergent vers la veine cave inférieure, en haut et en arrière.
+- Il s'agit d'une branche artérielle | Faux. Les branches artérielles intrahépatiques sont fines.
++ Il s'agit d'une branche veineuse portale | Vrai. Branche intrahépatique du système porte, au centre du foie.
+! Reconnaître dans le foie : branches portales (hile, accompagnées des voies biliaires), veines sus-hépatiques (vers la veine cave inférieure).
+Q Les complications de la pathologie présentée par le patient l'amènent à avoir également l'examen ci-contre. Le radiologue signale la présence d'un calcul, qu'il a entouré sur l'image :
+% dig-2021-dp2-q5.jpg
+- Le calcul se trouve dans les voies biliaires intra-hépatiques gauches | Faux. Il est dans la voie biliaire extra-hépatique.
++ Il y a une dilatation des voies biliaires en amont du calcul | Vrai. Les voies biliaires sont dilatées au-dessus de l'obstacle.
++ La structure désignée par le chiffre 1 est l'abouchement du canal cystique | Vrai.
++ La structure désignée par le chiffre 3 est le canal pancréatique principal | Vrai. Canal de Wirsung.
+- La structure désignée par le chiffre 2 est le jéjunum | Faux. C'est le duodénum.
+! Bili-IRM : voies biliaires et canal pancréatique en hypersignal T2, calcul en hyposignal ; dilatation en amont d'un obstacle.
+Q* Quel type de produit de contraste utilise-t-on pour acquérir l'image de la question précédente (bili-IRM) ?
+- Un produit de contraste iodé | Faux. C'est le produit du scanner.
+- Un produit de contraste à base de gadolinium | Faux. La bili-IRM n'en a pas besoin.
+- Un produit de contraste baryté | Faux. Il sert aux opacifications digestives.
+- Des microbulles | Faux. C'est le produit de contraste de l'échographie.
++ Aucun produit de contraste | Vrai. La bili-IRM utilise le signal spontané des liquides (séquence très pondérée T2).
+! Bili-IRM (cholangio-IRM) = séquence pondérée T2 sans injection : la bile et le suc pancréatique apparaissent blancs.
+# SQI
+Q What are the criteria taken into account in the histological classification (WHO 2017) of neuroendocrine tumors of the digestive tract?
+- Size of the tumor | Faux. La taille sert au stade, pas à la classification histologique.
+- Mitotic count on 50 high power fields | Faux. Le compte mitotique se fait sur 10 champs (2 mm²), pas sur 50.
++ Morphological aspect (well or poorly differentiated) of the cellular proliferation | Vrai. Tumeur neuroendocrine bien différenciée ou carcinome neuroendocrine peu différencié.
++ Proliferative index | Vrai. Index de prolifération Ki-67 (et compte mitotique) : grade 1, 2 ou 3.
+- Localization along the digestive tract | Faux. Elle n'entre pas dans la classification histologique.
+! Classification OMS des néoplasies neuroendocrines digestives : différenciation (TNE bien différenciée / CNE peu différencié) et grade (Ki-67, mitoses).
+Q Les carcinomes malpighiens de l'œsophage :
++ Sont des carcinomes qui peuvent élaborer de la kératine | Vrai. Différenciation malpighienne (kératinisation, ponts d'union).
+- Sont des carcinomes qui forment des structures glandulaires | Faux. C'est l'adénocarcinome.
+- Sont des carcinomes in situ lorsqu'ils franchissent la lame basale | Faux. Point discuté : le corrigé étudiant inversait ; un carcinome in situ respecte la membrane basale.
+- Se développent sur des foyers de métaplasie intestinale de la muqueuse œsophagienne | Faux. Point discuté : la métaplasie intestinale (endobrachyœsophage) fait le lit de l'adénocarcinome.
++ Sont des carcinomes invasifs lorsque les cellules carcinomateuses infiltrent le chorion muqueux | Vrai. Franchissement de la membrane basale = carcinome invasif.
+! Œsophage : carcinome malpighien (kératine, ponts d'union) sur muqueuse malpighienne ; adénocarcinome (glandes, mucus) sur endobrachyœsophage.
+Q Un homme âgé de 60 ans est admis aux urgences pour des vomissements qui remontent à 48 h et des douleurs abdominales diffuses (EVA 3). Il n'a pas de défense ni de contracture et il signale un arrêt complet des matières et des gaz depuis 48 h, dans un contexte de constipation et d'amaigrissement récents, depuis un mois environ. Cliniquement il présente un ballonnement abdominal important et une pâleur des conjonctives. Quels sont les éléments en faveur d'une occlusion sur cancer colique ?
++ Pâleur des conjonctives | Vrai. Anémie évocatrice d'un saignement tumoral chronique.
++ Arrêt des matières et des gaz | Vrai. Signe d'occlusion.
++ Aspect fécaloïde des vomissements | Vrai. Vomissements tardifs et fécaloïdes des occlusions basses.
++ Amaigrissement récent | Vrai. Altération de l'état général d'un cancer.
++ Absence de signes de péritonite | Vrai selon le corrigé. Occlusion par obstruction, sans souffrance pariétale.
+! Occlusion colique sur cancer : début progressif, arrêt des matières et des gaz précoce, météorisme important, vomissements tardifs, contexte de troubles du transit, d'amaigrissement et d'anémie.
+Q À propos du parenchyme hépatique :
+- Le flux veineux est dirigé de la veine centrolobulaire vers les espaces portes | Faux. Le sang va des espaces portes vers la veine centrolobulaire.
++ Dans le lobule hépatique, le flux artériel est drainé par la veine centrolobulaire | Vrai. Le sang artériel et portal se mélange dans les sinusoïdes puis rejoint la veine centrolobulaire.
+- Le lobule hépatique est centré par l'espace porte | Faux. Le lobule classique est centré par la veine centrolobulaire.
++ L'acinus hépatique permet de décrire les modifications métaboliques et pathologiques du parenchyme hépatique | Vrai. Zones 1, 2 et 3 de l'acinus.
+- Le lobule portal a une forme triangulaire, avec un espace porte à chacun des sommets | Faux. Le lobule portal est centré par un espace porte, avec une veine centrolobulaire à chaque sommet.
+! Lobule classique (centré par la veine centrolobulaire), lobule portal (triangle centré par un espace porte), acinus (zones fonctionnelles).
+Q* The cells indicated in 1 are:
+% dig-2021-q06.jpg
+- Fibroblasts of the lamina propria | Faux. Les cellules désignées sont des cellules musculaires lisses.
+- Fibroblasts of the submucosae | Faux. On est dans l'axe des villosités, pas dans la sous-muqueuse.
+- Neurons of the submucosal plexus | Faux. Le plexus de Meissner est dans la sous-muqueuse.
++ Smooth muscle cells of the muscularis mucosae (m. de Brücke) | Vrai. Fibres musculaires lisses qui montent dans l'axe des villosités (muscle de Brücke).
+- Smooth muscle cells of the muscularis externa | Faux. La musculeuse est plus profonde.
+! Villosité intestinale : axe de chorion avec capillaires, chylifère central et fibres musculaires lisses issues de la musculaire muqueuse (muscle de Brücke).
+Q Quels sont les adénomes colorectaux qui présentent un risque plus élevé de transformation en carcinome invasif ?
++ Adénome avec foyers de dysplasie de haut grade | Vrai. La dysplasie de haut grade précède le carcinome.
+- Adénome tubuleux | Faux. C'est le moins à risque.
++ Adénome villeux | Vrai. Le contingent villeux augmente le risque.
+- Adénome avec foyers de dysplasie de bas grade | Faux. Moins à risque que la dysplasie de haut grade.
++ Adénome plan | Vrai selon le corrigé.
+! Risque de dégénérescence d'un adénome : taille, contingent villeux, dysplasie de haut grade.
+Q La constipation chronique :
+- Est 3 fois plus fréquente chez la femme | Faux selon le corrigé.
+- Est uniquement de type terminal | Faux. Elle peut être de transit (colique) ou terminale (distale), ou mixte.
++ Peut être favorisée par l'inactivité | Vrai. Sédentarité et alitement ralentissent le transit.
++ Est explorée par le test de transit colique (test aux pellets) et par manométrie anorectale | Vrai. Temps de transit colique (marqueurs radio-opaques) et manométrie anorectale.
+! Constipation : de transit ou terminale ; facteurs favorisants (sédentarité, médicaments dont les opiacés) ; explorations : temps de transit colique et manométrie anorectale.
+Q* What is the histological type of the most common malignant tumor of the body of the stomach?
+- Squamous carcinoma | Faux. C'est le cancer de l'œsophage malpighien ou du canal anal.
+- Tubular adenoma | Faux. C'est une tumeur bénigne.
++ Adenocarcinoma | Vrai. L'adénocarcinome est le cancer gastrique le plus fréquent.
+- Leiomyosarcoma | Faux. Tumeur mésenchymateuse rare.
+- Lymphoma | Faux. Le lymphome gastrique existe mais est bien plus rare.
+! Estomac : adénocarcinome (le plus fréquent), puis lymphome, GIST, tumeurs neuroendocrines.
+Q The vagus nerve:
++ Stimulates the release of gastrin by the gastric antrum | Vrai. Par le GRP des terminaisons vagales sur les cellules G.
++ Stimulates gastric acid secretion by the stomach | Vrai. Acétylcholine sur les récepteurs muscariniques M3 de la cellule pariétale.
++ Acts in synergy with gastrin to stimulate gastric acid secretion | Vrai. Potentialisation acétylcholine, gastrine et histamine.
+- Stimulates the release of somatostatin by D cells | Faux. Le vague freine la cellule D, ce qui lève l'inhibition.
+- Stimulates gastric acid secretion only during the cephalic phase | Faux. Il agit aussi pendant la phase gastrique (réflexes vago-vagaux de distension).
+! Sécrétion acide : acétylcholine (vague), gastrine (cellules G antrales) et histamine (cellules ECL) stimulent ; somatostatine inhibe.
+Q La diarrhée chronique :
++ Est majorée par l'incontinence anale | Vrai. L'incontinence aggrave le retentissement des selles liquides.
+- Est uniquement caractérisée par la présence de plus de 4 selles liquides par jour | Faux. On retient plus de 3 selles par jour ou un poids de selles supérieur à 300 g par jour, depuis plus de 4 semaines.
++ Est caractérisée par des selles graisseuses en cas d'insuffisance pancréatique exocrine | Vrai. Stéatorrhée par défaut de lipase.
+- Est caractérisée par un test au rouge carmin inférieur à 6 heures en cas de diarrhée sécrétoire | Faux. Un temps de transit court (< 6 h) signe la diarrhée motrice.
+! Diarrhée chronique : > 300 g/j de selles ou > 3 selles/j depuis > 4 semaines ; motrice (rouge carmin < 6 h), sécrétoire (persiste au jeûne), osmotique (cède au jeûne), malabsorption (stéatorrhée).
+Q À propos des glandes salivaires :
+- Les glandes sous-maxillaires sont très riches en tissu adipeux | Faux. C'est la parotide qui est riche en adipocytes.
++ Les glandes sublinguales ne possèdent pas de capsule | Vrai. Elles n'ont pas de vraie capsule.
++ Les glandes parotides possèdent des canaux striés | Vrai. Canaux striés à cellules riches en mitochondries.
+- Les glandes sous-maxillaires ne possèdent pas de capsule périphérique | Faux. La sous-maxillaire est encapsulée.
+- Les glandes sublinguales sont constituées d'acini totalement séreux | Faux. Elles sont à prédominance muqueuse.
+! Parotide : séreuse pure, riche en adipocytes ; sous-maxillaire : mixte à prédominance séreuse, encapsulée ; sublinguale : mixte à prédominance muqueuse, sans vraie capsule.
+Q Une femme de 30 ans présente une douleur abdominale brutale épigastrique à 3 h du matin. Pas de choc (TA 16/8), pouls à 90, pas d'anémie clinique ni extériorisée, ECG normal, EVA 8, tabagisme non sevré à 30 PA ; brûlures épigastriques depuis des années. Aux urgences : TA 15/9, pouls 90, température 37 °C, douleur intense dans tout l'abdomen, sonorité préhépatique à la percussion, nausées, contracture abdominale généralisée. Quelles sont les propositions vraies ?
++ Le tableau est typique d'un ulcère perforé | Vrai. Douleur épigastrique brutale « en coup de poignard », contracture et pneumopéritoine chez une patiente aux brûlures anciennes.
++ Le tabagisme est un facteur de risque chez cette patiente | Vrai. Le tabac favorise la maladie ulcéreuse.
+- Le tableau est typique d'une cholécystite perforée | Faux. La cholécystite donne une douleur fébrile de l'hypochondre droit.
+- La sonorité préhépatique n'a pas de valeur sémiologique | Faux. Elle évoque un pneumopéritoine (perforation d'organe creux).
++ Elle présente un tableau de péritonite | Vrai. Point discuté : absente du corrigé étudiant, mais une contracture abdominale généralisée définit la péritonite.
+! Ulcère perforé : douleur épigastrique brutale, contracture généralisée (« ventre de bois »), disparition de la matité préhépatique (pneumopéritoine).
+Q A woman, aged 82, has nausea and vomiting since 2 days. She is very thirsty. She describes a recent small mass of 3 cm in the inguinal area. In the case of an occlusion due to a strangulated hernia, which propositions are right?
++ She is dehydrated | Vrai. Vomissements et soif : déshydratation.
++ She vomits | Vrai. Les vomissements sont précoces dans l'occlusion du grêle.
++ She has no gas | Vrai. Arrêt des gaz.
++ The mass is painful | Vrai. Point discuté : non retenu par le corrigé étudiant, mais une hernie étranglée est douloureuse, tendue et irréductible.
++ She has no stools | Vrai. Arrêt des matières.
+! Hernie étranglée : tuméfaction douloureuse, irréductible, non impulsive à la toux, avec syndrome occlusif ; urgence chirurgicale.
+Q À l'examen clinique, quel(s) est/sont le(s) signe(s) en faveur d'une appendicite ?
+- Signe de Romberg | Faux. C'est un signe neurologique (équilibre).
++ Psoïtis à droite (signe du psoas) | Vrai. Douleur à la flexion contrariée de la hanche droite, surtout dans l'appendicite rétrocæcale.
++ Signe de Blumberg | Vrai. Dans le cours, douleur à droite provoquée par la palpation de la fosse iliaque gauche.
+- Signe de Rovsing | Faux selon le corrigé. Point discuté : le cours décrit ce même signe sous le nom de « signe de Blumberg ».
++ Défense au point de Mac Burney | Vrai. Signe local de l'appendicite.
+! Appendicite : douleur et défense au point de Mac Burney, psoïtis, douleur à droite au toucher rectal, fièvre modérée.
+Q Concernant les tumeurs stromales gastro-intestinales du tube digestif :
+- Elles se développent à partir des cellules musculaires lisses de la paroi digestive | Faux. Elles dérivent des cellules interstitielles de Cajal.
+- Elles sont plus fréquentes à l'étage colique | Faux. Elles sont surtout gastriques.
+- Leur caractère malin est affirmé sur l'infiltration tumorale de la sous-muqueuse | Faux. Le risque est évalué par la taille, le compte mitotique et la localisation.
++ L'expression immunohistochimique de CD117 par les cellules tumorales constitue un des principaux outils diagnostiques | Vrai. c-kit (CD117) et DOG1.
++ Leur potentiel de récidive est évalué sur une combinaison de critères, dont la taille tumorale et l'index mitotique | Vrai. Avec la localisation.
+! GIST : tumeur mésenchymateuse la plus fréquente du tube digestif, cellules de Cajal, CD117+ ; pronostic = taille, mitoses, localisation.
+Q The control of the salivary secretion is:
+- Only under the control of the sympathetic nerves | Faux. Il est surtout parasympathique.
+- Only reflex | Faux. Il existe aussi une composante conditionnée (vue, odeur).
+- Only under the control of hormones of the gastro-intestinal tract | Faux. Le contrôle est nerveux.
++ Essentially under the control of the parasympathetic nerves | Vrai. Le parasympathique stimule une salive abondante et fluide.
++ Essentially of neural origin | Vrai. Pas de contrôle hormonal majeur.
+! Sécrétion salivaire : contrôle essentiellement nerveux, surtout parasympathique (réflexes innés et conditionnés).
+Q About the following photography:
+% dig-2021-q19.jpg
+- The epithelium of the layer 1 is made of enterocytes and goblet cells | Faux. C'est un épithélium gastrique à cellules à pôle muqueux fermé.
++ The layer 2 is part of the mucosae | Vrai. Couche des glandes, dans le chorion de la muqueuse.
++ The layer 1 is called foveola | Vrai. Couche des cryptes (foveolae).
+- The layer 4 emits plicae to enhance surface area | Faux. La sous-muqueuse forme des plis gastriques, mais ce n'est pas la fonction décrite par l'item.
++ The layer 3 is systematized in 2 layers | Vrai selon le corrigé.
+! Muqueuse fundique : couche des cryptes (fovéoles) peu profonde et couche des glandes épaisse (cellules pariétales et principales).
+Q Une femme de 19 ans est admise aux urgences à la suite d'un accident de ski. Quel(s) élément(s) doi(ven)t faire évoquer un traumatisme splénique ?
++ Tachycardie | Vrai. Signe d'hémorragie.
+- Douleur à la palpation de l'hypochondre droit | Faux. La rate est dans l'hypochondre gauche.
++ Hémopéritoine à l'échographie | Vrai. Épanchement intrapéritonéal à l'échographie FAST.
+- Nausées | Faux. Signe non spécifique.
++ Fractures de K7/K8/K9 gauches | Vrai. Les fractures des dernières côtes gauches font rechercher une lésion splénique.
+! Traumatisme de la rate : douleur de l'hypochondre gauche, fractures costales basses gauches, hémopéritoine, signes de choc hémorragique.
+Q Which tumors of the digestive tract correspond to mesenchymal tumors?
++ Gastro-intestinal stromal tumors | Vrai. Tumeur mésenchymateuse la plus fréquente du tube digestif.
++ Liposarcoma | Vrai. Tumeur maligne du tissu adipeux.
+- Papilloma | Faux. Tumeur épithéliale bénigne.
++ Angioma | Vrai. Tumeur vasculaire bénigne.
+- Well differentiated neuroendocrine tumor | Faux. Tumeur épithéliale.
+! Tumeurs mésenchymateuses : GIST, léiomyome, lipome / liposarcome, angiome / angiosarcome ; épithéliales : adénome, papillome, carcinome, tumeurs neuroendocrines.
+Q Gastric secretion parietal cells:
+- Release H+ and the extrinsic factor of Castle | Faux. Elles sécrètent le facteur intrinsèque.
++ Are stimulated by acetylcholine to release H+ | Vrai. Récepteur muscarinique M3.
++ Are inhibited by somatostatin | Vrai. La somatostatine freine la sécrétion acide.
+- Are hypertrophic in Biermer's disease | Faux. Elles sont détruites (gastrite atrophique auto-immune).
+- Are inhibited by gastrin | Faux. La gastrine les stimule.
+! Cellule pariétale : HCl (pompe H+/K+ ATPase) et facteur intrinsèque ; stimulée par acétylcholine, gastrine et histamine, inhibée par la somatostatine.
+Q À propos du parenchyme hépatique :
+- Les sinusoïdes veineux et les canalicules biliaires sont disposés sur les mêmes faces hépatocytaires | Faux. Pôle vasculaire (sinusoïdes) et pôle biliaire (canalicules) sont sur des faces différentes.
++ L'espace de Disse est la zone d'échange protéique entre le flux sanguin et les hépatocytes | Vrai.
+- Entre les travées hépatocytaires, les canalicules biliaires ont une paroi constituée d'un épithélium pavimenteux | Faux. Les canalicules n'ont pas de paroi propre : ils sont limités par la membrane des hépatocytes.
++ Les cellules de Ito (ou cellules étoilées) interviennent dans la régulation du flux sanguin des sinusoïdes hépatiques | Vrai selon le corrigé.
++ Au niveau des travées hépatocytaires, les sinusoïdes veineux sont fenêtrés | Vrai. Endothélium fenêtré sans membrane basale continue.
+! Sinusoïde : endothélium fenêtré, cellules de Kupffer ; espace de Disse (échanges, cellules de Ito) ; canalicule biliaire limité par les hépatocytes.
+Q* The following photography is from:
+% dig-2021-q24.jpg
+- Oesophagus | Faux. Épithélium malpighien, absent ici.
+- Jejunum | Faux. Pas de villosités.
+- Duodenum | Faux. Pas de villosités ni de glandes de Brunner.
++ Colon | Vrai. Muqueuse plane à glandes droites riches en cellules caliciformes, sans villosités.
+- Fundus | Faux. Pas de cryptes ni de glandes fundiques.
+! Côlon : pas de villosités ni de valvules conniventes, glandes de Lieberkühn profondes et riches en cellules caliciformes.
+Q Le côlon :
++ Est un organe moteur | Vrai. Brassage et propulsion (mouvements de masse).
++ A une activité enzymatique bactérienne | Vrai. Fermentation par le microbiote.
++ Intervient dans l'équilibre hydroélectrolytique de l'organisme | Vrai. Réabsorption d'eau et de sodium.
+- Produit des acides gras à chaîne longue | Faux. La fermentation produit des acides gras à chaîne courte.
++ Intervient dans l'encéphalopathie du cirrhotique | Vrai. Production d'ammoniac par les bactéries coliques.
+! Côlon : motricité, absorption d'eau et d'électrolytes, fermentation bactérienne (acides gras à chaîne courte, ammoniac).
+Q Concernant les hernies :
++ La hernie funiculaire est une hernie indirecte | Vrai. Hernie oblique externe dans le canal péritonéo-vaginal.
+- Les hernies crurales ne s'étranglent pratiquement jamais | Faux. Ce sont celles qui s'étranglent le plus.
++ Les hernies crurales sont plus fréquentes chez la femme que chez l'homme | Vrai.
++ Toutes les formes peuvent être responsables d'une occlusion | Vrai. Par étranglement.
++ La hernie crurale est plus fréquente chez l'adulte que chez l'enfant | Vrai.
+! Hernie crurale : femme âgée, risque élevé d'étranglement ; hernie inguinale indirecte (oblique externe) : congénitale, canal péritonéo-vaginal.

@@ -1,0 +1,127 @@
+# SQI
+% Facile
+Q* Par rapport à l'arcade crurale, où se développe une hernie crurale ?
+- Au-dessus, dans le canal inguinal | Faux : c'est la hernie inguinale.
++ En dessous, vers le triangle de Scarpa | Vrai : elle glisse le long des vaisseaux fémoraux.
+- Au niveau de l'ombilic | Faux : c'est une hernie ombilicale.
+- Sous une cicatrice opératoire | Faux : c'est une éventration.
+! Hernie inguinale : au-dessus de l'arcade crurale (canal inguinal) ; hernie crurale : en dessous (triangle de Scarpa).
+Q* Quel est l'organe le plus souvent lésé lors d'un traumatisme fermé de l'abdomen ?
++ La rate | Vrai : organe fragile, souvent associé à des fractures de côtes (environ 25 %).
+- Le pancréas | Faux : organe profond, rarement touché (guidon de vélo).
+- Le grêle | Faux : les organes creux sont moins souvent atteints que les organes pleins.
+- Le rein | Faux : moins fréquent que la rate et le foie.
+- Le diaphragme | Faux : atteinte rare.
+! Organes pleins >> creux : rate, foie, rétropéritoine, rein, puis organes creux.
+Q* Quelle est la règle des « trois 90 » chez un traumatisé ?
++ Pouls > 90/min, PA systolique < 90 mmHg, SaO2 < 90 % | Vrai : signes de gravité.
+- Pouls < 90/min, PA systolique > 90 mmHg, SaO2 > 90 % | Faux : ce sont des valeurs rassurantes.
+- Fréquence respiratoire > 90/min, glycémie > 90 mg/dL, âge > 90 ans | Faux : ce ne sont pas les critères du cours.
+- Glasgow < 9, PA systolique < 90 mmHg, température < 35 °C | Faux : ce n'est pas la règle des trois 90.
+! Trois 90 : tachycardie > 90, hypotension < 90 de systolique, désaturation < 90 %.
+Q* Quelles sont les trois grandes causes de la grande majorité (90 %) des occlusions intestinales ?
++ Hernies, brides postopératoires, tumeurs | Vrai.
+- Volvulus, bézoards, fécalomes | Faux : causes plus rares.
+- Invagination, iléus biliaire, maladie de Crohn | Faux : causes plus rares chez l'adulte.
+- Diverticule de Meckel, endométriose, malrotation | Faux : causes rares.
+! 90 % des occlusions : hernies, cicatrices et brides postopératoires, tumeurs.
+Q* Chez un patient en occlusion, quelle est la couleur attendue de vomissements fécaloïdes ?
+- Clairs | Faux : vomissements gastriques.
+- Jaunes | Faux : vomissements bilieux.
+- Verts | Faux : vomissements d'origine intestinale haute (bile transformée).
++ Marron | Vrai : l'obstacle est bas.
+! Plus l'obstacle est bas, plus les vomissements sont foncés : clairs, jaunes, verts, marron (fécaloïdes).
+% Moyen
+Q Concernant la hernie inguinale non compliquée, quelles propositions sont exactes ?
++ Elle augmente de volume à l'effort ou à la toux | Vrai.
++ Elle est réductible et peu douloureuse | Vrai.
+- Elle nécessite une échographie systématique | Faux : le diagnostic est clinique, l'échographie est réservée au doute.
+- Chez l'adulte, la réparation se fait sans prothèse pour éviter les récidives | Faux : la prothèse (mèche) diminue fortement le risque de récidive.
+- Elle s'examine uniquement en position couchée | Faux : on examine debout puis couché.
+! Hernie inguinale : tuméfaction impulsive à la toux, réductible ; examen debout puis couché ; prothèse chez l'adulte.
+Q Quels éléments orientent vers une hernie inguinale étranglée ?
++ Une tuméfaction non réductible | Vrai.
++ Une douleur maximale au niveau du collet | Vrai.
+- Une tuméfaction impulsive à la toux et réductible | Faux : c'est la hernie non compliquée.
++ Des nausées et vomissements | Vrai : syndrome occlusif.
+- Une fièvre élevée au premier plan | Faux : ce n'est pas un signe décrit de l'étranglement simple.
+! Hernie étranglée = urgence : douloureuse, non réductible, occlusion (vomissements, arrêt du transit, déshydratation), silence auscultatoire.
+Q Concernant les mécanismes des traumatismes de l'abdomen, quelles propositions sont exactes ?
++ La décélération brutale arrache les organes lourds de leurs attaches vasculaires | Vrai : foie et rate.
++ Un choc sur un guidon de vélo expose à une lésion du pancréas | Vrai.
+- Un accident de voiture avec ceinture expose surtout à une lésion de la rate | Faux : la ceinture expose surtout aux lésions des viscères creux (grêle, côlon).
+- Les lésions d'organes creux sont toujours visibles sur le scanner d'admission | Faux : environ 10 % de faux négatifs (grêle, côlon).
+- Les traumatismes de l'abdomen représentent plus d'un tiers des admissions aux urgences | Faux : moins de 5 %.
+! Mécanismes : décélération (foie, rate, vaisseaux), choc direct (rate), guidon (pancréas), ceinture (viscères creux).
+Q Concernant le traitement non opératoire d'un traumatisme abdominal chez un patient stable, quelles conditions sont nécessaires ?
++ Une pression artérielle stable ou stabilisée | Vrai.
++ Une surveillance rapprochée en milieu chirurgical | Vrai : un examen toutes les 4 à 6 heures pendant 24 heures.
++ La possibilité d'une embolisation à tout moment | Vrai.
+- L'absence de scanner pour limiter l'irradiation | Faux : le scanner doit être disponible en permanence.
+- Une chirurgie possible seulement le lendemain | Faux : la chirurgie doit être possible à tout moment (moins de 30 minutes).
+! 80 % des traumatismes abdominaux sont surveillés : PA stable, pas de doute sur une autre lésion, surveillance, scanner, embolisation et chirurgie disponibles.
+Q Concernant l'iléus paralytique, quelles propositions sont exactes ?
++ Il n'y a pas d'obstacle mécanique | Vrai.
++ On observe un silence auscultatoire | Vrai : intestin paralysé.
+- Il impose une chirurgie en urgence | Faux : il relève d'un traitement médical, avec un faible risque de nécrose.
++ Une hypokaliémie peut le provoquer | Vrai.
+- Il ne s'observe jamais après une laparotomie | Faux : la paralysie postopératoire en est une cause.
+! Iléus paralytique : pas d'obstacle ; causes : hypokaliémie, postopératoire, colique néphrétique, pancréatite, traumatisme médullaire, morphine.
+% Difficile
+Q Un homme de 75 ans consulte pour un ballonnement abdominal majeur, un arrêt des matières et des gaz depuis 3 jours, des vomissements tardifs et un amaigrissement récent. Quelles propositions sont exactes ?
++ Une occlusion colique sur cancer est la première hypothèse | Vrai : sujet âgé, ballonnement important, vomissements tardifs, amaigrissement.
+- Des vomissements précoces et abondants seraient plus évocateurs d'une occlusion colique que d'une occlusion du grêle | Faux : ils évoquent une occlusion du grêle.
++ Le scanner précise la cause et les conséquences de l'occlusion | Vrai.
+- La sonde nasogastrique est contre-indiquée | Faux : elle est essentielle, pour réduire la distension et éviter l'inhalation.
+- Une alimentation orale précoce aide à lever l'obstacle | Faux : le patient doit rester à jeun strict.
+! Occlusion colique : sujet âgé, cancer, ballonnement important, vomissements tardifs ; SNG, à jeun, perfusion, scanner.
+Q Concernant les signes radiologiques et le traitement d'une occlusion, quelles propositions sont exactes ?
++ Sur une radiographie simple, les niveaux hydroaériques du grêle sont plus larges que hauts | Vrai : aspect en « pile d'assiettes ».
+- Les niveaux hydroaériques coliques sont plus larges que hauts | Faux : ils sont plus hauts que larges, avec des haustrations.
+- Un cancer sigmoïdien obstructif doit toujours être opéré sans délai | Faux : une prothèse endoscopique peut lever l'occlusion avant le traitement radical.
++ En cas d'intestin nécrosé ou très inflammatoire, une stomie temporaire est souvent préférable à une anastomose | Vrai.
+- Le traitement d'une diverticulite sténosante repose sur l'immunosuppression | Faux : l'inflammation diverticulaire se traite par antibiotiques IV ; l'immunosuppression concerne le Crohn.
+! Grêle : niveaux plus larges que hauts ; côlon : plus hauts que larges ; prothèse endoscopique possible ; stomie si intestin fragile.
+Q Concernant la rate et le foie traumatisés, quelles propositions sont exactes ?
++ Après une splénectomie, le risque d'infection fulminante (OPSI) justifie vaccination et antibiotiques prolongés | Vrai.
++ L'embolisation splénique proximale par coil diminue le risque de splénectomie | Vrai.
+- Le packing périhépatique est inefficace car la circulation hépatique est à haute pression | Faux : elle est à basse pression, la compression arrête rapidement le saignement.
+- L'hémobilie correspond à une fuite de bile dans la cavité péritonéale | Faux : c'est un passage de sang dans les voies biliaires.
+- La splénectomie est sans conséquence chez l'enfant de moins de 5 ans | Faux : l'enfant reste immunodéprimé toute sa vie.
+! Rate : ne pas opérer si possible, embolisation, risque d'OPSI ; foie : packing, complications (hémobilie, bilome, hématome sous-capsulaire).
+Q Concernant les éventrations, quelles propositions sont exactes ?
++ Elles résultent de la rupture d'une cicatrice opératoire | Vrai.
++ Un abcès postopératoire et l'obésité les favorisent | Vrai.
+- Le scanner est indispensable au diagnostic | Faux : le diagnostic est clinique ; le scanner aide à planifier la réparation.
+- Les éventrations latérales sont plus simples à réparer que les médianes | Faux : les éventrations latérales sont plus compliquées.
+- Un pneumopéritoine préopératoire est utile pour les petites éventrations | Faux : il sert aux grosses éventrations, pour augmenter la capacité de la cavité abdominale.
+! Éventration : clinique ; scanner pour la stratégie ; pneumopéritoine préopératoire pour les grosses ; prothèse non résorbable.
+# DP Occlusion d'une patiente âgée
+@ Une femme de 84 ans est amenée aux urgences pour des vomissements abondants depuis la veille et des douleurs abdominales en crises. Elle a été opérée d'une appendicectomie il y a 50 ans.
+Q Quels éléments de l'examen clinique recherchez-vous en priorité ?
++ Les orifices herniaires, à la recherche d'une hernie étranglée | Vrai : en particulier crurale chez la femme âgée.
++ Les cicatrices abdominales | Vrai : une bride peut causer l'occlusion.
++ Des signes de déshydratation | Vrai : vomissements et troisième secteur.
+- Un signe de Murphy | Faux : il oriente vers une origine biliaire.
+- Un signe de De Bakey | Faux : il concerne l'anévrisme de l'aorte abdominale.
+! Devant une occlusion : orifices herniaires, cicatrices, ballonnement, ondulations péristaltiques, déshydratation, toucher rectal.
+Q* Les vomissements sont verts et précoces, l'abdomen est peu distendu, l'auscultation trouve des bruits hydroaériques diminués. Quel niveau d'occlusion évoquez-vous ?
++ Une occlusion du grêle | Vrai : vomissements précoces, abondants, abdomen peu ballonné.
+- Une occlusion colique basse | Faux : ballonnement important, vomissements tardifs et fécaloïdes.
+- Un iléus paralytique sur hypokaliémie | Faux : pas de douleurs en crises dans un iléus paralytique.
+- Un fécalome rectal | Faux : occlusion basse.
+! Occlusion du grêle : vomissements précoces, douleurs en crises, ballonnement modéré ; cause fréquente : bride ou hernie.
+Q On découvre une tuméfaction de 3 cm, douloureuse et irréductible, sous l'arcade crurale droite. Quelles propositions sont exactes ?
++ Il s'agit probablement d'une hernie crurale étranglée | Vrai.
++ C'est une urgence chirurgicale | Vrai : l'intestin étranglé souffre, il faut éviter la nécrose.
+- Une réduction manuelle forcée est la règle | Faux : une hernie étranglée ne se réduit pas, elle s'opère.
+- La hernie crurale est plus fréquente chez l'homme jeune | Faux : elle est plus fréquente chez la femme âgée.
+- L'absence de fièvre élimine l'étranglement | Faux : l'occlusion est habituellement non fébrile.
+! Hernie crurale étranglée : femme âgée, tuméfaction douloureuse irréductible sous l'arcade crurale, occlusion ; chirurgie en urgence.
+Q Quelles mesures de prise en charge initiale sont adaptées ?
++ Mise à jeun strict | Vrai.
++ Pose d'une sonde nasogastrique en aspiration | Vrai : décompression et prévention de l'inhalation.
++ Perfusion adaptée à l'ionogramme | Vrai : déshydratation et pertes digestives.
+- Traitement oral des douleurs | Faux : l'absorption digestive est impossible, la voie est intraveineuse.
+- Retour à domicile avec laxatifs | Faux : l'hospitalisation est obligatoire.
+! Occlusion : hospitalisation, à jeun, SNG, perfusion IV selon l'ionogramme, antalgiques IV, sonde urinaire pour la diurèse.

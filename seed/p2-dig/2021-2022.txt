@@ -1,0 +1,227 @@
+# Format : voir seed/p2-endocrino/2025-2026.txt. Source : Drive P2 corpo, UE 4 Dig / debrief / UE 4, « Retranscription Debriefing 2021-2022 UE 4 » (DP traumatisme de 10 questions, DP imagerie de 4 questions, SQI de 17 questions).
+# « SQI Q12 » : proposition « colo-polypectomy » du débrief lue « colo-proctectomy » (pièce opératoire, comme dans l'épreuve officielle 2023-2024).
+# DP Chute à ski
+@ Une jeune femme de 24 ans est amenée par les pompiers à la suite d'une chute en station survenue deux heures auparavant environ. Elle se plaint de douleurs abdominales et thoraciques. Lorsque vous l'examinez, elle est encore en tenue de ski sur un brancard. Elle est porteuse d'un collier cervical.
+Q* Vous êtes le médecin urgentiste avec l'infirmière. Remettre les premiers gestes à réaliser dans le bon ordre : (1) lui faire enlever sa veste, vérifier la respiration thoracique, prendre la tension artérielle, le pouls et la saturation en oxygène ; (2) vérifier sommairement sa fonction neurologique : symétrie et taille des pupilles, capacité à bouger les membres ; (3) vérifier que la colonne est droite, qu'elle parle et respire normalement ; (4) faire un examen complet déshabillée : neurologique, thoracique, abdominal et des membres ; (5) la recouvrir d'une couverture pour éviter l'hypothermie.
+- Gestes 1, 2, 3, 4, 5 | Faux. On commence par les voies aériennes et le rachis (A).
+- Gestes 4, 5, 1, 2, 3 | Faux. L'examen complet vient après les fonctions vitales.
++ Gestes 3, 1, 2, 4, 5 | Vrai. A (voies aériennes, rachis cervical), B-C (respiration, circulation), D (neurologique), E (exposition puis protection de l'hypothermie).
+- Gestes 2, 3, 1, 4, 5 | Faux. Le neurologique (D) vient après A, B et C.
+- Toutes les propositions sont fausses | Faux.
+! Protocole ABCDE : Airway avec protection du rachis cervical, Breathing, Circulation, Disability (neurologique), Exposure (déshabiller, puis réchauffer).
+Q Quels sont les signes qui doivent faire immédiatement envisager son transfert au déchocage ou au bloc opératoire ?
+- TAS 100 mmHg | Faux. Pas de critère de gravité.
++ TAS 80 mmHg | Vrai. Hypotension : choc hémorragique possible.
++ Glasgow Coma Score 7 | Vrai. Coma (GCS ≤ 8).
++ FC 140/min | Vrai. Tachycardie majeure.
++ Température à 35 °C | Vrai. L'hypothermie aggrave la coagulopathie (triade létale).
+! Critères de gravité d'un traumatisé : instabilité hémodynamique, détresse respiratoire, GCS ≤ 8, hypothermie.
+Q Au déchocage, quels sont les deux examens indispensables ?
++ Échographie FAST | Vrai. Recherche d'un épanchement péritonéal, péricardique ou pleural au lit.
+- Gastroscopie | Faux. Pas d'indication.
++ Radio pulmonaire de face couché | Vrai. Recherche d'un pneumothorax ou d'un hémothorax.
+- Radio pulmonaire de face et de profil | Faux. Impossible chez un patient instable couché.
+- IRM | Faux. Examen long, non adapté au déchocage.
+! Au déchocage : échographie FAST et radio du thorax de face couché ; scanner corps entier seulement chez un patient stabilisé.
+Q En cas de traumatisme de l'abdomen, quels sont les éléments biologiques qui participent au cercle vicieux mortel de l'hémorragie ?
+- Hypocalcémie | Faux selon le corrigé.
++ Acidose | Vrai. Élément de la triade létale.
+- Alcalose | Faux. C'est l'acidose.
++ Coagulopathie | Vrai. Élément de la triade létale.
+- Hypercalcémie | Faux.
+! Triade létale du choc hémorragique : hypothermie, acidose, coagulopathie.
+Q Chez un traumatisé, quels sont les principaux traitements chirurgicaux du damage control ?
+- Filet périsplénique | Faux. Geste conservateur, pas une technique de damage control.
++ Splénectomie totale | Vrai. Geste rapide d'hémostase sur une rate qui saigne.
+- Hépatectomie totale | Faux. Impossible (le foie est vital).
++ Tamponnement périhépatique | Vrai. Packing du foie.
++ Laparostomie aspirative | Vrai. Abdomen laissé ouvert, fermeture différée.
+! Damage control : chirurgie écourtée d'hémostase (splénectomie, packing hépatique) et laparostomie, puis réanimation et chirurgie définitive différée.
+Q La patiente, une fois réchauffée, a un examen neurologique et respiratoire normal : FR 12/min, pouls 78/min, TA 120/80 mmHg, pas de pâleur des conjonctives. Dans l'hypochondre droit, on voit un hématome en cocarde (lié au bâton de ski) et une douleur spontanée (EVA 4) aggravée à la palpation, avec de vives douleurs à la palpation des côtes K10-K12 droites. Quel examen morphologique prescrire ?
++ Une échographie FAST | Vrai selon le corrigé.
+- Un scanner de l'abdomen | Faux. Chez un traumatisé à haute énergie, on fait le scanner corps entier.
++ Un scanner corps entier | Vrai. Patiente stable : bilan lésionnel complet par scanner injecté.
+- Une IRM | Faux. Pas d'indication en urgence.
+- Aucun de ces examens | Faux.
+! Traumatisé stable : scanner corps entier injecté (body-scanner).
+Q Le scanner corps entier injecté montre l'absence de lésion céphalique, du rachis et thoracique. Il révèle des fractures étagées de K9 à K11 ainsi qu'un hématome intrahépatique du foie droit de 8 cm de diamètre. Quelles propositions sont vraies ?
++ Il faut rechercher soigneusement un pneumopéritoine car l'ecchymose pariétale entraîne un risque 9 fois plus élevé de lésions digestives | Vrai. L'ecchymose pariétale (« signe de la ceinture ») fait rechercher une lésion d'organe creux.
++ S'il existe une extravasation de produit de contraste au temps artériel, l'embolisation d'une branche de l'artère hépatique droite sera effectuée | Vrai. Traitement non opératoire avec embolisation.
+- Il existe une indication opératoire | Faux. Patiente stable : traitement non opératoire.
+- La patiente peut rentrer à domicile avec une ordonnance d'antalgiques et un scanner de contrôle dans 7 jours | Faux. Une lésion hépatique impose une surveillance hospitalière.
++ La patiente devra être surveillée en soins intensifs ou en chirurgie | Vrai. Surveillance clinique et biologique rapprochée.
+! Traumatisme hépatique chez un patient stable : traitement non opératoire, embolisation en cas de fuite artérielle, surveillance en milieu chirurgical.
+Q La patiente est surveillée en chirurgie. Quelles sont les complications possibles du traitement non opératoire de ce traumatisme hépatique ?
++ Hémorragie secondaire | Vrai.
++ Péritonite | Vrai. Biliaire ou par lésion digestive méconnue.
++ Hématome sous-capsulaire hépatique | Vrai.
++ Hémobilie | Vrai. Communication vasculo-biliaire.
++ Abcès du foie | Vrai. Surinfection de l'hématome.
+! Complications du traitement non opératoire d'un traumatisme hépatique : hémorragie secondaire, hémobilie, bilome et péritonite biliaire, abcès.
+Q* Quel est le nombre de décès par traumatisme par an en France ?
+- 5 000 | Faux.
+- 10 000 | Faux.
++ 35 000 | Vrai. Le cours retient environ 37 000 décès par traumatisme et par an.
+- 60 000 | Faux.
+- 100 000 | Faux.
+! Environ 37 000 décès par traumatisme par an en France.
+Q* Quelles sont les causes de décès des patients traumatisés ?
+- Neurologique 20 %, hémorragie 70 %, autres 10 % | Faux.
+- Neurologique 30 %, hémorragie 40 %, autres 30 % | Faux.
+- Neurologique 40 %, hémorragie 30 %, autres 30 % | Faux.
++ Neurologique 50 %, hémorragie 40 %, autres 10 % | Vrai. Neurotraumatismes 40-50 %, hémorragie 30-40 % (2/3 abdominale), autres 10-20 %.
+- Toutes les propositions sont fausses | Faux.
+! Décès des traumatisés : neurologiques (40-50 %), hémorragiques (30-40 %, aux deux tiers abdominaux), autres.
+# DP Obstruction biliaire en imagerie
+@ Madame P.R., 74 ans, est hospitalisée dans un contexte de douleurs de l'hypochondre droit et de syndrome inflammatoire biologique avec cytolyse et cholestase associées à une hyperbilirubinémie. Une imagerie a été réalisée.
+Q Concernant les explorations en imagerie chez cette patiente, quelles sont les propositions exactes ?
+% dig-2022-q11.jpg
++ Une échographie aurait aussi pu permettre de rechercher des anomalies en rapport avec le contexte clinique de cette patiente | Vrai. Examen de première intention devant une douleur de l'hypochondre droit et une cholestase.
++ L'imagerie montrée dans l'énoncé est une TDM | Vrai. Coupe axiale scanographique.
+- L'imagerie montrée dans l'énoncé est une IRM | Faux. Les os sont blancs, l'aspect est celui d'un scanner.
+- L'imagerie montrée dans l'énoncé a été réalisée sans injection de produit de contraste | Faux. Les vaisseaux sont rehaussés.
++ L'imagerie montrée dans l'énoncé a été réalisée avec injection de produit de contraste | Vrai. Vaisseaux et parenchymes rehaussés.
+! Douleur de l'hypochondre droit avec cholestase : échographie en première intention ; scanner injecté ou bili-IRM ensuite.
+Q Chez cette patiente, on suspecte qu'une obstruction biliaire est responsable du tableau clinique. Quelles sont les causes possibles d'obstruction biliaire qu'on peut rechercher par l'imagerie montrée dans l'énoncé ?
++ Une lithiase cholédocienne | Vrai. Cause la plus fréquente d'obstruction.
++ Une tumeur des voies biliaires | Vrai. Cholangiocarcinome.
++ Une tumeur de la tête du pancréas | Vrai. Compression du cholédoque.
+- Une hépatite virale | Faux. Pas d'obstacle : diagnostic biologique.
+- Une maladie de Gilbert | Faux. Hyperbilirubinémie non conjuguée sans obstacle.
+! Causes d'obstruction de la voie biliaire principale : lithiase, cancer de la tête du pancréas, cholangiocarcinome.
+Q Concernant les deux structures tubulaires entourées sur la coupe, cochez la ou les réponses justes :
+% dig-2022-q13.jpg
+- L'une de ces deux structures est une branche artérielle | Faux. Les artères intrahépatiques sont fines.
+- L'une de ces deux structures est une branche veineuse sus-hépatique | Faux. Les veines sus-hépatiques ne cheminent pas avec les voies biliaires.
++ L'une de ces deux structures est une branche portale | Vrai. Rehaussée par le produit de contraste.
++ L'une de ces deux structures est une branche biliaire | Vrai. Voie biliaire dilatée, non rehaussée, le long de la branche portale.
+- L'une de ces deux structures est une branche nerveuse | Faux.
+! Dans le foie, les voies biliaires cheminent avec les branches portales (pédicules glissoniens) ; une voie biliaire dilatée donne une image en « double canon ».
+Q Toujours à propos de la même coupe :
+% dig-2022-q13.jpg
+- La structure hyperdense est pathologique | Faux. C'est la branche portale rehaussée, normale.
++ La structure hypodense est pathologique | Vrai. Voie biliaire dilatée.
++ La structure pathologique est de densité liquidienne | Vrai. Bile.
+- La structure pathologique est rehaussée par le produit de contraste | Faux. La bile ne se rehausse pas.
++ La structure pathologique est une voie biliaire dilatée | Vrai.
+! Voie biliaire dilatée au scanner : structure tubulaire hypodense, liquidienne, non rehaussée, parallèle à une branche portale.
+# SQI
+Q* À propos des glandes salivaires :
+- Les glandes parotides ne sont pas entourées d'une capsule | Faux. La parotide est encapsulée.
++ Les glandes sous-maxillaires sont entourées d'une capsule | Vrai.
+- Les glandes sous-maxillaires sont riches en tissu adipeux | Faux. C'est la parotide qui est riche en adipocytes.
+- Les glandes parotides sont presque complètement muqueuses | Faux. Elles sont séreuses pures.
+- Les glandes parotides produisent la plus grande part de la salive | Faux selon le corrigé.
+! Parotide : séreuse, encapsulée, riche en adipocytes ; sous-maxillaire : mixte à prédominance séreuse, encapsulée ; sublinguale : à prédominance muqueuse.
+Q À propos des glandes salivaires principales :
++ On note la présence de cellules myoépithéliales dans toutes les glandes salivaires | Vrai. Autour des acini et des canaux intercalaires.
+- Les cellules myoépithéliales sont absentes dans les glandes sous-maxillaires et sublinguales | Faux. Elles sont présentes dans toutes.
++ Les canaux excréteurs possèdent des cellules avec des striations verticales, riches en mitochondries | Vrai. Canaux striés.
+- Les canaux contiennent des cellules centro-acineuses | Faux. Les cellules centro-acineuses caractérisent le pancréas exocrine.
++ Les canaux salivaires contribuent à l'élaboration de la salive | Vrai. Ils modifient la composition ionique de la salive primaire.
+! Glande salivaire : acini (séreux, muqueux, mixtes) entourés de cellules myoépithéliales, canaux intercalaires puis striés (qui modifient la salive), puis excréteurs.
+Q À propos de la glande fundique de l'estomac :
+- La couche muqueuse est moins épaisse qu'au niveau antro-pylorique | Faux. La muqueuse fundique est la plus épaisse.
++ La couche des cryptes est moins épaisse qu'au niveau antro-pylorique | Vrai. Cryptes courtes, glandes longues.
+- Elle contient des glandes tubuleuses contournées ramifiées de type muqueux | Faux. Ce sont les glandes antro-pyloriques.
+- Elle est riche en cellules lymphoïdes regroupées en follicules lymphoïdes | Faux.
++ Elle comporte trois couches musculaires | Vrai. La musculeuse gastrique a trois couches.
+! Fundus : cryptes courtes, glandes tubuleuses droites longues (cellules pariétales, principales) ; antre : cryptes profondes, glandes muqueuses contournées.
+Q* À propos de l'œsophage :
+- Sa muqueuse comporte un épithélium cylindrique haut | Faux. Épithélium malpighien non kératinisé.
+- Son épithélium de revêtement contient des cellules muqueuses caliciformes | Faux. C'est l'intestin.
++ Sa sous-muqueuse contient des glandes acineuses muqueuses | Vrai. Glandes œsophagiennes propres.
+- Sa musculaire comporte une couche longitudinale interne et une couche circulaire externe | Faux. Circulaire interne et longitudinale externe.
+- Sa couche la plus externe est une séreuse | Faux. C'est une adventice.
+! Œsophage : épithélium malpighien non kératinisé, glandes muqueuses dans la sous-muqueuse, musculeuse circulaire interne / longitudinale externe, adventice.
+Q Gastric acid secretion:
+- Is only dependent on the vagus nerve | Faux. Elle dépend aussi de la gastrine et de l'histamine.
++ Can be reduced by vagotomy | Vrai. Suppression de la stimulation cholinergique.
++ Is stimulated by gastrin | Vrai.
++ Is inhibited by somatostatin | Vrai.
+- Is inhibited by food | Faux. Le repas la stimule (phases céphalique et gastrique).
+! Sécrétion acide : stimulée par acétylcholine, gastrine, histamine ; inhibée par la somatostatine.
+Q The small intestine:
++ Contains mostly enterocytes | Vrai. Cellules absorbantes majoritaires.
++ Absorbs food mainly at its proximal level | Vrai. Duodénum et jéjunum.
++ Absorbs vitamin B12 at its distal level | Vrai. Iléon terminal.
++ Absorbs B9 at its proximal level | Vrai. Jéjunum.
++ Increases its secretion of water and electrolytes under the action of VIP | Vrai. Le VIP est sécrétagogue.
+! Grêle : absorption proximale des nutriments, du fer, du calcium et des folates ; iléon : vitamine B12 et sels biliaires.
+Q Le côlon :
+- Est dépourvu d'activité enzymatique bactérienne | Faux. Fermentation par le microbiote.
+- N'intervient pas dans l'équilibre hydroélectrolytique de l'organisme | Faux. Il réabsorbe l'eau et le sodium.
++ Assure le besoin métabolique des cellules épithéliales coliques | Vrai. Les acides gras à chaîne courte nourrissent les colonocytes.
++ Réabsorbe l'ammoniac par diffusion non ionique | Vrai.
+- Contient majoritairement des bactéries aérobies | Faux. Majoritairement anaérobies.
+! Côlon : absorption d'eau et de sodium, fermentation (acides gras à chaîne courte, énergie du colonocyte), ammoniac réabsorbé par diffusion non ionique.
+Q Pancreatic secretion:
+- Is isotonic to plasma with a pH of 1 to 2 | Faux. Elle est alcaline (bicarbonates).
++ Contains a lipase which hydrolyses TAG at the fat-water emulsion interface | Vrai.
++ Contains an amylase which has the same mechanism of action as the salivary amylase | Vrai.
++ Is stimulated by duodenal cholecystokinin (CCK) | Vrai. Sécrétion enzymatique.
++ Releases trypsinogen which is activated by a duodenal enterokinase | Vrai.
+! Suc pancréatique : bicarbonates (sécrétine) et enzymes (CCK) ; trypsinogène activé par l'entérokinase duodénale.
+Q Parmi les immunomarquages suivants, lesquels sont exprimés par les cellules tumorales des proliférations neuroendocrines du tube digestif ?
++ Cytokératines | Vrai. Tumeurs épithéliales.
+- CD34 | Faux. Marqueur vasculaire, exprimé par une partie des GIST.
++ Synaptophysine | Vrai. Marqueur neuroendocrine.
+- CD117 | Faux. Marqueur des GIST.
++ Chromogranine A | Vrai. Marqueur neuroendocrine.
+! Tumeurs neuroendocrines : cytokératine (épithéliales), synaptophysine et chromogranine A (neuroendocrines).
+Q Assessment of recurrence and malignancy of gastro-intestinal stromal tumors (GIST) is based on:
++ Mitotic index | Vrai.
+- Proliferative index | Faux. Le Ki-67 sert aux tumeurs neuroendocrines.
++ Localization along the digestive tract | Vrai. Les GIST gastriques ont un meilleur pronostic.
++ Tumor size | Vrai.
+- Necrosis | Faux. Elle n'entre pas dans les critères retenus.
+! Pronostic des GIST : taille, compte mitotique, localisation.
+Q Quelles sont les caractéristiques anatomopathologiques retrouvées communément dans les adénocarcinomes ?
+- La présence de ponts d'union intercellulaires | Faux. Signe de différenciation malpighienne.
++ Présence de mucus intracytoplasmique | Vrai. Différenciation glandulaire.
+- Prolifération de cellules fusiformes agencées en faisceaux | Faux. Aspect des tumeurs mésenchymateuses (GIST).
+- Expression cytoplasmique de chromogranine A | Faux. Marqueur neuroendocrine.
++ Formation de tubes et de papilles | Vrai. Architecture glandulaire.
+! Adénocarcinome : tubes, papilles, mucus ; carcinome malpighien : kératine, ponts d'union.
+Q What are the most efficient specimens to establish the pTN status of colorectal tumors?
+- Multiple and staged biopsies coming from colonoscopy | Faux. Les biopsies sont superficielles : diagnostic, pas stade.
++ Hemicolectomy | Vrai. Pièce opératoire avec la paroi entière et les ganglions.
+- Cytology of mesothelial cells coming from ascites punctures | Faux.
+- Polypectomy | Faux. Pas de ganglions.
++ Colo-proctectomy | Vrai. Pièce opératoire complète.
+! Le stade pTN s'établit sur les pièces de résection chirurgicale (profondeur d'infiltration et ganglions).
+Q Quelles sont les propositions exactes concernant les adénomes colorectaux ?
++ Leur épithélium glandulaire comporte parfois des foyers de dysplasie de haut grade | Vrai.
+- Il s'agit de proliférations épithéliales infiltrant le chorion muqueux | Faux. L'adénome est intra-épithélial (dysplasie), il n'infiltre pas.
+- Ils se présentent toujours sous la forme de polypes | Faux. Il existe des adénomes plans.
++ Les adénomes villeux dégénèrent plus souvent que les adénomes tubuleux | Vrai.
+- Ils correspondent à des proliférations conjonctives précancéreuses | Faux. Ce sont des proliférations épithéliales.
+! Adénome = tumeur épithéliale bénigne dysplasique (bas ou haut grade), polypoïde ou plane ; le contingent villeux augmente le risque.
+Q* Devant une douleur abdominale aiguë, la mise en évidence d'un « point de Mac Burney » positif oriente d'emblée vers :
+- Une colique biliaire | Faux. Hypochondre droit.
++ Une appendicite aiguë | Vrai.
+- Une pancréatite aiguë | Faux. Douleur épigastrique transfixiante.
+- Un syndrome ulcéreux | Faux. Douleur épigastrique.
+- Un syndrome de Koenig | Faux. Douleur de lutte d'un obstacle du grêle.
+! Point de Mac Burney (tiers externe de la ligne ombilic - épine iliaque antéro-supérieure droite) : appendicite.
+Q Le caractère transfixiant d'une douleur abdominale aiguë doit faire suspecter une origine :
+- Biliaire | Faux. Irradiation en bretelle vers l'épaule droite.
++ Pancréatique | Vrai.
++ Duodénale | Vrai. Ulcère de la face postérieure du bulbe.
+- Colique | Faux.
++ Aortique | Vrai. Fissuration d'anévrisme.
+! Douleur transfixiante : pancréas, ulcère duodénal postérieur, aorte.
+Q* Devant une douleur abdominale aiguë avec signes d'instabilité hémodynamique, la présence d'un signe de De Bakey à l'examen physique vous fait diagnostiquer en première intention :
+- Une fissuration d'un anévrisme de l'aorte thoracique | Faux. Le signe de De Bakey concerne l'aorte abdominale.
+- Une pancréatite aiguë nécrosante | Faux.
+- Une angiocholite | Faux.
+- Un infarctus mésentérique | Faux.
++ Aucune de ces propositions | Vrai. Il évoque un anévrisme de l'aorte abdominale (sous-rénal), dont la fissuration n'est pas proposée ici.
+! Signe de De Bakey : on peut glisser la main entre le rebord costal et le pôle supérieur de l'anévrisme, qui est donc sous-rénal.
+Q* Une douleur abdominale aiguë en fosse iliaque gauche avec ballonnement et fébricule chez une patiente septuagénaire vous fait évoquer prioritairement :
+- Une pyélonéphrite aiguë | Faux. Douleur lombaire et signes urinaires.
+- Un abcès rénal | Faux.
++ Une diverticulite sigmoïdienne | Vrai. « Appendicite à gauche » du sujet âgé.
+- Une appendicite épiploïque | Faux. Plus rare.
+- Une rectocolite hémorragique | Faux. Diarrhée glairo-sanglante chronique.
+! Douleur de la fosse iliaque gauche fébrile du sujet âgé : sigmoïdite diverticulaire.

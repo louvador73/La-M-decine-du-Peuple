@@ -1,0 +1,72 @@
+# Format : voir seed/p2-endocrino/2025-2026.txt. Source : Drive P2 corpo, UE 4 Dig / debrief / UE 4, « debrief-UE4-2025/2026 » (10 questions, corrigé étudiant annoncé « approximatif » par ses auteurs), complété par « debrief-UE4-2024/2025 » (séance de correction : item du syndrome cholériforme supprimé, réponse sur la salive).
+# « Q4 » : item « entéro-invasifs » neutralisé à la correction, retiré. Q8 : dernière proposition tronquée dans le débrief, reconstituée d'après la correction (« SSO : muscle strié »). Q10 : titre du débrief (« physiologie gastrique ») remplacé, la question porte sur le côlon et l'anus.
+# SQI
+Q Quels signes cliniques sont associés à une insuffisance hépatocellulaire ?
++ Astérixis | Vrai. Signe d'encéphalopathie hépatique.
++ Ascite | Vrai selon le corrigé. Hypoalbuminémie (et hypertension portale associée).
++ Angiome stellaire | Vrai. Signe d'insuffisance hépatocellulaire.
++ Ictère | Vrai. Défaut d'excrétion de la bilirubine.
+- Circulation veineuse collatérale | Faux. C'est un signe d'hypertension portale.
+! Insuffisance hépatocellulaire : ictère, angiomes stellaires, érythrose palmaire, astérixis et encéphalopathie, baisse du TP et du facteur V ; la circulation collatérale relève de l'hypertension portale.
+Q Concernant le péristaltisme, cochez la ou les propositions exactes :
++ Les tensorécepteurs sont la source du péristaltisme | Vrai. La distension de la paroi déclenche le réflexe péristaltique.
++ Les tensorécepteurs sont des fibres neuronales | Vrai.
+- Le péristaltisme repose sur la contraction des muscles circulaires et la relaxation simultanée des muscles longitudinaux en aval de la zone distendue | Faux. Contraction en amont du bol et relaxation en aval.
++ La dépolarisation des cellules entraîneuses du grêle est régulée à la fois par l'innervation intrinsèque, le système nerveux central, les hormones digestives et les neurohormones | Vrai.
+- Le contenu intestinal n'a pas de rôle sur le péristaltisme | Faux. Le contenu (distension) le déclenche.
+! Réflexe péristaltique : la distension active des tensorécepteurs ; contraction en amont, relaxation en aval ; modulation nerveuse et hormonale.
+Q À propos de la physiologie gastrique, cochez les propositions exactes :
+- La continence cardiale repose quasi exclusivement sur le sphincter inférieur de l'œsophage | Faux. Elle repose aussi sur les piliers du diaphragme, l'angle de His et la pression abdominale.
+- Le fundus a un rôle essentiel dans la digestion de la vitamine B12 | Faux selon le corrigé.
+- La contraction gastrique s'accompagne d'une large ouverture du pylore pour permettre l'avancée du chyme dans le duodénum | Faux. Le pylore reste peu ouvert et ne laisse passer que de petites particules (tamisage).
++ Le pH gastrique est généralement entre 1 et 5 | Vrai.
+- Les cellules sont réparties de manière hétérogène au sein de la muqueuse gastrique | Faux selon le corrigé. Point discuté : les cellules pariétales sont fundiques et les cellules G antrales.
+! Estomac : continence cardiale multifactorielle, pylore qui ne laisse passer que de petites particules, pH acide.
+Q À propos du syndrome cholériforme, quelles sont les propositions justes ?
++ Il est provoqué par des germes toxinogènes | Vrai. Toxines sécrétoires (choléra, ETEC).
+- Les diarrhées sont glairo-sanglantes | Faux. C'est le syndrome dysentérique.
++ Les diarrhées sont plutôt aqueuses | Vrai. Diarrhée hydrique abondante.
+- Il est souvent accompagné de fièvre | Faux. Habituellement sans fièvre.
+! Syndrome cholériforme : germes toxinogènes, diarrhée aqueuse abondante, peu ou pas de fièvre, risque de déshydratation ; syndrome dysentérique : germes entéro-invasifs, selles glairo-sanglantes, fièvre.
+Q Une patiente de 80 ans, non interrogeable du fait d'une maladie d'Alzheimer, est admise aux urgences pour des vomissements importants depuis au moins 24 h. Quels sont les éléments qui vous feront évoquer une occlusion aiguë du grêle ?
++ Présence d'une cicatrice sur l'abdomen | Vrai. Bride.
+- Oligurie | Faux selon le corrigé.
++ Spasmes abdominaux très douloureux | Vrai. Douleur de lutte.
++ Absence de bruits hydroaériques à l'auscultation abdominale | Vrai. Silence auscultatoire de l'occlusion.
++ Apyrexie | Vrai. L'occlusion simple est non fébrile.
+! Occlusion du grêle : vomissements précoces, douleurs en crises, silence auscultatoire, cicatrice (bride) ou hernie à rechercher.
+Q Un patient de 67 ans est admis aux urgences pour altération de l'état général et vomissements. Quels sont les éléments en faveur d'un cancer colique ou rectal en occlusion ?
++ Vomissements fécaloïdes | Vrai. Occlusion basse.
++ Constipation inhabituelle depuis 1 mois | Vrai.
+- Défense épigastrique | Faux. Elle oriente vers une autre cause (ulcère perforé, pancréatite).
++ Perte de 8 kg en 3 mois | Vrai.
++ Sang au toucher rectal | Vrai. Tumeur rectale ou saignement colique.
+! Cancer colorectal en occlusion : troubles récents du transit, amaigrissement, rectorragies ou sang au toucher rectal, vomissements tardifs fécaloïdes.
+Q Quels symptômes sont généralement liés à la constipation ?
++ Douleurs abdominales | Vrai.
+- Arrêt des gaz | Faux. C'est un signe d'occlusion.
++ Moins de 3 selles par semaine | Vrai. Définition.
++ Douleur et/ou difficultés à l'émission des selles | Vrai. Dyschésie (constipation terminale).
+- Vomissements | Faux. Signe d'occlusion.
+! Constipation : moins de 3 selles par semaine et/ou difficultés d'exonération ; l'arrêt des gaz et les vomissements orientent vers une occlusion.
+Q Concernant la salive :
+- On sécrète chaque jour plus de 2 L de salive | Faux. Environ 1,5 L par jour.
++ La salive a des propriétés antiseptiques | Vrai. Lysozyme, IgA.
++ La salive participe à donner du goût aux aliments | Vrai. Elle dissout les molécules sapides.
+- Les enzymes salivaires telles que l'amylase s'activent pour débuter dès la mastication la digestion des sucres | Faux selon le corrigé. Rôle digestif limité ; l'amylase est inactivée par l'acidité gastrique.
+- Le sphincter supérieur de l'œsophage est un muscle lisse | Faux. Il est strié.
+! Salive : environ 1,5 L/j, antiseptique, gustative et lubrifiante ; rôle digestif limité.
+Q À propos de la physiologie gastrique, cochez les réponses exactes :
++ La simplification des glucides, lipides et protéines est initiée dans l'estomac grâce à l'activation et à la sécrétion d'enzymes | Vrai selon le corrigé.
+- L'absorption des sucres rapides débute dans l'estomac | Faux. L'estomac n'absorbe pratiquement pas les nutriments.
+- La vitamine B12 s'y lie au facteur intrinsèque | Faux selon le corrigé. Point discuté : la liaison au facteur intrinsèque se fait surtout dans le duodénum, après libération de l'haptocorrine.
+- La pepsine est sécrétée par les cellules principales | Faux selon le corrigé. Point discuté : les cellules principales sécrètent du pepsinogène, activé en pepsine par l'acidité.
++ L'acide chlorhydrique est sécrété par les cellules pariétales | Vrai.
+! Estomac : HCl et facteur intrinsèque (cellules pariétales), pepsinogène (cellules principales), début de la digestion.
+Q À propos de la physiologie du côlon et de l'anus, cochez les réponses exactes :
++ Le côlon, en particulier sa portion droite, participe à l'absorption de l'eau | Vrai.
++ Le microbiote participe à la digestion et notamment à l'apport d'énergie aux colonocytes | Vrai. Acides gras à chaîne courte.
+- Le stockage des matières fécales se fait préférentiellement dans le rectum | Faux. Il se fait préférentiellement dans le sigmoïde.
++ La continence involontaire repose en partie sur le muscle releveur de l'anus, qui est pourtant un muscle strié | Vrai. Tonus permanent du puborectal (angle anorectal).
++ Le sphincter externe est composé de plusieurs groupes musculaires | Vrai.
+! Côlon droit : absorption ; stockage dans le sigmoïde ; continence : sphincter interne (lisse), sphincter externe et puborectal (striés).
