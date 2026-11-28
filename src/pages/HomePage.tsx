@@ -7,6 +7,8 @@ import { claimQuest, dailyQuests } from "../api/quests";
 import { equipItem, loadWallet } from "../api/shop";
 import { syncChests } from "../api/chests";
 import { ChestCard } from "../components/Chests";
+import { lastSeasonEnd } from "../api/season";
+import { SeasonEndScreen, seasonEndFresh, seasonEndSeen } from "../components/SeasonEnd";
 import { getStreak } from "../api/streak";
 import { listSheets } from "../api/sheets";
 import { createDuel, myDuels, myFriends, removeFriend, requestFriend, DUEL_LOSS_XP, DUEL_SIZE, DUEL_WIN_XP, type Player } from "../api/social";
@@ -86,6 +88,10 @@ export function HomePage() {
   }, [ready, hash]);
   // Coffres à ouvrir (niveaux atteints, quêtes du jour toutes réclamées) : chargés à part, comme les amis.
   const chests = useAsync(syncChests, []);
+  // Fin de saison (28/11) : la cérémonie s'ouvre d'elle-même une fois, tant que la saison vient de se finir.
+  const seasonEnd = useAsync(() => (profile ? lastSeasonEnd(profile.id) : Promise.resolve(null)), [profile?.id]);
+  const [seasonClosed, setSeasonClosed] = useState(false);
+  const showSeason = !!(profile && seasonEnd.data && !seasonClosed && seasonEndFresh(seasonEnd.data) && !seasonEndSeen(seasonEnd.data.season, profile.id));
   // Amis et duels : chargés à part, la page s'affiche même si cette partie échoue.
   const social = useAsync(async () => {
     const [friends, duels] = await Promise.all([myFriends(), myDuels()]);
@@ -193,6 +199,7 @@ export function HomePage() {
       {profile && wallet.owned.has("cadre-soutien") && (
         <SupporterGift userId={profile.id} equipped={equipped.frame?.id === "cadre-soutien"} onEquipped={() => daily.reload()} />
       )}
+      {showSeason && <SeasonEndScreen end={seasonEnd.data!} userId={profile!.id} onClose={() => setSeasonClosed(true)} />}
 
       {chests.data && <ChestCard chests={chests.data} onOpened={() => { chests.reload(); daily.reload(); }} />}
 

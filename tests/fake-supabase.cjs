@@ -17,7 +17,7 @@ function createBackend() {
       { id: "titre-67ers", kind: "title", name: "67ers", description: "Fierté du Bas-Rhin.", price: 30, style: { a: "#b91c1c" }, available: true, position: 8 },
       { id: "theme-crous", kind: "theme", name: "Abonné du Crous", description: "Bientôt disponible.", price: 150, style: { a: "#0369a1", b: "#7dd3fc" }, available: false, position: 2 },
     ],
-    purchases: [], equipment: [], memberships: [], hessFrom: "2099-01-01T00:00:00Z", invite_links: [], user_achievements: [], chests: [],
+    purchases: [], equipment: [], memberships: [], hessFrom: "2099-01-01T00:00:00Z", invite_links: [], user_achievements: [], chests: [], season_ends: [], season_results: [],
     promos: [{ id: randomUUID(), name: "D1 2026-2027", created_at: new Date().toISOString() }],
     leaderboard_prizes: [{ rank: 1, label: "Un Collège (livre de médecine) au choix" }, { rank: 2, label: "Lot surprise" }, { rank: 3, label: "Lot surprise" }] };
   const users = new Map(); // email → { id, password }
@@ -490,6 +490,8 @@ function createBackend() {
     if (scoped) filters.push((r) => r.user_id === user.id);
     if (table === "profiles" && profile?.role !== "admin") filters.push((r) => r.id === user.id);
     if ((table === "question_reports" || table === "feedback" || table === "survey_responses") && !canEdit) filters.push((r) => r.user_id === user.id);
+    // Fin de saison (28/11) : comme la RLS, seulement la promo du joueur (tout pour les rédacteurs).
+    if ((table === "season_ends" || table === "season_results") && !canEdit) filters.push((r) => r.promo_id === profile?.promo_id);
     const match = (r) => filters.every((f) => f(r));
     const wantsObject = (headers.accept || "").includes("vnd.pgrst.object");
     const returning = (headers.prefer || "").includes("return=representation");

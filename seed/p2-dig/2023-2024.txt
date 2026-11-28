@@ -1,0 +1,235 @@
+# Format : voir seed/p2-endocrino/2025-2026.txt. Source : Drive P2 corpo, UE 4 Dig / debrief / UE 4, « debrief-UE4-2023/2024 - éléments épreuve » (copie officielle de l'épreuve du 07/12/2023 avec le corrigé de la faculté et ses commentaires pédagogiques) ; image de la Q3 tirée du débrief étudiant.
+# « Énoncés et corrigé » : ceux de l'épreuve officielle (33 questions, toutes en réponses multiples).
+# SQI
+Q À propos de l'œsophage :
+- La couche germinative de l'épithélium est constituée de plusieurs couches de larges cellules polyédriques | Faux. La couche germinative (basale) est faite de petites cellules cubiques ; les grandes cellules polyédriques forment la couche intermédiaire.
++ Les canaux excréteurs des glandes œsophagiennes sont bistratifiés | Vrai.
+- La muscularis mucosae est continue tout au long de l'œsophage | Faux selon le corrigé officiel.
+- Les glandes œsophagiennes sont dans la muqueuse | Faux. Elles sont dans la sous-muqueuse.
+- Les glandes œsophagiennes sont de type séreux | Faux. Elles sont muqueuses.
+! Œsophage : épithélium malpighien non kératinisé (couche basale, intermédiaire, superficielle), glandes muqueuses sous-muqueuses à canaux bistratifiés.
+Q À propos de la région antro-pylorique de l'estomac :
++ La couche muqueuse est moins épaisse qu'au niveau du fundus | Vrai.
++ La couche des cryptes est plus épaisse qu'au niveau du fundus | Vrai. Cryptes profondes (environ la moitié de la muqueuse).
++ Elle contient des glandes tubuleuses contournées ramifiées de type muqueux | Vrai.
+- Elle est riche en cellules lymphoïdes regroupées en follicules lymphoïdes | Faux.
++ Elle comporte une couche musculaire interne particulièrement épaisse | Vrai. Épaississement de la couche circulaire : sphincter pylorique.
+! Antre : muqueuse moins épaisse, cryptes profondes, glandes muqueuses contournées, cellules G ; pylore : épaississement de la musculeuse circulaire.
+Q À propos de cette photo (la flèche pointe la cellule notée 1) :
+% dig-2024-q03.jpg
+- Il s'agit d'un prélèvement de jéjunum observé en microscopie optique | Faux. Pas de villosités.
++ Il s'agit d'un prélèvement gastrique observé en microscopie optique | Vrai. Glandes fundiques.
+- La cellule notée 1 est un entérocyte | Faux.
++ La cellule notée 1 synthétise du pepsinogène | Vrai. Cellule principale (basophile, au fond des glandes).
+- La cellule notée 1 synthétise de l'acide chlorhydrique | Faux. C'est la cellule pariétale, éosinophile.
+! Glande fundique : cellules pariétales (éosinophiles, HCl et facteur intrinsèque) et cellules principales (basophiles, pepsinogène) au fond.
+Q À propos du côlon :
+- Les cellules caliciformes sont moins abondantes qu'au niveau de l'intestin grêle | Faux. Elles sont plus abondantes.
++ La couche musculaire externe est discontinue | Vrai. La longitudinale externe forme les bandelettes (ténias).
+- Les villosités sont plus grandes qu'au niveau de l'intestin grêle | Faux. Le côlon n'a pas de villosités.
++ Les glandes de Lieberkühn sont plus profondes qu'au niveau de l'intestin grêle | Vrai.
++ Il n'y a pas de valvules conniventes | Vrai.
+! Côlon : pas de villosités ni de valvules conniventes, glandes de Lieberkühn profondes riches en cellules caliciformes, bandelettes longitudinales.
+Q Quels immunomarquages sont positifs dans les carcinomes neuroendocrines du tube digestif ?
+- CD45 | Faux. Marqueur leucocytaire (lymphomes).
++ Synaptophysine | Vrai.
++ Cytokératine | Vrai. Tumeur épithéliale.
++ Chromogranine A | Vrai.
+- CD117 | Faux. Marqueur des GIST.
+! Néoplasies neuroendocrines : cytokératine, synaptophysine, chromogranine A.
+Q Parmi ces tumeurs du tube digestif, lesquelles sont des tumeurs épithéliales malignes ?
++ Adénocarcinome gastrique | Vrai.
+- Papillome de l'œsophage | Faux. Épithéliale mais bénigne.
+- Lymphome de l'intestin grêle | Faux. Tumeur lymphoïde.
++ Carcinome malpighien du canal anal | Vrai.
+- Tumeur stromale gastro-intestinale | Faux. Tumeur mésenchymateuse.
+! Épithéliales malignes = carcinomes (adénocarcinome, carcinome malpighien, carcinome neuroendocrine).
+Q What are the three factors taken into account by pathologists to evaluate the prognosis of gastro-intestinal stromal tumors?
+- CD34 immunohistochemical expression | Faux. Aide au diagnostic, pas au pronostic.
++ Tumor size | Vrai.
++ Tumor localization along the digestive tract | Vrai.
++ Mitotic count | Vrai.
+- Presence of necrosis | Faux.
+! Pronostic des GIST : taille, compte mitotique, localisation.
+Q Quelles sont les affirmations justes concernant les adénocarcinomes intra-épithéliaux (in situ) gastriques ?
+- Ils infiltrent la musculaire muqueuse | Faux. Ils n'infiltrent pas.
++ Ils respectent la membrane basale | Vrai. Définition du carcinome in situ.
+- Ils produisent de la kératine | Faux. C'est le carcinome malpighien.
+- Ils sont susceptibles de métastaser dans les ganglions lymphatiques | Faux. Sans infiltration du chorion, pas d'accès aux lymphatiques.
++ Ils peuvent se développer sur un polype adénomateux dysplasique | Vrai.
+! Carcinome in situ : respecte la membrane basale, pas de métastase ; invasif dès le franchissement de la membrane basale.
+Q What are the two most efficient specimens to establish the pTN status of digestive tumors?
+- Cytology of mesothelial cells coming from ascites puncture | Faux.
++ Hemigastrectomy | Vrai. Pièce opératoire.
++ Colo-proctectomy | Vrai. Pièce opératoire.
+- Polypectomy | Faux. Pas de ganglions.
+- Staged biopsies coming from digestive endoscopy | Faux. Prélèvements superficiels.
+! Le stade pTN s'établit sur les pièces de résection chirurgicale.
+Q Les constituants alimentaires qui seront digérés puis absorbés sont :
++ Les glucides | Vrai.
+- L'eau | Faux. Absorbée sans digestion.
++ Les protides | Vrai.
+- La vitamine B9 | Faux. Absorbée sans digestion.
+- Le fer | Faux. Absorbé sans digestion.
+! Commentaire de la faculté : constituants alimentaires digérés puis absorbés : glucides, lipides, protides.
+Q Les lipides sont absorbés :
+- Dans le colonocyte puis par voie lymphatique | Faux.
++ Dans l'entérocyte puis par voie lymphatique | Vrai. Chylomicrons dans le chylifère.
+- Dans le colonocyte puis par voie sanguine | Faux.
+- Dans l'entérocyte puis par voie sanguine | Faux. La voie est lymphatique pour les chylomicrons.
+- Dans la cellule pariétale gastrique | Faux.
+! Lipides : micelles, absorption par l'entérocyte, chylomicrons, voie lymphatique.
+Q Les contractions de la phase III du complexe moteur migrant (CMM) :
+- Sont segmentaires | Faux. Elles sont propagées.
+- Sont très peu propagées | Faux.
++ Disparaissent immédiatement lors du repas | Vrai.
++ Ont un rôle majeur de balayage des résidus | Vrai. « Ménagère » de l'intestin.
+- Durent 150 min | Faux. Commentaire de la faculté : c'est le CMM complet qui dure 90 à 150 min.
+! CMM (période interdigestive) : phase III = contractions intenses propagées de balayage, interrompues par le repas.
+Q Sont dépendants des transports du sodium :
++ Le transport de l'eau | Vrai.
++ Le transport du glucose | Vrai. Cotransport Na+-glucose (SGLT1).
+- Le transport de la vitamine B9 | Faux.
++ Le transport des acides aminés | Vrai. Cotransports sodiques.
+- Le transport des lipides | Faux. Diffusion à partir des micelles.
+! Le sodium entraîne l'eau, le glucose et les acides aminés (cotransports).
+Q L'absorption intestinale de la vitamine B12 se fait au niveau :
+- Œsophagien | Faux.
+- Fundique | Faux. Le fundus sécrète le facteur intrinsèque.
+- Antral | Faux.
+- Jéjunal | Faux.
++ Iléal | Vrai. Iléon terminal, complexe B12-facteur intrinsèque.
+! Vitamine B12 : liaison au facteur intrinsèque (cellules pariétales fundiques), absorption dans l'iléon terminal.
+Q Concernant les débits de sécrétion et d'absorption digestives :
+- La sécrétion acide gastrique quotidienne est de 500 mL/24 h | Faux.
+- L'intestin grêle peut absorber jusqu'à 1 900 mL/24 h | Faux.
++ L'intestin grêle sécrète environ 1 litre/24 h | Vrai.
+- La sécrétion pancréatique quotidienne est de 7 000 mL/24 h | Faux.
++ La sécrétion salivaire quotidienne est de 1 500 mL/24 h | Vrai.
+! Débits quotidiens : salive environ 1,5 L, grêle environ 1 L de sécrétion.
+Q Sont absorbés par le jéjunum :
++ Le calcium | Vrai.
++ La vitamine B9 | Vrai.
++ Les vitamines liposolubles | Vrai.
++ Les monoglycérides | Vrai.
+- Les acides biliaires | Faux. Absorbés dans l'iléon.
+! Commentaire de la faculté : acides biliaires et vitamine B12 sont absorbés dans l'iléon, très important en pathologie.
+Q Les micelles permettent l'absorption :
++ Des lipides | Vrai.
+- Des glucides | Faux.
+- Des protides | Faux.
++ De la vitamine E | Vrai. Vitamine liposoluble.
+- De la vitamine C | Faux. Hydrosoluble.
+! Commentaire de la faculté : les micelles permettent l'absorption des lipides et des vitamines liposolubles A, D, E, K.
+Q Concernant les sphincters de l'anus :
+- Le sphincter interne est un muscle strié | Faux. Il est lisse.
+- Le sphincter interne fait partie de l'appareil capacitif | Faux. Il fait partie de l'appareil sphinctérien.
+- Le sphincter externe a des fibres intriquées avec le muscle puborectal créant un angle de 125 degrés | Faux. Commentaire de la faculté : l'angle anorectal est de 90 degrés.
++ Le sphincter externe aide au renforcement volontaire | Vrai.
++ Le sphincter externe est fatigable (moins de 40 secondes) | Vrai. Muscle strié.
+! Sphincter interne : lisse, tonus de repos involontaire ; sphincter externe : strié, volontaire, fatigable ; angle anorectal de 90°.
+Q La cholécystokinine (CCK) :
+- Est d'origine iléale | Faux. Duodéno-jéjunale.
++ Est libérée par la présence d'acides aminés essentiels, de peptones et d'acides gras | Vrai.
+- Inhibe la contraction de la vésicule biliaire | Faux. Elle la stimule.
++ Stimule la libération des enzymes pancréatiques | Vrai.
+- Hydrolyse les triglycérides | Faux. C'est une hormone, pas une enzyme.
+! CCK : sécrétée par le duodénum en réponse aux graisses et protéines ; contraction vésiculaire et sécrétion enzymatique pancréatique.
+Q La première phase du repas fait intervenir :
+- L'activation sympathique de la motricité et de la sécrétion acide | Faux. C'est le parasympathique.
++ Le récepteur muscarinique de type M3 au pôle basal de la cellule pariétale | Vrai.
+- La gastrine | Faux selon le corrigé officiel.
+- L'histamine | Faux selon le corrigé officiel.
+- La somatostatine | Faux.
+! Commentaire de la faculté : la phase céphalique du repas est sous la dépendance du parasympathique (récepteur M3).
+Q La gastrine :
++ Est responsable de l'activité contractile gastrique | Vrai.
++ Est responsable du péristaltisme gastrique | Vrai.
+- Sa production est inhibée par la distension gastrique | Faux. La distension la stimule.
++ Sa production est inhibée par la somatostatine | Vrai.
+- Est produite dans le fundus | Faux. Par les cellules G de l'antre.
+! Gastrine : cellules G antrales, stimulée par la distension et les protéines, freinée par la somatostatine et l'acidité.
+Q Les cellules « pacemaker » de Cajal se localisent :
+- Dans l'œsophage | Faux.
++ Dans le fundus | Vrai. Zone pacemaker gastrique, sur la grande courbure haute.
+- Dans l'antre | Faux.
+- Dans le pylore | Faux.
+- Dans le duodénum | Faux selon le corrigé officiel.
+! La zone pacemaker gastrique (cellules interstitielles de Cajal) génère des ondes lentes vers l'antre.
+Q Concernant la déglutition :
++ Le temps buccal est volontaire | Vrai.
+- Le temps pharyngé consiste en une ouverture en haut du nasopharynx et en l'élévation du voile du palais | Faux. Le voile s'élève pour fermer le nasopharynx.
++ Le temps pharyngé se poursuit par une descente de l'épiglotte avec ascension du larynx | Vrai. Protection des voies aériennes.
+- La contraction des parois antérieures du pharynx permet la descente du bol alimentaire vers l'œsophage | Faux. Ce sont les constricteurs (parois postérieures et latérales).
+- La déglutition est sous contrôle purement myogène | Faux. Contrôle nerveux (centre bulbaire).
+! Déglutition : temps buccal volontaire, temps pharyngé réflexe (fermeture du nasopharynx et du larynx), temps œsophagien.
+Q À propos de la motricité de l'œsophage :
+- Le sphincter supérieur est un muscle lisse qui s'ouvre par mécanisme réflexe | Faux. Il est strié.
+- Les neuromédiateurs principaux sont l'acétylcholine inhibitrice et le monoxyde d'azote (NO) activateur | Faux. L'inverse.
++ Le nerf sympathique inhibe la motricité | Vrai.
+- Le nerf parasympathique inhibe la motricité | Faux. Il la stimule.
+- Toutes les autres réponses sont fausses | Faux.
+! Œsophage : SSO strié, SIO lisse ; acétylcholine excitatrice, NO inhibiteur (relaxation) ; parasympathique activateur, sympathique inhibiteur.
+Q Quelles sont les caractéristiques typiques de la douleur de pancréatite aiguë ?
+- Début progressif | Faux. Début brutal.
+- Localisation ombilicale | Faux. Épigastrique.
++ Irradiation transfixiante | Vrai.
+- Type de brûlure | Faux.
++ Soulagée par l'antéflexion | Vrai. Position en chien de fusil.
+! Pancréatite aiguë : douleur épigastrique brutale, intense, transfixiante, soulagée par l'antéflexion.
+Q Caractéristiques de la douleur colique :
++ Localisation en cadre | Vrai.
+- Durée de plusieurs jours | Faux. Commentaire de la faculté : quelques minutes à quelques heures.
++ Calmée par l'émission de selles | Vrai.
++ Calmée par l'émission de gaz | Vrai.
++ Associée à des borborygmes | Vrai.
+! Douleur colique : en cadre, de quelques minutes à quelques heures, calmée par les gaz et les selles, avec borborygmes.
+Q Les étiologies suivantes ont principalement une localisation épigastrique :
++ Ulcère gastrique | Vrai.
++ Pancréatite aiguë | Vrai.
++ Syndrome de RGO | Vrai.
++ Infarctus du myocarde de topographie antérieure | Vrai selon le corrigé officiel.
++ Perforation d'ulcère duodénal | Vrai.
+! Douleur épigastrique : ulcère, perforation, pancréatite, RGO, mais aussi infarctus du myocarde (ECG systématique).
+Q Une douleur abdominale localisée à l'hypochondre droit doit faire rechercher :
++ Une colique biliaire | Vrai.
++ Une colique néphrétique | Vrai.
+- Une pancréatite aiguë caudale | Faux. La queue du pancréas est à gauche.
++ Un abcès hépatique | Vrai.
++ Une colite droite | Vrai.
+! Hypochondre droit : foie et voies biliaires, rein droit, angle colique droit.
+Q Le syndrome ulcéreux :
+- Est surtout localisé à l'hypochondre gauche | Faux. Épigastrique.
+- Dure plusieurs semaines | Faux selon le corrigé officiel.
++ N'a pas d'irradiation typique | Vrai.
++ Est calmé par l'alimentation | Vrai.
++ Se caractérise par sa périodicité | Vrai.
+! Syndrome ulcéreux : crampe épigastrique post-prandiale tardive, calmée par l'alimentation, sans irradiation, périodique.
+Q À propos des canalicules biliaires et de la circulation de la bile :
+- La circulation de la bile s'effectue de la périphérie vers l'intérieur du lobule | Faux. Du centre vers la périphérie (espaces portes), à contre-courant du sang.
++ Les canaux interlobulaires des espaces portes recueillent le contenu des canaux périlobulaires | Vrai.
++ Les canalicules intralobulaires sont localisés entre les cellules | Vrai. Entre deux hépatocytes.
++ Les canalicules périlobulaires circulent sur les faces latérales du lobule et reçoivent les passages de Hering | Vrai.
+- Toutes les autres réponses sont fausses | Faux.
+! Bile : canalicules intralobulaires (entre hépatocytes) → passages de Hering → canaux périlobulaires → canaux interlobulaires des espaces portes.
+Q Les causes possibles extrahépatiques d'élévation des ASAT sont :
++ L'effort prolongé | Vrai.
++ Une souffrance musculaire | Vrai.
++ L'infarctus du myocarde | Vrai.
++ Une myopathie | Vrai.
+- La lithiase de la voie biliaire principale | Faux. Commentaire de la faculté : l'hyperpression biliaire met en pression les hépatocytes, c'est une cause hépatique.
+! ASAT : foie, mais aussi muscle et cœur (effort, myopathie, infarctus).
+Q Le foie synthétise les facteurs de la coagulation suivants :
++ Facteur V | Vrai.
++ Facteur II | Vrai.
++ Facteur X | Vrai.
++ Facteur I | Vrai. Fibrinogène.
++ Facteur IX | Vrai.
+! Le foie synthétise le fibrinogène et la plupart des facteurs (II, V, VII, IX, X) ; le facteur V, non vitamine K-dépendant, sert à évaluer l'insuffisance hépatocellulaire.
+Q L'hépatite aiguë devient sévère ou grave quand elle est associée à un facteur V strictement inférieur à :
+- 100 % | Faux.
+- 85 % | Faux.
+- 70 % | Faux.
+- 60 % | Faux.
++ 50 % | Vrai. Hépatite sévère (puis grave si encéphalopathie).
+! Hépatite aiguë sévère : facteur V (ou TP) < 50 % ; grave (fulminante) si encéphalopathie hépatique en plus.

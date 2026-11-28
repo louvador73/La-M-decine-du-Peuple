@@ -10,6 +10,8 @@ const SUBJECTS: { match: RegExp; color: string; path: string }[] = [
   { match: /lca|lecture/i, color: "#2563eb", path: "M14 3.5H6.5A1.5 1.5 0 0 0 5 5v14a1.5 1.5 0 0 0 1.5 1.5h5M14 3.5 18 7.5V10M14 3.5v4h4M8 9h4M8 12.5h3M16.5 20a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18.7 19.2l2 2" },
   // Os
   { match: /locomoteur|loco/i, color: "#d97706", path: "M8.2 15.8 15.8 8.2M8.2 15.8a2.6 2.6 0 1 1-3.6.4 2.6 2.6 0 1 1 .4-3.6M15.8 8.2a2.6 2.6 0 1 1 3.6-.4 2.6 2.6 0 1 1-.4 3.6M8.2 15.8l-2.8-3.2M15.8 8.2l2.8 3.2" },
+  // Estomac avec l'œsophage et le duodénum
+  { match: /digestif/i, color: "#db2777", path: "M10.5 2.5v3.8C6.8 7.2 4.6 10.5 5.4 14.8c.9 4.4 6.3 6.6 10.8 4.5l1.6 1.2h3M13.5 2.5v4.3c0 2.3-1.4 3.8-1.4 6.1 0 2.6 2.5 3.9 5 3l2 1.1h2" },
   // Fiole
   { match: /endocrino|pharmaco|biophy|anapath/i, color: "#7c3aed", path: "M9.5 3.5h5M10.5 3.5v5.2L5.4 18a2 2 0 0 0 1.8 2.9h9.6a2 2 0 0 0 1.8-2.9l-5.1-9.3V3.5M7.6 14.5h8.8" },
   // Flacon de gel hydroalcoolique et goutte

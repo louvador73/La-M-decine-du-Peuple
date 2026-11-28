@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { StandingsHeader } from "../components/StandingsHeader";
 import { getMySettings, leaderboard, listPrizes, listPromos, setMyPromo } from "../api/leaderboard";
+import { lastSeasonEnd } from "../api/season";
+import { inIntersaison, SeasonEndScreen } from "../components/SeasonEnd";
 import { listItems } from "../api/shop";
 import { useAuth } from "../auth/AuthProvider";
 import { LevelBadge, TitleChip } from "../components/Cosmetics";
@@ -29,6 +31,7 @@ export function LeaderboardPage() {
   const [scope, setScope] = useState<LeaderboardScope>("promo");
   const [period, setPeriod] = useState<LeaderboardPeriod>("month");
   const [saving, setSaving] = useState(false);
+  const [ceremony, setCeremony] = useState(false);
 
   const setup = useAsync(async () => {
     const [promos, settings, items, prizes] = await Promise.all([listPromos(), getMySettings(profile!.id), listItems(), listPrizes()]);
@@ -36,6 +39,8 @@ export function LeaderboardPage() {
   }, [profile?.id]);
   const board = useAsync(() => leaderboard(scope, period), [scope, period, setup.data?.settings.promo_id]);
   const winners = useAsync(() => leaderboard("promo", "lastmonth"), [setup.data?.settings.promo_id]);
+  // Saison close plus tôt (28/11, partiels passés) : résultats figés de la promo (season_results).
+  const seasonEnd = useAsync(() => lastSeasonEnd(profile!.id), [profile?.id]);
 
   if (setup.error || board.error) return <ErrorBox message={(setup.error || board.error)!} />;
   if (!setup.data) return <Spinner />;
@@ -43,11 +48,21 @@ export function LeaderboardPage() {
   const { days, month, last, season, lastSeason } = monthInfo();
   const warmup = season === 0;
   // Pendant l'échauffement, pas de lots ; et ses « gagnants » ne sont pas affichés le mois suivant.
-  const lastWinners = lastSeason > 0 ? (winners.data ?? []).filter((r) => r.rank <= 3) : [];
+  const end = seasonEnd.data ?? null;
+  const frozen = (end?.results ?? []).map((r): LeaderboardRow => ({ ...r, is_me: r.player_id === profile?.id, promo: null }));
+  const endMine = !!end && end.promo_id === settings.promo_id;
+  // Entre la clôture et le 1er du mois suivant, le classement « Ce mois-ci » de la promo montre les résultats définitifs.
+  const intersaison = endMine && inIntersaison(end);
+  const showFrozen = intersaison && period === "month" && scope === "promo";
+  // Gagnants du mois dernier : ceux de la saison figée s'il y en a une (les XP gagnés après la clôture ne comptent pas).
+  const lastWinners = lastSeason <= 0 ? [] : endMine && end!.season === lastSeason
+    ? frozen.filter((r) => r.rank <= 3) : (winners.data ?? []).filter((r) => r.rank <= 3);
   const myPromo = promos.find((p) => p.id === settings.promo_id);
   // Une promo peut avoir ses propres lots (les P2, encore peu nombreux : lots surprise), sinon les lots communs.
   const prizes = myPromo?.prizes?.length ? [...myPromo.prizes].sort((a, b) => a.rank - b.rank) : commonPrizes;
-  const prizeFor = (rank: number) => (period === "month" && !warmup ? prizes.find((p) => p.rank === rank)?.label : undefined);
+  // Classement figé : les lots de la saison close (season_ends.prizes) s'il y en a.
+  const shownPrizes = showFrozen && end!.prizes?.length ? end!.prizes : prizes;
+  const prizeFor = (rank: number) => (period === "month" && !warmup ? shownPrizes.find((p) => p.rank === rank)?.label : undefined);
 
   async function change(fn: () => Promise<void>) {
     setSaving(true);
@@ -59,7 +74,7 @@ export function LeaderboardPage() {
     }
   }
 
-  const rows = board.data ?? [];
+  const rows = showFrozen ? frozen : board.data ?? [];
   const podium = rows.filter((r) => r.rank <= 3 && r.xp > 0).slice(0, 3);
 
   return (
@@ -94,7 +109,22 @@ export function LeaderboardPage() {
         )}
       </section>
 
-      {prizes.length > 0 && (
+      {ceremony && end && <SeasonEndScreen end={end} userId={profile!.id} onClose={() => setCeremony(false)} />}
+
+      {intersaison ? (
+        <section className="card prize-banner season-banner" data-testid="season-over">
+          <div className="prize-head">
+            <h2>🏁 Saison {end!.season} terminée</h2>
+            <span className="prize-countdown">Saison {end!.season + 1} {days > 1 ? `dans ${days} jours` : "demain"}</span>
+          </div>
+          <p className="muted small">
+            Les partiels sont passés : le classement de la saison {end!.season} est figé, voici les résultats définitifs
+            ({plural(end!.players, "joueur")} classés). Le {new Date(end!.next_start).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })},
+            la saison {end!.season + 1} démarre et le classement repart de zéro.
+          </p>
+          <button type="button" className="btn" onClick={() => setCeremony(true)}>🎬 Revoir la cérémonie</button>
+        </section>
+      ) : prizes.length > 0 && (
         <section className={"card prize-banner" + (warmup ? " warmup" : "")}>
           <div className="prize-head">
             <h2>{warmup ? "Échauffement" : `Saison ${season} · ${month}`}</h2>

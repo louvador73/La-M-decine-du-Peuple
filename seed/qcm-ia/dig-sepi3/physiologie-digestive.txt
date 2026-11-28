@@ -1,0 +1,127 @@
+# SQI
+% Facile
+Q* Où se situe le plexus myentérique d'Auerbach ?
+- Dans la sous-muqueuse | Faux : c'est le plexus sous-muqueux de Meissner.
++ Entre les couches circulaire interne et longitudinale externe de la musculeuse | Vrai : il contrôle la motricité.
+- Dans le chorion de la muqueuse | Faux : il n'y a pas de plexus d'Auerbach dans la muqueuse.
+- Dans la séreuse | Faux : la séreuse est la tunique externe.
+! Plexus d'Auerbach (musculeuse) : motricité ; plexus de Meissner (sous-muqueuse) : sécrétions et débit sanguin local.
+Q* Quel est l'effet du système nerveux parasympathique sur la motricité digestive ?
++ Il la stimule | Vrai : il favorise le fonctionnement du plexus d'Auerbach et la motricité.
+- Il la ralentit | Faux : c'est l'effet du sympathique.
+- Il n'a aucun effet | Faux : il module l'innervation intrinsèque.
+- Il contracte les sphincters en dehors des repas | Faux : c'est le rôle du sympathique ; le parasympathique relâche les sphincters.
+! Parasympathique (nerf vague, sacré) : active motricité et sécrétions, relâche les sphincters ; sympathique : ralentit la motricité et freine les sécrétions.
+Q* Quelle phase de la déglutition est volontaire ?
++ Le temps buccal | Vrai : on décide de déglutir, la langue projette le bol en arrière.
+- Le temps pharyngé | Faux : il est réflexe.
+- Le temps œsophagien | Faux : il est réflexe (péristaltisme).
+- Aucune, toute la déglutition est réflexe | Faux : le temps buccal est volontaire.
+! Déglutition : temps buccal volontaire, temps pharyngé et œsophagien réflexes.
+Q* Quelle cellule de la muqueuse fundique sécrète l'acide chlorhydrique ?
+- La cellule G | Faux : elle sécrète la gastrine.
+- La cellule D | Faux : elle sécrète la somatostatine, qui inhibe la sécrétion acide.
++ La cellule pariétale | Vrai : elle sécrète aussi le facteur intrinsèque.
+- La cellule principale | Faux : elle sécrète le pepsinogène.
+- La cellule S | Faux : elle est duodénale et libère la sécrétine.
+! Suc gastrique : HCl et facteur intrinsèque (pariétales), pepsinogène (principales), mucus ; 1,5 à 2 L/j.
+Q* Où la vitamine B12 est-elle absorbée ?
+- Dans le duodénum | Faux.
+- Dans le jéjunum | Faux : le jéjunum absorbe la vitamine B9 et le calcium.
++ Dans l'iléon | Vrai : avec les acides biliaires.
+- Dans le côlon | Faux.
+- Dans l'estomac | Faux : l'estomac sécrète le facteur intrinsèque mais n'absorbe pas la B12.
+! Iléon : vitamine B12 et acides biliaires ; jéjunum : B9, calcium, nutriments.
+Q* Quelle hormone stimule la sécrétion des bicarbonates pancréatiques en réponse à l'acidification du duodénum ?
++ La sécrétine | Vrai : libérée par les cellules S duodénales quand le pH baisse.
+- La cholécystokinine | Faux : elle stimule surtout la sécrétion des enzymes et la contraction vésiculaire.
+- La gastrine | Faux : elle stimule la sécrétion acide gastrique.
+- La somatostatine | Faux : elle est inhibitrice.
+- La motiline | Faux : elle intervient dans la motricité.
+! Sécrétine → bicarbonates ; CCK → enzymes pancréatiques et contraction de la vésicule biliaire.
+% Moyen
+Q Concernant le péristaltisme, quelles propositions sont exactes ?
++ Une stimulation entraîne une contraction en amont du bol et une relaxation en aval | Vrai : contraction sur 2-3 cm en amont, relaxation sur 6-7 cm en aval.
+- Il est purement myogène, sans intervention nerveuse | Faux : le système nerveux intrinsèque assure la propagation correcte des ondes ; c'est la segmentation qui est myogène.
++ La contraction des fibres circulaires rétrécit la lumière digestive | Vrai.
+- La segmentation propulse le bol alimentaire sur de longues distances | Faux : elle broie localement, sans propulsion.
+- Il ne dépend pas du contenu digestif | Faux : la stimulation mécanique (distension) le déclenche.
+! Segmentation (fibres circulaires, myogène, broyage) ; péristaltisme (contraction en amont, relaxation en aval, coordonné par le système nerveux intrinsèque).
+Q À propos du rythme électrique de base (ondes lentes) des cellules musculaires lisses digestives, quelles propositions sont exactes ?
++ Il naît dans les cellules pacemaker de Cajal | Vrai : situées dans la partie haute de l'estomac (fundus).
+- Il entraîne à lui seul une contraction | Faux : seuls les potentiels de pointe, déclenchés au-delà d'un seuil, entraînent la contraction.
++ L'acétylcholine dépolarise la membrane | Vrai : de même que le parasympathique et l'étirement.
+- La noradrénaline dépolarise la membrane | Faux : elle hyperpolarise (effet sympathique).
+- Le potentiel de repos fluctue autour de -90 mV | Faux : autour de -50 mV.
+! Ondes lentes (Cajal) sans effet mécanique ; potentiels de pointe au-delà du seuil → contraction ; ACh et étirement dépolarisent, noradrénaline hyperpolarise.
+Q Concernant la motricité de l'œsophage, quelles propositions sont exactes ?
++ L'acétylcholine est activatrice et le monoxyde d'azote inhibiteur | Vrai : les deux sont nécessaires pour la contraction et la propagation.
+- Le sphincter supérieur de l'œsophage est un muscle lisse | Faux : c'est un muscle strié, qui s'ouvre par un réflexe.
+- Une dysphagie haute traduit plutôt une fatigue d'un muscle lisse | Faux : une dysphagie haute évoque un muscle strié ; une dysphagie basse, un muscle lisse.
++ La barrière antireflux associe le sphincter inférieur de l'œsophage et le diaphragme crural | Vrai : avec le ligament phréno-œsophagien.
+- Le péristaltisme est sous le contrôle du nerf phrénique | Faux : il est sous le contrôle du nerf vague.
+! Œsophage : SSO strié, SIO lisse ; ACh activatrice, NO inhibiteur ; nerf vague ; barrière antireflux = SIO + diaphragme crural.
+Q Concernant la sécrétion acide gastrique, quelles propositions sont exactes ?
++ Pendant la phase céphalique, le nerf vague libère de l'acétylcholine sur des récepteurs muscariniques M3 | Vrai : déclenchée par la vue, l'odeur et le goût.
+- La gastrine est produite par les cellules du fundus | Faux : par les cellules G de l'antre.
++ La phase gastrique fait intervenir la gastrine et l'histamine | Vrai.
+- La somatostatine stimule la sécrétion acide | Faux : elle l'inhibe.
+- Pendant la phase intestinale, les entérogastrones stimulent la sécrétion gastrique | Faux : GIP, sécrétine et CCK freinent la motricité et les sécrétions gastriques.
+! Phase céphalique (vague, M3) → phase gastrique (gastrine, histamine) → phase intestinale (entérogastrones inhibitrices).
+Q À propos de la vidange gastrique, quelles propositions sont exactes ?
++ Seules les particules de moins de 3 mm de diamètre passent le pylore | Vrai.
+- Le pylore s'ouvre largement à chaque contraction antrale | Faux : il se ferme quand l'onde l'atteint, une partie du chyme est chassée en arrière.
++ La relaxation réceptrice du fundus est un réflexe vagal dépendant du NO | Vrai.
+- Les ondes péristaltiques gastriques se propagent au duodénum | Faux : elles ne se propagent pas au duodénum.
+- La sécrétine et la CCK accélèrent la vidange | Faux : elles l'inhibent (frein duodénal).
+! Vidange : relaxation fundique réceptrice, systoles antrales, fermeture du pylore, tamisage < 3 mm, frein duodénal (sécrétine, CCK).
+Q Concernant le pancréas exocrine, quelles propositions sont exactes ?
++ Il produit environ 1,5 L de suc pancréatique par jour | Vrai.
++ Le trypsinogène, une fois transformé en trypsine, active les autres zymogènes | Vrai.
+- La lipase pancréatique agit sans sels biliaires | Faux : elle agit dans le cadre de micelles formées avec les sels biliaires.
+- Sa sécrétion basale est importante entre les repas | Faux : la sécrétion basale est négligeable ; elle répond au repas.
+- L'α-amylase hydrolyse les protéines | Faux : elle hydrolyse l'amidon en maltose.
+! Suc pancréatique : 1,5 L/j, bicarbonates (sécrétine, vague) et enzymes (CCK) : protéases, lipase, amylase, nucléases.
+% Difficile
+Q À propos du complexe moteur migrant (CMM), quelles propositions sont exactes ?
++ Il naît dans la partie distale de l'estomac et se propage jusqu'à l'iléon | Vrai.
+- Il concerne aussi le côlon | Faux : il n'y a pas de CMM dans le côlon.
++ La phase III, d'activité maximale, balaie les résidus de l'intestin | Vrai : phase « voiture-balai ».
+- Le repas renforce les CMM | Faux : ils disparaissent dès que l'on mange, remplacés par une motricité de type phase II.
+- La phase I est une phase de contractions intermittentes et irrégulières | Faux : la phase I est une phase de quiescence ; la phase II est irrégulière.
+! CMM (à jeun, 90-150 min) : phase I quiescence, phase II contractions irrégulières, phase III balayage ; aboli par le repas ; absent du côlon.
+Q Concernant l'absorption intestinale, quelles propositions sont exactes ?
++ Le transport du glucose et des acides aminés dépend des transports du sodium | Vrai : transports secondairement actifs.
++ Les lipides et les vitamines liposolubles A, D, E, K sont absorbés grâce aux micelles | Vrai.
+- Les acides gras rejoignent surtout la veine porte | Faux : les lipides empruntent la voie lymphatique ; le reste passe par le sang.
+- L'eau est absorbée en suivant les mouvements de Cl- | Faux : l'absorption de l'eau suit le Na+ ; la sécrétion d'eau suit le Cl- (rôle dans la diarrhée aiguë).
+- Les fibres sont digérées puis absorbées dans l'iléon | Faux : les fibres ne sont pas digérées, elles aident le transit.
+! Absorption : Na+ entraîne eau, glucose et acides aminés ; lipides par micelles et voie lymphatique ; sécrétion d'eau via Cl-.
+Q Une patiente a une anémie macrocytaire par carence en vitamine B12 liée à une atrophie de la muqueuse fundique. Quelles propositions sont exactes ?
++ Le défaut porte sur la sécrétion du facteur intrinsèque par les cellules pariétales | Vrai : maladie du fundus.
+- Une résection de l'iléon terminal ne pourrait pas donner le même tableau | Faux : l'iléon terminal absorbe la vitamine B12.
++ La vitamine B9 est absorbée dans le jéjunum | Vrai : son absorption n'est pas en cause ici.
+- La sécrétion acide gastrique devrait être augmentée | Faux : les cellules pariétales sont détruites, la sécrétion acide diminue.
+- La vitamine B12 est absorbée dans le jéjunum | Faux : dans l'iléon.
+! Vitamine B12 : facteur intrinsèque (cellules pariétales du fundus) puis absorption iléale ; atteinte du fundus ou de l'iléon → carence.
+Q Concernant le côlon, quelles propositions sont exactes ?
++ Il est principalement un organe réservoir | Vrai : stockage colique.
+- L'effluent fécal est d'environ 1 500 mL par jour | Faux : l'effluent iléal est de 1 500 mL/j, l'effluent fécal de 100 à 200 mL/j.
++ Sa motricité augmente au réveil et après les repas | Vrai : d'où les selles matinales ou post-prandiales.
+- Il est le siège de complexes moteurs migrants | Faux.
+- Plus on descend vers le côlon, plus les bactéries sont aérobies et Gram positif | Faux : elles sont plus nombreuses, plus diverses, plus anaérobies et plus souvent Gram négatif.
+! Côlon : réservoir, fermentation, réabsorption hydroélectrolytique (1 500 → 100-200 mL/j), motricité nycthémérale, microbiote 10^10-12 UFC/g.
+Q À propos de la continence anale, quelles propositions sont exactes ?
++ Le sphincter interne assure par son tonus permanent au moins 80 % de la continence au repos | Vrai.
+- Le sphincter interne est un muscle strié | Faux : il est lisse, prolongement de la couche circulaire interne du rectum.
++ Le sphincter externe et le puborectal assurent le renforcement volontaire | Vrai.
+- L'angle anorectal créé par le puborectal est de 125° | Faux : il est de 90°.
+- Le parasympathique sacré contracte le sphincter interne | Faux : c'est le sympathique (nerfs hypogastriques) ; une lésion parasympathique sacrée augmente le tonus anal.
+! Continence : appareil capacitif (rectum) et résistif (SI lisse au repos, SE strié volontaire, puborectal, angle 90°) ; sympathique = contraction sphinctérienne.
+Q Concernant la déglutition, quelles propositions sont exactes ?
+- Le temps pharyngé commence par une ouverture du nasopharynx | Faux : le voile du palais s'élève pour fermer le nasopharynx.
++ L'épiglotte descend et le larynx monte pour protéger les voies aériennes | Vrai.
++ Le stimulus de départ est capté par des mécanorécepteurs du voile et des piliers, transmis par les nerfs IX et X | Vrai.
+- La progression du bol dans le pharynx est assurée par la contraction de sa paroi antérieure | Faux : par les parois postérieure et latérales.
+- La déglutition est sous contrôle purement myogène | Faux : elle est commandée par un centre bulbaire (nerfs V, VII, X, XII).
+! Déglutition : afférences IX et X, centre bulbaire, efférences V, VII, XII et X ; fermeture du nasopharynx et du larynx au temps pharyngé.

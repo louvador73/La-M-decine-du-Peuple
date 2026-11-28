@@ -1,0 +1,129 @@
+# SQI
+% Facile
+Q* Quelles sont, de la lumière vers l'extérieur, les tuniques fondamentales de la paroi du tube digestif ?
++ Muqueuse, sous-muqueuse, musculeuse, tunique externe | Vrai : avec la musculaire muqueuse entre muqueuse et sous-muqueuse.
+- Muqueuse, musculeuse, sous-muqueuse, tunique externe | Faux : la sous-muqueuse est entre la muqueuse et la musculeuse.
+- Sous-muqueuse, muqueuse, musculeuse, séreuse | Faux : la muqueuse est la couche la plus interne, au contact de la lumière.
+- Muqueuse, sous-muqueuse, tunique externe, musculeuse | Faux : la tunique externe (adventice ou séreuse) est la plus externe.
+- Épithélium, musculeuse, chorion, séreuse | Faux : le chorion appartient à la muqueuse, sous l'épithélium.
+! Paroi digestive : muqueuse (épithélium + chorion), musculaire muqueuse, sous-muqueuse, musculeuse, adventice ou séreuse.
+Q* Quel est l'épithélium de revêtement de l'œsophage ?
++ Malpighien (pavimenteux stratifié) non kératinisé | Vrai : il assure la protection mécanique au passage du bol alimentaire.
+- Cylindrique simple mucipare | Faux : c'est l'épithélium de surface de l'estomac.
+- Malpighien kératinisé | Faux : l'épithélium kératinisé se trouve à la marge anale, en continuité avec la peau.
+- Cylindrique simple à entérocytes et cellules caliciformes | Faux : c'est l'épithélium intestinal.
+- Pseudostratifié cilié | Faux : c'est un épithélium respiratoire.
+! Œsophage : épithélium malpighien non kératinisé en 3 couches (basale germinative, cellules polyédriques, cellules superficielles qui desquament).
+Q* Quel est le type des glandes œsophagiennes situées dans la sous-muqueuse ?
++ Muqueux | Vrai : glandes tubulo-acineuses ramifiées muqueuses, dont le mucus facilite le glissement du bol.
+- Séreux | Faux : leur cytoplasme est clair et spumeux, rempli de grains de mucigène.
+- Mixte à prédominance séreuse | Faux : c'est la description de la glande sous-maxillaire.
+- Endocrine | Faux : ce sont des glandes exocrines.
+- Lymphoïde | Faux : ce ne sont pas des formations lymphoïdes.
+! Glandes œsophagiennes : muqueuses, dans la sous-muqueuse, entourées de cellules myoépithéliales, canaux excréteurs bistratifiés.
+Q* Quelle cellule des glandes fundiques sécrète l'acide chlorhydrique et le facteur intrinsèque ?
++ La cellule bordante (pariétale) | Vrai : volumineuse, éosinophile, riche en mitochondries, avec des canalicules intracellulaires.
+- La cellule principale | Faux : elle sécrète le pepsinogène et la lipase.
+- La cellule à mucus du collet | Faux : elle produit du mucus.
+- La cellule G | Faux : elle sécrète la gastrine, dans l'antre.
+- La cellule de Paneth | Faux : elle est intestinale, au fond des glandes de Lieberkühn.
+! Cellule bordante : HCl (anhydrase carbonique, échanges d'ions) et facteur intrinsèque nécessaire à l'absorption de la vitamine B12.
+Q* Combien de couches compte la musculeuse du corps de l'estomac ?
+- Une | Faux : la musculeuse gastrique est la plus épaisse du tube digestif.
+- Deux | Faux : deux couches dans le reste du tube digestif, et dans l'antre où l'oblique interne disparaît.
++ Trois | Vrai : oblique interne, circulaire moyenne, longitudinale externe, pour le malaxage des aliments.
+- Quatre | Faux : ce nombre n'est décrit nulle part dans le tube digestif.
+! Estomac : musculeuse à 3 couches (oblique interne, circulaire moyenne, longitudinale externe) ; plexus d'Auerbach entre moyenne et externe.
+Q* Où se trouvent les glandes de Brunner ?
++ Dans la sous-muqueuse du duodénum | Vrai : glandes muqueuses tubuleuses qui neutralisent l'acidité du chyme gastrique.
+- Dans le chorion de l'iléon | Faux : l'iléon est caractérisé par les plaques de Peyer.
+- Dans la sous-muqueuse de l'œsophage | Faux : ce sont les glandes œsophagiennes.
+- Dans la muqueuse du côlon | Faux : le côlon a des glandes de Lieberkühn.
+- Dans la couche des glandes du fundus | Faux : ce sont les glandes fundiques.
+! Glandes de Brunner : marqueur histologique du duodénum (sous-muqueuse), sécrétion alcaline de mucus.
+% Moyen
+Q Concernant la musculaire muqueuse du tube digestif, quelles propositions sont exactes ?
++ Elle est formée de fibres musculaires lisses en deux plans, circulaire interne et longitudinal externe | Vrai : couche mince à deux plans.
+- Elle est présente sur toute la longueur du tube digestif | Faux : elle est absente au tiers supérieur de l'œsophage et au canal anal.
++ Ses contractions favorisent l'expulsion des sécrétions glandulaires | Vrai : elle donne aussi son tonus à la muqueuse.
+- Elle contient le plexus myentérique d'Auerbach | Faux : le plexus d'Auerbach est entre les deux couches de la musculeuse.
+- Elle est formée de fibres musculaires striées au tiers supérieur de l'œsophage | Faux : ce sont les fibres de la musculeuse qui sont striées au tiers supérieur.
+! Musculaire muqueuse : lisse, deux plans, absente aux deux extrémités du tube digestif (tiers supérieur de l'œsophage, canal anal).
+Q Concernant la musculeuse de l'œsophage, quelles propositions sont exactes ?
++ Elle est faite de fibres striées au tiers supérieur | Vrai : prolongement des constricteurs du pharynx.
+- Elle est faite uniquement de fibres lisses au tiers moyen | Faux : le tiers moyen mêle fibres lisses et striées.
++ Elle est faite uniquement de fibres lisses au tiers inférieur | Vrai.
+- Elle comporte une couche longitudinale interne et une couche circulaire externe | Faux : circulaire interne, longitudinale externe.
+- Elle est recouverte d'une séreuse | Faux : l'œsophage est entouré d'une adventice.
+! Œsophage : musculeuse striée (1/3 supérieur), mixte (1/3 moyen), lisse (1/3 inférieur) ; tunique externe = adventice.
+Q À propos de la cellule principale des glandes fundiques, quelles propositions sont exactes ?
++ Elle sécrète le pepsinogène | Vrai : précurseur inactif de la pepsine, activé par l'HCl dans la lumière gastrique.
+- Elle est éosinophile, avec un aspect en « œuf au plat » | Faux : c'est l'aspect de la cellule bordante.
++ Son pôle basal est basophile, riche en réticulum endoplasmique granuleux | Vrai : cellule séreuse à forte synthèse protéique.
+- Elle se situe surtout au niveau du collet des glandes | Faux : le collet porte les cellules à mucus ; les cellules principales sont au milieu et au fond.
+- Elle sécrète le facteur intrinsèque | Faux : c'est la cellule bordante.
+! Glande fundique : cellules à mucus (collet), bordantes (corps, éosinophiles), principales (fond, basophiles), neuroendocrines.
+Q Quelles caractéristiques distinguent la région antro-pylorique du fundus ?
++ Des cryptes plus profondes, occupant environ la moitié de la hauteur de la muqueuse | Vrai : au fundus, elles n'occupent qu'un tiers.
++ Des glandes tubuleuses contournées ramifiées de type muqueux | Vrai : glandes pyloriques à large lumière.
+- La présence de follicules lymphoïdes dans la muqueuse normale | Faux : la muqueuse gastrique normale ne contient que des cellules lymphoïdes dispersées.
+- Une couche oblique interne particulièrement épaisse | Faux : la couche oblique interne a disparu dans l'antre ; c'est la circulaire qui s'épaissit en sphincter.
+- Des cellules bordantes très nombreuses | Faux : elles caractérisent les glandes fundiques.
+! Antre : cryptes profondes, glandes pyloriques muqueuses, cellules G (gastrine), sphincter pylorique par épaississement de la couche circulaire.
+Q À propos de l'épithélium de l'intestin grêle, quelles propositions sont exactes ?
++ Les entérocytes portent une bordure en brosse riche en enzymes hydrolytiques | Vrai : ils assurent les dernières étapes de l'hydrolyse des protéines et des glucides.
+- Les cellules de Paneth migrent du fond des cryptes vers le sommet des villosités | Faux : ce sont les seules cellules qui restent au fond des cryptes.
++ Les cellules de Paneth ont une activité antimicrobienne | Vrai : lysozyme, phospholipase A2, défensines.
+- Le renouvellement de l'épithélium se fait en 4 à 5 semaines | Faux : il est très rapide, en 4 à 5 jours.
+- Les cellules M se trouvent surtout dans le duodénum | Faux : les cellules M sont décrites dans l'iléon, en regard des formations lymphoïdes.
+! Grêle : entérocytes, cellules caliciformes, neuroendocrines, cellules de Paneth (fond des cryptes), cellules M (iléon) ; renouvellement en 4-5 jours.
+Q Quels éléments trouve-t-on dans l'axe d'une villosité intestinale ?
++ Un chylifère central, vaisseau lymphatique en cul-de-sac | Vrai : il absorbe les lipides.
++ Des fibres musculaires lisses issues de la musculaire muqueuse (muscle de Brücke) | Vrai.
+- Des glandes de Brunner | Faux : elles sont dans la sous-muqueuse du duodénum.
+- Le plexus myentérique d'Auerbach | Faux : il est dans la musculeuse.
+- Des cellules de Paneth | Faux : elles sont au fond des glandes de Lieberkühn, pas dans la villosité.
+! Axe de la villosité : chorion lâche, capillaires sanguins, chylifère central, fibres musculaires lisses (Brücke), lymphocytes.
+% Difficile
+Q Concernant le côlon, quelles propositions sont exactes ?
+- Il possède des villosités plus courtes que celles de l'intestin grêle | Faux : le côlon n'a ni villosités ni valvules conniventes.
++ Ses glandes de Lieberkühn sont plus profondes que celles de l'intestin grêle | Vrai.
++ Sa couche longitudinale externe forme trois bandelettes (taenia coli) | Vrai : elle est discontinue.
+- Sa sous-muqueuse contient des plaques de Peyer | Faux : on y trouve des follicules lymphoïdes, mais pas de plaques de Peyer.
+- Le rectum est recouvert d'une séreuse | Faux : le côlon a une séreuse, le rectum une adventice.
+! Côlon : pas de dispositif d'amplification, cryptes profondes riches en cellules caliciformes, taenia coli ; séreuse (côlon) / adventice (rectum).
+Q Un prélèvement histologique montre une muqueuse à épithélium cylindrique simple mucipare formant des cryptes qui occupent un tiers de la hauteur de la muqueuse, au-dessus de glandes droites riches en grandes cellules éosinophiles. Quelles propositions sont exactes ?
++ Il s'agit d'une muqueuse fundique | Vrai : cryptes courtes et glandes fundiques à cellules bordantes.
+- Les grandes cellules éosinophiles sécrètent du pepsinogène | Faux : ce sont les cellules bordantes, qui sécrètent l'HCl et le facteur intrinsèque.
+- L'épithélium de surface comporte des cellules caliciformes | Faux : l'épithélium gastrique est fait de cellules à pôle muqueux fermé, pas de cellules caliciformes.
++ Le mucus de surface protège la paroi de l'acidité et de la digestion enzymatique | Vrai.
+- La musculeuse de cette région ne comporte que deux couches | Faux : au corps et au fundus, elle en a trois.
+! Fundus : cryptes = 1/3 de la muqueuse, glandes droites (cellules bordantes éosinophiles, principales basophiles) ; antre : cryptes = 1/2.
+Q Concernant la jonction œso-gastrique et l'œsophage de Barrett, quelles propositions sont exactes ?
++ La jonction est une zone d'affrontement entre un épithélium malpighien et un épithélium glandulaire | Vrai : ligne Z.
++ L'œsophage de Barrett est une métaplasie du bas œsophage en épithélium cylindrique mucosécrétant | Vrai : liée au reflux acide.
+- L'œsophage de Barrett expose surtout au risque de carcinome malpighien | Faux : il expose à la dysplasie puis à l'adénocarcinome.
+- La métaplasie précède l'inflammation de la muqueuse | Faux : le reflux provoque d'abord une inflammation, puis l'altération de l'épithélium et la métaplasie.
+- Les glandes cardiales sont de type séreux | Faux : ce sont des glandes muqueuses tubuleuses contournées.
+! Reflux acide → inflammation → métaplasie cylindrique (Barrett) → dysplasie → adénocarcinome.
+Q À propos de la jonction anorectale, quelles propositions sont exactes ?
+- Le sphincter interne est un muscle strié volontaire | Faux : il est lisse, en continuité avec la couche circulaire interne de la musculeuse.
++ La ligne pectinée sépare le rectum du canal anal | Vrai : à la base des colonnes de Morgagni.
+- Sous la ligne pectinée, l'épithélium est malpighien non kératinisé | Faux : sous la ligne pectinée, il devient malpighien kératinisé et pigmenté, avec des annexes pilo-sébacées.
++ Les hémorroïdes correspondent à des dilatations veineuses des plexus hémorroïdaires | Vrai : elles peuvent saigner.
+- Le plexus hémorroïdaire interne draine la marge anale | Faux : la marge anale dépend du plexus hémorroïdaire externe.
+! Canal anal : sphincter interne lisse, externe strié ; épithélium malpighien non kératinisé au-dessus de la ligne pectinée, kératinisé en dessous.
+Q Parmi les hormones produites par les cellules neuroendocrines intestinales, lesquelles inhibent la sécrétion d'HCl par les cellules bordantes ?
++ La sécrétine | Vrai : stimulée par le pH acide, elle inhibe l'HCl et stimule les bicarbonates pancréatiques.
++ Le GIP | Vrai : stimulé par le glucose et les lipides, il inhibe l'HCl et stimule l'insuline.
+- La cholécystokinine | Faux : le cours lui attribue la stimulation de la sécrétion pancréatique et de la contraction vésiculaire.
+- La gastrine | Faux : produite par les cellules G, elle stimule la sécrétion d'HCl.
+- Le VIP | Faux : il stimule l'excrétion d'eau et de sodium et la sécrétion du suc pancréatique.
+! Hormones intestinales : CCK (pancréas, vésicule), GIP et sécrétine (inhibent l'HCl), VIP (eau, sodium), sérotonine (péristaltisme).
+Q Un fragment de paroi digestive présente un épithélium cylindrique à cellules caliciformes, des villosités et des glandes muqueuses tubuleuses dans la sous-muqueuse. Quelles propositions sont exactes ?
++ Il s'agit du duodénum | Vrai : les glandes de Brunner dans la sous-muqueuse signent le duodénum.
+- Il s'agit de l'iléon terminal | Faux : l'iléon est caractérisé par les plaques de Peyer, sans glandes de Brunner.
+- Les glandes de la sous-muqueuse acidifient le chyme | Faux : elles le neutralisent.
+- On attend des cellules M dans cet épithélium | Faux : les cellules M sont décrites dans l'iléon.
++ Les villosités augmentent la surface d'absorption | Vrai : avec les valvules conniventes et les microvillosités.
+! Duodénum = villosités + glandes de Brunner (sous-muqueuse) ; iléon = plaques de Peyer ; côlon = ni villosités ni valvules.

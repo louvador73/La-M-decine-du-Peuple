@@ -1,0 +1,124 @@
+# SQI
+% Facile
+Q* Quel produit de contraste utilise-t-on en IRM ?
+- L'iode | Faux : c'est le produit de contraste du scanner.
++ Le gadolinium | Vrai.
+- Le baryte | Faux : il sert aux opacifications digestives en radiographie.
+- Aucun, l'IRM n'est jamais injectée | Faux : le T1 est fait sans puis avec gadolinium.
+! Contraste : iode (scanner), gadolinium (IRM, en T1), baryte (radiographie digestive) ; la bili-IRM n'en utilise pas.
+Q* Quel est l'aspect échographique typique d'un calcul vésiculaire ?
++ Une image hyperéchogène avec un cône d'ombre postérieur, mobile en position déclive | Vrai.
+- Une image anéchogène avec renforcement postérieur | Faux : c'est l'aspect d'un kyste.
+- Une image hypoéchogène en cocarde | Faux : aspect évocateur de métastase.
+- Une image isoéchogène invisible | Faux : l'échographie identifie bien les calculs vésiculaires.
+! Calcul vésiculaire en échographie : hyperéchogène, cône d'ombre postérieur, mobile, déclive.
+Q* Quelle part des calculs biliaires est invisible au scanner ?
+- Aucune | Faux.
+- Environ 5 % | Faux.
++ Environ 20 % | Vrai : un calcul sur cinq.
+- Environ 80 % | Faux.
+! Le scanner manque environ 20 % des calculs biliaires (calculs isodenses).
+Q* Quel examen est actuellement indiqué devant un syndrome occlusif ?
+- L'ASP debout | Faux : peu sensible, peu spécifique, il n'est plus indiqué.
++ Le scanner | Vrai : il précise le site, la cause et la gravité.
+- Le lavement colique | Faux : examen historique.
+- L'IRM en première intention | Faux : elle n'est pas l'examen de l'urgence occlusive.
+! Syndrome occlusif et suspicion de perforation : scanner (Guide du bon usage des examens d'imagerie).
+Q* Quels segments forment le foie gauche ?
+- II et III | Faux : c'est le lobe gauche.
++ II, III et IV | Vrai : enlevés lors d'une hépatectomie gauche.
+- V, VI, VII et VIII | Faux : c'est le foie droit.
+- I | Faux : c'est le lobe caudé.
+! Lobe gauche = II + III ; foie gauche = II + III + IV ; foie droit = V à VIII ; segment I = lobe caudé.
+Q* Quel est l'aspect échographique d'un kyste biliaire hépatique ?
++ Anéchogène, avec renforcement postérieur, sans paroi visible | Vrai.
+- Hyperéchogène avec cône d'ombre | Faux : c'est un calcul.
+- Hyperéchogène homogène à contours nets | Faux : c'est l'aspect d'un angiome.
+- Isoéchogène avec cicatrice centrale | Faux : évoque une hyperplasie nodulaire focale.
+! Kyste : anéchogène, renforcement postérieur ; 0 à 20 UH au scanner, sans rehaussement ; hypersignal T2 franc, hyposignal T1.
+% Moyen
+Q Concernant la bili-IRM (cholangio-pancréato-IRM), quelles propositions sont exactes ?
++ Elle utilise une séquence très pondérée en T2 qui fait ressortir les liquides | Vrai.
+- Elle nécessite une injection de gadolinium | Faux : aucun produit de contraste n'est nécessaire.
++ C'est le meilleur examen pour rechercher un calcul de la voie biliaire principale | Vrai : le calcul apparaît en hyposignal.
+- L'échographie explore mieux le cholédoque que la bili-IRM | Faux : les gaz digestifs gênent l'échographie au niveau de la voie biliaire principale.
+- Les calculs y apparaissent en hypersignal | Faux : ils apparaissent en hyposignal au sein de la bile en hypersignal.
+! Bili-IRM : T2, sans injection ; bile en hypersignal, calcul en hyposignal ; référence pour la voie biliaire principale.
+Q Quels signes échographiques évoquent une cholécystite ?
++ Un épaississement de la paroi vésiculaire avec un aspect feuilleté | Vrai.
++ Une douleur provoquée par l'appui de la sonde sur la vésicule | Vrai.
+- Une bile anéchogène sans sludge | Faux : le sludge (bile épaissie, échogène) est un signe de stase.
+- Une vésicule à paroi fine | Faux : la paroi est épaissie.
+- Un cône d'ombre antérieur | Faux : le cône d'ombre d'un calcul est postérieur.
+! Cholécystite en échographie : calculs, sludge, paroi épaissie feuilletée, douleur au passage de la sonde.
+Q Concernant l'angiocholite en imagerie, quelles propositions sont exactes ?
++ L'échographie montre une dilatation des voies biliaires intrahépatiques | Vrai.
++ La voie biliaire dilatée donne une image en « canon de fusil » le long de la branche portale | Vrai.
+- Sur un scanner injecté, la voie biliaire dilatée est hyperdense | Faux : elle est hypodense (liquidienne), la branche portale est hyperdense.
+- En conditions normales, les voies biliaires intrahépatiques sont toujours visibles en échographie | Faux : seules les branches portales sont visibles normalement.
+- La voie biliaire extrahépatique est plus facile à voir en échographie que les voies intrahépatiques | Faux : l'air digestif la masque souvent.
+! Angiocholite : douleur, fièvre, ictère ; dilatation des voies biliaires (double canal), calcul en hyposignal en bili-IRM.
+Q Concernant l'angiome hépatique, quelles propositions sont exactes ?
++ En échographie, il est hyperéchogène, homogène, à contours nets | Vrai.
++ Au temps artériel, il présente des mottes de rehaussement périphérique | Vrai.
+- Il se remplit de façon centrifuge au temps veineux | Faux : le remplissage est centripète.
+- En pondération T2, il est en hyposignal | Faux : il est en hypersignal très franc.
+- C'est la tumeur bénigne du foie la plus fréquente | Faux : le kyste biliaire (10 %) est plus fréquent que l'angiome (5 %).
+! Angiome : hyperéchogène ; rehaussement nodulaire périphérique puis remplissage centripète ; hypersignal T2 très franc.
+Q Concernant l'hyperplasie nodulaire focale (HNF), quelles propositions sont exactes ?
++ Elle comporte une cicatrice centrale | Vrai.
++ Elle est hypervasculaire au temps artériel | Vrai.
+- Elle est plus fréquente chez l'homme | Faux : elle est beaucoup plus fréquente chez la femme.
+- Elle est très facile à voir en échographie standard | Faux : elle est souvent isoéchogène et peu visible.
+- Au temps artériel, la diffusion du contraste en échographie est centripète et lente | Faux : elle est centrifuge et rapide.
+! HNF : femme, hypervasculaire, cicatrice centrale (hypersignal T2 franc), diffusion centrifuge ; IRM = examen le plus informatif.
+Q Quels signes scanographiques évoquent une sigmoïdite diverticulaire ?
++ Un diverticule (image d'addition) dont la paroi se rehausse fortement | Vrai.
++ Une infiltration de la graisse autour du sigmoïde | Vrai : graisse anormalement dense.
+- Une sténose régulière en « trognon de pomme » | Faux : la sténose irrégulière en trognon de pomme évoque un cancer colique.
+- Une aéroportie | Faux : elle évoque une ischémie mésentérique avec nécrose digestive.
+- Un kyste à 0 UH sans rehaussement | Faux : aspect d'un kyste hépatique.
+! Sigmoïdite : diverticule, rehaussement pariétal, infiltration de la graisse ; complication : abcès (pus + bulles d'air).
+% Difficile
+Q Un patient cirrhotique présente au scanner un nodule hépatique qui se rehausse fortement au temps artériel et devient hypodense au temps veineux. Quelles propositions sont exactes ?
++ Cet aspect est caractéristique d'un carcinome hépatocellulaire | Vrai : nodule hypervasculaire avec lavage veineux.
+- Il s'agit probablement d'un angiome | Faux : l'angiome se remplit de façon centripète au temps veineux, sans lavage.
++ Les contours bosselés du foie et l'ascite orientent vers une cirrhose | Vrai.
+- Le CHC est en hypersignal T2 très franc, comme un liquide | Faux : il est en hypersignal T2 modéré.
+- Les métastases hépatiques se recherchent surtout au temps artériel | Faux : elles se recherchent au temps veineux, où elles sont hypodenses.
+! CHC sur cirrhose : hypervasculaire au temps artériel, lavage au temps veineux ; métastases : hypodenses au temps veineux, aspect en cocarde.
+Q Concernant le cancer de la tête du pancréas au scanner, quelles propositions sont exactes ?
++ Il apparaît comme une masse hypodense par rapport au pancréas normal | Vrai.
++ Il dilate le canal pancréatique en amont | Vrai.
+- Il s'accompagne d'une hypertrophie du parenchyme pancréatique d'amont | Faux : le parenchyme d'amont s'atrophie.
+- Il est hyperdense au temps artériel avec lavage | Faux : c'est l'aspect d'un CHC.
+- Il ne modifie jamais les voies biliaires | Faux : il peut comprimer la voie biliaire principale.
+! Cancer de la tête du pancréas : masse hypodense, dilatation du canal pancréatique d'amont, atrophie du parenchyme.
+Q Concernant l'ischémie mésentérique au scanner, quelles propositions sont exactes ?
++ L'artère mésentérique supérieure peut être occluse par un matériel hypodense (thrombus) | Vrai.
++ Les anses nécrosées peuvent laisser passer du gaz dans le système porte (aéroportie) | Vrai.
+- Une thrombose porte se traduit par un rehaussement homogène du tronc porte | Faux : le thrombus apparaît hypodense, sans rehaussement.
+- Une perforation des anses ischémiques ne peut pas donner de pneumopéritoine | Faux : elle peut donner un pneumopéritoine.
+- L'aéroportie est un signe rassurant | Faux : elle traduit une nécrose digestive.
+! Ischémie mésentérique : thrombus de l'AMS, souffrance puis nécrose des anses, pneumopéritoine, aéroportie.
+Q Concernant la segmentation hépatique, quelles propositions sont exactes ?
++ La veine sus-hépatique droite sépare les segments VII et VIII | Vrai.
++ La veine sus-hépatique moyenne sépare les segments VIII et IV | Vrai.
+- Le segment I est délimité par la vésicule biliaire et le sillon ombilical | Faux : c'est le segment IV ; le segment I est délimité par la veine cave et le sillon d'Arantius.
+- Le segment VI est situé à côté de la vésicule biliaire | Faux : c'est le segment V ; le segment VI est en arrière, près du rein.
+- La première bifurcation de la branche portale droite sépare les segments droits antérieurs des postérieurs | Faux : elle sépare les segments supérieurs (VII, VIII) des inférieurs (V, VI).
+! Repères : veines sus-hépatiques (droite VII/VIII, moyenne VIII/IV), branche portale droite (étage supérieur / inférieur), vésicule (V, IV), Arantius (I).
+Q Concernant la place des examens dans l'exploration digestive, quelles propositions sont exactes ?
++ L'échographie est un bon examen de première intention pour la vésicule biliaire | Vrai.
+- L'ASP est sensible pour un petit pneumopéritoine | Faux : il n'est lisible que s'il y a beaucoup d'air ; on préfère le scanner.
++ L'entéro-IRM permet de suivre une maladie de Crohn sans irradiation répétée | Vrai.
+- Le lavement colique permet de biopsier une tumeur | Faux : aucun prélèvement n'est possible ; la coloscopie le permet.
+- La coloscopie virtuelle ne nécessite pas de préparation colique | Faux : le côlon doit être aussi propre que pour une coloscopie.
+! Échographie (vésicule, épanchement), scanner (urgences, tumeurs, traumatismes), IRM (voies biliaires, lésions hépatiques, Crohn) ; ASP et lavements abandonnés.
+Q Une entéro-IRM est réalisée chez une patiente suivie pour une maladie de Crohn. Quelles propositions sont exactes ?
++ La patiente boit du liquide pour distendre les anses | Vrai : environ 1,5 L.
++ La dernière anse iléale épaissie, avec un rehaussement accentué et stratifié, traduit une inflammation | Vrai.
+- Le liquide des anses apparaît en hyposignal en T2 | Faux : le liquide est en hypersignal en T2.
+- L'injection de gadolinium se lit sur les séquences pondérées en T2 | Faux : le gadolinium s'apprécie en T1.
+- L'entéro-IRM est plus invasive que l'entéroscanner | Faux : elle est moins invasive (pas de sonde d'entéroclyse, pas d'irradiation).
+! Entéro-IRM : liquide oral, T2 (liquide en hypersignal), T1 gadolinium (rehaussement pariétal) ; bilan des MICI.

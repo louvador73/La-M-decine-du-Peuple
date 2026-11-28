@@ -1,0 +1,172 @@
+# Format : voir seed/p2-endocrino/2025-2026.txt. Source : Drive P2 corpo, UE 4 Dig / debrief / UE 4, « Retranscription Debriefing 2022-2023 UE 4 » (SQI de 21 questions, DP traumatisme de 3 questions ; DP d'imagerie non retranscrit, images illisibles).
+# « Point discuté » : corrigé étudiant corrigé dans 2 cas (Q4 bruits hydroaériques, aligné sur le corrigé 2025-2026 ; Q9 origine des PAL).
+# DP Collision à ski
+@ Une skieuse de 26 ans sans antécédent est admise aux urgences à la suite d'une collision avec un autre skieur survenue 3 heures auparavant. Elle se plaint uniquement de douleurs abdominales.
+Q Quels sont les éléments cliniques qui doivent vous faire évoquer une hémorragie ?
+- Pouls 68 bpm | Faux. Fréquence normale.
++ Pouls 110 bpm | Vrai. Tachycardie.
+- TA 120/80 | Faux. Tension normale.
++ TA 90/60 | Vrai. Hypotension relative.
++ Agitation | Vrai. Signe de choc (hypoperfusion cérébrale).
+! Choc hémorragique : tachycardie, hypotension, pâleur, agitation ou troubles de conscience, marbrures.
+Q Quels sont les éléments qui doivent vous faire évoquer une lésion ou une perforation d'organe creux ?
++ Ecchymose de la paroi | Vrai. Signe d'un traumatisme appuyé (« signe de la ceinture »).
++ Douleur abdominale intense | Vrai.
++ Défense abdominale | Vrai. Irritation péritonéale.
++ Sonorité préhépatique | Vrai. Pneumopéritoine.
++ Pneumopéritoine sur le scanner | Vrai. Signe direct de perforation.
+! Lésion d'organe creux : ecchymose pariétale, défense ou contracture, pneumopéritoine (sonorité préhépatique, scanner).
+Q La patiente est stable hémodynamiquement (saturation 98 %, TA 130/80, pouls 70 bpm). Les douleurs sont localisées dans l'hypochondre gauche, EVA 4. L'échographie FAST ne montre pas d'épanchement intrapéritonéal. Quelles sont les propositions justes ?
+- Elle peut rentrer à son domicile avec convocation dans 8 jours | Faux. Un traumatisé à haute énergie doit avoir un bilan lésionnel complet.
+- Il faut lui prescrire un scanner abdominal | Faux. On fait un scanner corps entier.
++ Il faut lui prescrire un scanner corps entier | Vrai. Patiente stable : bilan lésionnel complet.
+- S'il y a une atteinte de la rate, il faut lui programmer une splénectomie en urgence | Faux. Patiente stable : traitement non opératoire.
++ S'il y a une atteinte de la rate, il faut envisager une embolisation | Vrai. Traitement non opératoire, embolisation si fuite artérielle.
+! Traumatisme de la rate chez un patient stable : scanner corps entier, traitement non opératoire, embolisation si besoin ; splénectomie si instabilité.
+# SQI
+Q Quelles sont les pathologies digestives pouvant entraîner une péritonite ?
++ Appendicite | Vrai. Perforation appendiculaire.
++ Tumeur de l'iléon | Vrai. Par perforation.
++ Diverticule de Meckel | Vrai. Diverticulite de Meckel perforée.
+- Cystite aiguë | Faux. Infection urinaire basse, pas péritonéale.
++ Plaie de l'abdomen | Vrai. Perforation traumatique.
+! Péritonite : perforation d'organe creux (ulcère, diverticule, appendice, tumeur, plaie) ou diffusion d'une infection intra-abdominale.
+Q Une patiente de 17 ans est admise pour des douleurs importantes de la fosse iliaque droite. Quels sont les signes en faveur d'une appendicite ?
+- Ictère conjonctival | Faux. Signe hépato-biliaire.
+- Céphalées unilatérales | Faux.
++ Fièvre à 38 °C | Vrai. Fébricule typique.
++ Nausées | Vrai.
++ Défense du point de Mac Burney | Vrai.
+! Appendicite : douleur de la fosse iliaque droite, nausées ou vomissements, fébricule, défense au point de Mac Burney.
+Q Un patient de 67 ans est admis aux urgences pour altération de l'état général et vomissements. Quels sont les éléments en faveur d'une occlusion sur un probable cancer colique gauche ?
++ Vomissements fécaloïdes | Vrai. Occlusion basse.
++ Constipation depuis un mois | Vrai. Trouble récent du transit.
+- Signe de Murphy | Faux. Signe biliaire.
++ Perte de 6 kg | Vrai. Amaigrissement.
++ Ballonnement abdominal important | Vrai. Météorisme des occlusions coliques.
+! Occlusion sur cancer colique : constipation récente, amaigrissement, météorisme important, vomissements tardifs fécaloïdes.
+Q Une patiente de 87 ans, non interrogeable du fait d'une maladie d'Alzheimer, est admise aux urgences pour d'importants vomissements. Quels sont les éléments qui vous feront évoquer une occlusion aiguë du grêle ?
++ Cicatrice chirurgicale sur l'abdomen | Vrai. Occlusion sur bride.
++ Tuméfaction crurale douloureuse | Vrai. Hernie crurale étranglée.
++ Poussées de spasmes abdominaux douloureux | Vrai. Douleur de lutte (syndrome de Koenig).
+- Fièvre à 40 °C | Faux. Pas un signe d'occlusion.
++ Absence de bruits hydroaériques à l'auscultation abdominale | Vrai. Point discuté : non coché par le corrigé étudiant de cette année, mais retenu pour la même question en 2025-2026 (silence auscultatoire de l'occlusion).
+! Occlusion du grêle : vomissements précoces, douleurs en crises, cause à rechercher (cicatrice = bride, orifices herniaires).
+Q Les facteurs qui favorisent une lithiase biliaire cholestérolique sont :
+- Anémie hémolytique primitive | Faux. Elle favorise les calculs pigmentaires.
+- Anémie hémolytique secondaire | Faux. Calculs pigmentaires.
++ Obésité | Vrai.
++ Maladie de Crohn iléale | Vrai. Malabsorption des sels biliaires.
++ Hyperlipidémie de type IV | Vrai. Hypertriglycéridémie.
+! Lithiase cholestérolique : femme, âge, obésité, hypertriglycéridémie, iléopathie (Crohn) ; lithiase pigmentaire : hémolyse.
+Q* Une douleur de colique biliaire sans fièvre ni ictère avec cytolyse rapidement régressive évoque en première intention :
++ Un syndrome de migration lithiasique | Vrai.
+- Une cholécystite aiguë | Faux. Il y aurait de la fièvre.
+- Une angiocholite aiguë | Faux. Fièvre et ictère.
+- Une pancréatite aiguë lithiasique | Faux. Douleur épigastrique transfixiante, lipasémie élevée.
+- Une péritonite biliaire | Faux.
+! Colique biliaire + cytolyse brève = migration lithiasique.
+Q* Une douleur de colique biliaire fébrile sans ictère et sans cytolyse évoque en première intention :
+- Un syndrome de migration lithiasique | Faux.
++ Une cholécystite aiguë | Vrai.
+- Une angiocholite aiguë | Faux. Il faudrait un ictère.
+- Une pancréatite aiguë lithiasique | Faux.
+- Une péritonite biliaire | Faux.
+! Colique biliaire + fièvre, sans ictère = cholécystite aiguë.
+Q* Une douleur de colique biliaire fébrile et ictérique avec cytolyse évoque en première intention :
+- Un syndrome de migration lithiasique | Faux.
+- Une cholécystite aiguë | Faux. Pas d'ictère.
++ Une angiocholite aiguë | Vrai. Triade de Charcot : douleur, fièvre, ictère.
+- Une pancréatite aiguë lithiasique | Faux.
+- Une péritonite biliaire | Faux.
+! Angiocholite : douleur, puis fièvre, puis ictère en moins de 48 h (triade de Charcot).
+Q* La cellule à l'origine de la production des phosphatases alcalines est :
+- La cellule de Ito | Faux. Cellule de stockage des graisses et de la vitamine A.
++ L'hépatocyte | Vrai. Point discuté : le corrigé étudiant indiquait la cellule de Kupffer, mais les PAL hépatiques sont produites au pôle biliaire (canaliculaire) de l'hépatocyte et par les cholangiocytes.
+- La cellule de Kupffer | Faux. Macrophage des sinusoïdes.
+- La cellule endothéliale | Faux.
+- L'espace de Disse | Faux. Ce n'est pas une cellule.
+! PAL : enzyme du pôle biliaire de l'hépatocyte, augmentée dans la cholestase.
+Q La PAL peut être retrouvée dans :
++ L'os | Vrai.
++ Le foie | Vrai.
++ Le rein | Vrai.
++ Le placenta | Vrai. Élévation physiologique en fin de grossesse.
+- La peau | Faux.
+! Les PAL ne sont pas spécifiques du foie (os, rein, intestin, placenta) : les gamma-GT confirment l'origine hépatique.
+Q Le syndrome de Gilbert :
+- Atteint moins de 1 % de la population générale | Faux. Il est fréquent.
+- Est caractérisé par une hyperbilirubinémie conjuguée modérée et fluctuante | Faux. Elle est non conjuguée.
++ Les facteurs favorisant l'élévation de la bilirubine sont notamment la fatigue, le jeûne, l'infection | Vrai.
++ Il ne s'agit pas d'une maladie | Vrai. Anomalie bénigne de la glucuronoconjugaison.
+- Les tests hépatiques sont normaux et il existe une hémolyse | Faux. Pas d'hémolyse.
+! Gilbert : hyperbilirubinémie non conjuguée modérée, fluctuante (jeûne, fatigue, infection), sans hémolyse, tests hépatiques normaux, bénin.
+Q Un ictère à bilirubine conjuguée est caractérisé par :
+- Des urines claires | Faux. Urines foncées (bilirubine conjuguée hydrosoluble).
++ Des selles décolorées | Vrai.
++ Un prurit | Vrai. Rétention des sels biliaires.
++ Une grosse vésicule | Vrai. En cas d'obstacle sous le cystique (cancer du pancréas).
++ Une augmentation des phosphatases alcalines et des GGT | Vrai. Cholestase.
+! Ictère cholestatique : urines foncées, selles décolorées, prurit, PAL et GGT élevées.
+Q Les principales et plus fréquentes causes d'obstruction de la voie biliaire principale sont :
+- La maladie de Crohn duodénale | Faux. Rare.
+- Le cancer du pancréas par compression intrinsèque | Faux. Le cancer de la tête du pancréas comprime la voie biliaire de l'extérieur (compression extrinsèque).
++ Le cancer primitif des voies biliaires (ou cholangiocarcinome) | Vrai.
++ La lithiase | Vrai. Première cause.
+- L'adénopathie tuberculeuse | Faux. Rare.
+! Obstruction de la voie biliaire principale : lithiase, cancer de la tête du pancréas (compression extrinsèque), cholangiocarcinome.
+Q On retrouve des ASAT dans :
++ Le muscle cardiaque | Vrai.
++ Le foie | Vrai.
++ Le rein | Vrai.
+- L'intestin grêle | Faux.
+- Le côlon | Faux.
+! ASAT : foie, muscles (cœur, muscles squelettiques), rein ; les ALAT sont plus spécifiques du foie.
+Q La constipation chronique :
+- Est plus fréquente chez l'homme que chez la femme | Faux. Plus fréquente chez la femme.
++ Peut être de type terminal | Vrai.
++ Est aggravée par les opiacés | Vrai.
+- Est aggravée par un régime riche en fibres | Faux. Les fibres l'améliorent.
+- Peut être explorée par manométrie du grêle | Faux. On explore le transit colique et la manométrie anorectale.
+! Constipation : plus fréquente chez la femme, de transit ou terminale, aggravée par les opiacés et la sédentarité, améliorée par les fibres.
+Q La diarrhée chronique :
+- Est caractérisée par la présence de moins de 3 selles liquides par jour | Faux. Plus de 3 selles par jour.
++ Est caractérisée par un poids de selles supérieur à 300 g par jour | Vrai.
+- Est améliorée par le jeûne en cas de diarrhée sécrétoire | Faux. La diarrhée sécrétoire persiste au jeûne.
++ Est caractérisée par un test au rouge carmin inférieur à 6 heures en cas de diarrhée motrice | Vrai.
++ Est caractérisée par des selles graisseuses en cas d'insuffisance pancréatique exocrine | Vrai.
+! Diarrhée sécrétoire : persiste au jeûne ; osmotique : cède au jeûne ; motrice : transit accéléré (rouge carmin < 6 h).
+Q La scintigraphie gastrique :
++ Est la technique de référence de l'étude de la vidange gastrique | Vrai.
+- Utilise un marqueur radiologique d'un repas test | Faux. Un marqueur radioactif (isotope).
++ Ne permet pas l'étude de la vidange gastrique des solides | Vrai selon le corrigé.
+- Ne permet pas l'étude de la vidange gastrique des liquides | Faux.
+! Scintigraphie gastrique : repas test marqué par un isotope, référence pour la vidange gastrique.
+Q Le côlon :
++ A une activité enzymatique bactérienne | Vrai.
++ Intervient dans l'équilibre hydroélectrolytique de l'organisme | Vrai.
+- N'intervient pas dans les besoins métaboliques des cellules épithéliales coliques | Faux. Les acides gras à chaîne courte les nourrissent.
+- Réabsorbe l'ammoniac par diffusion ionique | Faux. Par diffusion non ionique.
++ Contient des bactéries anaérobies | Vrai. Majoritaires.
+! Côlon : fermentation (acides gras à chaîne courte), absorption d'eau et de sodium, ammoniac (diffusion non ionique).
+Q Salivary secretion:
++ Is 90 % provided by the parotid, submaxillary and sublingual glands | Vrai. Glandes principales.
+- Has a major role in the digestion of food | Faux. Rôle digestif limité.
+- Contains an amylase whose action is stimulated by gastric acidity | Faux. L'amylase est inactivée par l'acidité gastrique.
++ Contains a lipase acting at a pH close to the conditions of the stomach | Vrai. Lipase linguale.
++ Is essentially controlled by parasympathetic nerves | Vrai.
+! Salive : 90 % par les glandes principales, contrôle parasympathique, amylase inactivée par l'acidité, lipase linguale active en milieu acide.
+Q Gastric acid secretion:
++ Is dependent on the vagus nerve | Vrai.
+- Is stimulated by vagotomy | Faux. La vagotomie la diminue.
+- Is inhibited by gastrin | Faux. La gastrine la stimule.
+- Is stimulated by somatostatin | Faux. La somatostatine l'inhibe.
++ Is stimulated by food | Vrai.
+! Sécrétion acide : stimulée par le vague, la gastrine, l'histamine et le repas ; inhibée par la somatostatine.
+Q The small intestine:
+- Contains few enterocytes | Faux. Les entérocytes sont majoritaires.
+- Absorbs food mainly at its distal level | Faux. Surtout au niveau proximal.
++ Absorbs calcium at its proximal level | Vrai. Duodénum.
+- Absorbs iron at its distal level | Faux. Le fer est absorbé dans le duodénum.
++ Increases its secretion of water and sodium under the action of prostaglandins | Vrai.
+! Absorption proximale : fer, calcium, folates, nutriments ; distale (iléon) : vitamine B12 et sels biliaires.

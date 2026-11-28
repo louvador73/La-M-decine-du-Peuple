@@ -1,0 +1,114 @@
+# SQI
+% Facile
+Q* Quelle est la répartition de l'irrigation sanguine du foie ?
++ 75 % par la veine porte et 25 % par l'artère hépatique | Vrai : le foie reçoit un sang riche en produits de digestion mais pauvre en oxygène.
+- 75 % par l'artère hépatique et 25 % par la veine porte | Faux : c'est l'inverse.
+- 50 % par chacune | Faux : la veine porte est majoritaire.
+- 100 % par la veine porte | Faux : l'artère hépatique apporte l'oxygène.
+- 100 % par l'artère hépatique | Faux : la veine porte apporte la majorité des produits de digestion.
+! Foie : 1,5 L de sang par minute, 75 % veine porte, 25 % artère hépatique.
+Q* Qu'est-ce qui occupe le centre d'un lobule hépatique classique ?
++ La veine centrolobulaire | Vrai : les travées d'hépatocytes convergent vers elle.
+- Un espace porte | Faux : les espaces portes sont aux angles du lobule (le lobule portal, lui, est centré par un espace porte).
+- Un canal biliaire | Faux : il se trouve dans l'espace porte.
+- L'artériole hépatique | Faux : elle fait partie de la triade portale.
+- Un îlot de Langerhans | Faux : c'est une structure du pancréas endocrine.
+! Lobule hépatique : prisme centré par la veine centrolobulaire, espaces portes aux angles, travées d'hépatocytes séparées par des sinusoïdes.
+Q* Quel est le rôle principal des cellules de Kupffer ?
++ La défense, ce sont des macrophages | Vrai : dérivés des monocytes sanguins, dans les sinusoïdes.
+- Le stockage de la vitamine A | Faux : c'est le rôle des cellules de Ito.
+- La sécrétion de bile | Faux : la bile est sécrétée par les hépatocytes.
+- La sécrétion de bicarbonates | Faux : c'est le rôle des cellules centro-acineuses du pancréas.
+- La synthèse des protéines plasmatiques | Faux : c'est une fonction des hépatocytes.
+! Sinusoïde : cellules endothéliales, cellules de Kupffer (macrophages), cellules de Ito (vitamine A, dans l'espace de Disse).
+Q* Quelle glande salivaire principale est dépourvue de capsule ?
+- La parotide | Faux : elle est encapsulée.
+- La glande sous-maxillaire | Faux : sa capsule envoie des septas qui la divisent en lobes et lobules.
++ La glande sublinguale | Vrai.
+- Aucune, toutes sont encapsulées | Faux : la sublinguale n'a pas de capsule.
+! Parotide : séreuse, adipocytes, capsule ; sous-maxillaire : mixte à prédominance séreuse, capsule ; sublinguale : mixte à prédominance muqueuse, sans capsule.
+Q* Quelle couche histologique manque à la paroi de la vésicule biliaire ?
+- La muqueuse | Faux : elle est pliée en crêtes.
++ La sous-muqueuse | Vrai : la vésicule n'a que muqueuse, musculeuse et séreuse.
+- La musculeuse | Faux : ses faisceaux lisses entrelacés permettent l'évacuation de la bile.
+- La séreuse | Faux : elle est recouverte de mésothélium péritonéal.
+! Vésicule biliaire : muqueuse (épithélium cylindrique simple à microvillosités), musculeuse, séreuse ; pas de sous-muqueuse.
+Q* Quelle cellule caractérise les acini du pancréas exocrine ?
++ La cellule centro-acineuse | Vrai : petite cellule pâle, partie initiale des canaux excréteurs, qui sécrète un liquide riche en bicarbonates.
+- La cellule bordante | Faux : c'est une cellule gastrique.
+- La cellule striée | Faux : elle borde les canaux striés des glandes salivaires.
+- La cellule de Paneth | Faux : elle est intestinale.
+- La cellule myoépithéliale | Faux : elle entoure les acini des glandes salivaires.
+! Pancréas exocrine : cellules acineuses (enzymes, zymogènes) et cellules centro-acineuses (bicarbonates).
+% Moyen
+Q À propos de la circulation dans le lobule hépatique, quelles propositions sont exactes ?
++ Le sang artériel et le sang veineux portal vont des espaces portes vers la veine centrolobulaire | Vrai : flux centripète.
+- La bile va de l'espace porte vers la veine centrolobulaire | Faux : le flux biliaire est centrifuge, du centre vers les espaces portes.
++ Le réseau vasculaire et le réseau biliaire ne communiquent jamais | Vrai.
+- Les canalicules biliaires ont une paroi propre faite de cellules endothéliales | Faux : ils sont formés par les membranes de deux hépatocytes adjacents, scellées par des jonctions serrées.
+- La lymphe suit le même sens que le sang | Faux : flux lymphatique et biliaire sont centrifuges.
+! Lobule : sang centripète (espace porte → veine centrolobulaire), bile et lymphe centrifuges (centre → espace porte).
+Q Concernant l'espace porte, quelles propositions sont exactes ?
++ Il contient une artériole hépatique, une veinule portale et un canal biliaire | Vrai : triade portale.
++ La veinule portale est en général la structure la plus large, à paroi mince | Vrai : sa lumière est souvent collabée.
+- Le canal biliaire est bordé par un épithélium pavimenteux | Faux : il est bordé par un épithélium cubique à cylindrique.
+- Il se situe au centre du lobule classique | Faux : il est à chaque angle du lobule.
+- Il appartient au parenchyme hépatique | Faux : il fait partie du stroma (tissu conjonctif issu de la capsule de Glisson).
+! Espace porte : triade (artériole, veinule porte, canal biliaire) dans le tissu conjonctif interlobulaire.
+Q Concernant l'acinus hépatique, quelles propositions sont exactes ?
++ La zone 1 est la plus proche de l'espace porte | Vrai : la mieux oxygénée, dédiée à la synthèse.
+- La zone 1 est le siège préférentiel de la nécrose ischémique | Faux : c'est la zone 3, la moins oxygénée.
++ La zone 3 est dédiée à la détoxication | Vrai : médicaments, alcool.
+- La zone 3 est la plus riche en oxygène | Faux : elle est la plus éloignée des espaces portes.
+- L'acinus est centré sur la veine centrolobulaire | Faux : ses zones s'organisent autour du petit axe reliant deux espaces portes.
+! Acinus : zone 1 (périportale, synthèse, oxygénée) → zone 3 (centrolobulaire, détoxication, première atteinte : ischémie, stéatose).
+Q À propos des cellules de Ito (cellules étoilées), quelles propositions sont exactes ?
++ Elles stockent et régulent le transport d'environ 80 % de la vitamine A | Vrai : sous forme de vésicules lipidiques.
++ Elles siègent dans l'espace de Disse | Vrai.
+- Ce sont des macrophages dérivés des monocytes | Faux : ce sont les cellules de Kupffer.
+- Elles représentent la majorité des cellules hépatiques | Faux : 6 à 8 % des cellules hépatiques.
+- Elles bordent les canalicules biliaires | Faux : les canalicules sont bordés par les hépatocytes.
+! Cellules de Ito : espace de Disse, vitamine A, actine musculaire lisse (régulation du flux sinusoïdal).
+Q Concernant les canaux striés des glandes salivaires, quelles propositions sont exactes ?
++ Ils modifient la composition ionique de la salive primaire | Vrai : ils forment la salive définitive.
+- Ils sécrètent du Na+ et du Cl- dans la salive | Faux : ils réabsorbent Na+ et Cl- et excrètent K+ et HCO3-.
++ Leurs cellules portent des striations basales liées aux mitochondries et aux replis membranaires | Vrai : avec l'ATPase Na+/K+.
+- Ils font suite directement aux canaux interlobulaires | Faux : ils font suite aux canaux intercalaires et sont drainés par les canaux interlobulaires.
+- Ils sont propres à la parotide | Faux : on les retrouve dans les trois glandes salivaires principales.
+! Glande salivaire : acinus (sécrétion primaire) → canal intercalaire → canal strié (modifie les ions) → canal interlobulaire.
+% Difficile
+Q Un prélèvement de glande salivaire montre des acini exclusivement séreux, de nombreux adipocytes et une capsule. Quelles propositions sont exactes ?
++ Il s'agit d'une parotide | Vrai : séreuse, riche en adipocytes, encapsulée.
+- Il s'agit d'une glande sous-maxillaire | Faux : elle n'a pas d'adipocytes et contient aussi des acini muqueux.
+- On s'attend à y trouver des cellules centro-acineuses | Faux : les cellules centro-acineuses caractérisent le pancréas.
++ Des cellules myoépithéliales entourent les acini | Vrai : elles reposent entre l'épithélium et la membrane basale.
+- Cette glande est dépourvue de canaux striés | Faux : la parotide possède des canaux striés.
+! Distinguer parotide (séreuse + adipocytes) et pancréas exocrine (cellules centro-acineuses, îlots de Langerhans).
+Q À propos du pancréas exocrine, quelles propositions sont exactes ?
++ Il représente environ 99 % du poids de la glande | Vrai : les îlots de Langerhans sont le contingent endocrine.
+- Ses cellules acineuses ont un pôle apical basophile riche en réticulum endoplasmique granuleux | Faux : le pôle basal est basophile, le pôle apical contient les grains de zymogène.
++ Les cellules acineuses sécrètent des enzymes ou leurs précurseurs inactifs | Vrai : trypsine, chymotrypsine, amylase, lipase, carboxypeptidase.
+- Il produit environ 5 L de suc pancréatique par jour | Faux : environ 1 L par jour.
+- Il est intrapéritonéal | Faux : il est rétropéritonéal.
+! Pancréas : rétropéritonéal, exocrine 99 % (acini + canaux), 1 L/j de suc ; cellules acineuses polarisées (REG basal, zymogènes apicaux).
+Q Concernant la vésicule biliaire, quelles propositions sont exactes ?
++ Elle stocke et concentre la bile en absorbant l'eau par les espaces intercellulaires latéraux | Vrai.
+- Sa contraction est déclenchée par la sécrétine | Faux : c'est la cholécystokinine (CCK).
++ Des glandes muqueuses sont présentes dans le chorion du collet | Vrai : elles sont absentes dans les autres parties.
+- Son épithélium est malpighien | Faux : cylindrique simple à microvillosités apicales.
+- Sa musculeuse est organisée en deux couches nettes, circulaire interne et longitudinale externe | Faux : faisceaux lisses entrelacés à direction circulaire, longitudinale et oblique.
+! Vésicule : 50 à 100 mL, concentre la bile, se contracte sous CCK ; muqueuse en crêtes, glandes au collet seulement.
+Q À propos de l'hépatocyte, quelles propositions sont exactes ?
++ Sa surface sinusoïdale, basolatérale, fait face à l'espace de Disse | Vrai : c'est sa surface d'absorption.
+- Sa surface canaliculaire est sa surface d'absorption | Faux : c'est la surface sécrétoire (pôle apical), où se forme le canalicule biliaire.
++ Son réticulum endoplasmique lisse abondant intervient dans la détoxication | Vrai : ainsi que dans la glycogénolyse et la synthèse du cholestérol.
+- Il est toujours binucléé | Faux : noyau unique, parfois double.
+- La bile qu'il sécrète passe dans les sinusoïdes | Faux : elle passe dans les canalicules biliaires, sans communication avec les sinusoïdes.
+! Hépatocyte : 3 surfaces (sinusoïdale absorbante, canaliculaire sécrétoire, intercellulaire jonctionnelle).
+Q Un pathologiste observe une glande faite d'acini à cellules pyramidales au pôle basal basophile et au pôle apical chargé de grains, avec de petites cellules pâles faisant saillie dans la lumière des acini, et quelques amas cellulaires clairs entre les lobules. Quelles propositions sont exactes ?
++ Il s'agit du pancréas | Vrai : les cellules pâles intra-acineuses sont des cellules centro-acineuses.
++ Les amas clairs correspondent aux îlots de Langerhans | Vrai : contingent endocrine.
+- Les petites cellules pâles sécrètent les enzymes digestives | Faux : elles sécrètent un liquide riche en bicarbonates.
+- Il s'agit d'une glande sublinguale | Faux : la sublinguale a des acini mixtes à prédominance muqueuse et pas de cellules centro-acineuses.
+- Les grains apicaux contiennent du mucigène | Faux : ce sont des grains de zymogène (enzymes).
+! Pancréas : cellules acineuses (zymogènes), centro-acineuses (bicarbonates), îlots de Langerhans (endocrine).

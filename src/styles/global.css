@@ -1810,3 +1810,54 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
 .adhesion-slider input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 4px solid var(--accent); }
 .adhesion-scale { display: flex; justify-content: space-between; }
 .adhesion-ok { padding: 10px 14px; border-left: 4px solid var(--accent); }
+/* Fin de saison (28/11) : écran plein de cérémonie (src/components/SeasonEnd.tsx). */
+.season-end {
+  position: fixed; inset: 0; z-index: 101; display: grid; place-items: center; padding: 56px 16px 24px; overflow-y: auto; color: #fff; cursor: pointer;
+  background: radial-gradient(circle at 50% 30%, #14897f 0%, #0f766e 45%, #0b4f4a 100%); animation: fade-in .3s ease-out;
+}
+.season-end::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .08;
+  background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 36px 36px; }
+.season-dots { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; }
+.season-dots span { width: 28px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.3); transition: background .3s; }
+.season-dots span.on { background: #fff; }
+.season-skip { position: absolute; top: 10px; right: 12px; border: 0; background: rgba(255,255,255,.15); color: #fff; border-radius: 999px; padding: 6px 12px; font-weight: 700; cursor: pointer; }
+.season-slide { position: relative; width: min(460px, 100%); display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; animation: season-in .45s cubic-bezier(.2,.8,.2,1); }
+@keyframes season-in { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+.season-pill { background: #fff; color: #0f766e; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: 12px; padding: 5px 12px; border-radius: 999px; }
+.season-trophy { font-size: 96px; line-height: 1; animation: spin-in .8s cubic-bezier(.2,.8,.2,1), season-float 3s ease-in-out .8s infinite; filter: drop-shadow(0 10px 24px rgba(0,0,0,.3)); }
+@keyframes season-float { 50% { transform: translateY(-8px); } }
+.season-title { margin: 0; font-size: clamp(26px, 7vw, 36px); font-weight: 900; line-height: 1.1; }
+.season-text { margin: 0; font-size: 16px; opacity: .92; max-width: 40ch; }
+.season-text.small { font-size: 13px; }
+.season-tap { margin: 8px 0 0; font-size: 13px; opacity: .7; animation: season-blink 1.6s ease-in-out infinite; }
+@keyframes season-blink { 50% { opacity: .3; } }
+.season-podium { display: flex; align-items: flex-end; justify-content: center; gap: 8px; width: 100%; margin-top: 10px; }
+.season-step { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 33%; min-width: 0; opacity: 0; animation: season-rise .7s cubic-bezier(.2,.9,.3,1.2) forwards; }
+@keyframes season-rise { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
+.season-crown { font-size: 30px; line-height: 1; margin-bottom: -6px; animation: season-float 2.4s ease-in-out infinite; }
+.season-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+.season-step.me .season-name { color: #fde68a; }
+.season-xp { font-size: 12px; opacity: .85; font-variant-numeric: tabular-nums; }
+.season-prize { font-size: 11px; font-weight: 700; background: rgba(255,255,255,.16); border-radius: 8px; padding: 3px 6px; line-height: 1.3; }
+.season-block { width: 100%; display: grid; place-items: center; border-radius: 10px 10px 0 0; background: linear-gradient(180deg, var(--medal), color-mix(in srgb, var(--medal) 60%, #000)); box-shadow: 0 10px 24px rgba(0,0,0,.25); }
+.season-block span { font-size: 28px; font-weight: 900; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,.3); }
+.season-step.medal-or .season-block { height: 120px; }
+.season-step.medal-argent .season-block { height: 86px; }
+.season-step.medal-bronze .season-block { height: 62px; }
+.season-rank { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+.season-rank small { font-size: 15px; opacity: .85; }
+.season-rank strong { font-size: clamp(64px, 20vw, 96px); font-weight: 900; font-variant-numeric: tabular-nums; animation: pop-in .5s cubic-bezier(.2,.9,.3,1.3); }
+.season-stats { display: flex; gap: 12px; width: 100%; justify-content: center; }
+.season-stats > div { flex: 1; max-width: 190px; background: #fff; color: #0f766e; border-radius: 16px; padding: 12px 8px; box-shadow: 0 10px 24px rgba(0,0,0,.2); display: flex; flex-direction: column; }
+.season-stats strong { font-size: 26px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.season-stats.big strong { font-size: 30px; }
+.season-stats span { font-size: 12px; color: #475569; font-weight: 600; }
+.season-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 6px; cursor: default; }
+.season-end .btn:not(.primary) { background: rgba(255,255,255,.15); color: #fff; border-color: rgba(255,255,255,.35); }
+.season-banner { background: linear-gradient(135deg, #0f766e, #0b4f4a); color: #fff; }
+.season-banner .muted { color: rgba(255,255,255,.8); }
+.season-banner h2 { color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .season-step { opacity: 1; animation: none; }
+  .season-trophy, .season-crown, .season-tap { animation: none; }
+}

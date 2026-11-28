@@ -1369,6 +1369,51 @@ function check(cond, msg) {
       check(await page.isVisible("[data-item=cadre-cerebelleux] button:has-text('Équiper')"), "coffres : le skin gagné s'équipe dans la boutique");
     }
 
+    // Fin de saison (28/11) : cérémonie en 4 étapes sur l'accueil, une seule fois, puis résultats figés au classement
+    {
+      const karim = backend.db.profiles.find((x) => x.username === "karim");
+      const promo = backend.db.promos[0].id;
+      karim.promo_id = karim.promo_id || promo;
+      const ended = new Date(Date.now() - 3600_000).toISOString(), next = new Date(Date.now() + 2 * 86_400_000).toISOString();
+      backend.db.season_ends.push({ season: 1, promo_id: karim.promo_id, ended_at: ended, next_start: next, players: 4, answers: 321 });
+      [["shb", 900, 50, null], ["nahanouk", 700, 40, null], ["karim", 500, 30, karim.id], ["clara", 100, 5, null]].forEach(([name, xp, answers, id], i) =>
+        backend.db.season_results.push({ season: 1, promo_id: karim.promo_id, rank: i + 1, player_id: id ?? require("crypto").randomUUID(), name, xp, answers, frame: null, title: null, color: null }));
+      await page.goto(BASE + "/");
+      await page.waitForSelector(".season-end");
+      check(/Fin de la saison 1/.test(await page.textContent(".season-end")), "fin de saison : la cérémonie s'ouvre sur l'accueil");
+      await page.click(".season-end");
+      await page.waitForSelector(".season-podium .season-step >> nth=2");
+      const names = await page.locator(".season-name").allTextContents();
+      check(names.join(",") === "nahanouk,shb,karim", `fin de saison : podium 2e-1er-3e (${names})`);
+      await page.waitForTimeout(1900);
+      await page.screenshot({ path: path.join(OUT, "24-fin-saison-podium.png") });
+      check(/Collège/.test(await page.textContent(".season-podium")), "fin de saison : les lots sont rappelés sur le podium");
+      await page.click(".season-end");
+      await page.waitForSelector(".season-rank");
+      check(/#3/.test(await page.textContent(".season-rank")) || /Tu termines/.test(await page.textContent(".season-rank")), "fin de saison : ma place finale");
+      await page.click(".season-end");
+      await page.waitForSelector(".season-actions");
+      check(/Saison 2/.test(await page.textContent(".season-end")), "fin de saison : la saison 2 est annoncée");
+      await page.click(".season-actions button:has-text('Terminer')");
+      await page.waitForSelector(".season-end", { state: "detached" });
+      await page.reload();
+      await page.waitForSelector(".player");
+      await page.waitForTimeout(800);
+      check(await page.locator(".season-end").count() === 0, "fin de saison : la cérémonie ne revient pas une fois vue");
+      await page.goto(BASE + "/classement");
+      await page.waitForSelector("[data-testid=season-over]");
+      await page.waitForSelector(".podium");
+      check(/shb/.test(await page.textContent(".podium")) && /clara/.test(await page.textContent("main")), "fin de saison : le classement du mois montre les résultats figés");
+      await page.click("[data-testid=season-over] button");
+      await page.waitForSelector(".season-end");
+      await page.click(".season-skip");
+      await page.waitForSelector(".season-end", { state: "detached" });
+      check(true, "fin de saison : la cérémonie se revoit depuis le classement");
+      // Les autres comptes des tests suivants ne doivent pas tomber sur la cérémonie.
+      backend.db.season_ends.length = 0;
+      backend.db.season_results.length = 0;
+    }
+
     // Onglet « Nouveautés » : un bouton avec le nombre d'annonces nouvelles, la liste s'ouvre au clic
     await page.goto(BASE + "/");
     await page.waitForSelector(".news-chip");
