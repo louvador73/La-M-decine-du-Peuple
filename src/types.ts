@@ -195,6 +195,8 @@ export interface SeasonEnd {
   next_start: string;
   players: number;
   answers: number;
+  // Lots propres à cette saison (28/11), sinon ceux de la promo ou les lots communs.
+  prizes?: { rank: number; label: string }[] | null;
   results: SeasonResult[];
 }
 

@@ -61,9 +61,9 @@ export function SeasonEndScreen({ end, userId, onClose }: { end: SeasonEnd; user
   const extra = useAsync(async () => {
     const [items, promos, common] = await Promise.all([listItems(), listPromos(), listPrizes()]);
     const promo = promos.find((p) => p.id === end.promo_id);
-    const prizes = promo?.prizes?.length ? promo.prizes : common;
+    const prizes = end.prizes?.length ? end.prizes : promo?.prizes?.length ? promo.prizes : common;
     return { items: new Map(items.map((i) => [i.id, i])), prizes, promo: promo?.name ?? "ta promo" };
-  }, [end.promo_id]);
+  }, [end.promo_id, end.prizes]);
   const items = extra.data?.items ?? new Map<string, ShopItem>();
   const prizeFor = (rank: number) => extra.data?.prizes.find((p) => p.rank === rank)?.label;
 

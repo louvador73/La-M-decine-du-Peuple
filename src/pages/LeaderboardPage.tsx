@@ -60,7 +60,9 @@ export function LeaderboardPage() {
   const myPromo = promos.find((p) => p.id === settings.promo_id);
   // Une promo peut avoir ses propres lots (les P2, encore peu nombreux : lots surprise), sinon les lots communs.
   const prizes = myPromo?.prizes?.length ? [...myPromo.prizes].sort((a, b) => a.rank - b.rank) : commonPrizes;
-  const prizeFor = (rank: number) => (period === "month" && !warmup ? prizes.find((p) => p.rank === rank)?.label : undefined);
+  // Classement figé : les lots de la saison close (season_ends.prizes) s'il y en a.
+  const shownPrizes = showFrozen && end!.prizes?.length ? end!.prizes : prizes;
+  const prizeFor = (rank: number) => (period === "month" && !warmup ? shownPrizes.find((p) => p.rank === rank)?.label : undefined);
 
   async function change(fn: () => Promise<void>) {
     setSaving(true);
