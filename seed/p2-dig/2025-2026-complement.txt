@@ -1,0 +1,41 @@
+# Format : voir seed/p2-endocrino/2025-2026.txt. Complément de 2025-2026.txt (même partiel), d'après « debrief-UE4-2024/2025 » (Drive P2 corpo, UE 4 Dig / debrief / UE 4) : photos des diapos de la séance de correction (28/11).
+# « Radiologie » : 3 questions sur image (photos de l'écran, pourcentages de réponse retirés) ; les questions « cliquez sur l'image » (pancréas, lithiase, canal pancréatique) ne sont pas reprises. Segment de l'angiome : 10 segments proposés à l'épreuve, réduits aux 5 plus cochés.
+# « Anatomie pathologique » : propositions reprises du débrief (énoncés reformulés, la diapo n'est pas photographiée).
+# SQI
+Q À propos de cet examen d'imagerie :
+% dig-2025-2026-tdm.jpg
+- Il s'agit d'une coupe TDM sans injection | Faux. Les vaisseaux et les reins sont rehaussés : l'examen est injecté.
+- Il s'agit d'une coupe TDM injectée au temps artériel | Faux. Les veines (veine porte, veine cave) sont opacifiées : temps veineux (portal).
++ Il s'agit d'une coupe TDM injectée au temps veineux | Vrai.
++ Il s'agit d'une coupe TDM dans un plan transverse | Vrai. Plan transverse = plan axial.
++ Il s'agit d'une coupe TDM dans un plan axial | Vrai.
+! TDM abdominale injectée au temps portal (veineux), en coupe axiale (transverse). Le débrief étudiant écrit « IRM » par erreur : il s'agit bien d'un scanner.
+Q* Au niveau hépatique, le radiologue a entouré un nodule qui lui fait évoquer le diagnostic d'angiome. Pour localiser ce nodule, il a tracé des repères au niveau du foie. Dans quel segment hépatique se situe ce probable angiome ?
+% dig-2025-2026-angiome.jpg
+- Segment 4 | Faux. Le segment 4 est à gauche de la veine sus-hépatique moyenne.
+- Segment 5 | Faux. Le segment 5 est sous le plan de la veine porte ; cette coupe passe au-dessus.
+- Segment 6 | Faux. Segment postérieur et inférieur, sous le plan portal.
+- Segment 7 | Faux. Le segment 7 est en arrière de la veine sus-hépatique droite.
++ Segment 8 | Vrai. Entre les veines sus-hépatiques moyenne et droite, au-dessus du plan portal (vu en SEPI).
+! On se repère sur les veines sus-hépatiques (moyenne et droite) et sur le plan de la bifurcation portale : en avant de la droite, à droite de la moyenne et au-dessus du plan portal = segment 8.
+Q À propos de cet examen d'imagerie :
+% dig-2025-2026-irm.jpg
++ Il s'agit d'une IRM en pondération T2 | Vrai. Les liquides (vésicule, LCS, urine) sont en hypersignal.
+- Il s'agit d'une IRM en pondération T1 sans injection | Faux. En T1, les liquides sont en hyposignal.
+- Il s'agit d'une IRM en pondération T1 avec injection | Faux.
+- Les liquides apparaissent hyperdenses | Faux. « Hyperdense » est un terme de scanner ; en IRM, on parle d'hypersignal.
++ Il s'agit d'une IRM acquise avec saturation de la graisse | Vrai. La graisse sous-cutanée et péritonéale est sombre.
+! IRM T2 avec saturation de la graisse : liquides en hypersignal, graisse éteinte. Densité = scanner ; signal = IRM.
+Q Quels éléments sont pris en compte dans la classification pTNM d'une tumeur digestive ?
+- Le degré de différenciation histologique | Faux. C'est le grade, distinct du stade pTNM.
++ La profondeur d'infiltration dans la paroi | Vrai. C'est le « pT ».
+- La présence de nécrose | Faux.
++ Les métastases ganglionnaires | Vrai. C'est le « pN ».
++ Les métastases d'organe | Vrai. C'est le « M ».
+! pTNM = stade : pT (profondeur d'infiltration), pN (ganglions), M (métastases à distance). Le grade (différenciation) et la nécrose n'en font pas partie.
+Q À propos des tumeurs stromales gastro-intestinales (GIST) :
++ C'est la principale tumeur mésenchymateuse du tube digestif | Vrai.
++ Leur pronostic dépend de la taille, de l'index mitotique et de la localisation | Vrai.
+- Elles expriment toujours les cytokératines | Faux. Ce sont des tumeurs mésenchymateuses, non épithéliales.
++ Elles expriment presque toujours c-kit (CD117) | Vrai.
+! GIST : tumeur mésenchymateuse (cellules de Cajal), CD117 (c-kit) et DOG1 positives, cytokératines négatives ; risque évalué sur la taille, l'index mitotique et la localisation.
