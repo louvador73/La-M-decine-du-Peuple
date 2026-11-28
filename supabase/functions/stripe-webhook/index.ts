@@ -54,7 +54,11 @@ Deno.serve(async (req) => {
   const byPseudo = !byRef && pseudo
     ? (await db.from("profiles").select("id, username").ilike("username", pseudo).maybeSingle()).data
     : null;
-  const profile = byRef ?? byPseudo;
+  // Dernier recours : l'e-mail saisi chez Stripe, s'il est celui donné à l'inscription.
+  const byEmail = !byRef && !byPseudo && email
+    ? (await db.from("profiles").select("id, username").ilike("contact_email", email).limit(1).maybeSingle()).data
+    : null;
+  const profile = byRef ?? byPseudo ?? byEmail;
   const userId = profile?.id ?? null;
 
   const { error: e1 } = await db.from("payments").upsert({
