@@ -174,6 +174,30 @@ export interface LeaderboardRow {
   total_xp?: number; // XP depuis l'inscription : donne le grade affiché
 }
 
+// Fin de saison (28/11) : classement figé d'une promo (tables season_ends et season_results).
+export interface SeasonResult {
+  season: number;
+  promo_id: string;
+  rank: number;
+  player_id: string;
+  name: string;
+  xp: number;
+  answers: number;
+  frame: string | null;
+  title: string | null;
+  color: string | null;
+}
+
+export interface SeasonEnd {
+  season: number;
+  promo_id: string;
+  ended_at: string;
+  next_start: string;
+  players: number;
+  answers: number;
+  results: SeasonResult[];
+}
+
 // Dossier progressif : énoncé clinique commun à une suite de QCM liés.
 export interface CaseFile {
   id: string;

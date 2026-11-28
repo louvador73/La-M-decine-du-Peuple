@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-28", icon: "🏁", title: "Fin de la saison 1 : le podium est tombé", to: "/classement", ue: "Cardiologie",
+    text: "Les partiels sont passés, la saison 1 est terminée et le classement de la promo est figé. Découvre le podium, ta place finale et tes chiffres de la saison dans Communauté → Classement (« Revoir la cérémonie »). La saison 2 démarre le 1er décembre : tout le monde repart de zéro !" },
   { date: "2026-11-28", icon: "🫃", title: "L'appareil digestif arrive pour les P2", ue: "Appareil digestif", to: "/libre",
     text: "Nouvelle matière dans S'entraîner : Appareil digestif. 135 questions d'annales (2020-2021 à 2025-2026, dont l'épreuve 2023-2024 avec le corrigé officiel de la fac et 5 dossiers progressifs) et 128 QCM d'entraînement générés par IA en trois niveaux (facile, moyen, difficile) sur les SEPI 1 à 5 : histologie, anatomie pathologique, physiologie, sémiologie chirurgicale et imagerie." },
   { date: "2026-11-26", icon: "📝", title: "Partiels terminés : à vous de décider de la suite", to: "/avis",
