@@ -18,7 +18,7 @@ const COSTS: [string, string, string][] = [
   ["⏳", "Le temps", "Convertir une annale, vérifier le corrigé, dessiner un ECG : ce sont des soirées entières."],
 ];
 
-// « Supportez-nous » : dons libres via Buy Me a Coffee, cadre « Soutien » offert en remerciement.
+// « Supportez-nous » : adhésion libre par Stripe, cadre « Soutien » offert en remerciement.
 export function SupportPage() {
   const { profile } = useAuth();
   const pseudo = profile?.username ?? "ton pseudo";
@@ -30,8 +30,8 @@ export function SupportPage() {
         <div>
           <p className="support-lead">
             La Médecine du Peuple fonctionne avec une <strong>adhésion libre, de 1 à 15 €</strong> : tu choisis la somme que tu veux donner,
-            même un euro symbolique, et tu as accès au site <strong>jusqu'à la fin des partiels de février</strong>. Pense à écrire ton pseudo
-            (<strong>{pseudo}</strong>) dans le message.
+            même un euro symbolique, et tu as accès au site <strong>jusqu'à la fin des partiels de février</strong>. Au paiement, indique ton pseudo
+            (<strong>{pseudo}</strong>) dans le champ « Pseudo sur le site » : c'est lui qui active ton accès.
           </p>
           {DONATE_URL ? (
             <a className="btn primary support-btn" href={DONATE_URL} target="_blank" rel="noopener noreferrer">💚 Adhérer au site</a>
@@ -39,7 +39,7 @@ export function SupportPage() {
             <span className="btn support-btn" aria-disabled="true">☕ Page de dons bientôt en ligne</span>
           )}
           <p className="support-joke small">🪙 Soutenir le projet aujourd'hui, c'est comme investir dans le bitcoin en 2009… sauf qu'ici, le seul rendement garanti, c'est notre reconnaissance éternelle (et un cadre stylé).</p>
-          <p className="muted small">Paiement sécurisé par Buy Me a Coffee (carte bancaire, Apple Pay ou Google Pay). Tu as déjà fait un don ? Le site t'est offert à vie 🎁</p>
+          <p className="muted small">Paiement sécurisé par Stripe (carte bancaire, Apple Pay ou Google Pay). Tu as déjà fait un don ? Le site t'est offert à vie 🎁</p>
         </div>
       </section>
 
@@ -73,8 +73,8 @@ export function SupportPage() {
             Il ne s'achète pas avec des pièces.
           </p>
           <p className="small">
-            👉 Pour le recevoir, écris ton pseudo <code>{pseudo}</code> dans le message du don. On te l'ajoute à la main,
-            puis tu l'équipes dans la <Link to="/boutique">boutique</Link>.
+            👉 Offert aux personnes qui ont fait un don avant le passage à l'adhésion : pour elles, le site est gratuit à vie.
+            Tu l'équipes dans la <Link to="/boutique">boutique</Link>.
           </p>
         </div>
       </section>

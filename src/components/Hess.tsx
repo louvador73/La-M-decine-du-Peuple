@@ -40,7 +40,7 @@ export function AdhesionNotice() {
           même un euro symbolique, et tu as accès à <strong>tout le site jusqu'à la fin des partiels de février</strong>.
           Pour la pneumo-hémato, on va vous cook des dingueries 🔥
         </p>
-        <p className="muted small">Écris ton pseudo (<strong>{profile.username}</strong>) dans le message du paiement : on active ton accès dès qu'on le voit.</p>
+        <p className="muted small">Au paiement, indique ton pseudo (<strong>{profile.username}</strong>) dans le champ « Pseudo sur le site » : c'est lui qui active ton accès.</p>
         <div className="hess-box">
           <p><span className="hess-pill static">🔒 Mode Hess</span> {started ? "Sans adhésion, tu es en Mode Hess :" : "Sans adhésion, à partir du lundi 30 novembre :"}</p>
           <ul>
@@ -79,7 +79,7 @@ export function HessLock({ what }: { what?: string }) {
         Tu es en <strong>Mode Hess</strong> : {HESS_DAILY} QCM d'annales par jour et la 1re fiche de chaque matière.
         Adhère au site (<strong>de 1 à 15 €</strong>, même un euro symbolique) pour tout débloquer jusqu'à la fin des partiels de février.
       </p>
-      <p className="muted small">Écris ton pseudo dans le message du paiement : on active ton accès dès qu'on le voit.</p>
+      <p className="muted small">Au paiement, indique ton pseudo dans le champ « Pseudo sur le site » : c'est lui qui active ton accès.</p>
       <div className="row-gap"><AdhereButton /><Link className="btn" to="/soutenir">En savoir plus</Link></div>
     </section>
   );
