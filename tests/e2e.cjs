@@ -1622,6 +1622,16 @@ function check(cond, msg) {
       await hp.goto(BASE + "/libre");
       await hp.waitForSelector("[data-hess-banner] >> text=5 QCM d'annales restants aujourd'hui");
       await hp.screenshot({ path: path.join(OUT, "00-hess-libre.png") });
+      // Sur ordinateur, la pastille est à côté de la cloche des duels (avant le début des blocages aussi).
+      backend.db.hessFrom = "2099-01-01T00:00:00Z";
+      await hp.setViewportSize({ width: 1280, height: 900 });
+      await hp.goto(BASE + "/"); await hp.reload();
+      await hp.waitForSelector("[data-hess-pill=fixed]");
+      check(await hp.isVisible(".duel-bell"), "adhésion : pastille « Mode Hess » à côté de la cloche des duels pour un compte sans adhésion");
+      await hp.screenshot({ path: path.join(OUT, "00-hess-bureau.png") });
+      await hp.click("[data-hess-pill=fixed]");
+      await hp.waitForSelector("[data-adhesion-slider]");
+      await hp.setViewportSize({ width: 390, height: 844 });
       // Adhésion depuis le site : jauge à 8 €, paiement (simulé), retour sur /soutenir, tout se débloque.
       await hp.goto(BASE + "/soutenir");
       await hp.locator("[data-adhesion-slider] input[type=range]").fill("8");

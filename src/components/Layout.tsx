@@ -62,7 +62,7 @@ function NavIcon({ to }: { to: string }) {
 // et colonne de droite avec la série, les pièces, le classement et les quêtes du jour sur grand écran.
 export function Layout() {
   const { profile, canEdit, signOut } = useAuth();
-  const { hess } = useAccess();
+  const { hess, notMember } = useAccess();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   // Colonne de droite seulement sur l'accueil (demande de Lounis, 10/11).
@@ -91,13 +91,15 @@ export function Layout() {
     || (to === "/outils" && pathname.startsWith("/outils"));
   return (
     <>
-      <header className="top">
+      <header className={notMember ? "top with-hess" : "top"}>
         <div className="top-in">
           <NavLink to="/" className="brand"><img className="logo" src="/favicon.svg" alt="" /><span className="brand-name">La Médecine du Peuple</span></NavLink>
           <div className="user">
-            <HessPill inline />
             <AvisLink />
-            <NavLink to="/soutenir" className="support-link" title="Soutenir le site" aria-label="Soutenir le site">💚<span className="support-text"> Soutenir</span></NavLink>
+            {/* Sans adhésion, la pastille « Mode Hess » remplace le lien « Soutenir » (même page). */}
+            {notMember ? <HessPill inline /> : (
+              <NavLink to="/soutenir" className="support-link" title="Soutenir le site" aria-label="Soutenir le site">💚<span className="support-text"> Soutenir</span></NavLink>
+            )}
             <NavLink to="/mot-de-passe" className="muted small" title="Changer mon mot de passe">
               {profile?.display_name || profile?.username}
             </NavLink>
@@ -133,7 +135,7 @@ export function Layout() {
           {canEdit && <NavLink to="/admin"><NavIcon to="/admin" /><span className="nav-label">Admin</span></NavLink>}
         </nav>
       </header>
-      {hess ? <HessPill /> : <DuelBell />}
+      {hess ? <HessPill /> : <><HessPill beside /><DuelBell /></>}
       <AdhesionNotice />
       <div className={wide ? "shell with-rail" : "shell"}>
         <main className="wrap">

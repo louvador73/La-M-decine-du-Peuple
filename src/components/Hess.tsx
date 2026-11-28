@@ -85,12 +85,13 @@ export function AdhesionNotice() {
   );
 }
 
-/** Pastille fixée en haut de l'écran pendant le Mode Hess. */
-export function HessPill({ inline }: { inline?: boolean }) {
-  const { hess } = useAccess();
-  if (!hess) return null;
-  // Sur téléphone, dans l'en-tête (inline) ; sur ordinateur, fixée en haut à droite.
-  return <Link to="/soutenir" className={inline ? "hess-pill inline" : "hess-pill fixed"} data-hess-pill={inline ? "inline" : "fixed"}
+/** Pastille « Mode Hess » pour tout compte qui n'a pas adhéré (dès maintenant, même avant le début des blocages) :
+ * dans l'en-tête sur téléphone, à côté de la cloche des duels sur ordinateur ; elle mène à la page d'adhésion. */
+export function HessPill({ inline, beside }: { inline?: boolean; beside?: boolean }) {
+  const { notMember } = useAccess();
+  if (!notMember) return null;
+  const cls = inline ? "hess-pill inline" : beside ? "hess-pill fixed beside" : "hess-pill fixed";
+  return <Link to="/soutenir" className={cls} data-hess-pill={inline ? "inline" : "fixed"}
     title="Mode Hess : adhère pour tout débloquer">🔒 Mode Hess</Link>;
 }
 
