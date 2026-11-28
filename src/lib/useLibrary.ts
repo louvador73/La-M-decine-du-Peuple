@@ -22,11 +22,12 @@ export interface Library {
 }
 
 // Année d'études du compte connecté, d'après sa promo. Null = tout voir.
-// Étudiant sans promo : D1. Admin et rédacteurs : l'année de leur promo sur les pages d'étudiant
-// (un admin de D1 ne voit pas la loco des P2 sur l'accueil), tout s'ils n'ont pas de promo ;
+// Étudiant sans promo : D1. Admin : toutes les années (28/11, demande de Lounis : accès aux cours des P2 aussi).
+// Rédacteurs : l'année de leur promo sur les pages d'étudiant, tout s'ils n'ont pas de promo ;
 // les pages d'administration, elles, passent { all: true }.
 export async function myLevel(profile: Profile | null): Promise<string | null> {
   if (!profile) return null;
+  if (profile.role === "admin") return null;
   const { promo_id } = await getMySettings(profile.id);
   const promo = promo_id ? (await listPromos()).find((p) => p.id === promo_id) : undefined;
   if (profile.role !== "user") return promo?.level ?? null;
