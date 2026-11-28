@@ -442,7 +442,7 @@ function check(cond, msg) {
     backend.db.tags.filter((t) => t.category === "UE").forEach((t) => { t.exam_at = new Date(Date.now() - 3 * 3600000).toISOString(); });
     await page.reload();
     await page.waitForSelector("[data-testid=after-exam]");
-    check(!(await page.isVisible("[data-testid=readiness-card]")) && (await page.textContent("[data-testid=after-exam]")).includes("adhésion libre, de 1 à 15 €"),
+    check(!(await page.isVisible("[data-testid=readiness-card]")) && (await page.textContent("[data-testid=after-exam]")).includes("adhésion libre, de 5 à 15 €"),
       "après le partiel : « Changement du site » à la place de la jauge");
     await shot("09c-apres-partiel");
     await page.click("[data-testid=after-exam] .after-exam-close");
@@ -1622,14 +1622,14 @@ function check(cond, msg) {
       await hp.goto(BASE + "/libre");
       await hp.waitForSelector("[data-hess-banner] >> text=5 QCM d'annales restants aujourd'hui");
       await hp.screenshot({ path: path.join(OUT, "00-hess-libre.png") });
-      // Adhésion depuis le site : jauge à 3 €, paiement (simulé), retour sur /soutenir, tout se débloque.
+      // Adhésion depuis le site : jauge à 8 €, paiement (simulé), retour sur /soutenir, tout se débloque.
       await hp.goto(BASE + "/soutenir");
-      await hp.locator("[data-adhesion-slider] input[type=range]").fill("3");
-      await hp.waitForSelector("[data-amount='3']");
+      await hp.locator("[data-adhesion-slider] input[type=range]").fill("8");
+      await hp.waitForSelector("[data-amount='8']");
       await hp.screenshot({ path: path.join(OUT, "00-hess-jauge.png") });
       await hp.click(".adhesion-go");
       await hp.waitForSelector("[data-payment=active]");
-      check(backend.db.lastCheckout?.amount === 3, "adhésion : jauge, paiement au montant choisi et accès activé au retour");
+      check(backend.db.lastCheckout?.amount === 8, "adhésion : jauge, paiement au montant choisi et accès activé au retour");
       await hp.goto(BASE + "/classement");
       await hp.waitForSelector(".duel-bell");
       check(!(await hp.isVisible("[data-hess-pill]")) && !(await hp.isVisible("[data-hess-lock]")), "mode Hess : levé après l'adhésion");

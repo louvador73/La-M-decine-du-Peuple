@@ -1,5 +1,5 @@
 // Adhésion depuis le site (28/11) : la fonction stripe-checkout crée une page de paiement Stripe au montant choisi
-// avec la jauge (1 à 15 €), rattachée au compte connecté. Paiement pas encore configuré (503) : lien de paiement Stripe.
+// avec la jauge (5 à 15 €), rattachée au compte connecté. Paiement pas encore configuré (503) : lien de paiement Stripe.
 import { supabase } from "../lib/supabase";
 import { DONATE_URL } from "../lib/support";
 

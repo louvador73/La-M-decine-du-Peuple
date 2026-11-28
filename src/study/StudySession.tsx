@@ -90,7 +90,7 @@ export function StudySession(props: Props) {
       <div className="hess-lock-icon" aria-hidden="true">🔒</div>
       <h1>Tes {HESS_DAILY} QCM du jour sont faits</h1>
       <p>En <strong>Mode Hess</strong>, tu as {HESS_DAILY} QCM d'annales par jour. Reviens demain, ou adhère au site
-        (<strong>de 1 à 15 €</strong>, même un euro symbolique) pour tout débloquer jusqu'à la fin des partiels de février.</p>
+        (<strong>de 5 à 15 €</strong>, tu choisis la somme) pour tout débloquer jusqu'à la fin des partiels de février.</p>
       <div className="row-gap">
         <Link className="btn primary chunky" to="/soutenir">💚 Adhérer au site</Link>
         <button type="button" className="btn" onClick={props.onExit}>Retour</button>

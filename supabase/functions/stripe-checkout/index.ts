@@ -1,11 +1,11 @@
-// Fonction Supabase « stripe-checkout » (28/11) : le joueur connecté choisit son montant (1 à 15 €) avec la jauge du
+// Fonction Supabase « stripe-checkout » (28/11) : le joueur connecté choisit son montant (5 à 15 €) avec la jauge du
 // site ; la fonction crée une page de paiement Stripe Checkout à ce montant, rattachée à son compte
 // (client_reference_id = id du joueur : plus besoin de saisir son pseudo). Après le paiement, stripe-webhook
 // enregistre l'adhésion. Clé restreinte Stripe (Checkout Sessions : écriture) dans le secret STRIPE_SECRET_KEY,
 // jamais dans Git. Sans clé : 503, le site ouvre alors le lien de paiement Stripe (pseudo à saisir).
 import { createClient } from "npm:@supabase/supabase-js@2.75.0";
 
-const MIN_EUR = 1;
+const MIN_EUR = 5;
 const MAX_EUR = 15;
 
 const cors = {
@@ -32,7 +32,7 @@ Deno.serve(async (req) => {
 
   const body = await req.json().catch(() => ({}));
   const euros = Math.round(Number(body.amount));
-  if (!Number.isFinite(euros) || euros < MIN_EUR || euros > MAX_EUR) return json({ error: "Montant entre 1 et 15 €" }, 400);
+  if (!Number.isFinite(euros) || euros < MIN_EUR || euros > MAX_EUR) return json({ error: "Montant entre 5 et 15 €" }, 400);
   // Retour vers le site d'où vient la demande (Vercel), sinon l'adresse publique connue.
   const origin = /^https:\/\/[a-z0-9.-]+$/i.test(String(body.origin ?? "")) ? String(body.origin) : "https://la-m-decine-du-peuple-kjcr.vercel.app";
 

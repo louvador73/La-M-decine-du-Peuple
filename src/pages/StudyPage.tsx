@@ -192,7 +192,7 @@ export function StudyPage() {
         <section className="card hess-banner" data-hess-banner>
           <span className="hess-pill static">🔒 Mode Hess</span>{" "}
           <strong>{hessLeft} QCM d'annales {hessLeft > 1 ? "restants" : "restant"} aujourd'hui</strong>
-          <span className="muted small"> · <Link to="/soutenir">Adhère pour tout débloquer (1 à 15 €)</Link></span>
+          <span className="muted small"> · <Link to="/soutenir">Adhère pour tout débloquer (5 à 15 €)</Link></span>
         </section>
       )}
       {saved && (

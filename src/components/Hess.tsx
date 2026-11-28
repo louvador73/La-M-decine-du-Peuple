@@ -9,10 +9,10 @@ import { startCheckout } from "../api/payment";
 export const HESS_LOCKED = "classement, outils, duels, dossiers progressifs, ancrage, flashcards, boutique et parcours";
 
 const amountLabel = (n: number) =>
-  n === 1 ? "Un euro symbolique 🙏" : n < 5 ? "Le prix d'un café ☕" : n < 10 ? "Le prix d'un grec 🥙"
-    : n < 15 ? "Un verre en moins à la fumerie 🍻" : "Légende du site 👑";
+  n < 8 ? "Le prix d'un grec 🥙" : n < 12
+    ? "Un verre en moins à la fumerie 🍻" : n < 15 ? "Un resto entre potes 🍕" : "Légende du site 👑";
 
-/** Jauge de 1 à 15 € puis paiement Stripe au montant choisi, rattaché au compte (pas de pseudo à saisir). */
+/** Jauge de 5 à 15 € puis paiement Stripe au montant choisi, rattaché au compte (pas de pseudo à saisir). */
 export function AdhesionSlider({ onGo }: { onGo?: () => void }) {
   const [amount, setAmount] = useState(5);
   const [busy, setBusy] = useState(false);
@@ -31,10 +31,10 @@ export function AdhesionSlider({ onGo }: { onGo?: () => void }) {
   return (
     <div className="adhesion-slider" data-adhesion-slider>
       <div className="adhesion-amount"><strong data-amount={amount}>{amount} €</strong><span className="muted small">{amountLabel(amount)}</span></div>
-      <input type="range" min={1} max={15} step={1} value={amount} aria-label="Montant de l'adhésion, de 1 à 15 €"
-        style={{ "--fill": `${((amount - 1) / 14) * 100}%` } as React.CSSProperties}
+      <input type="range" min={5} max={15} step={1} value={amount} aria-label="Montant de l'adhésion, de 5 à 15 €"
+        style={{ "--fill": `${((amount - 5) / 10) * 100}%` } as React.CSSProperties}
         onChange={(e) => setAmount(Number(e.target.value))} />
-      <div className="adhesion-scale muted small"><span>1 €</span><span>15 €</span></div>
+      <div className="adhesion-scale muted small"><span>5 €</span><span>15 €</span></div>
       <button type="button" className="btn primary chunky block adhesion-go" disabled={busy} onClick={go}>
         {busy ? "Ouverture du paiement…" : `💚 Adhérer pour ${amount} €`}
       </button>
@@ -64,8 +64,8 @@ export function AdhesionNotice() {
         <div className="support-notice-heart" aria-hidden="true">💚</div>
         <h2 id="adhesion-title" className="celebrate-title">La Médecine du Peuple</h2>
         <p>
-          Le site fonctionne maintenant avec une <strong>adhésion libre, de 1 à 15 €</strong> : tu choisis la somme,
-          même un euro symbolique, et tu as accès à <strong>tout le site jusqu'à la fin des partiels de février</strong>.
+          Le site fonctionne maintenant avec une <strong>adhésion libre, de 5 à 15 €</strong> : tu choisis la somme,
+          et tu as accès à <strong>tout le site jusqu'à la fin des partiels de février</strong>.
           Pour la pneumo-hémato, on va vous cook des dingueries 🔥
         </p>
         <div className="hess-box">
@@ -102,7 +102,7 @@ export function HessLock({ what }: { what?: string }) {
       <h1>{what ? `${what} : réservé aux adhérents` : "Réservé aux adhérents"}</h1>
       <p>
         Tu es en <strong>Mode Hess</strong> : {HESS_DAILY} QCM d'annales par jour et la 1re fiche de chaque matière.
-        Adhère au site (<strong>de 1 à 15 €</strong>, même un euro symbolique) pour tout débloquer jusqu'à la fin des partiels de février.
+        Adhère au site (<strong>de 5 à 15 €</strong>, tu choisis la somme) pour tout débloquer jusqu'à la fin des partiels de février.
       </p>
       <AdhesionSlider />
       <p><Link to="/soutenir">En savoir plus</Link></p>

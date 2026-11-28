@@ -114,7 +114,7 @@ export function SheetsPage() {
       {hess && (
         <p className="card hess-banner" data-hess-banner>
           <span className="hess-pill static">🔒 Mode Hess</span> 1re fiche de chaque matière seulement ·{" "}
-          <Link to="/soutenir">adhère pour toutes les fiches (1 à 15 €)</Link>
+          <Link to="/soutenir">adhère pour toutes les fiches (5 à 15 €)</Link>
         </p>
       )}
       {sheets.length === 0 ? <Empty>Aucune fiche pour l'instant.</Empty> : (

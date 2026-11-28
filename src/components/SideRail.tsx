@@ -44,7 +44,7 @@ export function SideRail() {
         <section className="rail-card">
           <h2>🔒 Mode Hess</h2>
           <p className="muted small">Classement, duels, ancrage, outils… réservés aux adhérents.</p>
-          <Link to="/soutenir" className="btn primary block chunky">Adhérer (1 à 15 €)</Link>
+          <Link to="/soutenir" className="btn primary block chunky">Adhérer (5 à 15 €)</Link>
         </section>
       ) : <section className="rail-card">
         <div className="rail-head"><h2>Classement du mois</h2><Link to="/classement" className="small">Voir tout</Link></div>
