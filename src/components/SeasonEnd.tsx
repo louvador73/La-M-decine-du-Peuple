@@ -65,7 +65,8 @@ export function SeasonEndScreen({ end, userId, onClose }: { end: SeasonEnd; user
     return { items: new Map(items.map((i) => [i.id, i])), prizes, promo: promo?.name ?? "ta promo" };
   }, [end.promo_id, end.prizes]);
   const items = extra.data?.items ?? new Map<string, ShopItem>();
-  const prizeFor = (rank: number) => extra.data?.prizes.find((p) => p.rank === rank)?.label;
+  const prizeOf = (rank: number) => extra.data?.prizes.find((p) => p.rank === rank);
+  const prizeFor = (rank: number) => prizeOf(rank)?.label;
 
   const podium = end.results.filter((r) => r.rank <= 3).slice(0, 3);
   const me = end.results.find((r) => r.player_id === userId);
@@ -121,6 +122,7 @@ export function SeasonEndScreen({ end, userId, onClose }: { end: SeasonEnd; user
                   <Avatar row={r} items={items} size={r.rank === 1 ? 72 : 58} />
                   <strong className="season-name">{r.name}</strong>
                   <span className="season-xp">{fmt(r.xp)} XP</span>
+                  {prizeOf(r.rank)?.image && <img className="season-prize-img" src={prizeOf(r.rank)!.image!} alt="" />}
                   {prizeFor(r.rank) && <span className="season-prize">🎁 {prizeFor(r.rank)}</span>}
                   <div className="season-block"><span>{r.rank}</span></div>
                 </div>

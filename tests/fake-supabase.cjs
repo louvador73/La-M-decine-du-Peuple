@@ -19,7 +19,7 @@ function createBackend() {
     ],
     purchases: [], equipment: [], memberships: [], hessFrom: "2099-01-01T00:00:00Z", invite_links: [], user_achievements: [], chests: [], season_ends: [], season_results: [],
     promos: [{ id: randomUUID(), name: "D1 2026-2027", created_at: new Date().toISOString() }],
-    leaderboard_prizes: [{ rank: 1, label: "Un Collège (livre de médecine) au choix" }, { rank: 2, label: "Lot surprise" }, { rank: 3, label: "Lot surprise" }] };
+    leaderboard_prizes: [{ rank: 1, label: "Un Collège (livre de médecine) au choix", image: "/lots/college-neurologie.jpg" }, { rank: 2, label: "Lot surprise" }, { rank: 3, label: "Lot surprise" }] };
   const users = new Map(); // email → { id, password }
   const files = new Map();
   let attemptId = 1;

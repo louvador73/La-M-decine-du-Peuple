@@ -41,7 +41,7 @@ export async function leaderboard(scope: LeaderboardScope, period: LeaderboardPe
 
 // Lots du classement mensuel (rangs 1 à 3).
 export async function listPrizes(): Promise<Prize[]> {
-  return must(await supabase.from("leaderboard_prizes").select("rank, label").order("rank")) as Prize[];
+  return must(await supabase.from("leaderboard_prizes").select("rank, label, image").order("rank")) as Prize[];
 }
 
 export async function savePrize(rank: number, label: string): Promise<void> {

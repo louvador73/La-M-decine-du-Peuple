@@ -621,6 +621,7 @@ function check(cond, msg) {
     await page.goBack();
     await page.waitForSelector(".board-row:has-text('Lounis')");
     check(await page.isVisible(".prize-banner:has-text('Collège')"), "les lots du mois sont affichés");
+    check(await page.isVisible(".prize-list img.prize-img[src='/lots/college-neurologie.jpg']"), "le lot du 1er est illustré par son image");
     if (await page.isVisible(".prize-banner.warmup")) {
       // Avant la saison 1 (novembre 2026) : échauffement, sans lots sur le podium.
       check(await page.isVisible(".prize-banner:has-text('Saison 1 dans')") && !(await page.isVisible(".podium-prize")),
@@ -1388,6 +1389,7 @@ function check(cond, msg) {
       await page.waitForTimeout(1900);
       await page.screenshot({ path: path.join(OUT, "24-fin-saison-podium.png") });
       check(/Collège/.test(await page.textContent(".season-podium")), "fin de saison : les lots sont rappelés sur le podium");
+      check(await page.isVisible(".season-podium img.season-prize-img"), "fin de saison : l'image du lot est sur le podium");
       await page.click(".season-end");
       await page.waitForSelector(".season-rank");
       check(/#3/.test(await page.textContent(".season-rank")) || /Tu termines/.test(await page.textContent(".season-rank")), "fin de saison : ma place finale");

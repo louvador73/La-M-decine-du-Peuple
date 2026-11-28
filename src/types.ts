@@ -158,6 +158,8 @@ export type LeaderboardPeriod = "month" | "lastmonth" | "week" | "all";
 export interface Prize {
   rank: number;
   label: string;
+  // Image du lot (chemin du site, ex. /lots/college-neurologie.jpg), facultative.
+  image?: string | null;
 }
 
 export interface LeaderboardRow {
@@ -196,7 +198,7 @@ export interface SeasonEnd {
   players: number;
   answers: number;
   // Lots propres à cette saison (28/11), sinon ceux de la promo ou les lots communs.
-  prizes?: { rank: number; label: string }[] | null;
+  prizes?: Prize[] | null;
   results: SeasonResult[];
 }
 

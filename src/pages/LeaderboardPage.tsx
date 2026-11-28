@@ -62,7 +62,8 @@ export function LeaderboardPage() {
   const prizes = myPromo?.prizes?.length ? [...myPromo.prizes].sort((a, b) => a.rank - b.rank) : commonPrizes;
   // Classement figé : les lots de la saison close (season_ends.prizes) s'il y en a.
   const shownPrizes = showFrozen && end!.prizes?.length ? end!.prizes : prizes;
-  const prizeFor = (rank: number) => (period === "month" && !warmup ? shownPrizes.find((p) => p.rank === rank)?.label : undefined);
+  const prizeOf = (rank: number) => (period === "month" && !warmup ? shownPrizes.find((p) => p.rank === rank) : undefined);
+  const prizeFor = (rank: number) => prizeOf(rank)?.label;
 
   async function change(fn: () => Promise<void>) {
     setSaving(true);
@@ -143,7 +144,7 @@ export function LeaderboardPage() {
           <ol className="prize-list">
             {prizes.map((p) => (
               <li key={p.rank} className={`medal-${MEDALS[p.rank]}`}>
-                <span className="board-rank">{p.rank}</span> {p.label}
+                <span className="board-rank">{p.rank}</span>{p.image && <img className="prize-img" src={p.image} alt="" loading="lazy" />} {p.label}
               </li>
             ))}
           </ol>
@@ -170,6 +171,7 @@ export function LeaderboardPage() {
                   <div className="podium-name"><PlayerLink row={r} /></div>
                   <TitleChip title={r.title ? items.get(r.title) : undefined} />
                   <div className="podium-xp">{r.xp} XP</div>
+                  {prizeOf(r.rank)?.image && <img className="podium-prize-img" src={prizeOf(r.rank)!.image!} alt="" loading="lazy" />}
                   {prizeFor(r.rank) && <div className="podium-prize">{prizeFor(r.rank)}</div>}
                   <div className="podium-block">{r.rank}</div>
                 </div>
