@@ -11,7 +11,7 @@ export interface NewsItem {
 
 export const NEWS: NewsItem[] = [
   { date: "2026-11-28", icon: "📣", title: "Adhésion libre par matière", to: "/soutenir",
-    text: "Le site passe à l'adhésion : tu paies maintenant une adhésion libre, de 1 à 15 € (tu choisis la somme, même un euro symbolique), et tu as accès au site jusqu'à la fin des partiels de février. Pour la pneumo-hémato, on va vous cook des dingueries 🔥 Sans adhésion, à partir du lundi 30 novembre, tu passes en Mode Hess 🔒 : 5 QCM d'annales par jour et la 1re fiche de chaque matière, sans classement, outils, duels, dossiers, ancrage, flashcards, boutique ni parcours. Tu as déjà fait un don ? Le site t'est offert à vie 🎁" },
+    text: "Le site passe à l'adhésion : tu paies maintenant une adhésion libre, de 5 à 15 € (tu choisis la somme), et tu as accès au site jusqu'à la fin des partiels de février. Pour la pneumo-hémato, on va vous cook des dingueries 🔥 Sans adhésion, à partir du lundi 30 novembre, tu passes en Mode Hess 🔒 : 5 QCM d'annales par jour et la 1re fiche de chaque matière, sans classement, outils, duels, dossiers, ancrage, flashcards, boutique ni parcours. Tu as déjà fait un don ? Le site t'est offert à vie 🎁" },
   { date: "2026-11-28", icon: "🏁", title: "Fin de la saison 1 : le podium est tombé", to: "/classement", ue: "Cardiologie",
     text: "Les partiels sont passés, la saison 1 est terminée et le classement de la promo est figé. Découvre le podium, ta place finale et tes chiffres de la saison dans Communauté → Classement (« Revoir la cérémonie »). La saison 2 démarre le 1er décembre : tout le monde repart de zéro !" },
   { date: "2026-11-28", icon: "🫃", title: "L'appareil digestif arrive pour les P2", ue: "Appareil digestif", to: "/libre",

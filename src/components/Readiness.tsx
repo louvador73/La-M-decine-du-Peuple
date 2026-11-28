@@ -145,7 +145,7 @@ export function UeDetail({ u, onWork }: { u: UeReadiness; onWork: (part: ReadyPa
 
 /**
  * Après le partiel (27/11, demande de Lounis) : « Changement du site » à la place de « Prêt pour le partiel ? » :
- * adhésion libre de 1 à 15 € pour avoir accès au site jusqu'à la fin des partiels de février. Masquable ; le choix est gardé dans le navigateur.
+ * adhésion libre de 5 à 15 € pour avoir accès au site jusqu'à la fin des partiels de février. Masquable ; le choix est gardé dans le navigateur.
  */
 export function AfterExamCard({ examAt }: { examAt: number }) {
   const key = `lmdp-changement-site.${examAt}`;
@@ -157,8 +157,8 @@ export function AfterExamCard({ examAt }: { examAt: number }) {
       <button type="button" className="link after-exam-close" aria-label="Masquer" onClick={hide}>✕</button>
       <h2>📣 Changement du site</h2>
       <p>
-        Merci pour vos retours au questionnaire 💚 Le site fonctionne désormais avec une <strong>adhésion libre, de 1 à 15 €</strong> :
-        tu choisis la somme que tu veux donner, même un euro symbolique, et tu as accès au site <strong>jusqu'à la fin des partiels de février</strong>.
+        Merci pour vos retours au questionnaire 💚 Le site fonctionne désormais avec une <strong>adhésion libre, de 5 à 15 €</strong> :
+        tu choisis la somme que tu veux donner et tu as accès au site <strong>jusqu'à la fin des partiels de février</strong>.
       </p>
       <p>🫁 Et pour la pneumo-hémato, on va vous cook des dingueries 🔥</p>
       <Link className="btn primary chunky" to="/soutenir">💚 Adhérer au site</Link>

@@ -74,8 +74,8 @@ export function SupportPage() {
         <span className="support-heart" aria-hidden="true">💚</span>
         <div>
           <p className="support-lead">
-            La Médecine du Peuple fonctionne avec une <strong>adhésion libre, de 1 à 15 €</strong> : tu choisis la somme que tu veux donner,
-            même un euro symbolique, et tu as accès au site <strong>jusqu'à la fin des partiels de février</strong>.
+            La Médecine du Peuple fonctionne avec une <strong>adhésion libre, de 5 à 15 €</strong> : tu choisis la somme que tu veux donner,
+            et tu as accès au site <strong>jusqu'à la fin des partiels de février</strong>.
           </p>
           <PaymentReturn />
           {access.info?.exempt ? <MemberStatus exempt={access.info.exempt} until={access.info.member_until} /> : <AdhesionSlider />}

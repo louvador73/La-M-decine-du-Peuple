@@ -1,6 +1,6 @@
 // Adhésion libre et « Mode Hess » (28/11, demande de Lounis ; migration 20261128000000_memberships.sql).
 // Accès complet : admins et rédacteurs, donateurs (cadre Soutien, à vie), P2 (gratuit jusqu'à la fin de l'année),
-// adhérents (1 à 15 €, jusqu'à la fin des partiels de février, enregistrés à la main par un admin).
+// adhérents (5 à 15 €, jusqu'à la fin des partiels de février, enregistrés à la main par un admin).
 // Les autres passent en Mode Hess à partir du lundi 30/11, 0 h (heure de Paris) : 5 QCM d'annales par jour et la
 // 1re fiche du premier SEPI de chaque matière ; pas de classement, outils, duels, dossiers, ancrage, flashcards,
 // boutique ni parcours. Le contrôle est fait dans le navigateur.
