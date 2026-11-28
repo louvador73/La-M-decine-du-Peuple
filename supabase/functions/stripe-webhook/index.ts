@@ -45,13 +45,20 @@ Deno.serve(async (req) => {
   const email = String(s.customer_details?.email ?? "").slice(0, 200) || null;
 
   const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
-  const { data: profile } = pseudo
-    ? await db.from("profiles").select("id").ilike("username", pseudo).maybeSingle()
-    : { data: null };
+  // Paiement lancé depuis le site (stripe-checkout) : le compte est dans client_reference_id ; sinon (lien de
+  // paiement), on cherche le pseudo saisi.
+  const ref = String(s.client_reference_id ?? "");
+  const byRef = /^[0-9a-f-]{36}$/i.test(ref)
+    ? (await db.from("profiles").select("id, username").eq("id", ref).maybeSingle()).data
+    : null;
+  const byPseudo = !byRef && pseudo
+    ? (await db.from("profiles").select("id, username").ilike("username", pseudo).maybeSingle()).data
+    : null;
+  const profile = byRef ?? byPseudo;
   const userId = profile?.id ?? null;
 
   const { error: e1 } = await db.from("payments").upsert({
-    id: String(s.id), amount_cents: s.amount_total ?? null, currency: s.currency ?? null, pseudo: pseudo || null, email, user_id: userId,
+    id: String(s.id), amount_cents: s.amount_total ?? null, currency: s.currency ?? null, pseudo: profile?.username ?? (pseudo || null), email, user_id: userId,
   });
   if (e1) return reply(500, `paiement non noté : ${e1.message}`);
   if (!userId) return reply(200, "pseudo introuvable : adhésion à rattacher à la main");

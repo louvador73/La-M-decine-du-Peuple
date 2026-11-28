@@ -1795,3 +1795,18 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
   .hess-pill { background: #431407; color: #fed7aa; border-color: #9a3412; }
   .hess-box { background: #2a1408; color: #fed7aa; border-color: #7c2d12; }
 }
+/* Jauge d'adhésion (28/11, AdhesionSlider) */
+.adhesion-slider { display: grid; gap: 8px; margin: 12px 0; text-align: center; }
+.adhesion-amount { display: grid; gap: 2px; }
+.adhesion-amount strong { font-size: 44px; line-height: 1; color: var(--accent); font-weight: 900; }
+.adhesion-slider input[type=range] {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 12px; border-radius: 999px; cursor: pointer;
+  background: linear-gradient(90deg, var(--accent) var(--fill, 30%), var(--line) var(--fill, 30%)); border: none; padding: 0; outline-offset: 4px;
+}
+.adhesion-slider input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 4px solid var(--accent);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 20%);
+}
+.adhesion-slider input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 4px solid var(--accent); }
+.adhesion-scale { display: flex; justify-content: space-between; }
+.adhesion-ok { padding: 10px 14px; border-left: 4px solid var(--accent); }

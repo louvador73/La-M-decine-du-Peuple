@@ -1575,9 +1575,14 @@ function check(cond, msg) {
       await hp.goto(BASE + "/libre");
       await hp.waitForSelector("[data-hess-banner] >> text=5 QCM d'annales restants aujourd'hui");
       await hp.screenshot({ path: path.join(OUT, "00-hess-libre.png") });
-      // Une fois adhérent (enregistré par un admin), tout se débloque.
-      backend.db.memberships.push({ user_id: backend.db.profiles.find((x) => x.username === "hessien").id, until: "2027-02-28T23:00:00Z" });
-      await hp.reload();
+      // Adhésion depuis le site : jauge à 3 €, paiement (simulé), retour sur /soutenir, tout se débloque.
+      await hp.goto(BASE + "/soutenir");
+      await hp.locator("[data-adhesion-slider] input[type=range]").fill("3");
+      await hp.waitForSelector("[data-amount='3']");
+      await hp.screenshot({ path: path.join(OUT, "00-hess-jauge.png") });
+      await hp.click(".adhesion-go");
+      await hp.waitForSelector("[data-payment=active]");
+      check(backend.db.lastCheckout?.amount === 3, "adhésion : jauge, paiement au montant choisi et accès activé au retour");
       await hp.goto(BASE + "/classement");
       await hp.waitForSelector(".duel-bell");
       check(!(await hp.isVisible("[data-hess-pill]")) && !(await hp.isVisible("[data-hess-lock]")), "mode Hess : levé après l'adhésion");

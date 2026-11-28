@@ -3,7 +3,7 @@ import { loadProgress, nextSchedule, recordAnswer, removeFromAncrage, toSchedule
 import { claimLevelRewards, loadWallet } from "../api/shop";
 import { useAuth } from "../auth/AuthProvider";
 import { answeredToday, HESS_DAILY, useAccess } from "../lib/access";
-import { DONATE_URL } from "../lib/support";
+import { Link } from "react-router-dom";
 import { Celebration, XpPop } from "../components/Celebrate";
 import { ArticleLink } from "../components/ArticleLink";
 import { QuestionView } from "../components/QuestionView";
@@ -92,7 +92,7 @@ export function StudySession(props: Props) {
       <p>En <strong>Mode Hess</strong>, tu as {HESS_DAILY} QCM d'annales par jour. Reviens demain, ou adhère au site
         (<strong>de 1 à 15 €</strong>, même un euro symbolique) pour tout débloquer jusqu'à la fin des partiels de février.</p>
       <div className="row-gap">
-        <a className="btn primary chunky" href={DONATE_URL} target="_blank" rel="noopener noreferrer">💚 Adhérer au site</a>
+        <Link className="btn primary chunky" to="/soutenir">💚 Adhérer au site</Link>
         <button type="button" className="btn" onClick={props.onExit}>Retour</button>
       </div>
     </section>

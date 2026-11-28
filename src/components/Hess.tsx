@@ -4,15 +4,43 @@ import { useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
 import { HESS_DAILY, useAccess } from "../lib/access";
-import { DONATE_URL } from "../lib/support";
+import { startCheckout } from "../api/payment";
 
 export const HESS_LOCKED = "classement, outils, duels, dossiers progressifs, ancrage, flashcards, boutique et parcours";
 
-function AdhereButton({ onClick }: { onClick?: () => void }) {
+const amountLabel = (n: number) =>
+  n === 1 ? "Un euro symbolique 🙏" : n < 5 ? "Le prix d'un café ☕" : n < 10 ? "Le prix d'un grec 🥙"
+    : n < 15 ? "Un verre en moins à la fumerie 🍻" : "Légende du site 👑";
+
+/** Jauge de 1 à 15 € puis paiement Stripe au montant choisi, rattaché au compte (pas de pseudo à saisir). */
+export function AdhesionSlider({ onGo }: { onGo?: () => void }) {
+  const [amount, setAmount] = useState(5);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const go = async () => {
+    setBusy(true); setError(null);
+    try {
+      const url = await startCheckout(amount);
+      onGo?.();
+      window.location.assign(url);
+    } catch (e) {
+      setError((e as Error).message);
+      setBusy(false);
+    }
+  };
   return (
-    <a className="btn primary chunky" href={DONATE_URL} target="_blank" rel="noopener noreferrer" onClick={onClick}>
-      💚 Adhérer au site
-    </a>
+    <div className="adhesion-slider" data-adhesion-slider>
+      <div className="adhesion-amount"><strong data-amount={amount}>{amount} €</strong><span className="muted small">{amountLabel(amount)}</span></div>
+      <input type="range" min={1} max={15} step={1} value={amount} aria-label="Montant de l'adhésion, de 1 à 15 €"
+        style={{ "--fill": `${((amount - 1) / 14) * 100}%` } as React.CSSProperties}
+        onChange={(e) => setAmount(Number(e.target.value))} />
+      <div className="adhesion-scale muted small"><span>1 €</span><span>15 €</span></div>
+      <button type="button" className="btn primary chunky block adhesion-go" disabled={busy} onClick={go}>
+        {busy ? "Ouverture du paiement…" : `💚 Adhérer pour ${amount} €`}
+      </button>
+      {error && <p className="error small">{error}</p>}
+      <p className="muted small">Paiement sécurisé par Stripe (carte, Apple Pay, Google Pay). Ton accès s'active tout seul après le paiement.</p>
+    </div>
   );
 }
 
@@ -40,7 +68,6 @@ export function AdhesionNotice() {
           même un euro symbolique, et tu as accès à <strong>tout le site jusqu'à la fin des partiels de février</strong>.
           Pour la pneumo-hémato, on va vous cook des dingueries 🔥
         </p>
-        <p className="muted small">Au paiement, indique ton pseudo (<strong>{profile.username}</strong>) dans le champ « Pseudo sur le site » : c'est lui qui active ton accès.</p>
         <div className="hess-box">
           <p><span className="hess-pill static">🔒 Mode Hess</span> {started ? "Sans adhésion, tu es en Mode Hess :" : "Sans adhésion, à partir du lundi 30 novembre :"}</p>
           <ul>
@@ -49,10 +76,8 @@ export function AdhesionNotice() {
             <li>pas d'accès : {HESS_LOCKED}.</li>
           </ul>
         </div>
-        <div className="celebrate-actions">
-          <AdhereButton onClick={close} />
-          <button type="button" className="btn adhesion-later" onClick={close}>{started ? "Continuer en Mode Hess" : "Plus tard"}</button>
-        </div>
+        <AdhesionSlider onGo={() => { try { sessionStorage.setItem(key, "1"); } catch { /* rien */ } }} />
+        <button type="button" className="btn adhesion-later" onClick={close}>{started ? "Continuer en Mode Hess" : "Plus tard"}</button>
         <p className="muted small">Tu as déjà fait un don sans recevoir le cadre « Soutien » ? Écris-nous dans 💬 Avis : le site t'est offert à vie 🎁</p>
         <p className="muted small support-notice-sign">— La Médecine du Peuple</p>
       </div>
@@ -79,8 +104,8 @@ export function HessLock({ what }: { what?: string }) {
         Tu es en <strong>Mode Hess</strong> : {HESS_DAILY} QCM d'annales par jour et la 1re fiche de chaque matière.
         Adhère au site (<strong>de 1 à 15 €</strong>, même un euro symbolique) pour tout débloquer jusqu'à la fin des partiels de février.
       </p>
-      <p className="muted small">Au paiement, indique ton pseudo dans le champ « Pseudo sur le site » : c'est lui qui active ton accès.</p>
-      <div className="row-gap"><AdhereButton /><Link className="btn" to="/soutenir">En savoir plus</Link></div>
+      <AdhesionSlider />
+      <p><Link to="/soutenir">En savoir plus</Link></p>
     </section>
   );
 }

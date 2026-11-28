@@ -1,7 +1,12 @@
 import { Link } from "react-router-dom";
 import { LevelBadge } from "../components/Cosmetics";
 import { useAuth } from "../auth/AuthProvider";
-import { DONATE_URL, SUPPORT_FRAME } from "../lib/support";
+import { SUPPORT_FRAME } from "../lib/support";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { AdhesionSlider } from "../components/Hess";
+import { ACCESS, useAccess } from "../lib/access";
+import { invalidate } from "../lib/dataCache";
 import type { ShopItem } from "../types";
 import { HESS_DAILY } from "../lib/access";
 import { HESS_LOCKED } from "../components/Hess";
@@ -18,10 +23,50 @@ const COSTS: [string, string, string][] = [
   ["⏳", "Le temps", "Convertir une annale, vérifier le corrigé, dessiner un ECG : ce sont des soirées entières."],
 ];
 
+const STATUS: Record<string, string> = {
+  staff: "Tu fais partie de l'équipe : accès complet.",
+  soutien: "Tu as fait un don : le site t'est offert à vie 🎁",
+  p2: "Le site est gratuit pour les P2 jusqu'à la fin de l'année 🎓",
+};
+
+function MemberStatus({ exempt, until }: { exempt: string; until: string | null }) {
+  return (
+    <p className="card adhesion-ok" data-member-status={exempt}>
+      ✅ {exempt === "adherent" && until
+        ? `Tu es adhérent : accès complet jusqu'au ${new Date(until).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}. Merci 💚`
+        : STATUS[exempt]}
+    </p>
+  );
+}
+
+// Retour de la page de paiement Stripe (?paiement=ok ou annule) : l'adhésion est enregistrée par le webhook en
+// quelques secondes ; on redemande l'accès jusqu'à ce qu'elle apparaisse.
+function PaymentReturn() {
+  const [params] = useSearchParams();
+  const state = params.get("paiement");
+  const { info } = useAccess();
+  const [tries, setTries] = useState(0);
+  const active = info?.exempt === "adherent";
+  useEffect(() => {
+    if (state !== "ok" || active || tries >= 15) return;
+    const t = setTimeout(() => { invalidate(ACCESS); setTries((n) => n + 1); }, 2000);
+    return () => clearTimeout(t);
+  }, [state, active, tries]);
+  if (state === "annule") return <p className="card muted" data-payment="annule">Paiement annulé : rien n'a été débité.</p>;
+  if (state !== "ok" || info?.exempt && info.exempt !== "adherent") return null;
+  return (
+    <p className="card adhesion-ok" data-payment={active ? "active" : "pending"}>
+      {active ? "🎉 Merci pour ton adhésion ! Tout le site est débloqué." : tries >= 15
+        ? "Paiement reçu 💚 L'activation prend un peu plus de temps que prévu : recharge la page dans quelques minutes, ou écris-nous dans 💬 Avis."
+        : "Paiement reçu 💚 Activation de ton adhésion…"}
+    </p>
+  );
+}
+
 // « Supportez-nous » : adhésion libre par Stripe, cadre « Soutien » offert en remerciement.
 export function SupportPage() {
   const { profile } = useAuth();
-  const pseudo = profile?.username ?? "ton pseudo";
+  const access = useAccess();
   return (
     <>
       <h1 className="page-title">Supportez-nous</h1>
@@ -30,16 +75,12 @@ export function SupportPage() {
         <div>
           <p className="support-lead">
             La Médecine du Peuple fonctionne avec une <strong>adhésion libre, de 1 à 15 €</strong> : tu choisis la somme que tu veux donner,
-            même un euro symbolique, et tu as accès au site <strong>jusqu'à la fin des partiels de février</strong>. Au paiement, indique ton pseudo
-            (<strong>{pseudo}</strong>) dans le champ « Pseudo sur le site » : c'est lui qui active ton accès.
+            même un euro symbolique, et tu as accès au site <strong>jusqu'à la fin des partiels de février</strong>.
           </p>
-          {DONATE_URL ? (
-            <a className="btn primary support-btn" href={DONATE_URL} target="_blank" rel="noopener noreferrer">💚 Adhérer au site</a>
-          ) : (
-            <span className="btn support-btn" aria-disabled="true">☕ Page de dons bientôt en ligne</span>
-          )}
+          <PaymentReturn />
+          {access.info?.exempt ? <MemberStatus exempt={access.info.exempt} until={access.info.member_until} /> : <AdhesionSlider />}
           <p className="support-joke small">🪙 Soutenir le projet aujourd'hui, c'est comme investir dans le bitcoin en 2009… sauf qu'ici, le seul rendement garanti, c'est notre reconnaissance éternelle (et un cadre stylé).</p>
-          <p className="muted small">Paiement sécurisé par Stripe (carte bancaire, Apple Pay ou Google Pay). Tu as déjà fait un don ? Le site t'est offert à vie 🎁</p>
+          <p className="muted small">Tu as déjà fait un don ? Le site t'est offert à vie 🎁</p>
         </div>
       </section>
 

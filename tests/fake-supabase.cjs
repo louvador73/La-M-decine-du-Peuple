@@ -690,6 +690,16 @@ function createBackend() {
       });
       return reply(200, { username });
     }
+    // Paiement de l'adhésion (stripe-checkout) : le faux serveur simule aussi le webhook Stripe (adhésion enregistrée).
+    if (p.startsWith("/functions/v1/stripe-checkout")) {
+      if (!user) return reply(401, { error: "Connecte-toi pour adhérer" });
+      const b = json() || {};
+      if (!(b.amount >= 1 && b.amount <= 15)) return reply(400, { error: "Montant entre 1 et 15 €" });
+      db.lastCheckout = { user_id: user.id, amount: b.amount };
+      db.memberships = db.memberships.filter((x) => x.user_id !== user.id);
+      db.memberships.push({ user_id: user.id, until: "2027-02-28T23:00:00Z" });
+      return reply(200, { url: "/soutenir?paiement=ok" });
+    }
     if (p.startsWith("/functions/v1/admin-users")) {
       const [s, b] = handleFunction(json(), user);
       return reply(s, b);
