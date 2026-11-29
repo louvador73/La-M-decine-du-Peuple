@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-29", icon: "🫁", title: "Le poly de pneumo est en ligne", ue: "Pneumologie", to: "/fiches?matiere=Pneumologie",
+    text: "Dans Fiches de cours → Pneumologie : un poly de 19 pages qui reprend tous les chapitres du cours des profs, avec les notions des SEPI présentiels intégrées au fil du texte et des tableaux comparatifs. Les notions déjà tombées au partiel sont en gras et étoilées (✪✪✪ presque chaque année)." },
   { date: "2026-11-29", icon: "🩸", title: "Les annales d'hémato-cancéro sont là", ue: "Hémato-Cancéro", to: "/libre",
     text: "Nouvelle matière dans S'entraîner : Hémato-Cancéro. 162 questions d'annales des profs de 2021 à 2025 (hématologie, hémostase, transfusion, lymphomes, histologie du sein et de la prostate, imagerie, pharmacologie des anticancéreux, sémiologie en cancérologie), dont 8 dossiers progressifs, avec le corrigé et une explication pour chaque proposition. Fais-les par année dans le format « Annales par sujet »." },
   { date: "2026-11-29", icon: "📚", title: "Nouvelles fiches de cours : digestif et loco", ue: "Appareil digestif", to: "/fiches",
