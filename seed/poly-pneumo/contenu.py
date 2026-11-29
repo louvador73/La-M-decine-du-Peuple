@@ -2,7 +2,7 @@
 # s3 = tombe presque chaque année, s2 = souvent, s1 = déjà tombé.
 
 def s(n, txt):
-    return f'<b class="t"><span class="st">{"★" * n}</span>{txt}</b>'
+    return f'<b class="t">{txt}</b> <span class="st">{"✪" * n}</span>'
 
 def s1(t): return s(1, t)
 def s2(t): return s(2, t)
@@ -14,12 +14,12 @@ def ul(*items):
 W = '<span class="warn">/!\\</span>'
 
 DOC = [
-('raw', '<h1 class="title"><u>Pneumologie</u> : poly de révision</h1>'
-        '<div class="intro"><b>Principe.</b> Toutes les notions des cours, dans l\'ordre des cours des profs pour le SEPI 1 '
-        '(physiologie respiratoire : Drs Tamisier, Bayat, Launois-Rollinat, Wuyam), puis les autres chapitres du poly d\'Amine. '
-        'Les notions déjà tombées au partiel sont <b>en gras avec des étoiles</b>.'
-        '<div class="legend"><span><span class="st">★★★</span> tombe presque chaque année</span>'
-        '<span><span class="st">★★</span> tombe souvent</span><span><span class="st">★</span> déjà tombé</span></div></div>'),
+('raw', '<div class="cover"><span class="pill">Pneumologie · D1</span><h1>Poly de révision</h1>'
+        '<p>Toutes les notions des cours. SEPI 1 dans l\'ordre des cours des profs (physiologie respiratoire : Drs Tamisier, Bayat, '
+        'Launois-Rollinat, Wuyam), puis les autres chapitres d\'après le poly d\'Amine.</p>'
+        '<p>Les notions déjà tombées au partiel sont <b>en gras, surlignées et suivies d\'étoiles</b>.</p>'
+        '<div class="legend"><span><span class="st">✪✪✪</span> tombe presque chaque année</span>'
+        '<span><span class="st">✪✪</span> tombe souvent</span><span><span class="st">✪</span> déjà tombé</span></div></div>'),
 
 # =====================================================================
 ('ch', '<u>Sépi 1</u> : physiologie respiratoire — <u>Chapitre 1</u> : volume, flow and diffusion'),
