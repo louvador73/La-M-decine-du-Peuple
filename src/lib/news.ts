@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-11-29", icon: "📚", title: "Nouvelles fiches de cours : digestif et loco", ue: "Appareil digestif", to: "/fiches",
+    text: "Dans Fiches de cours : les cours des SEPI 1 à 3 d'appareil digestif (histologie, tumeurs du tractus digestif, physiologie) et le SEPI 3 d'appareil locomoteur (rhumatologie, lombalgie, AINS, corticoïdes, goutte…)." },
   { date: "2026-11-28", icon: "📣", title: "Adhésion libre par matière", to: "/soutenir",
     text: "Le site passe à l'adhésion : tu paies maintenant une adhésion libre, de 5 à 15 € (tu choisis la somme), et tu as accès au site jusqu'à la fin des partiels de février. Pour la pneumo-hémato, on va vous cook des dingueries 🔥 Sans adhésion, à partir du lundi 30 novembre, tu passes en Mode Hess 🔒 : 5 QCM d'annales par jour et la 1re fiche de chaque matière, sans classement, outils, duels, dossiers, ancrage, flashcards, boutique ni parcours. Tu as déjà fait un don ? Le site t'est offert à vie 🎁" },
   { date: "2026-11-28", icon: "🏁", title: "Fin de la saison 1 : le podium est tombé", to: "/classement", ue: "Cardiologie",
