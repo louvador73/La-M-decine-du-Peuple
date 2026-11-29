@@ -1,0 +1,246 @@
+# Format : voir seed/p2-endocrino/2025-2026.txt. Source : Drive corpo D1, « DEBRIEF HÉMATO / 2025 » : « DEBRIEF HEMATO-CANCERO-2025 » (photos des diapos de correction officielles, épreuve de novembre 2025, et remarques de la séance de correction).
+# « Corrigé des diapos » sauf remarques de la séance : DP Q2 (dyspnée à la parole : erreur reconnue par le prof, item vrai), DP Q4 (pas d'hyperleucocytose : item faux), DP Q1 (FC à 95/min : tachycardie discutée, le prof devait revoir l'item).
+# « Non repris » : DP d'imagerie (pas corrigé en séance), SQI Q13 et Q14 (énoncés non photographiés). SQI Q2, Q11 et Q12 signalées hors cours pendant la correction (neutralisation possible).
+# DP Asthénie et essoufflement chez une femme de 49 ans
+@ Madame H, 49 ans, consulte pour une asthénie. Habituellement, elle n'est pas malade ; elle travaille de façon sédentaire en télétravail et sort pour faire ses courses ou voir ses amies. Elle n'est pas sportive. Elle vit en couple et a une fille de 19 ans en bonne santé. Depuis quelques semaines, elle se sent essoufflée quand elle rentre du supermarché avec de lourdes charges. Elle dort bien et se couche tôt car elle est fatiguée ; elle ne fume pas. Elle a voulu courir pour prendre le bus et s'est sentie très essoufflée avec le cœur qui bat vite : c'est ce qui amène la consultation. Antécédents : accident (renversée par une moto) avec fracture du fémur opérée il y a 8 mois — elle dit avoir beaucoup saigné et avoir reçu une poche de sang — ; cancer du sein localisé traité par chirurgie seule (découvert par mammographie de dépistage) à 45 ans. Elle n'est pas ménopausée, mais ses cycles sont irréguliers et les règles durent parfois une semaine. Elle prend assez souvent de l'Antadys® (flurbiprofène), anti-inflammatoire, pour des règles douloureuses. À l'examen : bruits du cœur réguliers, souffle systolique, pas d'hypertrophie des organes lymphoïdes, pas d'hépatomégalie ni de splénomégalie. Poids 75 kg pour 1,62 m, TA 110/65 mmHg, FC 95/min.
+Q Quels sont les éléments cliniques qui orientent vers un état anémique ?
++ Souffle systolique | Vrai. Souffle anorganique d'hyperdébit.
++ Dyspnée d'effort | Vrai.
++ Asthénie organique | Vrai.
+- La valeur de la tension | Faux. TA normale.
++ La valeur de la fréquence cardiaque | Vrai selon le corrigé. Point discuté : une FC de 95/min est à peine une tachycardie (le prof devait revoir l'item).
+! Syndrome anémique : pâleur, asthénie, dyspnée d'effort, tachycardie, souffle systolique anorganique.
+Q Parmi les suivants, quels sont les signes de gravité de l'état anémique impliquant un traitement urgent ?
++ Douleurs angineuses de repos | Vrai.
+- Dyspnée d'effort à 2 étages | Faux. Effort important.
+- Signe de focalisation neurologique | Faux selon la correction : dans ce dossier, rien ne le décrit et, isolé, ce n'est pas un signe de gravité de l'anémie.
+- Souffle systolique d'intensité 4/6 | Faux.
++ Dyspnée à la parole | Vrai. Dyspnée au moindre effort (item validé à la correction : erreur de la diapo).
+! Anémie mal tolérée : angor de repos, dyspnée de repos ou au moindre effort, malaise, insuffisance cardiaque, confusion.
+Q Quelles sont vos prescriptions d'examens complémentaires de première intention après votre examen clinique ?
++ Hémogramme et formule sanguine | Vrai.
++ TSH | Vrai.
++ Bilan hépatique complet et LDH | Vrai.
++ Bilirubine totale et conjuguée | Vrai. Recherche d'hémolyse.
++ Ferritine | Vrai. Carence martiale suspectée (saignements gynécologiques, AINS).
+! Bilan d'asthénie avec suspicion d'anémie : NFS, réticulocytes, ferritine, bilan d'hémolyse, TSH, bilan hépatique.
+Q Vous recevez une semaine après le bilan suivant : leucocytes 9,8 G/L (4,0-11,4) ; érythrocytes 4,31 T/L ; hémoglobine 86 g/L (115-149) ; hématocrite 0,25 L/L ; VGM 58,7 fL (74,7-94,2) ; TCMH 20 pg (24-32) ; CCMH 340 g/L ; IDR 21,2 % (11,0-14,2) ; plaquettes 205 G/L ; neutrophiles 81,3 % (8,0 G/L ; 1,7-7,5) ; éosinophiles 0,0 G/L ; basophiles 0,0 G/L ; lymphocytes 11,3 % (1,1 G/L) ; monocytes 5,6 % (0,5 G/L). ASAT normale, ALAT 12 UI/L, PAL 67 UI/L, GGT 19 UI/L, LDH 190 UI/L (120-246), bilirubine totale 27 µmol/L (5-21), bilirubine conjuguée 10 µmol/L (< 5), ferritine 7 µg/L (10-291), TSH 1,3 (0,2-4). Quelle est votre interprétation de l'hémogramme ?
++ Anémie | Vrai. Hémoglobine 86 g/L.
++ Microcytaire | Vrai. VGM 58,7 fL.
++ Anisocytose | Vrai. IDR 21,2 %.
+- Régénérative | Faux. Aucun argument (réticulocytes non donnés, carence martiale).
+- Hyperleucocytose | Faux. Leucocytes à 9,8 G/L, normaux ; il y a seulement une neutrophilie (item corrigé en séance, la diapo le validait).
+! Anémie microcytaire avec ferritine effondrée : carence martiale.
+Q* Il y a plusieurs pistes pour le mécanisme de l'anémie. Quelle est la cause prédominante de l'anémie ?
++ Carence en fer | Vrai. Ferritine à 7 µg/L, microcytose.
+- Syndrome inflammatoire | Faux.
+- Hémolyse | Faux. LDH normales.
+- Insuffisance médullaire | Faux.
+- Carence en vitamine B9 | Faux. Elle donnerait une macrocytose.
+! Ferritine basse = carence martiale, seule cause d'anémie certaine sur ce bilan.
+Q Quels sont, dans l'observation, les éléments en faveur d'une carence en fer ?
+- Surpoids modéré | Faux.
++ L'antécédent de chirurgie hémorragique avec transfusion | Vrai.
++ La durée des règles | Vrai. Ménorragies.
++ La prise d'anti-inflammatoires | Vrai. Saignements digestifs occultes.
+- L'âge | Faux.
+! Carence martiale de la femme non ménopausée : ménorragies d'abord, mais toujours chercher une cause digestive (AINS).
+Q Quels éléments allez-vous prévoir dans le cadre du bilan de cette anémie par carence ?
++ Une consultation de gynécologie | Vrai. Ménorragies.
++ Une consultation de gastro-entérologie | Vrai. Endoscopies, prise d'AINS.
+- Un scanner thoraco-abdominal avec injection | Faux.
+- Un bilan pneumologique | Faux.
+- Une consultation cardiologique | Faux.
+! Carence martiale : rechercher l'origine du saignement (gynécologique, digestive) et supplémenter en fer.
+# SQI
+Q Chez un patient présentant une adénopathie, quels signes cliniques sont évocateurs de lymphome parmi les propositions suivantes ?
++ Adénopathie ferme, indolore, persistant plus de 4 semaines | Vrai.
+- Adénopathie hilaire chez un adulte de plus de 40 ans fumeur (20 PA) | Faux. Évoque d'abord un cancer bronchique.
++ Adénopathie avec signes généraux (fièvre, sueurs nocturnes, perte de poids) | Vrai. Symptômes B.
+- Adénopathie avec fièvre dans un contexte infectieux aigu typique | Faux.
++ Adénopathie inexpliquée chez un adulte de plus de 40 ans | Vrai.
+! Adénopathie suspecte : ferme, indolore, persistante (> 4 semaines), signes généraux, sujet de plus de 40 ans.
+Q Un patient présente une adénopathie cervicale dont l'exérèse conclut à un lymphome B indolent. Quel(s) examen(s) doivent faire partie du bilan d'extension initial ?
+- PET-scan au FDG | Faux selon le corrigé : il n'est pas systématique dans les lymphomes indolents. Question signalée hors cours pendant la correction.
++ Scanner thoraco-abdomino-pelvien (TAP) | Vrai.
++ NFS, ionogramme, bilan hépatique, LDH | Vrai.
++ Biopsie ostéo-médullaire | Vrai.
+- Ponction lombaire | Faux. Pas d'indication systématique.
+! Bilan d'extension d'un lymphome indolent : scanner TAP, biopsie ostéo-médullaire, biologie (LDH) ; TEP surtout pour les lymphomes agressifs et le Hodgkin.
+Q Un patient présente une adénopathie suspecte et la biopsie ganglionnaire confirme un lymphome B. Quels examens doivent faire partie du bilan biologique initial standard ?
++ Sérologies VIH, VHB, VHC | Vrai. Avant immunochimiothérapie (risque de réactivation du VHB sous rituximab).
++ Bilan hépatique, rénal, ionogramme, LDH | Vrai.
++ Immunophénotypage sanguin | Vrai. Recherche de cellules lymphomateuses circulantes.
++ Taux d'acide urique | Vrai. Risque de lyse tumorale.
++ Électrophorèse des protéines sériques | Vrai. Recherche d'un pic monoclonal.
+! Bilan initial d'un lymphome B : sérologies virales, LDH, acide urique, fonctions rénale et hépatique, EPS, immunophénotypage sanguin.
+Q À propos des critères anatomopathologiques indispensables pour poser le diagnostic de lymphome de Hodgkin classique, quelles sont la ou les propositions vraies ?
+- Cellules T anormales CD3+ | Faux.
++ Cellules de Reed-Sternberg CD30+, CD15+ | Vrai.
+- Cellules B cycline D1+ | Faux. Lymphome du manteau.
+- Cellules lymphoblastiques TdT+ | Faux. Lymphome ou leucémie lymphoblastique.
+- Plasmocytose monoclonale prédominante | Faux. Myélome.
+! Hodgkin classique : cellules de Reed-Sternberg CD30+ CD15+, CD20− CD3−.
+Q Quels sont les éléments en faveur d'un syndrome myéloprolifératif devant une augmentation de l'hémoglobine à 176 g/L chez un homme de 62 ans tabagique ?
++ Présence d'une mutation de JAK2 | Vrai. Maladie de Vaquez.
+- Thrombopénie | Faux. Plutôt thrombocytose.
+- Moelle pauvre à la biopsie médullaire | Faux. Moelle riche.
++ Myélémie | Vrai.
++ Splénomégalie | Vrai.
+! Polyglobulie chez un fumeur : d'abord secondaire, mais JAK2, splénomégalie, myélémie, hyperleucocytose ou thrombocytose orientent vers une maladie de Vaquez.
+Q* Toutes ces situations peuvent s'accompagner d'une augmentation des polynucléaires neutrophiles, sauf une. Laquelle ?
++ Carence en fer | Vrai. Elle donne une thrombocytose, pas une polynucléose : c'est l'intrus.
+- Infarctus du myocarde | Faux. Polynucléose par nécrose.
+- Grossesse | Faux. Polynucléose physiologique.
+- Tabagisme | Faux. Polynucléose.
+- Cancer digestif métastatique | Faux. Polynucléose possible.
+! Carence martiale : thrombocytose réactionnelle, pas de polynucléose.
+Q Quelles sont les propriétés fondamentales des cellules souches ?
+- Elles sont identifiables en cytologie au myélogramme | Faux.
+- Elles portent des marqueurs de différenciation myéloïdes et lymphoïdes | Faux. Elles sont indifférenciées.
++ Elles sont transplantables | Vrai.
++ Elles s'autorenouvellent | Vrai.
++ Elles sont en phase G0 du cycle cellulaire | Vrai. Quiescentes.
+! Cellules souches : indifférenciées, multipotentes, autorenouvellement, quiescence, transplantables.
+Q À propos de la glande mammaire :
++ Elle est divisée en lobes centrés sur un canal galactophore s'ouvrant à la peau au niveau du mamelon | Vrai.
++ Un lobe correspond à une glande tubulo-acineuse composée | Vrai.
+- La glande mammaire est complètement formée et fonctionnelle après la puberté | Faux. Elle n'atteint son plein développement qu'au cours de la grossesse et de la lactation.
+- Le tissu conjonctif intralobulaire ou palléal est dense et riche en cellules | Faux. Il est lâche.
+- Toutes les autres propositions sont fausses | Faux.
+! Glande mammaire : 15 à 20 lobes, chacun drainé par un canal galactophore ; tissu palléal lâche et hormonosensible.
+Q À propos de l'image ci-dessous (glande mammaire ; la flèche B part du bord supérieur de l'image et désigne une structure canalaire) :
+% hemato-2025-sein-trichrome.jpg
++ Le A correspond aux acini | Vrai.
++ Le B correspond à un canal galactophore intralobulaire | Vrai.
+- Le C correspond au tissu conjonctif palléal | Faux. C'est le tissu conjonctif interlobulaire, dense.
++ Il s'agit d'une coloration au trichrome de Masson | Vrai. Collagène coloré en bleu-vert.
+- Toutes les autres propositions sont fausses | Faux.
+! Lobule mammaire : acini et canaux intralobulaires dans le tissu palléal lâche, entourés de tissu interlobulaire dense.
+Q À propos des corps amylacés observés dans la prostate :
++ Ils correspondent au produit de sécrétion accumulé dans la lumière glandulaire | Vrai.
++ Ils sont constitués de structures ovoïdes, éosinophiles et lamellaires | Vrai.
+- Leur nombre diminue avec l'âge | Faux. Il augmente.
++ Ils peuvent se calcifier pour donner des concrétions prostatiques | Vrai.
+- Toutes les autres propositions sont fausses | Faux.
+! Corps amylacés : sécrétions concentrées, lamellaires, plus nombreux avec l'âge, pouvant se calcifier.
+Q Concernant la vaccination HPV, quelles affirmations sont correctes ?
+- La vaccination HPV fait l'objet d'une campagne de vaccination organisée | Faux selon le corrigé.
+- La vaccination est prise en charge en totalité par la sécurité sociale | Faux selon le corrigé.
++ La HAS conseille la réalisation du Gardasil 9 | Vrai.
++ Les filles et les garçons de 11 à 14 ans sont concernés | Vrai. Avec un rattrapage possible jusqu'à 19 ans révolus.
+- La vaccination élimine totalement le risque de cancer du col de l'utérus | Faux. Le dépistage reste nécessaire.
+! Vaccination HPV : Gardasil 9, filles et garçons de 11 à 14 ans (rattrapage jusqu'à 19 ans) ; elle ne dispense pas du dépistage. Question signalée hors cours pendant la correction.
+Q Quels sont les symptômes qui ne sont pas en faveur d'une hypertension intracrânienne ?
+- Céphalées | Faux. Symptôme majeur de l'HTIC.
+- Photophobie | Faux.
++ Cervicalgies | Vrai selon le corrigé.
+- Vomissements | Faux. Classiquement en jet.
++ Tachycardie | Vrai. L'HTIC donne plutôt une bradycardie (réflexe de Cushing) ; une tachycardie peut être secondaire à la douleur.
+! Triade de l'HTIC : céphalées, vomissements, troubles visuels ; bradycardie et HTA dans les formes graves. Question signalée hors cours pendant la correction.
+Q Quelles sont les circonstances de découverte d'une tumeur du rein ?
++ Découverte fortuite | Vrai. Lors d'une imagerie réalisée pour un autre problème.
+- Dépistage organisé | Faux. Il n'existe pas.
++ Hyperthermie prolongée | Vrai. Syndrome paranéoplasique.
++ Polyglobulie | Vrai. Sécrétion inappropriée d'EPO.
++ Hématurie macroscopique | Vrai.
+! Cancer du rein : souvent découvert fortuitement ; sinon hématurie, douleur lombaire, masse, syndromes paranéoplasiques (fièvre, polyglobulie, hypercalcémie).
+Q Que signifie la classification TNM ?
+- T = microenvironnement tumoral | Faux.
++ T = taille de la tumeur primitive | Vrai.
++ N = envahissement ganglionnaire | Vrai.
+- M = instabilité microsatellitaire | Faux.
++ M = atteinte métastatique | Vrai.
+! TNM : T (tumeur primitive), N (ganglions, « node »), M (métastases).
+Q Concernant le dépistage du cancer du sein, quelles propositions sont exactes ?
++ Il s'agit d'un dépistage organisé | Vrai.
++ Il repose sur la mammographie des deux seins | Vrai.
++ Il nécessite une double relecture et une double incidence | Vrai.
++ Il est recommandé entre 50 et 75 ans | Vrai. De 50 à 74 ans.
++ Il doit être réalisé tous les deux ans | Vrai.
+! Dépistage organisé du cancer du sein : 50 à 74 ans, tous les 2 ans, mammographie bilatérale à deux incidences, double lecture.
+Q Parmi les items suivants, lesquels sont reconnus comme des facteurs de risque du cancer du sein ?
++ Âge de plus de 50 ans | Vrai.
+- Multiparité | Faux. Facteur protecteur.
+- Allaitement | Faux. Facteur protecteur.
++ Obésité | Vrai.
++ Alcool | Vrai.
+! Facteurs de risque du cancer du sein : âge, génétique, imprégnation œstrogénique, obésité, alcool.
+Q Une femme de 53 ans présente un carcinome infiltrant non spécifique de 32 mm de grand axe, N+, SBR III, RH−, HER2+ (une croix). Le bilan d'extension est négatif, il s'agit donc d'un cancer localisé. Quelles sont les options thérapeutiques que vous pouvez lui proposer ?
++ Chirurgie par tumorectomie | Vrai.
++ Radiothérapie | Vrai.
+- Hormonothérapie | Faux. RH−.
++ Chimiothérapie | Vrai.
+- Traitement anti-HER2 | Faux. HER2 1+ n'est pas une surexpression.
+! Indications : RH+ → hormonothérapie ; HER2 3+ (ou 2+ amplifié) → anti-HER2.
+Q Quels signes cliniques sont évocateurs d'une hypercalcémie ?
++ Constipation | Vrai.
++ Douleurs abdominales | Vrai.
++ Nausées | Vrai.
++ Confusion | Vrai.
++ Somnolence | Vrai.
+! Hypercalcémie : signes digestifs, neuropsychiques, cardiaques et rénaux.
+Q Dans les carcinomes canalaires infiltrants de type non spécifique :
++ Le score d'Elston et Ellis prend en compte les mêmes critères que le grade de Scarff-Bloom-Richardson | Vrai. C'est le SBR modifié.
++ L'envahissement du ganglion sentinelle est prédictif de l'envahissement du reste du curage axillaire | Vrai.
+- Il est important de mettre en évidence les récepteurs hormonaux afin de savoir si la patiente peut bénéficier d'une thérapie ciblée par des anticorps spécifiques | Faux. Ils prédisent la réponse à l'hormonothérapie.
++ Il est important de mettre en évidence le récepteur c-erbB2/HER2 afin de savoir si la patiente peut bénéficier d'une thérapie par Herceptin | Vrai.
++ Le grade histopronostique de Scarff-Bloom-Richardson (SBR) est caractérisé par la différenciation, le pléiomorphisme nucléaire et l'activité mitotique | Vrai.
+! Facteurs pronostiques et prédictifs : grade SBR (Elston-Ellis), ganglion sentinelle, RH (hormonothérapie), HER2 (trastuzumab).
+Q Dans l'adénocarcinome prostatique :
++ Le score de Gleason est défini par l'addition de deux valeurs correspondant au grade majoritaire et au grade secondaire, en rapport avec la désorganisation architecturale | Vrai.
++ Le score de Gleason est appliqué à tout foyer, même minime | Vrai selon le corrigé.
++ Le score 7 correspond à un adénocarcinome moyennement différencié | Vrai.
+- Le score 7 (3+4) est équivalent au score 7 (4+3) | Faux. Le 4+3 est de moins bon pronostic.
++ Les lésions de néoplasie intraépithéliale désignent des proliférations cellulaires atypiques développées au sein des glandes prostatiques | Vrai.
+! Gleason = grade majoritaire + grade secondaire ; 3+4 ≠ 4+3.
+Q Concernant la coagulation plasmatique, sélectionnez la ou les réponses exactes :
++ Elle implique une cascade de réactions enzymatiques | Vrai.
++ Elle est initiée par la libération de facteur tissulaire dans le sang | Vrai. Exposition du facteur tissulaire.
+- Elle nécessite le facteur VIIa pour son amplification physiologique | Faux. Le VIIa intervient dans l'initiation ; l'amplification passe par VIIIa-IXa et Va-Xa.
++ Elle se propage à la surface des plaquettes activées | Vrai. Phospholipides procoagulants.
+- La synthèse du facteur V nécessite de la vitamine K | Faux.
+! Modèle cellulaire de la coagulation : initiation (FT-VIIa), amplification (thrombine, plaquettes), propagation (ténase, prothrombinase) à la surface des plaquettes.
+Q Concernant la fibrinoformation, quelle(s) est (sont) la (ou les) proposition(s) exacte(s) ?
++ Le fibrinogène est une glycoprotéine | Vrai.
++ La fibrinoformation nécessite le clivage des fibrinopeptides du fibrinogène par la thrombine | Vrai.
+- La protéolyse du fibrinogène par la thrombine génère des D-dimères | Faux. Ils viennent de la dégradation de la fibrine stabilisée par la plasmine.
+- Le facteur VIIIa établit des liaisons covalentes au sein de la fibrine | Faux.
++ Le facteur XIIIa établit des liaisons covalentes au sein de la fibrine | Vrai.
+! Fibrinoformation : thrombine → fibrine soluble → stabilisation par le XIIIa ; plasmine → D-dimères.
+Q Concernant le TP (taux de prothrombine), quelle(s) est (sont) la (ou les) proposition(s) exacte(s) ?
++ Le TP explore la voie extrinsèque de la coagulation | Vrai.
++ L'INR est calculé à partir du temps de Quick | Vrai.
++ Plus le temps de Quick est long, plus l'INR est élevé | Vrai.
++ Le temps de Quick s'allonge en cas d'insuffisance hépatique sévère | Vrai.
+- Sous antivitamines K (AVK), l'INR diminue | Faux. Il augmente.
+! TP / INR : voie extrinsèque ; INR = suivi des AVK.
+Q D'après la figure suivante (Lancet 2024 ; 404 : 1240-52), que peut-on conclure sur le pembrolizumab, un inhibiteur de PD-1, dans le traitement du cancer bronchopulmonaire non à petites cellules à un stade précoce, en association avec la chimiothérapie, par rapport au placebo ?
+% hemato-2025-survie.jpg
+- Environ 50 % des patients étaient décédés ou avaient progressé à 48 mois dans le groupe pembrolizumab | Faux. La survie globale est d'environ 65 % à 48 mois dans ce groupe.
+- À 18 mois, 4 patients sont décédés dans le groupe pembrolizumab | Faux. Les chiffres entre parenthèses sont les patients censurés, pas les décès.
+- Le rapport des risques instantanés suggère un bénéfice significatif en faveur du pembrolizumab par rapport à la chimiothérapie | Faux. Le comparateur est le placebo (les deux groupes reçoivent la chimiothérapie).
++ À 60 mois, la médiane de survie globale n'est pas atteinte dans le groupe pembrolizumab | Vrai. La courbe reste au-dessus de 50 %.
++ Le bénéfice du pembrolizumab semble apparaître de façon retardée, au-delà de 18 mois après le début du traitement | Vrai. Les courbes se séparent après 18 mois.
+! Lire une courbe de survie : bien identifier le bras comparateur, les nombres de sujets à risque et de censurés, la médiane (croisement avec 50 %).
+Q À propos de l'immunothérapie des cancers, quelle(s) est (sont) la (les) proposition(s) exacte(s) ?
++ Le traitement par CAR T-cells consiste à administrer des lymphocytes T autologues transduits ex vivo | Vrai.
++ CTLA-4 et PD-1/PD-L1 sont des cibles des inhibiteurs de points de contrôle | Vrai.
+- Le principe général de l'immunothérapie des cancers est d'inhiber l'activation du système immunitaire afin de limiter le risque de réaction auto-immune | Faux.
+- HER2 et EGFR sont les deux cibles privilégiées des immunothérapies | Faux. Ce sont des cibles de thérapies ciblées.
++ Chez les patients traités par CAR T-cells, le syndrome de relargage des cytokines est très fréquent | Vrai.
+! Immunothérapie : inhibiteurs de points de contrôle (CTLA-4, PD-1/PD-L1), CAR-T ; toxicités immunologiques.
+Q Quelle(s) est (sont) la (les) réponse(s) correcte(s) concernant le mécanisme d'action de la pharmacothérapie anticancéreuse ?
++ Les inhibiteurs de protéines kinases sont des petites molécules dont la biodisponibilité orale permet une administration per os | Vrai.
+- Les antimétabolites agissent sur des voies spécifiques du métabolisme cellulaire | Faux selon le corrigé : ils perturbent la synthèse des acides nucléiques, de façon non spécifique de la tumeur.
+- Les inhibiteurs de l'angiogenèse se lient à l'EGFR et bloquent la croissance tumorale | Faux. Ils ciblent la voie du VEGF.
+- Les thérapies « ciblées » visent une mutation unique responsable de la carcinogenèse | Faux.
++ Les agents alkylants se lient à l'ADN et interfèrent avec sa transcription et sa réplication | Vrai.
+! Inhibiteurs de kinases (-nib) : voie orale ; anticorps (-mab) : intraveineux ; alkylants et antimétabolites : cytotoxiques.
+Q Mme L a reçu un traitement par anastrozole (inhibiteur de l'aromatase) pour un cancer du sein. Parmi les propositions suivantes, laquelle ou lesquelles sont correctes ?
++ Mme L est vraisemblablement ménopausée | Vrai.
++ L'aromatase est une enzyme impliquée dans la production d'œstradiol à partir de la testostérone | Vrai.
++ Au long cours (plus de 7 ans de traitement), le risque de fracture augmente sans bénéfice supplémentaire attendu en termes de survie globale | Vrai.
+- Ce médicament expose à un risque de toxicité vésicale important | Faux.
+- Ce médicament est un analogue des stéroïdes qui expose au long cours à un risque d'insuffisance surrénalienne en cas d'arrêt brutal | Faux. Ce n'est pas un corticoïde.
+! Inhibiteurs de l'aromatase : femme ménopausée, RH+ ; arthralgies et ostéoporose (risque fracturaire).

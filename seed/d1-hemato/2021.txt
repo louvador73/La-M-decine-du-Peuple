@@ -1,0 +1,111 @@
+# Format : voir seed/p2-endocrino/2025-2026.txt. Source : Drive corpo D1, « DEBRIEF HÉMATO / 2021 » : « Débrief 2021 » (sujet retranscrit d'après les photos et corrigé de la séance de correction).
+# « DP » : énoncé de la question 1 absent des photos, reconstitué d'après les propositions (signes de gravité de l'anémie) ; question 5 non reprise (trois propositions illisibles).
+# « SQI » : Q9, item « lymphome folliculaire » retranscrit « non indolents » dans le débrief, rétabli en « indolents » (le folliculaire est le plus fréquent des lymphomes indolents) ; « lymphome de Burkina » corrigé en « Burkitt ».
+# DP Anémie chez un homme de 70 ans thalassémique
+@ Monsieur H., 70 ans, se sait porteur d'une maladie « mineure » du globule rouge, une thalassémie, qui ne l'a jamais gêné dans sa vie de charpentier ; il est toujours très actif. Elle a été diagnostiquée lors d'un dépistage familial, après un hémogramme systématique chez son fils. Il est diabétique de type 2 équilibré sous metformine et souffre d'une HTA équilibrée. Il consulte pour une asthénie progressive depuis quelques mois. Hémogramme : leucocytes 7,4 G/L ; érythrocytes 3,6 T/L (4,28-5,57) ; hémoglobine 78 g/L (134-167) ; hématocrite 0,25 L/L (0,39-0,49) ; VGM 70,6 fL (82,1-97,0) ; TCMH 22 pg (27-33) ; CCMH 307 g/L (324-363) ; IDR 29,3 % (11,0-14,2) ; plaquettes 282 G/L ; neutrophiles 81,3 % (6,0 G/L) ; éosinophiles 1 % (0,1 G/L) ; basophiles 2,5 % (0,1 G/L) ; lymphocytes 13,2 % (1,2 G/L) ; monocytes 2 % (0,2 G/L). L'examen clinique est normal : pas d'hypertrophie des organes lymphoïdes, pas d'hépatomégalie ni de splénomégalie. TA 123/75 mmHg, FC 89/min.
+Q Quels signes de gravité de l'anémie recherchez-vous chez ce patient ?
+- Souffle systolique | Faux. Souffle anorganique fréquent, sans gravité.
+- Céphalées | Faux.
++ Dyspnée de repos ou au moindre effort | Vrai.
+- Douleur angineuse à 2 étages | Faux selon le corrigé : seul un angor de repos ou au moindre effort traduit une mauvaise tolérance.
++ Signes d'ischémie à l'ECG | Vrai.
+! Gravité d'une anémie : dyspnée de repos ou au moindre effort, angor ou ischémie à l'ECG, malaise, insuffisance cardiaque, hypotension.
+Q Quels sont les signes biologiques d'un trait thalassémique ou d'une thalassémie mineure ?
++ Microcytose | Vrai. Souvent très marquée.
+- Thrombocytose | Faux.
+- Leucopénie | Faux.
+- Monocytose | Faux.
++ Anémie | Vrai selon le corrigé : absente ou modérée (le nombre de globules rouges est souvent normal ou augmenté).
+! Thalassémie mineure : microcytose et hypochromie importantes, globules rouges nombreux (pseudo-polyglobulie), anémie absente ou modérée, ferritine normale.
+Q* Quel est l'examen de première intention à prescrire pour faire le diagnostic de trait thalassémique ?
+- Électrophorèse des protéines | Faux.
++ Électrophorèse de l'hémoglobine | Vrai. Augmentation de l'HbA2 dans la bêta-thalassémie mineure.
+- Recherche d'hémoglobine A1c | Faux. Marqueur du diabète.
+- Dosage de l'alpha-hémoglobine | Faux.
+- Étude moléculaire des gènes de globines | Faux. En seconde intention (alpha-thalassémie notamment).
+! Bêta-thalassémie mineure : électrophorèse de l'hémoglobine (HbA2 > 3,5 %) ; l'alpha-thalassémie nécessite souvent l'étude moléculaire.
+Q Quelles sont les autres causes d'anémie à rechercher chez ce patient ?
++ Une carence en fer | Vrai. L'anémie à 78 g/L est trop profonde pour une thalassémie mineure seule.
++ Une myélodysplasie | Vrai.
++ Un envahissement médullaire | Vrai.
++ Une carence en folates | Vrai.
++ Une hypothyroïdie | Vrai.
+! Une anémie qui s'aggrave chez un thalassémique mineur doit faire chercher une autre cause : carence martiale, carences vitaminiques, myélodysplasie, envahissement médullaire, hypothyroïdie.
+Q Vous pensez que le patient va avoir besoin d'une transfusion de concentrés de globules rouges (CGR). Il est de groupe A RH:−1. Quelles sont les propositions justes ?
+- Il peut recevoir un CGR B RH:−1 | Faux. Il a des anticorps anti-B naturels.
++ Il peut recevoir un CGR A RH:−1 | Vrai. Isogroupe.
++ Il peut recevoir un CGR O RH:−1 | Vrai. Les globules O n'ont ni antigène A ni antigène B.
+- Il peut recevoir un CGR O RH:−3 | Faux. RH:−3 indique l'absence de l'antigène E, pas le statut RhD.
+- Il peut recevoir un CGR AB RH:−3 | Faux. Les globules AB portent l'antigène B.
+! Compatibilité ABO des globules rouges : le receveur ne doit pas avoir l'anticorps contre l'antigène du donneur ; O RhD négatif = donneur universel de globules rouges.
+# SQI
+Q* Les cellules souches hématopoïétiques sont caractérisées par toutes les propriétés suivantes sauf une, laquelle ?
+- Totipotentes (peuvent donner toutes les lignées) | Faux selon le corrigé (c'est bien une propriété). Point discuté : le terme exact est « multipotentes » (toutes les lignées sanguines).
+- Transplantables | Faux. C'est une propriété.
+- Sont à l'origine du système lymphoïde | Faux. C'est une propriété.
++ Sont reconnaissables au myélogramme | Vrai. Elles ne le sont pas : c'est l'intrus.
+- Sont présentes dans la moelle osseuse chez l'adulte | Faux. C'est une propriété.
+! Cellule souche hématopoïétique : non identifiable morphologiquement, CD34+, autorenouvellement, multipotence, transplantable.
+Q* Devant la découverte d'adénopathies cervicales isolées unilatérales de 3 cm, quel est l'examen permettant le diagnostic d'un lymphome ?
+- Immunophénotypage des lymphocytes circulants | Faux. Utile pour une LLC, pas pour un lymphome ganglionnaire.
+- Ponction ganglionnaire | Faux. Elle ne permet pas d'analyser l'architecture.
++ Biopsie ganglionnaire | Vrai. Exérèse chirurgicale de préférence.
+- PET-scan | Faux. Bilan d'extension, pas diagnostic.
+- Laryngoscopie par un ORL | Faux.
+! Le diagnostic de lymphome est histologique : biopsie, idéalement exérèse ganglionnaire complète.
+Q Quels sont les marqueurs biologiques d'une hémolyse ?
++ Augmentation des LDH | Vrai.
++ Augmentation de la bilirubine non conjuguée | Vrai.
+- Baisse de la ferritine | Faux.
+- Augmentation de l'haptoglobine | Faux. Elle est effondrée.
+- Augmentation des phosphatases alcalines | Faux. Marqueur de cholestase.
+! Hémolyse : LDH et bilirubine libre augmentées, haptoglobine effondrée, réticulocytes élevés.
+Q Quelles sont les situations suivantes qui peuvent expliquer une hyperleucocytose avec neutrophilie ?
++ Corticothérapie | Vrai. Démargination.
++ Tabagisme actif | Vrai.
++ Infection bactérienne aiguë | Vrai.
+- Éthylisme chronique | Faux.
++ Grossesse au 3e trimestre | Vrai.
+! Polynucléose neutrophile : infections bactériennes, inflammation, corticoïdes, tabac, grossesse, nécrose, syndromes myéloprolifératifs.
+Q Le test de Coombs et la recherche d'agglutinines irrégulières (RAI) sont deux examens qui mettent en évidence des anticorps anti-érythrocytaires, mais ils sont différents. Quelles sont les propositions justes ?
+- Le test de Coombs peut remplacer les RAI | Faux. Ils ne détectent pas la même chose.
++ Le test de Coombs détecte les autoanticorps | Vrai. Test direct : anticorps fixés sur les globules rouges du patient.
++ La RAI est obligatoire avant une transfusion | Vrai.
++ La RAI détecte les anticorps dirigés contre les antigènes rhésus | Vrai. Allo-anticorps immuns (anti-D, anti-E…).
++ En cas d'hémolyse massive par autoanticorps, la RAI et le test de Coombs peuvent être positifs tous les deux | Vrai. Les autoanticorps libres dans le plasma positivent aussi la RAI.
+! Test de Coombs direct = anticorps fixés sur les hématies du patient (AHAI) ; RAI = anticorps anti-érythrocytaires libres dans le plasma (prétransfusionnelle).
+Q À propos du lymphome folliculaire, quelles sont les propositions vraies ?
++ Il est d'architecture folliculaire ou diffuse | Vrai.
++ Il est secondaire à la translocation t(14;18) | Vrai.
++ Il est constitué de lymphocytes de phénotype B exprimant l'antigène CD20 | Vrai.
++ Il est constitué de lymphocytes B surexprimant la protéine BCL2 | Vrai.
+- Il est constitué de lymphocytes B surexprimant la cycline D1 | Faux. C'est le lymphome du manteau (t(11;14)).
+! Lymphome folliculaire : B CD20+, t(14;18), surexpression de BCL2 ; lymphome du manteau : cycline D1, t(11;14).
+Q Regarding clotting factors, which are the true propositions?
++ Coagulation factors are designated by Roman numerals | Vrai.
++ Coagulation factors are synthesised by the liver | Vrai.
+- Synthesis of factor V requires vitamin K | Faux. Les facteurs vitamine K-dépendants sont II, VII, IX et X.
++ Factor X is activated by the initiation complex tissue factor + factor VIIa | Vrai.
++ The prothrombinase complex (Xa + Va) activates prothrombin into thrombin | Vrai.
+! Facteurs hépatiques ; vitamine K-dépendants : II, VII, IX, X ; initiation FT-VIIa, prothrombinase Xa-Va.
+Q Among these proteins, which are physiological inhibitors of plasma coagulation?
++ Antithrombin | Vrai.
+- Thrombin | Faux. C'est l'enzyme centrale de la coagulation.
++ Protein C and S | Vrai.
++ TFPI (Tissue Factor Pathway Inhibitor) | Vrai.
+- PAI-1 (Plasminogen Activator Inhibitor-1) | Faux. Il inhibe la fibrinolyse.
+! Inhibiteurs de la coagulation : antithrombine, protéines C et S, TFPI.
+Q À propos de l'épidémiologie des lymphomes en France, quelles sont les propositions justes ?
+- Le lymphome de Hodgkin est le lymphome le plus fréquent tous âges confondus | Faux. C'est le lymphome B diffus à grandes cellules.
++ Les lymphomes B sont plus fréquents que les lymphomes T et les lymphomes de Hodgkin réunis | Vrai.
++ Le lymphome folliculaire est le plus fréquent des lymphomes non hodgkiniens B indolents | Vrai.
++ Le lymphome B diffus à grandes cellules est le plus fréquent des lymphomes non hodgkiniens B agressifs | Vrai.
++ Le lymphome de Burkitt est lié à l'EBV | Vrai. Surtout la forme endémique africaine.
+! Lymphomes : B dans la grande majorité ; DLBCL = agressif le plus fréquent ; folliculaire = indolent le plus fréquent ; Burkitt (EBV, MYC).
+Q Le temps de céphaline activée (TCA) est allongé de façon isolée (taux de prothrombine normal) en cas de :
+- Diminution du taux de facteur VII | Faux. TP bas, TCA normal.
++ Diminution du taux de facteur VIII | Vrai.
++ Diminution du taux de facteur X | Vrai selon le corrigé. Point discuté : un déficit en X allonge en principe à la fois le TP et le TCA.
++ Diminution du taux de facteur XI | Vrai.
++ Diminution du taux de facteur XII | Vrai. Sans risque hémorragique.
+! TCA allongé isolé : VIII, IX, XI, XII ; déficit en X, V, II ou fibrinogène : TP et TCA allongés.

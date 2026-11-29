@@ -1,0 +1,296 @@
+# Format : voir seed/p2-endocrino/2025-2026.txt. Source : Drive corpo D1, « DEBRIEF HÉMATO / 2023 » : « Sujet + Correction » (sujet tapé avec corrigé), vérifié question par question sur les photos des diapos de correction officielles (« SQI 2023 CORRIGE », « DP anémie 2023 - CORRIGE », « DP imagerie 2023 CORRIGE », épreuve de décembre 2023).
+# « Corrigé » : les photos l'emportent sur le corrigé tapé, qui contenait 4 erreurs : SQI Q2 (facteur X activable par la ténase : valide), SQI Q13 (CAR-T : valide, « transduites ex vivo » sur la diapo), DP imagerie Q2 (le grand axe est 45,86 mm, pas 34,72) et Q4 (la lésion n'est pas spontanément hyperdense).
+# « Images » : photos de l'écran pendant la correction (qualité moyenne), tirées du sujet tapé.
+# SQI
+Q Concernant le TP (taux de prothrombine), quelles sont les propositions exactes ?
++ Le TP explore la voie extrinsèque | Vrai. Facteurs VII, X, V, II et fibrinogène.
++ L'INR est calculé à partir du temps de Quick | Vrai. INR = (TQ patient / TQ témoin) puissance ISI.
++ Plus le temps de Quick est long, plus l'INR est élevé | Vrai.
++ Le temps de Quick s'allonge en cas d'insuffisance hépatique sévère | Vrai. Baisse de synthèse des facteurs.
+- Sous antivitamines K (AVK), l'INR diminue | Faux. Il augmente (cible habituelle 2 à 3).
+! TP / temps de Quick : voie extrinsèque (VII) et tronc commun (X, V, II, fibrinogène) ; l'INR sert à surveiller les AVK.
+Q Concernant les facteurs de la coagulation, quelle(s) est (sont) la (ou les) proposition(s) exacte(s) ?
++ Les facteurs de la coagulation sont désignés par des chiffres romains | Vrai.
++ Les facteurs de la coagulation sont synthétisés par le foie | Vrai.
+- La synthèse du facteur V nécessite de la vitamine K | Faux. Les facteurs vitamine K-dépendants sont II, VII, IX et X (le V ne l'est pas).
++ Le facteur X est activable par le complexe ténase (VIIIa + IXa) | Vrai. Complexe d'amplification ; le X est aussi activé par le complexe FT-VIIa (initiation). Le corrigé tapé l'avait oublié, la diapo le valide.
++ Le complexe prothrombinase (Xa + Va) active la prothrombine en thrombine | Vrai.
+! Facteurs vitamine K-dépendants : II, VII, IX, X ; le dosage du V permet de distinguer insuffisance hépatique (V bas) et carence en vitamine K (V normal).
+Q Concernant le facteur Willebrand, quelles sont les propositions exactes ?
++ C'est une glycoprotéine | Vrai.
+- Il est synthétisé par le foie | Faux. Par les cellules endothéliales et les mégacaryocytes.
++ Il favorise l'adhésion des plaquettes au sous-endothélium | Vrai.
+- Il transporte et protège le facteur IX | Faux. Il transporte et protège le facteur VIII.
++ Il est capable de fixer les glycoprotéines plaquettaires Ib-IX (GPIb-IX) | Vrai.
+! Facteur Willebrand : adhésion plaquettaire (via GPIb-IX) et transport du facteur VIII ; synthèse endothéliale et mégacaryocytaire.
+Q Les propriétés suivantes s'appliquent aux progéniteurs hématopoïétiques :
++ Ils représentent un compartiment d'amplification de l'hématopoïèse | Vrai. C'est leur propriété principale.
+- Ils sont reconnaissables morphologiquement au myélogramme | Faux. Seuls les précurseurs (blastes, -cytes) le sont.
++ Ils forment des colonies spécifiques de lignée en culture | Vrai.
++ Ils expriment des récepteurs aux facteurs de croissance de type G-CSF, EPO, GM-CSF | Vrai.
+- Ils sont totipotents | Faux. La multipotence concerne les cellules souches.
+! Cellules souches (autorenouvellement, multipotence) → progéniteurs (amplification, engagés dans une lignée, non identifiables) → précurseurs (identifiables au myélogramme).
+Q Les propriétés suivantes s'appliquent aux résultats d'un myélogramme obtenu par ponction médullaire :
++ C'est un examen qui permet l'étude de la morphologie des cellules | Vrai.
++ Il permet un compte des cellules médullaires rendu en % | Vrai.
+- Il permet de quantifier les cellules souches hématopoïétiques | Faux. Elles ne sont pas reconnaissables morphologiquement.
++ C'est l'examen de référence pour le diagnostic d'une leucémie aiguë | Vrai.
++ En cas de myélofibrose, il peut être non informatif | Vrai. Ponction blanche : il faut alors une biopsie médullaire.
+! Myélogramme : cytologie de la moelle, formule en %, examen de référence des leucémies aiguës ; biopsie si ponction pauvre ou fibrose.
+Q Les éléments suivants s'appliquent à la ponction médullaire (de la moelle osseuse), appelée aussi myélogramme :
++ Elle est réalisable en consultation ou en ambulatoire | Vrai.
+- Elle est habituellement réalisée sous anesthésie générale chez l'adulte | Faux. Sous anesthésie locale ; l'anesthésie générale est réservée à l'enfant.
+- C'est un geste réservé aux hématologues, oncologues et pédiatres spécialisés | Faux. Tout médecin (voire certains pharmaciens) formé peut la réaliser.
++ Les lieux de ponction habituels sont la crête iliaque postérieure et le sternum | Vrai.
++ La ponction permet des analyses cytologiques, immunologiques, cytogénétiques et moléculaires | Vrai.
+! Ponction médullaire : geste simple, sous anesthésie locale, sternale ou iliaque postérieure ; prélèvements pour cytologie, immunophénotypage, caryotype, biologie moléculaire.
+Q Quelles sont les propositions justes concernant les lymphomes ?
++ Ce sont des tumeurs malignes développées à partir de lymphocytes | Vrai.
+- Le diagnostic de lymphome se réalise sur une ponction ganglionnaire | Faux. Il faut une biopsie chirurgicale (exérèse ganglionnaire) pour analyser l'architecture.
++ La définition du type de lymphome repose sur une analyse morphologique, immunologique, génétique et moléculaire | Vrai.
++ La maladie de Hodgkin est un lymphome particulier | Vrai.
++ Les lymphomes peuvent s'accompagner de fièvre | Vrai. Symptômes B : fièvre, sueurs nocturnes, amaigrissement.
+! Diagnostic d'un lymphome : exérèse ganglionnaire avec analyse histologique, immunohistochimique et moléculaire ; symptômes B à rechercher.
+Q À propos des structures indiquées sur les micrographies ci-dessous (anatomie microscopique de la glande mammaire) :
+% hemato-2023-sein-histo.jpg
++ Les cellules indiquées en 2 peuvent être mises en évidence grâce à un immunomarquage dirigé contre l'alpha-actine du muscle lisse (AML) | Vrai. Ce sont les cellules myoépithéliales (basales).
++ Les cellules indiquées en 1 peuvent être mises en évidence grâce à un immunomarquage dirigé contre l'antigène épithélial membranaire (EMA) | Vrai. Cellules luminales.
+- La structure indiquée en 4 est le tissu conjonctif interlobulaire | Faux. C'est le tissu conjonctif intralobulaire.
+- La structure indiquée en 3 est le tissu conjonctif intralobulaire | Faux. C'est le tissu conjonctif interlobulaire.
+- Toutes les autres propositions sont fausses | Faux.
+! Glande mammaire : cellules luminales (EMA) et myoépithéliales (AML, p63) ; tissu palléal lâche intralobulaire, tissu dense interlobulaire.
+Q The following questions are related to the zonal anatomy of the prostate gland according to McNeal:
+% hemato-2023-prostate.jpg
+- The zone shown in 2 is the central zone | Faux. C'est la zone de transition.
++ The zone shown in 1 is the fibromuscular zone | Vrai. Stroma fibromusculaire antérieur.
+- The zone shown in 4 is the transition zone | Faux. C'est la zone périphérique.
+- The zone shown in 5 is the peripheral zone | Faux. C'est la zone centrale.
+- None of the other answers is true | Faux.
+! Zones de McNeal : fibromusculaire antérieure, de transition (péri-urétrale, hypertrophie bénigne), centrale (autour des canaux éjaculateurs), périphérique (postérieure, siège de la majorité des cancers).
+Q À propos des micrographies ci-dessous (A, B, C, D, pathologie mammaire) :
+% hemato-2023-sein-patho.jpg
+- La micrographie A montre un exemple de carcinome lobulaire in situ | Faux. Il s'agit d'un carcinome canalaire in situ (comédonécrose).
+- La micrographie B montre un exemple de carcinome canalaire in situ | Faux. Il s'agit d'un carcinome lobulaire in situ.
++ La micrographie C montre un exemple de carcinome invasif de type non spécifique (ex-canalaire infiltrant) | Vrai.
++ La micrographie D montre un exemple de carcinome lobulaire infiltrant | Vrai. Cellules en file indienne, en cible autour d'un canal.
+- Toutes les autres propositions sont fausses | Faux.
+! Carcinome canalaire in situ (comédonécrose possible), lobulaire in situ (acini distendus) ; lobulaire infiltrant : cellules isolées en file indienne (perte de la E-cadhérine).
+Q Les éléments pris en compte dans la classification de Scarff-Bloom-Richardson des carcinomes mammaires infiltrants sont :
++ La capacité de la tumeur à former des tubes | Vrai.
++ La taille des noyaux | Vrai. Atypies nucléaires.
++ Le compte mitotique | Vrai.
+- La présence de nécrose tumorale | Faux.
+! Grade SBR : tubules + atypies nucléaires + mitoses, chacun coté de 1 à 3.
+Q Concernant l'étude clinique comparant le nivolumab et la dacarbazine (survie globale, voir la figure) :
+% hemato-2023-survie.jpg
++ La survie médiane était supérieure à 12 mois dans le groupe traité par nivolumab | Vrai. Elle n'est pas atteinte à la fin du suivi.
+- Le nivolumab présente plus d'effets indésirables que la dacarbazine | Faux. La figure ne renseigne pas la tolérance.
+- Tous les patients des deux groupes étaient décédés à 18 mois de suivi | Faux. 50 décès sur 210 sous nivolumab, 96 sur 208 sous dacarbazine.
++ Le rapport des risques instantanés suggère un bénéfice significatif en faveur du nivolumab par rapport à la dacarbazine | Vrai. HR de décès 0,42, p < 0,001.
++ Le nivolumab apporte un bénéfice clinique par rapport à la dacarbazine | Vrai. Gain de survie globale.
+! Lire une courbe de survie : médiane = croisement avec 50 % ; HR < 1 avec IC n'incluant pas 1 = bénéfice significatif.
+Q À propos de l'immunothérapie des cancers, quelle(s) est (sont) la (les) proposition(s) exacte(s) ?
++ Le traitement par CAR T-cells consiste à administrer des lymphocytes T autologues transduits ex vivo | Vrai. Prélevés chez le patient, modifiés en laboratoire puis réinjectés (le sujet tapé indiquait « in vivo » ; la diapo valide l'item).
++ La signalisation PD-1/PD-L1, qui inhibe l'activation des cellules T, représente une cible thérapeutique dans plusieurs types de cancers | Vrai.
+- Le principe général de l'immunothérapie des cancers est d'inhiber l'activation du système immunitaire afin de limiter le risque de réaction auto-immune | Faux. Elle active le système immunitaire contre la tumeur.
+- L'ipilimumab est un anticorps monoclonal qui s'administre par voie orale | Faux. Les anticorps s'administrent par voie intraveineuse.
++ Chez les patients traités par CAR T-cells, le syndrome de relargage des cytokines est très fréquent | Vrai.
+! Immunothérapie : anti-PD1/PD-L1, anti-CTLA4 (ipilimumab), CAR-T (lymphocytes autologues modifiés ex vivo) ; effets : auto-immunité, syndrome de relargage cytokinique.
+Q M. F est traité par bévacizumab pour un cancer colorectal. Quel(s) effet(s) indésirable(s) est (sont) les plus susceptibles de survenir ?
++ Réaction liée à la perfusion en cas d'injection trop rapide | Vrai.
++ Hypertension artérielle | Vrai. Effet de classe des anti-VEGF.
+- Toxicité vésicale | Faux. C'est celle de l'ifosfamide et du cyclophosphamide.
++ Hémorragie | Vrai.
+- Hyperthyroïdie | Faux. Plutôt les immunothérapies (dysthyroïdies).
+! Anti-VEGF (bévacizumab) : HTA, protéinurie, hémorragies, thromboses artérielles, retard de cicatrisation, perforation digestive.
+Q Parmi les approches pharmacologiques du traitement des cancers, quelle(s) est (sont) la (les) proposition(s) exacte(s) ?
+- Les agents cytotoxiques ciblent une mutation impliquée dans la croissance tumorale | Faux. Ils agissent sur les cellules en division, sans cible mutationnelle.
+- Les inhibiteurs de protéines kinases sont des petites molécules agissant directement sur l'ADN des cellules tumorales | Faux. Ils inhibent des kinases (protéines de signalisation).
+- L'hormonothérapie est utilisée dans certains cancers, notamment du foie, du sein et du poumon | Faux. Sein et prostate, pas foie ni poumon.
+- Les thérapies « ciblées » visent une mutation unique responsable de la carcinogenèse | Faux.
++ Les agents alkylants se lient à l'ADN et interfèrent avec sa transcription et sa réplication | Vrai.
+! Cytotoxiques (ADN, fuseau), thérapies ciblées (kinases, récepteurs), hormonothérapie (sein, prostate), immunothérapie.
+Q Les immanquables en sémiologie en cancérologie sont :
+- Les antécédents de l'arrière-grand-tante du côté paternel | Faux.
++ L'état général du (de la) patient(e) | Vrai.
+- Le métier du voisin | Faux.
++ L'état d'appétit du patient | Vrai.
++ L'estimation sur 1 ou 6 mois d'une perte de poids, si présente | Vrai.
+! Toujours évaluer l'état général (OMS), l'appétit et la perte de poids (sur 1 et 6 mois : critères de dénutrition).
+Q Lors d'un examen clinique physique, on peut utiliser :
++ Un temps de palpation | Vrai.
++ Un temps d'auscultation | Vrai.
++ Un temps de percussion | Vrai.
++ Un temps d'inspection | Vrai.
++ Des techniques variables selon les organes ou l'appareil examiné | Vrai.
+! Examen physique : inspection, palpation, percussion, auscultation, adaptées à chaque appareil.
+Q À propos de la sémiologie neurologique en cancérologie :
++ Une crise d'épilepsie peut être inaugurale d'une lésion cérébrale centrale | Vrai.
+- Avec le seul examen clinique, on peut distinguer un accident vasculaire cérébral d'une métastase cérébrale | Faux. Il faut l'imagerie.
+- Une compression médullaire lente ne peut pas être causée par un cancer | Faux. Les métastases vertébrales en sont une cause classique.
+- Un déficit moteur et sensitif des deux membres inférieurs ne peut provenir que d'une atteinte du système nerveux central | Faux. Une atteinte périphérique (polyradiculonévrite, queue de cheval) est possible.
+- Un signe de Babinski positif est le témoin d'une atteinte neurologique périphérique | Faux. Il signe une atteinte du faisceau pyramidal (centrale).
+! Babinski = syndrome pyramidal ; compression médullaire métastatique = urgence ; l'imagerie distingue AVC et métastase.
+Q Une métastase pulmonaire :
+- Est facilement décelable à l'auscultation | Faux.
++ N'est pas facilement décelable à l'auscultation | Vrai.
++ Peut être associée à un épanchement pleural | Vrai.
++ Peut être asymptomatique | Vrai.
+- Est facilement palpable | Faux.
+! Les métastases pulmonaires sont souvent asymptomatiques et découvertes en imagerie.
+Q Sur le plan clinique, un épanchement pleural se traduit par :
+- Des ronchi à l'auscultation | Faux. Signe d'encombrement bronchique.
+- Un tympanisme à la percussion | Faux. Matité.
++ Une dyspnée | Vrai.
++ Une diminution ou abolition du murmure vésiculaire | Vrai.
+- Un érythème thoracique du côté de l'épanchement | Faux.
+! Épanchement pleural liquidien : dyspnée, matité, abolition des vibrations vocales et du murmure vésiculaire.
+Q À propos de l'examen des aires ganglionnaires :
+- Le ganglion de Troisier, sus-claviculaire droit, est le témoin d'un cancer sous-diaphragmatique | Faux. Il est sus-claviculaire gauche.
+- Le ganglion de Troisier, sus-claviculaire gauche, est le témoin d'un cancer sus-diaphragmatique | Faux. D'un cancer sous-diaphragmatique.
++ Le ganglion de Troisier, sus-claviculaire gauche, est le témoin d'un cancer sous-diaphragmatique | Vrai. Drainage par le canal thoracique.
+- Le ganglion de Troisier, sus-claviculaire droit, est le témoin d'un cancer sus-diaphragmatique | Faux.
++ L'envahissement du ganglion de Troisier est le témoin d'une atteinte métastatique | Vrai.
+! Ganglion de Troisier : sus-claviculaire gauche, métastase d'un cancer abdomino-pelvien (estomac surtout).
+Q La prise de pression artérielle n'a aucun intérêt en sémiologie clinique en cancérologie :
+- Vrai | Faux.
++ Faux | Vrai. Elle a un intérêt.
++ Son augmentation peut être en lien avec des douleurs | Vrai.
++ Son augmentation peut être un effet secondaire des traitements anticancéreux | Vrai. Anti-VEGF par exemple.
+- Son augmentation ne peut pas être un effet blouse blanche | Faux. L'effet blouse blanche existe aussi chez ces patients.
+! La pression artérielle se mesure toujours : douleur, anti-angiogéniques, effet blouse blanche.
+Q Lors de l'interrogatoire d'un(e) patient(e) :
++ Il faut parfois savoir mener les questions (interrogatoire « policier ») | Vrai.
+- Une question fermée est une bonne façon de commencer l'interrogatoire | Faux. On commence par des questions ouvertes.
+- Des questions sur le mode de vie sont inutiles | Faux. Tabac, alcool, expositions professionnelles…
++ On recueille, entre autres, ses antécédents médicaux | Vrai.
+- Les antécédents familiaux n'ont aucun intérêt, hormis rallonger l'interrogatoire inutilement | Faux. Prédispositions génétiques.
+! Interrogatoire : questions ouvertes puis dirigées ; antécédents personnels et familiaux, mode de vie, expositions.
+Q Une hypercalcémie :
+- N'est pas une urgence | Faux. C'est une urgence métabolique.
++ Peut entraîner des troubles du rythme cardiaque | Vrai.
++ Peut donner des symptômes neurologiques | Vrai.
++ Peut donner des symptômes digestifs | Vrai.
++ Peut ne donner aucun symptôme | Vrai. Surtout si elle est modérée.
+! Hypercalcémie : urgence ; signes digestifs, neuropsychiques, cardiaques (QT court, troubles du rythme), polyuro-polydipsie.
+Q Dans l'examen d'un patient atteint d'un cancer, l'évaluation de l'état général :
+- N'a aucun intérêt | Faux.
++ Se fait au moyen d'échelles reconnues sur le plan international | Vrai. OMS (ECOG), Karnofsky.
++ Peut conditionner les traitements | Vrai.
+- Est toujours en lien avec l'état nutritionnel | Faux. Pas toujours.
+- N'est évalué qu'au moment du diagnostic | Faux. À chaque consultation.
+! État général : score OMS (0 à 4) ou Karnofsky, réévalué à chaque consultation ; il conditionne l'éligibilité aux traitements.
+Q Parmi les lymphomes cités, quels sont les deux plus fréquents tous âges confondus ?
+- Lymphome de Hodgkin | Faux.
++ Lymphome B diffus à grandes cellules | Vrai. Le plus fréquent.
+- Lymphome T angio-immunoblastique | Faux.
+- Lymphome de Burkitt | Faux.
++ Lymphome folliculaire | Vrai. Deuxième en fréquence.
+! Lymphomes les plus fréquents : B diffus à grandes cellules (agressif) puis folliculaire (indolent).
+Q* Votre patient présente une adénopathie cervicale depuis plusieurs semaines. Vous avez demandé une exérèse ganglionnaire. Compte rendu : « L'examen morphologique montre un ganglion augmenté de taille, siège d'une fibrose interstitielle responsable d'un aspect nodulaire du parenchyme ganglionnaire. Dans ces nodules, on observe quelques cellules de Reed-Sternberg, de grande taille, au cytoplasme abondant et au noyau bilobé avec deux nucléoles proéminents, au sein d'une population d'accompagnement riche en petits lymphocytes, plasmocytes et polynucléaires éosinophiles. » Quel est le diagnostic retenu par le pathologiste ?
+- Mononucléose infectieuse | Faux.
+- Adénite réactionnelle | Faux.
++ Lymphome de Hodgkin | Vrai. Forme scléronodulaire (fibrose en nodules).
+- Lymphome non hodgkinien | Faux.
+- Métastase ganglionnaire d'un carcinome | Faux.
+! Cellules de Reed-Sternberg dans un infiltrat réactionnel riche (lymphocytes, plasmocytes, éosinophiles) + fibrose nodulaire : Hodgkin scléronodulaire.
+# DP Anémie chez un homme de 79 ans sous anticoagulant
+@ Monsieur TR. C., 79 ans, est adressé aux urgences pour asthénie et anémie faisant discuter une transfusion. Il est autonome à domicile, conduit encore et s'occupe de son épouse, plus âgée que lui, qui présente un début de démence. Le médecin traitant mentionne dans sa lettre les antécédents : HTA sous irbésartan, fibrillation auriculaire sous apixaban, insuffisance rénale chronique, thalassémie mineure, hémorroïdes ; interventions : cataracte bilatérale, hernie inguinale gauche. Il indique avoir reçu le taux d'hémoglobine par téléphone : 80 g/L. Le patient tend l'hémogramme imprimé et s'étonne qu'on lui parle de transfusion.
+Q Quels sont les signes de gravité que vous devez rechercher face à cette anémie ?
+- Un souffle systolique de pointe | Faux. Souffle anorganique fréquent, sans gravité.
+- Une pâleur des conjonctives | Faux. Signe d'anémie, pas de gravité.
+- Des douleurs des membres inférieurs à la montée de 2 étages | Faux. Effort important, pas un signe de mauvaise tolérance.
++ Des signes d'ischémie myocardique à l'ECG | Vrai. Mauvaise tolérance cardiaque.
++ Une dyspnée apparaissant au moindre effort (10 mètres à plat) | Vrai.
+! Gravité d'une anémie : angor ou ischémie à l'ECG, dyspnée de repos ou au moindre effort, malaise, insuffisance cardiaque, hypotension.
+Q Vous regardez l'hémogramme : leucocytes 7,4 G/L ; érythrocytes 5,17 T/L ; hémoglobine 80 g/L ; hématocrite 0,29 L/L ; VGM 55,9 fL ; TCMH 16,4 pg (27-33) ; IDR 23,9 % ; plaquettes 177 G/L ; neutrophiles 5,6 G/L ; éosinophiles 0,0 G/L ; basophiles 0,0 G/L ; lymphocytes 1,2 G/L ; monocytes 0,5 G/L. Que montre-t-il ?
++ Une anémie | Vrai. Hémoglobine 80 g/L.
++ Une microcytose | Vrai. VGM 55,9 fL.
++ Une hypochromie | Vrai. TCMH 16,4 pg.
++ Une anisocytose | Vrai. IDR 23,9 %.
+- Une thrombopénie | Faux. 177 G/L.
+! Anémie microcytaire hypochrome avec anisocytose ; noter les érythrocytes nombreux (5,17 T/L), évocateurs d'une thalassémie associée.
+Q Voici le reste des examens : calcium 2,27 mmol/L ; sodium 140 mmol/L ; potassium 4,7 mmol/L ; créatinine 130 µmol/L (65-104) ; urée 7,6 mmol/L ; bilirubine totale 13 µmol/L ; ASAT 23 UI/L ; ALAT 27 UI/L ; PAL 65 UI/L ; GGT 26 UI/L ; CRP < 4 mg/L ; ferritine 8 µg/L (22-322). Quelles sont les causes possibles de l'anémie ?
+- Carence en vitamine B12 | Faux. Elle donne une macrocytose.
++ Carence en fer | Vrai. Ferritine effondrée à 8 µg/L.
++ Thalassémie | Vrai. Thalassémie mineure connue, microcytose majeure.
+- Syndrome inflammatoire | Faux. CRP normale.
+- Hémolyse auto-immune | Faux. Bilirubine normale.
+! Ferritine basse = carence martiale (seul diagnostic certain) ; pas d'inflammation qui fausserait la ferritine.
+Q Quels sont les éléments de l'observation qui appuient l'hypothèse d'une carence en fer ?
++ Traitement par apixaban | Vrai. Anticoagulant favorisant les saignements.
+- Traitement par irbésartan | Faux.
++ Taux de ferritine à 8 µg/L | Vrai.
++ VGM bas | Vrai.
++ Présence d'hémorroïdes | Vrai. Source de saignement chronique.
+! Carence martiale de l'adulte = saignement chronique jusqu'à preuve du contraire (digestif surtout), favorisé ici par l'anticoagulant.
+Q Vous avez examiné le patient : tachycardie irrégulière, souffle systolique ; l'ECG montre une fibrillation auriculaire à environ 95/min. Il n'est pas essoufflé au repos (il est d'ailleurs arrivé en voiture), il est essoufflé pour monter environ deux étages et gêné pour jardiner plus d'une heure. Ses hémorroïdes saignent un peu depuis qu'il est sous anticoagulant ; son médecin lui a prescrit une crème. Le reste de l'examen est sans particularité. Il n'a pas maigri ; il se sent nettement plus gêné à l'effort depuis deux mois. Quelles sont les propositions justes au vu de l'ensemble des données ?
+- Il y a des signes de gravité de l'état anémique | Faux. Anémie bien tolérée.
++ L'anémie apparaît liée à plusieurs causes | Vrai. Thalassémie mineure + carence martiale (+ insuffisance rénale).
++ Une carence en fer peut expliquer l'asthénie récente | Vrai.
++ La thalassémie peut expliquer le VGM très bas | Vrai.
++ Il y a un syndrome hémorragique chronique | Vrai. Saignement hémorroïdaire sous anticoagulant.
+! Anémie multifactorielle bien tolérée : la gravité se juge sur la clinique.
+Q* Le patient montre une carte de groupe sanguin datant de l'année précédente, réalisée lors d'un bilan préopératoire. Dans l'hypothèse d'une transfusion de concentrés de globules rouges, quel examen manque-t-il ?
+- Un typage HLA | Faux. Inutile pour une transfusion de globules rouges.
+- Un contrôle du taux d'hémoglobine | Faux.
+- Un contrôle de détermination de groupe ABO-rhésus | Faux. La carte de groupe valide suffit.
++ Une recherche d'agglutinines irrégulières de moins de 3 jours | Vrai. Obligatoire avant toute transfusion.
+- Un test de Coombs | Faux.
+! Avant transfusion : groupe ABO-RhD (deux déterminations, carte valable) et RAI de moins de 72 heures.
+Q Finalement, le patient n'est pas transfusé. Pourquoi ?
++ Absence de signes de gravité de l'anémie | Vrai.
++ Carence en fer d'installation progressive | Vrai. Anémie chronique bien tolérée.
++ Probable état anémique de base lié à la thalassémie | Vrai.
+- La transfusion est contre-indiquée par la fibrillation auriculaire | Faux. Aucune contre-indication.
++ Il existe un traitement simple de cette anémie | Vrai. Fer (intraveineux ou oral) et traitement de la cause du saignement.
+! Anémie chronique bien tolérée par carence martiale : supplémentation en fer, pas de transfusion.
+# DP Masse hépatique chez une femme de 25 ans
+@ Vous êtes amené à prendre en charge Mme O., 25 ans, sans antécédents médicaux particuliers, mais avec des antécédents familiaux de cancers abdominaux. Une échographie hépatique est réalisée.
+Q À propos de cet examen d'imagerie :
+% hemato-2023-echo.jpg
+- Il est indiqué de proposer cet examen à cette patiente dans un cadre de dépistage de cancer | Faux. Aucun dépistage n'est indiqué chez elle sans facteur de risque personnel.
++ Il est indiqué de proposer cet examen à cette patiente en cas de douleurs de l'hypochondre droit | Vrai.
+- Dans le cadre d'un dépistage de cancer, il aurait été plus indiqué de proposer une TDM à cette patiente | Faux.
+- Dans le cadre d'un dépistage de cancer, il aurait été plus indiqué de proposer une IRM à cette patiente | Faux.
++ Il aurait pu être indiqué de proposer cet examen à cette patiente dans un cadre de dépistage de cancer, si elle avait eu certains antécédents médicaux | Vrai. Par exemple une cirrhose (dépistage du CHC par échographie tous les 6 mois).
+! L'échographie hépatique est l'examen de dépistage du CHC chez le cirrhotique et l'examen de première intention devant une douleur de l'hypochondre droit.
+Q À propos de cet examen d'imagerie, demandé dans un contexte de douleurs de l'hypochondre droit (mesures affichées : 1 D = 45,86 mm ; 2 D = 34,72 mm) :
+% hemato-2023-echo.jpg
++ Il s'agit d'une échographie hépatique | Vrai.
+- Le radiologue a mesuré une lésion hyperdense | Faux. « Hyperdense » est un terme de scanner ; en échographie, on parle d'échogénicité.
+- Le grand axe de cette lésion est de 34,72 mm | Faux. Le grand axe mesure 45,86 mm (le corrigé tapé validait l'item ; la diapo le donne faux).
+- La structure linéaire noire visible sur cette coupe au contact de la lésion peut être une voie biliaire normale | Faux. Les voies biliaires intrahépatiques normales ne sont pas visibles à ce calibre.
++ La structure linéaire noire visible sur cette coupe au contact de la lésion peut être une veine hépatique normale | Vrai.
+! Vocabulaire : échogénicité (échographie), densité (scanner), signal (IRM).
+Q À propos de cet examen d'imagerie, réalisé en complément de l'échographie :
+% hemato-2023-tdm-1.jpg
++ Il s'agit d'une TDM | Vrai.
+- Cette coupe a été acquise sans injection de produit de contraste | Faux. Les vaisseaux sont opacifiés.
++ Du produit de contraste a été injecté | Vrai.
+- Il s'agit d'une acquisition à un temps artériel | Faux. Les veines hépatiques et portes sont opacifiées.
++ Il s'agit d'une acquisition à un temps veineux | Vrai.
+! Temps artériel : aorte très dense, veines peu opacifiées ; temps portal (veineux) : veines porte et hépatiques opacifiées.
+Q À propos de ces 2 coupes de scanner (sans puis avec injection) :
+% hemato-2023-tdm-2.jpg
++ On retrouve en scanner une lésion qui présente des caractéristiques comparables (taille, localisation) à celle visualisée en échographie | Vrai.
+- Cette lésion est spontanément hyperdense | Faux. Elle n'est pas hyperdense sans injection (le corrigé tapé validait l'item ; la diapo le donne faux).
++ Cette lésion prend le contraste après injection | Vrai.
+- Cette lésion se situe à la partie inférieure du foie | Faux. Elle est dans le dôme hépatique.
++ Cette lésion se situe dans le segment VII | Vrai. Foie droit, postérieur et supérieur.
+! Toujours comparer les coupes sans et avec injection pour juger d'une prise de contraste ; segment VII = postérieur supérieur droit.
+Q Quelles sont les structures anatomiques visibles sur cette coupe de scanner ?
+% hemato-2023-tdm-3.jpg
++ Le tronc porte | Vrai.
+- Le pancréas | Faux. Il est plus bas.
+- L'iléon | Faux.
+- La vésicule | Faux.
++ La veine sus-hépatique médiane | Vrai.
+! Reconnaître les repères vasculaires d'une coupe hépatique haute : veines sus-hépatiques, tronc porte, veine cave inférieure, aorte.
+Q D'après le radiologue, les caractéristiques de cette lésion ne sont typiques d'aucune des lésions bénignes habituellement rencontrées dans le foie. Parmi les propositions ci-dessous, lesquelles seraient pertinentes dans l'immédiat ?
++ Compléter l'exploration par une IRM | Vrai. Meilleur examen de caractérisation.
++ Discuter la réalisation d'une biopsie hépatique | Vrai.
+- Réaliser une résection chirurgicale de la lésion | Faux. Pas avant d'avoir caractérisé la lésion.
+- Faire un examen de contrôle pour un suivi de la lésion en imagerie | Faux. Une lésion atypique doit être explorée, pas seulement surveillée.
++ Présenter le cas de cette patiente en RCP | Vrai.
+! Lésion hépatique atypique : IRM, discussion de la biopsie, RCP.

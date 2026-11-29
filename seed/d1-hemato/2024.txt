@@ -1,0 +1,259 @@
+# Format : voir seed/p2-endocrino/2025-2026.txt. Source : Drive corpo D1, « DEBRIEF HÉMATO / 2024 » : « Débrief hémato-cancéro 2024-2025 » (sujet retranscrit, photos des images, réponses de la séance de correction).
+# « Non repris » : DP 2 Q2 et Q4 (questions « cliquez sur l'image »), SQI Q13 (histologie mammaire sans l'image) et Q18 (figure de l'essai pembrolizumab absente du débrief, corrigé contesté pendant la correction).
+# « Images » : photos de l'écran (teinte rosée), recomposées à partir des bandes du PDF.
+# DP Adénopathie axillaire chez une femme de 22 ans
+@ Une jeune femme de 22 ans se présente aux urgences pour une fièvre avec asthénie modérée depuis environ 15 jours et l'autopalpation d'un ganglion axillaire gauche de 3 cm.
+Q De manière générale, parmi les propositions suivantes, quelles sont les étiologies pouvant être responsables d'adénopathies chez l'adulte ?
++ Cause infectieuse virale | Vrai. EBV, CMV, VIH…
++ Lymphome B diffus à grandes cellules | Vrai.
++ Cause infectieuse bactérienne | Vrai. Infection locorégionale, tuberculose, griffes du chat…
++ Métastase d'un carcinome | Vrai.
++ Cause médicamenteuse | Vrai. Par exemple les hydantoïnes.
+! Adénopathies : infectieuses, tumorales (lymphome, métastase), inflammatoires (sarcoïdose, lupus), médicamenteuses.
+Q À propos de la conduite à tenir devant une adénopathie de l'enfant et de l'adulte jeune, compte tenu de la présentation clinique de cette patiente, que proposez-vous ?
++ Un interrogatoire pour préciser les antécédents personnels ou familiaux, l'état des vaccinations et la présence éventuelle d'animaux domestiques | Vrai. Chat : maladie des griffes du chat.
++ Un examen clinique à la recherche d'une porte d'entrée et de critères de gravité | Vrai.
++ Un bilan biologique comprenant NFS avec formule et plaquettes, CRP, sérologies | Vrai.
++ Un rendez-vous de consultation à 8 jours avec les résultats du bilan biologique prescrit | Vrai. En l'absence de gravité, une réévaluation rapprochée suffit.
+- Une hospitalisation pour PET-scan et exérèse ganglionnaire | Faux. Pas en première intention.
+! Adénopathie de l'adulte jeune : interrogatoire (animaux, vaccins, voyages), examen (porte d'entrée, autres aires, rate), NFS, CRP, sérologies, puis réévaluation ; exérèse si persistance ou signes suspects.
+Q Parmi les propositions suivantes, quelles caractéristiques vont orienter vers un lymphome malin chez cette jeune femme ?
+- Adénopathie douloureuse et inflammatoire | Faux. Oriente vers une cause infectieuse.
++ Adénopathie indolore, ferme et mobile | Vrai.
+- Adénopathie dure, indolore et fixée | Faux. Oriente plutôt vers une métastase de carcinome.
+- Présence d'un trajet de lymphangite associé à l'adénopathie | Faux. Cause infectieuse.
++ Évolution sur plusieurs semaines | Vrai.
+! Lymphome : adénopathie ferme, élastique, indolore, mobile, persistante ; métastase : dure, fixée ; infection : douloureuse, inflammatoire.
+Q L'indication d'une exérèse ganglionnaire axillaire gauche est finalement posée. Quelles sont les informations qui doivent obligatoirement figurer sur la feuille de demande d'examen anatomopathologique ?
++ Nom, prénom, date de naissance du patient | Vrai.
++ Nom du médecin préleveur et ses coordonnées | Vrai.
++ Type (ponction, biopsie, exérèse), nature (frais, fixé) et siège (organe) du prélèvement | Vrai.
++ Date et heure du prélèvement | Vrai.
++ Type d'examen demandé et contexte clinique | Vrai.
+! La demande d'examen anatomopathologique comporte l'identité, le préleveur, le prélèvement (type, nature, siège), la date et l'heure, le renseignement clinique.
+Q De manière générale, à propos du lymphome de Hodgkin classique, quelles sont les propositions vraies ?
+- Les cellules tumorales sont nombreuses, en amas, accompagnées d'histiocytes et de polynucléaires neutrophiles | Faux.
++ Les cellules tumorales sont rares, éparpillées, accompagnées de plasmocytes et de polynucléaires éosinophiles dans un stroma souvent fibreux abondant | Vrai.
++ Les cellules tumorales sont de grande taille, au cytoplasme abondant et au noyau fortement nucléolé | Vrai. Cellules de Reed-Sternberg.
++ Les cellules tumorales sont CD3−, CD20−, CD15+, CD30+ en immunohistochimie | Vrai.
+- Les cellules tumorales sont CD3+, CD20+, CD15−, CD30− en immunohistochimie | Faux.
+! Hodgkin classique : rares grandes cellules de Reed-Sternberg CD15+ CD30+ dans un infiltrat réactionnel et une fibrose.
+Q De manière générale, à propos des adénites granulomateuses, quelles sont les propositions vraies ?
++ Certains granulomes de la sarcoïdose et de la tuberculose se ressemblent d'un point de vue histologique | Vrai.
++ Les granulomes épithélioïdes et gigantocellulaires avec nécrose caséeuse évoquent en premier lieu une tuberculose | Vrai.
+- Les granulomes sarcoïdosiques sont spécifiques de la sarcoïdose | Faux. Le granulome sans nécrose n'est pas spécifique ; la sarcoïdose est un diagnostic d'exclusion.
++ La maladie des griffes du chat, d'origine bactérienne, est responsable d'adénites granulomateuses | Vrai. Bartonella henselae, granulomes suppurés.
+- Les médicaments ne sont jamais responsables d'adénites granulomateuses | Faux.
+! Adénite granulomateuse : tuberculose (nécrose caséeuse), sarcoïdose (sans nécrose, diagnostic d'exclusion), griffes du chat (granulomes suppurés), médicaments.
+Q L'examen anatomopathologique de l'exérèse, après fixation au formol, coupe et coloration HES, montre l'aspect suivant. Quel est votre diagnostic ?
+% hemato-2024-ganglion.jpg
+- Sarcoïdose | Faux.
++ Lymphome de Hodgkin | Vrai. Grandes cellules dans un infiltrat polymorphe, bandes de fibrose.
+- Lymphome B diffus à grandes cellules | Faux.
+- Maladie des griffes du chat | Faux.
+- Métastase ganglionnaire d'un carcinome mammaire | Faux.
+! Adulte jeune, adénopathie persistante, fièvre, fibrose et grandes cellules dans un infiltrat polymorphe : lymphome de Hodgkin.
+Q L'examen anatomopathologique a posé un diagnostic formel. Parmi les propositions suivantes, quelles sont celles qui font partie de la prise en charge de cette maladie ?
+- Abstention thérapeutique et surveillance | Faux.
+- Antibiothérapie et consultation de contrôle | Faux.
++ PET-scanner au 18FDG | Vrai. Bilan d'extension et évaluation de la réponse.
++ Chimiothérapie | Vrai.
++ Radiothérapie de clôture | Vrai. Selon le stade et la réponse.
+! Lymphome de Hodgkin : bilan par TEP-scanner, chimiothérapie (ABVD, BEACOPP) ± radiothérapie ; guérison dans la grande majorité des cas.
+# DP Pancréatite aiguë atypique et découvertes en imagerie
+@ Un patient bénéficie d'examens d'imagerie abdominale.
+Q À propos de cet examen d'imagerie :
+% hemato-2024-tdm-1.jpg
+- Il s'agit d'une coupe TDM sans injection | Faux. Les vaisseaux et les reins sont rehaussés.
+- Il s'agit d'une coupe TDM injectée au temps artériel | Faux. Les veines sont opacifiées.
++ Il s'agit d'une coupe TDM injectée au temps veineux | Vrai.
+- Il est indiqué de proposer cet examen à ce patient dans un cadre de dépistage de cancer | Faux. Pas de dépistage par scanner.
++ Il serait indiqué de proposer cet examen à ce patient en cas de tableau clinico-biologique évocateur de pancréatite aiguë | Vrai. Pour le bilan de gravité (idéalement à 72-96 h) ou en cas de doute diagnostique.
+! Scanner injecté au temps portal : indiqué dans la pancréatite aiguë (gravité, complications), pas en dépistage.
+Q Cet examen a été réalisé dans un contexte de pancréatite aiguë atypique. Malgré un calcul vésiculaire, aucun argument clinico-biologique n'a été retrouvé pour une migration lithiasique. L'hypothèse d'une tumeur pancréatique à l'origine de la pancréatite est envisagée ; l'écho-endoscopie montre une tête du pancréas un peu hétérogène, sans conclusion formelle. Une IRM est réalisée. À propos de cette IRM :
+% hemato-2024-irm.jpg
++ Il s'agit d'une IRM en pondération T2 | Vrai. Les liquides (vésicule, LCS, urines) sont en hypersignal.
+- Il s'agit d'une IRM en pondération T1 sans injection | Faux.
+- Il s'agit d'une IRM en pondération T1 avec injection | Faux.
+- Les liquides apparaissent hyperdenses | Faux. « Hyperdense » est un terme de scanner ; en IRM, on parle d'hypersignal.
++ Il s'agit d'une IRM acquise avec saturation de la graisse | Vrai. La graisse est sombre.
+! IRM T2 avec saturation de graisse : liquides en hypersignal, graisse éteinte ; utile pour les canaux biliaires et pancréatiques.
+Q L'IRM n'a finalement pas retrouvé de dilatation du canal pancréatique ni de lésion suspecte du parenchyme pancréatique. En revanche, on met en évidence une lésion hépatique, entourée sur la coupe ci-dessous :
+% hemato-2024-tdm-foie.jpg
+- Cette lésion se situe dans le segment 1 hépatique | Faux.
++ Il s'agit d'une tumeur hypervasculaire qui prend le contraste au temps artériel | Vrai.
++ Faire défiler les coupes de cet examen permettrait de distinguer, parmi les autres prises de contraste visibles dans le foie, d'autres nodules de simples images de vaisseaux | Vrai.
++ Disposer d'un examen d'imagerie réalisé il y a quelques années pourrait être très utile pour juger du caractère bénin ou malin de cette lésion | Vrai. La stabilité est un argument de bénignité.
+- Outre la lésion hépatique, cette coupe montre aussi un aspect homogène suspect de la rate | Faux. La rate est hétérogène au temps artériel, ce qui est normal (aspect tigré).
+! Au temps artériel, la rate est normalement hétérogène ; toujours comparer avec les examens antérieurs et faire défiler les coupes.
+Q À propos de cette coupe de TDM :
+% hemato-2024-tdm-rein.jpg
++ D'après l'échelle visible sur cette coupe, cette lésion rénale mesure entre 2 et 3 cm de grand axe | Vrai.
+- Le diagnostic le plus probable est celui d'un cancer rénal | Faux.
+- Le diagnostic le plus probable est celui d'un angiomyolipome rénal | Faux. Il contiendrait de la graisse.
++ Le diagnostic le plus probable est celui d'un kyste rénal | Vrai. Lésion liquidienne, homogène, non rehaussée.
+- Il est impossible d'évoquer un diagnostic si on ne dispose pas d'une acquisition TDM avant injection | Faux. Le kyste simple se reconnaît sur la coupe injectée.
+! Kyste rénal simple : lésion liquidienne homogène, à paroi fine, non rehaussée ; angiomyolipome : contingent graisseux.
+# SQI
+Q Quelles sont les hypothèses possibles devant la découverte d'une hémoglobine à 105 g/L avec un VGM à 89 fL (le reste de l'hémogramme est normal) chez une patiente de 62 ans sans antécédent notable qui consulte pour une asthénie depuis environ 2 mois ?
++ Myélodysplasie | Vrai. Possible devant toute anémie inexpliquée du sujet âgé.
++ Syndrome inflammatoire | Vrai. Anémie normocytaire (puis microcytaire).
+- Carence en vitamine B12 | Faux. Elle donne une macrocytose.
+- Trait thalassémique | Faux. Il donne une microcytose.
+- Carence en fer | Faux. Elle donne une microcytose.
+! Anémie normocytaire : inflammation, insuffisance rénale, myélodysplasie, causes centrales ; doser les réticulocytes.
+Q Quelles sont les hypothèses possibles devant la découverte d'une hémoglobine à 105 g/L avec un VGM à 104 fL (le reste de l'hémogramme est normal) chez une patiente de 62 ans sans antécédent notable qui consulte pour une asthénie depuis environ 2 mois ?
++ Myélodysplasie | Vrai. Cause classique de macrocytose du sujet âgé.
+- Syndrome inflammatoire | Faux. Anémie normo- ou microcytaire.
++ Carence en vitamine B12 | Vrai.
++ Anémie hémolytique auto-immune | Vrai. La réticulocytose augmente le VGM.
+- Carence en fer | Faux.
+! Anémie macrocytaire : réticulocytes élevés (hémolyse, saignement aigu) ou bas (carence B12/B9, myélodysplasie, alcool, hypothyroïdie, médicaments).
+Q Parmi les situations suivantes, quelles sont celles qui peuvent s'accompagner classiquement d'une hyperleucocytose à polynucléaires neutrophiles ?
++ Infarctus du myocarde | Vrai. Nécrose tissulaire.
++ Leucémie myéloïde chronique | Vrai. Avec myélémie.
++ Tabagisme actif | Vrai.
+- Angine virale | Faux. Plutôt lymphocytose ou neutropénie.
++ Grossesse au second trimestre | Vrai. Polynucléose physiologique.
+! Polynucléose neutrophile : infections bactériennes, inflammation, nécrose, tabac, corticoïdes, grossesse, syndromes myéloprolifératifs.
+Q Quelles sont les affirmations justes concernant la transfusion de globules rouges ?
++ Un patient A rhésus négatif (RH−1) peut recevoir un concentré de groupe O rhésus négatif (RH−1) | Vrai. Le groupe O n'a pas d'antigène A ni B.
+- La recherche d'agglutinines irrégulières recherche des anticorps naturels du système ABO | Faux. Elle recherche des anticorps immuns, hors ABO.
+- Le contrôle ultime au lit du patient est une vérification du groupe sanguin du patient | Faux selon le corrigé : il vérifie la concordance d'identité et la compatibilité ABO entre le patient et la poche.
++ Le système rhésus comporte plus de 2 antigènes | Vrai. D, C, c, E, e…
++ Il est possible d'avoir une recherche d'agglutinines irrégulières positive après une transfusion compatible en ABO-rhésus | Vrai. Allo-immunisation contre d'autres antigènes (Kell, Duffy…).
+! Sécurité transfusionnelle : groupe ABO-RhD, RAI de moins de 72 h, contrôle ultime de compatibilité au lit du patient.
+Q Quelles sont les propriétés des cellules souches hématopoïétiques ?
++ Elles sont transplantables | Vrai.
++ Elles donnent naissance au système immunitaire | Vrai.
++ Elles sont principalement en phase G0 | Vrai. Quiescentes.
+- Elles sont identifiables morphologiquement au myélogramme | Faux.
+- Elles portent des antigènes spécifiques de lignées myéloïdes | Faux. Elles expriment CD34, sans marqueur de lignée.
+! Cellule souche hématopoïétique : quiescente, CD34+, non identifiable morphologiquement, transplantable, autorenouvellement et multipotence.
+Q Voici l'hémogramme d'un homme de 52 ans : hématies 5,22 T/L ; hémoglobine 155 g/L ; hématocrite 47,1 % ; VGM 90 fL ; TCMH 29,7 pg ; CCMH 32,9 g/dL ; IDR 12,5 % ; leucocytes 11,46 G/L ; neutrophiles 37 % (4,24 G/L) ; éosinophiles 1,7 % (0,19 G/L) ; basophiles 0 % ; lymphocytes 55,8 % (6,39 G/L) ; monocytes 5,5 % (0,63 G/L). Quelle est votre interprétation ?
+- Anémie | Faux. Hémoglobine 155 g/L.
++ Hyperlymphocytose | Vrai. 6,39 G/L (> 4 G/L).
+- Thrombopénie | Faux. Les plaquettes ne sont pas données.
+- Anisocytose | Faux. IDR normal.
+- Macrocytose | Faux. VGM 90 fL.
+! Hyperlymphocytose de l'adulte : > 4 G/L en valeur absolue ; au-delà de 50 ans et persistante, penser à une LLC (immunophénotypage).
+Q Concernant l'hémostase primaire, quelle(s) est (sont) la (ou les) proposition(s) exacte(s) ?
+- L'adhésion plaquettaire au sous-endothélium est médiée par le fibrinogène | Faux. Le fibrinogène intervient dans l'agrégation.
++ L'adhésion plaquettaire au sous-endothélium est médiée par le facteur Willebrand | Vrai.
++ Les glycoprotéines plaquettaires GPIb-IX sont impliquées dans l'adhésion plaquettaire | Vrai.
++ Les glycoprotéines plaquettaires GPIIb-IIIa sont impliquées dans l'agrégation plaquettaire | Vrai.
++ Les glycoprotéines plaquettaires GPIIb-IIIa sont des récepteurs du fibrinogène | Vrai.
+! Hémostase primaire : adhésion (Willebrand-GPIb-IX), activation, agrégation (fibrinogène-GPIIb-IIIa).
+Q Concernant la fibrinoformation, quelle(s) est (sont) la (ou les) proposition(s) exacte(s) ?
+- Le fibrinogène est un glycosaminoglycane | Faux. C'est une glycoprotéine.
++ La fibrinoformation nécessite le clivage des fibrinopeptides du fibrinogène par la thrombine | Vrai.
+- La protéolyse du fibrinogène par la thrombine génère des D-dimères | Faux. Les D-dimères viennent de la dégradation de la fibrine stabilisée par la plasmine.
+- Le facteur VIIIa établit des liaisons covalentes au sein de la fibrine | Faux. C'est le XIIIa.
++ Le facteur XIIIa établit des liaisons covalentes au sein de la fibrine | Vrai. Il stabilise le caillot.
+! Thrombine → fibrinopeptides libérés → monomères de fibrine → polymérisation → stabilisation par le XIIIa ; plasmine → D-dimères.
+Q Le TCA (temps de céphaline activée) est allongé de façon isolée (taux de prothrombine normal) en cas de :
+- Déficit en facteur VII | Faux. TP bas, TCA normal.
++ Déficit en facteur VIII | Vrai.
++ Hémophilie B | Vrai.
++ Déficit en facteur XI | Vrai.
+- Carence en vitamine K | Faux. TP abaissé.
+! TCA allongé isolé : VIII, IX, XI, XII, anticoagulant circulant, héparine.
+Q Dans l'adénocarcinome prostatique :
++ Le score de Gleason est défini par l'addition de deux valeurs correspondant au grade majoritaire et au grade secondaire, en rapport avec la désorganisation architecturale | Vrai.
++ Le score de Gleason est appliqué à tout foyer, même minime | Vrai selon le corrigé.
++ Le score 7 correspond à un adénocarcinome moyennement différencié | Vrai.
+- Le score 7 (3+4) est équivalent au score 7 (4+3) | Faux. Le 4+3 est de moins bon pronostic (grade majoritaire 4).
++ Les lésions de néoplasie intraépithéliale désignent des proliférations cellulaires atypiques développées au sein des glandes prostatiques | Vrai.
+! Score de Gleason = grade majoritaire + grade secondaire (architecture) ; 3+4 ≠ 4+3 ; PIN = lésion précancéreuse intraglandulaire.
+Q Dans les carcinomes mammaires infiltrants de type non spécifique :
+- En immunohistochimie, les récepteurs aux œstrogènes et à la progestérone ont une topographie membranaire | Faux. Nucléaire.
+- En immunohistochimie, le récepteur c-erbB2/HER2 a une topographie nucléaire | Faux. Membranaire.
+- Il est important de mettre en évidence les récepteurs hormonaux afin de savoir si la patiente peut bénéficier d'une thérapie ciblée par des anticorps spécifiques | Faux. Ils prédisent la réponse à l'hormonothérapie.
++ Il est important de mettre en évidence le récepteur c-erbB2/HER2 afin de savoir si la patiente peut bénéficier d'une thérapie par Herceptin (trastuzumab) | Vrai.
++ Le grade histopronostique de Scarff-Bloom-Richardson (SBR) est caractérisé par la différenciation, le pléiomorphisme nucléaire et l'activité mitotique | Vrai.
+! Récepteurs hormonaux : marquage nucléaire → hormonothérapie ; HER2 : marquage membranaire → anti-HER2.
+Q À propos de l'illustration ci-dessous (glande mammaire, coloration au trichrome de Masson) :
+% hemato-2024-sein-trichrome.jpg
+- La structure fléchée en 1 correspond à un canal interlobulaire en coupe longitudinale | Faux selon le corrigé.
++ Le tissu fléché en 2 est un tissu conjonctif lâche sensible aux variations hormonales | Vrai. Tissu palléal intralobulaire.
+- Le tissu fléché en 3 s'appelle le tissu conjonctif palléal | Faux. C'est le tissu conjonctif interlobulaire, dense.
++ Les cellules fléchées en 4 sont des cellules myoépithéliales | Vrai.
+- Les cellules fléchées en 5 sont appelées cellules de Toker | Faux. Les cellules de Toker sont des cellules claires de l'épiderme du mamelon.
+! Glande mammaire : tissu palléal lâche intralobulaire (hormonosensible), tissu interlobulaire dense ; cellules luminales et myoépithéliales.
+Q À propos de l'histologie de la prostate :
++ Elle est composée de glandes tubulo-alvéolaires ramifiées | Vrai.
++ L'épithélium a un aspect festonné | Vrai.
++ Les cellules basales PSA− entourent les cellules luminales PSA+ | Vrai.
+- Les cellules neuroendocrines sont P63+ | Faux. P63 marque les cellules basales ; les neuroendocrines expriment la chromogranine.
+- Au centre des lumières des glandes, on distingue des corps amylacés dont le nombre diminue avec l'âge | Faux. Il augmente avec l'âge.
+! Prostate : glandes tubulo-alvéolaires festonnées, cellules luminales (PSA), basales (p63), neuroendocrines (chromogranine), corps amylacés de plus en plus nombreux avec l'âge.
+Q Parmi les approches pharmacologiques du traitement des cancers, quelle(s) est (sont) la (ou les) proposition(s) exacte(s) ?
++ Les agents cytotoxiques interagissent avec la synthèse ou la réplication de l'ADN | Vrai.
+- Les inhibiteurs de protéines kinases sont des anticorps monoclonaux agissant sur des voies de signalisation impliquées dans la progression tumorale | Faux. Ce sont des petites molécules (suffixe -tinib).
++ Les inhibiteurs de points de contrôle immunitaires potentialisent la réponse lymphocytaire T | Vrai.
+- Les thérapies dites « ciblées » visent une mutation unique responsable de la carcinogenèse | Faux.
++ L'hormonothérapie est utilisée dans certains cancers hormonodépendants (ex. : sein, prostate) | Vrai.
+! -mab = anticorps monoclonal (IV) ; -nib = inhibiteur de kinase (petite molécule, voie orale).
+Q M. F reçoit une chimiothérapie à base de sel de platine en traitement adjuvant d'un cancer du côlon. À propos des sels de platine, quelles sont les propositions exactes ?
++ L'oxaliplatine entraîne des neuropathies périphériques | Vrai.
++ Les nausées et vomissements sont fréquents | Vrai. Surtout avec le cisplatine, très émétisant.
+- Le cisplatine entraîne des cardiomyopathies chroniques dose-dépendantes | Faux. C'est la toxicité des anthracyclines ; le cisplatine est néphro-, oto- et neurotoxique.
+- Ils ciblent une voie de signalisation impliquée dans la prolifération cellulaire et la croissance tumorale | Faux. Ce sont des agents cytotoxiques qui forment des adduits sur l'ADN.
++ Une hydratation avant le traitement par cisplatine permet de réduire sa toxicité rénale | Vrai.
+! Sels de platine : adduits à l'ADN ; cisplatine (néphrotoxicité → hyperhydratation, ototoxicité, vomissements), oxaliplatine (neuropathie au froid).
+Q M. F est traité par bévacizumab (anti-angiogénique) pour un cancer colorectal. Quel(s) effet(s) indésirable(s) est (sont) le(s) plus susceptible(s) de survenir ?
++ Réaction liée à la perfusion en cas d'injection trop rapide | Vrai.
++ Événements thromboemboliques | Vrai.
+- Toxicité médullaire | Faux. Pas d'effet myélotoxique propre.
++ Hypertension artérielle | Vrai.
+- Hypokaliémie | Faux.
+! Anti-VEGF : HTA, protéinurie, hémorragies et thromboses, perforations digestives, retard de cicatrisation.
+Q L'objectif de la prévention primaire est de :
+- Diagnostiquer le cancer au stade le plus précoce possible | Faux. C'est la prévention secondaire (dépistage).
+- Éviter la récidive du cancer | Faux. Prévention tertiaire.
+- Réaliser une surveillance après le traitement du cancer | Faux. Prévention tertiaire.
+- Promouvoir le dépistage | Faux. Prévention secondaire.
++ Éviter que le cancer n'apparaisse | Vrai.
+! Prévention primaire : éviter l'apparition (facteurs de risque) ; secondaire : dépister tôt ; tertiaire : limiter récidives et séquelles.
+Q Parmi les propositions ci-dessous, lesquelles correspondent à de la prévention primaire en cancérologie ?
++ Promouvoir l'arrêt du tabac | Vrai.
++ Promouvoir l'activité physique | Vrai.
++ Promouvoir une alimentation riche en fruits et légumes | Vrai.
++ Éviter l'exposition aux UV | Vrai.
++ Promouvoir la vaccination HPV | Vrai.
+! Prévention primaire : tabac, alcool, alimentation, activité physique, UV, vaccinations (HPV, VHB).
+Q* Un patient qui n'est pas en capacité de réaliser son activité professionnelle, qui a des difficultés à réaliser des activités intenses de la vie quotidienne, mais qui reste moins de 50 % de son temps assis ou allongé, a un stade OMS :
+- 0 | Faux. Activité normale.
+- 1 | Faux. Activité normale possible, sauf efforts intenses ; travail léger possible.
++ 2 | Vrai. Incapable de travailler, autonome, alité moins de 50 % du temps.
+- 3 | Faux. Alité plus de 50 % du temps.
+- 4 | Faux. Alité en permanence.
+! Échelle OMS (ECOG) : 0 normal, 1 symptomatique mais ambulatoire, 2 alité < 50 %, 3 alité > 50 %, 4 grabataire.
+Q Quels sont les symptômes cliniques d'un épanchement ascitique ?
+- Tympanisme à la percussion | Faux. Matité déclive.
++ Distension abdominale | Vrai.
++ Douleurs abdominales | Vrai.
+- Disparition des bruits hydroaériques | Faux.
++ Signe du flot | Vrai.
+! Ascite : distension, matité déclive, signe du flot, parfois douleurs et dyspnée.
+Q Dans le stade TNM, le T correspond à :
+- L'envahissement ganglionnaire | Faux. C'est le N.
+- Le type histologique | Faux.
+- L'atteinte métastatique | Faux. C'est le M.
+- Le site de la tumeur primitive | Faux.
++ La taille tumorale | Vrai. Taille ou extension locale de la tumeur primitive.
+! TNM : T = taille ou extension locale, N = ganglions, M = métastases à distance.
+Q* Un patient de 25 ans est suivi en cancérologie pour un chondrosarcome. De quel tissu est issu ce type de cancer ?
+- Tissu osseux | Faux. Ce serait un ostéosarcome.
+- Tissu glandulaire | Faux. Adénocarcinome.
+- Tissu graisseux | Faux. Liposarcome.
++ Tissu cartilagineux | Vrai.
+- Tissu épithélial | Faux. Carcinome.
+! Sarcomes = tumeurs mésenchymateuses : chondro- (cartilage), ostéo- (os), lipo- (graisse), léiomyo- (muscle lisse), rhabdomyo- (muscle strié).
+Q Quelles sont les causes possibles de l'hypercalcémie ?
++ Myélome multiple | Vrai.
++ Métastases osseuses | Vrai.
++ Syndrome paranéoplasique | Vrai. Sécrétion de PTHrp.
++ Tuberculose | Vrai. Granulomatose.
++ Hyperparathyroïdie | Vrai.
+! Hypercalcémie : hyperparathyroïdie, causes malignes (lyse osseuse, PTHrp, myélome), granulomatoses, vitamine D.

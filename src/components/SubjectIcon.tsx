@@ -12,6 +12,8 @@ const SUBJECTS: { match: RegExp; color: string; path: string }[] = [
   { match: /locomoteur|loco/i, color: "#d97706", path: "M8.2 15.8 15.8 8.2M8.2 15.8a2.6 2.6 0 1 1-3.6.4 2.6 2.6 0 1 1 .4-3.6M15.8 8.2a2.6 2.6 0 1 1 3.6-.4 2.6 2.6 0 1 1-.4 3.6M8.2 15.8l-2.8-3.2M15.8 8.2l2.8 3.2" },
   // Estomac avec l'œsophage et le duodénum
   { match: /digestif/i, color: "#db2777", path: "M10.5 2.5v3.8C6.8 7.2 4.6 10.5 5.4 14.8c.9 4.4 6.3 6.6 10.8 4.5l1.6 1.2h3M13.5 2.5v4.3c0 2.3-1.4 3.8-1.4 6.1 0 2.6 2.5 3.9 5 3l2 1.1h2" },
+  // Goutte de sang avec trois cellules
+  { match: /h[ée]mato|canc[ée]ro/i, color: "#b91c1c", path: "M12 2.8s-6.5 7.4-6.5 11.9a6.5 6.5 0 0 0 13 0C18.5 10.2 12 2.8 12 2.8zM10 14.5h.01M14 13h.01M12.5 17h.01" },
   // Fiole
   { match: /endocrino|pharmaco|biophy|anapath/i, color: "#7c3aed", path: "M9.5 3.5h5M10.5 3.5v5.2L5.4 18a2 2 0 0 0 1.8 2.9h9.6a2 2 0 0 0 1.8-2.9l-5.1-9.3V3.5M7.6 14.5h8.8" },
   // Flacon de gel hydroalcoolique et goutte

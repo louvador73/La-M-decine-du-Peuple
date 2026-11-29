@@ -1,0 +1,278 @@
+# Format : voir seed/p2-endocrino/2025-2026.txt. Source : Drive corpo D1, « DEBRIEF HÉMATO / 2022 » : « Sujet + correction 2022 » (sujet et corrigé officiels, épreuve du 13/12/2022) et « Débrief Hémato 2022 » (photos des diapos de correction, items neutralisés).
+# « SQI » : questions 9 (frottis) et 10 (vaccination HPV) neutralisées à la correction (hors cours), non reprises. Items gardés malgré la neutralisation, car exacts : Q8 « double relecture », Q16 « tuberculose » et « sarcoïdose », DP anémie Q6 « groupe ABO » et « RAI ».
+# « Prostate » : schéma repris de la photo de la diapo de correction (zone 1 = zone fibromusculaire antérieure, coupée en haut de la photo).
+# SQI
+Q Mme L a reçu un traitement par anastrozole (inhibiteur de l'aromatase) pour un cancer du sein. Parmi les propositions suivantes, laquelle ou lesquelles sont correctes ?
+- Mme L est vraisemblablement non ménopausée | Faux. Les inhibiteurs de l'aromatase s'utilisent chez la femme ménopausée : après la ménopause, l'aromatisation périphérique est la seule source d'œstrogènes.
++ La tumeur exprime un récepteur hormonal | Vrai. L'hormonothérapie n'est indiquée que pour les tumeurs RH+.
+- Cette famille de médicaments est également indiquée dans l'ostéoporose | Faux. Au contraire, les inhibiteurs de l'aromatase favorisent l'ostéoporose.
+- Il existe un risque accru de thrombose | Faux. Le risque thromboembolique est celui du tamoxifène.
+- Ce médicament est agoniste œstrogénique sur le tissu osseux | Faux. C'est le tamoxifène (SERM) qui a un effet agoniste sur l'os ; l'anastrozole fait baisser les œstrogènes.
+! Inhibiteurs de l'aromatase : femme ménopausée, tumeur RH+ ; effets indésirables : arthralgies, ostéoporose. Tamoxifène : risque thromboembolique et de cancer de l'endomètre.
+Q Quelle(s) est (sont) la (les) réponse(s) correcte(s) concernant le mécanisme d'action de la pharmacothérapie anticancéreuse ?
++ Les inhibiteurs de point de contrôle immunitaire entraînent une activation des cellules T contre les cellules cancéreuses | Vrai. Anti-PD1, anti-PD-L1, anti-CTLA4 lèvent le frein des lymphocytes T.
++ Le trastuzumab est un anticorps monoclonal humanisé actif sur les tumeurs surexprimant HER2 | Vrai.
+- Les inhibiteurs de l'angiogenèse se lient à l'EGFR et bloquent la croissance tumorale | Faux. Ils ciblent la voie du VEGF (bévacizumab) ; l'EGFR est la cible du cétuximab ou des inhibiteurs de tyrosine kinase anti-EGFR.
+- Les thérapies « ciblées » visent une mutation unique responsable de la carcinogenèse | Faux. Elles visent une cible moléculaire (récepteur, kinase), sans que la cancérogenèse se résume à une mutation unique.
++ Les agents alkylants se lient à l'ADN et interfèrent avec sa transcription et sa réplication | Vrai.
+! Mécanismes : alkylants et sels de platine (ADN), immunothérapie (activation des lymphocytes T), anticorps et inhibiteurs ciblant HER2, EGFR, VEGF.
+Q M. D est traité par une chimiothérapie à base de 5-fluorouracile et d'oxaliplatine pour un cancer colorectal. Quelle(s) surveillance(s) et/ou prise(s) en charge envisager ?
+- Prescription d'amifostine en cas de nausées | Faux. L'amifostine est un cytoprotecteur (cisplatine, radiothérapie) ; les nausées se traitent par antiémétiques.
++ Se protéger du froid en cas de troubles de la sensibilité | Vrai. La neuropathie de l'oxaliplatine est déclenchée par le froid.
++ Contacter son médecin en cas de fièvre | Vrai. Risque de neutropénie fébrile.
+- Surveillance hebdomadaire de la créatininémie | Faux. L'oxaliplatine n'est pas néphrotoxique, et on ne surveille pas la créatinine chaque semaine.
+- Surveillance des transaminases si le patient est porteur de l'allèle UGT1A1*28 | Faux. UGT1A1*28 expose à la toxicité de l'irinotécan (neutropénie, diarrhée) ; pour le 5-FU, c'est le déficit en DPD.
+! FOLFOX : neuropathie au froid (oxaliplatine), neutropénie (fièvre = urgence), toxicité du 5-FU majorée par le déficit en DPD (dépistage avant traitement).
+Q Quels sont les cancers pour lesquels il existe un dépistage organisé ?
+- Cancer du poumon | Faux. Pas de dépistage organisé en France (au moment de l'épreuve).
+- Cancer de l'ovaire | Faux. Aucun dépistage efficace.
++ Cancer du sein | Vrai. Mammographie de 50 à 74 ans, tous les 2 ans.
+- Cancer de l'utérus | Faux. Le dépistage organisé concerne le col de l'utérus, pas l'endomètre.
++ Cancer du côlon | Vrai. Test immunologique fécal de 50 à 74 ans, tous les 2 ans.
+! Dépistages organisés : sein, côlon-rectum, col de l'utérus.
+Q Une femme de 53 ans présente un carcinome infiltrant non spécifique de 32 mm de grand axe, N+, SBR III, RH−, HER2+ (une croix). Le bilan d'extension est négatif, il s'agit donc d'un cancer localisé. Quelles sont les options thérapeutiques que vous lui proposez ?
++ Chirurgie par tumorectomie | Vrai.
++ Radiothérapie | Vrai. Après traitement conservateur.
+- Hormonothérapie | Faux. La tumeur est RH−.
++ Chimiothérapie | Vrai. Tumeur N+, de grade III.
+- Traitement anti-HER2 | Faux. HER2 1+ n'est pas une surexpression (il faut 3+, ou 2+ amplifié).
+! Choix du traitement : RH+ → hormonothérapie ; HER2 3+ (ou 2+ amplifié) → anti-HER2 ; N+ ou grade élevé → chimiothérapie.
+Q* Quel est le type histologique le plus fréquent du cancer du sein ?
++ Carcinome infiltrant non spécifique | Vrai. Environ 75 % des cancers du sein.
+- Carcinome lobulaire | Faux. Environ 10 à 15 %.
+- Carcinome adénoïde kystique | Faux. Très rare.
+- Carcinome médullaire | Faux. Rare.
+- Carcinome pléiomorphe | Faux. Rare.
+! Carcinome infiltrant de type non spécifique (ex-canalaire) : la grande majorité des cancers du sein.
+Q Parmi les items suivants, lesquels sont reconnus comme des facteurs de risque du cancer du sein ?
++ Âge de plus de 50 ans | Vrai. Premier facteur de risque.
+- Multiparité | Faux. Elle est protectrice (la nulliparité est un facteur de risque).
+- Allaitement | Faux. Il est protecteur.
++ Obésité | Vrai. Surtout après la ménopause.
++ Alcool | Vrai.
+! Facteurs de risque : âge, prédisposition génétique, imprégnation œstrogénique longue, obésité post-ménopausique, alcool, tabac ; protecteurs : grossesses, allaitement, activité physique.
+Q Concernant le dépistage du cancer du sein, quelles propositions sont exactes ?
++ Il s'agit d'un dépistage organisé | Vrai.
++ Il repose sur la mammographie des deux seins | Vrai.
++ Il nécessite une double relecture et une double incidence | Vrai. Deux incidences par sein et seconde lecture des mammographies normales (item neutralisé à la correction, exact).
++ Il est recommandé entre 50 et 75 ans | Vrai. De 50 à 74 ans.
++ Il doit être réalisé tous les deux ans | Vrai.
+! Dépistage organisé du cancer du sein : femmes de 50 à 74 ans, mammographie bilatérale à deux incidences + examen clinique tous les 2 ans, double lecture.
+Q Une patiente a un cancer de l'ovaire avec métastases péritonéales. Vous suspectez à l'examen clinique une ascite. Quels signes vous évoquent ce diagnostic ?
+- Tympanisme à la percussion | Faux. L'ascite donne une matité déclive.
++ Distension abdominale | Vrai.
++ Signe du flot | Vrai.
+- Abolition des bruits hydroaériques | Faux. Signe d'occlusion ou d'iléus, pas d'ascite.
+- Circulation collatérale abdominale | Faux. Signe d'hypertension portale.
+! Ascite : distension, matité déclive mobile, signe du flot ; confirmée par l'échographie.
+Q Un patient de 62 ans présente un carcinome épidermoïde d'origine pulmonaire, métastatique au niveau pleural. Quels signes cliniques vous évoquent la présence d'un épanchement pleural ?
++ Diminution du murmure vésiculaire | Vrai.
+- Thorax en tonneau à l'inspection | Faux. Signe de distension (emphysème).
+- Tympanisme à la percussion | Faux. Signe de pneumothorax ; l'épanchement liquidien donne une matité.
++ Abolition des vibrations vocales | Vrai.
++ Frottement pleural | Vrai. Possible au début ou à la limite supérieure de l'épanchement.
+! Syndrome d'épanchement pleural liquidien : matité, abolition des vibrations vocales et du murmure vésiculaire.
+Q Vous découvrez chez un patient de 62 ans, après des examens paracliniques, un adénocarcinome du côlon gauche métastatique. Quels signes cliniques ont pu vous orienter vers ce diagnostic ?
+- Méléna | Faux. Le méléna traduit un saignement digestif haut ; le côlon gauche saigne en rectorragies.
++ Rectorragies | Vrai.
++ Syndrome occlusif | Vrai. Les tumeurs du côlon gauche sont sténosantes.
++ Ascite | Vrai. Carcinose péritonéale.
++ Hépatomégalie | Vrai. Métastases hépatiques, siège préférentiel des métastases digestives.
+! Cancer du côlon gauche : rectorragies, troubles du transit, occlusion ; métastases hépatiques et péritonéales.
+Q Quels signes cliniques sont évocateurs d'une hypercalcémie ?
++ Constipation | Vrai.
++ Douleurs abdominales | Vrai.
++ Nausées | Vrai.
++ Confusion | Vrai.
++ Somnolence | Vrai.
+! Hypercalcémie : signes digestifs (nausées, vomissements, constipation, douleurs), neuropsychiques (asthénie, confusion, somnolence, coma), syndrome polyuro-polydipsique, troubles du rythme (QT court).
+Q Quelles sont les hémopathies les plus fréquentes de l'enfant et de l'adulte jeune ?
++ Leucémie aiguë lymphoblastique | Vrai. Première hémopathie maligne de l'enfant.
+- Leucémie lymphoïde chronique | Faux. Hémopathie du sujet âgé.
+- Lymphome du manteau | Faux. Sujet âgé.
++ Lymphome de Burkitt | Vrai. Lymphome fréquent de l'enfant.
++ Lymphome de Hodgkin | Vrai. Pic chez l'adulte jeune.
+! Enfant et adulte jeune : LAL, lymphome de Burkitt, lymphome de Hodgkin ; sujet âgé : LLC, myélome, lymphome du manteau.
+Q Quelles sont les étiologies potentielles d'une hypercalcémie ?
++ Hyperparathyroïdie | Vrai. Première cause en ville.
++ Tuberculose | Vrai. Les granulomatoses produisent du calcitriol (item neutralisé à la correction, exact).
++ Myélome | Vrai.
++ Métastases osseuses | Vrai.
++ Sarcoïdose | Vrai. Granulomatose (item neutralisé à la correction, exact).
+! Hypercalcémie : hyperparathyroïdie primaire, cancers (métastases osseuses, myélome, PTHrp), granulomatoses, vitamine D, immobilisation.
+Q À propos du lymphome de Hodgkin classique, quelles propositions sont exactes ?
+- Les cellules tumorales sont nombreuses, en amas, avec un infiltrat réactionnel peu abondant, composé d'histiocytes et de polynucléaires neutrophiles | Faux. C'est l'inverse : cellules tumorales rares dans un infiltrat abondant.
++ Les cellules tumorales sont peu nombreuses, éparpillées, avec un infiltrat réactionnel dense, composé de plasmocytes et de polynucléaires éosinophiles | Vrai.
+- Les cellules tumorales présentent le profil immunohistochimique CD3−, CD20−, CD15−, CD30− | Faux. Elles sont CD15+ et CD30+.
++ Les cellules tumorales présentent le profil immunohistochimique CD3−, CD20−, CD15+, CD30+ | Vrai. Cellules de Reed-Sternberg.
+- Les cellules tumorales présentent le profil immunohistochimique CD3+, CD20+, CD15−, CD30− | Faux.
+! Hodgkin classique : rares cellules de Reed-Sternberg CD15+ CD30+, CD20− CD3−, dans un infiltrat réactionnel abondant (lymphocytes, éosinophiles, plasmocytes, histiocytes).
+Q The following questions are related to the histology of the mammary gland:
+- An anti-EMA (epithelial membrane antigen) immunostaining allows the identification of basal cells | Faux. L'EMA marque les cellules luminales.
+- An anti-SMA (smooth muscle actin) immunostaining allows the identification of luminal cells | Faux. L'AML (SMA) marque les cellules basales myoépithéliales.
+- An anti-P63 immunostaining allows the identification of the basal lamina | Faux. P63 est un marqueur nucléaire des cellules basales, pas de la lame basale.
++ An anti-laminin immunostaining does not allow the identification of the basal cells | Vrai. La laminine marque la lame basale, pas les cellules.
+- None of the other answers is true | Faux.
+! Glande mammaire : cellules luminales (EMA, cytokératines 8/18), cellules basales myoépithéliales (AML, p63), lame basale (laminine, collagène IV).
+Q Concernant les zones de la prostate (voir le schéma) :
+% hemato-2022-prostate.jpg
++ La zone située en 5 est la zone centrale | Vrai.
++ La zone située en 4 est palpable au toucher rectal | Vrai. Zone périphérique, postérieure.
++ La zone située en 2 est le lieu de développement d'environ 25 % des adénocarcinomes prostatiques | Vrai selon le corrigé.
+- La majorité des adénocarcinomes prostatiques se développe dans la zone située en 1 | Faux. La zone 1 est la zone fibromusculaire antérieure ; la majorité des adénocarcinomes naît dans la zone périphérique.
+- Toutes les autres propositions sont fausses | Faux.
+! Prostate : zone périphérique (postérieure, palpable au toucher rectal, ~70 % des adénocarcinomes), zone de transition (hypertrophie bénigne, ~20-25 % des cancers), zone centrale, zone fibromusculaire antérieure.
+Q The following questions are related to the histology of the prostate gland:
++ The prostate is a hormone-dependent exocrine gland | Vrai.
++ The prostate contains an epithelial component and a fibromuscular component | Vrai.
+- Basal epithelial cells are the site of PSA (prostate-specific antigen) | Faux. Le PSA est sécrété par les cellules luminales.
++ Luminal epithelial cells are hormone-dependent secretory cells | Vrai.
+- None of the other answers is true | Faux.
+! Prostate : glande exocrine hormonodépendante ; cellules luminales sécrétoires (PSA, récepteur aux androgènes), cellules basales, stroma fibromusculaire.
+Q Les éléments pris en compte dans la classification de Scarff-Bloom-Richardson des carcinomes mammaires infiltrants sont :
++ La capacité de la tumeur à former des tubes | Vrai. Différenciation glandulaire.
++ La taille des noyaux | Vrai. Pléomorphisme nucléaire.
++ Le compte mitotique | Vrai.
+- La présence de nécrose tumorale | Faux. Elle n'entre pas dans le grade SBR.
+- Toutes les autres propositions sont fausses | Faux.
+! Grade SBR : tubules + atypies nucléaires + mitoses, chacun coté de 1 à 3 ; score de 3 à 9 → grade I, II ou III.
+Q Concernant les facteurs de la coagulation, quelles sont les propositions exactes ?
+- Les facteurs de la coagulation sont synthétisés par l'endothélium | Faux. Ils sont synthétisés par le foie.
+- La synthèse des facteurs II, VII, IX, X nécessite de la vitamine D | Faux. Elle nécessite la vitamine K.
++ Le facteur X peut être activé par le complexe ténase (facteurs VIIIa + IXa) | Vrai.
+- Le facteur VIIIa est essentiel pour l'initiation de la coagulation in vivo | Faux. L'initiation dépend du facteur tissulaire et du VIIa ; le VIII intervient dans l'amplification.
++ L'activation des facteurs de la coagulation nécessite un clivage protéolytique de leurs zymogènes | Vrai.
+! Coagulation : facteurs hépatiques, vitamine K-dépendants II, VII, IX, X ; initiation FT-VIIa, amplification par la ténase (VIIIa-IXa) et la prothrombinase (Xa-Va).
+Q Parmi ces protéines, lesquelles sont des inhibiteurs physiologiques de la coagulation plasmatique ?
++ L'antithrombine | Vrai.
+- La CRP (C-reactive protein) | Faux. Protéine de l'inflammation.
+- Le PAI-1 (Plasminogen Activator Inhibitor-1) | Faux. Il inhibe la fibrinolyse, pas la coagulation.
++ La protéine C | Vrai. Activée, elle inactive les facteurs Va et VIIIa.
++ Le TFPI (Tissue Factor Pathway Inhibitor) | Vrai.
+! Inhibiteurs de la coagulation : antithrombine, système protéine C / protéine S, TFPI.
+Q Le TCA (temps de céphaline activée) est allongé avec un TP (taux de prothrombine) normal en cas de :
+- Déficit en facteur VII | Faux. Le VII est exploré par le TP seul : TP bas, TCA normal.
++ Déficit en facteur VIII | Vrai. Hémophilie A.
++ Hémophilie B | Vrai. Déficit en facteur IX.
++ Déficit en facteur XI | Vrai.
+- Carence en vitamine K | Faux. Elle abaisse le TP (facteurs II, VII, X).
+! TCA allongé isolé : déficit en VIII, IX, XI, XII, anticoagulant circulant, héparine.
+Q Quelles sont les propositions justes concernant les cellules souches hématopoïétiques ?
++ Elles sont transplantables entre individus | Vrai. C'est le principe de l'allogreffe.
+- Elles sont identifiables au myélogramme | Faux. Elles ne sont pas reconnaissables morphologiquement.
++ Elles sont à l'origine du système immunitaire (lymphocytes T, B, NK) | Vrai.
++ Elles sont à l'origine des macrophages tissulaires | Vrai. Via les monocytes.
+- Elles sont à l'origine des fibroblastes | Faux. Les fibroblastes viennent des cellules souches mésenchymateuses.
+! Cellule souche hématopoïétique : rare, non reconnaissable au myélogramme (CD34+), autorenouvellement, à l'origine de toutes les lignées sanguines et immunitaires.
+Q Dans quelles situations peut-on observer une thrombocytose ?
++ Carence en fer | Vrai. Thrombocytose réactionnelle.
+- Carence en B12 | Faux. Elle donne plutôt une thrombopénie.
++ Syndrome inflammatoire | Vrai. Thrombocytose réactionnelle.
++ Syndrome myéloprolifératif | Vrai. Thrombocytémie essentielle, etc.
+- Grossesse | Faux. On peut au contraire observer une thrombopénie gestationnelle.
+! Thrombocytose : réactionnelle (carence martiale, inflammation, splénectomie, saignement) ou primitive (syndrome myéloprolifératif).
+# DP Anémie et fièvre chez une femme de 64 ans
+@ Madame G, 64 ans, se présente aux urgences sur les conseils du SAMU car elle est très essoufflée et a 38 °C depuis deux jours ; cela s'aggrave rapidement depuis quelques jours. Elle avait vu son médecin traitant il y a 2 semaines pour un essoufflement survenant à l'effort soutenu ; selon la patiente, l'examen était normal. Il avait prescrit une analyse de sang dont voici les résultats (elle avait rendez-vous la semaine prochaine). Hémogramme : leucocytes 67,7 G/L (4-11) ; érythrocytes 2,06 T/L (3,60-5,00) ; hémoglobine 72 g/L (115-145) ; hématocrite 0,230 L/L (0,34-0,43) ; VGM 111,7 fL (80-101) ; TCMH 35,0 pg (27-35) ; CCMH 313 g/L (330-360) ; IDR 17,6 % (11-14) ; plaquettes 302 G/L. Formule : neutrophiles 8 % (5,4 G/L), éosinophiles 2 % (1,4 G/L), basophiles 0 %, lymphocytes 80 % (60 G/L). Biochimie : Na 138 mmol/L, K 3,8 mmol/L, Cl 102 mmol/L, bicarbonates 28 mmol/L, protéines 57 g/L (57-82), créatinine 72 µmol/L, DFG 70 mL/min ; bilirubine totale 25 µmol/L (3-19), bilirubine conjuguée 9 µmol/L (< 5), LDH 440 UI/L (120-246) ; ASAT 25 UI/L, ALAT 32 UI/L, PAL 58 UI/L, GGT 23 UI/L ; haptoglobine 0,02 g/L (0,40-2,80).
+Q Que montre l'hémogramme ?
++ Une anémie | Vrai. Hémoglobine 72 g/L.
+- Une microcytose | Faux. VGM 111,7 fL : macrocytose.
+- Une neutropénie | Faux. 5,4 G/L de neutrophiles (le pourcentage est bas car les lymphocytes sont très nombreux).
++ Une hyperlymphocytose | Vrai. 60 G/L.
+- Une thrombopénie | Faux. 302 G/L.
+! Toujours raisonner en valeurs absolues : une neutropénie se juge en G/L, pas en pourcentage.
+Q Quelle est votre interprétation du reste du bilan ?
+- Bilan normal | Faux.
++ Cytolyse | Vrai selon le corrigé. Point discuté : les transaminases sont normales ; le corrigé vise la lyse cellulaire (hémolyse), avec LDH élevées.
+- Cholestase | Faux. PAL et GGT normales.
+- Syndrome inflammatoire | Faux. Aucun marqueur d'inflammation n'est donné.
++ Hyperbilirubinémie | Vrai. 25 µmol/L, à prédominance non conjuguée.
+! Bilan d'hémolyse : bilirubine libre et LDH augmentées, haptoglobine effondrée.
+Q Quelles sont les hypothèses concernant l'anémie, en supposant qu'il n'y a qu'une seule cause ?
++ Anémie par carence en folates | Vrai. Anémie macrocytaire.
+- Anémie par carence en fer | Faux. Elle est microcytaire.
++ Anémie hémolytique immunologique | Vrai. Hémolyse avec hyperlymphocytose : anémie hémolytique auto-immune compliquant une LLC.
+- Syndrome drépanocytaire | Faux. Anémie normocytaire, découverte dans l'enfance.
+- Anémie inflammatoire | Faux. Normo- ou microcytaire, sans hémolyse.
+! Anémie macrocytaire : carence en B12 ou B9, ou hémolyse avec réticulocytose ; ici, l'hémolyse et la lymphocytose orientent vers une AHAI sur LLC.
+Q Quels sont les éléments qui signent une hémolyse dans l'observation ?
++ L'augmentation de la bilirubine libre | Vrai.
++ La baisse de l'haptoglobine | Vrai.
+- L'IDR à 17 % | Faux. L'anisocytose n'est pas spécifique de l'hémolyse.
++ L'augmentation des LDH | Vrai.
+- La ferritine normale | Faux. Elle n'est pas un marqueur d'hémolyse (et n'est pas donnée).
+! Hémolyse : haptoglobine effondrée, bilirubine libre et LDH augmentées, réticulocytes élevés si la moelle répond.
+Q Vous examinez la patiente : elle n'est pas dyspnéique au repos, elle décrit une dyspnée d'effort à 2 étages ; on note un ictère, mais la patiente est globalement pâle. Pas d'anomalie à l'auscultation pulmonaire, souffle systolique 2/6, aires ganglionnaires libres ; on palpe une pointe de rate. Constantes : température 38,1 °C, TA 123/78 mmHg, FC 92/min, FR 16/min, SpO2 97 %. Vous recherchez les signes de gravité de l'état anémique. Quelle ou quelles propositions sont justes concernant l'anémie de Madame G ?
++ Le souffle systolique n'est pas un élément de gravité | Vrai. Souffle anorganique fréquent en cas d'anémie.
++ La dyspnée à 2 étages n'est pas un élément de gravité | Vrai. Seule une dyspnée de repos ou au moindre effort est un signe de gravité.
++ La tachycardie n'est pas un élément de gravité | Vrai. FC 92/min, modérée et bien tolérée.
++ Le taux d'hémoglobine n'est pas un élément de gravité | Vrai. La gravité se juge sur la tolérance clinique, pas sur le chiffre seul.
++ La splénomégalie n'est pas un élément de gravité | Vrai.
+! Gravité d'une anémie : mauvaise tolérance (dyspnée de repos, angor, malaise, insuffisance cardiaque, hypotension, confusion) et rapidité d'installation.
+Q Pour avancer dans votre démarche diagnostique, quels sont les examens utiles à prescrire à ce stade ?
++ Deux déterminations de groupe sanguin ABO-rhésus | Vrai. En vue d'une transfusion (item neutralisé à la correction : utile à la prise en charge plutôt qu'au diagnostic).
++ Un test de Coombs | Vrai. Test direct à l'antiglobuline pour confirmer le caractère immunologique.
++ Une recherche d'agglutinines irrégulières | Vrai. Avant transfusion (item neutralisé à la correction).
+- Une électrophorèse de l'hémoglobine | Faux. Aucun argument pour une hémoglobinopathie.
++ Un dosage des vitamines B9 et B12 | Vrai. Macrocytose ; l'hémolyse consomme aussi les folates.
+! AHAI : test de Coombs direct ; bilan pré-transfusionnel (groupe ×2, RAI) ; folates (consommés par l'hémolyse).
+Q Quelles sont vos hypothèses concernant la splénomégalie de Madame G ?
++ Anémie hémolytique auto-immune | Vrai. Hémolyse extravasculaire splénique.
++ Leucémie lymphoïde chronique | Vrai. Hyperlymphocytose à 60 G/L.
+- Leucémie myéloïde chronique | Faux. Elle donne une hyperleucocytose à polynucléaires et myélémie, pas une lymphocytose.
+- Carence en folates | Faux. Elle ne donne pas de splénomégalie.
+- Hépatite B | Faux. Aucun argument.
+! Hyperlymphocytose majeure du sujet âgé + AHAI + splénomégalie : LLC compliquée d'anémie hémolytique auto-immune.
+Q* Quel est l'examen à prescrire en première intention pour comprendre la splénomégalie dans cette observation ?
++ Un immunophénotypage des lymphocytes circulants | Vrai. Il affirme la clonalité B et le diagnostic de LLC (score de Matutes).
+- Une électrophorèse des protéines sériques | Faux. Elle ne fait pas le diagnostic.
+- Un myélogramme | Faux. Inutile au diagnostic de LLC.
+- Un immunophénotypage de la moelle osseuse | Faux. Le sang suffit.
+- Une biopsie de moelle osseuse | Faux.
+! Diagnostic de LLC : lymphocytose B > 5 G/L et immunophénotypage sanguin (CD5+, CD23+, faible expression des immunoglobulines de surface).
+# DP Masse hépatique chez une femme de 32 ans
+@ Mme V. M., 32 ans, a consulté pour des douleurs de l'hypochondre droit. Une échographie a été réalisée. Le compte rendu du radiologue conclut à « la présence d'une large masse hépatique de nature indéterminée, potentiellement suspecte ».
+Q* Laquelle des stratégies suivantes vous paraît la plus efficace en première intention pour vous orienter sur le caractère bénin ou malin de cette masse hépatique ?
+- Relire les images de l'examen échographique pour avoir davantage d'informations sur les caractéristiques de cette masse | Faux. L'échographie a déjà conclu à une lésion indéterminée.
+- Demander une exploration complémentaire par TDM | Faux. Pas en premier.
+- Demander une exploration complémentaire par IRM | Faux. Pas en premier.
+- Proposer la réalisation d'une biopsie de la masse hépatique | Faux. Geste invasif, pas en première intention.
++ Rechercher d'éventuels examens d'imagerie plus anciens chez cette patiente | Vrai. Une lésion stable depuis des années est probablement bénigne ; c'est le moyen le plus simple et le plus efficace.
+! Devant une lésion découverte en imagerie, toujours rechercher les examens antérieurs : la stabilité est un argument fort de bénignité.
+Q* Après enquête, la masse est bien une découverte : la patiente n'avait jamais eu d'exploration radiologique hépatique. Que proposez-vous maintenant en première intention pour vous orienter sur le caractère bénin ou malin de cette masse ?
+- Relire les images de l'examen échographique pour avoir davantage d'informations sur les caractéristiques de cette masse | Faux.
+- Demander une exploration complémentaire par TDM | Faux. L'IRM caractérise mieux les lésions hépatiques, sans irradiation chez une femme jeune.
++ Demander une exploration complémentaire par IRM | Vrai. Examen de référence pour caractériser une lésion hépatique.
+- Proposer la réalisation d'une biopsie de la masse hépatique | Faux. Après l'imagerie, si celle-ci ne conclut pas.
+- Présenter le dossier en réunion de concertation pluridisciplinaire pour discuter de la meilleure stratégie de prise en charge | Faux. Il faut d'abord caractériser la lésion.
+! Lésion hépatique indéterminée : IRM avec injection de gadolinium et séquences dynamiques.
+Q Voici une coupe réalisée chez la patiente. Quelles propositions sont exactes ?
+% hemato-2022-irm-1.jpg
+- Il s'agit d'une coupe TDM | Faux. Il s'agit d'une IRM.
++ Il s'agit d'une coupe IRM | Vrai.
+- Il s'agit d'une coupe acquise après injection de produit de contraste | Faux. Séquence sans injection.
++ Le lobe gauche hépatique est visible sur cette coupe | Vrai.
+- La queue du pancréas est visible sur cette coupe | Faux.
+! Reconnaître la modalité (IRM : liquides et signal, pas de « densité »), le temps d'injection et les organes visibles sur la coupe.
+Q À propos de la lésion observée à la question précédente :
+% hemato-2022-irm-1.jpg
+- Elle est homogène | Faux. Elle est hétérogène.
+- Elle possède des composantes hyperdenses | Faux. « Hyperdense » est un terme de scanner ; en IRM, on parle d'hypersignal.
++ Elle mesure de l'ordre d'une dizaine de centimètres | Vrai.
++ Elle se situe dans le foie droit | Vrai.
+- Elle se situe à la partie inférieure du foie | Faux.
+! Vocabulaire : densité en scanner (hypo-/hyperdense), signal en IRM (hypo-/hypersignal), échogénicité en échographie.
+Q À propos de cette lésion hépatique observée en imagerie :
+% hemato-2022-irm-2.jpg
+- Il s'agit de coupes en pondération T2 | Faux. Séquences T1 dynamiques.
++ La lésion comporte une composante postérieure non rehaussée, avec un liseré périphérique en hypersignal spontané | Vrai. Aspect d'hématome.
+- Du produit de contraste iodé a été injecté | Faux. En IRM, on injecte du gadolinium.
++ La lésion comporte une composante antérieure hypervasculaire au temps artériel | Vrai.
+- La composante antérieure de la lésion se lave (wash out) au temps veineux | Faux.
+! Lésion hypervasculaire au temps artériel compliquée d'hématome chez une femme jeune : adénome hépatocellulaire à évoquer ; le wash-out évoque plutôt un CHC.
+Q* Le radiologue conclut à une volumineuse lésion tumorale compliquée d'un hématome intra-hépatique au contact. Les diagnostics évoqués sont : CHC, adénome, ± HNF. Une biopsie est réalisée ; compte rendu : « L'examen histologique des HES étagés réalisés sur les deux fragments biopsiques en foie tumoral montre qu'il s'agit majoritairement d'un tissu fibrino-hémorragique renfermant des éléments inflammatoires polymorphes, traduisant des remaniements hémorragiques intra-lésionnels, sans prolifération tumorale vivace. La biopsie en foie non tumoral montre un parenchyme hépatique d'architecture normale, siège d'une congestion vasculaire sinusoïdale marquée. » La prise en charge est discutée en RCP. Quelle proposition vous paraît la plus adaptée dans l'immédiat ?
+- Proposer une ablation percutanée de la lésion | Faux. Pas de diagnostic histologique et lésion trop volumineuse.
++ Proposer la réalisation d'une nouvelle biopsie hépatique | Vrai. La biopsie n'a ramené que de l'hématome : elle n'est pas contributive et ne permet pas d'éliminer un CHC.
+- Proposer une résection chirurgicale de la lésion | Faux. Pas avant d'avoir un diagnostic.
+- Proposer un suivi de la lésion par TDM | Faux. Une biopsie non contributive n'élimine pas une tumeur maligne.
+- Proposer un suivi de la lésion par IRM | Faux.
+! Une biopsie négative ou non contributive n'élimine pas un cancer : on la refait, en ciblant la partie tissulaire de la lésion.
