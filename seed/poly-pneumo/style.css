@@ -1,31 +1,28 @@
 @page { size: A4; }
 * { box-sizing: border-box; }
-body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 9.6pt; line-height: 1.42; color: #1e293b; margin: 0; }
-.cover { background: #1e3a5f; color: #fff; padding: 22mm 14mm 12mm; margin: -14mm -13mm 8mm; }
-.cover h1 { font-size: 28pt; margin: 0 0 6px; }
-.cover .sub { font-size: 13pt; margin: 0 0 6px; }
-.cover .small { font-size: 9pt; opacity: .85; margin: 0; }
-h2 { font-size: 15pt; color: #1e3a5f; margin: 18px 0 8px; break-after: avoid; }
-h2.page { margin-top: 20px; } h2.first { break-before: page; margin-top: 0; }
-h3 { font-size: 11.5pt; color: #1e3a5f; margin: 14px 0 6px; display: flex; justify-content: space-between; break-after: avoid; }
-h3 .st, .st { color: #d97706; letter-spacing: 1px; }
-p { margin: 4px 0 6px; }
-.box { border-left: 4px solid; border-radius: 4px; padding: 6px 10px 6px 12px; margin: 8px 0; break-inside: avoid; }
-.box h4 { margin: 0 0 4px; font-size: 7.8pt; letter-spacing: .6px; text-transform: uppercase; }
-.box ul { margin: 0; padding-left: 15px; } .box li { margin: 1.5px 0; } .box p { margin: 2px 0; }
-.ess { background: #eef4fb; border-color: #1e3a5f; } .ess h4 { color: #1e3a5f; }
-.ann { background: #fdf6e3; border-color: #d97706; } .ann h4 { color: #b45309; }
-.comp { background: #eaf7ef; border-color: #15803d; } .comp h4 { color: #15803d; }
-.piege { background: #fdecec; border-color: #b91c1c; } .piege h4 { color: #b91c1c; }
-.prof { background: #e8f5f3; border-color: #0f766e; } .prof h4 { color: #0f766e; }
-.v { color: #15803d; font-weight: 700; } .f { color: #b91c1c; font-weight: 700; }
-table { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: 8.8pt; break-inside: avoid; }
-th { background: #1e3a5f; color: #fff; text-align: left; padding: 4px 6px; font-weight: 600; }
-td { border-bottom: 1px solid #cbd5e1; padding: 3px 6px; vertical-align: top; }
-.prof table th { background: #0f766e; }
-.legend td { border: none; padding: 2px 6px; }
-.tag { display: inline-block; padding: 1px 7px; border-radius: 3px; border-left: 4px solid; font-size: 8.5pt; }
-.two { columns: 2; column-gap: 18px; } .two > * { break-inside: avoid; }
-.toc { columns: 2; column-gap: 24px; padding-left: 0; list-style: none; margin: 4px 0; } .toc li { margin: 2px 0; }
-.note { font-size: 8.2pt; color: #64748b; }
-.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .grid2 .box { margin: 0; }
+body { font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif; font-size: 9.4pt; line-height: 1.38; color: #111; margin: 0; }
+h1.title { text-align: center; font-size: 19pt; margin: 0 0 4px; }
+h1.title u { text-underline-offset: 3px; }
+h1.ch { text-align: center; font-size: 15pt; margin: 14px 0 8px; break-after: avoid; }
+h1.ch.brk { break-before: page; margin-top: 0; }
+.intro { border: 1.5px solid #222; padding: 6px 10px; margin: 6px 0 10px; font-size: 9pt; }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 4px; }
+table.t { width: 100%; border-collapse: collapse; margin: 0 0 10px; border: 1.5px solid #222; }
+table.t td, table.t th { border: 1px solid #222; padding: 4px 7px; vertical-align: top; }
+th.sec { background: #262626; color: #fff; font-size: 12.5pt; text-align: center; padding: 5px; break-after: avoid; }
+th.sub { background: #e5e5e5; color: #111; font-size: 11pt; text-align: center; padding: 3px; break-after: avoid; }
+td.lab { width: 19%; background: #e3e3e3; font-weight: 700; text-align: center; vertical-align: middle; font-size: 9.6pt; }
+tr { break-inside: auto; } .fig, .t2 { break-inside: avoid; } li { break-inside: avoid; }
+ul { margin: 2px 0; padding-left: 16px; } li { margin: 1px 0; }
+ul ul { list-style: "- "; padding-left: 14px; }
+p { margin: 2px 0 4px; }
+.fig { display: block; max-width: 62%; max-height: 62mm; margin: 5px auto 2px; border: 1px solid #ccc; }
+.fig.small { max-width: 45%; }
+.t2 { width: 100%; border-collapse: collapse; margin: 4px 0; font-size: 8.9pt; }
+.t2 td, .t2 th { border: 1px solid #555; padding: 2px 5px; vertical-align: top; }
+.t2 th { background: #efefef; text-align: left; }
+b.t { font-weight: 700; }
+.st { color: #d97706; font-weight: 700; letter-spacing: .5px; margin-right: 2px; white-space: nowrap; }
+.warn { color: #b91c1c; font-weight: 700; }
+.u { text-decoration: underline; }
+.note { font-size: 8.3pt; color: #555; }
