@@ -10,6 +10,7 @@ import { useAccess } from "../lib/access";
 import { AvisLink } from "./AvisLink";
 import { useAuth } from "../auth/AuthProvider";
 import { Spinner } from "./ui";
+import { useApplySeasonTheme } from "./SeasonTheme";
 
 // Icônes maison de la navigation (traits épais, arrondis, dans la couleur du lien).
 const ICON: Record<string, ReactNode> = {
@@ -63,6 +64,7 @@ function NavIcon({ to }: { to: string }) {
 export function Layout() {
   const { profile, canEdit, signOut } = useAuth();
   const { hess, notMember } = useAccess();
+  useApplySeasonTheme();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   // Colonne de droite seulement sur l'accueil (demande de Lounis, 10/11).

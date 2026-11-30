@@ -27,6 +27,7 @@ import { QUESTS_ANCHOR, QUESTS_CHANGED, scrollToQuests } from "../lib/questsNav"
 import { currentMonth, monthLabel, prevMonth, recapMonths } from "../lib/recap";
 import { play } from "../lib/fx";
 import { levelFor, rankFor, xpFor } from "../lib/game";
+import { BloodCells, SeasonThemeChip, SeasonThemeIntro, XpBar, seasonThemeAvailable } from "../components/SeasonTheme";
 import { newsFor } from "../lib/news";
 import { isDue } from "../lib/srs";
 import { useAsync } from "../lib/useAsync";
@@ -113,6 +114,8 @@ export function HomePage() {
 
   const xp = xpFor(progress.attempts) + wallet.earnedXp;
   const { level, into, needed } = levelFor(xp);
+  // Thème de la saison pneumo-hémato : proposé aux étudiants qui voient ces UE (D1), pendant la saison.
+  const seasonTheme = seasonThemeAvailable() && lib.tags.some((t) => t.category === "UE" && (t.name === "Hémato-Cancéro" || t.name === "Pneumologie"));
   const name = profile?.display_name || profile?.username;
   const news = newsFor(new Set(lib.tags.filter((t) => t.category === "UE").map((t) => t.name)));
 
@@ -159,21 +162,22 @@ export function HomePage() {
 
   return (
     <>
+      {seasonTheme && <BloodCells />}
       <div className="home-chips">
+        {seasonTheme && <SeasonThemeChip />}
         <StreakChip s={streak} open={pop === "streak"} onToggle={() => setPop(pop === "streak" ? null : "streak")} />
         <NewsButton items={news} open={pop === "news"} onToggle={() => setPop(pop === "news" ? null : "news")} />
       </div>
       {pop === "streak" && <div className="home-pop"><StreakCard s={streak} /></div>}
       {pop === "news" && <NewsPanel items={news} seen={newsSeen} />}
+      {seasonTheme && <SeasonThemeIntro />}
 
       <section className="player" style={equipped.color ? { "--badge-a": equipped.color.style.a, "--badge-b": equipped.color.style.b } as CSSProperties : undefined}>
         <LevelBadge level={level} frame={equipped.frame} color={equipped.color} />
         <div className="player-main">
           <Link to="/rangs" className="player-rank">{rankFor(level)} · niveau {level}</Link>
           <h1 className="player-name">Bonjour {name} <TitleChip title={equipped.title} /></h1>
-          <div className="xp" role="progressbar" aria-label="Expérience" aria-valuemin={0} aria-valuemax={needed} aria-valuenow={into}>
-            <span style={{ width: `${(100 * into) / needed}%` }} />
-          </div>
+          <XpBar into={into} needed={needed} />
           <div className="player-meta">
             <span>{into} / {needed} XP</span>
             <Link className="coins" to="/boutique" title="Dépenser mes pièces dans la boutique">
