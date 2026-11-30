@@ -104,6 +104,17 @@ export function ParcoursPage() {
     if (msgs.length) setToast(msgs.length > 1 ? `${msgs.length} récompenses : ${msgs.join(" · ")}` : msgs[0]);
     setBusy(null); reload();
   };
+  // Avant l'ouverture (30/11, demande de Lounis) : pas d'aperçu des paliers ni de choix d'équipe.
+  if (Date.now() < Date.parse(pass.starts_at)) return (
+    <>
+      <h1 className="page-title">Pass de combat</h1>
+      <section className="card pass-hero" data-pass-locked>
+        <div className="eyebrow">Saison 2 · Hémato vs Pneumo</div>
+        <h2>🔒 Ouverture le {new Date(pass.starts_at).toLocaleString("fr-FR", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" })}</h2>
+        <p>50 paliers, deux voies de récompenses et le choix de ton camp : Team Hémato 🩸 ou Team Pneumo 🫁. Reviens à l'ouverture de la saison !</p>
+      </section>
+    </>
+  );
   return <PassView pass={pass} busy={busy} toast={toast} err={err} onClaim={claim} onTeam={reload} />;
 }
 

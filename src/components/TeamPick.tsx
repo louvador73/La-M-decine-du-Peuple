@@ -5,7 +5,7 @@ import { chooseTeam, myPass, teamCounts, type Team } from "../api/pass";
 import { useAuth } from "../auth/AuthProvider";
 import { invalidate, load, ME, ME_TTL } from "../lib/dataCache";
 import { useAsync } from "../lib/useAsync";
-import { setSeasonTheme } from "./SeasonTheme";
+import { noteSeasonStart, setSeasonTheme } from "./SeasonTheme";
 
 export const TEAMS: Record<Team, { name: string; icon: string; tagline: string; skin: string }> = {
   hemato: { name: "Team Hémato", icon: "🩸", tagline: "Sang, globules et hémoglobine. Thème sombre rouge sang.", skin: "Hémoglobine" },
@@ -62,12 +62,15 @@ export function TeamPickScreen() {
   const [hidden, setHidden] = useState(() => { try { return sessionStorage.getItem(later) === "1"; } catch { return false; } });
   const { data: pass } = useAsync(() => load(`${ME}pass`, myPass, ME_TTL), [profile?.id]);
   useEffect(() => {
+    if (!pass) return;
+    // Équipe remise à zéro en base (30/11) : on oublie aussi celle gardée dans le navigateur.
     // Équipe choisie sur un autre appareil : on la retient ici et son thème s'applique tout de suite.
-    if (pass?.team && storedTeam() !== pass.team) {
-      try { localStorage.setItem(TEAM_KEY, pass.team); } catch { /* rien */ }
-      setSeasonTheme(pass.team);
-    }
-  }, [pass?.team]);
+    try {
+      if (!pass.team) localStorage.removeItem(TEAM_KEY);
+      else if (storedTeam() !== pass.team) { localStorage.setItem(TEAM_KEY, pass.team); setSeasonTheme(pass.team); }
+    } catch { /* rien */ }
+  }, [pass, pass?.team]);
+  useEffect(() => { if (pass?.starts_at) noteSeasonStart(pass.starts_at); }, [pass?.starts_at]);
   if (hidden || !pass || pass.team || Date.now() < Date.parse(pass.starts_at)) return null;
   const close = () => { try { sessionStorage.setItem(later, "1"); } catch { /* rien */ } setHidden(true); };
   return (

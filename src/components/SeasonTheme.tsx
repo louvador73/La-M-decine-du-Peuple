@@ -32,8 +32,22 @@ function myTeam(): string | null {
   return v === "hemato" || v === "pneumo" ? v : null;
 }
 
+const EARLY_KEY = "lmdp-saison2-debut";
+
+/** Accès anticipé à la saison (pass_early_access) : début renvoyé par my_pass, gardé dans le navigateur. */
+export function noteSeasonStart(startsAt: string) {
+  const t = Date.parse(startsAt);
+  if (!Number.isFinite(t)) return;
+  const early = t < SEASON_THEME.from.getTime();
+  if (early === (read(EARLY_KEY) === startsAt)) return;
+  write(EARLY_KEY, early ? startsAt : null);
+  window.dispatchEvent(new Event(EVENT));
+}
+
 export function seasonThemeAvailable(now = new Date()): boolean {
-  return now >= SEASON_THEME.from && now < SEASON_THEME.until;
+  const early = Date.parse(read(EARLY_KEY) ?? "");
+  const from = Number.isFinite(early) && early < SEASON_THEME.from.getTime() ? new Date(early) : SEASON_THEME.from;
+  return now >= from && now < SEASON_THEME.until;
 }
 
 /** Thème choisi (null = thème habituel). « 1 » = ancien réglage du 30/11, avant le thème pneumo : hémato. */
@@ -76,7 +90,8 @@ export function useApplySeasonTheme() {
 }
 
 /** Pastille de l'accueil : ouvre un petit menu Classique / Hémato / Pneumo. */
-export function SeasonThemeChip() {
+/** `all` : les deux thèmes proposés même avec une équipe (admin, pour essayer). */
+export function SeasonThemeChip({ all }: { all?: boolean } = {}) {
   const theme = useSeasonTheme();
   const [open, setOpen] = useState(false);
   const cur = SEASON_THEMES.find((t) => t.id === theme);
@@ -93,7 +108,7 @@ export function SeasonThemeChip() {
           <button role="menuitemradio" aria-checked={!cur} className={!cur ? "on" : ""} onClick={() => pick(null)}>
             <span className="sw sw-classic" aria-hidden="true" /><span><b>Classique</b><small>le thème habituel</small></span>
           </button>
-          {SEASON_THEMES.filter((t) => !myTeam() || t.id === myTeam()).map((t) => (
+          {SEASON_THEMES.filter((t) => all || !myTeam() || t.id === myTeam()).map((t) => (
             <button key={t.id} role="menuitemradio" aria-checked={theme === t.id} className={theme === t.id ? "on" : ""}
               data-testid={`season-theme-${t.id}`} onClick={() => pick(t.id)}>
               <span className={`sw sw-${t.id}`} aria-hidden="true" /><span><b>{t.icon} {t.name}</b><small>{t.desc}</small></span>
