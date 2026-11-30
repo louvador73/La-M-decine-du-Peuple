@@ -7,7 +7,7 @@ import { useEffect, useState, type CSSProperties } from "react";
 // Le choix est gardé dans le navigateur ; il s'applique par l'attribut data-season de <html> (styles en fin de global.css).
 export const SEASON_THEME = {
   name: "Souffle & Sang",
-  from: new Date("2026-11-29T23:00:00Z"), // lundi 30/11 0 h Paris
+  from: new Date("2026-11-30T23:00:00Z"), // mardi 1er/12 0 h Paris, ouverture de la saison 2
   until: new Date("2027-03-01T00:00:00Z"),
 };
 export type SeasonThemeId = "hemato" | "pneumo";

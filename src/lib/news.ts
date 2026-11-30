@@ -10,8 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
-  { date: "2026-11-30", icon: "🫁", title: "Saison 2 : deux thèmes exclusifs, Hémato et Pneumo", ue: "Hémato-Cancéro", to: "/",
-    text: "Pour la saison pneumo-hémato, choisis ton ambiance avec la pastille en haut de l'accueil. Hémato (sombre) : rouge sang et bleu oxygène sur fond de nuit, globules rouges qui flottent et barre d'XP en seringue. Pneumo (clair) : bulles d'air qui montent, alvéoles, inhalateurs et masques à oxygène, barre d'XP en bronche qui gonfle les alvéoles. Tu peux revenir au thème classique quand tu veux." },
+  { date: "2026-12-01", icon: "🫁", title: "La saison 2 est ouverte : deux thèmes exclusifs", ue: "Hémato-Cancéro", to: "/",
+    text: "Pour l'ouverture de la saison pneumo-hémato, choisis ton ambiance avec la pastille en haut de l'accueil. Hémato (sombre) : rouge sang et bleu oxygène sur fond de nuit, globules rouges qui flottent et barre d'XP en seringue. Pneumo (clair) : bulles d'air qui montent, alvéoles, inhalateurs et masques à oxygène, barre d'XP en bronche qui gonfle les alvéoles. Tu peux revenir au thème classique quand tu veux." },
   { date: "2026-11-30", icon: "🏆", title: "Le pass de combat de la saison 2", to: "/parcours",
     text: "Le Parcours devient le pass de combat : 40 paliers à débloquer avec l'XP que tu gagnes du 1er décembre aux partiels de février. À chaque palier, des pièces, des coffres ou des gels de série, et au palier 40 (50 000 XP) le skin exclusif Érythro-Héros 🩸🫁 Onglet « Pass »." },
   { date: "2026-11-29", icon: "🫁", title: "Le poly de pneumo est en ligne", ue: "Pneumologie", to: "/fiches?matiere=Pneumologie",
@@ -156,7 +156,9 @@ export const NEWS: NewsItem[] = [
     text: "Les SQI corrigées, avec une explication pour chaque proposition." },
 ];
 
-// Annonces visibles pour un étudiant qui voit les UE `ueNames`.
-export function newsFor(ueNames: Set<string>, items: NewsItem[] = NEWS): NewsItem[] {
-  return items.filter((n) => !n.ue || ueNames.has(n.ue));
+// Annonces visibles pour un étudiant qui voit les UE `ueNames`. Une annonce datée d'un jour futur
+// (heure de Paris) reste cachée jusqu'à ce jour : on peut la préparer à l'avance.
+export function newsFor(ueNames: Set<string>, items: NewsItem[] = NEWS, now = new Date()): NewsItem[] {
+  const today = now.toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
+  return items.filter((n) => n.date <= today && (!n.ue || ueNames.has(n.ue)));
 }

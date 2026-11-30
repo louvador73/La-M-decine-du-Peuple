@@ -403,6 +403,11 @@ describe("images du cours de radiologie", () => {
 });
 
 describe("nouveautés", () => {
+  it("une annonce datée d'un jour futur reste cachée jusqu'à ce jour (heure de Paris)", () => {
+    const items = [{ date: "2026-12-01", icon: "x", title: "demain", text: "" }, { date: "2026-11-30", icon: "x", title: "aujourd'hui", text: "" }];
+    expect(newsFor(new Set(), items, new Date("2026-11-30T22:30:00Z")).map((n) => n.title)).toEqual(["aujourd'hui"]);
+    expect(newsFor(new Set(), items, new Date("2026-11-30T23:00:00Z")).map((n) => n.title)).toEqual(["demain", "aujourd'hui"]);
+  });
   it("sont datées, de la plus récente à la plus ancienne, et filtrées par UE", () => {
     for (const n of NEWS) expect(n.date, n.title).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(NEWS.map((n) => n.date)).toEqual([...NEWS.map((n) => n.date)].sort().reverse());
