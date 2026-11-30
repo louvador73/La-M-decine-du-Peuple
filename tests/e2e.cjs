@@ -563,6 +563,15 @@ function check(cond, msg) {
       await page.click("[data-testid=anchor-filter] .chip:has-text('Toutes les matières')");
       check(Number(await page.textContent(".hero .big")) === total, "ancrage : retour à toutes les matières");
       await shot("13b-ancrage-filtre");
+      // Retirer d'un coup les QCM d'une matière (30/11) : confirmation, cartes supprimées, les autres matières restent.
+      const savedCard = { ...backend.db.cards.find((c) => c.user_id === me && c.question_id === card.question_id) };
+      await page.click("[data-testid=anchor-filter] .chip:has-text('Zoologie test')");
+      await page.click("[data-testid=anchor-clear]");
+      await page.waitForFunction(() => !document.querySelector("[data-testid=anchor-filter]") || document.querySelector("[data-testid=anchor-filter] .chip.on")?.textContent?.includes("Toutes"));
+      await page.waitForTimeout(300);
+      check(!backend.db.cards.some((c) => c.user_id === me && c.question_id === card.question_id) && Number(await page.textContent(".hero .big")) === total - 1,
+        "ancrage : « Retirer de l'ancrage » vide une matière, les autres restent");
+      backend.db.cards.push(savedCard);
       backend.db.question_tags = backend.db.question_tags.filter((qt) => qt.question_id !== card.question_id || (qt.tag_id !== ue2.id && qt.tag_id !== sepi2.id));
       backend.db.question_tags.push(...oldLinks);
       backend.db.tags = backend.db.tags.filter((t) => t !== ue2 && t !== sepi2);

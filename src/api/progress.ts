@@ -148,3 +148,12 @@ export async function removeFromAncrage(questionId: string) {
   must(await supabase.from("cards").delete().eq("question_id", questionId));
   invalidate(PROGRESS);
 }
+
+/** Retire d'un coup plusieurs QCM de l'ancrage (30/11 : vider une matière ou un SEPI passé). Par paquets de 200. */
+export async function removeManyFromAncrage(questionIds: string[]) {
+  try {
+    for (let i = 0; i < questionIds.length; i += 200) {
+      must(await supabase.from("cards").delete().in("question_id", questionIds.slice(i, i + 200)));
+    }
+  } finally { invalidate(PROGRESS); }
+}

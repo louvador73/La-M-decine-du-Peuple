@@ -2172,3 +2172,6 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
 @keyframes season-pop { from { transform: scale(.85); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .season-start-vs span, .season-start-card { animation: none !important; } }
 @media (max-width: 480px) { .pass-row, .pass-cols { grid-template-columns: 1fr 56px 1fr; } .pass-reward { min-height: 84px; } }
+
+/* Ancrage : retirer d'un coup une matière ou un SEPI (30/11) */
+.anchor-clear { margin-top: 10px; }
