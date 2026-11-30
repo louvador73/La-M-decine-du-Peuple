@@ -23,9 +23,10 @@ const RETENTION = 0.9;
 const MAX_INTERVAL = 365;
 export const DAY = 86_400_000;
 
-// Un QCM est « ancré » après 3 réussites d'affilée avec un intervalle d'au moins 21 jours.
-export const ANCHOR_STREAK = 3;
-export const ANCHOR_INTERVAL = 21;
+// Un QCM est « ancré » après 4 réussites sans faute d'affilée, comptées une fois par jour (30/11, remarque d'un
+// inscrit relayée par Lounis : « aucun QCM ancré alors que je les revois souvent ». Avant : 3 réussites d'affilée avec
+// un intervalle d'au moins 21 jours, soit 1 à 2 mois au minimum ; 214 QCM ancrés sur 45 000).
+export const ANCHOR_STREAK = 4;
 
 const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x));
 
@@ -94,8 +95,10 @@ export function review(prev: Schedule | null, grade: Grade, now: number): Schedu
   c.interval = interval;
   c.reps += 1;
   if (grade === 1) c.lapses += 1;
-  c.streak = grade >= 3 ? c.streak + 1 : 0;
-  c.state = c.streak >= ANCHOR_STREAK && interval >= ANCHOR_INTERVAL ? "ancre" : "ancrage";
+  // Une réussite compte une fois par jour : refaire le même QCM plusieurs fois dans la journée n'avance pas la série.
+  const sameDay = !!prev?.lastReview && startOfDay(prev.lastReview) === today;
+  c.streak = grade >= 3 ? (sameDay ? c.streak : c.streak + 1) : 0;
+  c.state = c.streak >= ANCHOR_STREAK ? "ancre" : "ancrage";
   return c;
 }
 

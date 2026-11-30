@@ -4,7 +4,7 @@ import { addToAncrage, removeFromAncrage, removeManyFromAncrage } from "../api/p
 import { Chips, Empty, ErrorBox, Spinner } from "../components/ui";
 import { plural, whenLabel } from "../lib/format";
 import { shuffleTies } from "../lib/shuffle";
-import { ANCHOR_INTERVAL, ANCHOR_STREAK, isDue, startOfDay } from "../lib/srs";
+import { ANCHOR_STREAK, isDue, startOfDay } from "../lib/srs";
 import { useLibrary, useProgress, type Library, type Progress } from "../lib/useLibrary";
 import { StudySession } from "../study/StudySession";
 import { TrainingHeader } from "../components/TrainingHeader";
@@ -157,8 +157,8 @@ export function AncragePage() {
         <p className="muted small">
           Un QCM raté, ou réussi en hésitant, entre en ancrage. Raté → tu le revois le lendemain. Une seule discordance → l'intervalle
           augmente un peu. Sans faute → l'intervalle s'allonge nettement. Le calcul utilise FSRS, l'algorithme d'Anki. Après{" "}
-          {ANCHOR_STREAK} réussites d'affilée avec un intervalle d'au moins {ANCHOR_INTERVAL} jours, le QCM est ancré : il sort
-          de la liste.
+          {ANCHOR_STREAK} réussites sans faute d'affilée, sur {ANCHOR_STREAK} jours différents (en ancrage, en QCM ou en mode examen),
+          le QCM est ancré : il sort de la liste.
         </p>
       </details>
 
