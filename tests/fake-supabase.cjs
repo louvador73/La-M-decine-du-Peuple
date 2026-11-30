@@ -163,6 +163,7 @@ function createBackend() {
     my_pass: (me) => passOf(me),
     choose_team: (me, b) => {
       if (!["hemato", "pneumo"].includes(b.p_team)) fail("Équipe inconnue");
+      if (Date.now() < Date.parse(passOf(me).starts_at)) fail("La saison n'a pas encore commencé");
       if (!db.seasonTeams.some((t) => t.user_id === me)) db.seasonTeams.push({ user_id: me, team: b.p_team });
       return db.seasonTeams.find((t) => t.user_id === me).team;
     },

@@ -1664,7 +1664,12 @@ function check(cond, msg) {
       check(true, "mode Hess : classement, outils, ancrage, dossiers, flashcards, boutique et duels verrouillés");
       // Le pass reste ouvert en Mode Hess (voie gratuite), la voie Légendaire est réservée aux adhérents.
       await hp.goto(BASE + "/parcours");
+      await hp.waitForSelector("[data-pass-locked]");
+      check(true, "pass de combat : verrouillé avant l'ouverture de la saison (pas de paliers ni de choix d'équipe)");
+      backend.db.passStart = new Date(Date.now() - 86400000).toISOString();
+      await hp.reload();
       await hp.waitForSelector(".pass-legend-cta");
+      backend.db.passStart = null;
       check(!(await hp.isVisible("[data-hess-lock]")), "mode Hess : le pass de combat reste ouvert (voie gratuite), la voie Légendaire proposée à l'adhésion");
       await hp.goto(BASE + "/libre");
       await hp.waitForSelector("[data-hess-banner] >> text=5 QCM d'annales restants aujourd'hui");

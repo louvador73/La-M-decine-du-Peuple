@@ -62,8 +62,10 @@ export function TeamPickScreen() {
   const [hidden, setHidden] = useState(() => { try { return sessionStorage.getItem(later) === "1"; } catch { return false; } });
   const { data: pass } = useAsync(() => load(`${ME}pass`, myPass, ME_TTL), [profile?.id]);
   useEffect(() => {
-    if (pass?.team) { try { localStorage.setItem(TEAM_KEY, pass.team); } catch { /* rien */ } }
-  }, [pass?.team]);
+    if (!pass) return;
+    // Équipe remise à zéro en base (30/11) : on oublie aussi celle gardée dans le navigateur.
+    try { if (pass.team) localStorage.setItem(TEAM_KEY, pass.team); else localStorage.removeItem(TEAM_KEY); } catch { /* rien */ }
+  }, [pass, pass?.team]);
   useEffect(() => { if (pass?.starts_at) noteSeasonStart(pass.starts_at); }, [pass?.starts_at]);
   if (hidden || !pass || pass.team || Date.now() < Date.parse(pass.starts_at)) return null;
   const close = () => { try { sessionStorage.setItem(later, "1"); } catch { /* rien */ } setHidden(true); };
