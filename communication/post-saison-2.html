@@ -56,6 +56,20 @@ h1{font-weight:900;font-size:92px;line-height:1;letter-spacing:-.02em;margin-top
 .cta small{display:block;font-size:28px;font-weight:700;color:#4b5563;margin-top:8px}
 .zones{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap;justify-content:center}
 .zones span{background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.5);border-radius:99px;padding:10px 20px;font-size:25px;font-weight:800}
+.camps{display:flex;gap:24px;width:100%;margin-top:30px}
+.camp{flex:1;border-radius:32px;padding:22px 18px 20px;box-shadow:0 12px 0 rgba(0,0,0,.25)}
+.camp.h{background:linear-gradient(180deg,#ef4444,#7f1d1d)}.camp.p{background:linear-gradient(180deg,#38bdf8,#075985)}
+.camp > b{display:block;font-size:36px;font-weight:900;margin-bottom:14px}
+.sk{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sk div{background:rgba(255,255,255,.14);border-radius:22px;padding:12px 6px 10px;display:flex;flex-direction:column;align-items:center}
+.sk img{width:150px;height:150px;border-radius:50%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
+.sk strong{font-size:22px;font-weight:900;margin-top:6px;line-height:1.1}
+.sk small{font-size:18px;font-weight:700;opacity:.9;margin-top:4px}
+.sk .myth{background:rgba(255,255,255,.95);color:#111827}
+.sk .myth small{color:#b45309;opacity:1}
+.both{display:flex;align-items:center;gap:20px;margin-top:24px;background:#fff;color:#111827;border-radius:28px;padding:12px 28px 12px 14px;box-shadow:0 10px 0 rgba(0,0,0,.2);text-align:left}
+.both img{width:110px;height:110px;border-radius:50%}
+.both b{display:block;font-size:30px;font-weight:900}.both span{font-size:24px;font-weight:600;color:#4b5563}
 </style></head><body>
 <!-- 1 couverture -->
 <section class="s" id="s1">
@@ -90,8 +104,29 @@ h1{font-weight:900;font-size:92px;line-height:1;letter-spacing:-.02em;margin-top
   <div class="sub" style="font-size:32px">Ton équipe te donne ses couleurs sur le site<br>et le skin mythique à gagner en fin de saison.</div>
   <div class="foot"><div class="logo"><svg viewBox="0 0 32 32"><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>@la.medecine.du.peuple</div>
 </section>
-<!-- 4 choisir son camp -->
+<!-- 3b skins par camp -->
 <section class="s" id="s4">
+  <div class="badge">Les skins de ton camp</div>
+  <h1 style="font-size:66px;margin-top:22px">Lequel vas-tu<br>débloquer ?</h1>
+  <div class="camps">
+    <div class="camp h"><b>🩸 Team Hémato</b><div class="sk">
+      <div><img src="saison-2/skins/dr-plaquette.png"><strong>Dr Plaquette</strong><small>Palier 6 · Légendaire</small></div>
+      <div><img src="saison-2/skins/globule-rouge.png"><strong>Le Globule rouge</strong><small>Palier 12 · gratuit</small></div>
+      <div><img src="saison-2/skins/hematologue-tenebres.png"><strong>L'Hématologue des ténèbres</strong><small>Palier 38 · Légendaire</small></div>
+      <div class="myth"><img src="saison-2/skins/hemoglobine.png"><strong>Hémoglobine</strong><small>Palier 50 · MYTHIQUE</small></div>
+    </div></div>
+    <div class="camp p"><b>🫁 Team Pneumo</b><div class="sk">
+      <div><img src="saison-2/skins/mme-spirometre.png"><strong>Mme Spiromètre</strong><small>Palier 6 · Légendaire</small></div>
+      <div><img src="saison-2/skins/pneumologue-fou.png"><strong>Le Pneumologue fou</strong><small>Palier 12 · gratuit</small></div>
+      <div><img src="saison-2/skins/plongeur-abysses.png"><strong>Le Plongeur des abysses</strong><small>Palier 38 · Légendaire</small></div>
+      <div class="myth"><img src="saison-2/skins/souffle.png"><strong>Le Souffle</strong><small>Palier 50 · MYTHIQUE</small></div>
+    </div></div>
+  </div>
+  <div class="both"><img src="saison-2/skins/erythro-heros.png"><div><b>Érythro-Héros, pour les deux camps</b><span>Palier 30 de la voie Légendaire</span></div></div>
+  <div class="foot"><div class="logo"><svg viewBox="0 0 32 32"><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>@la.medecine.du.peuple</div>
+</section>
+<!-- 4 choisir son camp -->
+<section class="s" id="s5">
   <div class="badge">Choisis ton camp</div>
   <div class="split">
     <div class="ph"><img src="saison-2/team-screen.jpg"></div>
@@ -105,7 +140,7 @@ h1{font-weight:900;font-size:92px;line-height:1;letter-spacing:-.02em;margin-top
   <div class="foot"><div class="logo"><svg viewBox="0 0 32 32"><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>@la.medecine.du.peuple</div>
 </section>
 <!-- 5 défis par équipe -->
-<section class="s" id="s5">
+<section class="s" id="s6">
   <div class="badge">Défis par équipe</div>
   <h1 style="font-size:80px">Un camp<br>contre l'autre</h1>
   <div class="cards">
@@ -116,7 +151,7 @@ h1{font-weight:900;font-size:92px;line-height:1;letter-spacing:-.02em;margin-top
   <div class="foot"><div class="logo"><svg viewBox="0 0 32 32"><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>@la.medecine.du.peuple</div>
 </section>
 <!-- 6 SEPI condensés -->
-<section class="s" id="s6">
+<section class="s" id="s7">
   <div class="badge">SEPI condensés</div>
   <h1 style="font-size:74px">L'essentiel de<br>chaque SEPI</h1>
   <div class="split" style="margin-top:34px">
@@ -131,7 +166,7 @@ h1{font-weight:900;font-size:92px;line-height:1;letter-spacing:-.02em;margin-top
   <div class="foot"><div class="logo"><svg viewBox="0 0 32 32"><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>@la.medecine.du.peuple</div>
 </section>
 <!-- 7 pass + CTA -->
-<section class="s" id="s7">
+<section class="s" id="s8">
   <div class="badge">Le pass de combat</div>
   <h1 style="font-size:74px">50 paliers,<br>5 boss</h1>
   <div class="split" style="margin-top:28px">
