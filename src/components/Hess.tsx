@@ -6,7 +6,7 @@ import { useAuth } from "../auth/AuthProvider";
 import { HESS_DAILY, useAccess } from "../lib/access";
 import { startCheckout } from "../api/payment";
 
-export const HESS_LOCKED = "classement, outils, duels, dossiers progressifs, ancrage, flashcards, boutique et pass de combat";
+export const HESS_LOCKED = "classement, outils, duels, dossiers progressifs, ancrage, flashcards, boutique et voie Légendaire du pass de combat";
 
 const amountLabel = (n: number) =>
   n < 8 ? "Le prix d'un grec 🥙" : n < 12

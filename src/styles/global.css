@@ -2054,28 +2054,69 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
   .air-decor .alveoli, .air-decor .resp-device, .air-bubble, .bronchus-air i { animation: none; }
   .air-bubble { opacity: .6; }
 }
-/* Pass de combat (30/11, src/pages/ParcoursPage.tsx) */
+/* Pass de combat v2 (30/11, src/pages/ParcoursPage.tsx) : carte en 5 zones, voies gratuite et Légendaire */
 .pass-hero { display: grid; gap: 12px; }
+.pass-hero.team-hemato { border-top: 4px solid #dc2626; }
+.pass-hero.team-pneumo { border-top: 4px solid #0ea5e9; }
 .pass-hero-top { display: flex; justify-content: space-between; gap: 14px; align-items: center; }
+.pass-team { display: inline-block; margin: 4px 0; padding: 2px 10px; border-radius: 999px; font-weight: 800; font-size: 13px; background: var(--accent-soft); }
 .pass-xp { font-size: 15px; margin: 4px 0; }
 .pass-xp strong { font-size: 30px; font-weight: 900; color: var(--accent); }
 .pass-final { display: grid; justify-items: center; gap: 2px; flex: none; }
+.pass-final-duo { display: flex; gap: 4px; }
 .pass-bar { height: 14px; border-radius: 999px; background: var(--line); overflow: hidden; }
-.pass-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), #f59e0b); transition: width .6s; }
+.pass-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #38bdf8, #f43f5e); transition: width .6s; }
 .pass-toast { margin: 0; padding: 10px 14px; border-radius: 12px; background: #fef3c7; color: #78350f; font-weight: 700; }
-.pass-path { list-style: none; margin: 18px 0 40px; padding: 0; display: grid; gap: 14px; position: relative; }
-.pass-tier { display: flex; align-items: center; gap: 14px; transform: translateX(var(--shift, 0)); max-width: 420px; margin: 0 auto; width: 100%; }
-.pass-node { position: relative; flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--surface); border: 3px solid var(--line); border-bottom-width: 6px; }
-.pass-tier.pass-big .pass-node { width: 78px; height: 78px; }
-.pass-icon { font-size: 28px; }
-.pass-tier.pass-big .pass-icon { font-size: 36px; }
-.pass-tier.locked .pass-node { filter: grayscale(1); opacity: .55; }
-.pass-tier.locked .pass-info { opacity: .6; }
-.pass-tier.ready .pass-node { border-color: #f59e0b; background: #fffbeb; animation: pass-glow 1.6s ease-in-out infinite; }
-.pass-tier.claimed .pass-node { border-color: var(--accent); background: var(--accent-soft); }
-.pass-check { position: absolute; right: -4px; bottom: -4px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff;
-  display: grid; place-items: center; font-size: 14px; font-weight: 900; border: 2px solid var(--surface); }
-.pass-info { display: grid; gap: 2px; justify-items: start; }
-@keyframes pass-glow { 0%, 100% { box-shadow: 0 0 0 0 rgb(245 158 11 / 45%); } 50% { box-shadow: 0 0 0 10px rgb(245 158 11 / 0%); } }
-@media (max-width: 480px) { .pass-tier { transform: translateX(calc(var(--shift, 0px) * .5)); } }
+.pass-legend-cta { margin: 0; padding: 8px 12px; border-radius: 12px; background: #fffbeb; border: 1px solid #fcd34d; color: #78350f; }
+.pass-cols { display: grid; grid-template-columns: 1fr 74px 1fr; text-align: center; margin: 16px 0 4px; font-weight: 800; }
+.pass-zone { margin: 0 0 18px; border-radius: 18px; padding: 10px; background: color-mix(in srgb, var(--zone) 12%, var(--surface)); border: 2px solid color-mix(in srgb, var(--zone) 45%, transparent); }
+.pass-zone-head { display: flex; gap: 10px; align-items: center; padding: 6px 6px 10px; }
+.pass-zone-head div { display: grid; }
+.pass-zone-icon { font-size: 28px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--zone); }
+.pass-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pass-row { display: grid; grid-template-columns: 1fr 74px 1fr; gap: 6px; align-items: center; }
+.pass-num { display: grid; justify-items: center; font-weight: 900; font-size: 18px; color: var(--muted); }
+.pass-num small { font-size: 10px; font-weight: 600; }
+.pass-row.reached .pass-num { color: var(--accent); }
+.pass-row.boss .pass-num span.pass-boss { font-size: 34px; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 25%)); }
+.pass-boss-name { text-align: center; line-height: 1.1; color: var(--ink); }
+.pass-row.boss { padding: 8px 0; }
+.pass-reward { position: relative; display: grid; justify-items: center; text-align: center; gap: 4px; padding: 8px 6px; border-radius: 14px;
+  background: var(--surface); border: 2px solid var(--line); border-bottom-width: 4px; min-height: 92px; align-content: center; }
+.pass-reward.legend { border-color: #fcd34d; background: linear-gradient(160deg, #fffbeb, var(--surface)); }
+.pass-row.boss .pass-reward { min-height: 110px; }
+.pass-reward-icon { font-size: 26px; line-height: 1; }
+.pass-reward-label { font-size: 12px; font-weight: 600; line-height: 1.2; }
+.pass-reward.locked { opacity: .5; filter: grayscale(.8); }
+.pass-reward.blocked { opacity: .75; }
+.pass-reward.ready { border-color: #f59e0b; animation: pass-glow 1.6s ease-in-out infinite; }
+.pass-reward.claimed { border-color: var(--accent); background: var(--accent-soft); }
+.pass-check { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff;
+  display: grid; place-items: center; font-size: 13px; font-weight: 900; border: 2px solid var(--surface); }
+.pass-lock { position: absolute; top: 4px; right: 6px; font-size: 13px; }
+@keyframes pass-glow { 0%, 100% { box-shadow: 0 0 0 0 rgb(245 158 11 / 45%); } 50% { box-shadow: 0 0 0 8px rgb(245 158 11 / 0%); } }
+/* Choix d'équipe (src/components/TeamPick.tsx) */
+.team-picker { display: grid; gap: 10px; }
+.team-picker-q { margin: 0; }
+.team-picker-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.team-card { display: grid; gap: 4px; justify-items: center; text-align: center; padding: 14px 10px; border-radius: 18px; cursor: pointer; color: #fff;
+  border: 0; border-bottom: 5px solid rgb(0 0 0 / 25%); font: inherit; }
+.team-card.hemato { background: linear-gradient(160deg, #ef4444, #7f1d1d); }
+.team-card.pneumo { background: linear-gradient(160deg, #38bdf8, #0369a1); }
+.team-card-icon { font-size: 40px; }
+.team-card small { opacity: .92; font-size: 12px; line-height: 1.25; }
+.team-card-count { font-size: 12px; font-weight: 800; padding: 2px 10px; border-radius: 999px; background: rgb(255 255 255 / 22%); }
+.team-picker.compact .team-card-icon { font-size: 30px; }
+.season-start { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px;
+  background: radial-gradient(circle at 30% 30%, rgb(220 38 38 / 55%), transparent 60%), radial-gradient(circle at 70% 70%, rgb(14 165 233 / 55%), transparent 60%), rgb(15 23 42 / 88%); }
+.season-start-card { width: min(480px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: var(--surface); border-radius: 24px; padding: 22px 18px; display: grid; gap: 10px; text-align: center; box-shadow: 0 20px 60px rgb(0 0 0 / 40%); animation: season-pop .5s ease-out; }
+.season-start-card h2 { margin: 0; font-size: 30px; font-weight: 900; }
+.season-start-vs { display: flex; justify-content: center; align-items: center; gap: 14px; font-size: 44px; }
+.season-start-vs b { font-size: 26px; color: var(--muted); }
+.season-start-vs span:first-child { animation: vs-left 1.2s ease-in-out infinite alternate; }
+.season-start-vs span:last-child { animation: vs-right 1.2s ease-in-out infinite alternate; }
+@keyframes vs-left { to { transform: translateX(6px) rotate(-8deg); } }
+@keyframes vs-right { to { transform: translateX(-6px) rotate(8deg); } }
+@keyframes season-pop { from { transform: scale(.85); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .season-start-vs span, .season-start-card { animation: none !important; } }
+@media (max-width: 480px) { .pass-row, .pass-cols { grid-template-columns: 1fr 56px 1fr; } .pass-reward { min-height: 84px; } }

@@ -450,7 +450,7 @@ function check(cond, msg) {
     await page.waitForSelector("[data-quest=ancrage] .quest-count");
     check(!(await page.isVisible("[data-testid=after-exam]")), "après le partiel : message masqué, il ne revient pas");
     // Pass de combat (30/11, remplace le Parcours) : paliers débloqués par l'XP de la saison, récompenses à réclamer.
-    check(!(await page.isVisible(".pass-path")), "accueil : le pass n'encombre pas l'accueil");
+    check(!(await page.isVisible(".pass-zone")), "accueil : le pass n'encombre pas l'accueil");
     // Cache en mémoire : changer de page ne retélécharge ni la bibliothèque de QCM ni la progression (cartes, historique).
     const refetch = { library: 0, cards: 0, attempts: 0 };
     const onRequest = (r) => {
@@ -460,25 +460,41 @@ function check(cond, msg) {
       else if (u.includes("/rest/v1/attempts")) refetch.attempts++;
     };
     page.on("request", onRequest);
-    backend.db.passBonusXp = 3200; // de quoi atteindre le palier 5 (3 000 XP, un coffre)
-    const chestsBefore = backend.db.chests.length;
+    backend.db.passStart = new Date(Date.now() - 86400000).toISOString();
+    backend.db.passBonusXp = 4500; // de quoi atteindre le palier 8 (4 200 XP : gel de la voie Légendaire)
     const freezesBefore = [...backend.db.streak_freezes];
+    // Ouverture de la saison : écran « Hémato vs Pneumo » sur l'accueil tant qu'aucune équipe n'est choisie (« Plus tard » pour la session).
+    page.off("request", onRequest);
+    await page.reload();
+    await page.waitForSelector("[data-season-start] [data-pick-team=hemato]");
+    await shot("12a-ouverture-saison");
+    await page.click(".season-start-later");
+    await page.waitForSelector("[data-season-start]", { state: "detached" });
+    check(true, "saison 2 : écran d'ouverture avec le choix du camp, repoussable");
+    await page.waitForTimeout(1500); // la page d'accueil finit de charger (bibliothèque, progression) avant la mesure du cache
+    page.on("request", onRequest);
     await page.click(".nav >> text=Pass");
-    await page.waitForSelector(".pass-path");
-    check(await page.locator(".pass-tier[data-state=ready]").count() >= 5 && await page.isVisible(".pass-tier[data-tier='40'][data-state=locked]"),
-      "pass de combat : paliers atteints à récupérer, le dernier (skin) verrouillé");
+    await page.waitForSelector(".pass-zone");
+    check(await page.locator(".pass-zone").count() === 5 && await page.isVisible(".pass-zone[data-zone='1'] >> text=Trachée")
+      && await page.isVisible(".pass-zone[data-zone='5'] >> text=Moelle osseuse"), "pass de combat : carte en 5 zones (Trachée → Moelle osseuse)");
+    check(await page.locator(".pass-reward[data-track=free][data-state=ready]").count() >= 3
+      && await page.locator(".pass-reward[data-track=legend][data-state=ready]").count() >= 3, "pass de combat : paliers atteints à récupérer dans les deux voies (compte adhérent)");
+    // Choix de l'équipe depuis la page du pass (définitif), puis tout récupérer.
+    await page.click("[data-team-picker] [data-pick-team=pneumo]");
+    await page.waitForSelector(".pass-team[data-team=pneumo]");
+    check(backend.db.seasonTeams.some((t) => t.team === "pneumo"), "pass de combat : équipe Pneumo choisie");
     await shot("12-pass-de-combat");
     await page.click("[data-claim-all]");
     await page.waitForSelector("[data-pass-toast]");
-    await page.waitForSelector(".pass-tier[data-tier='5'][data-state=claimed]");
     const mine = backend.db.passClaims.length;
-    check(mine >= 5 && backend.db.chests.length === chestsBefore + 1 && backend.db.streak_freezes.some((f) => f.price === 0),
-      `pass de combat : « Tout récupérer » verse pièces, gel et coffre (${mine} paliers)`);
+    check(mine >= 6 && backend.db.passClaims.some((c) => c.track === "legend") && backend.db.streak_freezes.length > freezesBefore.length,
+      `pass de combat : « Tout récupérer » verse les récompenses des deux voies (${mine} paliers)`);
     await page.click(".nav >> text=Accueil");
     page.off("request", onRequest);
     check(refetch.library === 0 && refetch.cards === 0 && refetch.attempts === 0,
       `cache : Accueil → Pass → Accueil sans retélécharger la bibliothèque ni la progression (${JSON.stringify(refetch)})`);
     backend.db.passBonusXp = 0;
+    backend.db.passStart = null;
     // On retire ce que le pass a versé : la suite du parcours compte les gels, coffres et pièces du joueur.
     backend.db.streak_freezes = backend.db.streak_freezes.filter((f) => !(f.price === 0 && freezesBefore.indexOf(f) === -1));
     backend.db.chests = backend.db.chests.filter((c) => !String(c.source).startsWith("pass-"));
@@ -1623,11 +1639,15 @@ function check(cond, msg) {
       await hp.click(".adhesion-later");
       await hp.waitForSelector("[data-hess-pill=inline]");
       check(!(await hp.isVisible(".duel-bell")), "mode Hess : pastille en haut de l'écran à la place de la cloche des duels");
-      for (const url of ["/classement", "/outils", "/ancrage", "/dossiers", "/flashcards", "/boutique", "/parcours", "/duels"]) {
+      for (const url of ["/classement", "/outils", "/ancrage", "/dossiers", "/flashcards", "/boutique", "/duels"]) {
         await hp.goto(BASE + url);
         await hp.waitForSelector("[data-hess-lock]");
       }
-      check(true, "mode Hess : classement, outils, ancrage, dossiers, flashcards, boutique, parcours et duels verrouillés");
+      check(true, "mode Hess : classement, outils, ancrage, dossiers, flashcards, boutique et duels verrouillés");
+      // Le pass reste ouvert en Mode Hess (voie gratuite), la voie Légendaire est réservée aux adhérents.
+      await hp.goto(BASE + "/parcours");
+      await hp.waitForSelector(".pass-legend-cta");
+      check(!(await hp.isVisible("[data-hess-lock]")), "mode Hess : le pass de combat reste ouvert (voie gratuite), la voie Légendaire proposée à l'adhésion");
       await hp.goto(BASE + "/libre");
       await hp.waitForSelector("[data-hess-banner] >> text=5 QCM d'annales restants aujourd'hui");
       await hp.screenshot({ path: path.join(OUT, "00-hess-libre.png") });

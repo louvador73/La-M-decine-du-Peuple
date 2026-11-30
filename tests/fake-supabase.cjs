@@ -17,7 +17,7 @@ function createBackend() {
       { id: "titre-67ers", kind: "title", name: "67ers", description: "Fierté du Bas-Rhin.", price: 30, style: { a: "#b91c1c" }, available: true, position: 8 },
       { id: "theme-crous", kind: "theme", name: "Abonné du Crous", description: "Bientôt disponible.", price: 150, style: { a: "#0369a1", b: "#7dd3fc" }, available: false, position: 2 },
     ],
-    purchases: [], equipment: [], memberships: [], hessFrom: "2099-01-01T00:00:00Z", invite_links: [], user_achievements: [], chests: [], passClaims: [], season_ends: [], season_results: [],
+    purchases: [], equipment: [], memberships: [], hessFrom: "2099-01-01T00:00:00Z", invite_links: [], user_achievements: [], chests: [], passClaims: [], seasonTeams: [], season_ends: [], season_results: [],
     promos: [{ id: randomUUID(), name: "D1 2026-2027", created_at: new Date().toISOString() }],
     leaderboard_prizes: [{ rank: 1, label: "Un Collège (livre de médecine) au choix", image: "/lots/college-neurologie.jpg" }, { rank: 2, label: "Lot surprise" }, { rank: 3, label: "Lot surprise" }] };
   const users = new Map(); // email → { id, password }
@@ -156,18 +156,27 @@ function createBackend() {
     // Pass de combat : même règle que my_pass() / claim_pass() (migration 20261130000000_battle_pass.sql). La saison commence
     // à db.passStart (la veille par défaut) ; l'XP = réponses depuis le début (sans le dédoublonnage par jour) + db.passBonusXp.
     my_pass: (me) => passOf(me),
+    choose_team: (me, b) => {
+      if (!["hemato", "pneumo"].includes(b.p_team)) fail("Équipe inconnue");
+      if (!db.seasonTeams.some((t) => t.user_id === me)) db.seasonTeams.push({ user_id: me, team: b.p_team });
+      return db.seasonTeams.find((t) => t.user_id === me).team;
+    },
+    team_counts: () => ({ hemato: db.seasonTeams.filter((t) => t.team === "hemato").length, pneumo: db.seasonTeams.filter((t) => t.team === "pneumo").length }),
     claim_pass: (me, b) => {
-      const pass = passOf(me);
-      const t = pass.tiers.find((x) => x.tier === b.p_tier) || fail("Palier introuvable");
+      const pass = passOf(me), track = b.p_track || "free";
+      const t = pass.tiers.find((x) => x.tier === b.p_tier && x.track === track) || fail("Palier introuvable");
+      if (track === "legend" && !pass.legend) fail("La voie Légendaire est réservée aux adhérents");
       if (pass.xp < t.xp) fail("Palier pas encore atteint");
-      if (db.passClaims.some((c) => c.user_id === me && c.tier === t.tier)) return { ...t.reward, already: true };
-      db.passClaims.push({ user_id: me, season: pass.id, tier: t.tier });
-      const src = `pass-${pass.id}-${t.tier}`, at = new Date().toISOString();
+      let item = t.reward.item;
+      if (t.reward.team) { if (!pass.team) fail("Choisis ton équipe pour recevoir ce skin"); item = t.reward.team[pass.team]; }
+      if (db.passClaims.some((c) => c.user_id === me && c.tier === t.tier && c.track === track)) return { ...t.reward, already: true };
+      db.passClaims.push({ user_id: me, season: pass.id, tier: t.tier, track });
+      const src = `pass-${pass.id}-${track}-${t.tier}`, at = new Date().toISOString();
       if (t.reward.type === "coins") db.bonuses.push({ user_id: me, id: src, label: `Pass de combat · palier ${t.tier}`, coins: t.reward.amount, created_at: at });
-      if (t.reward.type === "chest") db.chests.push({ id: randomUUID(), user_id: me, kind: "gift", source: src, title: `Coffre du pass · palier ${t.tier}`, level: null, created_at: at, opened_at: null, reward: null });
-      if (t.reward.type === "freeze") db.streak_freezes.push({ id: db.streak_freezes.length + 1, user_id: me, price: 0, bought_at: at, used_on: null });
-      if (t.reward.type === "skin") db.purchases.push({ user_id: me, item_id: t.reward.item, price: 0, created_at: at });
-      return t.reward;
+      else if (t.reward.type === "chest") db.chests.push({ id: randomUUID(), user_id: me, kind: "gift", source: src, title: `Coffre du pass · palier ${t.tier}`, level: null, created_at: at, opened_at: null, reward: null });
+      else if (t.reward.type === "freeze") db.streak_freezes.push({ id: db.streak_freezes.length + 1, user_id: me, price: 0, bought_at: at, used_on: null });
+      else db.purchases.push({ user_id: me, item_id: item, price: 0, created_at: at });
+      return { ...t.reward, item };
     },
     // Passage de niveau : un coffre par niveau, même règle que claim_level_rewards() (migration 20261124020000_chests.sql).
     claim_level_rewards: (me) => {
@@ -288,15 +297,33 @@ function createBackend() {
     });
     return { streak: n, today_done: active.has(t), best: Math.max(best, n), freezes: mine.filter((f) => !f.used_on).length, price: 40, days };
   }
+  function exemptOf(uid) {
+    const me = db.profiles.find((x) => x.id === uid) || {};
+    const level = db.promos?.find((x) => x.id === me.promo_id)?.level;
+    const m = db.memberships.find((x) => x.user_id === uid);
+    return ["admin", "editor"].includes(me.role) ? "staff"
+      : db.purchases.some((x) => x.user_id === uid && x.item_id === "cadre-soutien") ? "soutien"
+      : level === "P2" ? "p2" : m && Date.parse(m.until) > Date.now() ? "adherent" : null;
+  }
+  // Pass de combat v2 : même règle que la migration 20261130010000_battle_pass_v2.sql (50 paliers, voies gratuite et Légendaire).
+  function passReward(k, track) {
+    if (track === "free") return k === 50 ? { type: "title", item: "titre-legende-s2" } : k === 25 ? { type: "title", item: "titre-survivant-s2" }
+      : k % 10 === 0 ? { type: "chest" } : [15, 35].includes(k) ? { type: "freeze" } : { type: "coins", amount: 8 + 2 * Math.floor(k / 5) };
+    return k === 50 ? { type: "skin", team: { hemato: "cadre-hemoglobine", pneumo: "cadre-souffle" } } : k === 30 ? { type: "skin", item: "cadre-erythro-heros" }
+      : k === 20 ? { type: "title", item: "titre-chasseur-boss" } : k === 10 ? { type: "emote", item: "emote-inspire" } : k === 40 ? { type: "emote", item: "emote-saigne" }
+      : k % 5 === 0 ? { type: "chest" } : [8, 28, 48].includes(k) ? { type: "freeze" } : { type: "coins", amount: 15 + 3 * Math.floor(k / 5) };
+  }
   function passOf(me) {
-    const start = db.passStart || new Date(Date.now() - 86400000).toISOString();
+    const start = db.passStart || "2099-01-01T00:00:00Z"; // saison pas commencée sauf si un test la lance
     const xp = db.attempts.filter((a) => a.user_id === me && a.created_at >= start).reduce((n, a) => n + 10 + Math.round(10 * Number(a.score)), 0) + (db.passBonusXp || 0);
-    const tiers = Array.from({ length: 40 }, (_, i) => {
-      const k = i + 1;
-      const reward = k === 40 ? { type: "skin", item: "cadre-erythro-heros" } : k % 5 === 0 ? { type: "chest" } : k % 10 === 3 ? { type: "freeze" } : { type: "coins", amount: 10 + 2 * Math.floor(k / 5) };
-      return { tier: k, xp: Math.round(50000 * Math.pow(k / 40, 1.35) / 50) * 50, reward, claimed: db.passClaims.some((c) => c.user_id === me && c.tier === k) };
-    });
-    return { id: "saison-2", title: "Pass de combat · Saison 2 (pneumo-hémato)", starts_at: start, ends_at: "2027-03-01T00:00:00+01:00", claim_until: "2027-03-08T00:00:00+01:00", xp, tiers };
+    const tiers = [];
+    for (let k = 1; k <= 50; k++) for (const track of ["free", "legend"]) {
+      tiers.push({ tier: k, track, xp: Math.round(50000 * Math.pow(k / 50, 1.35) / 50) * 50, reward: passReward(k, track),
+        claimed: db.passClaims.some((c) => c.user_id === me && c.tier === k && c.track === track) });
+    }
+    const team = db.seasonTeams.find((t) => t.user_id === me)?.team || null;
+    return { id: "saison-2", title: "Pass de combat · Saison 2 (pneumo-hémato)", starts_at: start, ends_at: "2027-03-01T00:00:00+01:00", claim_until: "2027-03-08T00:00:00+01:00",
+      xp, team, legend: exemptOf(me) !== null, tiers };
   }
   function dailyQuests(userId) {
     const isToday = (r) => r.user_id === userId && new Date(r.created_at).toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" }) === today();
@@ -815,13 +842,8 @@ function createBackend() {
     // db.hessFrom (début du Mode Hess) est très loin par défaut ; un test le met dans le passé pour l'essayer.
     if (p === "/rest/v1/rpc/my_access") {
       if (!user) return reply(401, { message: "JWT manquant" });
-      const me = db.profiles.find((x) => x.id === user.id) || {};
-      const level = db.promos?.find((x) => x.id === me.promo_id)?.level;
       const m = db.memberships.find((x) => x.user_id === user.id);
-      const exempt = ["admin", "editor"].includes(me.role) ? "staff"
-        : db.purchases.some((x) => x.user_id === user.id && x.item_id === "cadre-soutien") ? "soutien"
-        : level === "P2" ? "p2" : m && Date.parse(m.until) > Date.now() ? "adherent" : null;
-      return reply(200, { exempt, member_until: m ? m.until : null, hess_from: db.hessFrom });
+      return reply(200, { exempt: exemptOf(user.id), member_until: m ? m.until : null, hess_from: db.hessFrom });
     }
     if (p === "/rest/v1/rpc/member_list" || p === "/rest/v1/rpc/set_member") {
       if (!user) return reply(401, { message: "JWT manquant" });

@@ -146,9 +146,10 @@ export function App() {
           <Route element={<Gate />}>
             <Route element={<Layout />}>
               <Route index element={<HomePage />} />
+              {/* Pass de combat : la voie gratuite est ouverte à tous, Mode Hess compris. */}
+              <Route path="parcours" element={<ParcoursPage />} />
               {/* Réservé aux adhérents : en Mode Hess, ces pages affichent HessLock (src/components/Hess.tsx). */}
               <Route element={<HessGate />}>
-                <Route path="parcours" element={<ParcoursPage />} />
                 <Route path="rangs" element={<RanksPage />} />
                 <Route path="boutique" element={<ShopPage />} />
                 <Route path="classement" element={<LeaderboardPage />} />

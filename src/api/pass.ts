@@ -1,28 +1,42 @@
-// Pass de combat (30/11, migration 20261130000000_battle_pass.sql) : paliers débloqués par l'XP de la saison,
-// récompenses à réclamer une à une (pièces, coffres, gels de série, skin exclusif au dernier palier).
+// Pass de combat de la saison 2 « Hémato vs Pneumo » (migrations 20261130000000_battle_pass.sql et 20261130010000_battle_pass_v2.sql) :
+// 50 paliers débloqués par l'XP de la saison, deux voies (gratuite pour tous, Légendaire pour les adhérents), une équipe par joueur.
 import { must, supabase } from "../lib/supabase";
 import { invalidate, ME } from "../lib/dataCache";
+
+export type Team = "hemato" | "pneumo";
+export type Track = "free" | "legend";
 
 export type PassReward =
   | { type: "coins"; amount: number }
   | { type: "chest" }
   | { type: "freeze" }
-  | { type: "skin"; item: string };
+  | { type: "title" | "emote"; item: string }
+  | { type: "skin"; item?: string; team?: Record<Team, string> };
 
-export interface PassTier { tier: number; xp: number; reward: PassReward; claimed: boolean }
+export interface PassTier { tier: number; track: Track; xp: number; reward: PassReward; claimed: boolean }
 export interface PassSeason {
-  id: string; title: string; starts_at: string; ends_at: string; claim_until: string; xp: number; tiers: PassTier[];
+  id: string; title: string; starts_at: string; ends_at: string; claim_until: string; xp: number;
+  team: Team | null; legend: boolean; tiers: PassTier[];
 }
 
 export async function myPass(): Promise<PassSeason | null> {
   return (must(await supabase.rpc("my_pass")) ?? null) as PassSeason | null;
 }
 
-/** Réclame un palier atteint ; renvoie la récompense versée (coins_instead si le stock de gels était plein). */
-export async function claimPass(tier: number): Promise<PassReward & { already?: boolean; coins_instead?: number }> {
+/** Réclame un palier atteint ; renvoie la récompense versée (item : objet reçu, coins_instead si le stock de gels était plein). */
+export async function claimPass(tier: number, track: Track): Promise<PassReward & { item?: string; already?: boolean; coins_instead?: number }> {
   try {
-    return must(await supabase.rpc("claim_pass", { p_tier: tier })) as PassReward;
+    return must(await supabase.rpc("claim_pass", { p_tier: tier, p_track: track })) as PassReward;
   } finally {
-    invalidate(ME); // pièces, coffres et gels ont changé
+    invalidate(ME); // pièces, coffres, gels et objets ont changé
   }
+}
+
+/** Choisit l'équipe de la saison (définitif) ; renvoie l'équipe enregistrée. */
+export async function chooseTeam(team: Team): Promise<Team> {
+  return must(await supabase.rpc("choose_team", { p_team: team })) as Team;
+}
+
+export async function teamCounts(): Promise<Record<Team, number>> {
+  return (must(await supabase.rpc("team_counts")) ?? { hemato: 0, pneumo: 0 }) as Record<Team, number>;
 }
