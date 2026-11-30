@@ -145,7 +145,14 @@ export interface Purchase {
   created_at: string;
 }
 
-export type Equipment = Partial<Record<ItemKind, string | null>>;
+// Emplacements équipés : « skin » (avatar) et « frame » (badge) sont tous deux des articles kind « frame » (30/11).
+export type Slot = ItemKind | "skin";
+export type Equipment = Partial<Record<Slot, string | null>>;
+
+/** Un cadre « avatar » (l'emblème remplit le badge) se porte en skin ; les autres cadres sont des badges. */
+export const isSkin = (item?: ShopItem | null) => item?.kind === "frame" && item.style.emblemPos === "avatar";
+/** Emplacement où s'équipe un article. */
+export const slotOf = (item: ShopItem): Slot => (isSkin(item) ? "skin" : item.kind);
 
 export interface Promo {
   id: string;
@@ -175,6 +182,7 @@ export interface LeaderboardRow {
   xp: number;
   answers: number;
   frame: string | null;
+  skin?: string | null;
   title: string | null;
   color: string | null;
   player_id?: string; // pour ouvrir la carte du joueur
@@ -261,8 +269,12 @@ export interface Chest {
   source: string;
   level: number | null;
   title?: string | null;
+  rarity?: ChestRarity | null; // coffres du pass de combat (30/11)
   created_at: string;
 }
+
+/** Rareté des coffres du pass de combat, de la plus commune à la plus rare. */
+export type ChestRarity = "bois" | "argent" | "or" | "legendaire";
 
 export interface ChestReward {
   coins: number;

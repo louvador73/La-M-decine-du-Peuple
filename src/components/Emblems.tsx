@@ -640,6 +640,46 @@ export const EMBLEMS: Record<string, ReactNode> = {
         fill="#f9a8d4" stroke={INK} strokeWidth="1.6" paintOrder="stroke" strokeLinejoin="round" transform="rotate(-4 33 59)">VEMS ✓</text>
     </>
   ),
+  // Le Plongeur des abysses (team Pneumo, pass Légendaire palier 38, pendant de L'Hématologue des ténèbres) : scaphandre
+  // sombre, hublot qui luit, bouteille d'O₂ dans le dos, bulles qui remontent, méduse et rayon de lumière. Dessin original.
+  plongeur_abysses: (
+    <>
+      <defs>
+        <linearGradient id="pla-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0e7490"/><stop offset=".55" stopColor="#083344"/><stop offset="1" stopColor="#020617"/></linearGradient>
+        <linearGradient id="pla-suit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#334155"/><stop offset="1" stopColor="#0f172a"/></linearGradient>
+        <radialGradient id="pla-glass" cx=".4" cy=".35" r=".7"><stop offset="0" stopColor="#a5f3fc"/><stop offset=".6" stopColor="#0891b2"/><stop offset="1" stopColor="#164e63"/></radialGradient>
+        <linearGradient id="pla-tank" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#facc15"/><stop offset="1" stopColor="#a16207"/></linearGradient>
+      </defs>
+      <rect width="64" height="64" fill="url(#pla-bg)"/>
+      <path d="M22 0 L42 0 L54 64 L10 64 Z" fill="#a5f3fc" opacity=".08"/>
+      <g opacity=".75">
+        <path d="M8 22 Q8 15 14 15 Q20 15 20 22 Z" fill="#f0abfc" stroke="#e879f9" strokeWidth=".8"/>
+        <path d="M10 22 q1 5 -1 9M13 22 q0 6 1 10M16 22 q2 5 0 8M18.5 22 q1 4 -1 7" stroke="#f0abfc" strokeWidth=".8" fill="none" strokeLinecap="round"/>
+      </g>
+      <rect x="44" y="20" width="9" height="24" rx="4" fill="url(#pla-tank)" stroke={INK} strokeWidth="1.8"/>
+      <text x="48.5" y="35" textAnchor="middle" fontSize="5.5" fontWeight="900" fontFamily="system-ui, sans-serif" fill={INK}>O₂</text>
+      <rect x="46" y="16" width="5" height="5" rx="1" fill="#94a3b8" stroke={INK} strokeWidth="1.4"/>
+      <path d="M5 66 Q6 49 18 45 L46 45 Q58 49 59 66 Z" fill="url(#pla-suit)" stroke={INK} strokeWidth="2.4" strokeLinejoin="round"/>
+      <path d="M18 45 Q32 52 46 45" fill="none" stroke="#facc15" strokeWidth="2.2"/>
+      <circle cx="22" cy="55" r="1.6" fill="#facc15" stroke={INK} strokeWidth=".8"/><circle cx="42" cy="55" r="1.6" fill="#facc15" stroke={INK} strokeWidth=".8"/>
+      <circle cx="32" cy="29" r="17" fill="#b45309" stroke={INK} strokeWidth="2.4"/>
+      <path d="M17 24 Q20 13 32 12 Q44 13 47 24" fill="none" stroke="#fde68a" strokeWidth="1.6" opacity=".6"/>
+      <circle cx="32" cy="30" r="11" fill="url(#pla-glass)" stroke={INK} strokeWidth="2.2"/>
+      <circle cx="32" cy="30" r="12.6" fill="none" stroke="#facc15" strokeWidth="1.6"/>
+      <g fill="#facc15" stroke={INK} strokeWidth=".8"><circle cx="32" cy="16.6" r="1.4"/><circle cx="45.4" cy="30" r="1.4"/><circle cx="18.6" cy="30" r="1.4"/><circle cx="32" cy="43.4" r="1.4"/></g>
+      <ellipse cx="28" cy="29" rx="2" ry="2.6" fill="#ecfeff"/><ellipse cx="36" cy="29" rx="2" ry="2.6" fill="#ecfeff"/>
+      <circle cx="28.4" cy="29.6" r="1.1" fill={INK}/><circle cx="36.4" cy="29.6" r="1.1" fill={INK}/>
+      <path d="M29 35 q3 2 6 0" stroke={INK} strokeWidth="1.4" fill="none" strokeLinecap="round"/>
+      <path d="M24.5 23.5 q3-3 6-3" stroke="#fff" strokeWidth="1.6" fill="none" strokeLinecap="round" opacity=".85"/>
+      <rect x="28" y="9" width="8" height="5" rx="1.6" fill="#facc15" stroke={INK} strokeWidth="1.4"/>
+      <path d="M30 11.5h4" stroke="#fff7ed" strokeWidth="1.4" strokeLinecap="round"/>
+      <path d="M36 11 L52 2 L60 8 Z" fill="#fef9c3" opacity=".25"/>
+      <path d="M46 16 Q42 10 44 4" stroke="#475569" strokeWidth="2.2" fill="none" strokeLinecap="round"/>
+      <g fill="#a5f3fc" fillOpacity=".25" stroke="#cffafe" strokeWidth=".9">
+        <circle cx="40" cy="7" r="2.4"/><circle cx="36" cy="3" r="1.5"/><circle cx="43" cy="1.5" r="1.1"/><circle cx="9" cy="44" r="1.6"/><circle cx="6" cy="38" r="1"/>
+      </g>
+    </>
+  ),
   // Le Lymphocyte T (exclusif aux coffres) : un lymphocyte (gros noyau violet) en soldat, casque et armure, bouclier « CD4 ».
   lymphocyte_t: (
     <>

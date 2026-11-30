@@ -2,13 +2,14 @@
 // 50 paliers débloqués par l'XP de la saison, deux voies (gratuite pour tous, Légendaire pour les adhérents), une équipe par joueur.
 import { must, supabase } from "../lib/supabase";
 import { invalidate, ME } from "../lib/dataCache";
+import type { ChestRarity } from "../types";
 
 export type Team = "hemato" | "pneumo";
 export type Track = "free" | "legend";
 
 export type PassReward =
   | { type: "coins"; amount: number }
-  | { type: "chest" }
+  | { type: "chest"; rarity?: ChestRarity }
   | { type: "freeze" }
   | { type: "title" | "emote"; item: string }
   | { type: "skin"; item?: string; team?: Record<Team, string> };

@@ -2,7 +2,7 @@
 // côté serveur (migration 20261025050000_shop.sql).
 import { invalidate, load, ME, ME_TTL } from "../lib/dataCache";
 import { must, supabase } from "../lib/supabase";
-import type { Equipment, ItemKind, Purchase, ShopItem } from "../types";
+import type { Equipment, Slot, Purchase, ShopItem } from "../types";
 import { listClaims } from "./quests";
 import { myFlashXp } from "./flash";
 import { myDuelXp } from "./social";
@@ -22,7 +22,7 @@ export async function listBonuses(): Promise<{ id: string; label: string; coins:
 }
 
 export async function getEquipment(): Promise<Equipment> {
-  const rows = must(await supabase.from("equipment").select("frame, title, color, theme, effect, sound")) as Equipment[];
+  const rows = must(await supabase.from("equipment").select("frame, skin, title, color, theme, effect, sound")) as Equipment[];
   return rows[0] ?? {};
 }
 
@@ -30,7 +30,7 @@ export async function buyItem(id: string): Promise<void> {
   try { must(await supabase.rpc("buy_item", { p_item: id })); } finally { invalidate(ME); }
 }
 
-export async function equipItem(kind: ItemKind, id: string | null): Promise<void> {
+export async function equipItem(kind: Slot, id: string | null): Promise<void> {
   try { must(await supabase.rpc("equip_item", { p_kind: kind, p_item: id })); } finally { invalidate(ME); }
 }
 
@@ -40,7 +40,7 @@ export interface Wallet {
   bonuses: string[];
   items: ShopItem[];
   owned: Set<string>;
-  equipped: Partial<Record<ItemKind, ShopItem>>;
+  equipped: Partial<Record<Slot, ShopItem>>;
 }
 
 // Récompenses de passage de niveau : la base calcule le niveau d'après l'XP enregistrée et crée un coffre
@@ -62,7 +62,7 @@ async function fetchWallet(): Promise<Wallet> {
   const [claims, items, purchases, equipment, bonuses, freezes, duelXp, flashXp] = await Promise.all([listClaims(), listItems(), listPurchases(), getEquipment(), listBonuses(), listFreezePrices(), myDuelXp(), myFlashXp().catch(() => 0)]);
   const byId = new Map(items.map((i) => [i.id, i]));
   const equipped: Wallet["equipped"] = {};
-  for (const [kind, id] of Object.entries(equipment) as [ItemKind, string | null][]) {
+  for (const [kind, id] of Object.entries(equipment) as [Slot, string | null][]) {
     const item = id ? byId.get(id) : undefined;
     if (item) equipped[kind] = item;
   }

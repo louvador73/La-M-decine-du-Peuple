@@ -493,12 +493,17 @@ function check(cond, msg) {
     await page.click("[data-team-picker] [data-pick-team=pneumo]");
     await page.waitForSelector(".pass-team[data-team=pneumo]");
     check(backend.db.seasonTeams.some((t) => t.team === "pneumo"), "pass de combat : équipe Pneumo choisie");
+    check(await page.evaluate(() => localStorage.getItem("lmdp-theme-souffle-sang")) === "pneumo", "pass de combat : choisir son équipe applique son thème");
+    check(await page.isVisible(".pass-row[data-tier='6'] [data-track=legend] >> text=Mme Spiromètre")
+      && await page.isVisible(".pass-row[data-tier='5'] [data-track=legend] >> text=Coffre en bois"), "pass de combat : skin de l'équipe Pneumo et coffre en bois sur la carte");
     await shot("12-pass-de-combat");
     await page.click("[data-claim-all]");
     await page.waitForSelector("[data-pass-toast]");
     const mine = backend.db.passClaims.length;
     check(mine >= 6 && backend.db.passClaims.some((c) => c.track === "legend") && backend.db.streak_freezes.length > freezesBefore.length,
       `pass de combat : « Tout récupérer » verse les récompenses des deux voies (${mine} paliers)`);
+    check(backend.db.purchases.some((x) => x.item_id === "cadre-mme-spirometre") && backend.db.chests.some((c) => c.rarity === "bois"),
+      "pass de combat : skin Mme Spiromètre (team Pneumo) et coffre en bois reçus");
     await page.click(".nav >> text=Accueil");
     page.off("request", onRequest);
     check(refetch.library === 0 && refetch.cards === 0 && refetch.attempts === 0,
@@ -1098,6 +1103,7 @@ function check(cond, msg) {
     // Boutique : avec 5 pièces, on peut acheter le titre à 5 mais pas le cadre à 80.
     await page.click(".coins:has-text('5 pièces')");
     await page.waitForSelector("h1:has-text('Boutique')");
+    await page.click(".chip:has-text('Badges')");
     check(await page.isDisabled("[data-item=cadre-president-ecg] .shop-buy"), "un article trop cher ne peut pas être acheté");
     await page.click(".chip:has-text('Titres')");
     await page.click("[data-item=titre-rat-bump] .shop-buy");
@@ -1112,9 +1118,12 @@ function check(cond, msg) {
     check(await page.isVisible("[data-item=effet-bulles-o2] [data-good-burst=o2]"), "boutique saison 2 : onglet Effets avec aperçu à toucher");
     await page.click(".chip:has-text('Sons')");
     check(await page.isVisible("[data-item=son-battement] button:has-text('Écouter')"), "boutique saison 2 : onglet Sons avec bouton Écouter");
-    await page.click(".chip:has-text('Cadres')");
-    check(await page.isVisible("[data-item=cadre-anime-respiration] .player-badge.anim-breath") && !(await page.isVisible("[data-item=cadre-dr-plaquette]")),
-      "boutique saison 2 : cadre animé en vente, skin de la semaine suivante caché avant sa date");
+    await page.click(".chip:has-text('Badges')");
+    check(await page.isVisible("[data-item=cadre-anime-respiration] .player-badge.anim-breath") && !(await page.isVisible("[data-item=cadre-kylian]")),
+      "boutique saison 2 : cadre animé dans les badges, les skins à part");
+    await page.click(".chip:has-text('Skins')");
+    check(await page.isVisible("[data-item=cadre-dr-plaquette] >> text=Pass de combat") && await page.isVisible("[data-item=cadre-kylian]"),
+      "boutique saison 2 : onglet Skins, les skins de saison se débloquent dans le pass de combat");
     await shot("16c-boutique");
     await page.click(".nav >> text=Accueil");
     await page.waitForSelector(".player .title-chip:has-text('Rat de la BUMP')");
@@ -1345,11 +1354,22 @@ function check(cond, msg) {
     await page.click("[data-testid=supporter-gift] >> text=Équiper mon cadre");
     await page.waitForSelector("[data-testid=supporter-gift]", { state: "detached" });
     check(backend.db.equipment.some((e) => e.user_id === donor && e.frame === "cadre-soutien"), "soutien : remerciement sur l'accueil et cadre équipé");
+    // Skin + badge en même temps (30/11) : le skin Kylian s'équipe sans retirer le badge Soutien.
+    backend.db.purchases.push({ user_id: donor, item_id: "cadre-kylian", price: 0, created_at: new Date().toISOString() });
+    await page.goto(`${BASE}/boutique`);
+    await page.click("[data-item=cadre-kylian] button:has-text('Équiper')");
+    await page.waitForSelector("[data-item=cadre-kylian] .shop-on");
+    check(backend.db.equipment.some((e) => e.user_id === donor && e.skin === "cadre-kylian" && e.frame === "cadre-soutien")
+      && await page.isVisible(".shop-preview .player-badge.avatar") && await page.isVisible(".shop-preview .badge-emblem"),
+      "skin + badge : le skin Kylian et le badge Soutien sont portés ensemble");
+    await page.screenshot({ path: path.join(OUT, "21c-skin-badge.png") });
+    backend.db.purchases = backend.db.purchases.filter((x) => !(x.user_id === donor && x.item_id === "cadre-kylian"));
+    backend.db.equipment.forEach((e) => { if (e.user_id === donor) e.skin = null; });
     // On retire le cadre : la suite du test vérifie la boutique d'un joueur qui ne l'a pas.
     backend.db.purchases = backend.db.purchases.filter((x) => !(x.user_id === donor && x.item_id === "cadre-soutien"));
     backend.db.equipment.forEach((e) => { if (e.user_id === donor && e.frame === "cadre-soutien") e.frame = null; });
     check(!(await page.isVisible(".feedback-reply .new-reply")) && !(await page.isVisible(".avis-dot")), "avis : plus de « Nouvelle » ni de pastille à la visite suivante");
-    await page.goto(`${BASE}/boutique`);
+    await page.goto(`${BASE}/boutique?onglet=badges`);
     await page.waitForSelector("[data-item=cadre-soutien]");
     check(await page.isVisible("[data-item=cadre-soutien] >> text=Soutenir"), "soutien : la boutique renvoie vers la page de dons");
 

@@ -3,16 +3,24 @@ import { Link } from "react-router-dom";
 import { openChest } from "../api/chests";
 import { play } from "../lib/fx";
 import { plural } from "../lib/format";
-import type { Chest, ChestReward, ShopItem } from "../types";
+import type { Chest, ChestReward, ShopItem, ChestRarity } from "../types";
 import { Confetti } from "./Celebrate";
 import { LevelBadge } from "./Cosmetics";
 
 // Coffres dessinés : caisse à cadre métallique cloutée, lumière qui s'échappe, posée sur un coussin.
 // Or pour le coffre de niveau, vert canard pour le coffre du jour, bleu glacier avec un trèfle pour le coffre cadeau.
-const LOOK: Record<Chest["kind"], { panel: [string, string]; metal: [string, string]; glow: string; cushion: [string, string]; mark: "star" | "check" | "clover" }> = {
+const LOOK: Record<Chest["kind"], Look> = {
   level: { panel: ["#fde68a", "#f59e0b"], metal: ["#a16207", "#713f12"], glow: "#fef08a", cushion: ["#dc2626", "#7f1d1d"], mark: "star" },
   daily: { panel: ["#99f6e4", "#14b8a6"], metal: ["#475569", "#1e293b"], glow: "#5eead4", cushion: ["#e11d48", "#881337"], mark: "check" },
   gift: { panel: ["#e0f2fe", "#7dd3fc"], metal: ["#64748b", "#334155"], glow: "#67e8f9", cushion: ["#2563eb", "#1e3a8a"], mark: "clover" },
+};
+// Coffres du pass de combat (30/11) : rareté croissante bois → argent → or → légendaire.
+type Look = { panel: [string, string]; metal: [string, string]; glow: string; cushion: [string, string]; mark: "star" | "check" | "clover" | "crown" };
+export const RARITY: Record<ChestRarity, Look & { name: string }> = {
+  bois: { name: "Coffre en bois", panel: ["#d6a56b", "#8b5a2b"], metal: ["#57534e", "#292524"], glow: "#fde68a", cushion: ["#65a30d", "#365314"], mark: "check" },
+  argent: { name: "Coffre en argent", panel: ["#f1f5f9", "#94a3b8"], metal: ["#64748b", "#1e293b"], glow: "#e0f2fe", cushion: ["#2563eb", "#1e3a8a"], mark: "star" },
+  or: { name: "Coffre en or", panel: ["#fef08a", "#eab308"], metal: ["#b45309", "#78350f"], glow: "#fde047", cushion: ["#b91c1c", "#7f1d1d"], mark: "star" },
+  legendaire: { name: "Coffre légendaire", panel: ["#f5d0fe", "#a21caf"], metal: ["#facc15", "#a16207"], glow: "#f0abfc", cushion: ["#4c1d95", "#1e1b4b"], mark: "crown" },
 };
 const INK = "#1e1b2e";
 
@@ -26,7 +34,8 @@ function Stud({ x, y, metal }: { x: number; y: number; metal: [string, string] }
   );
 }
 
-function Mark({ kind }: { kind: "star" | "check" | "clover" }) {
+function Mark({ kind }: { kind: Look["mark"] }) {
+  if (kind === "crown") return <path d="M32.2 51.4l-.8-5 2.6 2.2 2-3.2 2 3.2 2.6-2.2-.8 5z" fill="#fde047" stroke={INK} strokeWidth=".8" strokeLinejoin="round" />;
   if (kind === "star") return <path d="M36 45.6l1 2.2 2.4.3-1.8 1.6.5 2.4-2.1-1.2-2.1 1.2.5-2.4-1.8-1.6 2.4-.3z" fill="#fff" stroke={INK} strokeWidth=".7" />;
   if (kind === "check") return <path d="M33.6 49l1.8 1.8 3.2-3.6" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />;
   return (
@@ -37,11 +46,11 @@ function Mark({ kind }: { kind: "star" | "check" | "clover" }) {
   );
 }
 
-export function ChestArt({ kind, open = false, size = 140 }: { kind: Chest["kind"]; open?: boolean; size?: number }) {
-  const k = LOOK[kind] ?? LOOK.gift;
+export function ChestArt({ kind, rarity, open = false, size = 140 }: { kind: Chest["kind"]; rarity?: ChestRarity | null; open?: boolean; size?: number }) {
+  const k = (rarity && RARITY[rarity]) || LOOK[kind] || LOOK.gift;
   const u = useId().replace(/:/g, "");
   return (
-    <svg className={"chest-art" + (open ? " open" : "")} width={size} height={size * 80 / 72} viewBox="0 0 72 80" aria-hidden="true">
+    <svg className={"chest-art" + (open ? " open" : "") + (rarity ? ` rarity-${rarity}` : "")} width={size} height={size * 80 / 72} viewBox="0 0 72 80" aria-hidden="true">
       <defs>
         <linearGradient id={`pn${u}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={k.panel[0]} /><stop offset="1" stopColor={k.panel[1]} /></linearGradient>
         <linearGradient id={`mt${u}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={k.metal[0]} /><stop offset="1" stopColor={k.metal[1]} /></linearGradient>
@@ -84,7 +93,7 @@ export function ChestCard({ chests, onOpened }: { chests: Chest[]; onOpened: () 
     <>
       {chests.length > 0 && (
         <section className="card chest-card" data-chests={chests.length}>
-          <ChestArt kind={chests[0].kind} size={64} />
+          <ChestArt kind={chests[0].kind} rarity={chests[0].rarity} size={64} />
           <div className="chest-card-text">
             <strong>{chests.length > 1 ? `${chests.length} coffres à ouvrir !` : "Un coffre à ouvrir !"}</strong>
             <span className="muted small">{chests.length > 1 ? "Niveaux atteints et quêtes du jour" : TITLE[chests[0].kind](chests[0])} : pièces, gels de série, et peut-être un skin…</span>
@@ -142,7 +151,7 @@ export function ChestOpener({ chests, onClose }: { chests: Chest[]; onClose: () 
       <div className="celebrate-card chest-box">
         <span className="celebrate-pill">{TITLE[chest.kind](chest)}{list.length > 1 ? ` · ${i + 1}/${list.length}` : ""}</span>
         <button type="button" className={`chest-tap ${phase}`} onClick={open} disabled={phase !== "closed"} aria-label="Ouvrir le coffre">
-          <ChestArt kind={chest.kind} open={phase === "open"} size={180} />
+          <ChestArt kind={chest.kind} rarity={chest.rarity} open={phase === "open"} size={180} />
         </button>
         {phase === "closed" && <p className="chest-hint">Touche le coffre pour l'ouvrir</p>}
         {phase === "opening" && <p className="chest-hint">…</p>}

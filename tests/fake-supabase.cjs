@@ -12,7 +12,8 @@ function createBackend() {
       { id: "effet-bulles-o2", kind: "effect", name: "Bulles d'O₂", description: "Des bulles d'oxygène à chaque bonne réponse.", price: 100, style: { a: "#0ea5e9", b: "#e0f2fe", fx: "o2" }, available: true, position: 40 },
       { id: "son-battement", kind: "sound", name: "Battement", description: "Un boum-boum à chaque bonne réponse.", price: 60, style: { a: "#e11d48", b: "#ffe4e6", sound: "beat" }, available: true, position: 51 },
       { id: "cadre-anime-respiration", kind: "frame", name: "Cadre Respiration", description: "Cadre animé qui respire.", price: 100, style: { a: "#0ea5e9", b: "#e0f2fe", anim: "breath", emblem: "mini_poumons" }, available: true, position: 36 },
-      { id: "cadre-dr-plaquette", kind: "frame", name: "Dr Plaquette", description: "Skin de la semaine prochaine.", price: 150, style: { a: "#7c3aed", b: "#e9d5ff", emblem: "plaquette", emblemPos: "avatar" }, available: true, available_from: "2099-01-01T00:00:00Z", position: 31 },
+      { id: "cadre-dr-plaquette", kind: "frame", name: "Dr Plaquette", description: "Team Hémato · pass Légendaire, palier 6.", price: 0, style: { a: "#7c3aed", b: "#e9d5ff", emblem: "plaquette", emblemPos: "avatar", pass: true, exclusive: true }, available: false, position: 31 },
+      { id: "cadre-mme-spirometre", kind: "frame", name: "Mme Spiromètre", description: "Team Pneumo · pass Légendaire, palier 6.", price: 0, style: { a: "#db2777", b: "#a5f3fc", emblem: "mme_spirometre", emblemPos: "avatar", pass: true, exclusive: true }, available: false, position: 34 },
       { id: "cadre-soutien", kind: "frame", name: "Soutien", description: "Offert aux personnes qui soutiennent le site par un don.", price: 0, style: { a: "#0f766e", b: "#5eead4", emblem: "soutien", exclusive: true }, available: false, position: 0 },
       { id: "cadre-cerebelleux", kind: "frame", name: "Le Cérébelleux", description: "Exclusif : ne s'obtient que dans un coffre 🎁", price: 0, style: { a: "#059669", b: "#a7f3d0", emblem: "cerebelleux", emblemPos: "avatar", exclusive: true, chest: true }, available: false, position: 20 },
       { id: "cadre-pionnier", kind: "frame", name: "Pionnier", description: "Offert aux membres arrivés avant la saison 1.", price: 0, style: { a: "#ca8a04", b: "#fde68a", emblem: "pionnier", exclusive: true }, available: false, position: 0 },
@@ -178,7 +179,8 @@ function createBackend() {
       db.passClaims.push({ user_id: me, season: pass.id, tier: t.tier, track });
       const src = `pass-${pass.id}-${track}-${t.tier}`, at = new Date().toISOString();
       if (t.reward.type === "coins") db.bonuses.push({ user_id: me, id: src, label: `Pass de combat · palier ${t.tier}`, coins: t.reward.amount, created_at: at });
-      else if (t.reward.type === "chest") db.chests.push({ id: randomUUID(), user_id: me, kind: "gift", source: src, title: `Coffre du pass · palier ${t.tier}`, level: null, created_at: at, opened_at: null, reward: null });
+      else if (t.reward.type === "chest") db.chests.push({ id: randomUUID(), user_id: me, kind: "gift", source: src, rarity: t.reward.rarity ?? null,
+        title: `${{ bois: "Coffre en bois", argent: "Coffre en argent", or: "Coffre en or", legendaire: "Coffre légendaire" }[t.reward.rarity] ?? "Coffre du pass"} · palier ${t.tier}`, level: null, created_at: at, opened_at: null, reward: null });
       else if (t.reward.type === "freeze") db.streak_freezes.push({ id: db.streak_freezes.length + 1, user_id: me, price: 0, bought_at: at, used_on: null });
       else db.purchases.push({ user_id: me, item_id: item, price: 0, created_at: at });
       return { ...t.reward, item };
@@ -221,7 +223,8 @@ function createBackend() {
     open_chest: (me, b) => {
       const c = db.chests.find((x) => x.id === b.p_chest && x.user_id === me) || fail("Coffre introuvable");
       if (c.opened_at) return c.reward;
-      const coins = c.kind === "level" ? Math.min(10, 5 + Math.floor((c.level - 1) / 2)) : c.kind === "gift" ? 20 : 10;
+      const coins = c.rarity ? { bois: 15, argent: 35, or: 80, legendaire: 200 }[c.rarity]
+        : c.kind === "level" ? Math.min(10, 5 + Math.floor((c.level - 1) / 2)) : c.kind === "gift" ? 20 : 10;
       const reward = { coins, jackpot: false };
       const rig = db.chestRig; db.chestRig = null;
       if (rig?.skin) {
@@ -311,7 +314,15 @@ function createBackend() {
       : level === "P2" ? "p2" : m && Date.parse(m.until) > Date.now() ? "adherent" : null;
   }
   // Pass de combat v2 : même règle que la migration 20261130010000_battle_pass_v2.sql (50 paliers, voies gratuite et Légendaire).
+  // Coffres de rareté croissante et skins de saison selon l'équipe (migration 20261130120000_skin_slot_pass_skins.sql).
+  const PASS_CHESTS = { free: { 10: "bois", 20: "argent", 30: "or", 40: "legendaire" }, legend: { 5: "bois", 15: "argent", 25: "argent", 35: "or", 45: "legendaire" } };
+  const PASS_SKINS = {
+    free: { 12: { hemato: "cadre-globule-rouge", pneumo: "cadre-pneumologue-fou" } },
+    legend: { 6: { hemato: "cadre-dr-plaquette", pneumo: "cadre-mme-spirometre" }, 38: { hemato: "cadre-hematologue-tenebres", pneumo: "cadre-plongeur-abysses" } },
+  };
   function passReward(k, track) {
+    if (PASS_CHESTS[track][k]) return { type: "chest", rarity: PASS_CHESTS[track][k] };
+    if (PASS_SKINS[track][k]) return { type: "skin", team: PASS_SKINS[track][k] };
     if (track === "free") return k === 50 ? { type: "title", item: "titre-legende-s2" } : k === 25 ? { type: "title", item: "titre-survivant-s2" }
       : k % 10 === 0 ? { type: "chest" } : [15, 35].includes(k) ? { type: "freeze" } : { type: "coins", amount: 8 + 2 * Math.floor(k / 5) };
     return k === 50 ? { type: "skin", team: { hemato: "cadre-hemoglobine", pneumo: "cadre-souffle" } } : k === 30 ? { type: "skin", item: "cadre-erythro-heros" }
@@ -839,7 +850,7 @@ function createBackend() {
         month_answers: att.filter((a) => Date.parse(a.created_at) >= monthStart.getTime()).length,
         active_days: new Set(att.map((a) => parisDay(a.created_at))).size, favorite_ue: null,
         duels_played: duels.filter((d) => d.finished_at).length, duels_won: duels.filter((d) => d.winner === pl.id).length,
-        frame: eq.frame ?? null, title: eq.title ?? null, color: eq.color ?? null,
+        frame: eq.frame ?? null, skin: eq.skin ?? null, title: eq.title ?? null, color: eq.color ?? null,
         achievements: db.user_achievements.filter((x) => x.user_id === pl.id).map((x) => x.id),
       });
     }
@@ -898,11 +909,15 @@ function createBackend() {
         db.purchases.push(row);
         return reply(200, row);
       }
-      const owned = db.purchases.some((x) => x.user_id === user.id && x.item_id === body.p_item
-        && db.shop_items.find((i) => i.id === x.item_id)?.kind === body.p_kind);
+      // Skin (avatar) et badge (autre cadre) : deux emplacements pour des articles kind « frame » (30/11).
+      const it = db.shop_items.find((i) => i.id === body.p_item);
+      const isAvatar = it?.style?.emblemPos === "avatar";
+      const owned = db.purchases.some((x) => x.user_id === user.id && x.item_id === body.p_item)
+        && it?.kind === (body.p_kind === "skin" ? "frame" : body.p_kind)
+        && !(body.p_kind === "skin" && !isAvatar) && !(body.p_kind === "frame" && isAvatar);
       if (body.p_item !== null && !owned) return reply(400, { message: "Tu ne possèdes pas cet article" });
       let eq = db.equipment.find((e) => e.user_id === user.id);
-      if (!eq) { eq = { user_id: user.id, frame: null, title: null, color: null, theme: null, effect: null, sound: null }; db.equipment.push(eq); }
+      if (!eq) { eq = { user_id: user.id, frame: null, skin: null, title: null, color: null, theme: null, effect: null, sound: null }; db.equipment.push(eq); }
       eq[body.p_kind] = body.p_item;
       return reply(200, eq);
     }
@@ -941,7 +956,7 @@ function createBackend() {
           is_me: x.id === me.id, name: x.display_name || x.username, player_id: x.id,
           promo: db.promos.find((pr) => pr.id === x.promo_id)?.name ?? null,
           xp: answers.reduce((n, a) => n + 10 + Math.round(10 * Number(a.score)), 0) + quests.reduce((n, c) => n + c.xp, 0),
-          answers: answers.length, frame: eq.frame ?? null, title: eq.title ?? null, color: eq.color ?? null,
+          answers: answers.length, frame: eq.frame ?? null, skin: eq.skin ?? null, title: eq.title ?? null, color: eq.color ?? null,
           // XP totale (toutes les réponses + quêtes), comme total_xp en SQL : sert au grade affiché.
           total_xp: db.attempts.filter((a) => a.user_id === x.id).reduce((n, a) => n + 10 + Math.round(10 * Number(a.score)), 0)
             + db.quest_claims.filter((c) => c.user_id === x.id).reduce((n, c) => n + c.xp, 0),

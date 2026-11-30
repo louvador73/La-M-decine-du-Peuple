@@ -2172,3 +2172,10 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
 @keyframes season-pop { from { transform: scale(.85); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .season-start-vs span, .season-start-card { animation: none !important; } }
 @media (max-width: 480px) { .pass-row, .pass-cols { grid-template-columns: 1fr 56px 1fr; } .pass-reward { min-height: 84px; } }
+
+/* Coffres de rareté du pass de combat (30/11) */
+.chest-art.rarity-or { filter: drop-shadow(0 0 6px rgb(250 204 21 / 55%)); }
+.chest-art.rarity-legendaire { filter: drop-shadow(0 0 8px rgb(232 121 249 / 75%)); animation: chest-legend 2.4s ease-in-out infinite; }
+@keyframes chest-legend { 0%, 100% { filter: drop-shadow(0 0 6px rgb(232 121 249 / 60%)); } 50% { filter: drop-shadow(0 0 14px rgb(250 204 21 / 85%)); } }
+@media (prefers-reduced-motion: reduce) { .chest-art.rarity-legendaire { animation: none; } }
+.pass-reward-icon .chest-art { display: block; }

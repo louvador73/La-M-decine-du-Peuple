@@ -28,7 +28,7 @@ import { currentMonth, monthLabel, prevMonth, recapMonths } from "../lib/recap";
 import { play } from "../lib/fx";
 import { levelFor, rankFor, xpFor } from "../lib/game";
 import { TeamPickScreen } from "../components/TeamPick";
-import { BloodCells, SeasonThemeChip, SeasonThemeIntro, XpBar, seasonThemeAvailable } from "../components/SeasonTheme";
+import { BloodCells, SeasonThemeChip, XpBar, seasonThemeAvailable } from "../components/SeasonTheme";
 import { newsFor } from "../lib/news";
 import { isDue } from "../lib/srs";
 import { useAsync } from "../lib/useAsync";
@@ -171,11 +171,11 @@ export function HomePage() {
       </div>
       {pop === "streak" && <div className="home-pop"><StreakCard s={streak} /></div>}
       {pop === "news" && <NewsPanel items={news} seen={newsSeen} />}
-      {seasonTheme && <SeasonThemeIntro />}
+      {/* Le thème vient du choix de l'équipe (TeamPickScreen) : plus de carte de présentation des thèmes (30/11). */}
       <TeamPickScreen />
 
       <section className="player" style={equipped.color ? { "--badge-a": equipped.color.style.a, "--badge-b": equipped.color.style.b } as CSSProperties : undefined}>
-        <LevelBadge level={level} frame={equipped.frame} color={equipped.color} />
+        <LevelBadge level={level} frame={equipped.frame} skin={equipped.skin} color={equipped.color} />
         <div className="player-main">
           <Link to="/rangs" className="player-rank">{rankFor(level)} · niveau {level}</Link>
           <h1 className="player-name">Bonjour {name} <TitleChip title={equipped.title} /></h1>
@@ -386,7 +386,7 @@ function WelcomePack({ equipped }: { equipped: boolean }) {
         </span>
       </div>
       <div className="welcome-actions">
-        {!equipped && <Link className="btn primary" to="/boutique">Équiper mon cadre</Link>}
+        {!equipped && <Link className="btn primary" to="/boutique?onglet=badges">Équiper mon cadre</Link>}
         <button type="button" className="link" onClick={close}>Fermer</button>
       </div>
     </section>

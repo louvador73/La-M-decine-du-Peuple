@@ -17,6 +17,7 @@ export interface PlayerCard {
   duels_played: number;
   duels_won: number;
   frame: string | null;
+  skin?: string | null;
   title: string | null;
   color: string | null;
   achievements: string[];

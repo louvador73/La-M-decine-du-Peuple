@@ -63,7 +63,7 @@ export function PlayerPage() {
       <button type="button" className="link" onClick={() => navigate(-1)}>← Retour</button>
       <section className="card player-card" data-player={card.name}>
         <div className="player-card-top">
-          <LevelBadge level={level} size={96} frame={frame} color={card.color ? items.get(card.color) : undefined} />
+          <LevelBadge level={level} size={96} frame={frame} skin={card.skin ? items.get(card.skin) : undefined} color={card.color ? items.get(card.color) : undefined} />
           <div>
             <h1 className="player-card-name">{card.name}{card.is_me && <span className="muted small"> (toi)</span>}</h1>
             <TitleChip title={card.title ? items.get(card.title) : undefined} />

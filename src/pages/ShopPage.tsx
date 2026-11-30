@@ -11,12 +11,14 @@ import { Chips, ErrorBox, Spinner } from "../components/ui";
 import { plural } from "../lib/format";
 import { SUPPORT_FRAME } from "../lib/support";
 import { useAsync } from "../lib/useAsync";
-import type { ItemKind, ShopItem } from "../types";
+import { isSkin, slotOf, type ItemKind, type ShopItem } from "../types";
 
 // « gels » : les gels de série, consommables, à côté des cosmétiques.
-type Tab = ItemKind | "gels";
+// Les cadres sont rangés en deux onglets (30/11) : « Skins » (avatars) et « Badges » (cadres à emblème), qui se portent ensemble.
+type Tab = Exclude<ItemKind, "frame"> | "skin" | "badge" | "gels";
 const KINDS: [Tab, string][] = [
-  ["frame", "Cadres"],
+  ["skin", "Skins"],
+  ["badge", "Badges"],
   ["title", "Titres"],
   ["color", "Couleurs"],
   ["effect", "Effets"],
@@ -65,7 +67,7 @@ export function ShopPage() {
     return { wallet, streak };
   }, []);
   const [params] = useSearchParams();
-  const [kind, setKind] = useState<Tab>(params.get("onglet") === "gels" ? "gels" : "frame");
+  const [kind, setKind] = useState<Tab>(params.get("onglet") === "gels" ? "gels" : params.get("onglet") === "badges" ? "badge" : "skin");
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
 
@@ -92,10 +94,10 @@ export function ShopPage() {
     try {
       if (action === "buy") {
         await buyItem(item.id);
-        await equipItem(item.kind, item.id);
+        await equipItem(slotOf(item), item.id);
         setMessage({ ok: true, text: `${item.name} acheté et équipé !` });
       } else {
-        await equipItem(item.kind, action === "equip" ? item.id : null);
+        await equipItem(slotOf(item), action === "equip" ? item.id : null);
         setMessage(null);
       }
       reload();
@@ -108,7 +110,8 @@ export function ShopPage() {
 
   // Les articles programmés restent cachés jusqu'à leur date de mise en vente.
   const now = Date.now();
-  const shown = items.filter((i) => i.kind === kind && (owned.has(i.id) || !i.available_from || Date.parse(i.available_from) <= now));
+  const inTab = (i: ShopItem) => kind === "skin" ? isSkin(i) : kind === "badge" ? i.kind === "frame" && !isSkin(i) : i.kind === kind;
+  const shown = items.filter((i) => inTab(i) && (owned.has(i.id) || !i.available_from || Date.parse(i.available_from) <= now));
 
   return (
     <>
@@ -118,7 +121,7 @@ export function ShopPage() {
       </div>
 
       <section className="card shop-preview" style={equipped.color ? { "--badge-a": equipped.color.style.a, "--badge-b": equipped.color.style.b } as CSSProperties : undefined}>
-        <LevelBadge level="★" frame={equipped.frame} color={equipped.color} />
+        <LevelBadge level="★" frame={equipped.frame} skin={equipped.skin} color={equipped.color} />
         <div>
           <div className="muted small">Ton profil</div>
           <div className="player-name">{profile?.display_name || profile?.username} <TitleChip title={equipped.title} /></div>
@@ -151,7 +154,7 @@ export function ShopPage() {
       <div className="shop-grid">
         {shown.map((item) => {
           const has = owned.has(item.id);
-          const on = equipped[item.kind]?.id === item.id;
+          const on = equipped[slotOf(item)]?.id === item.id;
           return (
             <article key={item.id} className={`shop-item${on ? " equipped" : ""}${item.available || has ? "" : " soon"}`} data-item={item.id}>
               <div className="shop-visual"><Preview item={item} /></div>

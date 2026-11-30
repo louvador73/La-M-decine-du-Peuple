@@ -62,7 +62,11 @@ export function TeamPickScreen() {
   const [hidden, setHidden] = useState(() => { try { return sessionStorage.getItem(later) === "1"; } catch { return false; } });
   const { data: pass } = useAsync(() => load(`${ME}pass`, myPass, ME_TTL), [profile?.id]);
   useEffect(() => {
-    if (pass?.team) { try { localStorage.setItem(TEAM_KEY, pass.team); } catch { /* rien */ } }
+    // Équipe choisie sur un autre appareil : on la retient ici et son thème s'applique tout de suite.
+    if (pass?.team && storedTeam() !== pass.team) {
+      try { localStorage.setItem(TEAM_KEY, pass.team); } catch { /* rien */ }
+      setSeasonTheme(pass.team);
+    }
   }, [pass?.team]);
   if (hidden || !pass || pass.team || Date.now() < Date.parse(pass.starts_at)) return null;
   const close = () => { try { sessionStorage.setItem(later, "1"); } catch { /* rien */ } setHidden(true); };

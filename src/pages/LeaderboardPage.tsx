@@ -221,7 +221,7 @@ export function LeaderboardPage() {
 function Avatar({ row, items, size }: { row: LeaderboardRow; items: Map<string, ShopItem>; size: number }) {
   return (
     <LevelBadge level={row.name.charAt(0).toUpperCase()} size={size}
-      frame={row.frame ? items.get(row.frame) : undefined} color={row.color ? items.get(row.color) : undefined} />
+      frame={row.frame ? items.get(row.frame) : undefined} skin={row.skin ? items.get(row.skin) : undefined} color={row.color ? items.get(row.color) : undefined} />
   );
 }
 
