@@ -494,6 +494,8 @@ function check(cond, msg) {
     await page.waitForSelector(".pass-team[data-team=pneumo]");
     check(backend.db.seasonTeams.some((t) => t.team === "pneumo"), "pass de combat : équipe Pneumo choisie");
     check(await page.evaluate(() => localStorage.getItem("lmdp-theme-souffle-sang")) === "pneumo", "pass de combat : choisir son équipe applique son thème");
+    check(await page.isVisible(".pass-zone[data-zone='5'] >> text=Plèvre") && await page.isVisible(".pass-zone[data-zone='4'] >> text=L'Embolie pulmonaire"),
+      "pass de combat : les zones suivent l'équipe (Team Pneumo : Trachée → Plèvre)");
     check(await page.isVisible(".pass-row[data-tier='6'] [data-track=legend] >> text=Mme Spiromètre")
       && await page.isVisible(".pass-row[data-tier='5'] [data-track=legend] >> text=Coffre en bois"), "pass de combat : skin de l'équipe Pneumo et coffre en bois sur la carte");
     await shot("12-pass-de-combat");

@@ -21,6 +21,23 @@ export const ZONES = [
   { name: "Capillaires", icon: "🩸", color: "#f43f5e", boss: "Le Caillot", bossIcon: "🧱" },
   { name: "Moelle osseuse", icon: "🦴", color: "#9f1239", boss: "La Blaste maléfique", bossIcon: "👾" },
 ];
+// Zones selon l'équipe (30/11, demande de Lounis) : la carte suit le thème du camp choisi ; sans équipe, la carte mixte ci-dessus.
+export const TEAM_ZONES: Record<Team, typeof ZONES> = {
+  pneumo: [
+    { name: "Trachée", icon: "🌬️", color: "#7dd3fc", boss: "Le Bouchon muqueux", bossIcon: "🟢" },
+    { name: "Bronches", icon: "🌿", color: "#38bdf8", boss: "Le Bronchospasme", bossIcon: "🌪️" },
+    { name: "Alvéoles", icon: "🫧", color: "#0ea5e9", boss: "L'Œdème alvéolaire", bossIcon: "💧" },
+    { name: "Capillaires pulmonaires", icon: "🫁", color: "#0284c7", boss: "L'Embolie pulmonaire", bossIcon: "🧱" },
+    { name: "Plèvre", icon: "🎈", color: "#075985", boss: "Le Pneumothorax", bossIcon: "💥" },
+  ],
+  hemato: [
+    { name: "Moelle osseuse", icon: "🦴", color: "#fda4af", boss: "La Blaste maléfique", bossIcon: "👾" },
+    { name: "Sang circulant", icon: "🩸", color: "#fb7185", boss: "L'Hémolyse", bossIcon: "💔" },
+    { name: "Rate", icon: "🫘", color: "#f43f5e", boss: "La Splénomégalie géante", bossIcon: "🎈" },
+    { name: "Ganglions", icon: "🔮", color: "#e11d48", boss: "Le Lymphome", bossIcon: "👹" },
+    { name: "Coagulation", icon: "🧪", color: "#9f1239", boss: "Le Caillot", bossIcon: "🧱" },
+  ],
+};
 
 const frame = (id: string, name: string, a: string, b: string, emblem: string): ShopItem => ({
   id, kind: "frame", name, description: "", price: 0, available: false, position: 0,
@@ -171,7 +188,7 @@ function PassView({ pass, busy, toast, err, onClaim, onTeam }: {
       </section>
 
       <div className="pass-cols muted small" aria-hidden="true"><span>Gratuit</span><span /><span>👑 Légendaire</span></div>
-      {ZONES.map((z, zi) => (
+      {(pass.team ? TEAM_ZONES[pass.team] : ZONES).map((z, zi) => (
         <section key={z.name} className="pass-zone" style={{ "--zone": z.color } as CSSProperties} data-zone={zi + 1}>
           <header className="pass-zone-head">
             <span className="pass-zone-icon">{z.icon}</span>
