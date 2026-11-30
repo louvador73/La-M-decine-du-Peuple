@@ -1133,6 +1133,11 @@ function check(cond, msg) {
     await page.click(".chip:has-text('Skins')");
     check(await page.isVisible("[data-item=cadre-dr-plaquette] >> text=Pass de combat") && await page.isVisible("[data-item=cadre-kylian]"),
       "boutique saison 2 : onglet Skins, les skins de saison se débloquent dans le pass de combat");
+    check(await page.getAttribute(".shop-section >> nth=0", "data-section") === "pass" && await page.isVisible(".shop-section[data-section=autres] [data-item=cadre-kylian]"),
+      "boutique : rayons, le pass de combat en premier");
+    await page.click(".chip:has-text('Badges')");
+    check(!(await page.isVisible("[data-item=cadre-pionnier]")), "boutique : cadre Pionnier masqué pour qui ne l'a pas");
+    await page.click(".chip:has-text('Skins')");
     await shot("16c-boutique");
     await page.click(".nav >> text=Accueil");
     await page.waitForSelector(".player .title-chip:has-text('Rat de la BUMP')");

@@ -2182,3 +2182,7 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
 
 /* Ancrage : retirer d'un coup une matière ou un SEPI (30/11) */
 .anchor-clear { margin-top: 10px; }
+
+/* Rayons de la boutique (30/11) */
+.shop-section + .shop-section { margin-top: 18px; }
+.shop-section-title { font-size: 16px; font-weight: 900; margin: 14px 0 2px; }

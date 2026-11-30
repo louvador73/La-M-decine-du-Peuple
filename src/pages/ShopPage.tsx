@@ -27,6 +27,19 @@ const KINDS: [Tab, string][] = [
   ["gels", "Gels de série"],
 ];
 
+// Rayons de la boutique (30/11, demande de Lounis) : le pass de combat en tout premier, puis les profs, les étudiants,
+// les exclusifs des coffres et le reste. Un rayon vide n'est pas affiché.
+const SECTIONS: { id: string; title: string; test: (i: ShopItem) => boolean }[] = [
+  { id: "pass", title: "🏆 Pass de combat", test: (i) => !!i.style.pass },
+  { id: "profs", title: "👨‍🏫 Profs", test: (i) => ["cadre-baddie", "cadre-la-barriere", "cadre-belier"].includes(i.id) },
+  { id: "etudiants", title: "🎓 Étudiants", test: (i) => ["cadre-oussama", "cadre-oussama-saiyan"].includes(i.id) },
+  { id: "coffres", title: "🎁 Dans les coffres", test: (i) => !!i.style.chest },
+  { id: "autres", title: "✨ Autres", test: () => true },
+];
+const sectionOf = (i: ShopItem) => SECTIONS.find((s) => s.test(i))!.id;
+// Masqués pour l'instant (30/11) : les cadres du début. Ceux qui les possèdent les voient toujours pour les équiper.
+const HIDDEN = new Set(["cadre-67ers", "cadre-pionnier"]);
+
 // Aperçu d'un article : le badge ou le titre tel qu'il apparaîtra sur l'accueil.
 function Preview({ item }: { item: ShopItem }) {
   if (item.kind === "effect" && item.style.fx) return <EffectPreview item={item} />;
@@ -111,7 +124,8 @@ export function ShopPage() {
   // Les articles programmés restent cachés jusqu'à leur date de mise en vente.
   const now = Date.now();
   const inTab = (i: ShopItem) => kind === "skin" ? isSkin(i) : kind === "badge" ? i.kind === "frame" && !isSkin(i) : i.kind === kind;
-  const shown = items.filter((i) => inTab(i) && (owned.has(i.id) || !i.available_from || Date.parse(i.available_from) <= now));
+  const shown = items.filter((i) => inTab(i) && (owned.has(i.id) || (!HIDDEN.has(i.id) && (!i.available_from || Date.parse(i.available_from) <= now))));
+  const groups = SECTIONS.map((s) => ({ ...s, list: shown.filter((i) => sectionOf(i) === s.id) })).filter((g) => g.list.length);
 
   return (
     <>
@@ -151,8 +165,11 @@ export function ShopPage() {
           </article>
         </div>
       ) : (
+      groups.map((g) => (
+      <section key={g.id} className="shop-section" data-section={g.id}>
+        {groups.length > 1 && <h2 className="shop-section-title">{g.title}</h2>}
       <div className="shop-grid">
-        {shown.map((item) => {
+        {g.list.map((item) => {
           const has = owned.has(item.id);
           const on = equipped[slotOf(item)]?.id === item.id;
           return (
@@ -179,6 +196,8 @@ export function ShopPage() {
           );
         })}
       </div>
+      </section>
+      ))
       )}
     </>
   );
