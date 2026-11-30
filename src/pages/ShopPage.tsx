@@ -138,7 +138,7 @@ export function ShopPage() {
               ) : item.id === SUPPORT_FRAME ? (
                 <Link className="btn small-btn primary" to="/soutenir">💚 Soutenir</Link>
               ) : !item.available ? (
-                <span className="btn small-btn" aria-disabled="true">{item.style.chest ? "🎁 Dans les coffres" : item.style.exclusive ? "Exclusif" : "Bientôt"}</span>
+                <span className="btn small-btn" aria-disabled="true">{item.style.chest ? "🎁 Dans les coffres" : item.style.pass ? "🏆 Pass de combat" : item.style.exclusive ? "Exclusif" : "Bientôt"}</span>
               ) : (
                 <button type="button" className="btn small-btn shop-buy" disabled={busy !== null || coins < item.price}
                   onClick={() => act(item, "buy")}>

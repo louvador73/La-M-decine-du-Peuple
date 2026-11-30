@@ -17,7 +17,7 @@ function createBackend() {
       { id: "titre-67ers", kind: "title", name: "67ers", description: "Fierté du Bas-Rhin.", price: 30, style: { a: "#b91c1c" }, available: true, position: 8 },
       { id: "theme-crous", kind: "theme", name: "Abonné du Crous", description: "Bientôt disponible.", price: 150, style: { a: "#0369a1", b: "#7dd3fc" }, available: false, position: 2 },
     ],
-    purchases: [], equipment: [], memberships: [], hessFrom: "2099-01-01T00:00:00Z", invite_links: [], user_achievements: [], chests: [], season_ends: [], season_results: [],
+    purchases: [], equipment: [], memberships: [], hessFrom: "2099-01-01T00:00:00Z", invite_links: [], user_achievements: [], chests: [], passClaims: [], season_ends: [], season_results: [],
     promos: [{ id: randomUUID(), name: "D1 2026-2027", created_at: new Date().toISOString() }],
     leaderboard_prizes: [{ rank: 1, label: "Un Collège (livre de médecine) au choix", image: "/lots/college-neurologie.jpg" }, { rank: 2, label: "Lot surprise" }, { rank: 3, label: "Lot surprise" }] };
   const users = new Map(); // email → { id, password }
@@ -153,6 +153,22 @@ function createBackend() {
       return { other_progress: d[mineC ? "opponent_progress" : "challenger_progress"] || 0,
         other_finished: (mineC ? d.opponent_score : d.challenger_score) !== null, total: d.question_ids.length };
     },
+    // Pass de combat : même règle que my_pass() / claim_pass() (migration 20261130000000_battle_pass.sql). La saison commence
+    // à db.passStart (la veille par défaut) ; l'XP = réponses depuis le début (sans le dédoublonnage par jour) + db.passBonusXp.
+    my_pass: (me) => passOf(me),
+    claim_pass: (me, b) => {
+      const pass = passOf(me);
+      const t = pass.tiers.find((x) => x.tier === b.p_tier) || fail("Palier introuvable");
+      if (pass.xp < t.xp) fail("Palier pas encore atteint");
+      if (db.passClaims.some((c) => c.user_id === me && c.tier === t.tier)) return { ...t.reward, already: true };
+      db.passClaims.push({ user_id: me, season: pass.id, tier: t.tier });
+      const src = `pass-${pass.id}-${t.tier}`, at = new Date().toISOString();
+      if (t.reward.type === "coins") db.bonuses.push({ user_id: me, id: src, label: `Pass de combat · palier ${t.tier}`, coins: t.reward.amount, created_at: at });
+      if (t.reward.type === "chest") db.chests.push({ id: randomUUID(), user_id: me, kind: "gift", source: src, title: `Coffre du pass · palier ${t.tier}`, level: null, created_at: at, opened_at: null, reward: null });
+      if (t.reward.type === "freeze") db.streak_freezes.push({ id: db.streak_freezes.length + 1, user_id: me, price: 0, bought_at: at, used_on: null });
+      if (t.reward.type === "skin") db.purchases.push({ user_id: me, item_id: t.reward.item, price: 0, created_at: at });
+      return t.reward;
+    },
     // Passage de niveau : un coffre par niveau, même règle que claim_level_rewards() (migration 20261124020000_chests.sql).
     claim_level_rewards: (me) => {
       const xp = db.attempts.filter((a) => a.user_id === me).reduce((n, a) => n + 10 + Math.round(10 * a.score), 0)
@@ -271,6 +287,16 @@ function createBackend() {
       return { day, state: active.has(day) ? "done" : frozen.has(day) ? "frozen" : day === t ? "today" : "missed" };
     });
     return { streak: n, today_done: active.has(t), best: Math.max(best, n), freezes: mine.filter((f) => !f.used_on).length, price: 40, days };
+  }
+  function passOf(me) {
+    const start = db.passStart || new Date(Date.now() - 86400000).toISOString();
+    const xp = db.attempts.filter((a) => a.user_id === me && a.created_at >= start).reduce((n, a) => n + 10 + Math.round(10 * Number(a.score)), 0) + (db.passBonusXp || 0);
+    const tiers = Array.from({ length: 40 }, (_, i) => {
+      const k = i + 1;
+      const reward = k === 40 ? { type: "skin", item: "cadre-erythro-heros" } : k % 5 === 0 ? { type: "chest" } : k % 10 === 3 ? { type: "freeze" } : { type: "coins", amount: 10 + 2 * Math.floor(k / 5) };
+      return { tier: k, xp: Math.round(50000 * Math.pow(k / 40, 1.35) / 50) * 50, reward, claimed: db.passClaims.some((c) => c.user_id === me && c.tier === k) };
+    });
+    return { id: "saison-2", title: "Pass de combat · Saison 2 (pneumo-hémato)", starts_at: start, ends_at: "2027-03-01T00:00:00+01:00", claim_until: "2027-03-08T00:00:00+01:00", xp, tiers };
   }
   function dailyQuests(userId) {
     const isToday = (r) => r.user_id === userId && new Date(r.created_at).toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" }) === today();
