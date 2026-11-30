@@ -448,6 +448,35 @@ export const EMBLEMS: Record<string, ReactNode> = {
       <text x="52" y="11"  textAnchor="middle" fontSize="7" fontWeight="900" fontFamily="'Arial Black', Impact, system-ui, sans-serif" fill="#fde047" stroke={INK} strokeWidth="1.5" paintOrder="stroke" strokeLinejoin="round" transform="rotate(8 52 9)">héhé</text>
     </>
   ),
+  // Érythro-Héros (30/11, skin du dernier palier du pass de combat de la saison 2, pneumo-hémato) : globule rouge
+  // biconcave en héros, cape rouge, poumons roses en guise d'ailes, bulle « O₂ ». Dessin original.
+  erythro: (
+    <>
+      <defs>
+        <radialGradient id="ery-bg" cx=".5" cy=".4" r=".7"><stop offset="0" stopColor="#fff1f2"/><stop offset="1" stopColor="#fecdd3"/></radialGradient>
+        <radialGradient id="ery-cell" cx=".45" cy=".4" r=".65"><stop offset="0" stopColor="#f87171"/><stop offset="1" stopColor="#b91c1c"/></radialGradient>
+        <linearGradient id="ery-lung" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fbcfe8"/><stop offset="1" stopColor="#f472b6"/></linearGradient>
+      </defs>
+      <rect width="64" height="64" fill="url(#ery-bg)"/>
+      <path d="M32 6l2 4 4.4.6-3.2 3 .8 4.4L32 16l-4 2 .8-4.4-3.2-3 4.4-.6z" fill="#fde047" stroke={INK} strokeWidth="1.3" strokeLinejoin="round"/>
+      <path d="M17 30 Q10 44 8 62 L56 62 Q54 44 47 30 Z" fill="#dc2626" stroke={INK} strokeWidth="2.4" strokeLinejoin="round"/>
+      <path d="M20 36 Q15 48 14 60M44 36 Q49 48 50 60" stroke="#991b1b" strokeWidth="1.4" fill="none" strokeLinecap="round"/>
+      <path d="M15 27 Q6 22 3 31 Q1 41 6 46 Q10 49 14 45 Q17 41 17 34 Z" fill="url(#ery-lung)" stroke={INK} strokeWidth="2" strokeLinejoin="round"/>
+      <path d="M49 27 Q58 22 61 31 Q63 41 58 46 Q54 49 50 45 Q47 41 47 34 Z" fill="url(#ery-lung)" stroke={INK} strokeWidth="2" strokeLinejoin="round"/>
+      <path d="M13 31q-4 4-5 10M10 34q-1 4 1 7M51 31q4 4 5 10M54 34q1 4-1 7" stroke="#be185d" strokeWidth="1" fill="none" strokeLinecap="round"/>
+      <ellipse cx="32" cy="35" rx="17" ry="15" fill="url(#ery-cell)" stroke={INK} strokeWidth="2.6"/>
+      <ellipse cx="32" cy="36" rx="9" ry="7.5" fill="#ef4444" opacity=".55"/>
+      <path d="M20 28q4-6 11-7" stroke="#fff" strokeWidth="2" opacity=".55" fill="none" strokeLinecap="round"/>
+      <path d="M23 31.5l5.5 1.6M41 31.5l-5.5 1.6" stroke={INK} strokeWidth="2" strokeLinecap="round"/>
+      <circle cx="26.5" cy="35.5" r="2.4" fill={INK}/><circle cx="37.5" cy="35.5" r="2.4" fill={INK}/>
+      <circle cx="27.3" cy="34.7" r=".8" fill="#fff"/><circle cx="38.3" cy="34.7" r=".8" fill="#fff"/>
+      <path d="M27 41q5 4 10 0" stroke={INK} strokeWidth="2" fill="#7f1d1d" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M17 30q15 6 30 0" stroke="#fde047" strokeWidth="2.4" fill="none" strokeLinecap="round"/>
+      <circle cx="53" cy="14" r="7" fill="#e0f2fe" stroke={INK} strokeWidth="1.6"/>
+      <text x="53" y="16.6" textAnchor="middle" fontSize="7" fontWeight="900" fontFamily="system-ui, sans-serif" fill="#0369a1">O₂</text>
+      <circle cx="45" cy="21" r="2" fill="#e0f2fe" stroke={INK} strokeWidth="1"/>
+    </>
+  ),
   // Stéthoscope : porté autour du cou, les embouts de part et d'autre du badge et le pavillon qui pend dessous.
   stetho: (
     <>

@@ -127,7 +127,7 @@ export interface ShopItem {
   name: string;
   description: string;
   price: number;
-  style: { a?: string; b?: string; pulse?: boolean; emblem?: string; emblemPos?: "top" | "corner" | "avatar" | "neck"; exclusive?: boolean; chest?: boolean };
+  style: { a?: string; b?: string; pulse?: boolean; emblem?: string; emblemPos?: "top" | "corner" | "avatar" | "neck"; exclusive?: boolean; chest?: boolean; pass?: boolean };
   available: boolean;
   available_from?: string | null;
   position: number;

@@ -12,6 +12,8 @@ export interface NewsItem {
 export const NEWS: NewsItem[] = [
   { date: "2026-11-30", icon: "🩸", title: "Saison 2 : le thème Souffle & Sang", ue: "Hémato-Cancéro", to: "/",
     text: "Pour la saison pneumo-hémato, un thème exclusif : rouge sang et bleu oxygène sur fond de nuit, globules rouges qui flottent sur l'accueil et barre d'XP en seringue. Active-le avec la pastille 🫁 en haut de l'accueil (et coupe-le quand tu veux)." },
+  { date: "2026-11-30", icon: "🏆", title: "Le pass de combat de la saison 2", to: "/parcours",
+    text: "Le Parcours devient le pass de combat : 40 paliers à débloquer avec l'XP que tu gagnes du 1er décembre aux partiels de février. À chaque palier, des pièces, des coffres ou des gels de série, et au palier 40 (50 000 XP) le skin exclusif Érythro-Héros 🩸🫁 Onglet « Pass »." },
   { date: "2026-11-29", icon: "🫁", title: "Le poly de pneumo est en ligne", ue: "Pneumologie", to: "/fiches?matiere=Pneumologie",
     text: "Dans Fiches de cours → Pneumologie : un poly de 19 pages qui reprend tous les chapitres du cours des profs, avec les notions des SEPI présentiels intégrées au fil du texte et des tableaux comparatifs. Les notions déjà tombées au partiel sont en gras et étoilées (✪✪✪ presque chaque année)." },
   { date: "2026-11-29", icon: "🩸", title: "Les annales d'hémato-cancéro sont là", ue: "Hémato-Cancéro", to: "/libre",

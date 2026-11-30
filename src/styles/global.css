@@ -1963,3 +1963,28 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
   width: 26px; height: 26px; display: grid; place-items: center; }
 @media (max-width: 480px) { .season-intro { flex-direction: column; align-items: flex-start; } }
 @media (prefers-reduced-motion: reduce) { .blood-cells .red-cell, .o2-bubble { animation: none; } .syringe-blood { transition: none; } }
+/* Pass de combat (30/11, src/pages/ParcoursPage.tsx) */
+.pass-hero { display: grid; gap: 12px; }
+.pass-hero-top { display: flex; justify-content: space-between; gap: 14px; align-items: center; }
+.pass-xp { font-size: 15px; margin: 4px 0; }
+.pass-xp strong { font-size: 30px; font-weight: 900; color: var(--accent); }
+.pass-final { display: grid; justify-items: center; gap: 2px; flex: none; }
+.pass-bar { height: 14px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.pass-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), #f59e0b); transition: width .6s; }
+.pass-toast { margin: 0; padding: 10px 14px; border-radius: 12px; background: #fef3c7; color: #78350f; font-weight: 700; }
+.pass-path { list-style: none; margin: 18px 0 40px; padding: 0; display: grid; gap: 14px; position: relative; }
+.pass-tier { display: flex; align-items: center; gap: 14px; transform: translateX(var(--shift, 0)); max-width: 420px; margin: 0 auto; width: 100%; }
+.pass-node { position: relative; flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--surface); border: 3px solid var(--line); border-bottom-width: 6px; }
+.pass-tier.pass-big .pass-node { width: 78px; height: 78px; }
+.pass-icon { font-size: 28px; }
+.pass-tier.pass-big .pass-icon { font-size: 36px; }
+.pass-tier.locked .pass-node { filter: grayscale(1); opacity: .55; }
+.pass-tier.locked .pass-info { opacity: .6; }
+.pass-tier.ready .pass-node { border-color: #f59e0b; background: #fffbeb; animation: pass-glow 1.6s ease-in-out infinite; }
+.pass-tier.claimed .pass-node { border-color: var(--accent); background: var(--accent-soft); }
+.pass-check { position: absolute; right: -4px; bottom: -4px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff;
+  display: grid; place-items: center; font-size: 14px; font-weight: 900; border: 2px solid var(--surface); }
+.pass-info { display: grid; gap: 2px; justify-items: start; }
+@keyframes pass-glow { 0%, 100% { box-shadow: 0 0 0 0 rgb(245 158 11 / 45%); } 50% { box-shadow: 0 0 0 10px rgb(245 158 11 / 0%); } }
+@media (max-width: 480px) { .pass-tier { transform: translateX(calc(var(--shift, 0px) * .5)); } }

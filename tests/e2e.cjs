@@ -449,8 +449,8 @@ function check(cond, msg) {
     await page.reload();
     await page.waitForSelector("[data-quest=ancrage] .quest-count");
     check(!(await page.isVisible("[data-testid=after-exam]")), "après le partiel : message masqué, il ne revient pas");
-    // Parcours façon jeu (onglet à part, pas sur l'accueil) : unités de l'UE, leçons de 10 QCM, la leçon en cours se lance depuis l'onglet.
-    check(!(await page.isVisible(".path")), "accueil : le parcours n'encombre plus l'accueil");
+    // Pass de combat (30/11, remplace le Parcours) : paliers débloqués par l'XP de la saison, récompenses à réclamer.
+    check(!(await page.isVisible(".pass-path")), "accueil : le pass n'encombre pas l'accueil");
     // Cache en mémoire : changer de page ne retélécharge ni la bibliothèque de QCM ni la progression (cartes, historique).
     const refetch = { library: 0, cards: 0, attempts: 0 };
     const onRequest = (r) => {
@@ -460,20 +460,29 @@ function check(cond, msg) {
       else if (u.includes("/rest/v1/attempts")) refetch.attempts++;
     };
     page.on("request", onRequest);
-    await page.click(".nav >> text=Parcours");
-    await page.waitForSelector(".path");
-    check(await page.isVisible(".path .unit-banner") && await page.isVisible(".node.current"), "onglet Parcours : la leçon en cours");
-    check(await page.locator(".node.locked").count() === 0 || await page.isDisabled(".node.locked >> nth=0"), "parcours : les leçons suivantes sont verrouillées");
-    await page.click(".node.current");
-    await page.waitForSelector(".session >> text=leçon");
-    check(true, "parcours : la leçon se lance en mode libre");
-    // (en quittant, la page redemande volontairement ses données : une écriture peut encore être en cours)
+    backend.db.passBonusXp = 3200; // de quoi atteindre le palier 5 (3 000 XP, un coffre)
+    const chestsBefore = backend.db.chests.length;
+    const freezesBefore = [...backend.db.streak_freezes];
+    await page.click(".nav >> text=Pass");
+    await page.waitForSelector(".pass-path");
+    check(await page.locator(".pass-tier[data-state=ready]").count() >= 5 && await page.isVisible(".pass-tier[data-tier='40'][data-state=locked]"),
+      "pass de combat : paliers atteints à récupérer, le dernier (skin) verrouillé");
+    await shot("12-pass-de-combat");
+    await page.click("[data-claim-all]");
+    await page.waitForSelector("[data-pass-toast]");
+    await page.waitForSelector(".pass-tier[data-tier='5'][data-state=claimed]");
+    const mine = backend.db.passClaims.length;
+    check(mine >= 5 && backend.db.chests.length === chestsBefore + 1 && backend.db.streak_freezes.some((f) => f.price === 0),
+      `pass de combat : « Tout récupérer » verse pièces, gel et coffre (${mine} paliers)`);
+    await page.click(".nav >> text=Accueil");
     page.off("request", onRequest);
     check(refetch.library === 0 && refetch.cards === 0 && refetch.attempts === 0,
-      `cache : Accueil → Parcours → lancement d'une leçon sans retélécharger la bibliothèque ni la progression (${JSON.stringify(refetch)})`);
-    await page.click(".session button.link:has-text('Quitter')");
-    await page.waitForSelector(".path");
-    await page.click(".nav >> text=Accueil");
+      `cache : Accueil → Pass → Accueil sans retélécharger la bibliothèque ni la progression (${JSON.stringify(refetch)})`);
+    backend.db.passBonusXp = 0;
+    // On retire ce que le pass a versé : la suite du parcours compte les gels, coffres et pièces du joueur.
+    backend.db.streak_freezes = backend.db.streak_freezes.filter((f) => !(f.price === 0 && freezesBefore.indexOf(f) === -1));
+    backend.db.chests = backend.db.chests.filter((c) => !String(c.source).startsWith("pass-"));
+    backend.db.bonuses = backend.db.bonuses.filter((x) => !String(x.id).startsWith("pass-"));
     await page.waitForSelector("[data-daily]");
     // Quêtes du jour : 14 réponses aujourd'hui → « Échauffement » (10 QCM) est terminée, pas « Petit boulot » (15).
     check(await page.isVisible("[data-daily=petit-boulot] >> text=14 / 15"), "progression d'une quête du jour");
