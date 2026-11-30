@@ -4,7 +4,9 @@ import { buyItem, equipItem, loadWallet } from "../api/shop";
 import { invalidate, ME } from "../lib/dataCache";
 import { buyStreakFreeze, getStreak, MAX_FREEZES } from "../api/streak";
 import { useAuth } from "../auth/AuthProvider";
+import { GoodBurst } from "../components/Celebrate";
 import { LevelBadge, TitleChip } from "../components/Cosmetics";
+import { playGoodSound } from "../lib/fx";
 import { Chips, ErrorBox, Spinner } from "../components/ui";
 import { plural } from "../lib/format";
 import { SUPPORT_FRAME } from "../lib/support";
@@ -17,17 +19,41 @@ const KINDS: [Tab, string][] = [
   ["frame", "Cadres"],
   ["title", "Titres"],
   ["color", "Couleurs"],
+  ["effect", "Effets"],
+  ["sound", "Sons"],
   ["theme", "Thèmes"],
   ["gels", "Gels de série"],
 ];
 
 // Aperçu d'un article : le badge ou le titre tel qu'il apparaîtra sur l'accueil.
 function Preview({ item }: { item: ShopItem }) {
+  if (item.kind === "effect" && item.style.fx) return <EffectPreview item={item} />;
+  if (item.kind === "sound" && item.style.sound) {
+    const sound = item.style.sound;
+    return (
+      <button type="button" className="fx-preview sound" style={{ "--fx-a": item.style.a, "--fx-b": item.style.b } as CSSProperties}
+        onClick={() => playGoodSound(sound)} aria-label={`Écouter : ${item.name}`}>
+        <span aria-hidden="true">{sound === "beat" ? "❤️" : "🫁"}</span> ▶ Écouter
+      </button>
+    );
+  }
   if (item.kind === "title") return <TitleChip title={item} />;
   if (item.kind === "frame") return <LevelBadge level="★" frame={item} size={56} />;
   if (item.kind === "color") return <LevelBadge level="★" color={item} size={56} />;
   return (
     <div className="theme-swatch" style={{ "--badge-a": item.style.a, "--badge-b": item.style.b } as CSSProperties} />
+  );
+}
+
+// Aperçu d'un effet de bonne réponse : une mini carte « ✓ Juste ! » ; toucher rejoue l'effet.
+function EffectPreview({ item }: { item: ShopItem }) {
+  const [k, setK] = useState(0);
+  return (
+    <button type="button" className="fx-preview" style={{ "--fx-a": item.style.a, "--fx-b": item.style.b } as CSSProperties}
+      onClick={() => setK((n) => n + 1)} aria-label={`Voir l'effet : ${item.name}`}>
+      <span className="fx-preview-ok">✓ Juste !</span>
+      <GoodBurst key={k} effect={item.style.fx!} />
+    </button>
   );
 }
 

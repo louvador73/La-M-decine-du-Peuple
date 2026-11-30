@@ -22,7 +22,7 @@ export async function listBonuses(): Promise<{ id: string; label: string; coins:
 }
 
 export async function getEquipment(): Promise<Equipment> {
-  const rows = must(await supabase.from("equipment").select("frame, title, color, theme")) as Equipment[];
+  const rows = must(await supabase.from("equipment").select("frame, title, color, theme, effect, sound")) as Equipment[];
   return rows[0] ?? {};
 }
 

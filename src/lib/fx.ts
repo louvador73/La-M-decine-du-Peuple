@@ -24,6 +24,54 @@ const TUNES: Record<Fx, number[]> = {
 
 let ctx: AudioContext | null = null;
 
+// Sons de bonne réponse achetés dans la boutique (saison 2) : une inspiration (souffle filtré qui monte)
+// ou un battement de cœur (« boum-boum » grave). Joués à la place du petit « ding » habituel.
+export function playGoodSound(sound: "breath" | "beat") {
+  if (!soundOn()) return;
+  try {
+    const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!Ctor) return;
+    ctx ??= new Ctor();
+    const c = ctx;
+    const now = c.currentTime;
+    if (sound === "beat") {
+      [0, 0.2].forEach((dt, i) => {
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        const t = now + dt;
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(i ? 70 : 85, t);
+        osc.frequency.exponentialRampToValueAtTime(40, t + 0.14);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(i ? 0.35 : 0.5, t + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+        osc.connect(gain).connect(c.destination);
+        osc.start(t);
+        osc.stop(t + 0.2);
+      });
+      return;
+    }
+    const dur = 0.55;
+    const buffer = c.createBuffer(1, Math.floor(c.sampleRate * dur), c.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    const noise = c.createBufferSource();
+    noise.buffer = buffer;
+    const filter = c.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.Q.value = 1.2;
+    filter.frequency.setValueAtTime(500, now);
+    filter.frequency.exponentialRampToValueAtTime(1800, now + dur);
+    const gain = c.createGain();
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.25, now + dur * 0.7);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    noise.connect(filter).connect(gain).connect(c.destination);
+    noise.start(now);
+    noise.stop(now + dur);
+  } catch { /* son indisponible */ }
+}
+
 export function play(fx: Fx) {
   if (fx === "bad") navigator.vibrate?.(40);
   if (!soundOn()) return;

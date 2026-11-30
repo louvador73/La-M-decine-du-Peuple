@@ -8,6 +8,11 @@ function createBackend() {
   const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], ecg_cards: [], question_reports: [], feedback: [], survey_responses: [], vocab_words: [], sheet_reads: [], quest_claims: [], bonuses: [], streak_freezes: [], friendships: [], duels: [], flash_decks: [], flash_cards: [], flash_reviews: [], flash_logs: [], flash_follows: [], flash_suspended: [],
     // Extrait du catalogue de la migration 20261025050000_shop.sql.
     shop_items: [
+      // Boutique de la saison 2 : effet et son de bonne réponse, cadre animé, skin programmé (caché avant sa date).
+      { id: "effet-bulles-o2", kind: "effect", name: "Bulles d'O₂", description: "Des bulles d'oxygène à chaque bonne réponse.", price: 100, style: { a: "#0ea5e9", b: "#e0f2fe", fx: "o2" }, available: true, position: 40 },
+      { id: "son-battement", kind: "sound", name: "Battement", description: "Un boum-boum à chaque bonne réponse.", price: 60, style: { a: "#e11d48", b: "#ffe4e6", sound: "beat" }, available: true, position: 51 },
+      { id: "cadre-anime-respiration", kind: "frame", name: "Cadre Respiration", description: "Cadre animé qui respire.", price: 100, style: { a: "#0ea5e9", b: "#e0f2fe", anim: "breath", emblem: "mini_poumons" }, available: true, position: 36 },
+      { id: "cadre-dr-plaquette", kind: "frame", name: "Dr Plaquette", description: "Skin de la semaine prochaine.", price: 150, style: { a: "#7c3aed", b: "#e9d5ff", emblem: "plaquette", emblemPos: "avatar" }, available: true, available_from: "2099-01-01T00:00:00Z", position: 31 },
       { id: "cadre-soutien", kind: "frame", name: "Soutien", description: "Offert aux personnes qui soutiennent le site par un don.", price: 0, style: { a: "#0f766e", b: "#5eead4", emblem: "soutien", exclusive: true }, available: false, position: 0 },
       { id: "cadre-cerebelleux", kind: "frame", name: "Le Cérébelleux", description: "Exclusif : ne s'obtient que dans un coffre 🎁", price: 0, style: { a: "#059669", b: "#a7f3d0", emblem: "cerebelleux", emblemPos: "avatar", exclusive: true, chest: true }, available: false, position: 20 },
       { id: "cadre-pionnier", kind: "frame", name: "Pionnier", description: "Offert aux membres arrivés avant la saison 1.", price: 0, style: { a: "#ca8a04", b: "#fde68a", emblem: "pionnier", exclusive: true }, available: false, position: 0 },
@@ -875,7 +880,7 @@ function createBackend() {
         && db.shop_items.find((i) => i.id === x.item_id)?.kind === body.p_kind);
       if (body.p_item !== null && !owned) return reply(400, { message: "Tu ne possèdes pas cet article" });
       let eq = db.equipment.find((e) => e.user_id === user.id);
-      if (!eq) { eq = { user_id: user.id, frame: null, title: null, color: null, theme: null }; db.equipment.push(eq); }
+      if (!eq) { eq = { user_id: user.id, frame: null, title: null, color: null, theme: null, effect: null, sound: null }; db.equipment.push(eq); }
       eq[body.p_kind] = body.p_item;
       return reply(200, eq);
     }

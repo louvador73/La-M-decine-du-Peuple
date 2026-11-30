@@ -4,19 +4,19 @@ import { claimLevelRewards, loadWallet } from "../api/shop";
 import { useAuth } from "../auth/AuthProvider";
 import { answeredToday, HESS_DAILY, useAccess } from "../lib/access";
 import { Link } from "react-router-dom";
-import { Celebration, XpPop } from "../components/Celebrate";
+import { Celebration, GoodBurst, XpPop } from "../components/Celebrate";
 import { ArticleLink } from "../components/ArticleLink";
 import { QuestionView } from "../components/QuestionView";
 import { Spinner } from "../components/ui";
 import { clock, fmtScore, plural, whenLabel } from "../lib/format";
-import { bestRun, COMBO_STEPS, comboLabel, play, setSoundOn, soundOn } from "../lib/fx";
+import { bestRun, COMBO_STEPS, comboLabel, play, playGoodSound, setSoundOn, soundOn } from "../lib/fx";
 import { levelFor, rankFor, xpFor } from "../lib/game";
 import { emptyAnswer, isAnswered, overrideCorrect, scoreAnswer, type Adjust, type AnswerValue, type Result } from "../lib/scoring";
 import type { Schedule } from "../lib/srs";
 import { shuffleOptions } from "../lib/shuffle";
 import { partFor } from "../lib/caseParts";
 import { clearSession, markCommitted, saveSession, type SavedSlot } from "../lib/savedSession";
-import type { CaseFile, Question, StudyMode, Tag } from "../types";
+import type { CaseFile, GoodEffect, GoodSound, Question, StudyMode, Tag } from "../types";
 
 interface Props {
   mode: StudyMode;
@@ -126,6 +126,8 @@ function StudySessionCore({ mode, questions: rawQuestions, tags, timed, sequenti
   const [pop, setPop] = useState<{ amount: number; good: boolean; k: number } | null>(null);
   const [flash, setFlash] = useState<{ n: number; k: number } | null>(null);
   const [sound, setSound] = useState(soundOn);
+  // Effet et son de bonne réponse équipés (boutique de la saison 2).
+  const [goodFx, setGoodFx] = useState<{ effect?: GoodEffect; sound?: GoodSound }>({});
 
   useEffect(() => {
     // Historique et cartes : ceux déjà en mémoire (cache partagé avec les pages), sans retélécharger tout l'historique.
@@ -134,6 +136,7 @@ function StudySessionCore({ mode, questions: rawQuestions, tags, timed, sequenti
         const xp = xpFor(attempts) + wallet.earnedXp;
         shownLevel.current = levelFor(xp).level;
         setBaseXp(xp);
+        setGoodFx({ effect: wallet.equipped.effect?.style.fx, sound: wallet.equipped.sound?.style.sound });
       })
       .catch(() => undefined); // sans XP de départ, pas d'annonce de niveau : la session marche quand même
   }, []);
@@ -290,7 +293,9 @@ function StudySessionCore({ mode, questions: rawQuestions, tags, timed, sequenti
     if (result.correct) {
       const n = combo + 1;
       setCombo(n);
-      if (COMBO_STEPS.includes(n)) { setFlash({ n, k: Date.now() }); play("combo"); } else play("good");
+      if (COMBO_STEPS.includes(n)) { setFlash({ n, k: Date.now() }); play("combo"); }
+      else if (goodFx.sound) playGoodSound(goodFx.sound);
+      else play("good");
     } else {
       setCombo(0);
       play("bad");
@@ -435,6 +440,7 @@ function StudySessionCore({ mode, questions: rawQuestions, tags, timed, sequenti
 
       <div className={"card fx-card" + (corrected && pop ? (pop.good ? " fx-good" : " fx-bad") : "")}>
         {corrected && pop && <XpPop key={pop.k} amount={pop.amount} good={pop.good} />}
+        {corrected && pop?.good && goodFx.effect && <GoodBurst key={`b${pop.k}`} effect={goodFx.effect} />}
         <QuestionView
           question={q}
           answer={slot.answer}

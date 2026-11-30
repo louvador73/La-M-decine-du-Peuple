@@ -477,6 +477,215 @@ export const EMBLEMS: Record<string, ReactNode> = {
       <circle cx="45" cy="21" r="2" fill="#e0f2fe" stroke={INK} strokeWidth="1"/>
     </>
   ),
+  // ——— Boutique de la saison 2 (30/11, pneumo-hémato) : dessins originaux. ———
+  // Le Pneumologue fou : cheveux blancs en pétard, lunettes rondes, blouse, stéthoscope géant, poumons en ballons.
+  pneumologue_fou: (
+    <>
+      <defs>
+        <linearGradient id="pnf-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e0f2fe"/><stop offset="1" stopColor="#7dd3fc"/></linearGradient>
+        <linearGradient id="pnf-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fde2cf"/><stop offset="1" stopColor="#f3c6a8"/></linearGradient>
+        <radialGradient id="pnf-lung" cx=".4" cy=".35" r=".7"><stop offset="0" stopColor="#fecdd3"/><stop offset="1" stopColor="#f472b6"/></radialGradient>
+      </defs>
+      <rect width="64" height="64" fill="url(#pnf-bg)"/>
+      <path d="M4 66q1-14 15-17l9 3h8l9-3q14 3 15 17z" fill="#fff" stroke={INK} strokeWidth="2.4" strokeLinejoin="round"/>
+      <path d="M28 52l4 9 4-9" fill="#0ea5e9" stroke={INK} strokeWidth="1.6" strokeLinejoin="round"/>
+      <path d="M19 49l9 3-3 7zM45 49l-9 3 3 7z" fill="#e2e8f0" stroke={INK} strokeWidth="1.4" strokeLinejoin="round"/>
+      <path d="M27 40h10v10q-5 3-10 0z" fill="url(#pnf-skin)" stroke={INK} strokeWidth="1.8" strokeLinejoin="round"/>
+      <path d="M10 18 L4 12 L13 14 L10 5 L19 11 L21 2 L27 9 L32 1 L36 9 L43 3 L44 12 L53 8 L48 17 L56 18 L48 23 Q50 28 46 30 L18 30 Q13 27 16 23 L8 22z" fill="#f8fafc" stroke={INK} strokeWidth="1.8" strokeLinejoin="round"/>
+      <path d="M32 12c-8 0-13 6-13 14 0 9 6 16 13 16s13-7 13-16c0-8-5-14-13-14z" fill="url(#pnf-skin)" stroke={INK} strokeWidth="2.2" strokeLinejoin="round"/>
+      <path d="M20 18q6-5 12-2 6-4 12 2-3 1-6 0-3 3-6 0-4 3-6 0-3 1-6 0z" fill="#f8fafc" stroke={INK} strokeWidth="1.4" strokeLinejoin="round"/>
+      <circle cx="26.5" cy="26" r="5" fill="#fff" stroke={INK} strokeWidth="2"/><circle cx="37.5" cy="26" r="5" fill="#fff" stroke={INK} strokeWidth="2"/>
+      <path d="M31.5 26h1" stroke={INK} strokeWidth="2"/>
+      <circle cx="27.5" cy="25" r="2.2" fill={INK}/><circle cx="36" cy="27" r="2.2" fill={INK}/>
+      <circle cx="28.2" cy="24.3" r=".7" fill="#fff"/><circle cx="36.7" cy="26.3" r=".7" fill="#fff"/>
+      <path d="M22 19.5l7 1.5M42 19l-7 2" stroke={INK} strokeWidth="1.8" strokeLinecap="round"/>
+      <path d="M26 34q6 5 12 0-1 4-6 4t-6-4z" fill="#7f1d1d" stroke={INK} strokeWidth="1.4" strokeLinejoin="round"/>
+      <path d="M27 34.4h10" stroke="#fff" strokeWidth="1.4"/>
+      <path d="M14 46 Q20 62 32 62 Q44 62 50 46" fill="none" stroke={INK} strokeWidth="6" strokeLinecap="round"/>
+      <path d="M14 46 Q20 62 32 62 Q44 62 50 46" fill="none" stroke="#0ea5e9" strokeWidth="3" strokeLinecap="round"/>
+      <circle cx="13" cy="44" r="3" fill="#475569" stroke={INK} strokeWidth="1.6"/><circle cx="51" cy="44" r="3" fill="#475569" stroke={INK} strokeWidth="1.6"/>
+      <circle cx="10" cy="56" r="7" fill="#e2e8f0" stroke={INK} strokeWidth="2.2"/>
+      <circle cx="10" cy="56" r="4" fill="#94a3b8" stroke={INK} strokeWidth="1.4"/>
+      <path d="M16 58 Q22 62 28 61" fill="none" stroke={INK} strokeWidth="3.4" strokeLinecap="round"/>
+      <path d="M16 58 Q22 62 28 61" fill="none" stroke="#0ea5e9" strokeWidth="1.6" strokeLinecap="round"/>
+      <g transform="translate(12 28) scale(.68)">
+      <path d="M50 26 Q49 34 46 44M57 24 Q55 34 47 45" stroke={INK} strokeWidth="1" fill="none"/>
+      <path d="M50 26q-5-2-5-8 0-6 5-7 2-.2 2 2v11q0 2-2 2z" fill="url(#pnf-lung)" stroke={INK} strokeWidth="1.6" strokeLinejoin="round"/>
+      <path d="M57 24q5-2 5-8 0-6-5-7-2-.2-2 2v11q0 2 2 2z" fill="url(#pnf-lung)" stroke={INK} strokeWidth="1.6" strokeLinejoin="round"/>
+      <path d="M53.5 6v6M53.5 9l-2 3M53.5 9l2 3" stroke={INK} strokeWidth="1.3" fill="none" strokeLinecap="round"/>
+      <path d="M47 14q1-3 3-3.6M57.6 12q1.6.6 2.4 2.6" stroke="#fff" strokeWidth="1.1" fill="none" strokeLinecap="round" opacity=".8"/>
+      </g>
+    </>
+  ),
+  // Dr Plaquette : une plaquette (petit fragment violet, granules) en super-héros, masque et cape rouge, éclair sur la poitrine.
+  plaquette: (
+    <>
+      <defs>
+        <radialGradient id="plq-bg" cx=".5" cy=".4" r=".75"><stop offset="0" stopColor="#faf5ff"/><stop offset="1" stopColor="#d8b4fe"/></radialGradient>
+        <radialGradient id="plq-body" cx=".4" cy=".35" r=".75"><stop offset="0" stopColor="#ddd6fe"/><stop offset="1" stopColor="#8b5cf6"/></radialGradient>
+      </defs>
+      <rect width="64" height="64" fill="url(#plq-bg)"/>
+      <path d="M6 10l3 1M8 6v4M56 50l3-2M58 54h-4M50 8l2 2M54 6l-1 3" stroke="#a855f7" strokeWidth="1.4" strokeLinecap="round"/>
+      <path d="M18 30 Q8 46 6 62 L58 62 Q56 46 46 30 Z" fill="#dc2626" stroke={INK} strokeWidth="2.4" strokeLinejoin="round"/>
+      <path d="M21 36 Q15 48 13 60M43 36 Q49 48 51 60" stroke="#991b1b" strokeWidth="1.4" fill="none" strokeLinecap="round"/>
+      <path d="M16 30 Q12 18 22 13 Q30 7 40 11 Q52 15 50 27 Q53 37 46 44 Q38 52 28 48 Q16 46 15 38 Q12 34 16 30 Z" fill="url(#plq-body)" stroke={INK} strokeWidth="2.6" strokeLinejoin="round"/>
+      <g fill="#6d28d9" opacity=".7"><circle cx="21" cy="40" r="1.6"/><circle cx="25" cy="44" r="1.2"/><circle cx="44" cy="38" r="1.4"/><circle cx="41" cy="44" r="1.1"/><circle cx="45" cy="18" r="1.2"/></g>
+      <path d="M20 19q4-6 11-7" stroke="#fff" strokeWidth="2" opacity=".6" fill="none" strokeLinecap="round"/>
+      <path d="M17 24 Q32 20 48 24 L47 31 Q40 33 36 29 L32 31 L28 29 Q24 33 18 31 Z" fill="#b91c1c" stroke={INK} strokeWidth="1.8" strokeLinejoin="round"/>
+      <ellipse cx="24" cy="27" rx="3" ry="2.2" fill="#fff" stroke={INK} strokeWidth="1"/><ellipse cx="40" cy="27" rx="3" ry="2.2" fill="#fff" stroke={INK} strokeWidth="1"/>
+      <circle cx="24.6" cy="27.2" r="1.3" fill={INK}/><circle cx="39.4" cy="27.2" r="1.3" fill={INK}/>
+      <path d="M26 36q6 4 12 0" stroke={INK} strokeWidth="2" fill="none" strokeLinecap="round"/>
+      <path d="M33 39l-4 6h3l-2 6 6-8h-3l2-4z" fill="#fde047" stroke={INK} strokeWidth="1.2" strokeLinejoin="round"/>
+      <path d="M48 31 Q56 26 58 16" stroke={INK} strokeWidth="4.4" fill="none" strokeLinecap="round"/>
+      <path d="M48 31 Q56 26 58 16" stroke="#a78bfa" strokeWidth="2.2" fill="none" strokeLinecap="round"/>
+      <circle cx="58" cy="14" r="3.4" fill="#a78bfa" stroke={INK} strokeWidth="1.6"/>
+    </>
+  ),
+  // Le Globule rouge : un hématie souriante, disque biconcave (centre plus pâle), casquette à l'envers et pouce levé.
+  globule_rouge: (
+    <>
+      <defs>
+        <radialGradient id="glr-bg" cx=".5" cy=".5" r=".75"><stop offset="0" stopColor="#fff1f2"/><stop offset="1" stopColor="#fda4af"/></radialGradient>
+        <radialGradient id="glr-cell" cx=".5" cy=".5" r=".55"><stop offset="0" stopColor="#fca5a5"/><stop offset=".45" stopColor="#ef4444"/><stop offset="1" stopColor="#b91c1c"/></radialGradient>
+      </defs>
+      <rect width="64" height="64" fill="url(#glr-bg)"/>
+      <g opacity=".55"><ellipse cx="9" cy="12" rx="6" ry="4" fill="#f87171"/><ellipse cx="9" cy="12" rx="2.4" ry="1.4" fill="#fecaca"/>
+        <ellipse cx="57" cy="56" rx="6" ry="4" fill="#f87171"/><ellipse cx="57" cy="56" rx="2.4" ry="1.4" fill="#fecaca"/>
+        <ellipse cx="7" cy="54" rx="4" ry="2.8" fill="#f87171"/></g>
+      <ellipse cx="32" cy="36" rx="25" ry="22" fill="url(#glr-cell)" stroke={INK} strokeWidth="2.6"/>
+      <ellipse cx="32" cy="37" rx="13" ry="10" fill="#f87171" opacity=".6"/>
+      <path d="M13 28q5-10 16-12" stroke="#fff" strokeWidth="2.4" opacity=".55" fill="none" strokeLinecap="round"/>
+      <path d="M14 20 Q18 9 32 8 Q46 9 50 20 Q32 15 14 20 Z" fill="#0f766e" stroke={INK} strokeWidth="2" strokeLinejoin="round"/>
+      <path d="M14 20 Q8 22 6 18 Q10 15 16 17" fill="#0f766e" stroke={INK} strokeWidth="1.8" strokeLinejoin="round"/>
+      <circle cx="32" cy="9" r="1.6" fill="#fff" stroke={INK} strokeWidth="1"/>
+      <ellipse cx="25" cy="33" rx="3" ry="3.6" fill="#fff" stroke={INK} strokeWidth="1.4"/><ellipse cx="39" cy="33" rx="3" ry="3.6" fill="#fff" stroke={INK} strokeWidth="1.4"/>
+      <circle cx="25.6" cy="33.6" r="1.8" fill={INK}/><circle cx="39.6" cy="33.6" r="1.8" fill={INK}/>
+      <circle cx="26.2" cy="33" r=".6" fill="#fff"/><circle cx="40.2" cy="33" r=".6" fill="#fff"/>
+      <ellipse cx="20" cy="40" rx="2.6" ry="1.5" fill="#fb7185" opacity=".7"/><ellipse cx="44" cy="40" rx="2.6" ry="1.5" fill="#fb7185" opacity=".7"/>
+      <path d="M26 41q6 6 12 0" stroke={INK} strokeWidth="2" fill="#7f1d1d" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M56 42 Q60 38 58 34" stroke={INK} strokeWidth="3.4" fill="none" strokeLinecap="round"/>
+      <path d="M56 42 Q60 38 58 34" stroke="#ef4444" strokeWidth="1.6" fill="none" strokeLinecap="round"/>
+      <path d="M55 33q0-4 2.4-4.4 1.6 0 1.4 2.4l-.2 1.6h2.6q1.6.2 1.2 2l-.8 3.4q-.4 1.6-2 1.6h-4.6z" fill="#ef4444" stroke={INK} strokeWidth="1.3" strokeLinejoin="round"/>
+    </>
+  ),
+  // L'Hématologue des ténèbres : blouse noire à capuche, yeux rouges qui luisent, pipette pleine de sang ; lune rouge.
+  hematologue_tenebres: (
+    <>
+      <defs>
+        <radialGradient id="hdt-bg" cx=".5" cy=".3" r=".8"><stop offset="0" stopColor="#3b0764"/><stop offset="1" stopColor="#09090b"/></radialGradient>
+        <radialGradient id="hdt-moon" cx=".4" cy=".4" r=".6"><stop offset="0" stopColor="#fda4af"/><stop offset="1" stopColor="#e11d48"/></radialGradient>
+        <radialGradient id="hdt-eye" cx=".5" cy=".5" r=".5"><stop offset="0" stopColor="#fff"/><stop offset=".4" stopColor="#f43f5e"/><stop offset="1" stopColor="#f43f5e" stopOpacity="0"/></radialGradient>
+      </defs>
+      <rect width="64" height="64" fill="url(#hdt-bg)"/>
+      <circle cx="50" cy="13" r="9" fill="url(#hdt-moon)"/>
+      <g fill="#fff" opacity=".7"><circle cx="8" cy="8" r=".8"/><circle cx="20" cy="4" r=".6"/><circle cx="36" cy="7" r=".7"/><circle cx="60" cy="30" r=".6"/></g>
+      <path d="M3 66 Q4 50 14 44 L22 42 Q14 34 15 22 Q17 8 32 7 Q47 8 49 22 Q50 34 42 42 L50 44 Q60 50 61 66 Z" fill="#18181b" stroke="#000" strokeWidth="2.4" strokeLinejoin="round"/>
+      <path d="M17 24 Q19 12 32 11 Q45 12 47 24 Q46 37 32 40 Q18 37 17 24 Z" fill="#000"/>
+      <path d="M22 44 L32 60 L42 44" fill="none" stroke="#3f3f46" strokeWidth="1.6"/>
+      <path d="M14 46 Q20 50 22 44M50 46 Q44 50 42 44" stroke="#3f3f46" strokeWidth="1.4" fill="none"/>
+      <ellipse cx="25" cy="26" rx="5" ry="3.4" fill="url(#hdt-eye)"/><ellipse cx="39" cy="26" rx="5" ry="3.4" fill="url(#hdt-eye)"/>
+      <path d="M22 24l5.5 1.6M42 24l-5.5 1.6" stroke="#f43f5e" strokeWidth="1.4" strokeLinecap="round"/>
+      <path d="M26 33 Q32 36 38 33" stroke="#f43f5e" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
+      <path d="M28 33.6l1 2 1-1.8M34 33.6l1 1.8 1-2" fill="#fff"/>
+      <g transform="rotate(-25 46 46)">
+        <rect x="43" y="30" width="6" height="22" rx="2" fill="#e4e4e7" stroke={INK} strokeWidth="1.6"/>
+        <rect x="44.2" y="38" width="3.6" height="13" fill="#be123c"/>
+        <path d="M44 52h4l-2 8z" fill="#e4e4e7" stroke={INK} strokeWidth="1.4" strokeLinejoin="round"/>
+        <rect x="42" y="25" width="8" height="6" rx="3" fill="#f43f5e" stroke={INK} strokeWidth="1.6"/>
+        <path d="M45 34v14" stroke="#fff" strokeWidth=".8" opacity=".7"/>
+      </g>
+      <path d="M55 58q-2 3 0 4 2-1 0-4z" fill="#e11d48" stroke="#000" strokeWidth=".8"/>
+      <path d="M40 46 Q36 52 40 54 Q43 52 46 50" fill="#18181b" stroke="#000" strokeWidth="1.6" strokeLinejoin="round"/>
+    </>
+  ),
+  // Mme Spiromètre : une baddie brune en queue de cheval qui souffle à fond dans l'embout d'un spiromètre ; courbe débit-volume, ongles roses.
+  mme_spirometre: (
+    <>
+      <defs>
+        <linearGradient id="msp-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#cffafe"/><stop offset=".55" stopColor="#fbcfe8"/><stop offset="1" stopColor="#f472b6"/></linearGradient>
+        <linearGradient id="msp-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e8b996"/><stop offset="1" stopColor="#d4a07a"/></linearGradient>
+        <linearGradient id="msp-hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#57341f"/><stop offset="1" stopColor="#2b1a10"/></linearGradient>
+      </defs>
+      <rect width="64" height="64" fill="url(#msp-bg)"/>
+      <path d="M16 13 Q6 8 5 20 Q4 32 11 40 Q10 30 12 24 Q13 19 18 17 Z" fill="url(#msp-hair)" stroke={INK} strokeWidth="1.8" strokeLinejoin="round"/>
+      <circle cx="16" cy="14" r="2.6" fill="#ec4899" stroke={INK} strokeWidth="1.2"/>
+      <path d="M2 66q1-14 15-17l9 3h6l8-3q12 3 13 17z" fill="#ec4899" stroke={INK} strokeWidth="2.4" strokeLinejoin="round"/>
+      <path d="M22 41h9v9q-4.5 2-9 0z" fill="url(#msp-skin)" stroke={INK} strokeWidth="1.8" strokeLinejoin="round"/>
+      <path d="M26 10c-8 0-13 6-13 15 0 9 5 17 13 17 6 0 10-4 12-9" fill="url(#msp-skin)" stroke={INK} strokeWidth="2.2" strokeLinejoin="round"/>
+      <path d="M12.6 27 Q11 10 26 8 Q38 7 40 18 Q33 12 24 15 Q17 18 16 30z" fill="url(#msp-hair)" stroke={INK} strokeWidth="1.8" strokeLinejoin="round"/>
+      <circle cx="15" cy="32" r="2.8" fill="none" stroke="#fbbf24" strokeWidth="1.6"/>
+      <path d="M20 21q3-2 6-1" stroke="#2b1a10" strokeWidth="1.6" fill="none" strokeLinecap="round"/>
+      <path d="M20 25q3 2 6 0" stroke={INK} strokeWidth="1.6" fill="none" strokeLinecap="round"/>
+      <path d="M19.4 24.4l-1.2-1.2M21.4 23.6l-.6-1.4" stroke={INK} strokeWidth="1" strokeLinecap="round"/>
+      <ellipse cx="29" cy="31" rx="4.6" ry="3.6" fill="#f472b6" opacity=".55"/>
+      <ellipse cx="34.4" cy="30.6" rx="2.6" ry="2.4" fill="#be185d" stroke={INK} strokeWidth="1.2"/>
+      <rect x="35" y="28" width="9" height="5.4" rx="1.4" fill="#e0f2fe" stroke={INK} strokeWidth="1.4"/>
+      <path d="M44 30.8 Q50 32 51 40" stroke={INK} strokeWidth="3.6" fill="none" strokeLinecap="round"/>
+      <path d="M44 30.8 Q50 32 51 40" stroke="#94a3b8" strokeWidth="1.8" fill="none" strokeLinecap="round"/>
+      <rect x="44" y="40" width="17" height="14" rx="2.4" fill="#f8fafc" stroke={INK} strokeWidth="1.8"/>
+      <rect x="46" y="42" width="13" height="8" rx="1" fill="#0f172a"/>
+      <path d="M47 49 L48.4 43 Q51 45 58 49" stroke="#22d3ee" strokeWidth="1.2" fill="none" strokeLinejoin="round"/>
+      <circle cx="52.5" cy="52" r=".9" fill="#22c55e"/>
+      <path d="M44.6 28 Q47 25 50 26M46 25 Q50 21 54 23" stroke="#fff" strokeWidth="1.2" fill="none" strokeLinecap="round" opacity=".9"/>
+      <g stroke={INK} strokeWidth="1.1" strokeLinejoin="round">
+        <path d="M30 58v-7q0-2 2-2.4l6-.4q2 .2 2 2.4v7.4z" fill="url(#msp-skin)"/>
+        <path d="M31.4 49v-4q0-1 1-1t1 1v4M33.4 48.6v-5q0-1 1-1t1 1v5M35.4 48.6v-4.6q0-1 1-1t1 1v4.8" fill="url(#msp-skin)"/>
+        <path d="M31.4 45q0-2.4 1-3.4 1 1 1 3.4zM33.4 43.6q0-2.4 1-3.4 1 1 1 3.4zM35.4 44q0-2.4 1-3.4 1 1 1 3.4z" fill="#ec4899"/>
+      </g>
+      <g fill="#fff" stroke={INK} strokeWidth=".8" strokeLinejoin="round">
+        <path d="M8 46l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="#fde047"/>
+        <path d="M56 8l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>
+      </g>
+      <text x="33" y="61" textAnchor="middle" fontSize="7" fontWeight="900" fontStyle="italic" fontFamily="'Arial Black', Impact, system-ui, sans-serif"
+        fill="#f9a8d4" stroke={INK} strokeWidth="1.6" paintOrder="stroke" strokeLinejoin="round" transform="rotate(-4 33 59)">VEMS ✓</text>
+    </>
+  ),
+  // Le Lymphocyte T (exclusif aux coffres) : un lymphocyte (gros noyau violet) en soldat, casque et armure, bouclier « CD4 ».
+  lymphocyte_t: (
+    <>
+      <defs>
+        <radialGradient id="lyt-bg" cx=".5" cy=".4" r=".8"><stop offset="0" stopColor="#ccfbf1"/><stop offset="1" stopColor="#0f766e"/></radialGradient>
+        <radialGradient id="lyt-cell" cx=".4" cy=".35" r=".7"><stop offset="0" stopColor="#e9d5ff"/><stop offset="1" stopColor="#a78bfa"/></radialGradient>
+        <linearGradient id="lyt-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f1f5f9"/><stop offset=".5" stopColor="#94a3b8"/><stop offset="1" stopColor="#475569"/></linearGradient>
+        <linearGradient id="lyt-shield" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2dd4bf"/><stop offset="1" stopColor="#0f766e"/></linearGradient>
+      </defs>
+      <rect width="64" height="64" fill="url(#lyt-bg)"/>
+      <path d="M6 66 Q8 48 20 44 L44 44 Q56 48 58 66 Z" fill="url(#lyt-metal)" stroke={INK} strokeWidth="2.4" strokeLinejoin="round"/>
+      <path d="M20 44 Q32 52 44 44M14 54h36" stroke={INK} strokeWidth="1.4" fill="none"/>
+      <circle cx="32" cy="30" r="17" fill="url(#lyt-cell)" stroke={INK} strokeWidth="2.4"/>
+      <circle cx="31" cy="31" r="13" fill="#7c3aed" opacity=".35"/>
+      <path d="M13 26 Q14 9 32 8 Q50 9 51 26 L46 24 Q44 15 32 14 Q20 15 18 24 Z" fill="url(#lyt-metal)" stroke={INK} strokeWidth="2.2" strokeLinejoin="round"/>
+      <path d="M32 8 V3 M28 3h8" stroke={INK} strokeWidth="2" strokeLinecap="round"/>
+      <path d="M30 3q2-3 4 0" fill="#ef4444" stroke={INK} strokeWidth="1.2"/>
+      <path d="M17 26h30" stroke={INK} strokeWidth="2.2"/>
+      <path d="M22 30l6 1.6M42 30l-6 1.6" stroke={INK} strokeWidth="2.2" strokeLinecap="round"/>
+      <circle cx="25.5" cy="34" r="2.2" fill={INK}/><circle cx="38.5" cy="34" r="2.2" fill={INK}/>
+      <circle cx="26.2" cy="33.3" r=".7" fill="#fff"/><circle cx="39.2" cy="33.3" r=".7" fill="#fff"/>
+      <path d="M27 40.5h10" stroke={INK} strokeWidth="2.2" strokeLinecap="round"/>
+      <path d="M2 34 Q2 28 8 27 L20 27 Q24 28 24 34 L24 44 Q22 54 13 58 Q4 54 2 44 Z" fill="url(#lyt-shield)" stroke={INK} strokeWidth="2.2" strokeLinejoin="round"/>
+      <path d="M5 33 Q6 30 9 30" stroke="#fff" strokeWidth="1.4" fill="none" strokeLinecap="round" opacity=".7"/>
+      <text x="13" y="45" textAnchor="middle" fontSize="8.5" fontWeight="900" fontFamily="'Arial Black', Impact, system-ui, sans-serif" fill="#fff" stroke={INK} strokeWidth="1.6" paintOrder="stroke" strokeLinejoin="round">CD4</text>
+      <path d="M52 62 L58 14" stroke={INK} strokeWidth="3.6" strokeLinecap="round"/>
+      <path d="M52 62 L58 14" stroke="#a16207" strokeWidth="1.8" strokeLinecap="round"/>
+      <path d="M58 14 L55 5 L61 6 Z" fill="url(#lyt-metal)" stroke={INK} strokeWidth="1.6" strokeLinejoin="round"/>
+    </>
+  ),
+  // Petits emblèmes des cadres animés : poumons (Respiration) et cœur (Battement), en autocollant dans le coin.
+  mini_poumons: (
+    <>
+      <path d="M32 8v20M32 22l-8 6M32 22l8 6" stroke={INK} strokeWidth="4" fill="none" strokeLinecap="round"/>
+      <path d="M26 20q-16-4-20 14-3 16 8 20 9 2 12-8 2-10 0-26z" fill="#7dd3fc" {...line}/>
+      <path d="M38 20q16-4 20 14 3 16-8 20-9 2-12-8-2-10 0-26z" fill="#7dd3fc" {...line}/>
+      <path d="M12 30q2-5 6-6M44 26q4 1 6 5" stroke="#fff" strokeWidth="2.6" opacity=".7" fill="none" strokeLinecap="round"/>
+    </>
+  ),
+  mini_coeur: (
+    <>
+      <path d="M32 56C14 44 5 34 5 23 5 13 12 7 21 7c5 0 9 3 11 7 2-4 6-7 11-7 9 0 16 6 16 16 0 11-9 21-27 33z" fill="#f43f5e" {...line}/>
+      <path d="M13 20c1-5 5-8 9-8" stroke="#fff" strokeWidth="3" opacity=".6" fill="none" strokeLinecap="round"/>
+      <path d="M12 30h10l4-8 6 16 4-8h16" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+    </>
+  ),
   // Stéthoscope : porté autour du cou, les embouts de part et d'autre du badge et le pavillon qui pend dessous.
   stetho: (
     <>

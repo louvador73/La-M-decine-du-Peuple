@@ -119,7 +119,11 @@ export interface QuestClaim {
   created_at: string;
 }
 
-export type ItemKind = "frame" | "title" | "color" | "theme";
+export type ItemKind = "frame" | "title" | "color" | "theme" | "effect" | "sound";
+
+// Cosmétiques de bonne réponse (boutique de la saison 2) : effet visuel et son joués pendant les sessions.
+export type GoodEffect = "o2" | "blood";
+export type GoodSound = "breath" | "beat";
 
 export interface ShopItem {
   id: string;
@@ -127,7 +131,8 @@ export interface ShopItem {
   name: string;
   description: string;
   price: number;
-  style: { a?: string; b?: string; pulse?: boolean; emblem?: string; emblemPos?: "top" | "corner" | "avatar" | "neck"; exclusive?: boolean; chest?: boolean; pass?: boolean };
+  style: { a?: string; b?: string; pulse?: boolean; emblem?: string; emblemPos?: "top" | "corner" | "avatar" | "neck"; exclusive?: boolean; chest?: boolean; pass?: boolean;
+    anim?: "breath" | "beat"; fx?: GoodEffect; sound?: GoodSound };
   available: boolean;
   available_from?: string | null;
   position: number;

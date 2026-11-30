@@ -325,6 +325,15 @@ function check(cond, msg) {
       backend.db.cards = savedCards;
     }
 
+    // Boutique de la saison 2 : effet de bonne réponse équipé (bulles d'O₂) → joué à la correction d'une bonne réponse
+    {
+      const uid = await page.evaluate(() => JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => k.includes("auth-token")))).user.id);
+      for (const id of ["effet-bulles-o2", "son-battement"]) backend.db.purchases.push({ user_id: uid, item_id: id, price: 0, created_at: new Date().toISOString() });
+      let eq = backend.db.equipment.find((e) => e.user_id === uid);
+      if (!eq) { eq = { user_id: uid, frame: null, title: null, color: null, theme: null }; backend.db.equipment.push(eq); }
+      eq.effect = "effet-bulles-o2"; eq.sound = "son-battement";
+      await page.reload(); // le porte-monnaie est gardé 2 minutes en mémoire
+    }
     // QROC : tolérance aux accents et majuscules
     await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
     await page.click(".train-step:has(h3:has-text('SEPI')) .chip >> nth=0");
@@ -335,6 +344,7 @@ function check(cond, msg) {
     await page.press(".qroc-input", "Control+Enter"); // Ctrl + Entrée valide la réponse
     await page.waitForSelector(".feedback");
     check((await page.textContent(".feedback")).includes("Sans faute"), "QROC « FUROSEMIDE » acceptée, validée par Ctrl + Entrée");
+    check(await page.isVisible("[data-good-burst=o2]"), "boutique saison 2 : l'effet « Bulles d'O₂ » équipé se joue à la bonne réponse");
     await shot("09-qroc");
     await page.click("text=Terminer");
     await page.click("button:has-text('Terminer')");
@@ -1077,10 +1087,18 @@ function check(cond, msg) {
     await page.click("[data-item=titre-rat-bump] .shop-buy");
     await page.waitForSelector("text=Rat de la BUMP acheté et équipé");
     await page.waitForSelector(".shop-wallet:has-text('0 pièce')");
-    check(backend.db.purchases.filter((x) => x.item_id !== "cadre-soutien").length === 1, "achat d'un titre avec les pièces des quêtes");
+    check(backend.db.purchases.filter((x) => x.item_id === "titre-rat-bump").length === 1, "achat d'un titre avec les pièces des quêtes");
     check(await page.isVisible(".shop-preview .title-chip:has-text('Rat de la BUMP')"), "le titre acheté est équipé");
     await page.click(".chip:has-text('Thèmes')");
     check(await page.isVisible("[data-item=theme-crous] >> text=Bientôt"), "les thèmes sont annoncés pour bientôt");
+    await page.click(".chip:has-text('Effets')");
+    await page.click("[data-item=effet-bulles-o2] .fx-preview");
+    check(await page.isVisible("[data-item=effet-bulles-o2] [data-good-burst=o2]"), "boutique saison 2 : onglet Effets avec aperçu à toucher");
+    await page.click(".chip:has-text('Sons')");
+    check(await page.isVisible("[data-item=son-battement] button:has-text('Écouter')"), "boutique saison 2 : onglet Sons avec bouton Écouter");
+    await page.click(".chip:has-text('Cadres')");
+    check(await page.isVisible("[data-item=cadre-anime-respiration] .player-badge.anim-breath") && !(await page.isVisible("[data-item=cadre-dr-plaquette]")),
+      "boutique saison 2 : cadre animé en vente, skin de la semaine suivante caché avant sa date");
     await shot("16c-boutique");
     await page.click(".nav >> text=Accueil");
     await page.waitForSelector(".player .title-chip:has-text('Rat de la BUMP')");

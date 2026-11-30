@@ -30,6 +30,26 @@ export function XpPop({ amount, good }: { amount: number; good: boolean }) {
   return <span className={"xp-pop" + (good ? " good" : "")} aria-live="polite">+{amount} XP</span>;
 }
 
+// Effet de bonne réponse acheté dans la boutique (saison 2) : bulles d'O₂ qui montent et éclatent,
+// ou pluie de gouttes de sang. Purement décoratif, au-dessus de la carte de la question.
+export function GoodBurst({ effect }: { effect: "o2" | "blood" }) {
+  const parts = useMemo(() => Array.from({ length: 12 }, (_, i) => ({
+    left: 6 + ((i * 37) % 88),
+    delay: (i % 6) * 0.06 + (i > 5 ? 0.12 : 0),
+    size: effect === "o2" ? 14 + ((i * 7) % 18) : 8 + ((i * 5) % 9),
+    label: effect === "o2" && i % 3 === 0,
+  })), [effect]);
+  return (
+    <div className={`good-burst gb-${effect}`} aria-hidden="true" data-good-burst={effect}>
+      {parts.map((p, i) => (
+        <span key={i} style={{ left: `${p.left}%`, animationDelay: `${p.delay}s`, width: p.size, height: effect === "o2" ? p.size : p.size * 1.35 }}>
+          {p.label ? "O₂" : null}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 // Plein écran de fête : passage de niveau, nouveau succès… avec partage à ses amis.
 export function Celebration({ pill, big, title, text, reward, share, message, fileName, onClose }: {
   pill: string; big: ReactNode; title: string; text: ReactNode; reward?: ReactNode; share?: ShareCard; message?: string; fileName?: string; onClose: () => void;

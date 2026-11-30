@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-12-01", icon: "🛍️", title: "La boutique de la saison 2", ue: "Hémato-Cancéro", to: "/boutique",
+    text: "Nouveaux cosmétiques pneumo-hémato : effets de bonne réponse (bulles d'O₂ qui éclatent, gouttes de sang), sons (une inspiration, un battement de cœur), cadres animés qui respirent ou qui battent. Et un nouveau skin chaque semaine : Le Pneumologue fou dès aujourd'hui, puis Dr Plaquette, Le Globule rouge, L'Hématologue des ténèbres et Mme Spiromètre. Le Lymphocyte T, lui, ne se trouve que dans les coffres 🎁" },
   { date: "2026-12-01", icon: "🫁", title: "La saison 2 est ouverte : deux thèmes exclusifs", ue: "Hémato-Cancéro", to: "/",
     text: "Pour l'ouverture de la saison pneumo-hémato, choisis ton ambiance avec la pastille en haut de l'accueil. Hémato (sombre) : rouge sang et bleu oxygène sur fond de nuit, globules rouges qui flottent et barre d'XP en seringue. Pneumo (clair) : bulles d'air qui montent, alvéoles, inhalateurs et masques à oxygène, barre d'XP en bronche qui gonfle les alvéoles. Tu peux revenir au thème classique quand tu veux." },
   { date: "2026-11-30", icon: "🏆", title: "Le pass de combat de la saison 2", to: "/parcours",
