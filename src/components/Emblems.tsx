@@ -710,6 +710,61 @@ export const EMBLEMS: Record<string, ReactNode> = {
       <path d="M58 14 L55 5 L61 6 Z" fill="url(#lyt-metal)" stroke={INK} strokeWidth="1.6" strokeLinejoin="round"/>
     </>
   ),
+  // Alvéo-Héros (30/11, demande de Lounis : l'équivalent pneumo de l'Érythro-Héros, palier 30 du pass Légendaire,
+  // team Pneumo) : une grappe d'alvéoles en super-héros, masque, cape bleue, bronchiole en mèche, bulles « O₂ ». Dessin original.
+  alveo: (
+    <>
+      <defs>
+        <radialGradient id="alv-bg" cx=".5" cy=".4" r=".75"><stop offset="0" stopColor="#f0f9ff"/><stop offset="1" stopColor="#bae6fd"/></radialGradient>
+        <radialGradient id="alv-sac" cx=".38" cy=".32" r=".7"><stop offset="0" stopColor="#ffe4e6"/><stop offset="1" stopColor="#fb7185"/></radialGradient>
+      </defs>
+      <rect width="64" height="64" fill="url(#alv-bg)"/>
+      <path d="M12 6l2 4 4.4.6-3.2 3 .8 4.4L12 16l-4 2 .8-4.4-3.2-3 4.4-.6z" fill="#fde047" stroke={INK} strokeWidth="1.3" strokeLinejoin="round"/>
+      <path d="M16 34 Q8 46 6 64 L58 64 Q56 46 48 34 Z" fill="#0284c7" stroke={INK} strokeWidth="2.4" strokeLinejoin="round"/>
+      <path d="M19 40 Q14 51 13 62M45 40 Q50 51 51 62" stroke="#075985" strokeWidth="1.4" fill="none" strokeLinecap="round"/>
+      <path d="M32 17 V11 Q32 7 36 6" stroke="#f9a8d4" strokeWidth="4.4" fill="none" strokeLinecap="round"/>
+      <path d="M32 17 V11 Q32 7 36 6" stroke={INK} strokeWidth="1.2" fill="none" strokeLinecap="round" opacity=".5"/>
+      {[[21, 24, 7], [43, 24, 7], [17, 35, 7], [47, 35, 7], [22, 45, 6.5], [42, 45, 6.5]].map(([x, y, r], i) => (
+        <circle key={i} cx={x} cy={y} r={r} fill="url(#alv-sac)" stroke={INK} strokeWidth="2"/>
+      ))}
+      <circle cx="32" cy="34" r="14" fill="url(#alv-sac)" stroke={INK} strokeWidth="2.6"/>
+      <path d="M22 28q3-6 10-7" stroke="#fff" strokeWidth="2" opacity=".6" fill="none" strokeLinecap="round"/>
+      <path d="M19 32 Q32 26 45 32 Q44 38 38 37 Q35 35 32 36 Q29 35 26 37 Q20 38 19 32 Z" fill="#0369a1" stroke={INK} strokeWidth="1.8" strokeLinejoin="round"/>
+      <ellipse cx="26.5" cy="33.2" rx="2.6" ry="2" fill="#fff"/><ellipse cx="37.5" cy="33.2" rx="2.6" ry="2" fill="#fff"/>
+      <circle cx="27" cy="33.4" r="1.2" fill={INK}/><circle cx="38" cy="33.4" r="1.2" fill={INK}/>
+      <path d="M27 41q5 4 10 0" stroke={INK} strokeWidth="2" fill="#9f1239" strokeLinecap="round" strokeLinejoin="round"/>
+      <circle cx="53" cy="13" r="7" fill="#e0f2fe" stroke={INK} strokeWidth="1.6"/>
+      <text x="53" y="15.6" textAnchor="middle" fontSize="7" fontWeight="900" fontFamily="system-ui, sans-serif" fill="#0369a1">O₂</text>
+      <circle cx="45" cy="20" r="2" fill="#e0f2fe" stroke={INK} strokeWidth="1"/>
+    </>
+  ),
+  // Le Macrophage alvéolaire (30/11, demande de Lounis : l'équivalent pneumo du Lymphocyte T, palier 22 du pass gratuit,
+  // team Pneumo) : cellule à pseudopodes, casque, qui avale une particule de poussière dans une alvéole. Dessin original.
+  macrophage: (
+    <>
+      <defs>
+        <radialGradient id="mac-bg" cx=".5" cy=".45" r=".8"><stop offset="0" stopColor="#fff1f2"/><stop offset="1" stopColor="#38bdf8"/></radialGradient>
+        <radialGradient id="mac-cell" cx=".4" cy=".35" r=".75"><stop offset="0" stopColor="#fef3c7"/><stop offset="1" stopColor="#f59e0b"/></radialGradient>
+        <linearGradient id="mac-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f1f5f9"/><stop offset=".5" stopColor="#94a3b8"/><stop offset="1" stopColor="#475569"/></linearGradient>
+      </defs>
+      <rect width="64" height="64" fill="url(#mac-bg)"/>
+      <circle cx="8" cy="52" r="9" fill="#fecdd3" stroke="#fb7185" strokeWidth="1.4" opacity=".8"/>
+      <circle cx="57" cy="54" r="8" fill="#fecdd3" stroke="#fb7185" strokeWidth="1.4" opacity=".8"/>
+      <path d="M14 40 Q4 38 5 30 Q8 26 13 30 Q12 20 20 17 Q30 12 40 16 Q50 18 51 27 Q58 25 59 32 Q59 39 51 40 Q54 50 46 55 Q40 60 33 56 Q26 61 19 56 Q11 51 14 40 Z"
+        fill="url(#mac-cell)" stroke={INK} strokeWidth="2.4" strokeLinejoin="round"/>
+      <ellipse cx="40" cy="45" rx="6" ry="4.5" fill="#b45309" opacity=".45"/>
+      <circle cx="24" cy="48" r="2" fill="#92400e" opacity=".5"/><circle cx="45" cy="34" r="1.6" fill="#92400e" opacity=".5"/>
+      <path d="M15 24 Q16 9 32 8 Q48 9 49 24 L44 22 Q42 14 32 13 Q22 14 20 22 Z" fill="url(#mac-metal)" stroke={INK} strokeWidth="2.2" strokeLinejoin="round"/>
+      <path d="M19 24h26" stroke={INK} strokeWidth="2.2"/>
+      <circle cx="26" cy="31" r="3" fill="#fff" stroke={INK} strokeWidth="1.6"/><circle cx="38" cy="31" r="3" fill="#fff" stroke={INK} strokeWidth="1.6"/>
+      <circle cx="26.8" cy="31.4" r="1.4" fill={INK}/><circle cx="38.8" cy="31.4" r="1.4" fill={INK}/>
+      <path d="M25 38 Q32 46 39 38 Z" fill="#7f1d1d" stroke={INK} strokeWidth="2" strokeLinejoin="round"/>
+      <path d="M28 39.5h8" stroke="#fff" strokeWidth="1.6" strokeLinecap="round"/>
+      <path d="M9 9l3 1.5 2.5-2 .8 3 3 1-2.3 2 .4 3-3-1-2.5 2-.6-3.2-3-1.2 2.5-1.8z" fill="#3f3f46" stroke={INK} strokeWidth="1"/>
+      <path d="M15 17 Q19 20 22 24" stroke={INK} strokeWidth="1" strokeDasharray="1.5 2" fill="none"/>
+      <circle cx="56" cy="12" r="2.4" fill="#52525b"/><circle cx="51" cy="7" r="1.6" fill="#52525b"/>
+    </>
+  ),
   // Petits emblèmes des cadres animés : poumons (Respiration) et cœur (Battement), en autocollant dans le coin.
   mini_poumons: (
     <>

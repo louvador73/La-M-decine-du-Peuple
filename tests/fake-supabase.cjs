@@ -318,15 +318,15 @@ function createBackend() {
   // Coffres de rareté croissante et skins de saison selon l'équipe (migration 20261130120000_skin_slot_pass_skins.sql).
   const PASS_CHESTS = { free: { 10: "bois", 20: "argent", 30: "or", 40: "legendaire" }, legend: { 5: "bois", 15: "argent", 25: "argent", 35: "or", 45: "legendaire" } };
   const PASS_SKINS = {
-    free: { 12: { hemato: "cadre-globule-rouge", pneumo: "cadre-pneumologue-fou" } },
-    legend: { 6: { hemato: "cadre-dr-plaquette", pneumo: "cadre-mme-spirometre" }, 38: { hemato: "cadre-hematologue-tenebres", pneumo: "cadre-plongeur-abysses" } },
+    free: { 12: { hemato: "cadre-globule-rouge", pneumo: "cadre-pneumologue-fou" }, 22: { hemato: "cadre-lymphocyte-t", pneumo: "cadre-macrophage" } },
+    legend: { 6: { hemato: "cadre-dr-plaquette", pneumo: "cadre-mme-spirometre" }, 30: { hemato: "cadre-erythro-heros", pneumo: "cadre-alveo-heros" }, 38: { hemato: "cadre-hematologue-tenebres", pneumo: "cadre-plongeur-abysses" } },
   };
   function passReward(k, track) {
     if (PASS_CHESTS[track][k]) return { type: "chest", rarity: PASS_CHESTS[track][k] };
     if (PASS_SKINS[track][k]) return { type: "skin", team: PASS_SKINS[track][k] };
     if (track === "free") return k === 50 ? { type: "title", item: "titre-legende-s2" } : k === 25 ? { type: "title", item: "titre-survivant-s2" }
       : k % 10 === 0 ? { type: "chest" } : [15, 35].includes(k) ? { type: "freeze" } : { type: "coins", amount: 8 + 2 * Math.floor(k / 5) };
-    return k === 50 ? { type: "skin", team: { hemato: "cadre-hemoglobine", pneumo: "cadre-souffle" } } : k === 30 ? { type: "skin", item: "cadre-erythro-heros" }
+    return k === 50 ? { type: "skin", team: { hemato: "cadre-hemoglobine", pneumo: "cadre-souffle" } }
       : k === 20 ? { type: "title", item: "titre-chasseur-boss" } : k === 10 ? { type: "emote", item: "emote-inspire" } : k === 40 ? { type: "emote", item: "emote-saigne" }
       : k % 5 === 0 ? { type: "chest" } : [8, 28, 48].includes(k) ? { type: "freeze" } : { type: "coins", amount: 15 + 3 * Math.floor(k / 5) };
   }

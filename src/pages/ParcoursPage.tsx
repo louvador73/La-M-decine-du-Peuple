@@ -30,6 +30,7 @@ const SKINS: Record<string, ShopItem> = {
   "cadre-hemoglobine": frame("cadre-hemoglobine", "Hémoglobine", "#7f1d1d", "#fca5a5", "hemoglobine"),
   "cadre-souffle": frame("cadre-souffle", "Le Souffle", "#0369a1", "#bae6fd", "souffle"),
   "cadre-erythro-heros": frame("cadre-erythro-heros", "Érythro-Héros", "#b91c1c", "#fecaca", "erythro"),
+  "cadre-alveo-heros": frame("cadre-alveo-heros", "Alvéo-Héros", "#0284c7", "#fecdd3", "alveo"),
 };
 // Les autres skins du pass (skins de saison selon l'équipe, 30/11) sont lus dans la liste des articles de la boutique.
 let shopItems: Map<string, ShopItem> = new Map();
@@ -42,6 +43,7 @@ const ITEM_NAMES: Record<string, string> = {
   "emote-inspire": "Émoticône de duel 🫁 « Inspire… expire »",
   "emote-saigne": "Émoticône de duel 🩸 « Ça saigne ! »",
   "cadre-erythro-heros": "Skin Érythro-Héros",
+  "cadre-alveo-heros": "Skin Alvéo-Héros",
   "cadre-hemoglobine": "Skin mythique Hémoglobine",
   "cadre-souffle": "Skin mythique Le Souffle",
 };
