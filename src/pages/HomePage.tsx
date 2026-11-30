@@ -165,7 +165,7 @@ export function HomePage() {
     <>
       {seasonTheme && <BloodCells />}
       <div className="home-chips">
-        {seasonTheme && <SeasonThemeChip />}
+        {seasonTheme && <SeasonThemeChip all={profile?.role === "admin"} />}
         <StreakChip s={streak} open={pop === "streak"} onToggle={() => setPop(pop === "streak" ? null : "streak")} />
         <NewsButton items={news} open={pop === "news"} onToggle={() => setPop(pop === "news" ? null : "news")} />
       </div>

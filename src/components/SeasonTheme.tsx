@@ -90,7 +90,8 @@ export function useApplySeasonTheme() {
 }
 
 /** Pastille de l'accueil : ouvre un petit menu Classique / Hémato / Pneumo. */
-export function SeasonThemeChip() {
+/** `all` : les deux thèmes proposés même avec une équipe (admin, pour essayer). */
+export function SeasonThemeChip({ all }: { all?: boolean } = {}) {
   const theme = useSeasonTheme();
   const [open, setOpen] = useState(false);
   const cur = SEASON_THEMES.find((t) => t.id === theme);
@@ -107,7 +108,7 @@ export function SeasonThemeChip() {
           <button role="menuitemradio" aria-checked={!cur} className={!cur ? "on" : ""} onClick={() => pick(null)}>
             <span className="sw sw-classic" aria-hidden="true" /><span><b>Classique</b><small>le thème habituel</small></span>
           </button>
-          {SEASON_THEMES.filter((t) => !myTeam() || t.id === myTeam()).map((t) => (
+          {SEASON_THEMES.filter((t) => all || !myTeam() || t.id === myTeam()).map((t) => (
             <button key={t.id} role="menuitemradio" aria-checked={theme === t.id} className={theme === t.id ? "on" : ""}
               data-testid={`season-theme-${t.id}`} onClick={() => pick(t.id)}>
               <span className={`sw sw-${t.id}`} aria-hidden="true" /><span><b>{t.icon} {t.name}</b><small>{t.desc}</small></span>
