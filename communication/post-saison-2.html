@@ -1,0 +1,147 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>
+/* Carrousel 1080 × 1350 « Saison 2 : Hémato vs Pneumo » (1/12). Exception à la charte vert canard demandée par Lounis :
+   couleurs des équipes, rouge sang contre bleu ciel, façon affiche de match. Capture : node capture-story.cjs n'est pas adapté,
+   voir la commande en bas du fichier. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden;font-family:'Inter Display','Inter',sans-serif;background:#0b0f1a}
+.s{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:80px 70px 160px;color:#fff;text-align:center;overflow:hidden;
+  background:linear-gradient(115deg,#450a0a 0%,#991b1b 30%,#b91c1c 49.6%,#0369a1 50.4%,#0284c7 72%,#7dd3fc 100%)}
+.s.on{display:flex}
+.s::before{content:"";position:absolute;inset:0;opacity:.09;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:60px 60px}
+.s::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(0,0,0,0) 30%,rgba(0,0,0,.35) 100%);pointer-events:none}
+.s > *{position:relative;z-index:1}
+.badge{background:#fff;color:#111827;font-weight:900;font-size:30px;letter-spacing:.08em;text-transform:uppercase;padding:14px 34px;border-radius:99px;box-shadow:0 10px 0 rgba(0,0,0,.2)}
+.badge i{font-style:normal;color:#dc2626}.badge u{text-decoration:none;color:#0284c7}
+h1{font-weight:900;font-size:92px;line-height:1;letter-spacing:-.02em;margin-top:32px;text-shadow:0 6px 0 rgba(0,0,0,.25)}
+.sub{font-size:36px;font-weight:600;opacity:.96;margin-top:24px;line-height:1.3}
+.foot{position:absolute;bottom:60px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:18px;font-weight:800;font-size:32px;z-index:2}
+.logo{width:62px;height:62px;border-radius:16px;background:#fff;display:grid;place-items:center}.logo svg{width:72%}
+/* couverture */
+.vs{display:flex;flex-direction:column;align-items:center;width:100%;margin-top:20px}
+.big{font-weight:900;font-size:168px;line-height:.9;letter-spacing:-.03em;text-shadow:0 10px 0 rgba(0,0,0,.3)}
+.big.h{align-self:flex-start;margin-left:10px}.big.p{align-self:flex-end;margin-right:10px}
+.vsdot{width:180px;height:180px;border-radius:50%;background:#fff;color:#111827;display:grid;place-items:center;font-weight:900;font-size:76px;margin:18px 0;box-shadow:0 0 0 14px rgba(255,255,255,.25),0 14px 0 rgba(0,0,0,.25)}
+.emo{font-size:120px;line-height:1;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.row{display:flex;justify-content:space-between;width:100%;align-items:center}
+/* téléphones */
+.phones{display:flex;gap:40px;margin-top:40px;align-items:flex-start}
+.ph{width:420px;border-radius:44px;padding:14px;background:#0b0f1a;box-shadow:0 0 0 6px rgba(255,255,255,.85),0 24px 40px rgba(0,0,0,.4)}
+.ph img{display:block;width:100%;border-radius:32px}
+.cap{margin-top:22px;font-size:30px;font-weight:800;line-height:1.25}
+.cap small{display:block;font-size:24px;font-weight:600;opacity:.9;margin-top:6px}
+/* cartes équipes */
+.teams{display:flex;gap:30px;width:100%;margin-top:44px}
+.tm{flex:1;border-radius:36px;padding:40px 30px;color:#fff;box-shadow:0 14px 0 rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;gap:14px}
+.tm.h{background:linear-gradient(180deg,#ef4444,#991b1b)}.tm.p{background:linear-gradient(180deg,#38bdf8,#0369a1)}
+.tm .e{font-size:110px;line-height:1}
+.tm b{font-size:52px;font-weight:900}
+.tm span{font-size:27px;font-weight:600;line-height:1.35;opacity:.95}
+.tm em{font-style:normal;margin-top:8px;background:rgba(255,255,255,.2);border-radius:99px;padding:10px 22px;font-size:26px;font-weight:800}
+/* listes */
+.cards{display:flex;flex-direction:column;gap:22px;width:100%;margin-top:40px}
+.c{background:#fff;color:#16181d;border-radius:28px;padding:26px 32px;display:flex;gap:26px;align-items:center;text-align:left;box-shadow:0 12px 0 rgba(0,0,0,.2)}
+.c .ic{flex:none;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:48px;background:linear-gradient(135deg,#fee2e2 50%,#e0f2fe 50%)}
+.c b{display:block;font-size:36px;font-weight:900;color:#111827;margin-bottom:4px}
+.c span{font-size:27px;font-weight:500;color:#3d4450;line-height:1.3}
+.split{display:flex;gap:40px;align-items:center;margin-top:36px;width:100%}
+.split .ph{width:400px;flex:none}
+.pts{display:flex;flex-direction:column;gap:22px;text-align:left}
+.pt{background:#fff;color:#111827;border-radius:26px;padding:22px 26px;font-size:28px;font-weight:600;line-height:1.3;box-shadow:0 10px 0 rgba(0,0,0,.2)}
+.pt b{display:block;font-size:32px;font-weight:900;margin-bottom:4px}
+.weeks{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%;margin-top:40px}
+.wk{border-radius:30px;padding:30px 24px;box-shadow:0 12px 0 rgba(0,0,0,.25);text-align:center}
+.wk.h{background:linear-gradient(180deg,#ef4444,#7f1d1d)}.wk.p{background:linear-gradient(180deg,#38bdf8,#075985)}
+.wk .e{font-size:84px;line-height:1}.wk b{display:block;font-size:38px;font-weight:900;margin-top:12px}.wk span{display:block;font-size:25px;font-weight:600;margin-top:8px;line-height:1.3;opacity:.95}
+.cta{margin-top:36px;font-weight:900;font-size:46px;line-height:1.15;background:#fff;color:#111827;border-radius:30px;padding:24px 40px;box-shadow:0 12px 0 rgba(0,0,0,.25)}
+.cta small{display:block;font-size:28px;font-weight:700;color:#4b5563;margin-top:8px}
+.zones{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap;justify-content:center}
+.zones span{background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.5);border-radius:99px;padding:10px 20px;font-size:25px;font-weight:800}
+</style></head><body>
+<!-- 1 couverture -->
+<section class="s" id="s1">
+  <div class="badge">Saison 2 · dès le 1<sup>er</sup> décembre</div>
+  <div class="vs">
+    <div class="row"><div class="big h">HÉMATO</div><div class="emo">🩸</div></div>
+    <div class="vsdot">VS</div>
+    <div class="row"><div class="emo">🫁</div><div class="big p">PNEUMO</div></div>
+  </div>
+  <div class="sub" style="font-size:40px;font-weight:800">Nouveau thème, deux équipes.<br>Choisis ton camp.</div>
+  <div class="sub" style="font-size:32px;opacity:.85">Swipe 👉</div>
+  <div class="foot"><div class="logo"><svg viewBox="0 0 32 32"><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>@la.medecine.du.peuple</div>
+</section>
+<!-- 2 thèmes -->
+<section class="s" id="s2">
+  <div class="badge">Le thème de la saison</div>
+  <h1 style="font-size:78px">Le site change<br>de couleurs</h1>
+  <div class="phones">
+    <div><div class="ph"><img src="saison-2/home-hemato.jpg"></div><div class="cap">🩸 Thème Hémato<small>Sombre, globules rouges,<br>barre d'XP en seringue</small></div></div>
+    <div><div class="ph"><img src="saison-2/home-pneumo.jpg"></div><div class="cap">🫁 Thème Pneumo<small>Clair, bulles d'air,<br>barre d'XP en bronche</small></div></div>
+  </div>
+  <div class="foot"><div class="logo"><svg viewBox="0 0 32 32"><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>@la.medecine.du.peuple</div>
+</section>
+<!-- 3 équipes -->
+<section class="s" id="s3">
+  <div class="badge">Les deux équipes</div>
+  <h1 style="font-size:84px">Sang ou souffle ?</h1>
+  <div class="teams">
+    <div class="tm h"><div class="e">🩸</div><b>Team Hémato</b><span>Globules, plaquettes<br>et hémoglobine</span><em>Skin mythique : Hémoglobine</em></div>
+    <div class="tm p"><div class="e">🫁</div><b>Team Pneumo</b><span>Air, bronches<br>et alvéoles</span><em>Skin mythique : Le Souffle</em></div>
+  </div>
+  <div class="sub" style="font-size:32px">Ton équipe te donne ses couleurs sur le site<br>et le skin mythique à gagner en fin de saison.</div>
+  <div class="foot"><div class="logo"><svg viewBox="0 0 32 32"><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>@la.medecine.du.peuple</div>
+</section>
+<!-- 4 choisir son camp -->
+<section class="s" id="s4">
+  <div class="badge">Choisis ton camp</div>
+  <div class="split">
+    <div class="ph"><img src="saison-2/team-screen.jpg"></div>
+    <div class="pts">
+      <div class="pt"><b>👆 Dès ta connexion</b>Le choix s'ouvre sur l'accueil (ou dans l'onglet Pass)</div>
+      <div class="pt"><b>🔒 Définitif</b>Un seul camp pour toute la saison : choisis bien</div>
+      <div class="pt"><b>🎨 Tes couleurs</b>Le site prend le thème de ton équipe</div>
+      <div class="pt"><b>🏆 Ton skin</b>Hémoglobine ou Le Souffle au bout du pass</div>
+    </div>
+  </div>
+  <div class="foot"><div class="logo"><svg viewBox="0 0 32 32"><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>@la.medecine.du.peuple</div>
+</section>
+<!-- 5 défis par équipe -->
+<section class="s" id="s5">
+  <div class="badge">Défis par équipe</div>
+  <h1 style="font-size:80px">Un camp<br>contre l'autre</h1>
+  <div class="cards">
+    <div class="c"><div class="ic">⚔️</div><div><b>Des défis toute la saison</b><span>Hémato contre Pneumo, jusqu'aux partiels de février</span></div></div>
+    <div class="c"><div class="ic">💪</div><div><b>Chaque membre compte</b><span>Tes QCM font avancer ton équipe : ton camp a besoin de toi</span></div></div>
+    <div class="c"><div class="ic">📣</div><div><b>Annoncés ici</b><span>Chaque défi, ses règles et son vainqueur seront publiés sur ce compte</span></div></div>
+  </div>
+  <div class="foot"><div class="logo"><svg viewBox="0 0 32 32"><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>@la.medecine.du.peuple</div>
+</section>
+<!-- 6 semaines à thème -->
+<section class="s" id="s6">
+  <div class="badge">Semaines à thème</div>
+  <h1 style="font-size:80px">Chaque semaine,<br>son ambiance</h1>
+  <div class="weeks">
+    <div class="wk h"><div class="e">🩸</div><b>Semaine Duel Hémato</b><span>Arène aux couleurs du sang<br>et bonus d'XP</span></div>
+    <div class="wk p"><div class="e">🫁</div><b>Semaine Duel Pneumo</b><span>Arène aux couleurs de l'air<br>et bonus d'XP</span></div>
+  </div>
+  <div class="cards" style="margin-top:26px">
+    <div class="c"><div class="ic">🛍️</div><div><b>Un nouveau skin chaque semaine</b><span>5 avatars pneumo-hémato dans la boutique, le premier dès aujourd'hui : Le Pneumologue fou</span></div></div>
+  </div>
+  <div class="foot"><div class="logo"><svg viewBox="0 0 32 32"><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>@la.medecine.du.peuple</div>
+</section>
+<!-- 7 pass + CTA -->
+<section class="s" id="s7">
+  <div class="badge">Le pass de combat</div>
+  <h1 style="font-size:74px">50 paliers,<br>5 boss</h1>
+  <div class="split" style="margin-top:28px">
+    <div class="ph" style="width:440px"><img src="saison-2/pass-hemato.jpg"></div>
+    <div class="pts">
+      <div class="pt"><b>🫁 → 🩸 Un voyage</b>De la trachée à la moelle osseuse</div>
+      <div class="pt"><b>🎁 Voie gratuite</b>Pièces, coffres, gels et titres pour tous</div>
+      <div class="pt"><b>👑 Voie Légendaire</b>Pour les adhérents, jusqu'au skin mythique de ton camp</div>
+    </div>
+  </div>
+  <div class="cta">Choisis ton camp dès maintenant<small>Lien en bio 🔗</small></div>
+  <div class="foot"><div class="logo"><svg viewBox="0 0 32 32"><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>@la.medecine.du.peuple</div>
+</section>
+<script>const id=(location.hash||'#s1').slice(1);document.getElementById(id).classList.add('on');</script>
+</body></html>
