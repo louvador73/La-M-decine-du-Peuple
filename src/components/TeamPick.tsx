@@ -5,7 +5,7 @@ import { chooseTeam, myPass, teamCounts, type Team } from "../api/pass";
 import { useAuth } from "../auth/AuthProvider";
 import { invalidate, load, ME, ME_TTL } from "../lib/dataCache";
 import { useAsync } from "../lib/useAsync";
-import { setSeasonTheme } from "./SeasonTheme";
+import { noteSeasonStart, setSeasonTheme } from "./SeasonTheme";
 
 export const TEAMS: Record<Team, { name: string; icon: string; tagline: string; skin: string }> = {
   hemato: { name: "Team Hémato", icon: "🩸", tagline: "Sang, globules et hémoglobine. Thème sombre rouge sang.", skin: "Hémoglobine" },
@@ -64,6 +64,7 @@ export function TeamPickScreen() {
   useEffect(() => {
     if (pass?.team) { try { localStorage.setItem(TEAM_KEY, pass.team); } catch { /* rien */ } }
   }, [pass?.team]);
+  useEffect(() => { if (pass?.starts_at) noteSeasonStart(pass.starts_at); }, [pass?.starts_at]);
   if (hidden || !pass || pass.team || Date.now() < Date.parse(pass.starts_at)) return null;
   const close = () => { try { sessionStorage.setItem(later, "1"); } catch { /* rien */ } setHidden(true); };
   return (

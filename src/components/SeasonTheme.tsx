@@ -32,8 +32,22 @@ function myTeam(): string | null {
   return v === "hemato" || v === "pneumo" ? v : null;
 }
 
+const EARLY_KEY = "lmdp-saison2-debut";
+
+/** Accès anticipé à la saison (pass_early_access) : début renvoyé par my_pass, gardé dans le navigateur. */
+export function noteSeasonStart(startsAt: string) {
+  const t = Date.parse(startsAt);
+  if (!Number.isFinite(t)) return;
+  const early = t < SEASON_THEME.from.getTime();
+  if (early === (read(EARLY_KEY) === startsAt)) return;
+  write(EARLY_KEY, early ? startsAt : null);
+  window.dispatchEvent(new Event(EVENT));
+}
+
 export function seasonThemeAvailable(now = new Date()): boolean {
-  return now >= SEASON_THEME.from && now < SEASON_THEME.until;
+  const early = Date.parse(read(EARLY_KEY) ?? "");
+  const from = Number.isFinite(early) && early < SEASON_THEME.from.getTime() ? new Date(early) : SEASON_THEME.from;
+  return now >= from && now < SEASON_THEME.until;
 }
 
 /** Thème choisi (null = thème habituel). « 1 » = ancien réglage du 30/11, avant le thème pneumo : hémato. */
