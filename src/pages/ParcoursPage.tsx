@@ -1,41 +1,75 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
-import { claimPass, myPass, type PassReward, type PassSeason, type PassTier } from "../api/pass";
+import { claimPass, myPass, type PassReward, type PassSeason, type PassTier, type Team, type Track } from "../api/pass";
 import { LevelBadge } from "../components/Cosmetics";
+import { TeamPicker, TEAMS } from "../components/TeamPick";
 import { ErrorBox, Spinner } from "../components/ui";
 import { play } from "../lib/fx";
 import { useAsync } from "../lib/useAsync";
 import type { ShopItem } from "../types";
 
-// Onglet « Pass » (30/11, demande de Lounis) : remplace le Parcours façon Duolingo. Un chemin de 40 paliers débloqués
-// par l'XP gagnée pendant la saison ; chaque palier atteint se réclame (pièces, coffre, gel de série, skin au palier 40).
+// Onglet « Pass » : pass de combat de la saison 2 « Hémato vs Pneumo » (30/11, demande de Lounis). La carte suit l'air puis le
+// sang : Trachée → Bronches → Alvéoles → Capillaires → Moelle osseuse, 10 paliers par zone et un boss au 10e. Deux voies :
+// gratuite (tout le monde) et Légendaire (adhérents). Au palier 50 de la voie Légendaire, le skin mythique de son équipe.
 
-// Skin du dernier palier (même style que la ligne `cadre-erythro-heros` de shop_items).
-const FINAL_SKIN: ShopItem = {
-  id: "cadre-erythro-heros", kind: "frame", name: "Érythro-Héros", description: "", price: 0,
-  style: { a: "#b91c1c", b: "#fecaca", pulse: true, emblem: "erythro", emblemPos: "avatar", exclusive: true, pass: true },
-  available: false, position: 0,
+export const ZONES = [
+  { name: "Trachée", icon: "🌬️", color: "#7dd3fc", boss: "Le Bouchon muqueux", bossIcon: "🟢" },
+  { name: "Bronches", icon: "🌿", color: "#38bdf8", boss: "Le Bronchospasme", bossIcon: "🌪️" },
+  { name: "Alvéoles", icon: "🫧", color: "#f9a8d4", boss: "L'Œdème alvéolaire", bossIcon: "💧" },
+  { name: "Capillaires", icon: "🩸", color: "#f43f5e", boss: "Le Caillot", bossIcon: "🧱" },
+  { name: "Moelle osseuse", icon: "🦴", color: "#9f1239", boss: "La Blaste maléfique", bossIcon: "👾" },
+];
+
+const frame = (id: string, name: string, a: string, b: string, emblem: string): ShopItem => ({
+  id, kind: "frame", name, description: "", price: 0, available: false, position: 0,
+  style: { a, b, pulse: true, emblem, emblemPos: "avatar", exclusive: true, pass: true },
+});
+const SKINS: Record<string, ShopItem> = {
+  "cadre-hemoglobine": frame("cadre-hemoglobine", "Hémoglobine", "#7f1d1d", "#fca5a5", "hemoglobine"),
+  "cadre-souffle": frame("cadre-souffle", "Le Souffle", "#0369a1", "#bae6fd", "souffle"),
+  "cadre-erythro-heros": frame("cadre-erythro-heros", "Érythro-Héros", "#b91c1c", "#fecaca", "erythro"),
+};
+const ITEM_NAMES: Record<string, string> = {
+  "titre-survivant-s2": "Titre « Survivant de la saison 2 »",
+  "titre-chasseur-boss": "Titre « Chasseur de boss »",
+  "titre-legende-s2": "Titre « Légende du Souffle et du Sang »",
+  "emote-inspire": "Émoticône de duel 🫁 « Inspire… expire »",
+  "emote-saigne": "Émoticône de duel 🩸 « Ça saigne ! »",
+  "cadre-erythro-heros": "Skin Érythro-Héros",
+  "cadre-hemoglobine": "Skin mythique Hémoglobine",
+  "cadre-souffle": "Skin mythique Le Souffle",
 };
 
 const fmt = (n: number) => n.toLocaleString("fr-FR");
 const day = (iso: string) => new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
 
+function skinOf(r: PassReward, team: Team | null): string | null {
+  if (r.type !== "skin") return null;
+  if (r.item) return r.item;
+  return r.team ? r.team[team ?? "hemato"] : null;
+}
 function rewardIcon(r: PassReward) {
-  return r.type === "coins" ? "🪙" : r.type === "chest" ? "🎁" : r.type === "freeze" ? "🧊" : "🏆";
+  return r.type === "coins" ? "🪙" : r.type === "chest" ? "🎁" : r.type === "freeze" ? "🧊" : r.type === "title" ? "🏷️" : r.type === "emote" ? "💬" : "🏆";
 }
-function rewardLabel(r: PassReward) {
-  return r.type === "coins" ? `${r.amount} pièces` : r.type === "chest" ? "Coffre" : r.type === "freeze" ? "Gel de série" : "Skin exclusif Érythro-Héros";
+function rewardLabel(r: PassReward, team: Team | null) {
+  if (r.type === "coins") return `${r.amount} pièces`;
+  if (r.type === "chest") return "Coffre";
+  if (r.type === "freeze") return "Gel de série";
+  if (r.type === "skin" && r.team && !team) return "Skin mythique de ton équipe";
+  const id = r.type === "skin" ? skinOf(r, team) : r.item;
+  return (id && ITEM_NAMES[id]) || "Objet exclusif";
 }
-function claimedMessage(r: PassReward & { coins_instead?: number }) {
+function claimedMessage(r: PassReward & { item?: string; coins_instead?: number }) {
   if (r.type === "coins") return `+${r.amount} pièces 🪙`;
-  if (r.type === "chest") return "🎁 Coffre ajouté : ouvre-le sur l'accueil !";
-  if (r.type === "freeze") return r.coins_instead ? `Stock de gels plein : +${r.coins_instead} pièces à la place 🪙` : "🧊 Gel de série ajouté";
-  return "🏆 Érythro-Héros débloqué ! Équipe-le dans la boutique.";
+  if (r.type === "chest") return "🎁 Coffre ajouté (à ouvrir sur l'accueil)";
+  if (r.type === "freeze") return r.coins_instead ? `stock de gels plein : +${r.coins_instead} pièces` : "🧊 Gel de série ajouté";
+  const name = r.item ? ITEM_NAMES[r.item] : "Objet";
+  return `${rewardIcon(r)} ${name} débloqué !`;
 }
 
 export function ParcoursPage() {
   const { data: pass, error, loading, reload } = useAsync(myPass, []);
-  const [busy, setBusy] = useState<number | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   if (error) return <ErrorBox message={error} />;
@@ -46,89 +80,125 @@ export function ParcoursPage() {
       <section className="card"><p>Pas de pass de combat en ce moment. Le prochain arrive bientôt 🔥</p></section>
     </>
   );
-  return <PassView pass={pass} busy={busy} toast={toast} err={err} onClaim={async (tiers) => {
-    setErr(null); setBusy(tiers[0]);
+  const claim = async (list: { tier: number; track: Track }[]) => {
+    setErr(null); setBusy(`${list[0].track}-${list[0].tier}`);
+    const msgs: string[] = [];
     try {
-      const msgs: string[] = [];
-      for (const t of tiers) msgs.push(claimedMessage(await claimPass(t)));
+      for (const t of list) msgs.push(claimedMessage(await claimPass(t.tier, t.track)));
       play("chest");
-      setToast(msgs.length > 1 ? `${msgs.length} récompenses récupérées : ${msgs.join(" · ")}` : msgs[0]);
-      reload();
-    } catch (e) { setErr((e as Error).message); } finally { setBusy(null); }
-  }} />;
+    } catch (e) { setErr((e as Error).message); }
+    if (msgs.length) setToast(msgs.length > 1 ? `${msgs.length} récompenses : ${msgs.join(" · ")}` : msgs[0]);
+    setBusy(null); reload();
+  };
+  return <PassView pass={pass} busy={busy} toast={toast} err={err} onClaim={claim} onTeam={reload} />;
 }
 
-function PassView({ pass, busy, toast, err, onClaim }: {
-  pass: PassSeason; busy: number | null; toast: string | null; err: string | null; onClaim: (tiers: number[]) => void;
+function PassView({ pass, busy, toast, err, onClaim, onTeam }: {
+  pass: PassSeason; busy: string | null; toast: string | null; err: string | null;
+  onClaim: (l: { tier: number; track: Track }[]) => void; onTeam: () => void;
 }) {
-  const now = Date.now();
-  const started = now >= Date.parse(pass.starts_at);
-  const total = pass.tiers[pass.tiers.length - 1]?.xp ?? 1;
-  const reached = pass.tiers.filter((t) => pass.xp >= t.xp);
-  const current = reached.length;
-  const next = pass.tiers.find((t) => pass.xp < t.xp);
-  const ready = reached.filter((t) => !t.claimed).map((t) => t.tier);
-  const prev = current ? pass.tiers[current - 1].xp : 0;
-  const pct = next ? Math.round(((pass.xp - prev) / (next.xp - prev)) * 100) : 100;
+  const started = Date.now() >= Date.parse(pass.starts_at);
+  const free = pass.tiers.filter((t) => t.track === "free");
+  const total = free[free.length - 1]?.xp ?? 1;
+  const reached = started ? free.filter((t) => pass.xp >= t.xp).length : 0;
+  const next = free.find((t) => !started || pass.xp < t.xp);
+  const ready = pass.tiers.filter((t) => started && pass.xp >= t.xp && !t.claimed && (t.track === "free" || pass.legend)
+    && !(t.reward.type === "skin" && t.reward.team && !pass.team));
+  const finalSkin = pass.team ? SKINS[pass.team === "hemato" ? "cadre-hemoglobine" : "cadre-souffle"] : null;
+  const team = pass.team ? TEAMS[pass.team] : null;
 
   return (
     <>
       <h1 className="page-title">Pass de combat</h1>
-      <section className="card pass-hero" data-pass={pass.id}>
+      <section className={`card pass-hero${pass.team ? ` team-${pass.team}` : ""}`} data-pass={pass.id}>
         <div className="pass-hero-top">
           <div>
-            <div className="eyebrow">{pass.title}</div>
-            <div className="pass-xp"><strong>{fmt(pass.xp)}</strong> / {fmt(total)} XP</div>
+            <div className="eyebrow">Saison 2 · Hémato vs Pneumo</div>
+            {team && <div className="pass-team" data-team={pass.team}>{team.icon} {team.name}</div>}
+            <div className="pass-xp"><strong>{fmt(started ? pass.xp : 0)}</strong> / {fmt(total)} XP</div>
             <div className="muted small">
-              {started ? `Palier ${current} / ${pass.tiers.length} · l'XP compte jusqu'au ${day(pass.ends_at)}` : `Commence le ${day(pass.starts_at)} : toute l'XP gagnée à partir de là compte`}
+              {started ? `Palier ${reached} / ${free.length} · l'XP compte jusqu'au ${day(pass.ends_at)}` : `Commence le ${day(pass.starts_at)} : toute l'XP gagnée à partir de là compte`}
             </div>
           </div>
           <div className="pass-final">
-            <LevelBadge level={40} frame={FINAL_SKIN} size={76} />
-            <span className="muted small">Palier 40</span>
+            {finalSkin ? <LevelBadge level={50} frame={finalSkin} size={76} /> : (
+              <span className="pass-final-duo"><LevelBadge level={50} frame={SKINS["cadre-hemoglobine"]} size={54} /><LevelBadge level={50} frame={SKINS["cadre-souffle"]} size={54} /></span>
+            )}
+            <span className="muted small">Palier 50 · Légendaire</span>
           </div>
         </div>
-        <div className="pass-bar" aria-label={`Progression vers le palier suivant : ${pct} %`}><span style={{ width: `${(pass.xp / total) * 100}%` }} /></div>
-        {next && <p className="small">Prochain palier : <strong>{next.tier}</strong> à {fmt(next.xp)} XP ({rewardIcon(next.reward)} {rewardLabel(next.reward)}), encore {fmt(next.xp - pass.xp)} XP.</p>}
+        <div className="pass-bar"><span style={{ width: `${Math.min(100, ((started ? pass.xp : 0) / total) * 100)}%` }} /></div>
+        {next && <p className="small">Prochain palier : <strong>{next.tier}</strong> à {fmt(next.xp)} XP{started ? `, encore ${fmt(next.xp - pass.xp)} XP` : ""}.</p>}
+        {!pass.team && <TeamPicker compact onChosen={onTeam} />}
+        {!pass.legend && (
+          <p className="pass-legend-cta small">👑 La <b>voie Légendaire</b> (skins, titres, émoticônes, plus de pièces et de coffres) est réservée aux adhérents. <Link to="/soutenir">Adhérer (5 à 15 €)</Link></p>
+        )}
         {ready.length > 1 && (
-          <button type="button" className="btn primary chunky block" disabled={busy !== null} onClick={() => onClaim(ready)} data-claim-all>
+          <button type="button" className="btn primary chunky block" disabled={busy !== null} onClick={() => onClaim(ready.map((t) => ({ tier: t.tier, track: t.track })))} data-claim-all>
             🎁 Tout récupérer ({ready.length})
           </button>
         )}
         {toast && <p className="pass-toast" data-pass-toast>{toast}</p>}
         {err && <p className="error small">{err}</p>}
-        <p className="muted small">L'XP vient de tes QCM (une fois par QCM et par jour), des quêtes, des duels et des flashcards. <Link to="/">Les coffres s'ouvrent sur l'accueil</Link>.</p>
+        <p className="muted small">L'XP vient de tes QCM (une fois par QCM et par jour), des quêtes, des duels et des flashcards. Les coffres s'ouvrent sur l'accueil.</p>
       </section>
 
-      <ol className="pass-path">
-        {pass.tiers.map((t, i) => <TierNode key={t.tier} t={t} i={i} xp={pass.xp} busy={busy} onClaim={onClaim} started={started} />)}
-      </ol>
+      <div className="pass-cols muted small" aria-hidden="true"><span>Gratuit</span><span /><span>👑 Légendaire</span></div>
+      {ZONES.map((z, zi) => (
+        <section key={z.name} className="pass-zone" style={{ "--zone": z.color } as CSSProperties} data-zone={zi + 1}>
+          <header className="pass-zone-head">
+            <span className="pass-zone-icon">{z.icon}</span>
+            <div><b>Zone {zi + 1} · {z.name}</b><span className="small">Paliers {zi * 10 + 1} à {zi * 10 + 10} · boss : {z.boss}</span></div>
+          </header>
+          <ol className="pass-rows">
+            {free.slice(zi * 10, zi * 10 + 10).map((f) => {
+              const l = pass.tiers.find((t) => t.tier === f.tier && t.track === "legend")!;
+              return <TierRow key={f.tier} free={f} legend={l} pass={pass} started={started} busy={busy} onClaim={onClaim}
+                boss={f.tier % 10 === 0 ? { name: z.boss, icon: z.bossIcon } : null} />;
+            })}
+          </ol>
+        </section>
+      ))}
     </>
   );
 }
 
-function TierNode({ t, i, xp, busy, onClaim, started }: {
-  t: PassTier; i: number; xp: number; busy: number | null; onClaim: (tiers: number[]) => void; started: boolean;
+function TierRow({ free, legend, pass, started, busy, onClaim, boss }: {
+  free: PassTier; legend: PassTier; pass: PassSeason; started: boolean; busy: string | null;
+  onClaim: (l: { tier: number; track: Track }[]) => void; boss: { name: string; icon: string } | null;
 }) {
-  const reached = started && xp >= t.xp;
-  const state = t.claimed ? "claimed" : reached ? "ready" : "locked";
-  const big = t.reward.type === "chest" || t.reward.type === "skin";
+  const reached = started && pass.xp >= free.xp;
   return (
-    <li className={`pass-tier ${state}${big ? " pass-big" : ""}`} style={{ "--shift": `${[0, 1, 2, 1, 0, -1, -2, -1][i % 8] * 34}px` } as React.CSSProperties}
-      data-tier={t.tier} data-state={state}>
-      <div className="pass-node">
-        {t.reward.type === "skin" ? <LevelBadge level={40} frame={FINAL_SKIN} size={58} /> : <span className="pass-icon">{rewardIcon(t.reward)}</span>}
-        {t.claimed && <span className="pass-check" aria-label="récupéré">✓</span>}
+    <li className={`pass-row${reached ? " reached" : ""}${boss ? " boss" : ""}`} data-tier={free.tier}>
+      <Reward t={free} pass={pass} reached={reached} busy={busy} onClaim={onClaim} />
+      <div className="pass-num">
+        {boss ? <span className="pass-boss" title={boss.name}>{boss.icon}</span> : <span>{free.tier}</span>}
+        <small>{fmt(free.xp)} XP</small>
+        {boss && <small className="pass-boss-name">{boss.name}</small>}
       </div>
-      <div className="pass-info">
-        <strong>Palier {t.tier}</strong> <span className="muted small">{fmt(t.xp)} XP</span>
-        <div className="small">{rewardLabel(t.reward)}</div>
-        {state === "ready" && (
-          <button type="button" className="btn primary small-btn" disabled={busy !== null} onClick={() => onClaim([t.tier])}>
-            {busy === t.tier ? "…" : "Récupérer"}
-          </button>
-        )}
-      </div>
+      <Reward t={legend} pass={pass} reached={reached} busy={busy} onClaim={onClaim} />
     </li>
+  );
+}
+
+function Reward({ t, pass, reached, busy, onClaim }: {
+  t: PassTier; pass: PassSeason; reached: boolean; busy: string | null; onClaim: (l: { tier: number; track: Track }[]) => void;
+}) {
+  const locked = t.track === "legend" && !pass.legend;
+  const needTeam = t.reward.type === "skin" && !!t.reward.team && !pass.team;
+  const state = t.claimed ? "claimed" : !reached ? "locked" : locked || needTeam ? "blocked" : "ready";
+  const skin = skinOf(t.reward, pass.team);
+  return (
+    <div className={`pass-reward ${t.track} ${state}`} data-track={t.track} data-state={state}>
+      <span className="pass-reward-icon">{skin && SKINS[skin] ? <LevelBadge level={t.tier} frame={SKINS[skin]} size={42} /> : rewardIcon(t.reward)}</span>
+      <span className="pass-reward-label">{rewardLabel(t.reward, pass.team)}</span>
+      {state === "claimed" && <span className="pass-check" aria-label="récupéré">✓</span>}
+      {state === "ready" && (
+        <button type="button" className="btn primary small-btn" disabled={busy !== null} onClick={() => onClaim([{ tier: t.tier, track: t.track }])}>
+          {busy === `${t.track}-${t.tier}` ? "…" : "Récupérer"}
+        </button>
+      )}
+      {locked && <span className="pass-lock" title="Réservé aux adhérents">🔒</span>}
+    </div>
   );
 }

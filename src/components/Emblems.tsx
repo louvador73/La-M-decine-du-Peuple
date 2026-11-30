@@ -686,6 +686,60 @@ export const EMBLEMS: Record<string, ReactNode> = {
       <path d="M12 30h10l4-8 6 16 4-8h16" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
     </>
   ),
+  // Hémoglobine (30/11, skin mythique du palier 50 de la voie Légendaire, team Hémato) : globule rouge en armure
+  // (casque à visière, plastron riveté) qui transporte quatre O₂ brillants (un par hème). Dessin original.
+  hemoglobine: (
+    <>
+      <defs>
+        <radialGradient id="hb-bg" cx=".5" cy=".45" r=".75"><stop offset="0" stopColor="#450a0a"/><stop offset="1" stopColor="#1c0505"/></radialGradient>
+        <radialGradient id="hb-cell" cx=".42" cy=".38" r=".7"><stop offset="0" stopColor="#f87171"/><stop offset="1" stopColor="#991b1b"/></radialGradient>
+        <linearGradient id="hb-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f1f5f9"/><stop offset="1" stopColor="#94a3b8"/></linearGradient>
+        <radialGradient id="hb-o2" cx=".4" cy=".35" r=".7"><stop offset="0" stopColor="#ecfeff"/><stop offset=".6" stopColor="#67e8f9"/><stop offset="1" stopColor="#0891b2"/></radialGradient>
+      </defs>
+      <rect width="64" height="64" fill="url(#hb-bg)"/>
+      <circle cx="32" cy="34" r="27" fill="#ef4444" opacity=".18"/>
+      <ellipse cx="32" cy="38" rx="18" ry="15" fill="url(#hb-cell)" stroke={INK} strokeWidth="2.4"/>
+      <path d="M16 40 Q32 50 48 40 L46 50 Q32 57 18 50 Z" fill="url(#hb-steel)" stroke={INK} strokeWidth="2" strokeLinejoin="round"/>
+      <circle cx="22" cy="47" r="1.2" fill={INK}/><circle cx="32" cy="50" r="1.2" fill={INK}/><circle cx="42" cy="47" r="1.2" fill={INK}/>
+      <path d="M15 33 Q15 18 32 17 Q49 18 49 33 Z" fill="url(#hb-steel)" stroke={INK} strokeWidth="2.2" strokeLinejoin="round"/>
+      <path d="M32 11 L35 17 L29 17 Z" fill="#dc2626" stroke={INK} strokeWidth="1.4" strokeLinejoin="round"/>
+      <rect x="19" y="29" width="26" height="7" rx="3" fill="#1e293b" stroke={INK} strokeWidth="1.6"/>
+      <circle cx="26" cy="32.5" r="1.8" fill="#fde047"/><circle cx="38" cy="32.5" r="1.8" fill="#fde047"/>
+      <path d="M27 41q5 3 10 0" stroke={INK} strokeWidth="1.8" fill="none" strokeLinecap="round"/>
+      {[[9, 18], [55, 18], [8, 54], [56, 54]].map(([x, y], i) => (
+        <g key={i}>
+          <circle cx={x} cy={y} r="7" fill="#22d3ee" opacity=".25"/>
+          <circle cx={x} cy={y} r="5.2" fill="url(#hb-o2)" stroke={INK} strokeWidth="1.2"/>
+          <text x={x} y={y + 2} textAnchor="middle" fontSize="5" fontWeight="900" fontFamily="system-ui, sans-serif" fill="#0e7490">O₂</text>
+        </g>
+      ))}
+    </>
+  ),
+  // Le Souffle (30/11, skin mythique du palier 50 de la voie Légendaire, team Pneumo) : avatar serein, yeux fermés,
+  // cheveux soulevés par un vent bleu qui tourbillonne autour de lui. Dessin original.
+  souffle: (
+    <>
+      <defs>
+        <radialGradient id="sf-bg" cx=".5" cy=".4" r=".75"><stop offset="0" stopColor="#e0f2fe"/><stop offset="1" stopColor="#7dd3fc"/></radialGradient>
+        <linearGradient id="sf-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fde2cf"/><stop offset="1" stopColor="#f1c19f"/></linearGradient>
+      </defs>
+      <rect width="64" height="64" fill="url(#sf-bg)"/>
+      <path d="M4 22 Q20 10 34 16 Q46 21 58 12" stroke="#0284c7" strokeWidth="3" fill="none" strokeLinecap="round" opacity=".55"/>
+      <path d="M2 34 Q12 28 18 34" stroke="#0ea5e9" strokeWidth="2.4" fill="none" strokeLinecap="round" opacity=".7"/>
+      <path d="M46 34 Q54 28 62 34" stroke="#0ea5e9" strokeWidth="2.4" fill="none" strokeLinecap="round" opacity=".7"/>
+      <path d="M14 66 Q14 50 32 48 Q50 50 50 66 Z" fill="#0369a1" stroke={INK} strokeWidth="2.2" strokeLinejoin="round"/>
+      <path d="M26 48 L32 56 L38 48" fill="none" stroke="#bae6fd" strokeWidth="2" strokeLinejoin="round"/>
+      <ellipse cx="32" cy="33" rx="12" ry="13.5" fill="url(#sf-skin)" stroke={INK} strokeWidth="2.2"/>
+      <path d="M19 30 Q18 17 32 16 Q44 16 46 26 Q52 20 56 24 Q50 24 47 29 Q44 23 38 22 Q30 24 24 22 Q21 26 19 30 Z" fill="#1e3a8a" stroke={INK} strokeWidth="2" strokeLinejoin="round"/>
+      <path d="M46 26 Q53 22 58 20M45 22 Q52 16 57 14" stroke="#1e3a8a" strokeWidth="2.2" fill="none" strokeLinecap="round"/>
+      <path d="M25 33q2.5 2 5 0M34 33q2.5 2 5 0" stroke={INK} strokeWidth="1.6" fill="none" strokeLinecap="round"/>
+      <path d="M29 40q3 2 6 0" stroke={INK} strokeWidth="1.6" fill="none" strokeLinecap="round"/>
+      <ellipse cx="24.5" cy="37" rx="2" ry="1.1" fill="#fb7185" opacity=".35"/><ellipse cx="39.5" cy="37" rx="2" ry="1.1" fill="#fb7185" opacity=".35"/>
+      <path d="M6 46 Q14 40 22 46 Q14 52 8 48" stroke="#38bdf8" strokeWidth="2.6" fill="none" strokeLinecap="round"/>
+      <path d="M58 46 Q50 40 42 46 Q50 52 56 48" stroke="#38bdf8" strokeWidth="2.6" fill="none" strokeLinecap="round"/>
+      <path d="M10 10 Q16 4 22 8M42 6 Q48 2 54 6" stroke="#fff" strokeWidth="2" fill="none" strokeLinecap="round" opacity=".8"/>
+    </>
+  ),
   // Stéthoscope : porté autour du cou, les embouts de part et d'autre du badge et le pavillon qui pend dessous.
   stetho: (
     <>

@@ -27,6 +27,7 @@ import { QUESTS_ANCHOR, QUESTS_CHANGED, scrollToQuests } from "../lib/questsNav"
 import { currentMonth, monthLabel, prevMonth, recapMonths } from "../lib/recap";
 import { play } from "../lib/fx";
 import { levelFor, rankFor, xpFor } from "../lib/game";
+import { TeamPickScreen } from "../components/TeamPick";
 import { BloodCells, SeasonThemeChip, SeasonThemeIntro, XpBar, seasonThemeAvailable } from "../components/SeasonTheme";
 import { newsFor } from "../lib/news";
 import { isDue } from "../lib/srs";
@@ -171,6 +172,7 @@ export function HomePage() {
       {pop === "streak" && <div className="home-pop"><StreakCard s={streak} /></div>}
       {pop === "news" && <NewsPanel items={news} seen={newsSeen} />}
       {seasonTheme && <SeasonThemeIntro />}
+      <TeamPickScreen />
 
       <section className="player" style={equipped.color ? { "--badge-a": equipped.color.style.a, "--badge-b": equipped.color.style.b } as CSSProperties : undefined}>
         <LevelBadge level={level} frame={equipped.frame} color={equipped.color} />
