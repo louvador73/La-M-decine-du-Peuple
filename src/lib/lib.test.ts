@@ -38,6 +38,19 @@ describe("ancrage (FSRS)", () => {
     expect(s.state).toBe("ancre");
   });
 
+  it("ancré après 4 réussites sur 4 jours différents, pas avant", () => {
+    expect(run([1, 3, 3, 3]).s.state).toBe("ancrage");
+    expect(run([1, 3, 3, 3, 3]).s.state).toBe("ancre");
+  });
+
+  it("plusieurs réussites le même jour ne comptent qu'une fois", () => {
+    let s = review(null, 1, T0);
+    for (let i = 1; i <= 6; i++) s = review(s, 3, T0 + i * 60_000);
+    expect(s.streak).toBe(0);
+    s = review(s, 3, T0 + DAY);
+    expect(s.streak).toBe(1);
+  });
+
   it("un échec remet à zéro la série", () => {
     const { s } = run([3, 3, 1]);
     expect(s.streak).toBe(0);

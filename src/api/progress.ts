@@ -1,6 +1,6 @@
 // Progression de l'utilisateur connecté : cartes d'ancrage et historique des réponses.
 import { gradeFor, type Adjust, type AnswerValue, type Result } from "../lib/scoring";
-import { isDue, review, startOfDay, DAY, type Schedule } from "../lib/srs";
+import { review, startOfDay, DAY, type Schedule } from "../lib/srs";
 import { must, supabase } from "../lib/supabase";
 import { invalidate, load, ME, PROGRESS } from "../lib/dataCache";
 import type { Attempt, Card, Question, StudyMode } from "../types";
@@ -90,12 +90,13 @@ function toRow(questionId: string, s: Schedule) {
 
 // Calcule le nouvel état d'ancrage d'un QCM après une réponse (null = inchangé).
 export function nextSchedule(
-  q: Question, prev: Schedule | null, result: Result, adjust: Adjust, mode: StudyMode, now = Date.now(),
+  q: Question, prev: Schedule | null, result: Result, adjust: Adjust, _mode: StudyMode, now = Date.now(),
 ): Schedule | null {
   const grade = gradeFor(q, result, adjust);
   if (prev && prev.state === "ancrage") {
-    // Hors session d'ancrage, un QCM pas encore dû n'est replanifié que s'il est raté.
-    return mode === "ancrage" || isDue(prev, now) || grade === 1 ? review(prev, grade, now) : null;
+    // Un QCM en ancrage est replanifié à chaque réponse, dans tous les modes (30/11) : une bonne réponse en mode libre
+    // ou en examen compte aussi pour l'ancrer (une fois par jour, voir `review`).
+    return review(prev, grade, now);
   }
   // Pas en ancrage (ou déjà ancré) : il (r)entre en ancrage s'il est raté ou réussi en hésitant.
   return grade <= 2 ? review(prev && prev.state === "ancre" ? prev : null, grade, now) : null;
