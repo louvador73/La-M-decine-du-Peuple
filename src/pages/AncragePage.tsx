@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { addToAncrage, removeFromAncrage } from "../api/progress";
+import { addToAncrage, removeFromAncrage, removeManyFromAncrage } from "../api/progress";
 import { Chips, Empty, ErrorBox, Spinner } from "../components/ui";
 import { plural, whenLabel } from "../lib/format";
 import { shuffleTies } from "../lib/shuffle";
@@ -123,6 +123,16 @@ export function AncragePage() {
             </div>
           )}
           <p className="muted small anchor-filter-note">Le nombre après chaque nom = QCM à revoir aujourd'hui.</p>
+          {ue && inAncrage.length > 0 && (
+            <button type="button" className="btn danger anchor-clear" data-testid="anchor-clear" disabled={busy === "tout"}
+              onClick={() => {
+                const what = `${ue.name}${sepi !== ALL ? ` · ${sepis.find((x) => x.id === sepi)?.label}` : ""}`;
+                if (!window.confirm(`Retirer de l'ancrage les ${plural(inAncrage.length, "QCM")} de « ${what} » ?\n\nIls ne te seront plus proposés en révision. Les QCM ancrés et tes statistiques ne changent pas.`)) return;
+                void act("tout", () => removeManyFromAncrage(inAncrage.map((c) => c.question_id)));
+              }}>
+              🗑️ Retirer de l'ancrage les {plural(inAncrage.length, "QCM")} de {ue.name}{sepi !== ALL ? ` · ${sepis.find((x) => x.id === sepi)?.label}` : ""}
+            </button>
+          )}
         </section>
       )}
 
