@@ -1963,3 +1963,94 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
   width: 26px; height: 26px; display: grid; place-items: center; }
 @media (max-width: 480px) { .season-intro { flex-direction: column; align-items: flex-start; } }
 @media (prefers-reduced-motion: reduce) { .blood-cells .red-cell, .o2-bubble { animation: none; } .syringe-blood { transition: none; } }
+
+/* ---------- Thème de saison « Pneumo » (clair, grand air) ---------- */
+:root[data-season="pneumo"] {
+  --bg: #eef7fc;
+  --surface: #ffffff;
+  --text: #0f2a3d;
+  --muted: #557089;
+  --line: #d3e5f0;
+  --accent: #df5a6a;
+  --accent-soft: #fde8e8;
+  --on-accent: #ffffff;
+  --accent-deep: #b23a4a;
+  --ok: #15803d;
+  --ok-soft: #e7f6ec;
+  --warn: #b45309;
+  --warn-soft: #fdf1e2;
+  --bad: #b91c1c;
+  --bad-soft: #fdeaea;
+  --q-qcm: #2b8fd1;
+  --q-fiches: #e8576b;
+  --q-ancrage: #f08a3c;
+  --q-duel: #8b6fd6;
+  --gold: #e0a21b;
+  --air: #4aa8e0;
+  --alv: #f29a86;
+  color-scheme: light;
+}
+:root[data-season="pneumo"] body {
+  background:
+    radial-gradient(900px 520px at 10% -10%, rgba(74, 168, 224, .22), transparent 60%),
+    radial-gradient(800px 520px at 100% 20%, rgba(242, 154, 134, .20), transparent 60%),
+    linear-gradient(180deg, #f3faff 0%, var(--bg) 60%, #e6f2fa 100%);
+  background-attachment: fixed;
+}
+:root[data-season="pneumo"] .player {
+  background: linear-gradient(135deg, #fff4f1 0%, #ffffff 45%, #e9f6fd 100%);
+  border-color: #f3cfc6;
+  box-shadow: 0 10px 28px rgba(74, 168, 224, .14);
+}
+:root[data-season="pneumo"] .player-rank { color: #d9614f; }
+:root[data-season="pneumo"] .top { background: rgba(255, 255, 255, .94); }
+
+/* Décor pneumo : alvéoles et appareils respiratoires qui dérivent, bulles d'air qui montent */
+.air-decor .alveoli, .air-decor .resp-device { position: absolute; opacity: .9; filter: drop-shadow(0 6px 10px rgba(74, 168, 224, .25));
+  animation: cell-drift 30s ease-in-out infinite alternate; }
+.air-front { position: fixed; inset: 0; pointer-events: none; z-index: 15; overflow: hidden; opacity: .7; }
+.air-bubble { position: absolute; border-radius: 50%; animation: air-rise 18s linear infinite;
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, .95) 0 14%, rgba(186, 225, 247, .55) 40%, rgba(120, 190, 235, .25) 70%, transparent 72%);
+  border: 1px solid rgba(110, 180, 228, .55); }
+@keyframes air-rise {
+  0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: .9; }
+  50% { transform: translate(18px, -45vh); } 90% { opacity: .7; }
+  100% { transform: translate(-10px, -92vh); opacity: 0; }
+}
+
+/* Barre d'XP en bronche : l'air remplit le tube jusqu'aux alvéoles, qui gonflent */
+.bronchus { display: flex; align-items: center; gap: 4px; height: 34px; margin: -2px 0; }
+.bronchus-tube { position: relative; flex: 1; height: 16px; border-radius: 99px; overflow: hidden;
+  background: linear-gradient(180deg, #fbd3c9, #f2a492 55%, #e98a76); box-shadow: inset 0 2px 3px rgba(150, 60, 40, .25); }
+.bronchus-air { position: absolute; left: 0; top: 3px; bottom: 3px; border-radius: 99px; transition: width .6s ease; overflow: hidden;
+  background: linear-gradient(90deg, #bfe6fb, #6fc2ef); box-shadow: 0 0 8px rgba(111, 194, 239, .7); }
+.bronchus-air i { position: absolute; top: 2px; width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, .9);
+  animation: air-flow 2.4s linear infinite; }
+.bronchus-air i:nth-child(2) { animation-delay: -.6s; width: 4px; height: 4px; top: 3px; }
+.bronchus-air i:nth-child(3) { animation-delay: -1.2s; }
+.bronchus-air i:nth-child(4) { animation-delay: -1.8s; width: 4px; height: 4px; top: 1px; }
+@keyframes air-flow { from { left: -8px; } to { left: 100%; } }
+.bronchus-rings { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 14px, rgba(180, 80, 60, .18) 14px 16px); }
+.bronchus .alveoli { flex: none; transform: scale(calc(.78 + .32 * var(--fill, 0))); transition: transform .6s ease; filter: drop-shadow(0 3px 6px rgba(217, 97, 79, .3)); }
+
+/* Menu de choix du thème */
+.season-chip-wrap { position: relative; display: inline-flex; }
+.season-chip.on.pneumo { background: #e7f4fc; border-color: var(--air, #4aa8e0); }
+.season-picker { position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; display: flex; flex-direction: column; gap: 4px; min-width: 220px;
+  padding: 6px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 14px 34px rgba(15, 23, 42, .22); }
+.season-picker button { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; border: 1px solid transparent;
+  background: none; color: var(--text); text-align: left; cursor: pointer; font: inherit; }
+.season-picker button:hover { background: color-mix(in srgb, var(--text) 6%, transparent); }
+.season-picker button.on { border-color: var(--accent); background: var(--accent-soft); }
+.season-picker b { display: block; font-size: 14px; }
+.season-picker small { display: block; font-size: 12px; color: var(--muted); }
+.sw { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); }
+.sw-classic { background: linear-gradient(135deg, #0f766e 50%, #f6f7f9 50%); }
+.sw-hemato { background: radial-gradient(circle at 35% 35%, #ff4d6d 0 30%, #9f1239 60%, #0a0f1f 61%); }
+.sw-pneumo { background: radial-gradient(circle at 35% 35%, #ffffff 0 18%, #bfe6fb 40%, #f29a86 75%); }
+.season-intro .btn.pneumo { background: #e7f4fc; color: #0f2a3d; border-color: #e7f4fc; }
+.season-intro-cells .alveoli { position: absolute; right: 0; bottom: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .air-decor .alveoli, .air-decor .resp-device, .air-bubble, .bronchus-air i { animation: none; }
+  .air-bubble { opacity: .6; }
+}
