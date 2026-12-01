@@ -170,6 +170,16 @@ function createBackend() {
       if (!db.seasonTeams.some((t) => t.user_id === me)) db.seasonTeams.push({ user_id: me, team: b.p_team });
       return db.seasonTeams.find((t) => t.user_id === me).team;
     },
+    // Score des équipes (01/12, team_scores()) : XP des réponses depuis le début de la saison, comme le pass.
+    team_scores: (me) => {
+      if (!passAllowed(me) || !db.passStart) return null;
+      const score = (team) => {
+        const ids = db.seasonTeams.filter((t) => t.team === team).map((t) => t.user_id);
+        const xp = db.attempts.filter((a) => ids.includes(a.user_id) && a.created_at >= db.passStart).reduce((n, a) => n + 10 + Math.round(10 * Number(a.score)), 0);
+        return { xp, players: ids.length };
+      };
+      return { season: "saison-2", hemato: score("hemato"), pneumo: score("pneumo") };
+    },
     team_counts: () => ({ hemato: db.seasonTeams.filter((t) => t.team === "hemato").length, pneumo: db.seasonTeams.filter((t) => t.team === "pneumo").length }),
     claim_pass: (me, b) => {
       if (!passAllowed(me)) fail("Ce pass de combat n'est pas ouvert à ta promo");
@@ -963,6 +973,7 @@ function createBackend() {
         const eq = db.equipment.find((e) => e.user_id === x.id) || {};
         return {
           is_me: x.id === me.id, name: x.display_name || x.username, player_id: x.id,
+          team: db.seasonTeams.find((t) => t.user_id === x.id)?.team ?? null,
           promo: db.promos.find((pr) => pr.id === x.promo_id)?.name ?? null,
           xp: answers.reduce((n, a) => n + 10 + Math.round(10 * Number(a.score)), 0) + quests.reduce((n, c) => n + c.xp, 0),
           answers: answers.length, frame: eq.frame ?? null, skin: eq.skin ?? null, title: eq.title ?? null, color: eq.color ?? null,

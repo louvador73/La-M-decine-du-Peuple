@@ -2186,3 +2186,25 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
 /* Rayons de la boutique (30/11) */
 .shop-section + .shop-section { margin-top: 18px; }
 .shop-section-title { font-size: 16px; font-weight: 900; margin: 14px 0 2px; }
+
+/* Saison 2 : camps au classement et score des équipes (01/12) */
+.board-name.team-hemato, .board-name.team-hemato .player-link { color: #e11d48; font-weight: 800; }
+.board-name.team-pneumo, .board-name.team-pneumo .player-link { color: #0284c7; font-weight: 800; }
+:root[data-season="souffle"] .board-name.team-pneumo, :root[data-season="souffle"] .board-name.team-pneumo .player-link { color: #7dd3fc; }
+:root[data-season="souffle"] .board-name.team-hemato, :root[data-season="souffle"] .board-name.team-hemato .player-link { color: #fb7185; }
+.board-team { margin-right: 4px; font-size: .95em; }
+.team-score { display: grid; gap: 8px; margin-bottom: 12px; }
+.team-score-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.team-score-side { display: grid; gap: 1px; }
+.team-score-side.pneumo { text-align: right; }
+.team-score-side strong { font-size: 22px; font-weight: 900; }
+.team-score-side.hemato strong, .team-score-side.hemato .team-score-name { color: #e11d48; }
+.team-score-side.pneumo strong, .team-score-side.pneumo .team-score-name { color: #0284c7; }
+:root[data-season="souffle"] .team-score-side.pneumo strong, :root[data-season="souffle"] .team-score-side.pneumo .team-score-name { color: #7dd3fc; }
+.team-score-side.lead strong::after { content: " 👑"; font-size: 16px; }
+.team-score-name { font-weight: 800; font-size: 14px; }
+.team-score-vs { font-weight: 900; font-size: 18px; opacity: .6; }
+.team-score-bar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: var(--line); }
+.team-score-bar .hemato { background: linear-gradient(90deg, #9f1239, #e11d48); transition: width .6s; }
+.team-score-bar .pneumo { background: linear-gradient(90deg, #38bdf8, #0284c7); transition: width .6s; }
+.team-score p { margin: 0; }

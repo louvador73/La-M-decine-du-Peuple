@@ -168,7 +168,9 @@ export function LeaderboardPage() {
               {[podium[1], podium[0], podium[2]].filter(Boolean).map((r) => (
                 <div key={`${r.rank}-${r.name}`} className={`podium-step medal-${MEDALS[r.rank]}${r.is_me ? " me" : ""}`}>
                   <Avatar row={r} items={items} size={r.rank === 1 ? 68 : 56} />
-                  <div className="podium-name"><PlayerLink row={r} /></div>
+                  <div className={`podium-name board-name${r.team ? ` team-${r.team}` : ""}`}>
+                    {r.team && <span className="board-team">{r.team === "hemato" ? "🩸" : "🫁"}</span>}<PlayerLink row={r} />
+                  </div>
                   <TitleChip title={r.title ? items.get(r.title) : undefined} />
                   <div className="podium-xp">{r.xp} XP</div>
                   {prizeOf(r.rank)?.image && <img className="podium-prize-img" src={prizeOf(r.rank)!.image!} alt="" loading="lazy" />}
@@ -185,7 +187,10 @@ export function LeaderboardPage() {
                 <span className={`board-rank medal-${MEDALS[r.rank] ?? ""}`}>{r.rank}</span>
                 <Avatar row={r} items={items} size={40} />
                 <span className="board-who">
-                  <span className="board-name"><PlayerLink row={r} />{r.is_me && <span className="muted small"> (toi)</span>}</span>
+                  <span className={`board-name${r.team ? ` team-${r.team}` : ""}`} data-team={r.team ?? undefined}>
+                    {r.team && <span className="board-team" title={r.team === "hemato" ? "Team Hémato" : "Team Pneumo"}>{r.team === "hemato" ? "🩸" : "🫁"}</span>}
+                    <PlayerLink row={r} />{r.is_me && <span className="muted small"> (toi)</span>}
+                  </span>
                   <TitleChip title={r.title ? items.get(r.title) : undefined} />
                   {scope === "all" && r.promo && <span className="muted small board-promo">{r.promo}</span>}
                 </span>

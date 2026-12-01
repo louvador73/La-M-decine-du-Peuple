@@ -39,6 +39,13 @@ export async function leaderboard(scope: LeaderboardScope, period: LeaderboardPe
   }, BOARD_TTL);
 }
 
+// Cumul d'XP de chaque équipe depuis l'ouverture de la saison (01/12, migration 20261201010000_leaderboard_teams.sql),
+// null pour qui n'a pas la saison (P2). Calculé au plus toutes les 10 minutes en base, gardé 2 minutes ici.
+export interface TeamScores { season: string; hemato: { xp: number; players: number }; pneumo: { xp: number; players: number } }
+export function teamScores(): Promise<TeamScores | null> {
+  return load(`${BOARD}teams`, async () => (must(await supabase.rpc("team_scores")) ?? null) as TeamScores | null, BOARD_TTL);
+}
+
 // Lots du classement mensuel (rangs 1 à 3).
 export async function listPrizes(): Promise<Prize[]> {
   return must(await supabase.from("leaderboard_prizes").select("rank, label, image").order("rank")) as Prize[];

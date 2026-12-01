@@ -506,6 +506,22 @@ function check(cond, msg) {
       `pass de combat : « Tout récupérer » verse les récompenses des deux voies (${mine} paliers)`);
     check(backend.db.purchases.some((x) => x.item_id === "cadre-mme-spirometre") && backend.db.chests.some((c) => c.rarity === "bois"),
       "pass de combat : skin Mme Spiromètre (team Pneumo) et coffre en bois reçus");
+    // Classement : camp de chaque joueur (pseudo en couleur) et score des équipes en haut de Communauté (01/12).
+    page.off("request", onRequest);
+    const meId = await page.evaluate(() => JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => k.includes("auth-token")))).user.id);
+    const meProfile = backend.db.profiles.find((x) => x.id === meId);
+    const promoBefore = meProfile.promo_id;
+    meProfile.promo_id = promoBefore || backend.db.promos[0].id; // le classement de la promo a besoin d'une promo
+    await page.goto(BASE + "/classement");
+    await page.waitForSelector("[data-team-score]");
+    await page.waitForSelector(".board-row");
+    check(await page.isVisible("[data-team-xp=pneumo]") && await page.locator(".board-name[data-team=pneumo]").count() >= 1,
+      "classement : score des équipes en haut de Communauté, pseudo des joueurs à la couleur de leur camp");
+    await shot("12b-classement-equipes");
+    meProfile.promo_id = promoBefore;
+    await page.click(".nav >> text=Pass");
+    await page.waitForSelector(".pass-zone");
+    page.on("request", onRequest);
     await page.click(".nav >> text=Accueil");
     page.off("request", onRequest);
     check(refetch.library === 0 && refetch.cards === 0 && refetch.attempts === 0,

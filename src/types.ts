@@ -183,6 +183,7 @@ export interface LeaderboardRow {
   answers: number;
   frame: string | null;
   skin?: string | null;
+  team?: "hemato" | "pneumo" | null; // camp de la saison en cours (01/12)
   title: string | null;
   color: string | null;
   player_id?: string; // pour ouvrir la carte du joueur
