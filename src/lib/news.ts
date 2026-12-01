@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-12-01", icon: "🩸", title: "Le poly du SEPI 1 d'hémato est en ligne", ue: "Hémato-Cancéro", to: "/fiches?matiere=H%C3%A9mato-Canc%C3%A9ro",
+    text: "Dans Fiches de cours → Hémato-Cancéro : un poly de 10 pages sur le SEPI 1 (biologie du cancer et thérapies ciblées, pharmacologie des anticancéreux, hormonothérapie, immunothérapie, courbes de survie), dans l'ordre des diapos des profs. Les notions déjà tombées au partiel sont en gras et étoilées, avec les pièges classiques. Ouvert à tous, même en Mode Hess." },
   { date: "2026-12-01", icon: "⚔️", title: "Saison 2 : Hémato vs Pneumo", to: "/parcours",
     text: "Choisis ton camp, Team Hémato 🩸 ou Team Pneumo 🫁 : le site prend aussitôt les couleurs de ton équipe (sombre rouge sang ou clair bleu ciel). Le pass de combat t'emmène de la trachée à la moelle osseuse : 50 paliers, un boss tous les 10, des coffres en bois, en argent, en or et légendaires, et les skins de ton équipe à débloquer (Le Globule rouge ou Le Pneumologue fou, Dr Plaquette ou Mme Spiromètre, L'Hématologue des ténèbres ou Le Plongeur des abysses, puis Hémoglobine ou Le Souffle au palier 50). Voie gratuite pour tous, voie Légendaire pour les adhérents. Onglet « Pass »." },
   { date: "2026-12-01", icon: "🛍️", title: "Nouveaux cosmétiques : skin + badge", ue: "Hémato-Cancéro", to: "/boutique",
