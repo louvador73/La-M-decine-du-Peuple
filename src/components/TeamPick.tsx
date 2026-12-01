@@ -60,8 +60,14 @@ export function TeamPickScreen() {
   const { profile } = useAuth();
   const later = `lmdp-equipe-plus-tard.${profile?.id}`;
   const [hidden, setHidden] = useState(() => { try { return sessionStorage.getItem(later) === "1"; } catch { return false; } });
-  const { data: pass } = useAsync(() => load(`${ME}pass`, myPass, ME_TTL), [profile?.id]);
+  const { data: pass, loading, error } = useAsync(() => load(`${ME}pass`, myPass, ME_TTL), [profile?.id]);
   useEffect(() => {
+    // Pas de saison pour sa promo (P2, 01/12) : on oublie le camp et le thème de saison choisis avant.
+    if (!pass && !loading && !error && profile) {
+      try { localStorage.removeItem(TEAM_KEY); } catch { /* rien */ }
+      if (profile.role === "user") setSeasonTheme(null);
+      return;
+    }
     if (!pass) return;
     // Équipe remise à zéro en base (30/11) : on oublie aussi celle gardée dans le navigateur.
     // Équipe choisie sur un autre appareil : on la retient ici et son thème s'applique tout de suite.
@@ -69,7 +75,7 @@ export function TeamPickScreen() {
       if (!pass.team) localStorage.removeItem(TEAM_KEY);
       else if (storedTeam() !== pass.team) { localStorage.setItem(TEAM_KEY, pass.team); setSeasonTheme(pass.team); }
     } catch { /* rien */ }
-  }, [pass, pass?.team]);
+  }, [pass, pass?.team, loading, error, profile]);
   useEffect(() => { if (pass?.starts_at) noteSeasonStart(pass.starts_at); }, [pass?.starts_at]);
   if (hidden || !pass || pass.team || Date.now() < Date.parse(pass.starts_at)) return null;
   const close = () => { try { sessionStorage.setItem(later, "1"); } catch { /* rien */ } setHidden(true); };

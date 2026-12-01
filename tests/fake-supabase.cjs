@@ -161,15 +161,18 @@ function createBackend() {
     },
     // Pass de combat : même règle que my_pass() / claim_pass() (migration 20261130000000_battle_pass.sql). La saison commence
     // à db.passStart (la veille par défaut) ; l'XP = réponses depuis le début (sans le dédoublonnage par jour) + db.passBonusXp.
-    my_pass: (me) => passOf(me),
+    // Saison 2 réservée aux D1 (migration 20261201000000_pass_d1_only.sql) : les P2 n'ont pas de pass.
+    my_pass: (me) => (passAllowed(me) ? passOf(me) : null),
     choose_team: (me, b) => {
       if (!["hemato", "pneumo"].includes(b.p_team)) fail("Équipe inconnue");
+      if (!passAllowed(me)) fail("Cette saison n'est pas ouverte à ta promo");
       if (Date.now() < Date.parse(passOf(me).starts_at)) fail("La saison n'a pas encore commencé");
       if (!db.seasonTeams.some((t) => t.user_id === me)) db.seasonTeams.push({ user_id: me, team: b.p_team });
       return db.seasonTeams.find((t) => t.user_id === me).team;
     },
     team_counts: () => ({ hemato: db.seasonTeams.filter((t) => t.team === "hemato").length, pneumo: db.seasonTeams.filter((t) => t.team === "pneumo").length }),
     claim_pass: (me, b) => {
+      if (!passAllowed(me)) fail("Ce pass de combat n'est pas ouvert à ta promo");
       const pass = passOf(me), track = b.p_track || "free";
       const t = pass.tiers.find((x) => x.tier === b.p_tier && x.track === track) || fail("Palier introuvable");
       if (track === "legend" && !pass.legend) fail("La voie Légendaire est réservée aux adhérents");
@@ -305,6 +308,11 @@ function createBackend() {
       return { day, state: active.has(day) ? "done" : frozen.has(day) ? "frozen" : day === t ? "today" : "missed" };
     });
     return { streak: n, today_done: active.has(t), best: Math.max(best, n), freezes: mine.filter((f) => !f.used_on).length, price: 40, days };
+  }
+  function passAllowed(uid) {
+    const me = db.profiles.find((x) => x.id === uid) || {};
+    const level = db.promos?.find((x) => x.id === me.promo_id)?.level || "D1";
+    return ["admin", "editor"].includes(me.role) || level === "D1";
   }
   function exemptOf(uid) {
     const me = db.profiles.find((x) => x.id === uid) || {};

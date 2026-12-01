@@ -110,7 +110,7 @@ export function ParcoursPage() {
   if (!pass) return (
     <>
       <h1 className="page-title">Pass de combat</h1>
-      <section className="card"><p>Pas de pass de combat en ce moment. Le prochain arrive bientôt 🔥</p></section>
+      <section className="card"><p>Pas de pass de combat pour ta promo en ce moment. Le prochain arrive bientôt 🔥</p></section>
     </>
   );
   const claim = async (list: { tier: number; track: Track }[]) => {
