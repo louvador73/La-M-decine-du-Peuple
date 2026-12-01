@@ -63,7 +63,9 @@ function NavIcon({ to }: { to: string }) {
 // et colonne de droite avec la série, les pièces, le classement et les quêtes du jour sur grand écran.
 export function Layout() {
   const { profile, canEdit, signOut } = useAuth();
-  const { hess, notMember } = useAccess();
+  const { hess, notMember, info: access } = useAccess();
+  // P2 : pas de pass de combat cette saison (01/12), l'onglet garde son ancien nom « Parcours ».
+  const navLabel = (to: string, label: string) => (to === "/parcours" && access?.exempt === "p2" ? "Parcours" : label);
   useApplySeasonTheme();
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -131,7 +133,7 @@ export function Layout() {
             </div>
           ) : (
             <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => (active(to, isActive) ? "active" : "")}>
-              <NavIcon to={to} /><span className="nav-label">{label}</span>
+              <NavIcon to={to} /><span className="nav-label">{navLabel(to, label)}</span>
             </NavLink>
           ))}
           {canEdit && <NavLink to="/admin"><NavIcon to="/admin" /><span className="nav-label">Admin</span></NavLink>}

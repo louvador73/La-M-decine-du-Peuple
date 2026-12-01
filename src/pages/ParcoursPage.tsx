@@ -3,6 +3,10 @@ import { Link } from "react-router-dom";
 import { claimPass, myPass, type PassReward, type PassSeason, type PassTier, type Team, type Track } from "../api/pass";
 import { ChestArt, RARITY } from "../components/Chests";
 import { LevelBadge } from "../components/Cosmetics";
+import { LearningPath } from "../components/LearningPath";
+import { useLibrary, useProgress } from "../lib/useLibrary";
+import { StudySession } from "../study/StudySession";
+import type { Question } from "../types";
 import { loadWallet } from "../api/shop";
 import { TeamPicker, TEAMS } from "../components/TeamPick";
 import { ErrorBox, Spinner } from "../components/ui";
@@ -107,12 +111,8 @@ export function ParcoursPage() {
   const [err, setErr] = useState<string | null>(null);
   if (error) return <ErrorBox message={error} />;
   if (loading && !pass) return <Spinner />;
-  if (!pass) return (
-    <>
-      <h1 className="page-title">Pass de combat</h1>
-      <section className="card"><p>Pas de pass de combat pour ta promo en ce moment. Le prochain arrive bientôt 🔥</p></section>
-    </>
-  );
+  // Pas de saison pour sa promo (P2, 01/12, demande de Lounis) : l'ancien Parcours façon Duolingo à la place du pass.
+  if (!pass) return <LearningPathPage />;
   const claim = async (list: { tier: number; track: Track }[]) => {
     setErr(null); setBusy(`${list[0].track}-${list[0].tier}`);
     const msgs: string[] = [];
@@ -248,5 +248,26 @@ function Reward({ t, pass, reached, busy, onClaim }: {
       )}
       {locked && <span className="pass-lock" title="Réservé aux adhérents">🔒</span>}
     </div>
+  );
+}
+
+/** Parcours façon Duolingo (15/11) : l'UE en pastilles, les unités et leurs leçons de 10 QCM. Remis le 01/12 pour les promos sans pass (P2). */
+function LearningPathPage() {
+  const { lib, error: e1 } = useLibrary();
+  const { progress, error: e2, reload } = useProgress();
+  const [lesson, setLesson] = useState<{ questions: Question[]; label: string } | null>(null);
+  if (e1 || e2) return <ErrorBox message={(e1 || e2)!} />;
+  if (!lib || !progress) return <Spinner />;
+  if (lesson) {
+    return (
+      <StudySession key={lesson.label} mode="libre" questions={lesson.questions} tags={lib.tagById} label={lesson.label}
+        onExit={() => { setLesson(null); reload(); window.scrollTo(0, 0); }} />
+    );
+  }
+  return (
+    <>
+      <h1 className="page-title">Parcours</h1>
+      <LearningPath lib={lib} progress={progress} onStart={(questions, label) => { setLesson({ questions, label }); window.scrollTo(0, 0); }} />
+    </>
   );
 }

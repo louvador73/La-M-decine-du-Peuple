@@ -10,6 +10,7 @@ import { levelFor, rankFor, seasonOf, streakFor, xpFor } from "./game";
 import { scopeLibrary, withoutReported } from "./levels";
 import { NEWS, newsFor } from "./news";
 import { shuffleOptions } from "./shuffle";
+import { buildPath, currentLesson } from "./path";
 
 const T0 = new Date(2026, 9, 25, 10).getTime();
 
@@ -582,5 +583,29 @@ describe("épreuve en plusieurs parties", () => {
   it("sans parties ou sans étape : énoncé général", () => {
     expect(partFor({ parts: null }, 3)).toBeNull();
     expect(partFor(file, null)).toBeNull();
+  });
+});
+
+describe("parcours de l'accueil", () => {
+  const q = (i: number, sepi: string | null): Question => ({ id: `q${i}`, bank_id: null, type: "single", stem: "", image_url: null, options: [],
+    accepted_answers: [], explanation: null, source: null, position: i, tag_ids: sepi ? ["ue", sepi] : ["ue"] });
+  const tags = [{ id: "ue", name: "Cardiologie", category: "UE", color: null }, { id: "s2", name: "Cardio · SEPI 2", category: "SEPI", color: null },
+    { id: "s10", name: "Cardio · SEPI 10", category: "SEPI", color: null }];
+  const qs = [...Array.from({ length: 25 }, (_, i) => q(i, "s2")), ...Array.from({ length: 5 }, (_, i) => q(100 + i, "s10")), q(200, null)];
+  const att = (id: string, score: number): [string, Attempt] => [id, { question_id: id, mode: "libre", score, discordances: 0, created_at: "" }];
+
+  it("range par SEPI, en leçons de 10, et débloque la suivante une fois la leçon faite", () => {
+    const last = new Map([...Array.from({ length: 10 }, (_, i) => att(`q${i}`, i === 3 ? 0 : 1))]);
+    const units = buildPath("ue", qs, tags, last);
+    expect(units.map((u) => u.title)).toEqual(["SEPI 2", "SEPI 10", "Autres QCM"]);
+    expect(units[0].lessons.map((l) => l.questions.length)).toEqual([10, 10, 5]);
+    expect(units[0].lessons.map((l) => l.state)).toEqual(["done", "open", "locked"]);
+    expect(units[1].lessons[0].state).toBe("open");
+    expect(currentLesson(units)).toEqual({ unit: 0, lesson: 1 });
+  });
+
+  it("passe la leçon en or quand la dernière réponse à chaque QCM est juste", () => {
+    const last = new Map(Array.from({ length: 10 }, (_, i) => att(`q${i}`, 1)));
+    expect(buildPath("ue", qs, tags, last)[0].lessons[0].state).toBe("gold");
   });
 });

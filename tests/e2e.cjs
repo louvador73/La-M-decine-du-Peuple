@@ -1270,8 +1270,8 @@ function check(cond, msg) {
       check((await page.textContent(".prize-list")).includes("Lot surprise P2") && await page.isVisible(".prize-note:has-text('plus nombreux')"),
         "P2 : lots et message propres à la promo au classement");
       await page.goto(`${BASE}/parcours`);
-      await page.waitForSelector("text=Pas de pass de combat pour ta promo");
-      check(!(await page.isVisible(".pass-zone")), "P2 : la saison Hémato vs Pneumo (pass, camp) est réservée aux D1");
+      await page.waitForSelector("h1:has-text('Parcours')");
+      check(!(await page.isVisible(".pass-zone")), "P2 : pas de pass Hémato vs Pneumo (réservé aux D1), le Parcours à la place");
       // Le reste du parcours suppose que ces UE n'existent pas (annonces filtrées par UE).
       for (const name of ["Cardiologie", "Infectiologie", "LCA"]) backend.db.tags.splice(backend.db.tags.findIndex((t) => t.id === `ue-${name}`), 1);
     }
