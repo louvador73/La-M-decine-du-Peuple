@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { addToAncrage, removeFromAncrage, removeManyFromAncrage } from "../api/progress";
+import { addToAncrage, removeAllAncrage, removeFromAncrage, removeManyFromAncrage } from "../api/progress";
 import { Chips, Empty, ErrorBox, Spinner } from "../components/ui";
 import { plural, whenLabel } from "../lib/format";
 import { shuffleTies } from "../lib/shuffle";
@@ -134,6 +134,19 @@ export function AncragePage() {
             </button>
           )}
         </section>
+      )}
+
+      {/* Tout retirer d'un coup (02/12, demande de Lounis), quand aucune matière n'est choisie dans le filtre. */}
+      {!ue && inAncrage.length > 0 && (
+        <div className="anchor-clear-all">
+          <button type="button" className="btn danger anchor-clear" data-testid="anchor-clear-all" disabled={busy === "tout"}
+            onClick={() => {
+              if (!window.confirm(`Retirer de l'ancrage tes ${plural(inAncrage.length, "QCM")} en ancrage, toutes matières confondues ?\n\nIls ne te seront plus proposés en révision (un QCM raté plus tard y reviendra). Les QCM ancrés, ton XP et tes statistiques ne changent pas.`)) return;
+              void act("tout", removeAllAncrage);
+            }}>
+            🗑️ Retirer tout mon ancrage ({plural(inAncrage.length, "QCM")})
+          </button>
+        </div>
       )}
 
       <section className="card hero">

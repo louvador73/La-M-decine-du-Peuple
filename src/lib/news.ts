@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-12-02", icon: "🗑️", title: "Vider tout ton ancrage en un clic", to: "/ancrage",
+    text: "Nouveau départ pour la saison ? Dans S'entraîner → Ancrage, le bouton « Retirer tout mon ancrage » vide d'un coup tous tes QCM en ancrage, toutes matières confondues. Tes QCM ancrés, ton XP et tes statistiques ne bougent pas, et un QCM raté plus tard reviendra en ancrage." },
   { date: "2026-12-02", icon: "🇫🇷", title: "Fâché avec l'anglais ? Nos polys sont 100 % en français", ue: "Hémato-Cancéro", to: "/fiches",
     text: "Tu galères à comprendre les cours des profs et de la corpo dans la langue de Shakespeare ? Pas de panique : nos polys sont intégralement en français, avec les notions clés, les points des SEPI présentiels intégrés au fil du cours et les notions hiérarchisées avec des étoiles (✪✪✪ = tombe presque chaque année). Découvre les SEPI 1 d'hémato et de pneumo dans Fiches de cours." },
   { date: "2026-12-01", icon: "🩸", title: "Le poly du SEPI 1 d'hémato est en ligne", ue: "Hémato-Cancéro", to: "/fiches?matiere=H%C3%A9mato-Canc%C3%A9ro",

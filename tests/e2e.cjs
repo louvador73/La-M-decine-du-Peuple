@@ -599,6 +599,17 @@ function check(cond, msg) {
       backend.db.question_tags.push(...oldLinks);
       backend.db.tags = backend.db.tags.filter((t) => t !== ue2 && t !== sepi2);
       await page.reload();
+      // Tout retirer d'un coup (02/12) : toutes matières, les QCM ancrés restent.
+      const savedAll = backend.db.cards.filter((c) => c.user_id === me).map((c) => ({ ...c }));
+      const anchoredBefore = savedAll.filter((c) => c.state === "ancre").length;
+      await page.waitForSelector("[data-testid=anchor-clear-all]");
+      await page.click("[data-testid=anchor-clear-all]");
+      await page.waitForSelector("[data-testid=anchor-clear-all]", { state: "detached" });
+      const left = backend.db.cards.filter((c) => c.user_id === me);
+      check(!left.some((c) => c.state === "ancrage") && left.filter((c) => c.state === "ancre").length === anchoredBefore,
+        "ancrage : « Retirer tout mon ancrage » vide tout l'ancrage, les QCM ancrés restent");
+      backend.db.cards = backend.db.cards.filter((c) => c.user_id !== me).concat(savedAll);
+      await page.reload();
     }
 
     // Classement : Lounis rejoint sa promo, et l'admin ajoute une promo

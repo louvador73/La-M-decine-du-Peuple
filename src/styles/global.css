@@ -2208,3 +2208,4 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
 .team-score-bar .hemato { background: linear-gradient(90deg, #9f1239, #e11d48); transition: width .6s; }
 .team-score-bar .pneumo { background: linear-gradient(90deg, #38bdf8, #0284c7); transition: width .6s; }
 .team-score p { margin: 0; }
+.anchor-clear-all { margin: 0 0 12px; }

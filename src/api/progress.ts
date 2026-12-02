@@ -151,6 +151,12 @@ export async function removeFromAncrage(questionId: string) {
 }
 
 /** Retire d'un coup plusieurs QCM de l'ancrage (30/11 : vider une matière ou un SEPI passé). Par paquets de 200. */
+// Tout l'ancrage du joueur d'un coup (02/12) : toutes ses cartes « en ancrage », même celles de QCM qu'il ne voit plus
+// (supprimés, autre année). Les QCM ancrés restent. La RLS de cards limite la suppression aux siennes.
+export async function removeAllAncrage() {
+  try { must(await supabase.from("cards").delete().eq("state", "ancrage")); } finally { invalidate(PROGRESS); }
+}
+
 export async function removeManyFromAncrage(questionIds: string[]) {
   try {
     for (let i = 0; i < questionIds.length; i += 200) {
