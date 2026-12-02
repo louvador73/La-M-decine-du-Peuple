@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-12-02", icon: "🇫🇷", title: "Fâché avec l'anglais ? Nos polys sont 100 % en français", ue: "Hémato-Cancéro", to: "/fiches",
+    text: "Tu galères à comprendre les cours des profs et de la corpo dans la langue de Shakespeare ? Pas de panique : nos polys sont intégralement en français, avec les notions clés, les points des SEPI présentiels intégrés au fil du cours et les notions hiérarchisées avec des étoiles (✪✪✪ = tombe presque chaque année). Découvre les SEPI 1 d'hémato et de pneumo dans Fiches de cours." },
   { date: "2026-12-01", icon: "🩸", title: "Le poly du SEPI 1 d'hémato est en ligne", ue: "Hémato-Cancéro", to: "/fiches?matiere=H%C3%A9mato-Canc%C3%A9ro",
     text: "Dans Fiches de cours → Hémato-Cancéro : un poly de 16 pages sur le SEPI 1 (biologie du cancer, cytotoxiques, thérapies ciblées, hormonothérapie, immunothérapie, courbes de survie), avec les schémas les plus utiles, dans l'ordre des diapos des profs. Les notions déjà tombées au partiel sont en gras et étoilées, avec les pièges classiques. Ouvert à tous, même en Mode Hess." },
   { date: "2026-12-01", icon: "⚔️", title: "Saison 2 : Hémato vs Pneumo", to: "/parcours",
