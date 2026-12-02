@@ -1288,6 +1288,13 @@ function check(cond, msg) {
       await page.goto(`${BASE}/parcours`);
       await page.waitForSelector("h1:has-text('Parcours')");
       check(!(await page.isVisible(".pass-zone")), "P2 : pas de pass Hémato vs Pneumo (réservé aux D1), le Parcours à la place");
+      // Soutenir : le site est gratuit pour les P2, mais ils peuvent faire un don.
+      await page.goto(`${BASE}/soutenir`);
+      await page.waitForSelector("[data-p2-don] .adhesion-go:has-text('Faire un don')");
+      check(await page.isVisible("[data-member-status=p2]"), "P2 : statut « gratuit pour les P2 » sur Soutenir");
+      await page.click("[data-p2-don] .adhesion-go");
+      await page.waitForSelector("[data-payment=active]:has-text('Merci pour ton don')");
+      check(await page.isVisible("[data-p2-donated]"), "P2 : don enregistré, plus de jauge");
       // Le reste du parcours suppose que ces UE n'existent pas (annonces filtrées par UE).
       for (const name of ["Cardiologie", "Infectiologie", "LCA"]) backend.db.tags.splice(backend.db.tags.findIndex((t) => t.id === `ue-${name}`), 1);
     }

@@ -39,6 +39,21 @@ function MemberStatus({ exempt, until }: { exempt: string; until: string | null 
   );
 }
 
+// P2 : le site leur est gratuit, mais ils peuvent faire un don (même paiement Stripe que l'adhésion).
+function P2Support({ donated }: { donated: boolean }) {
+  return (
+    <>
+      <MemberStatus exempt="p2" until={null} />
+      {donated
+        ? <p className="card adhesion-ok" data-p2-donated>💚 Merci pour ton don ! Tu fais vivre le site.</p>
+        : <div data-p2-don>
+            <p className="small">Tu veux quand même nous soutenir ? Chacun selon ses moyens : <strong>un don de 5 à 15 €</strong> nous aide à payer l'hébergement et l'IA.</p>
+            <AdhesionSlider don />
+          </div>}
+    </>
+  );
+}
+
 // Retour de la page de paiement Stripe (?paiement=ok ou annule) : l'adhésion est enregistrée par le webhook en
 // quelques secondes ; on redemande l'accès jusqu'à ce qu'elle apparaisse.
 function PaymentReturn() {
@@ -46,14 +61,17 @@ function PaymentReturn() {
   const state = params.get("paiement");
   const { info } = useAccess();
   const [tries, setTries] = useState(0);
-  const active = info?.exempt === "adherent";
+  // Un P2 garde l'accès « p2 » : son don se voit à l'adhésion enregistrée (member_until).
+  const p2 = info?.exempt === "p2";
+  const active = info?.exempt === "adherent" || (p2 && !!info?.member_until);
   useEffect(() => {
     if (state !== "ok" || active || tries >= 15) return;
     const t = setTimeout(() => { invalidate(ACCESS); setTries((n) => n + 1); }, 2000);
     return () => clearTimeout(t);
   }, [state, active, tries]);
   if (state === "annule") return <p className="card muted" data-payment="annule">Paiement annulé : rien n'a été débité.</p>;
-  if (state !== "ok" || info?.exempt && info.exempt !== "adherent") return null;
+  if (state !== "ok" || info?.exempt && info.exempt !== "adherent" && !p2) return null;
+  if (p2 && active) return <p className="card adhesion-ok" data-payment="active">🎉 Merci pour ton don ! Il nous aide à faire vivre le site 💚</p>;
   return (
     <p className="card adhesion-ok" data-payment={active ? "active" : "pending"}>
       {active ? "🎉 Merci pour ton adhésion ! Tout le site est débloqué." : tries >= 15
@@ -78,7 +96,8 @@ export function SupportPage() {
             et tu as accès au site <strong>jusqu'à la fin des partiels de février</strong>.
           </p>
           <PaymentReturn />
-          {access.info?.exempt ? <MemberStatus exempt={access.info.exempt} until={access.info.member_until} /> : <AdhesionSlider />}
+          {access.info?.exempt === "p2" ? <P2Support donated={!!access.info.member_until} />
+            : access.info?.exempt ? <MemberStatus exempt={access.info.exempt} until={access.info.member_until} /> : <AdhesionSlider />}
           <p className="support-joke small">🪙 Soutenir le projet aujourd'hui, c'est comme investir dans le bitcoin en 2009… sauf qu'ici, le seul rendement garanti, c'est notre reconnaissance éternelle (et un cadre stylé).</p>
           <p className="muted small">Tu as déjà fait un don ? Le site t'est offert à vie 🎁</p>
         </div>

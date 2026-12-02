@@ -13,7 +13,7 @@ const amountLabel = (n: number) =>
     ? "Un verre en moins à la fumerie 🍻" : n < 15 ? "Un resto entre potes 🍕" : "Légende du site 👑";
 
 /** Jauge de 5 à 15 € puis paiement Stripe au montant choisi, rattaché au compte (pas de pseudo à saisir). */
-export function AdhesionSlider({ onGo }: { onGo?: () => void }) {
+export function AdhesionSlider({ onGo, don }: { onGo?: () => void; don?: boolean }) {
   const [amount, setAmount] = useState(5);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -31,15 +31,15 @@ export function AdhesionSlider({ onGo }: { onGo?: () => void }) {
   return (
     <div className="adhesion-slider" data-adhesion-slider>
       <div className="adhesion-amount"><strong data-amount={amount}>{amount} €</strong><span className="muted small">{amountLabel(amount)}</span></div>
-      <input type="range" min={5} max={15} step={1} value={amount} aria-label="Montant de l'adhésion, de 5 à 15 €"
+      <input type="range" min={5} max={15} step={1} value={amount} aria-label={don ? "Montant du don, de 5 à 15 €" : "Montant de l'adhésion, de 5 à 15 €"}
         style={{ "--fill": `${((amount - 5) / 10) * 100}%` } as React.CSSProperties}
         onChange={(e) => setAmount(Number(e.target.value))} />
       <div className="adhesion-scale muted small"><span>5 €</span><span>15 €</span></div>
       <button type="button" className="btn primary chunky block adhesion-go" disabled={busy} onClick={go}>
-        {busy ? "Ouverture du paiement…" : `💚 Adhérer pour ${amount} €`}
+        {busy ? "Ouverture du paiement…" : don ? `💚 Faire un don de ${amount} €` : `💚 Adhérer pour ${amount} €`}
       </button>
       {error && <p className="error small">{error}</p>}
-      <p className="muted small">Paiement sécurisé par Stripe (carte, Apple Pay, Google Pay). Ton accès s'active tout seul après le paiement.</p>
+      <p className="muted small">Paiement sécurisé par Stripe (carte, Apple Pay, Google Pay).{don ? "" : " Ton accès s'active tout seul après le paiement."}</p>
     </div>
   );
 }
