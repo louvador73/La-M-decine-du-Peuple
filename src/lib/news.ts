@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-12-04", icon: "📝", title: "Tes partiels de décembre avec la correction des profs", ue: "Cardiologie", to: "/partiels",
+    text: "Nouvel onglet S'entraîner → Partiels : les épreuves de cardio, d'infectio, de LCA et de santé publique-hygiène, reconstituées d'après les diapos de la séance de correction (et les thèmes de médecine légale). Refais l'épreuve et le site calcule ta note au barème de la fac (1 point, 0,5 avec 1 discordance, 0,2 avec 2), ou parcours la correction des profs et note-toi question par question pour savoir où tu en es. Avec les photos des diapos et la moyenne de la promo." },
   { date: "2026-12-02", icon: "🗑️", title: "Vider tout ton ancrage en un clic", to: "/ancrage",
     text: "Nouveau départ pour la saison ? Dans S'entraîner → Ancrage, le bouton « Retirer tout mon ancrage » vide d'un coup tous tes QCM en ancrage, toutes matières confondues. Tes QCM ancrés, ton XP et tes statistiques ne bougent pas, et un QCM raté plus tard reviendra en ancrage." },
   { date: "2026-12-02", icon: "🇫🇷", title: "Fâché avec l'anglais ? Nos polys sont 100 % en français", ue: "Hémato-Cancéro", to: "/fiches",

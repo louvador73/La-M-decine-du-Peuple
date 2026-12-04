@@ -52,6 +52,7 @@ const FeedbackPage = lazy(() => import("./pages/FeedbackPage").then((m) => ({ de
 const RadioAtlasPage = lazy(() => import("./pages/RadioAtlasPage").then((m) => ({ default: m.RadioAtlasPage })));
 const ArticlePage = lazy(() => import("./pages/ArticlePage").then((m) => ({ default: m.ArticlePage })));
 const ReadinessPage = lazy(() => import("./pages/ReadinessPage").then((m) => ({ default: m.ReadinessPage })));
+const PartielsPage = lazy(() => import("./pages/PartielsPage").then((m) => ({ default: m.PartielsPage })));
 const SupportPage = lazy(() => import("./pages/SupportPage").then((m) => ({ default: m.SupportPage })));
 
 // Préchargement (25/11) : une fois l'accueil affiché, le navigateur télécharge les autres pages pendant qu'il ne fait rien,
@@ -83,6 +84,7 @@ const PAGES = [
   () => import("./pages/GramGamePage"),
   () => import("./pages/LeaderboardPage"),
   () => import("./pages/ParcoursPage"),
+  () => import("./pages/PartielsPage"),
   () => import("./pages/PlayerPage"),
   () => import("./pages/ProgressPage"),
   () => import("./pages/RadioAtlasPage"),
@@ -165,6 +167,9 @@ export function App() {
                 <Route path="lecture/:caseId" element={<ArticlePage />} />
                 <Route path="dossiers" element={<CasesPage />} />
               </Route>
+              {/* Partiels de décembre 2026 : ouverts à tous, Mode Hess compris (correction des profs). */}
+              <Route path="partiels" element={<PartielsPage />} />
+              <Route path="partiels/:id/:mode" element={<PartielsPage />} />
               <Route path="pret" element={<ReadinessPage />} />
               <Route path="progression" element={<ProgressPage />} />
               <Route path="succes" element={<AchievementsPage />} />

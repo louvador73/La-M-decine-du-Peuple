@@ -1,0 +1,121 @@
+EPREUVE lca | LCA | Lecture critique d'article · Kearns et al., Cancer Epidemiology 2017 (IPP et cancer du pancréas)
+STATS 225 copies · note minimale 6,71 · note maximale 19,29 · moyenne 12,91 · médiane 12,86 · écart-type 2,43
+NOTE Correction de José Labarère. L'article est déjà sur le site (bouton « Lire l'article »). QRP2 / QRP3 : exactement 2 / 3 propositions à cocher.
+ARTICLE 78b07181-da3e-46da-a303-d378b1653a4f
+PART Article : Proton pump inhibitors on pancreatic cancer risk and survival
+Q 1 QRM [76,77,78,79,80] Quelles sont les différentes implications de cette étude revendiquées par les auteurs en introduction ?
+- réconcilier les résultats d'études épidémiologiques discordants | Faux (item difficile) : les auteurs écrivent que « the results of epidemiologic studies have been mixed » (certaines études montrent plus de cancers gastriques chez les utilisateurs d'IPP, d'autres aucun lien avec le cancer du pancréas), mais ils n'indiquent pas explicitement que leur étude va réconcilier ces résultats.
++ évaluer le rôle de la gastrine dans l'association entre l'utilisation d'IPP et le risque de cancer du pancréas | Vrai : « … our understanding of the pathogenesis of pancreatic cancer, specifically regarding the role of gastrin ».
++ déterminer s'il existe une association entre l'utilisation d'IPP et le risque de cancer du pancréas | Vrai : « we evaluated the impact of PPI use on… the risk of pancreatic cancer ».
++ apporter des éléments d'information aux prescripteurs pour évaluer la balance bénéfice-risque des IPP | Vrai : implication revendiquée par les auteurs en introduction.
++ améliorer la compréhension des mécanismes physiopathologiques à l'origine du cancer du pancréas | Vrai : implication revendiquée par les auteurs en introduction.
+% Réponse exacte BCDE : 14 % de la promo. Par proposition : A 54 %, B 52 %, C 93 %, D 96 %, E 77 %.
+Q 2 QRU [81,82,83] Selon vous, quelle est en réalité la seule question à laquelle cette étude est susceptible de répondre ?
+- réconcilier les résultats d'études épidémiologiques discordants | Faux : une étude supplémentaire ne peut pas réconcilier les résultats d'études antérieures.
+- évaluer le rôle de la gastrine dans l'association entre l'utilisation d'IPP et le risque de cancer du pancréas | Faux : aucune donnée empirique sur la gastrine dans cette étude.
++ déterminer s'il existe une association entre l'utilisation d'IPP et le risque de cancer du pancréas | Vrai.
+- apporter des éléments d'information aux prescripteurs pour évaluer la balance bénéfice-risque des IPP | Faux : aucune information recueillie sur les bénéfices des IPP (seul le risque de cancer du pancréas est évalué).
+- améliorer la compréhension des mécanismes physiopathologiques à l'origine du cancer du pancréas | Faux : aucun élément de médiation causale évalué sur la chaîne entre les IPP et le cancer du pancréas.
+% Réponse C : 93 % de la promo. Choix : A 0 %, B 1 %, C 93 %, D 5 %, E 1 %.
+Q 3 QRP2 [84,85,86] Quels sont les deux objectifs annoncés de cette étude ?
+- évaluer le rôle de la gastrine dans la pathogenèse du cancer du pancréas | Faux : aucune donnée empirique sur la gastrine dans cette étude.
++ évaluer l'association entre l'utilisation d'IPP et le risque de cancer du pancréas | Vrai.
+- estimer l'incidence du cancer du pancréas sous IPP | Faux : on ne peut pas estimer l'incidence d'un cancer dans une étude cas-témoins (l'effectif des cas est fixé a priori par le protocole).
++ évaluer l'association entre l'utilisation d'IPP et la survie des patients avec un cancer du pancréas | Vrai.
+- évaluer l'association entre l'hypergastrinémie et la survie des patients avec un cancer du pancréas | Faux : aucune donnée empirique sur la gastrine dans cette étude.
+% Réponse BD : 97 % de la promo. Par proposition : A 2 %, B 98 %, C 1 %, D 99 %, E 0 %.
+Q 4 QRU [87,88,89,90,91,92,93] Pourquoi les auteurs rapportent-ils une étude cas-témoins et une étude de cohorte rétrospective dans un même article ?
+- l'étude de cohorte permet de valider les résultats de l'étude cas-témoins | Faux : les 2 analyses sont indépendantes : l'étude de cohorte est une étude pronostique de la survie du cancer du pancréas, l'étude cas-témoins une étude étiologique des facteurs de risque du cancer du pancréas.
+- la combinaison des deux études permet un gain de puissance statistique | Faux : absurde, ce sont 2 analyses indépendantes (aucun calcul du nombre de sujets nécessaires ne figure dans l'article).
++ l'étude étiologique et l'étude pronostique sont complémentaires | Vrai : 2 informations complémentaires, l'étiologie et le pronostic.
+- l'étude cas-témoins est nichée dans cette cohorte rétrospective de cancer du pancréas | Faux : l'étude cas-témoins est nichée dans la cohorte « The Health Improvement Network (THIN) » ; c'est la cohorte étudiant la survie des cas qui a été constituée à partir de l'étude cas-témoins.
+- le résultat de l'analyse de survie est nécessaire pour définir les cas et les témoins | Faux : l'analyse de survie porte sur le statut vital des cas, elle ne détermine pas le statut cas / témoin.
+! Étude cas-témoins nichée dans une cohorte : dans une cohorte de sujets indemnes, les cas sont tous les malades, les témoins sont tirés au sort parmi les non-malades. Atouts : séquence temporelle, comparabilité des caractéristiques des cas et des témoins, qualité de l'information comparable entre cas et témoins.
+% Réponse C : 42 % de la promo. Choix : A 2 %, B 9 %, C 42 %, D 47 %, E < 1 %.
+Q 5 QRP2 [95,96,97,98,99,100,101,102] Les patients dont le dossier médical était incomplet (notamment date de naissance, date de décès, etc.) ont été exclus. Cette exclusion peut modifier l'intensité de l'association entre l'utilisation d'IPP et le risque de cancer du pancréas si les données manquantes concernent :
+- tous les patients de l'étude de façon aléatoire | Faux : exclusion aléatoire dans les 4 cases du tableau : estimation ponctuelle de l'OR inchangée (IC à 95 % moins précis car moins de sujets).
+- principalement les utilisateurs d'IPP (cas ou témoins) | Faux : réduction des cases A (numérateur) et B (dénominateur) : estimation ponctuelle de l'OR inchangée.
+- principalement les cas (utilisateurs ou non d'IPP) | Faux : réduction des cases A (numérateur) et C (dénominateur) : estimation ponctuelle de l'OR inchangée.
++ principalement les cas utilisateurs d'IPP | Vrai : seule la case A (numérateur) diminue, les autres sont inchangées : l'estimation ponctuelle de l'OR est modifiée.
++ principalement les témoins non-utilisateurs d'IPP | Vrai : seule la case D (au numérateur, A × D) diminue : l'estimation ponctuelle de l'OR est modifiée.
+TABLE |Cas|Témoins
+TABLE IPP +|A|B
+TABLE IPP −|C|D
+TEXT OR = (A × D) / (B × C)
+! Point discuté : sur les diapos, D et E sont étiquetées « Faux », mais l'explication du prof montre que l'OR est modifié dans ces deux cas, et la question demande exactement 2 réponses : la réponse attendue est DE.
+Q 6 QRU [103,104,105,106,107] Un résultat paradoxal peut être observé si le traitement par IPP est administré pour soulager les premiers symptômes du cancer du pancréas avant son diagnostic, apparaissant à tort comme la cause du cancer. Il s'agit d'un biais de causalité inverse (« reverse causality »). Comment les auteurs ont-ils pris en compte ce biais ?
++ en stratifiant l'analyse sur l'ancienneté de l'utilisation des IPP | Vrai : p. 81, « We attempted to capture the effect of this bias by stratifying groups based on the timing of their PPI prescriptions prior to pancreatic cancer diagnosis » : anciens utilisateurs (dernière prescription > 6 mois avant la date index) et utilisateurs actifs (< 6 mois), à court (< 12 mois), moyen (12-24 mois) ou long terme (> 24 mois).
+- en restreignant l'échantillon aux utilisateurs ayant reçu plus de 6 mois d'IPP avant la date de diagnostic | Faux : cela garantit une durée minimale d'exposition mais ne prévient pas un biais de causalité inverse.
+- en excluant les patients ayant des symptômes de cancer du pancréas avant la première utilisation d'IPP | Faux : la date des premiers symptômes n'est pas disponible dans la base.
+- en ajustant sur ce facteur de confusion potentiel en analyse multivariée | Faux : le biais de causalité inverse n'est pas un facteur de confusion et ne peut pas être pris en compte par l'analyse multivariée.
+- en restreignant l'échantillon aux cas avec un code de diagnostic de cancer du pancréas datant de plus de 183 jours après l'inclusion dans la base | Faux : c'est un critère d'inclusion, il ne traite pas la causalité inverse. (Pas de diapo photographiée pour cette proposition.)
+% Réponse A : 92 % de la promo. Choix : A 92 %, B < 1 %, C < 1 %, D < 1 %, E 7 %.
+Q 7 QRU [108,109,110] La distribution de certaines caractéristiques des patients diffère entre les cas et les témoins (Tableau 1). Comment les auteurs ont-ils géré ces facteurs de confusion potentiels ?
+- en appariant les cas et les témoins sur ces facteurs
+- en stratifiant l'analyse sur ces facteurs
++ en ajustant sur ces facteurs par un modèle d'analyse multivariée | Vrai : § 2.3.5 « potential confounders associated with both pancreatic cancer and PPI use (i.e., obesity)… We adjusted our analyses for these variables » ; § 2.3.6 « multivariable conditional logistic regressions to estimate odds ratios (ORs) and 95% CI ».
+- en restreignant la période de recueil de ces facteurs de 1995 à 2013
+- en excluant de l'analyse les patients avec ces facteurs
+% Réponse C : 79 % de la promo. Choix : A 16 %, B 4 %, C 79 %, D < 1 %, E 0 %.
+Q 8 QRM [111,112,113,114,115,116,117,118,119,120,121] Quels sont les principaux résultats de l'étude cas-témoins (Tableau 2) ?
+TEXT Tableau 2. PPI exposure and pancreatic cancer risk (cas / témoins : 4 113 / 16 072). Ajusté sur diabète, tabac, alcool, obésité.
+TABLE Exposition aux IPP|Cas|Témoins|OR brut (IC 95 %)|OR ajusté (IC 95 %)
+TABLE Never users|1801|11576|1|1
+TABLE Former users|137|279|3.54 (2.83-4.43)|3.36 (2.67-4.22)
+TABLE Short-term active users|1109|705|10.50 (9.36-11.79)|10.42 (9.26-11.73)
+TABLE Intermediate-term active users|243|629|2.54 (2.16-3.00)|2.47 (2.09-2.92)
+TABLE Long-term active users|823|2883|1.94 (1.75-2.14)|1.85 (1.67-2.06)
+- plus l'utilisation d'IPP est ancienne, plus l'intensité de l'association avec le risque de cancer du pancréas augmente | Faux : OR = 10,50 pour les utilisateurs récents (short-term), OR = 1,94 pour les utilisateurs au long cours (long-term).
++ l'association entre l'utilisation d'IPP et le risque de cancer du pancréas est significative quelle que soit la durée d'exposition | Vrai : la borne inférieure de l'IC à 95 % de l'OR brut ou ajusté est supérieure à 1,00 quelle que soit la durée d'exposition.
++ la relation entre la durée d'utilisation d'IPP et le risque de cancer du pancréas suggère l'existence d'un biais de causalité inverse | Vrai : OR plus élevés pour les expositions récentes que pour les expositions anciennes.
++ l'intensité des associations entre l'utilisation d'IPP et le risque de cancer du pancréas n'est pas modifiée par l'ajustement sur les facteurs de confusion potentiels | Vrai : OR bruts et ajustés du même ordre de grandeur.
+- l'utilisation d'IPP à long terme est associée à une multiplication par 1,94 du risque de cancer du pancréas comparativement à une utilisation de durée intermédiaire | Faux : la catégorie de référence est « never user » (OR 1,94 = long terme contre jamais utilisateurs).
+% Réponse exacte BCD : 53 % de la promo. Par proposition : A 2 %, B 97 %, C 74 %, D 78 %, E 3 %.
+Q 9 QRM [122,123] L'étude objective une association significative entre l'utilisation d'IPP et le risque de cancer du pancréas. Cependant, l'exposition était basée sur les prescriptions d'IPP saisies dans la base de données et n'incluait pas la consommation d'IPP en vente libre. Les utilisateurs d'IPP en vente libre sont donc classés, à tort, en non-utilisateurs. Cette erreur de classement, survenant indistinctement (de manière non différentielle) chez les cas et les témoins, a pu :
++ atténuer l'intensité de l'association | Vrai : un biais d'information non différentiel fait converger l'OR vers la valeur neutre 1.
+- surestimer la valeur de l'odds ratio | Faux : l'OR (> 1 ici) converge vers 1, il est donc sous-estimé.
+- sous-estimer l'effectif de cas | Faux : l'erreur porte sur l'exposition, pas sur le statut cas / témoin.
++ sous-estimer la valeur de l'odds ratio | Vrai : l'OR converge vers 1.
+- augmenter l'intensité de l'association | Faux : c'est l'inverse.
+! Rappel du cours (chap. 14, diapo 11) : biais d'information non différentiel = le processus à l'origine de l'erreur de classement ne diffère pas entre les 2 groupes (instrument défectueux…) → RR / OR converge vers 1. Biais différentiel = le processus diffère entre les groupes (mémorisation sélective des expositions chez les cas) → RR / OR converge vers 1 ou s'en éloigne.
+% Réponse exacte AD : 41 % de la promo. Par proposition : A 80 %, B 40 %, C 23 %, D 74 %, E 33 %.
+Q 10 QRM [124,125,126,127,128,129,130,131,132] Une autre étude cas-témoins nichée dans une cohorte (Bradley et al., 2012) a été réalisée à partir d'une base de données de médecine générale au Royaume-Uni (GPRD) également. Elle a inclus 1 141 cas de cancer du pancréas et 7 954 témoins appariés sur l'âge, le sexe et le cabinet de médecine générale. Chaque cas avait au moins un témoin apparié et plus de 90 % des cas étaient appariés à 7 témoins. Le résultat de l'analyse de l'association entre l'utilisation d'IPP et le risque de cancer du pancréas figure dans le tableau ci-dessous.
+TABLE PPI use / dose (DDDs)|Cases|Controls|OR (95% CI)|Adjusted OR (95% CI)*
+TABLE Category 1 (no use)|964|6817|1.0|1.0
+TABLE Category 2 (0-28)|52|311|1.19 (0.88-1.61)|1.14 (0.84-1.55)
+TABLE Category 3 (28.5-112)|31|257|0.86 (0.59-1.25)|0.79 (0.54-1.17)
+TABLE Category 4 (112.5-476)|51|288|1.26 (0.93-1.72)|1.14 (0.83-1.56)
+TABLE Category 5 (> 476)|43|281|1.09 (0.78-1.52)|0.96 (0.68-1.36)
+TEXT Entry into GPRD until 2 years before index date. * Adjusted for smoking status, body mass index, alcohol use, history of chronic pancreatitis, diabetes, previous cancer, and use of other drugs (NSAID, steroids, HRT). Adapté de Bradley et al., Br J Cancer 2012;106:233-9. DDD = defined daily dose. Dans cette étude :
++ il n'y a pas d'association significative entre l'utilisation d'IPP et le risque de cancer du pancréas | Vrai : les OR (bruts ou ajustés) ne sont pas différents de 1,00 (l'IC à 95 % contient la valeur neutre 1,00).
++ l'analyse multivariée ajustée sur les facteurs de confusion potentiels ne modifie pas les résultats de l'analyse non ajustée | Vrai : OR bruts et ajustés comparables (et non significatifs).
+- il y a une association entre la durée d'utilisation des IPP et le risque de cancer du pancréas | Faux : les OR fluctuent autour de 1,00 quelle que soit la durée d'utilisation.
+- les intervalles de confiance à 95 % sont suffisamment précis pour exclure toute association entre l'utilisation d'IPP et le risque de cancer du pancréas | Faux : les IC à 95 % sont larges ; de plus on ne peut pas prouver l'absence d'association (« absence of evidence is not evidence of absence »).
+- il y a une augmentation significative de 13 % de l'odds de cancer du pancréas associée à l'utilisation d'IPP depuis moins de 28 jours | Faux : ce serait 14 % (OR ajusté 1,14), et cette augmentation n'est pas significative (IC contenant 1,00).
+% Réponse exacte AB : 61 % de la promo. Par proposition : A 97 %, B 80 %, C 2 %, D 20 %, E 1 %.
+Q 11 QRP2 [134,135,136,137] Cette autre étude (Bradley et al., 2012) ne met pas en évidence d'association entre l'utilisation d'IPP et le risque de cancer du pancréas, contrairement à l'étude de Kearns et al. Cette discordance peut s'expliquer par :
+- une fréquence d'utilisation différente des IPP | Faux : la fréquence globale d'utilisation des IPP ne détermine pas l'OR qui quantifie l'association.
+- des effectifs différents de participants | Faux : l'effectif n'influence pas l'estimation ponctuelle de l'OR (mais la précision de son IC à 95 %).
++ un biais de causalité inverse dans l'étude de Kearns et al. | Vrai : cf. questions 6 et 8.
++ l'utilisation de deux bases de données différentes | Vrai : critères de sélection différents pour ces 2 bases (et probablement risque de cancer différent).
+- un nombre différent de témoins appariés aux cas | Faux : le nombre de témoins n'influence pas l'estimation ponctuelle de l'OR (mais la précision de son IC à 95 %).
+% Réponse exacte CD : 10 % de la promo. Par proposition : A 43 %, B 60 %, C 39 %, D 35 %, E 9 %.
+Q 12 QRM [138,139] Pour confirmer l'association entre l'utilisation d'IPP et le risque de cancer du pancréas, quelles études avec un meilleur niveau de preuve scientifique seraient réalisables ?
+- un essai contrôlé randomisé avec un suivi prospectif d'au moins 10 ans | Faux : inapproprié pour évaluer un événement indésirable ; irréaliste (événement rare, suivi de 10 ans…).
+? une étude de cohorte prospective multicentrique | Correction non photographiée.
+? une méta-analyse des études observationnelles prenant en compte le biais de causalité inverse | Correction non photographiée.
++ un essai émulé à partir d'un entrepôt de données de santé | Vrai : il surmonterait (en partie) les inconvénients de l'essai randomisé, mais reste une étude observationnelle.
+- une étude des corrélations entre le volume des ventes d'IPP et l'incidence des cancers au cours du temps | Faux : très faible niveau de preuve (biais écologique, « ecological fallacy »).
+Q 13 QRP3 [140,141,142,143] Le tableau 3 présente les résultats de l'association entre utilisation d'IPP et risque de décès chez les patients avec un cancer du pancréas. Il montre une association significative uniquement chez les utilisateurs d'IPP à court terme (hazard ratio 1,11, IC à 95 % 1,02 à 1,21). Quelles sont les trois explications les plus plausibles de ce résultat ?
++ l'utilisation plus fréquente d'IPP dans les cancers les plus évolués | Vrai : évoqué aussi par les auteurs : « The decreased survival among short term PPI users may be related to the fact that GI symptoms often represent a later stage of pancreatic cancer ».
++ le risque d'erreur statistique lié au hasard | Vrai : à évoquer devant toute association statistiquement significative (risque α, fixé a priori à 5 %).
++ l'absence d'ajustement sur le stade du cancer | Vrai : évoqué par les auteurs : « However in the current study we lacked staging information, thus we were unable to test this hypothesis ».
+- l'appariement à des témoins indemnes de cancer du pancréas | Faux : l'analyse de survie ne porte que sur les cas, les témoins n'interviennent pas.
+- un biais de causalité inverse entre l'utilisation d'IPP et le risque de cancer du pancréas | Faux : la causalité inverse explique le sur-risque apparent de cancer, pas l'excès de mortalité chez les cas (cf. question 14).
+% Réponse exacte ABC : 33 % de la promo. Par proposition : A 74 %, B 72 %, C 85 %, D 5 %, E 64 %.
+Q 14 QRP2 [144,145] Chacune des deux phrases de la conclusion de l'abstract est-elle en accord avec les résultats de cette étude ?
++ Non, la mortalité associée à l'utilisation récente d'IPP n'a été étudiée que chez les patients avec un cancer du pancréas | Vrai : le biais de causalité inverse explique le sur-risque apparent de cancer, pas l'excès de mortalité chez les utilisateurs récents, étudié uniquement chez les cas ; or l'abstract dit « While PPI users recently started on treatment had a slightly worse survival, this result likely is from reverse causation ».
+- Oui, les IPP semblent être associés avec la survenue d'un cancer du pancréas | Faux : très probablement lié au biais de causalité inverse (cf. question 6) et non confirmé par l'autre étude.
++ Non, les auteurs omettent que les OR de cancer du pancréas les plus élevés concernent l'exposition récente aux IPP | Vrai : biais de causalité inverse, cf. question 6.
+- Oui, la formulation est fidèle aux résultats factuels de l'étude rapportés dans l'abstract | Faux : la conclusion omet la relation inverse entre l'OR de cancer et l'ancienneté de l'exposition aux IPP.
+- Non, la mortalité peut résulter de causes compétitives de décès chez les témoins | Faux : la mortalité des témoins n'est pas étudiée dans cette étude.

@@ -1,0 +1,114 @@
+EPREUVE sante-publique | Santé publique et hygiène | UE1 · Questions isolées (Q1 à Q15), session 1
+STATS 227 copies · note minimale 1,33 · note maximale 15,33 · moyenne 8,3 · médiane 7,87 · écart-type 2,77 (sur les QI de l'UE1)
+NOTE Questions 6 à 10 : José Labarère (certaines adaptées des EDN, sans IA). Questions 1 à 5 et 11 à 15 en anglais, comme le jour de l'épreuve. Les pourcentages sont ceux de la promo, donnés pendant la correction.
+PART Essais thérapeutiques
+Q 1 QRM [147,148] Regarding randomization and blinding in a therapeutic trial:
++ Randomization aims to make the groups comparable with respect to known and unknown confounding factors. | Vrai : elle répartit les facteurs de confusion, connus et inconnus, de façon aléatoire entre les groupes.
+- Randomization ensures that there are no imbalances between groups, regardless of the sample size. | Faux : elle ne garantit pas l'absence de déséquilibre : le hasard peut en produire, surtout sur de petits effectifs.
++ The randomization must be conducted in such a way that the investigator cannot predict which treatment will be administered next. | Vrai : l'investigateur ne doit pas pouvoir prédire le traitement suivant (centralisation, enveloppes opaques…), sans quoi il peut orienter l'inclusion et créer un biais de sélection.
+- The primary purpose of a blind trial is to minimize confounding bias. | Faux : l'aveugle vise à limiter les biais de mesure (information, évaluation du critère) et de suivi, liés à la connaissance du traitement par le patient ou l'investigateur. Le biais de confusion est contrôlé par la randomisation.
+- A double-blind trial is always feasible. | Faux, pas toujours : par exemple chirurgie contre médicament, radiothérapie.
+Q 2 QRM [149,150,151] About the intention-to-treat analysis:
++ It analyzes patients according to the group to which they were randomized. | Vrai : définition même de l'ITT. Chaque patient est analysé dans le groupe où il a été randomisé, quel que soit le traitement réellement reçu.
+- It excludes patients who discontinued treatment prematurely. | Faux : l'analyse en ITT n'exclut personne : les patients qui arrêtent prématurément, changent de traitement ou ne sont pas observants restent dans l'analyse. C'est l'analyse per protocole qui les exclut.
++ It preserves the comparability of the groups achieved through randomization. | Vrai : exclure des patients après coup (selon l'observance, les effets indésirables…) réintroduirait un biais de sélection.
++ It is the reference analysis in a superiority trial. | Vrai : elle est conservatrice et reflète l'effet du traitement en conditions réelles.
+- It tends to overestimate the effect of the treatment compared to a per-protocol analysis. | Faux : c'est l'inverse, l'ITT tend à sous-estimer l'effet du traitement (dilution liée à la non-observance et aux cross-over) par rapport à l'analyse per protocole.
+Q 3 QRM [152,153] In a trial evaluating a new antihypertensive drug:
++ The primary endpoint must be unique and defined before the start of the trial. | Vrai : cela fixe l'hypothèse testée, limite la multiplicité des tests (inflation du risque α) et empêche de choisir le critère « qui marche » après coup.
++ Systolic blood pressure at 3 months is a surrogate endpoint. | Vrai : ce n'est pas un événement de santé clinique.
++ The occurrence of a stroke is a final clinical endpoint. | Vrai : événement clinique pertinent pour le patient.
++ A composite endpoint (stroke, heart attack, cardiovascular death) generally increases the number of expected events and, therefore, the statistical power. | Vrai : à effet constant, ce qui augmente le nombre d'événements attendus augmente la puissance (ou réduit l'effectif nécessaire).
+- Selecting the test statistic that shows the greatest difference after the fact is acceptable if p is < 0.05. | Faux : le risque α réel serait alors supérieur à 5 % et le p < 0,05 n'aurait plus de valeur. Le test statistique doit être prévu dans le protocole ou le plan d'analyse avant l'analyse des données.
+% Réponse exacte ABCD : 6 % de la promo. Par proposition : A 73 %, B 57 %, C 54 %, D 56 %, E 58 %.
+Q 4 QRM [154,155] Regarding the calculation of the required sample size (RSS) for a superiority trial:
++ The RSS increases as the expected difference between the groups decreases. | Vrai : plus la différence attendue est petite, plus il faut de sujets pour la détecter. Le NSN varie en sens inverse de la différence attendue.
++ The RSS increases when the α risk is reduced from 5% to 1%. | Vrai : abaisser α rend le test plus exigeant. À puissance et différence attendue constantes, il faut donc plus de sujets.
++ The statistical power is equal to 1 − β. | Vrai : probabilité de mettre en évidence une différence qui existe réellement.
+- A statistical power of 90% corresponds to a β risk of 90%. | Faux : une puissance de 90 % correspond à un risque β de 10 % (1 − 0,90).
+- A superiority trial that does not show a statistically significant difference allows us to conclude that the treatments are equivalent. | Faux : l'absence de preuve n'est pas la preuve de l'absence ; il peut s'agir d'un manque de puissance. Pour démontrer l'équivalence (ou la non-infériorité), il faut un essai conçu à cet effet, avec une marge définie a priori.
+Q 5 QRM [156,157,158] Regarding a non-inferiority trial comparing the efficacy of two treatments based on the difference in the risk of death:
++ The non-inferiority margin (Δ) must be established before the start of the trial and clinically justified. | Vrai : c'est la perte d'efficacité maximale jugée acceptable cliniquement. La choisir après coup permettrait de la « régler » sur le résultat.
+- The intention-to-treat analysis alone is the most conservative approach in this type of trial. | Faux : dans un essai de non-infériorité, l'ITT n'est pas conservatrice : la non-observance et les cross-over rapprochent les groupes, ce qui favorise la conclusion de non-infériorité.
++ Non-inferiority is demonstrated if the upper bound of the 95% confidence interval for the difference in the risk of death between the new treatment and the standard treatment is less than Δ. | Vrai : l'excès de mortalité plausible reste en dessous de la perte acceptable.
+- To conclude that one treatment is non-inferior to the other, it must be demonstrated that the difference in efficacy between the two treatments is exactly zero. | Faux : on ne démontre pas une différence exactement nulle (impossible statistiquement) ; on exclut une différence défavorable supérieure à la marge Δ.
+- A 95% confidence interval for the difference in the risk of death that includes 0 is sufficient to conclude non-inferiority. | Faux : un IC à 95 % incluant 0 indique seulement l'absence de différence significative.
+PART Épidémiologie et biostatistiques (José Labarère)
+Q 6 QRM [53,54,55,56,57,58] A higher lung cancer incidence is suspected in country A than in country B. Both countries have similar population sizes. Descriptive data are summarized in Table 1.
+TEXT Table 1. Descriptive statistics for lung cancer in Countries A and B (p-y = person-year)
+TABLE |Country A|Country B
+TABLE Crude incidence rate per 100,000 p-y|60|50
+TABLE Age-specific incidence rate per 100,000 p-y, < 65 y|40|40
+TABLE Age-specific incidence rate per 100,000 p-y, ≥ 65 y|120|120
+TABLE Percentage of inhabitants aged less than 65 y|75|87.5
+TEXT Regarding these data:
++ the absolute number of lung cancer is higher in country A than in country B | Vrai : taux d'incidence brut plus élevé et populations de tailles identiques.
+- the increased incidence rate in country A compared to country B would persist after direct standardisation to the World population | Faux : la standardisation directe prend en compte la structure d'âge différente des 2 pays (méthode de la population type : taux standardisé = Σ Pi × Ti, Pi = part de la classe d'âge i dans la population de référence, Ti = taux spécifique observé). Les taux spécifiques étant identiques, la différence disparaît.
+- individuals aged 65 or older have a higher risk of lung cancer in country A than in country B | Faux : même taux spécifique (120 pour 100 000 PA) dans les deux pays.
++ the percentage of the population aged 65 or older is higher in country A than in country B | Vrai : 25 % contre 12,5 %.
++ the incidence rate of lung cancer increases with advancing age in countries A and B | Vrai : taux d'incidence spécifique de 40 pour 100 000 PA avant 65 ans et de 120 pour 100 000 PA après 65 ans.
+% Réponse exacte ADE : 26 % de la promo. Par proposition : A 67 %, B 12 %, C 9 %, D 51 %, E 78 %.
+Q 7 QRU [59,60,61,62,63,64,65,73] Table 2 summarizes the findings from a cross-sectional study investigating the association between the level of hearing loss and dementia among 2,413 individuals aged 65 years or more and recruited in the UE in 2021. How can one describe the relationship between the level of hearing loss and dementia?
+TEXT Table 2. Prevalence of dementia according to level of hearing loss (P for trend = 0.001)
+TABLE Hearing loss|No.|Dementia, %|Relative risk (95% CI)*
+TABLE no (≤ 25 dB)|674|6.2|1.00
+TABLE mild (26 to 40 dB)|886|8.9|1.08 (0.72 to 1.63)
+TABLE moderate to severe (> 40 dB)|853|16.5|1.61 (1.09 to 2.38)
+TEXT * RR adjusted for age, gender, education level, smoking status and comorbidities.
+- a quantitative interaction | Faux : il y a interaction quand la direction ou l'intensité de l'association entre l'exposition et la maladie varie selon la valeur d'un troisième facteur (« modificateur d'effet ») ; interaction ≠ biais. Rien de tel ici.
+- a misclassification
+- a confounding bias | Faux : les RR sont déjà ajustés sur les facteurs de confusion potentiels.
+- an overadjustment bias
++ a dose-response relationship | Vrai : gradient de prévalence et de RR avec le niveau de perte auditive, test de tendance significatif (P for trend = 0,001).
+% Réponse E : 41 % de la promo. Choix : A 30 %, B 3 %, C 22 %, D 3 %, E 41 %.
+Q 8 QROC [66,67,68] The 10-year risk of death from cardiovascular disease is 2% for a non-smoker and 3% for a person who smokes 1 cigarette a day. What is the relative risk of death from cardiovascular disease for a person who smokes 1 cigarette a day compared to a non-smoker?
+= 1,5 ; 1.5 ; 3/2 ; RR = 1,5 ; RR=1,5
+! RR = R1 / R0 = 0,03 / 0,02 = 1,5.
+% 40 % de bonnes réponses dans la promo.
+Q 9 QRM [69,70] In diagnostic accuracy studies, specificity:
++ refers to (1 – false positive) on ROC curve | Vrai : la courbe ROC représente la sensibilité en fonction de 1 − spécificité.
++ is close to 1.00 (100%) for a test intended to rule in the target disorder | Vrai : un test très spécifique a peu de faux positifs : positif, il confirme la maladie.
++ does not change with the varying prevalence of the target disorder | Vrai : sensibilité et spécificité sont des propriétés intrinsèques du test (contrairement aux valeurs prédictives).
++ is defined as the conditional probability of a negative result given the absence of the target disorder | Vrai : définition de la spécificité.
+- all other items are wrong
+% Réponse exacte ABCD : 7 % de la promo. Par proposition : A 38 %, B 56 %, C 42 %, D 66 %, E 6 %.
+Q 10 QROC [71,72] A treatment decreases the frequency of an adverse outcome by half (i.e., relative risk = 0.5). What is the number needed to treat to prevent one additional adverse outcome if the base rate in the control group is 10%?
+= 20 ; NNT = 20 ; NNT=20
+! NNT = 1 / RAR = 1 / (0,10 − 0,05) = 1 / 0,05 = 20.
+% 14 % de bonnes réponses dans la promo.
+PART Hygiène
+Q 11 QRM [159,160,161,162] Which situations require hand hygiene to be performed systematically?
++ I am about to help a patient get repositioned in bed | Vrai : avant contact avec le patient.
++ I am about to vaccinate a patient against influenza | Vrai : avant contact avec le patient et avant un geste aseptique.
+- I enter a patient's room and am about to leave medications on their overbed table | Faux : pas nécessairement indiqué, ni en entrant dans la chambre ni avant un contact avec le seul environnement du patient.
++ I have just performed an arterial blood gas puncture and must now perform an electrocardiogram on the same patient | Vrai : avant/après contact avec le patient, après un risque de contact avec des liquides biologiques.
++ I have just changed the rate on the syringe pump at the head of the patient's bed and am leaving the room | Vrai : après contact avec l'environnement du patient.
+! Les 5 indications de l'OMS : avant le contact patient, avant le geste aseptique, après le risque d'exposition à un liquide biologique, après le contact patient, après le contact avec l'environnement du patient.
+% Réponse ABDE. Par proposition : A 85 %, B 98 %, C 75 %, D 80 %, E 91 %.
+Q 12 QRM [163,164] Wearing non-sterile single-use gloves is necessary:
+- to perform the clinical examination of an immunocompromised patient | Faux : examen clinique sur peau saine, pas d'indication de gants ; priorité à l'hygiène des mains.
++ to perform arterial blood gas sampling | Vrai : ponction pour gaz du sang, risque de contact avec les liquides biologiques / piqûre.
+- when inserting a central venous line | Faux : geste très invasif, gants stériles.
+- to perform auscultation on a patient colonized with a multidrug-resistant (MDR) bacteria | Faux : examen clinique sur peau saine, pas de gants sauf exceptions (C. difficile).
++ to perform a urine dipstick test | Vrai : bandelette urinaire, risque de contact avec les liquides biologiques.
+Q 13 QRM [166,167,168,169] Which items correspond to the appropriate use of surgical face mask?
++ Insertion of a central venous catheter | Vrai : geste très invasif.
++ Surgical intervention | Vrai : geste très invasif.
+- Entering the room of a patient with pulmonary tuberculosis | Faux : précautions « air » (respiratoires renforcées) → appareil de protection respiratoire FFP2, mis avant d'entrer.
++ In contact of patients if you present respiratory symptoms | Vrai : hygiène respiratoire.
+- Vaccinating a patient against influenza | Faux : geste peu invasif, pas de risque de projection.
+! Masque chirurgical : risque de projections (avec lunettes), gestes invasifs, secteurs protégés, soignant avec des symptômes respiratoires, patient infecté par un micro-organisme transmis par gouttelettes. Tuberculose, rougeole, varicelle → précautions air, FFP2.
+% Réponse ABD. Par proposition : A 58 %, B 98 %, C 71 %, D 94 %, E 15 %.
+Q 14 QRM [170,171] To prevent healthcare-associated urinary tract infections related to indwelling urinary catheters, it is recommended:
+- to systematically perform indwelling urinary catheterization in patients with urinary incontinence | Faux : la 1re mesure de prévention est la limitation des indications → privilégier les protections ou une autre méthode de drainage.
++ to perform urinary catheterization using an aseptic technique | Vrai : conditions aseptiques pour tout soin ou geste.
++ to perform a surveillance | Vrai : surveillance à la fois du cathéter, des urines et des IUAS.
++ to reassess daily the indication for a urinary catheter | Vrai : réévaluer chaque jour pour retirer les dispositifs qui ne sont plus indiqués.
+- to change the catheters monthly | Faux : en l'absence de dysfonctionnement, pas de changement systématique.
+Q 15 QRM [172,173,174] Regarding Multidrug Resistant (MDR) bacteria and Extensively Drug Resistant (eXDR) bacteria, which items are true?
++ eXDR comprise Carbapenemase-Producing Enterobacterales (CPE) and Vancomycin Resistant Enterococci (VRE) | Vrai : les BHRe (bactéries hautement résistantes émergentes) regroupent les entérobactérales productrices de carbapénémases (EPC) et les entérocoques résistants aux glycopeptides (ERG). (Rédigé d'après le cours.)
++ In France, the incidence of hospital-acquired methicillin-resistant Staphylococcus aureus (MRSA) has decreased since the early 2000s | Vrai : l'incidence des SARM pour 1 000 journées d'hospitalisation est passée de 0,63 en 2002 à 0,14 en 2022 (alors que celle des EBLSE a augmenté).
+- Digestive colonization with eXDR must be systematically treated with antibiotics | Faux : une colonisation digestive ne se traite pas par antibiotiques (qui sélectionneraient davantage de résistances) ; on applique des précautions complémentaires. (Rédigé d'après le cours.)
+- MDR or eXDR are intrinsically more virulent than susceptible strains of the same species | Faux : la résistance ne rend pas une souche plus virulente ; la gravité vient de la difficulté à traiter. (Rédigé d'après le cours.)
++ In MDR bacteria, resistance genes may be carried either on plasmids or on the chromosome | Vrai : gènes de résistance chromosomiques ou plasmidiques (transfert horizontal). (Rédigé d'après le cours.)
+% Réponse ABE. Par proposition : A 74 %, B 26 %, C 10 %, D 52 %, E 78 %.

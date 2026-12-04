@@ -352,8 +352,8 @@ function check(cond, msg) {
     // Mode examen (ex-colle) de 10 QCM, chronométré, corrigé à la fin : choisi avant la session
     const attemptsBeforeColle = backend.db.attempts.length;
     await page.click(".nav >> text=S'entraîner");
-    check((await page.locator(".nav-sub .nav-sub-name").allTextContents()).join() === "QCM,Flashcards,Ancrage,Duels",
-      "S'entraîner : sous-menu QCM, Flashcards, Ancrage et Duels");
+    check((await page.locator(".nav-sub .nav-sub-name").allTextContents()).join() === "QCM,Flashcards,Ancrage,Partiels,Duels",
+      "S'entraîner : sous-menu QCM, Flashcards, Ancrage, Partiels et Duels");
     await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
     if (!(await page.isVisible("button.chip:text-is('Réponses multiples')"))) await page.click("summary:has-text(\"Plus d'options\")");
     await page.click("button.chip:text-is('Réponses multiples')");
@@ -858,6 +858,44 @@ function check(cond, msg) {
       await game.close();
     }
 
+    // Partiels de décembre 2026 : refaire l'épreuve (note au barème) et correction des profs (auto-notation)
+    {
+      const pt = await ctx.newPage();
+      await closeFx(pt); await closeNotice(pt);
+      pt.on("pageerror", (e) => errors.push(e.message));
+      pt.on("dialog", (d) => d.accept());
+      await pt.goto(`${BASE}/libre`);
+      await pt.click(".train-tab:has-text('Partiels')");
+      await pt.waitForSelector(".partiel-card");
+      check(await pt.locator(".partiel-card").count() === 5, "partiels : 5 épreuves (cardio, infectio, LCA, santé publique, médecine légale)");
+      await pt.screenshot({ path: path.join(OUT, "17f-partiels.png"), fullPage: true });
+      await pt.click("[data-partiel=cardio] >> text=Refaire l'épreuve");
+      await pt.waitForSelector("[data-qid=cardio-1]");
+      await pt.click("[data-qid=cardio-1] [data-key=B]");
+      await pt.click("[data-qid=cardio-1] [data-key=C]");
+      await pt.click("button:has-text('Suivante')");
+      await pt.waitForSelector("[data-qid=cardio-2]");
+      await pt.click("[data-qid=cardio-2] [data-key=B]"); // 1 discordance (C oubliée) → 0,5
+      await pt.screenshot({ path: path.join(OUT, "17g-partiel-refaire.png"), fullPage: true });
+      await pt.click("text=Rendre ma copie maintenant");
+      await pt.waitForSelector("[data-testid=partiel-score]");
+      const score = await pt.textContent("[data-testid=partiel-score]");
+      check(score.includes("1,5 points sur 39") && score.includes("0,77"), `partiels : note calculée au barème (${score.slice(0, 60)})`);
+      check(await pt.isVisible(".partiel-grade.g05"), "partiels : 0,5 point avec 1 discordance");
+      await pt.screenshot({ path: path.join(OUT, "17h-partiel-note.png"), fullPage: true });
+      await pt.goto(`${BASE}/partiels/lca/correction`);
+      await pt.waitForSelector("[data-qid=lca-1]");
+      await pt.click("[data-qid=lca-1] .partiel-self button:has-text('+1')");
+      await pt.click("[data-qid=lca-2] .partiel-self button:has-text('+0,5')");
+      check((await pt.textContent("[data-testid=partiel-self]")).includes("1,5 pt sur 14"), "partiels : auto-notation de la correction des profs");
+      check(await pt.isVisible("[data-qid=lca-5] .opt-tag:has-text('Valide')") && await pt.isVisible(".article-link"), "partiels : correction affichée, lien vers l'article");
+      await pt.screenshot({ path: path.join(OUT, "17i-partiel-correction.png") });
+      await pt.reload();
+      await pt.waitForSelector("[data-qid=lca-1] .partiel-self .chip.on");
+      check((await pt.textContent("[data-testid=partiel-self]")).includes("1,5 pt"), "partiels : notes gardées après rechargement");
+      await pt.close();
+    }
+
     // Atlas de radiologie : images du cours par thème, schéma explicatif pour les cas importants, quiz
     {
       const rx = await ctx.newPage();
@@ -1251,7 +1289,7 @@ function check(cond, msg) {
       const ueP2 = { id: "ue-p2", name: "Endocrinologie", category: "UE", color: null, level: "P2" };
       backend.db.tags.push(ueP2);
       // UE de D1 des outils (atlas ECG et radio : cardio ; Gram : infectio ; vocabulaire : LCA).
-      for (const name of ["Cardiologie", "Infectiologie", "LCA"]) backend.db.tags.push({ id: `ue-${name}`, name, category: "UE", color: null, level: "D1" });
+      for (const name of ["Cardiologie", "Infectiologie", "LCA", "Santé publique", "Médecine légale"]) backend.db.tags.push({ id: `ue-${name}`, name, category: "UE", color: null, level: "D1" });
       const ueD1 = backend.db.tags.find((t) => t.category === "UE" && t.level === "D1");
       const modelQ = backend.db.questions.find((q) => !q.case_id);
       const qP2 = { ...modelQ, id: "q-p2", stem: "Quelle hormone est sécrétée par la thyroïde (question P2) ?", case_id: null, case_step: null };
@@ -1292,6 +1330,9 @@ function check(cond, msg) {
       await page.goto(`${BASE}/outils`);
       await page.waitForSelector("text=Les outils de ton année arrivent bientôt");
       check(!(await page.isVisible("text=Atlas ECG")), "P2 : les outils de D1 sont masqués");
+      await page.goto(`${BASE}/partiels`);
+      await page.waitForSelector("text=Les partiels de ton année arrivent bientôt");
+      check(await page.locator(".partiel-card").count() === 0, "P2 : les partiels de D1 sont masqués");
       await page.goto(`${BASE}/classement`);
       await page.waitForSelector(".prize-list");
       check((await page.textContent(".prize-list")).includes("Lot surprise P2") && await page.isVisible(".prize-note:has-text('plus nombreux')"),
@@ -1316,7 +1357,7 @@ function check(cond, msg) {
     await page.waitForSelector("text=Bonjour Karim");
 
     // Largeur : pas de défilement horizontal sur mobile
-    for (const p of ["/", "/libre", "/colle", "/ancrage", "/outils", "/outils/ecg", "/outils/radio", "/fiches", "/progression", "/rangs", "/boutique", "/classement", "/dossiers", "/rejoindre/instagram"]) {
+    for (const p of ["/", "/libre", "/colle", "/ancrage", "/partiels", "/partiels/cardio/refaire", "/partiels/lca/correction", "/outils", "/outils/ecg", "/outils/radio", "/fiches", "/progression", "/rangs", "/boutique", "/classement", "/dossiers", "/rejoindre/instagram"]) {
       await page.goto(BASE + p);
       await page.waitForTimeout(400);
       const w = await page.evaluate(() => document.documentElement.scrollWidth);
