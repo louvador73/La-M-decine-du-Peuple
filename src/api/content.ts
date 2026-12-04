@@ -1,6 +1,6 @@
 // Lecture et écriture du contenu : QCM, tags, banques.
 import { must, supabase } from "../lib/supabase";
-import { invalidate, LIBRARY } from "../lib/dataCache";
+import { invalidate, LIBRARY, peek, put } from "../lib/dataCache";
 import type { TagRef } from "../lib/importFormat";
 import type { Bank, CaseFile, CaseRank, Question, QuestionOption, QuestionType, Tag } from "../types";
 
@@ -13,32 +13,62 @@ export interface QuestionFilter {
   search?: string;
 }
 
-export async function listQuestions(f: QuestionFilter = {}): Promise<Question[]> {
+// Liste légère de la bibliothèque (04/12, des inscrits trouvaient le premier chargement long) : sans les propositions,
+// le corrigé, les réponses acceptées ni l'image, soit ~1,2 Mo au lieu de ~4,9 Mo. Le contenu complet d'une question
+// est chargé juste avant d'en afficher ou d'en corriger une (`fullQuestions`), l'énoncé reste dans la liste.
+const LIGHT_COLUMNS = "id, bank_id, type, stem, source, position, case_id, case_step, tag_ids, created_at, updated_at";
+const lighten = (r: Question): Question => ({ ...r, options: [], accepted_answers: [], explanation: null, image_url: null, light: true });
+
+export async function listQuestions(f: QuestionFilter = {}, opts: { light?: boolean } = {}): Promise<Question[]> {
   const all: Question[] = [];
   const page = 1000;
   for (let from = 0; ; from += page) {
-    let q = supabase.from("questions_with_tags").select("*")
+    let q = supabase.from("questions_with_tags").select(opts.light ? LIGHT_COLUMNS : "*")
       .order("source", { nullsFirst: false }).order("position", { nullsFirst: false }).order("created_at")
       .range(from, from + page - 1);
     if (f.bankId) q = q.eq("bank_id", f.bankId);
     if (f.tagIds?.length) q = q.overlaps("tag_ids", f.tagIds);
     if (f.type) q = q.eq("type", f.type);
     if (f.search?.trim()) q = q.ilike("stem", `%${f.search.trim()}%`);
-    const rows = must(await q) as Question[];
-    all.push(...rows);
+    const rows = must(await q) as unknown as Question[];
+    all.push(...(opts.light ? rows.map(lighten) : rows));
     if (rows.length < page) break;
   }
   return all;
 }
 
 export async function getQuestionsByIds(ids: string[]): Promise<Question[]> {
-  const out: Question[] = [];
-  for (let i = 0; i < ids.length; i += CHUNK) {
-    const rows = must(await supabase.from("questions_with_tags").select("*").in("id", ids.slice(i, i + CHUNK)));
-    out.push(...(rows as Question[]));
-  }
+  const chunks: string[][] = [];
+  for (let i = 0; i < ids.length; i += CHUNK) chunks.push(ids.slice(i, i + CHUNK));
+  const pages = await Promise.all(chunks.map(async (c) => must(await supabase.from("questions_with_tags").select("*").in("id", c)) as Question[]));
+  const out = pages.flat();
   const byId = new Map(out.map((q) => [q.id, q]));
   return ids.map((id) => byId.get(id)).filter(Boolean) as Question[];
+}
+
+const FULL = `${LIBRARY}full:`;
+
+/** Les questions de la liste avec leur contenu complet, dans le même ordre (celles de la liste qui l'ont déjà passent telles quelles ;
+ *  une question supprimée entre-temps disparaît). Gardé en mémoire avec la bibliothèque, vidé avec elle. */
+export function fullFromCache(qs: Question[]): Question[] | null {
+  const out: Question[] = [];
+  for (const q of qs) {
+    if (!q.light) { out.push(q); continue; }
+    const hit = peek<Question>(FULL + q.id);
+    if (!hit) return null;
+    out.push(hit);
+  }
+  return out;
+}
+
+export async function fullQuestions(qs: Question[]): Promise<Question[]> {
+  const cached = fullFromCache(qs);
+  if (cached) return cached;
+  const missing = qs.filter((q) => q.light && !peek(FULL + q.id)).map((q) => q.id);
+  for (const q of await getQuestionsByIds(missing)) put(FULL + q.id, q);
+  const byId = new Map<string, Question>();
+  for (const q of qs) { const f = q.light ? peek<Question>(FULL + q.id) : q; if (f) byId.set(q.id, f); }
+  return qs.map((q) => byId.get(q.id)).filter((q): q is Question => !!q);
 }
 
 export async function getQuestion(id: string): Promise<Question | null> {

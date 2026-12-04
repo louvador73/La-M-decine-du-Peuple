@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Question, Tag } from "../types";
 import { Link, useParams } from "react-router-dom";
-import { listQuestions, listTags } from "../api/content";
+import { getQuestionsByIds, listTags } from "../api/content";
 import { duelLink, duelLive, duelReady, joinDuel, myDuels, submitDuel, DUEL_LOSS_XP, DUEL_SIZE, DUEL_WIN_XP, type Duel, type DuelLobby } from "../api/social";
 import { ErrorBox, Spinner } from "../components/ui";
 import { clock, fmtScore } from "../lib/format";
@@ -17,10 +17,9 @@ export function DuelPlayPage() {
   const [live, setLive] = useState(false); // lancé par le compte à rebours commun
   const state = useAsync(async () => {
     const joined = await joinDuel(code);
-    const [duels, questions, tags] = await Promise.all([myDuels(), listQuestions(), listTags()]);
+    const [duels, questions, tags] = await Promise.all([myDuels(), getQuestionsByIds(joined.question_ids), listTags()]);
     const duel = duels.find((d) => d.id === joined.id)!;
-    const byId = new Map(questions.map((q) => [q.id, q]));
-    return { duel, questions: joined.question_ids.map((id) => byId.get(id)).filter((q) => q !== undefined), tags: new Map(tags.map((t) => [t.id, t])) };
+    return { duel, questions, tags: new Map(tags.map((t) => [t.id, t])) };
   }, [code]);
 
   if (state.error) return <><ErrorBox message={state.error} /><p><Link to="/duels">Retour aux duels</Link></p></>;

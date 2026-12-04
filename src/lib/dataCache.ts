@@ -34,6 +34,11 @@ export function peek<T>(key: string, ttlMs = TTL): T | undefined {
   return e && e.done && Date.now() - e.at < ttlMs ? (e.data as T) : undefined;
 }
 
+/** Range directement une donnée déjà chargée (même durée de validité que `load`, même invalidation). */
+export function put<T>(key: string, data: T): void {
+  entries.set(key, { at: Date.now(), done: true, data, promise: Promise.resolve(data) });
+}
+
 /** Charge (ou réutilise) la donnée de cette clé. Un chargement en cours est partagé. */
 export function load<T>(key: string, fn: () => Promise<T>, ttlMs = TTL): Promise<T> {
   const hit = entries.get(key);

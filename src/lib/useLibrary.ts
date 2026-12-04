@@ -51,11 +51,12 @@ export function useLibrary({ all = false }: { all?: boolean } = {}) {
   // refait après 5 minutes ou dès qu'un contenu / un signalement change.
   const res = useCachedAsync(`${LIBRARY}${profile?.id ?? "anon"}:${profile?.role ?? ""}:${all ? "all" : "own"}${hess ? ":hess" : ""}`, async () => {
     // Contenu brut (avant le tri par année) gardé 30 minutes dans le navigateur, par compte (src/lib/persist.ts).
-    const rawKey = `raw:${profile?.id ?? "anon"}:${profile?.role ?? ""}`;
+    // Liste légère pour les pages d'étudiant (sans propositions ni corrigés, voir listQuestions) ; les pages d'admin la veulent complète.
+    const rawKey = `raw:${all ? "full" : "light"}:${profile?.id ?? "anon"}:${profile?.role ?? ""}`;
     const loadRaw = async () => {
       const hit = await getPersisted<{ questions: Question[]; tags: Tag[]; banks: Bank[]; cases: CaseFile[] }>(rawKey);
       if (hit) return hit;
-      const [questions, tags, banks, cases] = await Promise.all([listQuestions(), listTags(), listBanks(), listCases()]);
+      const [questions, tags, banks, cases] = await Promise.all([listQuestions({}, { light: !all }), listTags(), listBanks(), listCases()]);
       const raw = { questions, tags, banks, cases };
       void setPersisted(rawKey, raw);
       return raw;

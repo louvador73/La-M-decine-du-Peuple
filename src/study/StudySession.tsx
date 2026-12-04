@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 import { Celebration, GoodBurst, XpPop } from "../components/Celebrate";
 import { ArticleLink } from "../components/ArticleLink";
 import { QuestionView } from "../components/QuestionView";
-import { Spinner } from "../components/ui";
+import { ErrorBox, Spinner } from "../components/ui";
 import { clock, fmtScore, plural, whenLabel } from "../lib/format";
 import { bestRun, COMBO_STEPS, comboLabel, play, playGoodSound, setSoundOn, soundOn } from "../lib/fx";
 import { levelFor, rankFor, xpFor } from "../lib/game";
@@ -15,6 +15,7 @@ import { emptyAnswer, isAnswered, overrideCorrect, scoreAnswer, type Adjust, typ
 import type { Schedule } from "../lib/srs";
 import { shuffleOptions } from "../lib/shuffle";
 import { partFor } from "../lib/caseParts";
+import { useFullQuestions } from "../lib/useFullQuestions";
 import { clearSession, markCommitted, saveSession, type SavedSlot } from "../lib/savedSession";
 import type { CaseFile, GoodEffect, GoodSound, Question, StudyMode, Tag } from "../types";
 
@@ -70,6 +71,16 @@ const MODE_DONE: Record<StudyMode, string> = { libre: "Session terminée", colle
 // Mode Hess (src/lib/access.ts) : la session est coupée au nombre de QCM qui restent aujourd'hui (5 par jour),
 // calculé une fois à l'ouverture d'après l'historique ; plus rien → écran « reviens demain ou adhère ».
 export function StudySession(props: Props) {
+  // La bibliothèque ne garde que la version légère des QCM : leur contenu complet est chargé ici, avant le début de la séance
+  // (aussitôt si déjà en mémoire). Si un QCM a disparu entre-temps, la reprise d'une session gardée est abandonnée (créneaux décalés).
+  const { questions, error } = useFullQuestions(props.questions);
+  if (error) return <ErrorBox message={error} />;
+  if (!questions) return <Spinner />;
+  const resume = questions.length === props.questions.length ? props.resume : undefined;
+  return <StudySessionGate {...props} questions={questions} resume={resume} />;
+}
+
+function StudySessionGate(props: Props) {
   const { hess } = useAccess();
   const { profile } = useAuth();
   const [left, setLeft] = useState<number | null>(null);

@@ -9,6 +9,7 @@ import { Chips, Empty, ErrorBox, Spinner } from "../components/ui";
 import { caseRuns, type CaseRun } from "../lib/caseRuns";
 import { fmtScore, plural } from "../lib/format";
 import { scoreAnswer, type AnswerValue, type Result } from "../lib/scoring";
+import { useFullQuestions } from "../lib/useFullQuestions";
 import { useLibrary, useProgress } from "../lib/useLibrary";
 import { CaseIntro, StudySession } from "../study/StudySession";
 import type { Attempt, CaseFile, CaseRank, Question, Tag } from "../types";
@@ -93,19 +94,22 @@ function CaseCorrection({ file, questions, tags, keep, what, onExit }: Review & 
   const [rows, setRows] = useState<{ q: Question; answer: AnswerValue; result: Result }[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [open, setOpen] = useState<number | null>(null);
+  const full = useFullQuestions(questions); // le corrigé n'est pas dans la liste légère de la bibliothèque
 
   useEffect(() => {
+    if (!full.questions) return;
+    const fq = full.questions;
     let alive = true;
-    attemptsFor(questions.map((q) => q.id)).then((list) => {
+    attemptsFor(fq.map((q) => q.id)).then((list) => {
       const first = new Map<string, AnswerValue>();
       list.forEach((a) => { if (a.mode !== "ancrage" && keep(a.created_at) && !first.has(a.question_id)) first.set(a.question_id, { selected: a.answer?.selected ?? [], text: a.answer?.text ?? "" }); });
-      const out = questions.filter((q) => first.has(q.id)).map((q) => ({ q, answer: first.get(q.id)!, result: scoreAnswer(q, first.get(q.id)!) }));
+      const out = fq.filter((q) => first.has(q.id)).map((q) => ({ q, answer: first.get(q.id)!, result: scoreAnswer(q, first.get(q.id)!) }));
       if (alive) setRows(out);
     }).catch((e) => alive && setError(String(e)));
     return () => { alive = false; };
-  }, [file, questions, keep]);
+  }, [file, full.questions, keep]);
 
-  if (error) return <ErrorBox message={error} />;
+  if (error || full.error) return <ErrorBox message={error ?? full.error ?? ""} />;
   if (!rows) return <Spinner />;
   const total = rows.reduce((n, r) => n + r.result.score, 0);
   return (

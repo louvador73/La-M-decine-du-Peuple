@@ -53,6 +53,9 @@ function check(cond, msg) {
   await closeFx(page); await closeNotice(page);
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("dialog", (d) => d.accept());
+  // Liste légère des QCM (04/12) : la bibliothèque ne demande ni propositions ni corrigés ; une séance charge le contenu complet par identifiants.
+  const qwtRequests = [];
+  page.on("request", (r) => { if (r.url().includes("/questions_with_tags")) qwtRequests.push(decodeURIComponent(r.url())); });
   const shot = (name) => page.screenshot({ path: path.join(OUT, `${name}.png`), fullPage: true });
 
   try {
@@ -1958,6 +1961,12 @@ function check(cond, msg) {
         "supprimer son paquet : cartes retirées, XP gardée");
     }
 
+    const listReqs = qwtRequests.filter((u) => !/[?&]id=(in|eq)\./.test(u));
+    const fullReqs = qwtRequests.filter((u) => /[?&]id=in\./.test(u));
+    const lightReqs = listReqs.filter((u) => /select=id,\s?bank_id/.test(u));
+    check(lightReqs.length > 0 && lightReqs.length >= listReqs.length / 2 && lightReqs.every((u) => !/options|explanation|accepted_answers/.test(u.split("select=")[1].split("&")[0])),
+      `bibliothèque : liste légère sans propositions ni corrigés (${lightReqs.length} sur ${listReqs.length} requêtes de liste ; le reste = pages d'admin)`);
+    check(fullReqs.length > 0, `séances : contenu complet chargé par identifiants au lancement (${fullReqs.length} requêtes)`);
     check(noticeSeen > 0, `pop-up « Adhésion libre » affiché à la connexion (${noticeSeen} fois)`);
     check(errors.length === 0, `aucune erreur JavaScript (${errors.join(" | ")})`);
     console.log("\nTOUS LES TESTS PASSENT");

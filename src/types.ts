@@ -23,6 +23,9 @@ export interface Question {
   tag_ids: string[];
   created_at?: string;
   updated_at?: string;
+  /** Version légère (liste de la bibliothèque) : `options`, `accepted_answers`, `explanation` et `image_url` sont vides.
+   *  `fullQuestions` (api/content.ts) charge le contenu complet avant d'afficher ou de corriger la question. */
+  light?: boolean;
 }
 
 export interface Tag {
