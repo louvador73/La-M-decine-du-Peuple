@@ -10,11 +10,18 @@ export interface RawLibrary {
 
 export const DEFAULT_LEVEL = "D1";
 
+// Vrai si une UE de cette année n'est pas ouverte au joueur (levels = ses années ; null = tout voir).
+export function isHiddenLevel(ueLevel: string | null | undefined, levels: string | string[] | null): boolean {
+  if (!levels || !ueLevel) return false;
+  return Array.isArray(levels) ? !levels.includes(ueLevel) : ueLevel !== levels;
+}
+
 // Garde le contenu de l'année de l'étudiant : un QCM rattaché à une UE d'une autre année est masqué,
-// ainsi que les tags de ces UE et les dossiers progressifs devenus vides.
-export function scopeLibrary(raw: RawLibrary, level: string | null): RawLibrary & { hiddenUeNames: Set<string> } {
+// ainsi que les tags de ces UE et les dossiers progressifs devenus vides. Plusieurs années possibles
+// (année de la promo + `profiles.extra_levels`, accordées au cas par cas).
+export function scopeLibrary(raw: RawLibrary, level: string | string[] | null): RawLibrary & { hiddenUeNames: Set<string> } {
   if (!level) return { ...raw, hiddenUeNames: new Set() };
-  const hidden = raw.tags.filter((t) => t.category === "UE" && t.level && t.level !== level);
+  const hidden = raw.tags.filter((t) => t.category === "UE" && isHiddenLevel(t.level, level));
   if (!hidden.length) return { ...raw, hiddenUeNames: new Set() };
   const hiddenIds = new Set(hidden.map((t) => t.id));
   const questions = raw.questions.filter((q) => !q.tag_ids.some((t) => hiddenIds.has(t)));

@@ -232,6 +232,13 @@ describe("espaces par année", () => {
     expect(scopeLibrary(raw, null).questions).toHaveLength(3);
   });
 
+  it("une P2 avec l'année D1 en plus voit les deux années", () => {
+    const s = scopeLibrary(raw, ["P2", "D1"]);
+    expect(s.questions).toHaveLength(3);
+    expect(s.hiddenUeNames.size).toBe(0);
+    expect(scopeLibrary(raw, ["P2"]).questions.map((x) => x.id)).toEqual(["p2", "libre"]);
+  });
+
   it("les QCM signalés par le joueur sont mis de côté, avec tout leur dossier", () => {
     const s = withoutReported(raw, new Set(["p2", "libre"]));
     expect(s.questions.map((x) => x.id)).toEqual(["d1"]);

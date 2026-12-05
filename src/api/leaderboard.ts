@@ -16,9 +16,11 @@ export async function deletePromo(id: string): Promise<void> {
   must(await supabase.from("promos").delete().eq("id", id));
 }
 
-export async function getMySettings(userId: string): Promise<{ promo_id: string | null }> {
-  const rows = must(await supabase.from("profiles").select("promo_id").eq("id", userId)) as { promo_id: string | null }[];
-  return rows[0] ?? { promo_id: null };
+// extra_levels : années ouvertes en plus de celle de la promo (05/12, accès au cas par cas, ex. une P2 qui lit le contenu D1).
+export async function getMySettings(userId: string): Promise<{ promo_id: string | null; extra_levels: string[] }> {
+  const rows = must(await supabase.from("profiles").select("promo_id, extra_levels").eq("id", userId)) as
+    { promo_id: string | null; extra_levels?: string[] | null }[];
+  return { promo_id: rows[0]?.promo_id ?? null, extra_levels: rows[0]?.extra_levels ?? [] };
 }
 
 export async function setMyPromo(promoId: string | null): Promise<void> {
