@@ -62,7 +62,7 @@ export function ReadyBar({ mastery, level, label }: { mastery: number; level: st
 }
 
 /** Carte de l'accueil : une ligne par UE, et le point faible de l'UE la plus urgente. */
-export function ReadinessCard({ list }: { list: UeReadiness[] }) {
+export function ReadinessCard({ list, hideGo = false }: { list: UeReadiness[]; hideGo?: boolean }) {
   if (!list.length) return null;
   const first = list[0];
   const next = nextExam(list);
@@ -93,7 +93,7 @@ export function ReadinessCard({ list }: { list: UeReadiness[] }) {
           </li>
         ))}
       </ul>
-      {first.weakest && (
+      {first.weakest && !hideGo && (
         <Link className="btn primary chunky ready-go" to={`/pret?ue=${first.ue.id}&travailler=${first.weakest.key}`}>
           Travailler mon point faible : {first.ue.name} · {first.weakest.title}
         </Link>

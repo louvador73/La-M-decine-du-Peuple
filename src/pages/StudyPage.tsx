@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { caseQuestions } from "../api/content";
 import { useAuth } from "../auth/AuthProvider";
@@ -74,6 +74,16 @@ export function StudyPage() {
     return s ? restorable(s, new Map(lib.questions.map((q) => [q.id, q]))) : null;
     // savedTick : relire après « Abandonner » ou la fin d'une session.
   }, [key, lib, running, savedTick]);
+
+  // « Reprendre » depuis l'accueil (/libre?reprendre=1) : la session gardée repart directement.
+  const autoResume = params.get("reprendre") === "1";
+  useEffect(() => {
+    if (!autoResume || !saved || running) return;
+    setCfg((c) => ({ ...c, exam: saved.exam, timed: saved.timed }));
+    setResume({ slots: saved.slots, idx: saved.idx, startedAt: saved.startedAt });
+    setRunning(saved.questions);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoResume, saved]);
 
   const all = lib?.questions ?? [];
   const has = (q: Question, id: string) => id === "all" || q.tag_ids.includes(id);

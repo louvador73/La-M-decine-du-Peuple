@@ -11,7 +11,7 @@ import { lastSeasonEnd } from "../api/season";
 import { SeasonEndScreen, seasonEndFresh, seasonEndSeen } from "../components/SeasonEnd";
 import { getStreak } from "../api/streak";
 import { listSheets } from "../api/sheets";
-import { createDuel, myDuels, myFriends, removeFriend, requestFriend, DUEL_LOSS_XP, DUEL_SIZE, DUEL_WIN_XP, type Player } from "../api/social";
+import { createDuel, myDuels, myFriends, removeFriend, requestFriend, type Player } from "../api/social";
 import { useAuth } from "../auth/AuthProvider";
 import { LevelBadge, TitleChip } from "../components/Cosmetics";
 import { AchievementBadge } from "../components/AchievementBadge";
@@ -34,6 +34,7 @@ import { isDue } from "../lib/srs";
 import { useAsync } from "../lib/useAsync";
 import { useLibrary, useProgress } from "../lib/useLibrary";
 import { useAccess } from "../lib/access";
+import { loadSession, restorable, sessionDone, sessionKey } from "../lib/savedSession";
 import type { DailyQuest } from "../types";
 
 type QuestId = "qcm" | "ancrage" | "fiches" | "duel";
@@ -130,37 +131,43 @@ export function HomePage() {
   // La quête conseillée : d'abord les erreurs à revoir, puis un défi en attente, sinon de nouveaux QCM, sinon la lecture.
   const advised: QuestId = due > 0 ? "ancrage" : toPlay > 0 ? "duel" : fresh > 0 ? "qcm" : "fiches";
 
+  // Session de QCM laissée en cours (S'entraîner la garde dans le navigateur).
+  const savedRaw = profile ? loadSession(sessionKey(profile.id)) : null;
+  const saved = savedRaw ? restorable(savedRaw, new Map(lib.questions.map((q) => [q.id, q]))) : null;
+  const weak = examDone === null ? readiness.find((u) => u.weakest) ?? null : null;
+
+  // « Continuer » : une seule action évidente, choisie pour l'étudiant (05/12, refonte de l'accueil).
+  const next: { eyebrow: string; title: string; detail: string; to: string; cta: string; why: QuestId | "weak" | "resume" } =
+    saved ? {
+      eyebrow: "Session en cours", title: "Reprends où tu en étais",
+      detail: `${sessionDone(saved.slots)} / ${plural(saved.questions.length, "QCM")} faits`,
+      to: "/libre?reprendre=1", cta: "Reprendre", why: "resume",
+    } : !access.hess && due > 0 ? {
+      eyebrow: "Ancrage du jour", title: "Revois tes erreurs",
+      detail: `${plural(due, "QCM")} à revoir aujourd'hui`, to: "/ancrage?start=1", cta: "Lancer l'ancrage", why: "ancrage",
+    } : weak?.weakest ? {
+      eyebrow: "Point faible", title: `${weak.ue.name} · ${weak.weakest.title}`,
+      detail: `${Math.round(100 * weak.weakest.mastery)} % maîtrisé · 20 QCM ciblés`,
+      to: `/pret?ue=${weak.ue.id}&travailler=${weak.weakest.key}`, cta: "Travailler", why: "weak",
+    } : fresh > 0 ? {
+      eyebrow: "Entraînement", title: "Attaque de nouveaux QCM",
+      detail: `${plural(fresh, "QCM")} jamais ${fresh > 1 ? "faits" : "fait"}`, to: "/libre", cta: "S'entraîner", why: "qcm",
+    } : {
+      eyebrow: "Bibliothèque", title: "Relis tes fiches", detail: plural(mySheets.length, "fiche"), to: "/fiches", cta: "Ouvrir", why: "fiches",
+    };
+
+  // Les autres activités, en liste compacte (avant : 4 grandes cartes avec description).
   const quests: Quest[] = [
-    {
-      id: "qcm", kind: "Entraînement", title: "Affronter des QCM",
-      pitch: "Enchaîne les questions, gagne de l'XP et repère ce qui coince.",
-      icon: ICONS.qcm, count: fresh, countLabel: fresh > 1 ? "QCM jamais faits" : "QCM jamais fait",
-      to: "/libre", cta: "S'entraîner",
-      extra: <Link className="quest-alt" to="/libre?examen=1">ou passer en mode examen chronométré</Link>,
-    },
-    {
-      id: "ancrage", kind: "Ancrage", title: "Revoir ses erreurs",
-      pitch: "Les QCM ratés reviennent au bon moment jusqu'à être ancrés pour de bon.",
-      icon: ICONS.ancrage, count: due, countLabel: "à revoir aujourd'hui",
-      to: due ? "/ancrage?start=1" : "/ancrage", cta: due ? "Lancer l'ancrage" : "Voir mes ancrages",
-      extra: <span className="quest-alt">{plural(anchored, "QCM")} {anchored > 1 ? "ancrés" : "ancré"}</span>,
-    },
-    {
-      id: "fiches", kind: "Bibliothèque", title: "Relire ses fiches",
-      pitch: "Mode calme : parcours les fiches de cours, matière par matière.",
-      icon: ICONS.fiches, count: mySheets.length, countLabel: mySheets.length > 1 ? "fiches de cours" : "fiche de cours",
-      to: "/fiches", cta: "Ouvrir la bibliothèque",
-    },
-    {
-      id: "duel", kind: "Duel", title: "Défier un ami",
-      pitch: `${DUEL_SIZE} QCM chronométrés, les mêmes pour vous deux : +${DUEL_WIN_XP} XP au gagnant, +${DUEL_LOSS_XP} au perdant.`,
-      icon: ICONS.duel,
-      count: toPlay || pals.length, countLabel: toPlay ? (toPlay > 1 ? "défis à relever" : "défi à relever") : pals.length > 1 ? "amis" : "ami",
+    { id: "qcm", kind: "Entraînement", title: "QCM", pitch: "", icon: ICONS.qcm, count: fresh,
+      countLabel: fresh > 1 ? "jamais faits" : "jamais fait", to: "/libre", cta: "S'entraîner" },
+    ...(access.hess ? [] : [{ id: "ancrage" as const, kind: "Ancrage", title: "Ancrage", pitch: "", icon: ICONS.ancrage, count: due,
+      countLabel: `à revoir · ${anchored} ${anchored > 1 ? "ancrés" : "ancré"}`, to: due ? "/ancrage?start=1" : "/ancrage", cta: due ? "Lancer l'ancrage" : "Voir mes ancrages" }]),
+    { id: "fiches", kind: "Bibliothèque", title: "Fiches de cours", pitch: "", icon: ICONS.fiches, count: mySheets.length,
+      countLabel: mySheets.length > 1 ? "fiches" : "fiche", to: "/fiches", cta: "Ouvrir la bibliothèque" },
+    ...(access.hess ? [] : [{ id: "duel" as const, kind: "Duel", title: "Duels", pitch: "", icon: ICONS.duel, count: toPlay || pals.length,
+      countLabel: toPlay ? (toPlay > 1 ? "défis à relever" : "défi à relever") : pals.length > 1 ? "amis" : "ami",
       to: "/duels", cta: toPlay ? "Relever le défi" : "Lancer un duel",
-      extra: received
-        ? <Link className="quest-alt" to="/duels">{plural(received, "demande")} d'ami à accepter</Link>
-        : <Link className="quest-alt" to="/duels">ou envoyer un lien de défi</Link>,
-    },
+      extra: received ? <span className="act-note">{plural(received, "demande")} d'ami à accepter</span> : undefined }]),
   ];
 
   return (
@@ -198,49 +205,49 @@ export function HomePage() {
         })} />
       )}
 
-      <RecapBanner attempts={progress.attempts} />
-
-      <InstallApp />
-
-      {wallet.bonuses.includes("welcome-pack") && <WelcomePack equipped={equipped.frame?.id === "cadre-pionnier"} />}
-
-      {profile && wallet.owned.has("cadre-soutien") && (
-        <SupporterGift userId={profile.id} equipped={equipped.frame?.id === "cadre-soutien"} onEquipped={() => daily.reload()} />
-      )}
-      {profile && access.info?.exempt === "p2" && !access.info.member_until && <P2DonCard userId={profile.id} />}
       {showSeason && <SeasonEndScreen end={seasonEnd.data!} userId={profile!.id} onClose={() => setSeasonClosed(true)} />}
 
-      {chests.data && <ChestCard chests={chests.data} onOpened={() => { chests.reload(); daily.reload(); }} />}
+      <section className={`card next-card next-${next.why}`} data-testid="next-card">
+        <div className="next-text">
+          <div className="next-eyebrow">{next.eyebrow}</div>
+          <h2 className="next-title">{next.title}</h2>
+          <div className="next-detail">{next.detail}</div>
+        </div>
+        <Link className="btn primary chunky next-go" to={next.to}>{next.cta} <span aria-hidden="true">▸</span></Link>
+      </section>
 
-      {examDone !== null
-        ? <AfterExamCard examAt={examDone} />
-        : <>
-          <ReadinessCard list={readiness} />
-        </>}
-
-      <h2 className="quest-heading">Choisis ta quête</h2>
-      <div className="quests">
-        {quests.map((q) => (
-          <article key={q.id} className={`quest quest-${q.id}${q.id === advised ? " advised" : ""}`} data-quest={q.id}>
-            {q.id === advised && <span className="quest-ribbon">Conseillé</span>}
-            <svg className="quest-icon" viewBox="0 0 24 24" aria-hidden="true">{q.icon}</svg>
-            <div className="quest-kind">{q.kind}</div>
-            <h3 className="quest-title">{q.title}</h3>
-            <p className="quest-pitch">{q.pitch}</p>
-            <div className="quest-stat"><span className="quest-count">{q.count}</span> {q.countLabel}</div>
-            <Link className="btn quest-go" to={q.to}>{q.cta} <span aria-hidden="true">▸</span></Link>
-            {q.extra}
-          </article>
-        ))}
+      {/* Une seule annonce à la fois : la première affichée cache les suivantes (CSS .home-notices). */}
+      <div className="home-notices">
+        {examDone !== null && <AfterExamCard examAt={examDone} />}
+        {chests.data && <ChestCard chests={chests.data} onOpened={() => { chests.reload(); daily.reload(); }} />}
+        {profile && wallet.owned.has("cadre-soutien") && (
+          <SupporterGift userId={profile.id} equipped={equipped.frame?.id === "cadre-soutien"} onEquipped={() => daily.reload()} />
+        )}
+        {profile && access.info?.exempt === "p2" && !access.info.member_until && <P2DonCard userId={profile.id} />}
+        {wallet.bonuses.includes("welcome-pack") && <WelcomePack equipped={equipped.frame?.id === "cadre-pionnier"} />}
+        <RecapBanner attempts={progress.attempts} />
+        <InstallApp />
       </div>
 
-      {social.data && <HomeFriends friends={friends} onChange={social.reload} />}
+      {examDone === null && <ReadinessCard list={readiness} hideGo />}
+
+      <section className="card acts" aria-label="Autres activités">
+        {quests.map((q) => (
+          <Link key={q.id} to={q.to} className={`act quest-${q.id}${q.id === advised && next.why !== q.id ? " advised" : ""}`} data-quest={q.id} title={q.cta}>
+            <svg className="act-icon" viewBox="0 0 24 24" aria-hidden="true">{q.icon}</svg>
+            <span className="act-main">
+              <span className="act-title">{q.title}</span>
+              <span className="act-stat"><span className="quest-count">{q.count}</span> {q.countLabel}</span>
+              {q.extra}
+            </span>
+            <span className="act-chevron" aria-hidden="true">›</span>
+          </Link>
+        ))}
+      </section>
+
+      {social.data && (received > 0 || pals.length > 0) && <HomeFriends friends={friends} onChange={social.reload} />}
 
       <DailyQuests quests={todayQuests} onClaimed={() => { daily.reload(); chests.reload(); }} />
-
-      <p className="center muted small">
-        <Link to="/classement">Voir le classement de ma promo</Link> · <Link to="/progression">Ma progression détaillée</Link>
-      </p>
     </>
   );
 }

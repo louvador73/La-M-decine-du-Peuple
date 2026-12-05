@@ -383,7 +383,7 @@ function check(cond, msg) {
       const reportStatus = backend.db.question_reports[0].status;
       backend.db.question_reports[0].status = "corrige";
       await page.click(".nav >> text=Accueil");
-      await page.waitForSelector(".quests");
+      await page.waitForSelector(".acts");
       const before = backend.db.attempts.length;
       const savedCards = JSON.parse(JSON.stringify(backend.db.cards));
       await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
@@ -399,7 +399,7 @@ function check(cond, msg) {
       // 2e QCM commencé mais pas validé
       if (await page.locator(".opt").count()) await page.click(".opt >> nth=0"); else await page.fill(".qroc-input", "test");
       await page.click(".nav >> text=Accueil");
-      await page.waitForSelector(".quests");
+      await page.waitForSelector(".acts");
       await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
       await page.waitForSelector(".resume-card");
       check((await page.textContent(".resume-card")).includes(`1 / ${total} QCM faits`), "S'entraîner : session en cours proposée (1 QCM fait)");
@@ -432,7 +432,7 @@ function check(cond, msg) {
     const lounisCards = backend.db.cards.filter((c) => c.user_id === backend.db.question_reports[0].user_id && c.state === "ancrage");
     check(lounisCards.some((c) => c.question_id === backend.db.question_reports[0].question_id) && due === lounisCards.length - 1,
       "le QCM signalé (non traité) est retiré de l'ancrage du joueur");
-    check(await page.isVisible(".quest.advised[data-quest=ancrage]"), "l'accueil conseille l'ancrage quand des QCM sont dus");
+    check((await page.textContent("[data-testid=next-card]")).includes("Revois tes erreurs"), "l'accueil met l'ancrage en avant quand des QCM sont dus");
     check(Number(await page.textContent(".player-badge")) >= 0, "niveau du joueur affiché");
     // « Prêt pour le partiel ? » (25/11) : jauge par UE sur l'accueil, détail par SEPI sur /pret, session « point faible ».
     await page.waitForSelector("[data-testid=readiness-card]");
@@ -1723,7 +1723,7 @@ function check(cond, msg) {
       await lp.waitForSelector(".friends");
       await lp.goto(BASE + "/");
       await lp.waitForSelector(".home-friends .friend-request");
-      check(await lp.isVisible("[data-quest=duel] .quest-icon") && await lp.isVisible("[data-quest=duel] >> text=1 demande d'ami à accepter"),
+      check(await lp.isVisible("[data-quest=duel] .act-icon") && await lp.isVisible("[data-quest=duel] >> text=1 demande d'ami à accepter"),
         "accueil : quête Duel avec les demandes d'ami en attente");
       await lp.click(".home-friends .friend-request >> button:has-text('Accepter')");
       await lp.waitForSelector(".home-friends .duel-row:has-text('Karim') >> button:has-text('Défier')");
@@ -1885,19 +1885,10 @@ function check(cond, msg) {
     await page.waitForSelector(".nav-sub");
     await shot("14b-bureau-sous-menu");
     await page.keyboard.press("Escape");
-    // Colonne de droite : « Récupérer mes récompenses » fait défiler jusqu'aux quêtes du jour de l'accueil.
+    // Colonne de droite de l'accueil : le classement seulement, sans doublon avec le centre.
     await page.goto(`${BASE}/`);
-    await page.waitForSelector(".rail-quests");
-    const railClaim = page.locator(".rail >> text=Récupérer mes récompenses");
-    if (await railClaim.count()) {
-      await page.evaluate(() => window.scrollTo(0, 0));
-      await railClaim.click();
-      await page.waitForFunction(() => { const r = document.getElementById("quetes-du-jour")?.getBoundingClientRect(); return r && r.top >= -5 && r.top < innerHeight / 2; });
-      check(true, "colonne de droite : « Récupérer mes récompenses » mène aux quêtes du jour");
-      await page.click("#quetes-du-jour .daily-claim >> nth=0");
-      await page.waitForFunction(() => !document.querySelector(".rail")?.textContent?.includes("Récupérer mes récompenses") || document.querySelectorAll("#quetes-du-jour .daily-claim").length > 0);
-      check(true, "colonne de droite mise à jour après la réclamation");
-    } else console.log("(aucune quête à réclamer : test du bouton de la colonne de droite non joué)");
+    await page.waitForSelector(".rail .rail-board, .rail-card");
+    check(!(await page.locator(".rail .rail-quests, .rail .rail-stats, .rail .rail-duel").count()), "colonne de droite allégée : classement seulement");
 
     // Flashcards : paquet officiel, import d'un paquet Anki (.apkg ancien format, image + texte à trous), révision et XP.
     {
