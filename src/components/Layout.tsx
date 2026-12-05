@@ -3,7 +3,6 @@ import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { createPortal } from "react-dom";
 import { STANDINGS_PATHS } from "./StandingsHeader";
 import { TRAINING_MENU, TRAINING_PATHS } from "./TrainingHeader";
-import { SideRail } from "./SideRail";
 import { DuelBell } from "./DuelBell";
 import { AdhesionNotice, HessPill } from "./Hess";
 import { useAccess } from "../lib/access";
@@ -34,7 +33,6 @@ const LINKS: [string, string][] = [
   ["/boutique", "Boutique"],
 ];
 
-const WIDE = "(min-width: 1200px)";
 
 function useMedia(query: string): boolean {
   const [on, setOn] = useState(() => typeof window !== "undefined" && window.matchMedia?.(query).matches === true);
@@ -48,9 +46,6 @@ function useMedia(query: string): boolean {
   }, [query]);
   return on;
 }
-
-// Colonne de droite (série, pièces, classement, quêtes) : seulement sur grand écran et sur l'accueil, pour ne rien charger sur téléphone.
-const useWide = () => useMedia(WIDE);
 
 function NavIcon({ to }: { to: string }) {
   return (
@@ -69,8 +64,6 @@ export function Layout() {
   useApplySeasonTheme();
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  // Colonne de droite seulement sur l'accueil (demande de Lounis, 10/11).
-  const wide = useWide() && pathname === "/";
   const [trainOpen, setTrainOpen] = useState(false);
   const trainRef = useRef<HTMLDivElement>(null);
   const subRef = useRef<HTMLDivElement>(null);
@@ -144,12 +137,11 @@ export function Layout() {
       </header>
       {hess ? <HessPill /> : <><HessPill beside /><DuelBell /></>}
       <AdhesionNotice />
-      <div className={wide ? "shell with-rail" : "shell"}>
+      <div className="shell">
         <main className="wrap">
           {/* Pages chargées à la demande (voir App.tsx) : la navigation reste affichée pendant le chargement. */}
           <Suspense fallback={<Spinner />}><Outlet /></Suspense>
         </main>
-        {wide && <SideRail />}
       </div>
     </>
   );

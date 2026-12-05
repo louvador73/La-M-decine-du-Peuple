@@ -383,7 +383,7 @@ function check(cond, msg) {
       const reportStatus = backend.db.question_reports[0].status;
       backend.db.question_reports[0].status = "corrige";
       await page.click(".nav >> text=Accueil");
-      await page.waitForSelector(".acts");
+      await page.waitForSelector(".quests");
       const before = backend.db.attempts.length;
       const savedCards = JSON.parse(JSON.stringify(backend.db.cards));
       await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
@@ -399,7 +399,7 @@ function check(cond, msg) {
       // 2e QCM commencé mais pas validé
       if (await page.locator(".opt").count()) await page.click(".opt >> nth=0"); else await page.fill(".qroc-input", "test");
       await page.click(".nav >> text=Accueil");
-      await page.waitForSelector(".acts");
+      await page.waitForSelector(".quests");
       await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
       await page.waitForSelector(".resume-card");
       check((await page.textContent(".resume-card")).includes(`1 / ${total} QCM faits`), "S'entraîner : session en cours proposée (1 QCM fait)");
@@ -1723,7 +1723,7 @@ function check(cond, msg) {
       await lp.waitForSelector(".friends");
       await lp.goto(BASE + "/");
       await lp.waitForSelector(".home-friends .friend-request");
-      check(await lp.isVisible("[data-quest=duel] .act-icon") && await lp.isVisible("[data-quest=duel] >> text=1 demande d'ami à accepter"),
+      check(await lp.isVisible("[data-quest=duel] .quest-icon") && await lp.isVisible("[data-quest=duel] >> text=1 demande d'ami à accepter"),
         "accueil : quête Duel avec les demandes d'ami en attente");
       await lp.click(".home-friends .friend-request >> button:has-text('Accepter')");
       await lp.waitForSelector(".home-friends .duel-row:has-text('Karim') >> button:has-text('Défier')");
@@ -1885,10 +1885,10 @@ function check(cond, msg) {
     await page.waitForSelector(".nav-sub");
     await shot("14b-bureau-sous-menu");
     await page.keyboard.press("Escape");
-    // Colonne de droite de l'accueil : le classement seulement, sans doublon avec le centre.
+    // Plus de colonne de droite (05/12) : tout est au centre de l'accueil.
     await page.goto(`${BASE}/`);
-    await page.waitForSelector(".rail .rail-board, .rail-card");
-    check(!(await page.locator(".rail .rail-quests, .rail .rail-stats, .rail .rail-duel").count()), "colonne de droite allégée : classement seulement");
+    await page.waitForSelector("[data-testid=next-card]");
+    check(!(await page.locator(".rail").count()), "accueil sans colonne de droite");
 
     // Flashcards : paquet officiel, import d'un paquet Anki (.apkg ancien format, image + texte à trous), révision et XP.
     {

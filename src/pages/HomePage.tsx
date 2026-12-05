@@ -43,7 +43,6 @@ interface Quest {
   id: QuestId;
   kind: string;
   title: string;
-  pitch: string;
   icon: ReactNode;
   count: number;
   countLabel: string;
@@ -113,7 +112,6 @@ export function HomePage() {
   const known = new Set(lib.questions.map((q) => q.id));
   const cards = progress.cards.filter((c) => known.has(c.question_id));
   const due = cards.filter((c) => c.state === "ancrage" && isDue({ state: c.state, due: Date.parse(c.due) }, now)).length;
-  const anchored = cards.filter((c) => c.state === "ancre").length;
   const fresh = lib.questions.filter((q) => !progress.lastByQuestion.has(q.id)).length;
 
   const xp = xpFor(progress.attempts) + wallet.earnedXp;
@@ -158,16 +156,16 @@ export function HomePage() {
 
   // Les autres activités, en liste compacte (avant : 4 grandes cartes avec description).
   const quests: Quest[] = [
-    { id: "qcm", kind: "Entraînement", title: "QCM", pitch: "", icon: ICONS.qcm, count: fresh,
-      countLabel: fresh > 1 ? "jamais faits" : "jamais fait", to: "/libre", cta: "S'entraîner" },
-    ...(access.hess ? [] : [{ id: "ancrage" as const, kind: "Ancrage", title: "Ancrage", pitch: "", icon: ICONS.ancrage, count: due,
-      countLabel: `à revoir · ${anchored} ${anchored > 1 ? "ancrés" : "ancré"}`, to: due ? "/ancrage?start=1" : "/ancrage", cta: due ? "Lancer l'ancrage" : "Voir mes ancrages" }]),
-    { id: "fiches", kind: "Bibliothèque", title: "Fiches de cours", pitch: "", icon: ICONS.fiches, count: mySheets.length,
-      countLabel: mySheets.length > 1 ? "fiches" : "fiche", to: "/fiches", cta: "Ouvrir la bibliothèque" },
-    ...(access.hess ? [] : [{ id: "duel" as const, kind: "Duel", title: "Duels", pitch: "", icon: ICONS.duel, count: toPlay || pals.length,
+    { id: "qcm", kind: "Entraînement", title: "Affronter des QCM", icon: ICONS.qcm, count: fresh,
+      countLabel: fresh > 1 ? "QCM jamais faits" : "QCM jamais fait", to: "/libre", cta: "S'entraîner" },
+    ...(access.hess ? [] : [{ id: "ancrage" as const, kind: "Ancrage", title: "Revoir ses erreurs", icon: ICONS.ancrage, count: due,
+      countLabel: "à revoir aujourd'hui", to: due ? "/ancrage?start=1" : "/ancrage", cta: due ? "Lancer l'ancrage" : "Voir mes ancrages" }]),
+    { id: "fiches", kind: "Bibliothèque", title: "Relire ses fiches", icon: ICONS.fiches, count: mySheets.length,
+      countLabel: mySheets.length > 1 ? "fiches de cours" : "fiche de cours", to: "/fiches", cta: "Ouvrir la bibliothèque" },
+    ...(access.hess ? [] : [{ id: "duel" as const, kind: "Duel", title: "Défier un ami", icon: ICONS.duel, count: toPlay || pals.length,
       countLabel: toPlay ? (toPlay > 1 ? "défis à relever" : "défi à relever") : pals.length > 1 ? "amis" : "ami",
       to: "/duels", cta: toPlay ? "Relever le défi" : "Lancer un duel",
-      extra: received ? <span className="act-note">{plural(received, "demande")} d'ami à accepter</span> : undefined }]),
+      extra: received ? <Link className="quest-alt" to="/duels">{plural(received, "demande")} d'ami à accepter</Link> : undefined }]),
   ];
 
   return (
@@ -231,19 +229,20 @@ export function HomePage() {
 
       {examDone === null && <ReadinessCard list={readiness} hideGo />}
 
-      <section className="card acts" aria-label="Autres activités">
+      <h2 className="quest-heading">Choisis ta quête</h2>
+      <div className="quests">
         {quests.map((q) => (
-          <Link key={q.id} to={q.to} className={`act quest-${q.id}${q.id === advised && next.why !== q.id ? " advised" : ""}`} data-quest={q.id} title={q.cta}>
-            <svg className="act-icon" viewBox="0 0 24 24" aria-hidden="true">{q.icon}</svg>
-            <span className="act-main">
-              <span className="act-title">{q.title}</span>
-              <span className="act-stat"><span className="quest-count">{q.count}</span> {q.countLabel}</span>
-              {q.extra}
-            </span>
-            <span className="act-chevron" aria-hidden="true">›</span>
-          </Link>
+          <article key={q.id} className={`quest quest-${q.id}${q.id === advised ? " advised" : ""}`} data-quest={q.id}>
+            {q.id === advised && <span className="quest-ribbon">Conseillé</span>}
+            <svg className="quest-icon" viewBox="0 0 24 24" aria-hidden="true">{q.icon}</svg>
+            <div className="quest-kind">{q.kind}</div>
+            <h3 className="quest-title">{q.title}</h3>
+            <div className="quest-stat"><span className="quest-count">{q.count}</span> {q.countLabel}</div>
+            <Link className="btn quest-go" to={q.to}>{q.cta} <span aria-hidden="true">▸</span></Link>
+            {q.extra}
+          </article>
         ))}
-      </section>
+      </div>
 
       {social.data && (received > 0 || pals.length > 0) && <HomeFriends friends={friends} onChange={social.reload} />}
 

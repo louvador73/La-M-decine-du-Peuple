@@ -435,7 +435,7 @@ button.qlink { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: 
 .quest-icon { width: 44px; height: 44px; fill: var(--q); }
 .quest-kind { font-size: 12px; font-weight: 700; color: var(--q); text-transform: uppercase; letter-spacing: .08em; }
 .quest-title { margin: 0; font-size: 20px; color: var(--text); text-transform: none; letter-spacing: normal; }
-.quest-pitch { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
+.quest-stat { margin-top: auto; }
 .quest-stat { font-size: 14px; color: var(--muted); }
 .quest-count { font-size: 28px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
 .quest-go { margin-top: 6px; justify-content: center; background: var(--q); border-color: var(--q); color: var(--surface); font-weight: 700; }
@@ -451,18 +451,6 @@ a.quest-alt { color: var(--q); }
 .next-go { align-self: flex-start; margin-top: 8px; }
 @media (max-width: 760px) { .next-go { align-self: stretch; justify-content: center; } }
 .home-notices > section.card ~ section.card { display: none; }
-.acts { padding: 6px; display: flex; flex-direction: column; }
-.act { display: flex; align-items: center; gap: 14px; padding: 12px 10px; border-radius: 12px; color: var(--text); text-decoration: none; }
-.act + .act { border-top: 1px solid var(--line); }
-.act:hover { background: color-mix(in srgb, var(--q) 8%, transparent); }
-.act-icon { width: 36px; height: 36px; flex: none; fill: var(--q); }
-.act-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.act-title { font-weight: 700; }
-.act-stat { font-size: 14px; color: var(--muted); }
-.act-stat .quest-count { font-size: inherit; font-weight: 700; color: var(--text); }
-.act-note { margin-left: 8px; color: var(--q); font-weight: 700; }
-.act-chevron { font-size: 22px; color: var(--muted); }
-.act.advised .act-title::after { content: "conseillé"; margin-left: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--q); }
 
 /* Quêtes du jour et pièces */
 .coins { display: inline-flex; align-items: center; gap: 5px; color: var(--gold); font-weight: 700; }
@@ -1229,23 +1217,9 @@ a.news-item:hover { background: var(--accent-soft); }
 }
 
 /* Grand écran : colonne de droite */
-.shell.with-rail { display: flex; justify-content: center; gap: 32px; padding-right: 24px; }
-.with-rail .wrap { flex: 1 1 auto; min-width: 0; max-width: 820px; margin: 0; }
-.rail { flex: 0 0 320px; position: sticky; top: 0; align-self: flex-start; padding: 22px 0 24px; max-height: 100vh; overflow-y: auto; scrollbar-width: none; }
   flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 6px;
   border-radius: 14px; border: 2px solid var(--line); font-weight: 800; color: var(--muted); text-decoration: none;
 }
-.rail-card { background: var(--surface); border: 2px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
-.rail-card h2 { font-size: 17px; margin: 0; }
-.rail-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-.rail-me { margin: 0 0 8px; }
-.rail-board { list-style: none; padding: 0; margin: 0; }
-.rail-board li { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 10px; font-size: 14px; }
-.rail-board li.me { background: var(--accent-soft); font-weight: 700; }
-.rail-rank { width: 20px; text-align: center; font-weight: 800; color: var(--muted); }
-.rail-board li:nth-child(1) .rail-rank { color: var(--gold); }
-.rail-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.rail-xp { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
 
 /* Parcours de l'accueil */
 .path { margin: 10px 0 24px; }
@@ -1412,7 +1386,6 @@ a.news-item:hover { background: var(--accent-soft); }
 .bell-toast > span:nth-child(2) { flex: 1; }
 @keyframes toast-in { from { opacity: 0; transform: translateY(-10px); } }
 @media (max-width: 999px) { .top-in { padding-right: 64px; } }
-.with-rail .rail { padding-top: 70px; }
 
 .duel-lobby { margin: 16px 0 6px; display: grid; gap: 12px; }
 .lobby-players { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
