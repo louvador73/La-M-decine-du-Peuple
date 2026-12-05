@@ -1,0 +1,60 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:'Inter Display','Inter',sans-serif}
+.s{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;padding:210px 70px 0;color:#0b4f4a;text-align:center;
+  background:radial-gradient(circle at 50% 22%,#f2faf8 0%,#dcefeb 45%,#b9ddd7 100%)}
+.s.on{display:flex}
+.brand{position:absolute;top:120px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:18px;font-weight:800;font-size:34px;color:#0b4f4a}
+.brand svg{width:60px;height:60px}
+.pill{background:#0f766e;color:#fff;font-weight:800;font-size:34px;letter-spacing:.06em;text-transform:uppercase;padding:16px 40px;border-radius:99px;margin-top:20px}
+.big{font-weight:900;font-size:330px;line-height:.9;letter-spacing:-.04em;color:#0f766e;margin-top:46px}
+h1{font-weight:900;font-size:108px;line-height:1.02;letter-spacing:-.02em;color:#0b3f3b;margin-top:10px}
+h1 em{font-style:normal;color:#14a394}
+.rows{display:flex;flex-direction:column;gap:22px;width:100%;margin-top:64px}
+.r{background:#fff;border-radius:26px;padding:24px 40px;display:flex;align-items:center;gap:34px;text-align:left;box-shadow:0 8px 22px rgba(11,79,74,.12)}
+.r .n{flex:none;width:120px;font-size:68px;font-weight:900;color:#0f766e}
+.r .t{font-size:36px;font-weight:600;color:#1f2937;line-height:1.2}
+.r .t small{display:block;font-size:28px;font-weight:500;color:#5b6472;margin-top:4px}
+.r.alt{background:#eef6f4}
+.rows.dense{gap:10px;margin-top:38px}
+.rows.dense .r{padding:11px 36px}
+.rows.dense .n{font-size:48px;width:90px}.rows.dense .t{font-size:31px}
+.bar{position:absolute;left:70px;right:70px;bottom:230px;background:#0b4f4a;color:#fff;border-radius:30px;padding:30px 44px;display:flex;align-items:center;justify-content:space-between}
+.bar span{font-size:30px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.bar b{font-size:50px;font-weight:900}
+</style></head><body>
+
+<section class="s" id="s1">
+  <div class="brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f766e"/><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>La Médecine du Peuple</div>
+  <div class="pill">Nouveau · Appareil digestif</div>
+  <div class="big">455</div>
+  <h1>nouveaux QCM<br>rangés par <em>SEPI</em></h1>
+  <div class="rows">
+    <div class="r"><div class="n">150</div><div class="t">SEPI 1 · Histologie<small>Tout le tube digestif et ses glandes</small></div></div>
+    <div class="r"><div class="n">222</div><div class="t">SEPI 3 · Physiologie<small>De la déglutition à l’anus</small></div></div>
+    <div class="r"><div class="n">43</div><div class="t">SEPI 2 · Anatomie pathologique<small>Tumeurs du tractus digestif</small></div></div>
+    <div class="r alt"><div class="n">40</div><div class="t">SEPI 5 · Imagerie<small>Radio-anatomie et sémiologie</small></div></div>
+  </div>
+  <div class="bar"><span>Gratuit pour les P2</span><b>Lien en bio 👆</b></div>
+</section>
+
+<section class="s" id="s2">
+  <div class="brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f766e"/><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>La Médecine du Peuple</div>
+  <div class="pill">Nouveau · Appareil digestif</div>
+  <div class="big" style="font-size:220px;margin-top:30px">295</div>
+  <h1 style="font-size:84px">nouveaux QCM<br>sur le <em>SEPI 4</em></h1>
+  <div class="rows dense">
+    <div class="r"><div class="n">36</div><div class="t">Douleur abdominale aiguë</div></div>
+    <div class="r"><div class="n">35</div><div class="t">Troubles du transit</div></div>
+    <div class="r"><div class="n">34</div><div class="t">Séméiologie clinique abdominale</div></div>
+    <div class="r"><div class="n">34</div><div class="t">Syndrome infectieux intrapéritonéal</div></div>
+    <div class="r"><div class="n">34</div><div class="t">Occlusion intestinale</div></div>
+    <div class="r"><div class="n">33</div><div class="t">Hémorragie digestive</div></div>
+    <div class="r"><div class="n">31</div><div class="t">Hypertension portale et ascite</div></div>
+    <div class="r"><div class="n">31</div><div class="t">Traumatismes de l’abdomen</div></div>
+    <div class="r alt"><div class="n">27</div><div class="t">Hernies de l’aine et éventrations</div></div>
+  </div>
+  <div class="bar" style="bottom:200px"><span>Gratuit pour les P2</span><b>Lien en bio 👆</b></div>
+</section>
+<script>const id=(location.hash||'#s1').slice(1);document.getElementById(id).classList.add('on')</script>
+</body></html>
