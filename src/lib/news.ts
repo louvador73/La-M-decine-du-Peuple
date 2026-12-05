@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-12-05", icon: "🩺", title: "SEPI 4 de dig : sémiologie chirurgicale", ue: "Appareil digestif", to: "/libre",
+    text: "295 nouveaux QCM de sémiologie chirurgicale dans S'entraîner → Appareil digestif → Dig · SEPI 4 : douleur abdominale aiguë, occlusion, hémorragie digestive, HTP et ascite, troubles du transit, hernies, traumatismes de l'abdomen… avec une correction pour chaque proposition." },
   { date: "2026-12-05", icon: "🫃", title: "+455 QCM de dig rangés par SEPI", ue: "Appareil digestif", to: "/libre",
     text: "Dans S'entraîner → Appareil digestif : 455 nouveaux QCM de cours, chapitre par chapitre, avec une correction pour chaque proposition : SEPI 1 histologie (150), SEPI 2 anatomie pathologique (43), SEPI 3 physiologie (222) et SEPI 5 imagerie (40). Choisis ton SEPI puis lance ta session." },
   { date: "2026-12-05", icon: "🦴", title: "Le SEPI 3 de loco est en ligne", ue: "Appareil locomoteur", to: "/libre",

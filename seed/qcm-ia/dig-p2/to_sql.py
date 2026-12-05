@@ -5,7 +5,7 @@ import json, os, sys
 
 data, ue, pre, outdir = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3], sys.argv[4]
 with_mat = '--matiere' in sys.argv
-MAT = {'SEPI 1': 'Histologie', 'SEPI 2': 'Anatomie pathologique', 'SEPI 3': 'Physiologie', 'SEPI 5': 'Imagerie'}
+MAT = {'SEPI 1': 'Histologie', 'SEPI 2': 'Anatomie pathologique', 'SEPI 3': 'Physiologie', 'SEPI 4': 'Sémiologie chirurgicale', 'SEPI 5': 'Imagerie'}
 Q = lambda s: "'" + s.replace("'", "''") + "'"
 os.makedirs(outdir, exist_ok=True)
 chaps = list(dict.fromkeys(q['chap'] for q in data))
