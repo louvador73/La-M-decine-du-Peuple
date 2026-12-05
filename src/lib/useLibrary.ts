@@ -6,7 +6,7 @@ import { getMySettings, listPromos } from "../api/leaderboard";
 import { fetchProgress, progressKey } from "../api/progress";
 import type { Attempt, Bank, Card, CaseFile, Profile, Question, Tag } from "../types";
 import { myOpenReports } from "../api/reports";
-import { DEFAULT_LEVEL, scopeLibrary, withoutReported } from "./levels";
+import { DEFAULT_LEVEL, isHiddenLevel, scopeLibrary, withoutReported } from "./levels";
 import { useCachedAsync } from "./useAsync";
 import { LIBRARY } from "./dataCache";
 import { getPersisted, setPersisted } from "./persist";
@@ -25,19 +25,21 @@ export interface Library {
 // Étudiant sans promo : D1. Admin : toutes les années (28/11, demande de Lounis : accès aux cours des P2 aussi).
 // Rédacteurs : l'année de leur promo sur les pages d'étudiant, tout s'ils n'ont pas de promo ;
 // les pages d'administration, elles, passent { all: true }.
-export async function myLevel(profile: Profile | null): Promise<string | null> {
+// Renvoie les années ouvertes : celle de la promo, plus `profiles.extra_levels` (05/12, accès accordé au cas par cas).
+export async function myLevel(profile: Profile | null): Promise<string[] | null> {
   if (!profile) return null;
   if (profile.role === "admin") return null;
-  const { promo_id } = await getMySettings(profile.id);
+  const { promo_id, extra_levels } = await getMySettings(profile.id);
   const promo = promo_id ? (await listPromos()).find((p) => p.id === promo_id) : undefined;
-  if (profile.role !== "user") return promo?.level ?? null;
-  return promo?.level ?? DEFAULT_LEVEL;
+  const base = promo?.level ?? (profile.role !== "user" ? null : DEFAULT_LEVEL);
+  if (!base) return null;
+  return [base, ...extra_levels.filter((l) => l !== base)];
 }
 
 // Noms des UE d'une autre année que celle de l'étudiant (leurs fiches de cours sont masquées).
 export async function hiddenUeNames(profile: Profile | null): Promise<Set<string>> {
   const [tags, level] = await Promise.all([listTags(), myLevel(profile)]);
-  return new Set(tags.filter((t) => t.category === "UE" && level && t.level && t.level !== level).map((t) => t.name));
+  return new Set(tags.filter((t) => t.category === "UE" && isHiddenLevel(t.level, level)).map((t) => t.name));
 }
 
 // Contenu de la banque (QCM, tags, banques, dossiers). Côté étudiant, limité à l'année de sa promo ;
