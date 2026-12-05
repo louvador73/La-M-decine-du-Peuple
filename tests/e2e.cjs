@@ -929,6 +929,37 @@ function check(cond, msg) {
       check(/\d+ \/ \d+/.test(await rx.textContent(".radio-end .big")), "radio : score en fin de partie");
       await rx.close();
     }
+
+    // Histologie (SEPI 2 hémato) : figures à faire défiler d'un toucher, devinette, quiz sur les coupes sans légende
+    {
+      const hx = await ctx.newPage();
+      await closeFx(hx); await closeNotice(hx);
+      hx.on("pageerror", (e) => errors.push(e.message));
+      await hx.goto(`${BASE}/outils`);
+      await hx.click(".tool-card:has-text('Histologie du sein')");
+      await hx.waitForSelector(".histo-slide[data-fig=fig-01]");
+      const top = () => hx.evaluate(() => document.querySelector("[data-testid=histo-feed]").scrollTop);
+      await hx.click(".histo-slide[data-fig=fig-01] .histo-img img");
+      await hx.waitForFunction(() => document.querySelector("[data-testid=histo-feed]").scrollTop > 100);
+      check((await top()) > 100, "histologie : toucher l'image fait défiler jusqu'à la suivante");
+      await hx.screenshot({ path: path.join(OUT, "17h-histo-apprentissage.png") });
+      await hx.click(".histo-check:has-text('Coupes seulement')");
+      await hx.click(".histo-check:has-text('Devinette')");
+      await hx.waitForFunction(() => document.querySelector("[data-testid=histo-feed]").scrollTop === 0);
+      const first = hx.locator(".histo-slide >> nth=0");
+      check(await first.locator(".histo-hint").isVisible() && (await first.getAttribute("data-fig")) === "fig-06", "histologie : devinette sur les coupes, légende cachée");
+      await first.click();
+      check(await first.locator(".histo-text h2").isVisible(), "histologie : le 1er toucher révèle la légende");
+      await hx.click(".chip:has-text('Quiz')");
+      check((await hx.textContent(".ecg-title")) === "Qu'est-ce que cette coupe ?" && /\/histo\/quiz\//.test(await hx.getAttribute(".histo-quiz-img img", "src")), "histologie : quiz sur une coupe sans légende");
+      await hx.click(".ecg-choice >> nth=0"); await hx.click(".ecg-validate");
+      await hx.waitForSelector(".ecg-verdict");
+      await hx.screenshot({ path: path.join(OUT, "17i-histo-quiz.png") });
+      await hx.click(".radio-next");
+      for (let k = 1; k < 15; k++) { await hx.click(".ecg-choice >> nth=1"); await hx.click(".ecg-validate"); await hx.click(".radio-next"); }
+      check(/\d+ \/ 15/.test(await hx.textContent("[data-testid=histo-score] .big")), "histologie : score sur 15 en fin de partie");
+      await hx.close();
+    }
     delete dp.article_path;
     // Épreuve en plusieurs parties : chaque partie affiche son propre énoncé au-dessus de ses questions.
     dp.parts = [{ from: 1, title: "Partie A : arrivée aux urgences", intro: dp.intro }, { from: 2, title: "Partie B : la suite", intro: dp.intro + " Suite du dossier." }];
@@ -1289,7 +1320,7 @@ function check(cond, msg) {
       const ueP2 = { id: "ue-p2", name: "Endocrinologie", category: "UE", color: null, level: "P2" };
       backend.db.tags.push(ueP2);
       // UE de D1 des outils (atlas ECG et radio : cardio ; Gram : infectio ; vocabulaire : LCA).
-      for (const name of ["Cardiologie", "Infectiologie", "LCA", "Santé publique", "Médecine légale"]) backend.db.tags.push({ id: `ue-${name}`, name, category: "UE", color: null, level: "D1" });
+      for (const name of ["Hémato-Cancéro", "Cardiologie", "Infectiologie", "LCA", "Santé publique", "Médecine légale"]) backend.db.tags.push({ id: `ue-${name}`, name, category: "UE", color: null, level: "D1" });
       const ueD1 = backend.db.tags.find((t) => t.category === "UE" && t.level === "D1");
       const modelQ = backend.db.questions.find((q) => !q.case_id);
       const qP2 = { ...modelQ, id: "q-p2", stem: "Quelle hormone est sécrétée par la thyroïde (question P2) ?", case_id: null, case_step: null };
@@ -1348,7 +1379,7 @@ function check(cond, msg) {
       await page.waitForSelector("[data-payment=active]:has-text('Merci pour ton don')");
       check(await page.isVisible("[data-p2-donated]"), "P2 : don enregistré, plus de jauge");
       // Le reste du parcours suppose que ces UE n'existent pas (annonces filtrées par UE).
-      for (const name of ["Cardiologie", "Infectiologie", "LCA"]) backend.db.tags.splice(backend.db.tags.findIndex((t) => t.id === `ue-${name}`), 1);
+      for (const name of ["Hémato-Cancéro", "Cardiologie", "Infectiologie", "LCA"]) backend.db.tags.splice(backend.db.tags.findIndex((t) => t.id === `ue-${name}`), 1);
     }
     await page.click("text=Déconnexion");
     await page.fill("input[autocomplete=username]", "karim");
@@ -1357,7 +1388,7 @@ function check(cond, msg) {
     await page.waitForSelector("text=Bonjour Karim");
 
     // Largeur : pas de défilement horizontal sur mobile
-    for (const p of ["/", "/libre", "/colle", "/ancrage", "/partiels", "/partiels/cardio/refaire", "/partiels/lca/correction", "/outils", "/outils/ecg", "/outils/radio", "/fiches", "/progression", "/rangs", "/boutique", "/classement", "/dossiers", "/rejoindre/instagram"]) {
+    for (const p of ["/", "/libre", "/colle", "/ancrage", "/partiels", "/partiels/cardio/refaire", "/partiels/lca/correction", "/outils", "/outils/ecg", "/outils/radio", "/outils/histologie", "/fiches", "/progression", "/rangs", "/boutique", "/classement", "/dossiers", "/rejoindre/instagram"]) {
       await page.goto(BASE + p);
       await page.waitForTimeout(400);
       const w = await page.evaluate(() => document.documentElement.scrollWidth);

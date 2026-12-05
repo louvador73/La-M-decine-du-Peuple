@@ -4,10 +4,11 @@ import { useAuth } from "../auth/AuthProvider";
 import { EcgStrip } from "../components/EcgStrip";
 import { Spinner } from "../components/ui";
 import { DRAWN_CARDS } from "../lib/ecgAtlas";
+import { HISTO_FIGURES, HISTO_QUIZ } from "../lib/histoAtlas";
 import { hiddenUeNames } from "../lib/useLibrary";
 
 // UE de chaque outil : un étudiant ne voit que les outils des UE de son année (les P2 ne voient pas ceux de D1).
-const TOOL_UE = { ecg: "Cardiologie", radio: "Cardiologie", gram: "Infectiologie", vocab: "LCA" } as const;
+const TOOL_UE = { histo: "Hémato-Cancéro", ecg: "Cardiologie", radio: "Cardiologie", gram: "Infectiologie", vocab: "LCA" } as const;
 
 // Onglet « Outils » : les aides à la révision qui ne sont pas des QCM.
 export function ToolsPage() {
@@ -26,6 +27,13 @@ export function ToolsPage() {
       <h1 className="page-title">Outils</h1>
       {none && <p className="muted">Les outils de ton année arrivent bientôt : en attendant, entraîne-toi sur les QCM et les annales.</p>}
       <div className="tools-grid">
+        {show("histo") && <Link to="/outils/histologie" className="tool-card">
+          <div className="tool-visual tool-histo" aria-hidden="true"><img src="/histo/quiz/q-22.jpg" alt="" /></div>
+          <div>
+            <h2>Histologie du sein et de la prostate</h2>
+            <p className="muted small">Les {HISTO_FIGURES.length} figures du cours du SEPI 2 d'hémato à faire défiler d'un toucher, puis un quiz : reconnais {HISTO_QUIZ.length} coupes sans leur légende.</p>
+          </div>
+        </Link>}
         {show("ecg") && <Link to="/outils/ecg" className="tool-card">
           <div className="tool-visual"><EcgStrip trace="fa" showMarks={false} /></div>
           <div>
