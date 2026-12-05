@@ -888,6 +888,11 @@ function check(cond, msg) {
       await pt.screenshot({ path: path.join(OUT, "17h-partiel-note.png"), fullPage: true });
       await pt.goto(`${BASE}/partiels/lca/correction`);
       await pt.waitForSelector("[data-qid=lca-1]");
+      await pt.screenshot({ path: path.join(OUT, "17j-partiel-stats.png") });
+      check(await pt.isVisible(".partiel-stats img[src='/partiels-2026/stats-lca.jpg']"), "partiels : répartition des notes de la promo (diapo) dans la correction");
+      await pt.click(".partiel-stats button");
+      await pt.waitForSelector(".lightbox img[src='/partiels-2026/stats-lca.jpg']");
+      await pt.click(".lightbox");
       await pt.click("[data-qid=lca-1] .partiel-self button:has-text('+1')");
       await pt.click("[data-qid=lca-2] .partiel-self button:has-text('+0,5')");
       check((await pt.textContent("[data-testid=partiel-self]")).includes("1,5 pt sur 14"), "partiels : auto-notation de la correction des profs");

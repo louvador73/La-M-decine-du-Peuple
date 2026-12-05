@@ -1,5 +1,6 @@
 EPREUVE sante-publique | Santé publique et hygiène | UE1 · Questions isolées (Q1 à Q15), session 1
 STATS 227 copies · note minimale 1,33 · note maximale 15,33 · moyenne 8,3 · médiane 7,87 · écart-type 2,77 (sur les QI de l'UE1)
+STATSIMG stats-sante-publique.jpg
 NOTE Questions 6 à 10 : José Labarère (certaines adaptées des EDN, sans IA). Questions 1 à 5 et 11 à 15 en anglais, comme le jour de l'épreuve. Les pourcentages sont ceux de la promo, donnés pendant la correction.
 PART Essais thérapeutiques
 Q 1 QRM [147,148] Regarding randomization and blinding in a therapeutic trial:

@@ -104,13 +104,23 @@ function PartielCard({ p }: { p: Partiel }) {
   );
 }
 
-function EpHead({ ep, title }: { ep: Partiel; title: string }) {
+function EpHead({ ep, title, graph = true }: { ep: Partiel; title: string; graph?: boolean }) {
+  const [zoom, setZoom] = useState(false);
   return (
     <div className="partiel-top">
       <Link to="/partiels" className="link">‹ Tous les partiels</Link>
       <h1 className="page-title">{ep.title} · {title}</h1>
       <p className="muted small">{ep.subtitle}</p>
       {ep.stats && <p className="muted small">📊 Promo : {ep.stats}</p>}
+      {graph && ep.statsImg && (
+        <figure className="partiel-stats">
+          <button type="button" onClick={() => setZoom(true)} aria-label="Agrandir la répartition des notes">
+            <img src={`/partiels-2026/${ep.statsImg}`} alt={`Répartition des notes de la promo en ${ep.title}`} loading="lazy" />
+          </button>
+          <figcaption className="muted small">Répartition des notes de la promo, diapo de la correction (touche pour agrandir)</figcaption>
+        </figure>
+      )}
+      {zoom && ep.statsImg && <Zoom src={`/partiels-2026/${ep.statsImg}`} onClose={() => setZoom(false)} />}
       {ep.note && <p className="muted small">{ep.note}</p>}
       {ep.article && <ArticleLink caseId={ep.article} />}
     </div>
@@ -186,7 +196,7 @@ function Redo({ ep }: { ep: Partiel }) {
   };
   return (
     <>
-      <EpHead ep={ep} title="Refaire l'épreuve" />
+      <EpHead ep={ep} title="Refaire l'épreuve" graph={false} />
       <nav className="partiel-dots" aria-label="Questions">
         {qs.map((x, j) => (
           <button key={x.id} type="button" className={"partiel-dot" + (j === i ? " on" : "") + (answered(x) ? " done" : "") + (x.neutralized ? " neutral" : "")}

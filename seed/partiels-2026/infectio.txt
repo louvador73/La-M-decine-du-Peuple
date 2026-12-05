@@ -1,5 +1,6 @@
 EPREUVE infectio | Infectiologie | UE3 Infectio-dermato · parasitologie-mycologie, virologie et bactériologie
 STATS 227 copies · note minimale 6 · note maximale 17,05 · moyenne 11,42 · médiane 11,5 · écart-type 2,27
+STATSIMG stats-infectio.jpg
 NOTE La question isolée 2 de parasitologie n'a pas été photographiée. En bactériologie, les explications marquées « Rédigé d'après le cours » ne figuraient pas sur le document de correction.
 PART Dossier progressif · Paludisme au retour de Côte d'Ivoire
 INTRO Un étudiant de 24 ans consulte aux urgences pour une fièvre à 39,5 °C évoluant depuis 48 heures, associée à des frissons, des sueurs, des céphalées diffuses et des myalgies. Il décrit également des nausées sans vomissements. Il est revenu depuis 10 jours d'un séjour de trois semaines en Côte d'Ivoire, où il a rendu visite à sa famille. Il rapporte avoir pris une chimioprophylaxie antipaludique. L'examen clinique est sans particularité. Le bilan biologique montre une thrombopénie à 85 G/L et une hémoglobine à 105 g/L, sans autre anomalie.

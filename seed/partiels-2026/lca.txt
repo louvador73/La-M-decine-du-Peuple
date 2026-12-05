@@ -1,5 +1,6 @@
 EPREUVE lca | LCA | Lecture critique d'article · Kearns et al., Cancer Epidemiology 2017 (IPP et cancer du pancréas)
 STATS 225 copies · note minimale 6,71 · note maximale 19,29 · moyenne 12,91 · médiane 12,86 · écart-type 2,43
+STATSIMG stats-lca.jpg
 NOTE Correction de José Labarère. L'article est déjà sur le site (bouton « Lire l'article »). QRP2 / QRP3 : exactement 2 / 3 propositions à cocher.
 ARTICLE 78b07181-da3e-46da-a303-d378b1653a4f
 PART Article : Proton pump inhibitors on pancreatic cancer risk and survival

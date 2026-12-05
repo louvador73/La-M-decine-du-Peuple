@@ -5,7 +5,7 @@ Usage : python3 seed/partiels-2026/build.py [dossier des photos recadrées]
 - si un dossier de photos est donné (photos NNN.jpg déjà recadrées sur l'écran),
   copie les photos citées dans public/partiels-2026/ et découpe les figures (FIG).
 
-Format : EPREUVE id | titre | sous-titre ; STATS ; NOTE ; ARTICLE <case_id> ;
+Format : EPREUVE id | titre | sous-titre ; STATS ; STATSIMG fichier (diapo des notes de la promo dans public/partiels-2026/) ; NOTE ; ARTICLE <case_id> ;
 PART titre ; INTRO ; AUTHORS ; Q num TYPE [photos] énoncé ; NEUTRALISEE ;
 FIG NNN x0,y0,x1,y1 ; TEXT ; TABLE a|b|c ; + / - / ? proposition | explication ;
 = réponses de QROC séparées par « ; » ; ! commentaire ; % chiffres de la promo ;
@@ -37,6 +37,8 @@ def parse(path):
             ep["id"], ep["title"], ep["subtitle"] = [x.strip() for x in rest.split("|")]
         elif tag in ("STATS", "NOTE"):
             ep[tag.lower()] = rest
+        elif tag == "STATSIMG":
+            ep["statsImg"] = rest
         elif tag == "ARTICLE":
             ep["article"] = rest
         elif tag == "PART":

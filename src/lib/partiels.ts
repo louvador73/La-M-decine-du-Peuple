@@ -38,6 +38,8 @@ export interface Partiel {
   title: string;
   subtitle: string;
   stats?: string;
+  /** Diapo de la répartition des notes de la promo (public/partiels-2026/). */
+  statsImg?: string;
   note?: string;
   article?: string;
   parts: PartielPart[];
