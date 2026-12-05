@@ -1,0 +1,83 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden;font-family:'Inter Display','Inter',sans-serif}
+.s{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;padding:200px 70px 0;color:#0b4f4a;text-align:center;
+  background:radial-gradient(circle at 50% 22%,#f2faf8 0%,#dcefeb 45%,#b9ddd7 100%)}
+.s.on{display:flex}
+.p2{position:absolute;top:44px;right:56px;width:116px;height:116px;border-radius:50%;background:#0f766e;color:#fff;border:6px solid #fff;display:grid;place-items:center;font-weight:900;font-size:48px;letter-spacing:-.02em;box-shadow:0 8px 22px rgba(11,79,74,.25)}
+.brand{position:absolute;top:70px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:16px;font-weight:800;font-size:32px;color:#0b4f4a}
+.brand svg{width:56px;height:56px}
+.pill{background:#0f766e;color:#fff;font-weight:800;font-size:32px;letter-spacing:.06em;text-transform:uppercase;padding:14px 38px;border-radius:99px}
+.big{font-weight:900;font-size:300px;line-height:.9;letter-spacing:-.04em;color:#0f766e;margin-top:40px}
+h1{font-weight:900;font-size:96px;line-height:1.02;letter-spacing:-.02em;color:#0b3f3b;margin-top:10px}
+h1 em{font-style:normal;color:#14a394}
+.sub{font-size:38px;font-weight:600;color:#3d5a57;margin-top:30px;line-height:1.3}
+.rows{display:flex;flex-direction:column;gap:18px;width:100%;margin-top:44px}
+.r{background:#fff;border-radius:24px;padding:20px 36px;display:flex;align-items:center;gap:30px;text-align:left;box-shadow:0 8px 22px rgba(11,79,74,.12)}
+.r .n{flex:none;width:116px;font-size:62px;font-weight:900;color:#0f766e}
+.r .t{font-size:34px;font-weight:600;color:#1f2937;line-height:1.2}
+.r .t small{display:block;font-size:27px;font-weight:500;color:#5b6472;margin-top:4px}
+.rows.dense{gap:10px;margin-top:34px}.rows.dense .r{padding:10px 34px}.rows.dense .n{font-size:44px;width:84px}.rows.dense .t{font-size:30px}
+.bar{position:absolute;left:70px;right:70px;bottom:70px;background:#0b4f4a;color:#fff;border-radius:28px;padding:26px 42px;display:flex;align-items:center;justify-content:space-between}
+.bar span{font-size:28px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.bar b{font-size:44px;font-weight:900}
+.card{background:#fff;border-radius:30px;padding:40px 44px;width:100%;text-align:left;box-shadow:0 8px 22px rgba(11,79,74,.12);margin-top:40px}
+.card b{display:block;font-size:40px;font-weight:900;color:#0f766e;margin-bottom:10px}
+.card span{font-size:32px;font-weight:500;color:#3d4450;line-height:1.35}
+</style></head><body>
+<!-- 1 · couverture -->
+<section class="s" id="s1">
+  <div class="p2">P2</div>
+  <div class="brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f766e"/><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>La Médecine du Peuple</div>
+  <div class="pill">Nouveau · Appareil digestif</div>
+  <div class="big">750</div>
+  <h1>nouveaux QCM<br>sur <em>tous les SEPI</em></h1>
+  <div class="sub">Chapitre par chapitre, chaque proposition corrigée</div>
+  <div class="bar"><span>Gratuit pour les P2</span><b>Swipe 👉</b></div>
+</section>
+<!-- 2 · SEPI 1/2/3/5 -->
+<section class="s" id="s2">
+  <div class="p2">P2</div>
+  <div class="brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f766e"/><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>La Médecine du Peuple</div>
+  <div class="pill">Appareil digestif</div>
+  <h1 style="margin-top:34px;font-size:84px">Les SEPI <em>1, 2, 3 et 5</em></h1>
+  <div class="rows">
+    <div class="r"><div class="n">222</div><div class="t">SEPI 3 · Physiologie<small>De la déglutition à l’anus, pancréas compris</small></div></div>
+    <div class="r"><div class="n">150</div><div class="t">SEPI 1 · Histologie<small>Tout le tube digestif et ses glandes</small></div></div>
+    <div class="r"><div class="n">43</div><div class="t">SEPI 2 · Anatomie pathologique<small>Tumeurs du tractus digestif</small></div></div>
+    <div class="r"><div class="n">40</div><div class="t">SEPI 5 · Imagerie<small>Radio-anatomie et sémiologie radiologique</small></div></div>
+  </div>
+  <div class="bar"><span>Gratuit pour les P2</span><b>Swipe 👉</b></div>
+</section>
+<!-- 3 · SEPI 4 -->
+<section class="s" id="s3">
+  <div class="p2">P2</div>
+  <div class="brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f766e"/><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>La Médecine du Peuple</div>
+  <div class="pill">Appareil digestif</div>
+  <h1 style="margin-top:30px;font-size:76px"><em>295</em> QCM sur le <em>SEPI 4</em></h1>
+  <div class="sub" style="margin-top:12px;font-size:32px">Sémiologie chirurgicale</div>
+  <div class="rows dense">
+    <div class="r"><div class="n">36</div><div class="t">Douleur abdominale aiguë</div></div>
+    <div class="r"><div class="n">35</div><div class="t">Troubles du transit</div></div>
+    <div class="r"><div class="n">34</div><div class="t">Séméiologie clinique abdominale</div></div>
+    <div class="r"><div class="n">34</div><div class="t">Syndrome infectieux intrapéritonéal</div></div>
+    <div class="r"><div class="n">34</div><div class="t">Occlusion intestinale</div></div>
+    <div class="r"><div class="n">33</div><div class="t">Hémorragie digestive</div></div>
+    <div class="r"><div class="n">31</div><div class="t">Hypertension portale et ascite</div></div>
+    <div class="r"><div class="n">31</div><div class="t">Traumatismes de l’abdomen</div></div>
+    <div class="r"><div class="n">27</div><div class="t">Hernies de l’aine et éventrations</div></div>
+  </div>
+</section>
+<!-- 4 · mode d'emploi -->
+<section class="s" id="s4">
+  <div class="p2">P2</div>
+  <div class="brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f766e"/><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>La Médecine du Peuple</div>
+  <div class="pill">Comment ça marche</div>
+  <div class="big" style="font-size:200px;margin-top:30px">878</div>
+  <h1 style="font-size:72px">QCM de cours <em>en dig</em></h1>
+  <div class="card"><b>📚 Choisis ton SEPI</b><span>S’entraîner → Appareil digestif, puis filtre par SEPI ou par chapitre.</span></div>
+  <div class="card" style="margin-top:20px"><b>🦴 Et en loco</b><span>Le SEPI 3 est aussi en ligne : 300 QCM sur 8 chapitres.</span></div>
+  <div class="bar"><span>Gratuit pour les P2</span><b>Lien en bio 👆</b></div>
+</section>
+<script>const id=(location.hash||'#s1').slice(1);document.getElementById(id).classList.add('on')</script>
+</body></html>
