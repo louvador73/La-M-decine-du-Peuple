@@ -486,7 +486,7 @@ function check(cond, msg) {
     check(true, "saison 2 : écran d'ouverture avec le choix du camp, repoussable");
     await page.waitForTimeout(1500); // la page d'accueil finit de charger (bibliothèque, progression) avant la mesure du cache
     page.on("request", onRequest);
-    await page.click(".nav >> text=Pass");
+    await page.click(".nav >> text=Moi"); await page.click(".me-row[href='/parcours']");
     await page.waitForSelector(".pass-zone");
     check(await page.locator(".pass-zone").count() === 5 && await page.isVisible(".pass-zone[data-zone='1'] >> text=Trachée")
       && await page.isVisible(".pass-zone[data-zone='5'] >> text=Moelle osseuse"), "pass de combat : carte en 5 zones (Trachée → Moelle osseuse)");
@@ -522,7 +522,7 @@ function check(cond, msg) {
       "classement : score des équipes en haut de Communauté, pseudo des joueurs à la couleur de leur camp");
     await shot("12b-classement-equipes");
     meProfile.promo_id = promoBefore;
-    await page.click(".nav >> text=Pass");
+    await page.click(".nav >> text=Moi"); await page.click(".me-row[href='/parcours']");
     await page.waitForSelector(".pass-zone");
     page.on("request", onRequest);
     await page.click(".nav >> text=Accueil");
@@ -544,10 +544,10 @@ function check(cond, msg) {
     check(backend.db.quest_claims.length === 1 && backend.db.quest_claims[0].xp === 50, "récompense de quête réclamée (+50 XP)");
     check(await page.textContent(".player-meta") !== xpBefore, "l'XP de la quête s'ajoute au profil");
     await shot("12-accueil");
-    await page.click(".nav >> text=Communauté");
+    await page.click(".nav >> text=Moi"); await page.click(".me-row[href='/classement']");
     await page.click(".modes >> text=Statistiques");
     await page.waitForSelector(".hero .big");
-    check(await page.locator(".nav a.active").textContent() === "Communauté", "classement, rang et statistiques regroupés sous l'onglet Communauté");
+    check(await page.locator(".nav a.active").textContent() === "Moi", "classement, rang et statistiques rangés sous l'onglet Moi");
     check(Number(await page.textContent(".hero .big")) === due, "la page Progression reprend l'ancrage du jour");
     await page.click(".nav >> text=Accueil");
     await page.click("text=Lancer l'ancrage");
@@ -616,7 +616,7 @@ function check(cond, msg) {
     }
 
     // Classement : Lounis rejoint sa promo, et l'admin ajoute une promo
-    await page.click(".nav >> text=Communauté");
+    await page.click(".nav >> text=Moi"); await page.click(".me-row[href='/classement']");
     await page.waitForSelector("text=Choisis ta promo");
     await page.selectOption(".board-settings select", { label: "D1 2026-2027" });
     await page.waitForSelector(".board-row.me:has-text('Lounis')");
@@ -656,7 +656,7 @@ function check(cond, msg) {
     check(backend.db.invite_links.length === 1 && backend.db.invite_links[0].code === "instagram", "l'admin crée un lien d'inscription");
 
     // Étudiant : pas d'accès admin
-    await page.click("text=Déconnexion");
+    await page.goto(`${BASE}/moi`); await page.click("button:has-text('Déconnexion')");
     await page.fill("input[autocomplete=username]", "amine");
     await page.fill("input[type=password]", "secret123");
     await page.click("button:has-text('Se connecter')");
@@ -1133,7 +1133,7 @@ function check(cond, msg) {
     }
 
     // Rédacteur : gère le contenu, pas les comptes
-    await page.click("text=Déconnexion");
+    await page.goto(`${BASE}/moi`); await page.click("button:has-text('Déconnexion')");
     await page.fill("input[autocomplete=username]", "karim");
     await page.fill("input[type=password]", "secret456");
     await page.click("button:has-text('Se connecter')");
@@ -1143,7 +1143,7 @@ function check(cond, msg) {
     await page.click("text=Enregistrer le mot de passe");
     await page.waitForSelector("text=Bonjour Karim");
     // Changement volontaire depuis « Mon compte »
-    await page.click(".user >> text=Karim");
+    await page.click(".nav >> text=Moi"); await page.click(".me-row[href='/mot-de-passe']");
     await page.waitForSelector("text=Changer mon mot de passe");
     await page.fill("input[autocomplete=current-password]", "mauvais");
     await page.fill("input[autocomplete=new-password] >> nth=0", "karim-perso2");
@@ -1156,7 +1156,7 @@ function check(cond, msg) {
     await page.waitForSelector("text=Mot de passe modifié");
     await shot("18-mon-compte");
     check(true, "mot de passe changé depuis Mon compte");
-    await page.click("text=Déconnexion");
+    await page.goto(`${BASE}/moi`); await page.click("button:has-text('Déconnexion')");
     await page.fill("input[autocomplete=username]", "karim");
     await page.fill("input[type=password]", "karim-perso2");
     await page.click("button:has-text('Se connecter')");
@@ -1206,7 +1206,7 @@ function check(cond, msg) {
     await page.waitForSelector("text=2 fiches ajoutées");
     check(backend.db.course_sheets.length === 2 && backend.db.course_sheets[0].chapter === "SEPI 1", "2 fiches de cours enregistrées");
     await shot("15-admin-fiches");
-    await page.click(".nav >> text=Fiches de cours");
+    await page.click(".nav >> text=Cours");
     await page.click(".folder:has-text('Cardiologie')");
     await page.waitForSelector(".folder:has-text('SEPI 1')");
     await shot("16-fiches-dossiers");
@@ -1282,7 +1282,7 @@ function check(cond, msg) {
     check(res === 403, "la fonction des comptes refuse un rédacteur");
 
     // Inscription gratuite par le lien d'invitation
-    await page.click("text=Déconnexion");
+    await page.goto(`${BASE}/moi`); await page.click("button:has-text('Déconnexion')");
     await page.waitForSelector("button:has-text('Se connecter')");
     await page.goto(`${BASE}/rejoindre/inconnu`);
     await page.waitForSelector("text=plus valide");
@@ -1315,7 +1315,7 @@ function check(cond, msg) {
     check(sara.username === "sara.pseudo" && sara.username_changed_at && !(await page.isVisible(".username-form input")),
       "pseudo changé (en minuscules), plus de second changement proposé");
     await shot("17b-pseudo-change");
-    await page.click("button:has-text('Déconnexion')");
+    await page.goto(`${BASE}/moi`); await page.click("button:has-text('Déconnexion')");
     await page.waitForSelector("input[autocomplete=username]");
     await page.fill("input[autocomplete=username]", "sara.b");
     await page.fill("input[type=password]", "sara-secret1");
@@ -1350,7 +1350,7 @@ function check(cond, msg) {
       check(!(await page.isVisible("text=Endocrinologie")), "D1 : les UE de P2 sont masquées");
       await page.goto(`${BASE}/outils`);
       await page.waitForSelector("text=Atlas ECG");
-      await page.click("text=Déconnexion");
+      await page.goto(`${BASE}/moi`); await page.click("button:has-text('Déconnexion')");
       await page.waitForSelector("button:has-text('Se connecter')");
       // Le lien P2 présélectionne P2 ; le lien « instagram » présélectionne D1, mais on peut choisir son année.
       await page.goto(`${BASE}/rejoindre/p2-2026`);
@@ -1405,7 +1405,7 @@ function check(cond, msg) {
       // Le reste du parcours suppose que ces UE n'existent pas (annonces filtrées par UE).
       for (const name of ["Hémato-Cancéro", "Cardiologie", "Infectiologie", "LCA"]) backend.db.tags.splice(backend.db.tags.findIndex((t) => t.id === `ue-${name}`), 1);
     }
-    await page.click("text=Déconnexion");
+    await page.goto(`${BASE}/moi`); await page.click("button:has-text('Déconnexion')");
     await page.fill("input[autocomplete=username]", "karim");
     await page.fill("input[type=password]", "karim-perso2");
     await page.click("button:has-text('Se connecter')");

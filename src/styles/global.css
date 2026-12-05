@@ -2329,3 +2329,14 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
   .ep-block, .ep-q { padding: 16px; }
   .ep-plan-dots { padding-left: 8px; }
 }
+
+/* Onglet « Moi » (05/12) */
+.me-group { padding: 8px; margin-bottom: 14px; }
+.me-title { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 8px 10px 4px; }
+.me-row { display: flex; align-items: center; gap: 12px; padding: 12px 10px; border-radius: 12px; color: var(--text); text-decoration: none; }
+.me-row + .me-row { border-top: 1px solid var(--line); }
+.me-row:hover { background: var(--accent-soft); }
+.me-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.me-label { font-weight: 700; }
+.me-hint { font-size: 13px; color: var(--muted); }
+.me-chevron { font-size: 22px; color: var(--muted); }
