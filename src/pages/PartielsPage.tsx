@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
 import { TrainingHeader } from "../components/TrainingHeader";
@@ -6,7 +6,7 @@ import { ArticleLink } from "../components/ArticleLink";
 import { Spinner } from "../components/ui";
 import { hiddenUeNames } from "../lib/useLibrary";
 import {
-  PARTIELS, PARTIEL_UE, GRADES, TYPE_LABEL, discordances, figUrl, fmt, gradeQuestion, photoUrl, qrocCorrect, scored, total,
+  PARTIELS, PARTIEL_UE, GRADES, TYPE_LABEL, discordances, figUrl, fmt, gradeQuestion, partLabel, partQuestions, photoUrl, promoFigures, qRange, qrocCorrect, scored, total,
   type Grade, type Partiel, type PartielAnswer, type PartielQuestion,
 } from "../lib/partiels";
 
@@ -95,6 +95,14 @@ function PartielCard({ p }: { p: Partiel }) {
       <div className="eyebrow">{p.questions.length ? `${p.questions.length} questions` : `${p.themes.length} thèmes`}{mean ? ` · moyenne de la promo ${mean}/20` : ""}</div>
       <h3>{p.title}</h3>
       <p className="muted small">{p.subtitle}</p>
+      {p.questions.length > 0 && (
+        <ul className="partiel-parts">
+          {p.parts.map((pt, i) => {
+            const n = partQuestions(p, i).length;
+            return n ? <li key={i}><span>{partLabel(pt.title).kicker || partLabel(pt.title).name}</span><span className="muted">{n} Q</span></li> : null;
+          })}
+        </ul>
+      )}
       {mine && <p className="partiel-mine">Ta note : <b>{fmt(mine.on20)}/20</b></p>}
       <div className="partiel-actions">
         {p.questions.length > 0 && <Link className="btn primary" to={`/partiels/${p.id}/refaire`}>✍️ {mine ? "Revoir ma copie" : "Refaire l'épreuve"}</Link>}
@@ -104,26 +112,101 @@ function PartielCard({ p }: { p: Partiel }) {
   );
 }
 
-function EpHead({ ep, title, graph = true }: { ep: Partiel; title: string; graph?: boolean }) {
-  const [zoom, setZoom] = useState(false);
+/** En-tête sobre d'une épreuve : retour, mode, matière, sujet, consignes. */
+function EpHead({ ep, title }: { ep: Partiel; title: string }) {
   return (
-    <div className="partiel-top">
-      <Link to="/partiels" className="link">‹ Tous les partiels</Link>
-      <h1 className="page-title">{ep.title} · {title}</h1>
-      <p className="muted small">{ep.subtitle}</p>
-      {ep.stats && <p className="muted small">📊 Promo : {ep.stats}</p>}
-      {graph && ep.statsImg && (
+    <header className="ep-head">
+      <Link to="/partiels" className="link small">‹ Tous les partiels</Link>
+      <div className="eyebrow">Partiels de décembre 2026 · {title}</div>
+      <h1 className="ep-title">{ep.title}</h1>
+      <p className="ep-sub">{ep.subtitle}</p>
+      {ep.note && <p className="ep-note">{ep.note}</p>}
+      {ep.article && <ArticleLink caseId={ep.article} />}
+    </header>
+  );
+}
+
+/** Notes de la promo : chiffres clés et diapo de la répartition (agrandissable). */
+function PromoStats({ ep }: { ep: Partiel }) {
+  const [zoom, setZoom] = useState(false);
+  const figs = promoFigures(ep.stats);
+  if (!figs.length && !ep.statsImg) return null;
+  const extra = ep.stats?.match(/\(([^)]*)\)\s*$/)?.[1];
+  return (
+    <section className="ep-block ep-promo" aria-label="Notes de la promo">
+      <h2 className="ep-block-h">Notes de la promo <span className="muted small">sur 20</span>{extra && <span className="muted small"> · {extra}</span>}</h2>
+      {figs.length > 0 && (
+        <div className="ep-figs">
+          {figs.map((f) => <div key={f.label} className="ep-fig"><b>{f.value}</b><span>{f.label}</span></div>)}
+        </div>
+      )}
+      {ep.statsImg && (
         <figure className="partiel-stats">
           <button type="button" onClick={() => setZoom(true)} aria-label="Agrandir la répartition des notes">
             <img src={`/partiels-2026/${ep.statsImg}`} alt={`Répartition des notes de la promo en ${ep.title}`} loading="lazy" />
           </button>
-          <figcaption className="muted small">Répartition des notes de la promo, diapo de la correction (touche pour agrandir)</figcaption>
+          <figcaption className="muted small">Répartition des notes, diapo de la correction · touche pour agrandir</figcaption>
         </figure>
       )}
       {zoom && ep.statsImg && <Zoom src={`/partiels-2026/${ep.statsImg}`} onClose={() => setZoom(false)} />}
-      {ep.note && <p className="muted small">{ep.note}</p>}
-      {ep.article && <ArticleLink caseId={ep.article} />}
+    </section>
+  );
+}
+
+/** Plan de l'épreuve : une ligne par dossier ou série de questions, avec la progression à droite. */
+function Plan({ ep, current, onPick, side, dots }: {
+  ep: Partiel; current?: number; onPick: (i: number) => void;
+  side?: (i: number, qs: PartielQuestion[]) => string; dots?: (i: number, qs: PartielQuestion[]) => ReactNode;
+}) {
+  return (
+    <nav className="ep-block ep-plan" aria-label="Plan de l'épreuve">
+      <h2 className="ep-block-h">Plan de l'épreuve <span className="muted small">· {ep.questions.length} questions</span></h2>
+      <ol>
+        {ep.parts.map((p, i) => {
+          const qs = partQuestions(ep, i);
+          if (!qs.length) return null;
+          const l = partLabel(p.title);
+          return (
+            <li key={i} className={current === i ? "on" : ""}>
+              <button type="button" className="ep-plan-row" onClick={() => onPick(i)} data-part={i}>
+                <span className="ep-plan-n">{i + 1}</span>
+                <span className="ep-plan-t">{l.kicker && <small>{l.kicker}</small>}<b>{l.name}</b></span>
+                <span className="ep-plan-c">{side ? side(i, qs) : `${qRange(qs)}`}</span>
+              </button>
+              {dots && current === i && <div className="ep-plan-dots">{dots(i, qs)}</div>}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}
+
+function PartHead({ ep, i }: { ep: Partiel; i: number }) {
+  const l = partLabel(ep.parts[i].title);
+  const qs = partQuestions(ep, i);
+  return (
+    <div className="ep-part-h">
+      <span className="ep-plan-n">{i + 1}</span>
+      <div>
+        {l.kicker && <div className="eyebrow">{l.kicker}</div>}
+        <h2>{l.name}</h2>
+        <p className="muted small">{qRange(qs)} · {qs.length} question{qs.length > 1 ? "s" : ""}</p>
+      </div>
     </div>
+  );
+}
+
+/** Énoncé du dossier : ouvert à la 1re question du dossier, repliable ensuite. */
+function PartIntro({ ep, q, first }: { ep: Partiel; q: PartielQuestion; first?: boolean }) {
+  const part = ep.parts[q.part];
+  if (!part?.intro) return null;
+  return (
+    <details key={q.id} className="ep-intro" open={first}>
+      <summary>{first ? "Énoncé du dossier" : "Rappel de l'énoncé du dossier"}</summary>
+      <p className="case-text">{part.intro}</p>
+      {part.authors && <p className="muted small">{part.authors}</p>}
+    </details>
   );
 }
 
@@ -131,24 +214,14 @@ function Zoom({ src, onClose }: { src: string; onClose: () => void }) {
   return <div className="lightbox" onClick={onClose} role="dialog" aria-label="Image agrandie"><img src={src} alt="" /></div>;
 }
 
-function PartIntro({ ep, q }: { ep: Partiel; q: PartielQuestion }) {
-  const part = ep.parts[q.part];
-  if (!part) return null;
-  return (
-    <section className="card case-intro">
-      <div className="eyebrow">{part.title}</div>
-      {part.intro && <p className="case-text">{part.intro}</p>}
-      {part.authors && <p className="muted small">{part.authors}</p>}
-    </section>
-  );
-}
+const scrollToPart = (i: number) => document.getElementById(`part-${i}`)?.scrollIntoView({ block: "start" });
 
 function Stem({ q }: { q: PartielQuestion }) {
   const [zoom, setZoom] = useState<string | null>(null);
   return (
     <>
       <div className="q-meta">
-        <span className="q-num">Question {q.num}</span>
+        <span className="ep-qnum">Q{q.num}</span>
         <span className="q-type">{TYPE_LABEL[q.type]}</span>
         {q.neutralized && <span className="tag partiel-neutral">Neutralisée : ne compte pas</span>}
       </div>
@@ -189,50 +262,59 @@ function Redo({ ep }: { ep: Partiel }) {
     setAnswer({ selected: a.selected.includes(k) ? a.selected.filter((x) => x !== k) : [...a.selected, k].sort() });
   };
   const left = qs.filter((x) => !answered(x)).length;
+  const go = (j: number) => { setI(j); document.querySelector(".ep-current")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
   const finish = () => {
     if (left && !window.confirm(`${left} question${left > 1 ? "s" : ""} sans réponse (0 point). Rendre ta copie quand même ?`)) return;
     update((s) => ({ ...s, submitted: true }));
     window.scrollTo({ top: 0 });
   };
+  const first = i === 0 || qs[i - 1].part !== q.part;
+  const l = partLabel(ep.parts[q.part]?.title ?? "");
   return (
     <>
-      <EpHead ep={ep} title="Refaire l'épreuve" graph={false} />
-      <nav className="partiel-dots" aria-label="Questions">
-        {qs.map((x, j) => (
-          <button key={x.id} type="button" className={"partiel-dot" + (j === i ? " on" : "") + (answered(x) ? " done" : "") + (x.neutralized ? " neutral" : "")}
-            onClick={() => setI(j)} aria-label={`Question ${j + 1}`}>{j + 1}</button>
-        ))}
-      </nav>
-      <PartIntro ep={ep} q={q} />
-      <article className="question" data-qid={q.id}>
-        <Stem q={q} />
-        {q.type === "QROC" ? (
-          <div className="qroc">
-            <input className="input qroc-input" placeholder="Ta réponse" value={a.text ?? ""} aria-label="Ta réponse"
-              onChange={(e) => setAnswer({ selected: [], text: e.target.value })} />
-          </div>
-        ) : (
-          <div className="options" role={q.type === "QRU" ? "radiogroup" : "group"}>
-            {q.options.map((o) => {
-              const sel = a.selected.includes(o.key);
-              return (
-                <button key={o.key} type="button" data-key={o.key} className={"opt" + (sel ? " sel" : "")} aria-pressed={sel} onClick={() => toggle(o.key)}>
-                  <span className={"opt-l" + (q.type === "QRU" ? " round" : "")}>{o.key}</span>
-                  <span className="opt-t">{o.text}</span>
-                </button>
-              );
-            })}
-          </div>
-        )}
-      </article>
-      <div className="partiel-nav">
-        <button type="button" className="btn" disabled={i === 0} onClick={() => setI(i - 1)}>‹ Précédente</button>
-        <span className="muted small">{i + 1} / {qs.length}</span>
-        {i < qs.length - 1
-          ? <button type="button" className="btn primary" onClick={() => { setI(i + 1); window.scrollTo({ top: 0 }); }}>Suivante ›</button>
-          : <button type="button" className="btn primary" onClick={finish}>Rendre ma copie</button>}
-      </div>
-      <p className="center"><button type="button" className="link" onClick={finish}>Rendre ma copie maintenant</button> · <button type="button" className="link" onClick={() => navigate("/partiels")}>Continuer plus tard</button></p>
+      <EpHead ep={ep} title="Refaire l'épreuve" />
+      <Plan ep={ep} current={q.part} onPick={(p) => go(qs.findIndex((x) => x.part === p))}
+        side={(_, pq) => `${pq.filter(answered).length}/${pq.length}`}
+        dots={(_, pq) => pq.map((x) => {
+          const j = qs.indexOf(x);
+          return (
+            <button key={x.id} type="button" className={"partiel-dot" + (j === i ? " on" : "") + (answered(x) ? " done" : "") + (x.neutralized ? " neutral" : "")}
+              onClick={() => go(j)} aria-label={`${l.kicker || l.name} question ${x.num}`}>{x.num}</button>
+          );
+        })} />
+      <section className="ep-current">
+        <div className="ep-where muted small">{l.kicker || l.name} · question {q.num} sur {partQuestions(ep, q.part).length}</div>
+        <PartIntro ep={ep} q={q} first={first} />
+        <article className="question ep-q" data-qid={q.id}>
+          <Stem q={q} />
+          {q.type === "QROC" ? (
+            <div className="qroc">
+              <input className="input qroc-input" placeholder="Ta réponse" value={a.text ?? ""} aria-label="Ta réponse"
+                onChange={(e) => setAnswer({ selected: [], text: e.target.value })} />
+            </div>
+          ) : (
+            <div className="options" role={q.type === "QRU" ? "radiogroup" : "group"}>
+              {q.options.map((o) => {
+                const sel = a.selected.includes(o.key);
+                return (
+                  <button key={o.key} type="button" data-key={o.key} className={"opt" + (sel ? " sel" : "")} aria-pressed={sel} onClick={() => toggle(o.key)}>
+                    <span className={"opt-l" + (q.type === "QRU" ? " round" : "")}>{o.key}</span>
+                    <span className="opt-t">{o.text}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </article>
+        <div className="partiel-nav">
+          <button type="button" className="btn" disabled={i === 0} onClick={() => go(i - 1)}>‹ Précédente</button>
+          <span className="muted small">{i + 1} / {qs.length}</span>
+          {i < qs.length - 1
+            ? <button type="button" className="btn primary" onClick={() => go(i + 1)}>Suivante ›</button>
+            : <button type="button" className="btn primary" onClick={finish}>Rendre ma copie</button>}
+        </div>
+      </section>
+      <p className="center ep-foot"><button type="button" className="link" onClick={finish}>Rendre ma copie maintenant</button> · <button type="button" className="link" onClick={() => navigate("/partiels")}>Continuer plus tard</button></p>
     </>
   );
 }
@@ -255,11 +337,36 @@ function RedoResult({ ep, saved, onReset }: { ep: Partiel; saved: Saved; onReset
           <Link className="btn" to={`/partiels/${ep.id}/correction`}>📖 Correction avec auto-notation</Link>
         </div>
       </section>
-      <h2>Ta copie corrigée</h2>
-      {ep.questions.map((q, j) => (
-        <CorrectionItem key={q.id} ep={ep} q={q} showPart={j === 0 || ep.questions[j - 1].part !== q.part}
-          answer={saved.answers[q.id] ?? { selected: [] }} />
-      ))}
+      <Plan ep={ep} onPick={scrollToPart} side={(_, pq) => {
+        const s = pq.filter((q) => !q.neutralized);
+        return `${fmt(total(s.map((q) => gradeQuestion(q, saved.answers[q.id])), s.length).points)} / ${s.length} pt`;
+      }} />
+      <PromoStats ep={ep} />
+      <Parts ep={ep} render={(q) => <CorrectionItem key={q.id} q={q} answer={saved.answers[q.id] ?? { selected: [] }} />} />
+    </>
+  );
+}
+
+/** Corps de l'épreuve rangé par dossier : en-tête de partie, énoncé, puis les questions. */
+function Parts({ ep, render }: { ep: Partiel; render: (q: PartielQuestion) => ReactNode }) {
+  return (
+    <>
+      {ep.parts.map((p, i) => {
+        const qs = partQuestions(ep, i);
+        if (!qs.length) return null;
+        return (
+          <section key={i} id={`part-${i}`} className="ep-part">
+            <PartHead ep={ep} i={i} />
+            {p.intro && (
+              <div className="ep-intro open">
+                <p className="case-text">{p.intro}</p>
+                {p.authors && <p className="muted small">{p.authors}</p>}
+              </div>
+            )}
+            {qs.map(render)}
+          </section>
+        );
+      })}
     </>
   );
 }
@@ -280,11 +387,14 @@ function Correction({ ep }: { ep: Partiel }) {
   return (
     <>
       <EpHead ep={ep} title="Correction des profs" />
-      <p className="muted small">Pour chaque question, compare avec ce que tu as coché le jour J et note-toi : +1 sans erreur, +0,5 avec 1 discordance, +0,2 avec 2, 0 sinon.</p>
-      {ep.questions.map((q, j) => (
-        <CorrectionItem key={q.id} ep={ep} q={q} showPart={j === 0 || ep.questions[j - 1].part !== q.part}
-          grade={saved.self[q.id]} onGrade={(g) => setGrade(q, g)} />
-      ))}
+      <Plan ep={ep} onPick={scrollToPart} side={(_, pq) => {
+        const s = pq.filter((q) => !q.neutralized);
+        const d = s.filter((q) => saved.self[q.id] !== undefined);
+        return d.length ? `${fmt(total(d.map((q) => saved.self[q.id]), s.length).points)} / ${s.length} pt` : qRange(pq);
+      }} />
+      <PromoStats ep={ep} />
+      <p className="ep-how muted small">Compare avec ce que tu as coché le jour J et note-toi à chaque question : +1 sans erreur, +0,5 avec 1 discordance, +0,2 avec 2, 0 sinon.</p>
+      <Parts ep={ep} render={(q) => <CorrectionItem key={q.id} q={q} grade={saved.self[q.id]} onGrade={(g) => setGrade(q, g)} />} />
       <div className="partiel-bar" data-testid="partiel-self">
         <span><b>{fmt(t.on20)}/20</b> <span className="muted small">· {fmt(t.points)} pt sur {qs.length} · {done.length}/{qs.length} notées</span></span>
         {done.length > 0 && <button type="button" className="link" onClick={() => { if (window.confirm("Effacer toutes tes notes ?")) update((s) => ({ ...s, self: {} })); }}>Remettre à zéro</button>}
@@ -296,16 +406,14 @@ function Correction({ ep }: { ep: Partiel }) {
 const GRADE_LABEL: Record<Grade, string> = { 1: "+1", 0.5: "+0,5", 0.2: "+0,2", 0: "0" };
 const GRADE_HINT: Record<Grade, string> = { 1: "sans erreur", 0.5: "1 discordance", 0.2: "2 discordances", 0: "3 ou plus" };
 
-function CorrectionItem({ ep, q, showPart, answer, grade, onGrade }: {
-  ep: Partiel; q: PartielQuestion; showPart: boolean; answer?: PartielAnswer; grade?: Grade; onGrade?: (g: Grade) => void;
+function CorrectionItem({ q, answer, grade, onGrade }: {
+  q: PartielQuestion; answer?: PartielAnswer; grade?: Grade; onGrade?: (g: Grade) => void;
 }) {
   const [zoom, setZoom] = useState<string | null>(null);
   const mine = answer ? gradeQuestion(q, answer) : null;
   const d = answer && q.type !== "QROC" ? discordances(q, answer.selected) : null;
   return (
-    <>
-      {showPart && <PartIntro ep={ep} q={q} />}
-      <article className="question partiel-q" data-qid={q.id}>
+    <article className="question ep-q partiel-q" data-qid={q.id}>
         <Stem q={q} />
         {q.type === "QROC" ? (
           <div className="qroc">
@@ -363,8 +471,7 @@ function CorrectionItem({ ep, q, showPart, answer, grade, onGrade }: {
               ))}
             </div>
           )}
-      </article>
-    </>
+    </article>
   );
 }
 

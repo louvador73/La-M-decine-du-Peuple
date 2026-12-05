@@ -108,3 +108,33 @@ export function total(points: number[], count: number): { points: number; on20: 
 }
 
 export const fmt = (n: number) => n.toLocaleString("fr-FR", { maximumFractionDigits: 2 });
+
+/** « Dossier progressif 1 · Douleur thoracique au SAMU » → surtitre « Dossier progressif 1 », nom « Douleur thoracique au SAMU ». */
+export function partLabel(title: string): { kicker: string; name: string } {
+  const [k, ...rest] = title.split(" · ");
+  return rest.length ? { kicker: k.trim(), name: rest.join(" · ").trim() } : { kicker: "", name: title.trim() };
+}
+
+/** Questions d'une partie de l'épreuve. */
+export const partQuestions = (p: Partiel, i: number) => p.questions.filter((q) => q.part === i);
+
+/** « Q1 à Q7 » d'après la numérotation de l'épreuve (elle repart à 1 dans chaque dossier). */
+export function qRange(qs: PartielQuestion[]): string {
+  if (!qs.length) return "";
+  const a = qs[0].num, b = qs[qs.length - 1].num;
+  return a === b ? `Q${a}` : `Q${a} à Q${b}`;
+}
+
+/** Chiffres de la promo lus dans la ligne STATS (« 225 copies · note minimale 6,71 · … »). */
+export function promoFigures(stats: string | undefined): { label: string; value: string }[] {
+  if (!stats) return [];
+  const get = (re: RegExp) => stats.match(re)?.[1];
+  const out: { label: string; value: string }[] = [];
+  const add = (label: string, v: string | undefined) => { if (v) out.push({ label, value: v }); };
+  add("Moyenne", get(/moyenne ([\d,]+)/));
+  add("Médiane", get(/médiane ([\d,]+)/));
+  add("Min", get(/minimale ([\d,]+)/));
+  add("Max", get(/maximale ([\d,]+)/));
+  add("Copies", get(/(\d+) copies/));
+  return out;
+}

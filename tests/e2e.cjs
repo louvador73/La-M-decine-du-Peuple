@@ -901,6 +901,15 @@ function check(cond, msg) {
       await pt.reload();
       await pt.waitForSelector("[data-qid=lca-1] .partiel-self .chip.on");
       check((await pt.textContent("[data-testid=partiel-self]")).includes("1,5 pt"), "partiels : notes gardées après rechargement");
+      await pt.goto(`${BASE}/partiels/cardio/correction`);
+      await pt.waitForSelector("[data-qid=cardio-1]");
+      check(await pt.locator(".ep-plan .ep-plan-row").count() === 3, "partiels : plan de l'épreuve (2 DP + questions isolées)");
+      await pt.click(".ep-plan [data-part='1']");
+      await pt.waitForTimeout(1500);
+      const partTop = await pt.evaluate(() => Math.round(document.getElementById("part-1").getBoundingClientRect().top));
+      check(Math.abs(partTop) < 200, `partiels : le plan mène au DP choisi (${partTop} px du haut)`);
+      await pt.evaluate(() => window.scrollTo(0, 0));
+      await pt.screenshot({ path: path.join(OUT, "17k-partiel-plan.png"), fullPage: true });
       await pt.close();
     }
 
