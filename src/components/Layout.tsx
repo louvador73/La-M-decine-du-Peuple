@@ -1,7 +1,7 @@
 import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
-import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { createPortal } from "react-dom";
-import { STANDINGS_PATHS } from "./StandingsHeader";
+import { COURS_PATHS } from "./CoursHeader";
 import { TRAINING_MENU, TRAINING_PATHS } from "./TrainingHeader";
 import { DuelBell } from "./DuelBell";
 import { AdhesionNotice, HessPill } from "./Hess";
@@ -16,6 +16,7 @@ const ICON: Record<string, ReactNode> = {
   "/": <path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-6h3v6h5V9.5" />,
   "/parcours": <path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4zM14 6v12" />,
   "/libre": <><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r=".8" /></>,
+  "/moi": <><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" /></>,
   "/fiches": <path d="M4 5.5C6.5 4.3 9.5 4.3 12 6c2.5-1.7 5.5-1.7 8-.5V19c-2.5-1.2-5.5-1.2-8 .5-2.5-1.7-5.5-1.7-8-.5zM12 6v13.5" />,
   "/outils": <path d="M14.5 4.5a4.5 4.5 0 0 0-4.3 5.8L4 16.5 7.5 20l6.2-6.2a4.5 4.5 0 0 0 5.8-4.3l-2.7 2.7-3-3z" />,
   "/classement": <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3" />,
@@ -23,15 +24,16 @@ const ICON: Record<string, ReactNode> = {
   "/admin": <><circle cx="12" cy="12" r="3" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" /></>,
 };
 
+// Navigation en 4 onglets (05/12, étape 3 de l'allègement) : Pass, Communauté et Boutique passent dans « Moi »,
+// Fiches et Outils dans « Cours ».
 const LINKS: [string, string][] = [
   ["/", "Accueil"],
-  ["/parcours", "Pass"],
   ["/libre", "S'entraîner"],
-  ["/fiches", "Fiches de cours"],
-  ["/outils", "Outils"],
-  ["/classement", "Communauté"],
-  ["/boutique", "Boutique"],
+  ["/fiches", "Cours"],
+  ["/moi", "Moi"],
 ];
+// Pages rangées sous « Moi » : l'onglet reste allumé quand on y est.
+const ME_PATHS = ["/moi", "/parcours", "/classement", "/rangs", "/succes", "/progression", "/boutique", "/soutenir", "/retours", "/mot-de-passe", "/recap", "/joueur"];
 
 
 function useMedia(query: string): boolean {
@@ -57,12 +59,11 @@ function NavIcon({ to }: { to: string }) {
 // Mise en page façon jeu : barre latérale d'icônes sur ordinateur, barre d'onglets en bas sur téléphone,
 // et colonne de droite avec la série, les pièces, le classement et les quêtes du jour sur grand écran.
 export function Layout() {
-  const { profile, canEdit, signOut } = useAuth();
+  const { canEdit } = useAuth();
   const { hess, notMember, info: access } = useAccess();
   // P2 et K3 : pas de pass de combat cette saison (01/12), l'onglet garde son ancien nom « Parcours ».
   const navLabel = (to: string, label: string) => (to === "/parcours" && (access?.exempt === "p2" || access?.exempt === "k3") ? "Parcours" : label);
   useApplySeasonTheme();
-  const navigate = useNavigate();
   const { pathname } = useLocation();
   const [trainOpen, setTrainOpen] = useState(false);
   const trainRef = useRef<HTMLDivElement>(null);
@@ -83,9 +84,9 @@ export function Layout() {
     document.addEventListener("keydown", esc);
     return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", esc); };
   }, [trainOpen]);
-  const active = (to: string, isActive: boolean) => isActive || (to === "/libre" && TRAINING_PATHS.some((p) => pathname === p || pathname.startsWith(p + "/")))
-    || (to === "/classement" && (STANDINGS_PATHS.includes(pathname) || pathname.startsWith("/duel/")))
-    || (to === "/outils" && pathname.startsWith("/outils"));
+  const active = (to: string, isActive: boolean) => isActive || (to === "/libre" && [...TRAINING_PATHS, "/duels", "/duel"].some((p) => pathname === p || pathname.startsWith(p + "/")))
+    || (to === "/fiches" && COURS_PATHS.some((p) => pathname === p || pathname.startsWith(p + "/")))
+    || (to === "/moi" && ME_PATHS.some((p) => pathname === p || pathname.startsWith(p + "/")));
   return (
     <>
       <header className={notMember ? "top with-hess" : "top"}>
@@ -100,10 +101,6 @@ export function Layout() {
                 ? <NavLink to="/soutenir" className="support-link" title="Faire un don" aria-label="Faire un don" data-p2-don-link>💚 Don</NavLink>
                 : <NavLink to="/soutenir" className="support-link" title="Soutenir le site" aria-label="Soutenir le site">💚<span className="support-text"> Soutenir</span></NavLink>
             )}
-            <NavLink to="/mot-de-passe" className="muted small" title="Changer mon mot de passe">
-              {profile?.display_name || profile?.username}
-            </NavLink>
-            <button type="button" className="link" onClick={() => signOut().then(() => navigate("/"))}>Déconnexion</button>
           </div>
         </div>
         <nav className="nav" aria-label="Navigation principale">
@@ -129,7 +126,7 @@ export function Layout() {
             </div>
           ) : (
             <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => (active(to, isActive) ? "active" : "")}>
-              <NavIcon to={to} /><span className="nav-label">{navLabel(to, label)}</span>
+              <NavIcon to={to} /><span className="nav-label">{label}</span>
             </NavLink>
           ))}
           {canEdit && <NavLink to="/admin"><NavIcon to="/admin" /><span className="nav-label">Admin</span></NavLink>}

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
 import { EcgStrip } from "../components/EcgStrip";
+import { CoursHeader } from "../components/CoursHeader";
 import { Spinner } from "../components/ui";
 import { DRAWN_CARDS } from "../lib/ecgAtlas";
 import { HISTO_FIGURES, HISTO_QUIZ } from "../lib/histoAtlas";
@@ -24,7 +25,7 @@ export function ToolsPage() {
   const none = !(Object.keys(TOOL_UE) as (keyof typeof TOOL_UE)[]).some(show);
   return (
     <>
-      <h1 className="page-title">Outils</h1>
+      <CoursHeader />
       {none && <p className="muted">Les outils de ton année arrivent bientôt : en attendant, entraîne-toi sur les QCM et les annales.</p>}
       <div className="tools-grid">
         {show("histo") && <Link to="/outils/histologie" className="tool-card">

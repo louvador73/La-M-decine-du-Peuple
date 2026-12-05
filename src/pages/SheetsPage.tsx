@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { recordSheetRead } from "../api/quests";
 import { hessSheetIds, useAccess } from "../lib/access";
 import { HessLock } from "../components/Hess";
+import { CoursHeader } from "../components/CoursHeader";
 import { getSheet, groupSheets, listSheets, sheetUrl } from "../api/sheets";
 import { Empty, ErrorBox, Spinner } from "../components/ui";
 import { useAuth } from "../auth/AuthProvider";
@@ -110,7 +111,7 @@ export function SheetsPage() {
 
   return (
     <>
-      <h1 className="page-title">Fiches de cours</h1>
+      <CoursHeader />
       {hess && (
         <p className="card hess-banner" data-hess-banner>
           <span className="hess-pill static">🔒 Mode Hess</span> 1re fiche de chaque matière seulement ·{" "}

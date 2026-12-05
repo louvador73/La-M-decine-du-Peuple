@@ -54,6 +54,7 @@ const RadioAtlasPage = lazy(() => import("./pages/RadioAtlasPage").then((m) => (
 const ArticlePage = lazy(() => import("./pages/ArticlePage").then((m) => ({ default: m.ArticlePage })));
 const ReadinessPage = lazy(() => import("./pages/ReadinessPage").then((m) => ({ default: m.ReadinessPage })));
 const PartielsPage = lazy(() => import("./pages/PartielsPage").then((m) => ({ default: m.PartielsPage })));
+const MePage = lazy(() => import("./pages/MePage"));
 const SupportPage = lazy(() => import("./pages/SupportPage").then((m) => ({ default: m.SupportPage })));
 
 // Préchargement (25/11) : une fois l'accueil affiché, le navigateur télécharge les autres pages pendant qu'il ne fait rien,
@@ -182,6 +183,7 @@ export function App() {
               <Route path="colle" element={<Navigate to="/libre?examen=1" replace />} />
               <Route path="fiches" element={<SheetsPage />} />
               <Route path="fiches/:id" element={<SheetView />} />
+              <Route path="moi" element={<MePage />} />
               <Route path="mot-de-passe" element={<PasswordPage />} />
               <Route path="soutenir" element={<SupportPage />} />
               <Route path="retours" element={<FeedbackPage />} />
