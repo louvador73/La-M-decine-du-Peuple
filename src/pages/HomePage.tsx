@@ -33,6 +33,7 @@ import { newsFor } from "../lib/news";
 import { isDue } from "../lib/srs";
 import { useAsync } from "../lib/useAsync";
 import { useLibrary, useProgress } from "../lib/useLibrary";
+import { useAccess } from "../lib/access";
 import type { DailyQuest } from "../types";
 
 type QuestId = "qcm" | "ancrage" | "fiches" | "duel";
@@ -69,6 +70,7 @@ const ICONS: Record<QuestId, ReactNode> = {
 // Accueil façon écran de sélection de quête : profil du joueur, puis trois façons de réviser.
 export function HomePage() {
   const { profile } = useAuth();
+  const access = useAccess();
   const { lib, error: e1 } = useLibrary();
   const { progress, error: e2 } = useProgress();
   // Jauge « Prêt pour le partiel ? » : recalculée seulement quand les QCM ou les réponses changent.
@@ -205,6 +207,7 @@ export function HomePage() {
       {profile && wallet.owned.has("cadre-soutien") && (
         <SupporterGift userId={profile.id} equipped={equipped.frame?.id === "cadre-soutien"} onEquipped={() => daily.reload()} />
       )}
+      {profile && access.info?.exempt === "p2" && !access.info.member_until && <P2DonCard userId={profile.id} />}
       {showSeason && <SeasonEndScreen end={seasonEnd.data!} userId={profile!.id} onClose={() => setSeasonClosed(true)} />}
 
       {chests.data && <ChestCard chests={chests.data} onOpened={() => { chests.reload(); daily.reload(); }} />}
@@ -394,6 +397,35 @@ function WelcomePack({ equipped }: { equipped: boolean }) {
 }
 
 // Cadre « Soutien » reçu après un don (offert par un admin) : remerciement sur l'accueil, une fois par compte (navigateur).
+// P2 (accès gratuit) : invitation discrète à faire un don (05/12, des P2 ne trouvaient pas comment donner).
+// Masquable pour de bon (navigateur) ; disparaît d'elle-même après un don.
+function P2DonCard({ userId }: { userId: string }) {
+  const key = `lmdp-p2-don-vu.${userId}`;
+  const [hidden, setHidden] = useState(() => {
+    try { return localStorage.getItem(key) === "1"; } catch { return false; }
+  });
+  if (hidden) return null;
+  const close = () => {
+    try { localStorage.setItem(key, "1"); } catch { /* stockage indisponible */ }
+    setHidden(true);
+  };
+  return (
+    <section className="card welcome-pack supporter-gift" data-testid="p2-don-card">
+      <Emblem name="soutien" className="welcome-emblem" />
+      <div className="welcome-text">
+        <strong>💚 Le site est gratuit pour les P2</strong>
+        <span className="muted small">
+          Si tu veux nous aider à payer l'hébergement et l'IA, tu peux faire un don libre de 5 à 15 €. Jamais obligatoire !
+        </span>
+      </div>
+      <div className="welcome-actions">
+        <Link className="btn primary" to="/soutenir">Faire un don</Link>
+        <button type="button" className="link" onClick={close}>Plus tard</button>
+      </div>
+    </section>
+  );
+}
+
 function SupporterGift({ userId, equipped, onEquipped }: { userId: string; equipped: boolean; onEquipped: () => void }) {
   const key = `lmdp-soutien-vu.${userId}`;
   const [hidden, setHidden] = useState(() => {

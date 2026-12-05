@@ -102,7 +102,10 @@ export function Layout() {
             <AvisLink />
             {/* Sans adhésion, la pastille « Mode Hess » remplace le lien « Soutenir » (même page). */}
             {notMember ? <HessPill inline /> : (
-              <NavLink to="/soutenir" className="support-link" title="Soutenir le site" aria-label="Soutenir le site">💚<span className="support-text"> Soutenir</span></NavLink>
+              // P2 (accès gratuit) : « 💚 Don » écrit en toutes lettres, même sur téléphone (05/12 : des P2 ne trouvaient pas le don).
+              access?.exempt === "p2"
+                ? <NavLink to="/soutenir" className="support-link" title="Faire un don" aria-label="Faire un don" data-p2-don-link>💚 Don</NavLink>
+                : <NavLink to="/soutenir" className="support-link" title="Soutenir le site" aria-label="Soutenir le site">💚<span className="support-text"> Soutenir</span></NavLink>
             )}
             <NavLink to="/mot-de-passe" className="muted small" title="Changer mon mot de passe">
               {profile?.display_name || profile?.username}

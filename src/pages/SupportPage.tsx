@@ -39,17 +39,19 @@ function MemberStatus({ exempt, until }: { exempt: string; until: string | null 
   );
 }
 
-// P2 : le site leur est gratuit, mais ils peuvent faire un don (même paiement Stripe que l'adhésion).
+// P2 : le site leur est gratuit, mais ils peuvent faire un don (même paiement Stripe que l'adhésion),
+// et en refaire un après un premier don (05/12).
 function P2Support({ donated }: { donated: boolean }) {
   return (
     <>
       <MemberStatus exempt="p2" until={null} />
-      {donated
-        ? <p className="card adhesion-ok" data-p2-donated>💚 Merci pour ton don ! Tu fais vivre le site.</p>
-        : <div data-p2-don>
-            <p className="small">Tu veux quand même nous soutenir ? Chacun selon ses moyens : <strong>un don de 5 à 15 €</strong> nous aide à payer l'hébergement et l'IA.</p>
-            <AdhesionSlider don />
-          </div>}
+      {donated && <p className="card adhesion-ok" data-p2-donated>💚 Merci pour ton don ! Tu fais vivre le site.</p>}
+      <div data-p2-don>
+        <p className="small">{donated
+          ? <>Envie de remettre une pièce dans la machine ? Tu peux refaire un don quand tu veux.</>
+          : <>Tu veux quand même nous soutenir ? Chacun selon ses moyens : <strong>un don de 5 à 15 €</strong> nous aide à payer l'hébergement et l'IA.</>}</p>
+        <AdhesionSlider don />
+      </div>
     </>
   );
 }
@@ -91,10 +93,17 @@ export function SupportPage() {
       <section className="card support-hero">
         <span className="support-heart" aria-hidden="true">💚</span>
         <div>
-          <p className="support-lead">
-            La Médecine du Peuple fonctionne avec une <strong>adhésion libre, de 5 à 15 €</strong> : tu choisis la somme que tu veux donner,
-            et tu as accès au site <strong>jusqu'à la fin des partiels de février</strong>.
-          </p>
+          {access.info?.exempt === "p2" ? (
+            <p className="support-lead" data-p2-lead>
+              Le site est <strong>gratuit pour les P2</strong> jusqu'à la fin de l'année. Si tu veux nous aider à le faire vivre,
+              tu peux faire <strong>un don libre, de 5 à 15 €</strong> : c'est toi qui choisis, et ce n'est jamais obligatoire 💚
+            </p>
+          ) : (
+            <p className="support-lead">
+              La Médecine du Peuple fonctionne avec une <strong>adhésion libre, de 5 à 15 €</strong> : tu choisis la somme que tu veux donner,
+              et tu as accès au site <strong>jusqu'à la fin des partiels de février</strong>.
+            </p>
+          )}
           <PaymentReturn />
           {access.info?.exempt === "p2" ? <P2Support donated={!!access.info.member_until} />
             : access.info?.exempt ? <MemberStatus exempt={access.info.exempt} until={access.info.member_until} /> : <AdhesionSlider />}
