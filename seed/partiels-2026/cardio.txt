@@ -1,0 +1,268 @@
+EPREUVE cardio | Cardiologie | UE Cardiologie · SQI de décembre 2026
+NOTE La correction projetée par les profs indique seulement « Valide » ou « Faux » pour chaque proposition : il n'y a pas d'explication détaillée.
+PART Dossier progressif 1 · Douleur thoracique au SAMU
+INTRO Externe au SAMU, vous vous rendez en intervention pour prendre en charge Mme Myst, 73 ans, pour une douleur thoracique aiguë. Lors de la prise en charge, la patiente est agitée, transpirante, sa tension artérielle est à 90/55. Les bruits du cœur sont irréguliers.
+AUTHORS Auteur : Gilles Barone-Rochette · co-auteur : Jean-Luc Cracowski
+Q 1 QRM [1] Parmi les signes suivants, lequel (lesquels) est (sont) en faveur d'une douleur angineuse ?
+- la localisation épigastrique
++ l'intensité forte
++ l'irradiation au bras gauche
+- l'impossibilité d'inspirer profondément
+- une douleur à type de brûlure
+Q 2 QRM [1,2] Le médecin du SAMU s'active. Il vous tend l'électrocardiogramme et vous demande : « Qu'en penses-tu ? »
+FIG 001 390,450,1235,900
+- il existe un bloc de branche gauche complet
++ on observe une onde de Pardee
++ l'axe est normal
+- l'ECG évoque un syndrome coronarien ST−
+- le patient est tachycarde
+Q 3 QRM [3] Le médecin demande l'administration immédiate d'atropine, de morphine, la mise sous oxygène, la prise d'aspirine et de ticagrelor et l'injection d'énoxaparine. Que connaissez-vous de ces traitements ?
+- l'aspirine est administrée comme antalgique
+- le ticagrelor est un inhibiteur de cyclooxygénase
++ l'énoxaparine est une héparine de bas poids moléculaire
++ l'association de ces traitements expose à un risque hémorragique
+- l'effet de l'aspirine est rapidement réversible
+Q 4 QRM [3,4,5] Pendant le trajet retour, la patiente est stabilisée, et vous partez en salle d'angiographie coronaire. Vérifions les propositions justes concernant ce schéma vu de face.
+NEUTRALISEE
+FIG 004 100,40,1223,1160
+- l'artère a a pour branche proximale l'artère du nœud sinu-atrial (= nœud sinusal)
+- l'artère c vascularise le 1/3 postérieur du septum interventriculaire
++ les artères b ou g donnent dans la majorité des cas une branche destinée au nœud auriculo-ventriculaire
++ l'artère d est appelée artère circonflexe
++ l'artère f est une artère marginale
+Q 5 QRM [5] Parmi ses antécédents, quels sont les facteurs de risque cardiovasculaire de cette patiente ?
+TEXT (Les antécédents de la patiente figuraient sur la diapo, non photographiés en entier.)
++ hypercholestérolémie familiale hétérozygote
++ diabète
+- sclérose en plaques
+- maladie de Lyme
++ hypertension artérielle
+Q 6 QRM [6,7] Vous assistez à la coronarographie mais n'osez pas dire un mot. Comment interpréter cette image radiologique vue de face ?
+FIG 006 85,125,1105,1050
++ on voit l'artère coronaire droite
++ on observe une sténose très serrée
++ on observe une artère marginale droite
+- il existe une thrombose complète de l'artère coronaire gauche
+- l'examen a été réalisé en montant un guide par une veine humérale
+Q 7 QRM [8] Quelles sont les conséquences hémodynamiques de la sténose coronaire droite très serrée ?
++ une ischémie en aval
+- une augmentation de pression en aval
+- une augmentation des résistances vasculaires en aval
++ une perte de charge en aval
+- un ralentissement des vitesses sanguines au sein de la sténose
+PART Dossier progressif 2 · Claudication
+INTRO Mme Joséphine, 72 ans, se plaint de « crampes au mollet » après environ 150 m de marche, qui disparaissent en 2 minutes au repos. (Le début de l'énoncé est coupé sur la photo.)
+AUTHORS Auteure : Sophie Blaise · co-auteur : Gwendal Dubois · relecteur : Jean-Luc Cracowski
+Q 1 QRM [9] Quel(s) élément(s) oriente(nt) vers une claudication artérielle ?
+- douleur améliorée en se penchant en avant
+- douleur bilatérale et diffuse, prédominant aux fessiers
++ douleur à type de crampe au mollet, survenant à une distance reproductible et disparaissant en 1 à 3 min au repos
+- douleur à type de crampe au mollet, survenant à une distance reproductible et disparaissant en 5 à 10 min au repos
+- douleur du mollet augmentée en position assise prolongée
+Q 2 QRM [9] Concernant le périmètre de marche (PM), quelle(s) affirmation(s) est (sont) correcte(s) ?
+- le PM est la durée maximale de marche sans douleur exprimée en minutes
+- un PM supérieur à 200 m correspond à une claudication sévère (stade IIb)
++ le PM est idéalement quantifié par un test standardisé (tapis roulant) ou un recueil anamnestique précis
+- le PM remplace la mesure de l'index de pression systolique
++ le PM permet de faire le diagnostic différentiel entre les différentes claudications
+Q 3 QRM [9] Vous évoquez une claudication artérielle chez Mme Joséphine. Quel(s) examen(s) de première intention prescrivez-vous ?
++ mesure de l'IPS (index de pression systolique aux chevilles) au repos
++ écho-doppler artériel des membres inférieurs
+- IRM lombaire en première intention pour éliminer un canal lombaire étroit
+- angioscanner des membres inférieurs
+- TcPO2 systématique avant tout bilan non invasif
+Q 4 QRM [10] Concernant le test d'effort sur tapis roulant associé à la mesure de l'index de pression systolique (IPS) :
++ la pression artérielle humérale augmente lors de l'effort
++ une chute de la pression artérielle systolique de cheville après l'effort (≥ 20 %) suggère une ischémie d'effort liée à une artériopathie oblitérante des membres inférieurs
++ une médiacalcose rend ininterprétable la mesure de l'IPS
+- le test de marche est inutile si les pouls périphériques sont perçus au repos
+- un test de marche positif élimine toute atteinte neurogénique
+PART Questions isolées (SQI)
+Q 1 QRM [11] Parmi les signes cliniques suivants, lesquels sont des signes d'insuffisance cardiaque gauche ?
++ râles crépitants aux bases pulmonaires
+- œdèmes des membres inférieurs
+- ascite
+- turgescence jugulaire
+- hépatalgie
+Q 2 QRM [11] Le cathétérisme cardiaque droit permet :
++ de calculer le débit cardiaque
+- de mesurer un gradient de pression de rétrécissement aortique
+- de mesurer la réserve coronaire (FFR)
++ de mettre en évidence une hypertension artérielle pulmonaire
++ d'estimer la pression capillaire pulmonaire
+Q 3 QRM [11] Parmi les examens suivants, lesquels permettent de dépister l'ischémie myocardique ?
+- coronarographie
++ épreuve d'effort
+- coroscanner
++ échocardiographie de stress
++ scintigraphie myocardique d'effort
+Q 4 QRM [12] Que représente cette image d'échographie cardiaque ?
+FIG 012 450,270,1035,745
+- insuffisance aortique
+- insuffisance mitrale
++ sténose aortique
+- sténose mitrale
+- sténose pulmonaire
+Q 5 QRM [13,14,15,16] À propos des mécanismes expliquant les modifications des paramètres cardio-vasculaires de la figure ci-dessous (saignée de 1 080 mL : fréquence cardiaque, pression artérielle systolique, pression veineuse centrale et débit cardiaque, puis perte de connaissance ; la phase 1 correspond à la saignée) :
+FIG 013 90,120,1350,1287
+- l'élévation de la fréquence cardiaque pendant la phase 1 est liée à une forte stimulation du système parasympathique
++ la baisse de la PVC (pression veineuse centrale) explique la baisse du débit cardiaque
++ pendant la phase 1, on observe une vasoconstriction artérielle et veineuse
+- pendant la phase 1, il n'y a aucun signe clinique
+- toutes les autres propositions sont fausses
+Q 6 QRM [16] Quels sont les moyens permettant d'augmenter la PSM (pression moyenne de remplissage systémique) ?
+- une saignée de 500 mL de sang
+- l'administration d'une molécule vasodilatatrice
++ la perfusion de 1 litre de sérum physiologique dans une veine du pli du coude
++ une stimulation du système sympathique
+- toutes les autres propositions sont fausses
+Q 7 QRM [16] Les médicaments suivants peuvent induire une bradycardie :
++ le bisoprolol
++ le vérapamil
+- la lercanidipine
+- le furosémide
+- la trinitrine
+Q 8 QRM [16,17,18] Les diurétiques de l'anse peuvent induire :
++ des hyponatrémies
++ des hypokaliémies
++ des hypocalcémies
+- des hypouricémies
+- des hypoglycémies
+Q 9 QRM [18,19] Les antagonistes des récepteurs de l'angiotensine :
++ sont des antihypertenseurs
++ peuvent induire une hypotension orthostatique
+- sont hypokaliémiants
+- sont antiarythmiques
++ peuvent altérer la fonction rénale
+Q 10 QRM [19,20] Concernant les médicaments antiarythmiques :
++ la flécaïnide est contre-indiquée en post-infarctus du myocarde
++ l'amiodarone peut induire des pneumopathies interstitielles
++ l'amiodarone peut induire des hyperthyroïdies
++ l'amiodarone peut induire des hypothyroïdies
++ les inhibiteurs calciques agissent à l'étage auriculaire
+Q 11 QRM [20,21,22] Voici un dessin opératoire d'un pontage coronarien avec un transplant d'artère thoracique interne gauche (la canule n° 2 est dans l'aorte ascendante).
+FIG 021 40,135,1310,1320
+? (proposition A non photographiée)
++ la flèche 9 pointe l'artère pulmonaire gauche
++ la flèche 6 pointe la veine cave crâniale
+- l'artère thoracique interne gauche pointée en 4 s'anastomose avec l'artère circonflexe
++ le 5 pointe le ligament artériel
+Q 12 QRM [22,23] (Début de l'énoncé non photographié) … about the aorta and its main branches:
++ the origin of the anterior medullary artery must be generally suspected between the vertebra levels Th9 and L2
++ the origin of the superior mesenteric artery is at the L1 level
++ gonadal arteries are two direct branches of abdominal aorta
+- all the intercostal arteries are direct branches of the thoracic aorta
++ on both sides, the vertebral arteries are branches of subclavian arteries
+Q 13 QRM [23] La claudication intermittente se caractérise par :
++ une douleur apparaissant à l'effort
+- une douleur disparaissant plusieurs minutes après l'arrêt de l'effort
+- une douleur permanente
++ une distance de marche reproductible
+- une douleur améliorée « penché en avant »
+Q 14 QRM [23] Les signes d'ischémie critique comprennent :
++ des douleurs de décubitus
++ une gangrène
+- une claudication à moins de 200 m de périmètre de marche
+- une ulcération de la malléole interne
++ une douleur soulagée par la position déclive du membre
+Q 15 QRU [23,24] Lors de la manœuvre d'Allen, pour tester la suppléance par l'artère ulnaire, quelle action doit réaliser le médecin après l'ouverture de la main ?
+NEUTRALISEE
++ relâcher la pression sur l'artère ulnaire tout en maintenant la pression sur l'artère radiale
+- relâcher la pression sur l'artère ulnaire tout en maintenant la pression sur l'artère ulnaire
+- relâcher la pression sur les artères ulnaire et radiale simultanément
+- relâcher la pression sur les artères ulnaires et radiales simultanément à droite et à gauche
+- en cas d'anomalie, refaire la manœuvre 3 fois pour confirmer le territoire
+Q 16 QRM [24,25] Comment interprète-t-on une manœuvre d'Allen ?
++ la manœuvre est positive si le test est normal
++ la paume de la main se recolore complètement en moins de 5 à 7 secondes à la levée des compressions artérielles
+- la paume de la main se recolore complètement en moins de 10 à 15 secondes à la levée des compressions artérielles
+- la paume de la main se recolore complètement en moins de 2 à 3 secondes à la levée des compressions artérielles
+- la paume doit d'abord être complètement blanche pendant 5 secondes après la levée des compressions artérielles pour être sûr que la compression artérielle a été correctement réalisée
+Q 17 QRM [25,26] En écho-doppler couleur / pulsé, quelle manœuvre permet d'évaluer la compétence valvulaire d'un territoire vasculaire veineux ?
+- la manœuvre d'Allen
+- la manœuvre d'Adson
++ la manœuvre de chasse
+- la manœuvre de Trendelenburg
+- le test de percussion d'Homans
+Q 18 QRM [26,27] Un patient se présente aux urgences pour une ischémie aiguë de membre inférieur. À droite, vous trouvez une abolition du pouls fémoral droit (présent à gauche) associée à une pâleur et un membre froid jusqu'au tiers inférieur de la cuisse droite. Quel est le siège anatomique le plus probable de l'occlusion artérielle ?
+- artère poplitée droite
+- artère fémorale profonde droite
++ artère iliaque externe droite
+- artère iliaque interne droite
+- artère fémorale superficielle droite
+Q 19 QRM [27,28] Concernant la cinétique et la spécificité des troponines I et T lors d'un syndrome coronaire aigu (SCA) :
+- elles s'élèvent précocement dans le sérum dès la première heure suivant le début de la douleur thoracique
+- elles atteignent leur pic de concentration plasmatique systématiquement 48 heures après l'infarctus
++ elles sont considérées comme le « gold standard » diagnostique et sont toujours élevées 4 à 6 heures après un infarctus du myocarde
+- la troponine T est un marqueur exclusif du tissu cardiaque qui ne s'élève jamais en cas d'insuffisance rénale chronique
+- les tests de haute sensibilité (hs) ont réduit l'intérêt clinique de la troponine par rapport à la myoglobine pour le diagnostic d'exclusion
+Q 20 QRM [28,29,30] Sur le plan physiopathologique et de l'interprétation clinique, comment doivent être utilisés les seuils de décision des peptides natriurétiques ?
+- un seuil unique et fixe est applicable à tous les patients de 18 à 90 ans pour le NT-proBNP
++ les seuils d'exclusion doivent impérativement être adaptés en fonction de l'âge du patient, notamment pour le NT-proBNP
+- l'obésité augmente faussement les taux circulants de BNP, nécessitant de relever les seuils décisionnels
+- en cas de dyspnée, une valeur intermédiaire entre le seuil d'exclusion et le seuil de confirmation confirme d'emblée une embolie pulmonaire
+- seul le BNP nécessite un ajustement selon l'âge, tandis que le NT-proBNP reste constant à travers les générations
+Q 21 QRM [31,34] Que voyez-vous sur l'image ? (coupe histologique de paroi artérielle, HE)
+FIG 034 85,280,1166,1090
+- une embolie vasculaire
++ une artérite à cellules géantes
+- une thrombose veineuse
+- une plaque athéromateuse
+- un infarctus artériel
+Q 22 QRM [35,36] À propos des vascularites, quelles sont les propositions vraies ?
+- elles atteignent les parois artérielles et veineuses
++ elles sont classées selon le calibre des vaisseaux atteints
+- elles sont d'origine infectieuse
+- la plus fréquente est l'artérite de Takayasu
++ l'artérite à cellules géantes (maladie de Horton) touche l'artère temporale
+Q 23 QRM [37,38,39] Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ? (coupe de cœur, couches A, B et C)
+FIG 037 60,390,1310,1400
+- la couche fléchée en A correspond à l'endocarde
++ la couche fléchée en B correspond au myocarde
+- la couche fléchée en C correspond à une séreuse
++ l'endocarde est constitué d'un endothélium et d'une couche sous-endothéliale
+- le myocarde contient uniquement des cellules musculaires… (fin du texte coupée sur la photo)
+Q 24 QRM [41] À propos de la coupe histologique suivante, quelle(s) est (sont) la (les) proposition(s) exacte(s) ?
+FIG 041 105,265,745,720
++ le 1 désigne une artériole
+- le 2 désigne un vaisseau lymphatique
+- le 3 désigne une veine
+- la circulation lymphatique est bidirectionnelle
++ les vaisseaux lymphatiques peuvent comporter des valvules, projections de l'intima
+Q 25 QRM [41,42] Quels sont les symptômes ou signes physiques d'insuffisance cardiaque gauche ?
++ un œdème aigu du poumon
++ une tachycardie
+- des œdèmes des membres inférieurs
+- un reflux hépato-jugulaire
++ des râles crépitants des deux bases pulmonaires
+Q 26 QRM [42,43,44] Quelle est la définition correcte de l'insuffisance cardiaque ?
+- une dyspnée nécessitant la prise de natriurétiques
+- la présence de deux dosages de NT-proBNP plasmatique élevés
++ un syndrome complexe initié par une dysfonction cardiaque dont il résulte une inadéquation des conditions de charge du cœur, des phénomènes congestifs, des déficits énergétiques des tissus, et une mise en jeu excessive des mécanismes de régulation neuro-hormonaux de la volémie
+- l'incapacité du cœur à assurer le débit sanguin nécessaire aux besoins de l'organisme
+- une altération de la fonction contractile du cœur
+Q 27 QRM [45,47] Quels mécanismes de compensation, favorables ou délétères, sont mis en jeu dans l'insuffisance cardiaque ?
++ une stimulation sympathique
++ une activation du système rénine-angiotensine-aldostérone
++ une sécrétion de peptides natriurétiques
+- une vasodilatation périphérique
+- une bradycardie
+Q 28 QRM [47,48] Quelles sont les étiologies possibles de l'insuffisance cardiaque gauche ?
+- l'hypertension artérielle pulmonaire
++ l'insuffisance mitrale
++ l'hypertension artérielle
+- l'embolie pulmonaire
++ des séquelles d'infarctus du myocarde
+Q 29 QRM [46,48] La connaissance de la correspondance entre dérivations enregistrées et territoires myocardiques explorés est fondamentale pour l'interprétation de l'ECG, notamment pour le diagnostic topographique des infarctus du myocarde. Quelle(s) proposition(s) est (sont) exacte(s) ?
+! Commentaire pédagogique de la correction : cf. cours + SEPI ECG.
++ V1-V2 explorent le territoire du septum interventriculaire
++ V3-V4 explorent la paroi antérieure du ventricule gauche
+- D2-D3-aVF explorent la paroi latérale haute du ventricule gauche
++ V5-V6 explorent la paroi latérale du ventricule gauche
+- aVR explore le ventricule droit
+Q 30 QRM [46,48] La douleur d'angine de poitrine a les caractéristiques suivantes :
++ médio-sternale constrictive
+- irradiation brachiale droite
+- irradiation à l'épaule droite
+- épigastrique
+- augmente à l'inspiration profonde

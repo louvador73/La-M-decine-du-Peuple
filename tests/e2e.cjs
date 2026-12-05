@@ -355,8 +355,8 @@ function check(cond, msg) {
     // Mode examen (ex-colle) de 10 QCM, chronométré, corrigé à la fin : choisi avant la session
     const attemptsBeforeColle = backend.db.attempts.length;
     await page.click(".nav >> text=S'entraîner");
-    check((await page.locator(".nav-sub .nav-sub-name").allTextContents()).join() === "QCM,Flashcards,Ancrage,Duels",
-      "S'entraîner : sous-menu QCM, Flashcards, Ancrage et Duels");
+    check((await page.locator(".nav-sub .nav-sub-name").allTextContents()).join() === "QCM,Flashcards,Ancrage,Partiels,Duels",
+      "S'entraîner : sous-menu QCM, Flashcards, Ancrage, Partiels et Duels");
     await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
     if (!(await page.isVisible("button.chip:text-is('Réponses multiples')"))) await page.click("summary:has-text(\"Plus d'options\")");
     await page.click("button.chip:text-is('Réponses multiples')");
@@ -861,6 +861,44 @@ function check(cond, msg) {
       await game.close();
     }
 
+    // Partiels de décembre 2026 : refaire l'épreuve (note au barème) et correction des profs (auto-notation)
+    {
+      const pt = await ctx.newPage();
+      await closeFx(pt); await closeNotice(pt);
+      pt.on("pageerror", (e) => errors.push(e.message));
+      pt.on("dialog", (d) => d.accept());
+      await pt.goto(`${BASE}/libre`);
+      await pt.click(".train-tab:has-text('Partiels')");
+      await pt.waitForSelector(".partiel-card");
+      check(await pt.locator(".partiel-card").count() === 5, "partiels : 5 épreuves (cardio, infectio, LCA, santé publique, médecine légale)");
+      await pt.screenshot({ path: path.join(OUT, "17f-partiels.png"), fullPage: true });
+      await pt.click("[data-partiel=cardio] >> text=Refaire l'épreuve");
+      await pt.waitForSelector("[data-qid=cardio-1]");
+      await pt.click("[data-qid=cardio-1] [data-key=B]");
+      await pt.click("[data-qid=cardio-1] [data-key=C]");
+      await pt.click("button:has-text('Suivante')");
+      await pt.waitForSelector("[data-qid=cardio-2]");
+      await pt.click("[data-qid=cardio-2] [data-key=B]"); // 1 discordance (C oubliée) → 0,5
+      await pt.screenshot({ path: path.join(OUT, "17g-partiel-refaire.png"), fullPage: true });
+      await pt.click("text=Rendre ma copie maintenant");
+      await pt.waitForSelector("[data-testid=partiel-score]");
+      const score = await pt.textContent("[data-testid=partiel-score]");
+      check(score.includes("1,5 points sur 39") && score.includes("0,77"), `partiels : note calculée au barème (${score.slice(0, 60)})`);
+      check(await pt.isVisible(".partiel-grade.g05"), "partiels : 0,5 point avec 1 discordance");
+      await pt.screenshot({ path: path.join(OUT, "17h-partiel-note.png"), fullPage: true });
+      await pt.goto(`${BASE}/partiels/lca/correction`);
+      await pt.waitForSelector("[data-qid=lca-1]");
+      await pt.click("[data-qid=lca-1] .partiel-self button:has-text('+1')");
+      await pt.click("[data-qid=lca-2] .partiel-self button:has-text('+0,5')");
+      check((await pt.textContent("[data-testid=partiel-self]")).includes("1,5 pt sur 14"), "partiels : auto-notation de la correction des profs");
+      check(await pt.isVisible("[data-qid=lca-5] .opt-tag:has-text('Valide')") && await pt.isVisible(".article-link"), "partiels : correction affichée, lien vers l'article");
+      await pt.screenshot({ path: path.join(OUT, "17i-partiel-correction.png") });
+      await pt.reload();
+      await pt.waitForSelector("[data-qid=lca-1] .partiel-self .chip.on");
+      check((await pt.textContent("[data-testid=partiel-self]")).includes("1,5 pt"), "partiels : notes gardées après rechargement");
+      await pt.close();
+    }
+
     // Atlas de radiologie : images du cours par thème, schéma explicatif pour les cas importants, quiz
     {
       const rx = await ctx.newPage();
@@ -893,6 +931,37 @@ function check(cond, msg) {
       for (let k = 0; k < n; k++) { await rx.click(".ecg-choice >> nth=1"); await rx.click(".ecg-validate"); await rx.click(".radio-next"); }
       check(/\d+ \/ \d+/.test(await rx.textContent(".radio-end .big")), "radio : score en fin de partie");
       await rx.close();
+    }
+
+    // Histologie (SEPI 2 hémato) : figures à faire défiler d'un toucher, devinette, quiz sur les coupes sans légende
+    {
+      const hx = await ctx.newPage();
+      await closeFx(hx); await closeNotice(hx);
+      hx.on("pageerror", (e) => errors.push(e.message));
+      await hx.goto(`${BASE}/outils`);
+      await hx.click(".tool-card:has-text('Histologie du sein')");
+      await hx.waitForSelector(".histo-slide[data-fig=fig-01]");
+      const top = () => hx.evaluate(() => document.querySelector("[data-testid=histo-feed]").scrollTop);
+      await hx.click(".histo-slide[data-fig=fig-01] .histo-img img");
+      await hx.waitForFunction(() => document.querySelector("[data-testid=histo-feed]").scrollTop > 100);
+      check((await top()) > 100, "histologie : toucher l'image fait défiler jusqu'à la suivante");
+      await hx.screenshot({ path: path.join(OUT, "17h-histo-apprentissage.png") });
+      await hx.click(".histo-check:has-text('Coupes seulement')");
+      await hx.click(".histo-check:has-text('Devinette')");
+      await hx.waitForFunction(() => document.querySelector("[data-testid=histo-feed]").scrollTop === 0);
+      const first = hx.locator(".histo-slide >> nth=0");
+      check(await first.locator(".histo-hint").isVisible() && (await first.getAttribute("data-fig")) === "fig-06", "histologie : devinette sur les coupes, légende cachée");
+      await first.click();
+      check(await first.locator(".histo-text h2").isVisible(), "histologie : le 1er toucher révèle la légende");
+      await hx.click(".chip:has-text('Quiz')");
+      check((await hx.textContent(".ecg-title")) === "Qu'est-ce que cette coupe ?" && /\/histo\/quiz\//.test(await hx.getAttribute(".histo-quiz-img img", "src")), "histologie : quiz sur une coupe sans légende");
+      await hx.click(".ecg-choice >> nth=0"); await hx.click(".ecg-validate");
+      await hx.waitForSelector(".ecg-verdict");
+      await hx.screenshot({ path: path.join(OUT, "17i-histo-quiz.png") });
+      await hx.click(".radio-next");
+      for (let k = 1; k < 15; k++) { await hx.click(".ecg-choice >> nth=1"); await hx.click(".ecg-validate"); await hx.click(".radio-next"); }
+      check(/\d+ \/ 15/.test(await hx.textContent("[data-testid=histo-score] .big")), "histologie : score sur 15 en fin de partie");
+      await hx.close();
     }
     delete dp.article_path;
     // Épreuve en plusieurs parties : chaque partie affiche son propre énoncé au-dessus de ses questions.
@@ -1254,7 +1323,7 @@ function check(cond, msg) {
       const ueP2 = { id: "ue-p2", name: "Endocrinologie", category: "UE", color: null, level: "P2" };
       backend.db.tags.push(ueP2);
       // UE de D1 des outils (atlas ECG et radio : cardio ; Gram : infectio ; vocabulaire : LCA).
-      for (const name of ["Cardiologie", "Infectiologie", "LCA"]) backend.db.tags.push({ id: `ue-${name}`, name, category: "UE", color: null, level: "D1" });
+      for (const name of ["Hémato-Cancéro", "Cardiologie", "Infectiologie", "LCA", "Santé publique", "Médecine légale"]) backend.db.tags.push({ id: `ue-${name}`, name, category: "UE", color: null, level: "D1" });
       const ueD1 = backend.db.tags.find((t) => t.category === "UE" && t.level === "D1");
       const modelQ = backend.db.questions.find((q) => !q.case_id);
       const qP2 = { ...modelQ, id: "q-p2", stem: "Quelle hormone est sécrétée par la thyroïde (question P2) ?", case_id: null, case_step: null };
@@ -1295,6 +1364,9 @@ function check(cond, msg) {
       await page.goto(`${BASE}/outils`);
       await page.waitForSelector("text=Les outils de ton année arrivent bientôt");
       check(!(await page.isVisible("text=Atlas ECG")), "P2 : les outils de D1 sont masqués");
+      await page.goto(`${BASE}/partiels`);
+      await page.waitForSelector("text=Les partiels de ton année arrivent bientôt");
+      check(await page.locator(".partiel-card").count() === 0, "P2 : les partiels de D1 sont masqués");
       await page.goto(`${BASE}/classement`);
       await page.waitForSelector(".prize-list");
       check((await page.textContent(".prize-list")).includes("Lot surprise P2") && await page.isVisible(".prize-note:has-text('plus nombreux')"),
@@ -1310,7 +1382,7 @@ function check(cond, msg) {
       await page.waitForSelector("[data-payment=active]:has-text('Merci pour ton don')");
       check(await page.isVisible("[data-p2-donated]"), "P2 : don enregistré, plus de jauge");
       // Le reste du parcours suppose que ces UE n'existent pas (annonces filtrées par UE).
-      for (const name of ["Cardiologie", "Infectiologie", "LCA"]) backend.db.tags.splice(backend.db.tags.findIndex((t) => t.id === `ue-${name}`), 1);
+      for (const name of ["Hémato-Cancéro", "Cardiologie", "Infectiologie", "LCA"]) backend.db.tags.splice(backend.db.tags.findIndex((t) => t.id === `ue-${name}`), 1);
     }
     await page.click("text=Déconnexion");
     await page.fill("input[autocomplete=username]", "karim");
@@ -1319,7 +1391,7 @@ function check(cond, msg) {
     await page.waitForSelector("text=Bonjour Karim");
 
     // Largeur : pas de défilement horizontal sur mobile
-    for (const p of ["/", "/libre", "/colle", "/ancrage", "/outils", "/outils/ecg", "/outils/radio", "/fiches", "/progression", "/rangs", "/boutique", "/classement", "/dossiers", "/rejoindre/instagram"]) {
+    for (const p of ["/", "/libre", "/colle", "/ancrage", "/partiels", "/partiels/cardio/refaire", "/partiels/lca/correction", "/outils", "/outils/ecg", "/outils/radio", "/outils/histologie", "/fiches", "/progression", "/rangs", "/boutique", "/classement", "/dossiers", "/rejoindre/instagram"]) {
       await page.goto(BASE + p);
       await page.waitForTimeout(400);
       const w = await page.evaluate(() => document.documentElement.scrollWidth);

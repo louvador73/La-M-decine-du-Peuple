@@ -1483,7 +1483,12 @@ a.news-item:hover { background: var(--accent-soft); }
 .train-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
 .train-head .page-title { margin: 0; }
 .train-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
-.train-tab { padding: 6px 14px; border-radius: 999px; color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 700; }
+.train-tab { padding: 6px 14px; border-radius: 999px; color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 700; white-space: nowrap; }
+/* 5 onglets (Partiels, 04/12) : sur téléphone, ils défilent au lieu de déborder. */
+@media (max-width: 560px) {
+  .train-tabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .train-tab { padding: 6px 10px; font-size: 13px; }
+}
 .train-tab.active { background: var(--accent); color: var(--on-accent); }
 .train { display: grid; gap: 22px; margin-top: 8px; }
 .train-step h3 { margin: 0 0 10px; font-size: 15px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
@@ -2209,3 +2214,77 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
 .team-score-bar .pneumo { background: linear-gradient(90deg, #38bdf8, #0284c7); transition: width .6s; }
 .team-score p { margin: 0; }
 .anchor-clear-all { margin: 0 0 12px; }
+
+/* S'entraîner → Partiels (04/12) : sujets et correction des profs des partiels de décembre 2026. */
+.partiels-head h2 { margin: 6px 0 4px; }
+.partiels-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 12px; }
+.partiel-card h3, .partiel-theme h3 { margin: 4px 0 2px; font-size: 20px; text-transform: none; letter-spacing: normal; color: var(--text); }
+.partiel-mine { margin: 8px 0 0; }
+.partiel-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.partiel-top .page-title { margin-bottom: 4px; }
+.partiel-top p { margin: 4px 0; }
+.partiel-dots { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+.partiel-dot { min-width: 30px; height: 30px; padding: 0 6px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 13px; cursor: pointer; }
+.partiel-dot.done { background: var(--accent-soft); border-color: var(--accent); }
+.partiel-dot.on { outline: 2px solid var(--accent); font-weight: 700; }
+.partiel-dot.neutral { opacity: .5; text-decoration: line-through; }
+.partiel-neutral { background: var(--warn-soft); color: var(--warn); }
+.partiel-text { margin: 8px 0; white-space: pre-wrap; }
+.partiel-table { overflow-x: auto; margin: 10px 0; }
+.partiel-table table { border-collapse: collapse; font-size: 14px; min-width: 100%; }
+.partiel-table th, .partiel-table td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: top; }
+.partiel-table th { background: var(--bg); }
+.partiel-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0 6px; }
+.partiel-q { margin-bottom: 16px; }
+.partiel-q .opt { cursor: default; }
+.partiel-promo { margin: 10px 0 0; }
+.partiel-photos { margin-top: 10px; }
+.partiel-photos summary { cursor: pointer; font-weight: 600; }
+.partiel-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 8px; }
+.partiel-thumbs button { padding: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg); cursor: zoom-in; }
+.partiel-thumbs img { display: block; width: 100%; height: 120px; object-fit: cover; }
+.partiel-self { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.partiel-grade { margin: 12px 0 0; font-weight: 700; }
+.partiel-grade.g1 { color: var(--ok); }
+.partiel-grade.g05, .partiel-grade.g02 { color: var(--warn); }
+.partiel-grade.g0 { color: var(--bad); }
+.partiel-qroc.ok { color: var(--ok); font-weight: 600; }
+.partiel-qroc.bad { color: var(--bad); font-weight: 600; }
+.partiel-score { text-align: center; }
+.partiel-score .partiel-actions { justify-content: center; }
+.partiel-big { font-size: 52px; font-weight: 800; color: var(--accent); line-height: 1.1; }
+.partiel-big small { font-size: 22px; color: var(--muted); }
+.partiel-bar { position: sticky; bottom: calc(var(--tabbar, 0px) + 8px); z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin: 16px 0 8px; padding: 10px 14px; border-radius: 12px; background: var(--surface); border: 2px solid var(--accent); box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+.partiel-theme ul { margin: 6px 0 0; padding-left: 20px; }
+
+/* Outil d'histologie (SEPI 2 hémato) */
+.tool-histo { padding: 0; overflow: hidden; aspect-ratio: 400 / 140; }
+.tool-histo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.histo-filters { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 8px 0 10px; }
+.histo-check { display: flex; gap: 6px; align-items: center; font-size: 14px; cursor: pointer; }
+.histo-progress { height: 4px; border-radius: 4px; background: var(--border, #e5e7eb); overflow: hidden; margin-bottom: 8px; }
+.histo-progress span { display: block; height: 100%; background: var(--accent); transition: width .25s; }
+.histo-feed { height: min(76dvh, 820px); min-height: 420px; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain;
+  border-radius: 16px; background: #0b0f14; outline: none; scrollbar-width: none; }
+.histo-feed::-webkit-scrollbar { display: none; }
+.histo-slide { height: 100%; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; gap: 10px;
+  padding: 12px 14px 14px; color: #f3f4f6; cursor: pointer; user-select: none; box-sizing: border-box; }
+.histo-slide-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.histo-slide-top .ecg-family { color: #9ca3af; }
+.histo-count { font-weight: 800; font-size: 13px; background: rgba(255,255,255,.12); padding: 3px 10px; border-radius: 99px; }
+.histo-img { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.histo-img img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px; background: #fff; height: auto; width: auto; }
+.histo-zoom-btn { position: absolute; right: 6px; bottom: 6px; border: 0; border-radius: 99px; background: rgba(0,0,0,.6); color: #fff; padding: 6px 10px; cursor: pointer; }
+.histo-text h2 { margin: 0 0 4px; font-size: 18px; color: #fff; }
+.histo-text p { margin: 0; font-size: 14px; line-height: 1.45; color: #d1d5db; max-height: 9.5em; overflow-y: auto; }
+.histo-text .histo-next, .histo-hint { margin-top: 6px; font-size: 12.5px; color: #9ca3af; text-align: center; }
+.histo-hint { font-size: 15px; color: #e5e7eb; padding: 14px 0; }
+.histo-end { align-items: center; justify-content: center; text-align: center; cursor: default; }
+.histo-end .big { font-size: 64px; }
+.histo-end h2 { color: #fff; margin: 0; }
+.histo-end-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
+.histo-quiz-img { display: flex; justify-content: center; margin: 6px 0; }
+.histo-quiz-img img { max-width: 100%; max-height: 60vh; width: auto; height: auto; border-radius: 10px; }
+.histo-missed { text-align: left; margin: 10px auto; max-width: 480px; }
+.histo-missed ul { margin: 4px 0 0; padding-left: 20px; }

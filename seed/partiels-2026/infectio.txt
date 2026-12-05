@@ -1,0 +1,194 @@
+EPREUVE infectio | Infectiologie | UE3 Infectio-dermato · parasitologie-mycologie, virologie et bactériologie
+STATS 227 copies · note minimale 6 · note maximale 17,05 · moyenne 11,42 · médiane 11,5 · écart-type 2,27
+NOTE La question isolée 2 de parasitologie n'a pas été photographiée. En bactériologie, les explications marquées « Rédigé d'après le cours » ne figuraient pas sur le document de correction.
+PART Dossier progressif · Paludisme au retour de Côte d'Ivoire
+INTRO Un étudiant de 24 ans consulte aux urgences pour une fièvre à 39,5 °C évoluant depuis 48 heures, associée à des frissons, des sueurs, des céphalées diffuses et des myalgies. Il décrit également des nausées sans vomissements. Il est revenu depuis 10 jours d'un séjour de trois semaines en Côte d'Ivoire, où il a rendu visite à sa famille. Il rapporte avoir pris une chimioprophylaxie antipaludique. L'examen clinique est sans particularité. Le bilan biologique montre une thrombopénie à 85 G/L et une hémoglobine à 105 g/L, sans autre anomalie.
+Q 1 QRM [185,186,187,188] Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?
++ Le paludisme doit être recherché en urgence dans cette situation.
+- Plasmodium ovale est l'espèce responsable de la majorité des formes graves de paludisme en Afrique subsaharienne. | P. falciparum est responsable de la quasi-totalité des formes graves. P. ovale donne des accès simples et des reviviscences tardives.
+- La prise d'une chimioprophylaxie permet d'écarter le paludisme. | Aucune chimioprophylaxie n'est efficace à 100 % : elle n'écarte jamais le diagnostic.
++ Une thrombopénie est très fréquemment observée en cas d'accès palustre.
+- Plasmodium vivax est l'espèce responsable de la majorité des accès palustres en Afrique subsaharienne.
+Q 2 QRM [189,190] Concernant les examens réalisés et leur interprétation, quelle(s) proposition(s) est (sont) exacte(s) ?
++ La goutte épaisse est une technique sensible pour détecter une infection palustre.
++ Le frottis sanguin permet d'identifier l'espèce plasmodiale.
+- Le test de diagnostic rapide permet d'estimer la parasitémie. | Le TDR détecte des antigènes (HRP2, pLDH) : il est qualitatif. La parasitémie se calcule sur le frottis.
+- La sérologie palustre constitue l'examen de première intention pour confirmer un accès palustre. | La sérologie n'a aucune place dans le diagnostic d'un accès aigu (diagnostic rétrospectif, don de sang).
++ La détection d'ADN plasmodial est une technique sensible pour diagnostiquer un accès palustre.
+Q 3 QRM [191,192] Une heure et demie plus tard, l'état du patient se dégrade : confusion, fréquence respiratoire à 33/min, SpO₂ à 89 % en air ambiant. La recherche de paludisme revient positive à Plasmodium falciparum. Parasitémie estimée à 2,5 %. Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?
+- La thrombopénie à 85 G/L constitue un critère de gravité chez l'adulte. | La thrombopénie ne fait pas partie des critères de gravité.
+- La parasitémie à 2,5 % constitue un critère de gravité chez l'adulte. | Le seuil de gravité est une parasitémie > 4 %.
+- L'anémie à 105 g/L constitue un critère de gravité chez l'adulte. | Seule une anémie profonde (Hb < 70 g/L) est un critère de gravité.
++ La saturation en oxygène à 89 % constitue un critère de gravité chez l'adulte.
++ La confusion constitue un critère de gravité chez l'adulte.
+Q 4 QRM [195,196] Après une prise en charge adaptée, l'évolution est favorable. 10 mois plus tard, il consulte en médecine des voyages avant un nouveau séjour de trois semaines en Côte d'Ivoire (visite familiale). Parmi les propositions suivantes concernant la prévention du paludisme chez ce patient, laquelle (lesquelles) est (sont) exacte(s) ?
+- Un antécédent de paludisme à P. falciparum confère une immunité durable qui dispense des mesures de prévention lors d'un nouveau séjour en zone d'endémie. | L'immunité (prémunition) est partielle et se perd hors zone d'endémie. Un épisode antérieur ne protège pas.
++ L'utilisation de moustiquaires imprégnées d'insecticides est une mesure de protection personnelle antivectorielle recommandée.
++ Le port de vêtements longs est une mesure de protection personnelle antivectorielle recommandée.
+- L'utilisation d'huiles essentielles est une mesure de protection personnelle antivectorielle recommandée. | Efficacité non démontrée et trop brève. Utiliser des répulsifs recommandés (DEET, IR3535, icaridine…).
++ La doxycycline peut être proposée en chimioprophylaxie en association aux mesures de protection personnelle antivectorielle.
+! À retenir : voyageur « VFR » (visite familiale) = population à haut risque. Protection antivectorielle + chimioprophylaxie adaptée. Doxycycline : à poursuivre 4 semaines après le retour.
+Q 5 QRM [197] Au cours de cette consultation, vous abordez également les risques liés au péril fécal. Parmi les propositions suivantes concernant la prévention de parasitoses, laquelle (lesquelles) est (sont) exacte(s) ?
++ Pour limiter le risque d'anguillulose digestive : éviter de marcher pieds nus.
++ Pour limiter le risque de bilharziose : éviter de marcher dans une rivière.
+- Pour limiter le risque d'ascaridiose : éviter de s'asseoir directement dans le sable. | L'ascaridiose se transmet par ingestion d'œufs (eau, crudités souillées), pas par voie cutanée.
+- Pour limiter le risque d'ankylostomose : éviter de manger des fruits non lavés. | L'ankylostome pénètre par voie transcutanée (marche pieds nus sur sol humide).
+- Pour limiter le risque d'amoebose intestinale : éviter le contact avec les chiens errants. | L'amoebose se transmet par ingestion de kystes (eau, aliments souillés par des selles humaines).
+! À retenir : voie transcutanée (anguillule, ankylostome, bilharzie) : chaussures, éviter l'eau douce. Voie orale, péril fécal (ascaris, amibes) : hygiène des mains, eau sûre, aliments cuits ou pelés.
+Q 6 QRM [198,199] Quelques semaines après son retour, le bilan prescrit par son médecin du travail retrouve une éosinophilie à 1,3 G/L. Vous suspectez une helminthose. Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?
++ Pour la bilharziose, vous recherchez des signes fonctionnels urinaires et/ou des urines foncées.
++ Pour une oxyurose, vous recherchez un prurit anal.
+- Pour une anguillulose, vous recherchez la présence de sang dans les selles. | Anguillulose : troubles digestifs peu spécifiques, larva currens. Le sang dans les selles oriente vers une bilharziose intestinale ou une amoebose.
++ Pour un téniasis, vous recherchez une éventuelle émission de proglottis (anneaux, segments).
+- Pour une toxocarose, vous recherchez une éruption serpigineuse mobile. | L'éruption serpigineuse évoque une larva migrans cutanée ou une anguillulose. La toxocarose donne un syndrome de larva migrans viscérale.
+! À retenir : éosinophilie au retour : l'interrogatoire et la clinique orientent vers l'helminthe. Toujours penser à l'anguillulose (risque d'anguillulose maligne sous corticoïdes).
+Q 7 QRM [200] Le patient décrit l'émission d'un segment blanc, en dehors des selles, qui pourrait correspondre à un Taenia saginata. Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?
+- Taenia saginata est un parasite du porc. | Hôte intermédiaire de T. saginata : le bœuf. Le porc héberge T. solium.
++ Taenia saginata parasite l'humain via la consommation de viande crue ou peu cuite.
+- Taenia saginata peut être responsable de cysticercose humaine. | La cysticercose humaine est due à T. solium (ingestion d'œufs).
++ Taenia saginata est également appelé ver solitaire.
+- Taenia saginata infecte également les renards. | Le renard est l'hôte définitif d'Echinococcus multilocularis (échinococcose alvéolaire).
+! À retenir : T. saginata = bœuf ; T. solium = porc (seul responsable de cysticercose). Anneaux émis hors des selles, éosinophilie modérée. Traitement : praziquantel ; prévention : cuisson de la viande.
+PART Parasitologie · questions isolées
+Q 1 QRM [216] Vous suivez Mme X.A, 32 ans, pour sa deuxième grossesse. Date des dernières règles : 15 janvier 2026. Le 1er mars 2026, la sérologie de la toxoplasmose est négative en IgG et en IgM. Quelles sont les précautions à appliquer pour prévenir l'infection par Toxoplasma gondii durant la grossesse ?
++ Éviter la consommation de viande marinée, fumée ou grillée.
++ Réaliser un suivi sérologique mensuel dans le même laboratoire durant toute la grossesse, et un mois après l'accouchement.
++ Éviter les contacts directs avec les objets qui pourraient être contaminés par des excréments de chat.
++ Peler ou bien laver les fruits et légumes consommés crus.
++ Cuire la viande jusqu'au cœur du morceau.
+! Tous les items sont exacts. À retenir : femme enceinte séronégative : règles hygiéno-diététiques strictes. Viande bien cuite, crudités lavées, gants pour la litière et le jardinage. Sérologie mensuelle jusqu'à l'accouchement + contrôle à 1 mois.
+Q 3 QRM [217,218,219] Quel(s) est (sont) l'(les) item(s) exact(s) concernant Leishmania et la leishmaniose viscérale ?
++ Leishmania est un parasite unicellulaire.
+- La leishmaniose viscérale ne se trouve pas en France métropolitaine. | Elle est endémique dans le sud de la France (L. infantum, réservoir canin).
+- L'incubation de la leishmaniose viscérale est courte (1-2 semaines). | L'incubation est longue : de plusieurs semaines à plusieurs mois.
++ Les leishmanies sont observables au microscope.
+- La leishmaniose viscérale est responsable d'une hyperéosinophilie. | Protozoaire intracellulaire : pas d'éosinophilie. On observe plutôt une pancytopénie.
+! À retenir : fièvre + splénomégalie + pancytopénie. Diagnostic : myélogramme, PCR sang, sérologie. Éosinophilie = helminthes, pas protozoaires.
+PART Virologie · questions isolées
+Q 14 QRM [221] Quelle(s) est (sont) la (les) proposition(s) exacte(s) ?
++ L'enveloppe virale est un élément facultatif de la particule virale.
++ Un virus nu est en général plus résistant dans le milieu extérieur qu'un virus enveloppé.
++ Les TROD (tests rapides d'orientation diagnostique) peuvent détecter des antigènes ou des anticorps.
++ Le MPX virus, agent de la Mpox, peut se transmettre par voie sexuelle.
+- Toutes les autres propositions sont fausses.
+% 56 % de la promo a répondu exactement juste.
+Q 15 QRM [222] Quelle(s) est (sont) la (les) réponse(s) exacte(s) ?
+- 5 % des cancers humains sont associés à des agents infectieux. | 12 à 15 % des cancers humains sont associés à des agents infectieux.
++ Après une grippe, il existe une augmentation du risque d'infarctus du myocarde.
+- Une infection par le VRS pendant l'enfance est un facteur de risque de survenue d'un cancer. | Le VRS dans l'enfance est un facteur de risque d'asthme, pas de cancer.
++ Les nouveau-nés peuvent être protégés contre la bronchiolite à VRS grâce à des anticorps monoclonaux. | Nirsévimab (Beyfortus®).
+- Toutes les autres propositions sont fausses.
+% 14 % de la promo a répondu exactement juste.
+Q 16 QRM [223] Concernant l'infection à VIH :
+- Le traitement pré-exposition antirétroviral ne concerne que les homosexuels masculins.
+- Le traitement post-exposition après un AES dure 6 mois. | Le traitement post-exposition dure 1 mois.
++ Les pourcentages 95-95-95 correspondent à des objectifs de dépistage et de traitement pour éradiquer la pandémie VIH.
++ En France, tous les nouveau-nés de mères séropositives sont traités par des antirétroviraux à la naissance.
+- Toutes les autres propositions sont fausses.
+% 60 % de la promo a répondu exactement juste.
+Q 17 QRM [224] Concernant les stades de l'infection VIH :
+- La primo-infection est le plus souvent asymptomatique. | Symptomatique dans moins de 50 % des cas (correction du prof).
++ Au début de la primo-infection, la sérologie peut être négative.
++ La phase d'infection chronique peut être asymptomatique.
++ Le stade SIDA peut se manifester par des cancers.
+- Toutes les autres propositions sont fausses.
+% 51 % de la promo a répondu exactement juste.
+Q 18 QRM [225] Concernant les infections respiratoires virales :
+- Chaque année en France, plusieurs virus grippaux différents co-circulent et sont responsables des grippes dites « pandémiques ». | Ce sont les grippes saisonnières (A H1N1, A H3N2, B), pas pandémiques.
+- Le diagnostic virologique des infections virales respiratoires repose sur la sérologie. | Le diagnostic repose sur la recherche d'antigènes ou la PCR.
+- Les pandémies grippales sont liées à des réassortiments génétiques entre des virus grippaux de type B. | Réassortiments uniquement pour la grippe A.
+- Le principal antiviral contre la grippe inhibe l'entrée du virus dans les cellules cibles. | L'oseltamivir inhibe la sortie du virus (neuraminidase).
++ Toutes les autres propositions sont fausses.
+% 44 % de la promo a répondu exactement juste.
+Q 19 QRM [226] Concernant le virus de l'hépatite B :
+- L'hépatite B chez un nouveau-né d'une mère porteuse chronique du VHB devient chronique dans 10 % des cas. | Chez le nouveau-né, l'hépatite B devient chronique dans 90 % des cas.
+- Pour diminuer la transmission materno-fœtale de l'hépatite B, on peut être amené à traiter la femme enceinte avec un vaccin anti-hépatite B. | On prévient la transmission par la sérovaccination du nouveau-né à la naissance (et un antiviral chez la mère si la charge virale est élevée), pas en vaccinant la mère enceinte. (Rédigé d'après le cours.)
+- Le profil sérologique suivant : Ag HBs négatif, Ac anti-HBs positif, Ac anti-HBc positif correspond à un patient qui a une hépatite B chronique. | Ag HBs négatif, anti-HBs et anti-HBc positifs : hépatite B guérie.
+- Le traitement antiviral contre le virus de l'hépatite B permet l'éradication du virus de l'organisme. | Le traitement ne permet pas l'éradication : l'ADN viral persiste dans le foie (ADNccc).
++ Toutes les autres propositions sont fausses.
+% 17 % de la promo a répondu exactement juste.
+Q 20 QRM [227] Concernant les hépatites virales :
+- Les traitements antiviraux contre le VHC permettent de guérir moins de 50 % des hépatites virales C chroniques. | Les antiviraux à action directe guérissent presque 100 % des hépatites C chroniques.
++ On peut se contaminer avec le virus de l'hépatite E en mangeant des viandes pas assez cuites.
++ L'hépatite A peut se transmettre par voie sexuelle.
++ Le vaccin contre l'hépatite A est recommandé chez les voyageurs.
+- Toutes les autres propositions sont fausses.
+% 27 % de la promo a répondu exactement juste.
+Q 21 QRM [228] Concernant l'herpes simplex :
++ La mise en évidence d'une infection initiale non primaire à HSV1 (herpes simplex de type 1) chez un patient signifie que ce patient est également infecté par HSV2. | Infection initiale non primaire = premier épisode à un type d'HSV chez un patient qui a déjà des anticorps contre l'autre type. (Rédigé d'après le cours.)
++ La détection par PCR de l'ADN de l'herpes simplex dans les ulcérations ou les vésicules est le test le plus sensible pour confirmer le diagnostic.
++ Chez une femme enceinte, c'est une primo-infection herpétique génitale en fin de grossesse qui est le plus à risque d'herpès néonatal.
++ L'ADN polymérase des virus herpès est la cible de l'aciclovir et du valaciclovir.
+- Toutes les autres réponses sont fausses.
+% 35 % de la promo a répondu exactement juste.
+PART Bactériologie · dossier furoncle
+AUTHORS Document de correction : Sandrine Boisset, Yvan Caspar, Max Maurin
+Q 1 QROC [229] Quelle bactérie est le plus fréquemment responsable d'un furoncle ? Écrire le nom complet de la bactérie en latin.
+= Staphylococcus aureus
+! Réponses incomplètes non acceptées : « S. aureus » ou « staphylocoque doré » ne comptent pas.
+Q 2 QRM [229,231] Concernant la prise en charge au laboratoire d'un prélèvement issu d'un furoncle, quelles propositions sont exactes ?
+- Un examen cytologique avec dénombrement des leucocytes par mL est réalisé. | Pas de dénombrement des leucocytes pour un pus cutané (réservé aux liquides : urines, LCS…). (Rédigé d'après le cours.)
++ Un examen microscopique direct après coloration de Gram est réalisé.
++ Les milieux de culture utilisés peuvent par exemple associer une gélose chromogène sélective des cocci à Gram positif et une gélose au sang pour permettre la croissance de la bactérie suspectée.
+- Les milieux de culture sont incubés à 25 °C. | Incubation à 35-37 °C. (Rédigé d'après le cours.)
+- L'identification bactérienne peut être réalisée par spectrométrie de masse MALDI-TOF et transmise au prescripteur dans un délai minimal de 48 heures après la prise en charge du prélèvement. | Le MALDI-TOF identifie la bactérie en quelques minutes à partir des colonies : résultat en 24 h environ. (Rédigé d'après le cours.)
+Q 3 QRM [230,232,233] Une souche de Staphylococcus aureus est identifiée et l'antibiogramme présenté ci-dessous est obtenu.
+TABLE Antibiotique|Technique|Résultat|CMI
+TABLE Oxacilline||Résistant|
+TABLE Céfoxitine|Diffusion|Résistant|
+TABLE Kanamycine|CMI liquide|Résistant|> 32 mg/L
+TABLE Tobramycine|CMI liquide|Résistant|> 4 mg/L
+TABLE Gentamicine|CMI liquide|Résistant|> 4 mg/L
+TABLE Tétracycline|Diffusion|Sensible|
+TABLE Érythromycine|CMI liquide|Sensible|< 0,25 mg/L
+TABLE Clindamycine|CMI liquide|Sensible|< 0,25 mg/L
+TABLE Pristinamycine|Diffusion|Sensible|
+TABLE Daptomycine|CMI liquide|Sensible|0,5 mg/L
+TABLE Teicoplanine|CMI liquide|Sensible|< 0,5 mg/L
+TABLE Vancomycine|CMI liquide|Sensible|1 mg/L
+TABLE Rifampicine|Diffusion|Sensible|
+TABLE Triméthoprime-sulfaméthoxazole|CMI liquide|Résistant|> 4/76 mg/L
+TABLE Ciprofloxacine|CMI liquide|Intermédiaire|< 0,5 mg/L
++ Le résultat de la céfoxitine permet d'interpréter le résultat de l'oxacilline. | La céfoxitine (diffusion) est le marqueur de la résistance à la méticilline (oxacilline). (Rédigé d'après le cours.)
++ Le profil de résistance présenté correspond à celui d'un SARM. | Résistance à l'oxacilline / céfoxitine = SARM. (Rédigé d'après le cours.)
+- Ce staphylocoque est résistant à la famille des macrolides. | Érythromycine et clindamycine sensibles. (Rédigé d'après le cours.)
++ La ciprofloxacine doit être interprétée comme sensible à forte posologie. | Selon l'EUCAST, « I » se lit « sensible à forte posologie ». (Rédigé d'après le cours.)
++ La vancomycine et la teicoplanine appartiennent à la famille des glycopeptides.
+Q 4 QRM [233,234] Concernant les infections à Staphylococcus aureus, quelles propositions sont exactes ?
+- S. aureus est exclusivement responsable d'infections communautaires. | S. aureus est aussi une cause majeure d'infections associées aux soins. (Rédigé d'après le cours.)
++ S. aureus peut être responsable de bactériémies et d'endocardites infectieuses.
++ S. aureus peut être responsable d'infections sur matériel médical (pacemaker, prothèse, cathéter), notamment grâce à sa capacité à former un biofilm.
++ Certaines manifestations pathologiques sont dues aux toxines produites par S. aureus, plutôt qu'à une infection invasive par la bactérie elle-même, comme dans les toxi-infections alimentaires liées aux entérotoxines.
++ La mise en évidence de S. aureus dans un seul flacon d'hémoculture positif suffit généralement à considérer le résultat comme cliniquement significatif, compte tenu du caractère pathogène de cette bactérie.
+Q 5 QRM [234,235,236] Les recommandations françaises de la HAS mentionnent la clindamycine dans la prise en charge de certaines infections cutanées, dont les abcès et les furoncles compliqués. Quelles propositions concernant cet antibiotique sont exactes ?
++ La clindamycine appartient à la famille des lincosamides.
++ Son mécanisme d'action repose sur l'inhibition de la synthèse protéique bactérienne par fixation sur la sous-unité ribosomique 50S.
+- La clindamycine peut être inactivée par une bêta-lactamase bactérienne. | Les bêta-lactamases n'inactivent que les bêta-lactamines. (Rédigé d'après le cours.)
++ La clindamycine est un antibiotique bactériostatique.
+- Son mécanisme d'action repose sur l'inhibition de la réplication de l'ADN des bactéries par fixation sur les topoisomérases bactériennes. | C'est le mécanisme des fluoroquinolones. (Rédigé d'après le cours.)
+Q 6 QRM [236,237] Un traitement par clindamycine 600 mg × 3 par jour pendant 7 jours est prescrit au patient. Six jours plus tard, le patient reconsulte son médecin généraliste car il présente des diarrhées profuses depuis la veille au soir, sans fièvre ni autres manifestations cliniques. À l'interrogatoire, il déclare avoir mangé deux jours plus tôt au restaurant des œufs mimosas, un steak haché et un tiramisu et avoir fait un barbecue avec des amis la veille à midi, au cours duquel il a mangé des brochettes de poulet. Le patient n'a pas connaissance d'autres personnes ayant des symptômes similaires parmi les participants aux mêmes repas. Il n'a pas voyagé récemment. Au vu des repas et du tableau clinique, quelle(s) bactérie(s) pourrai(en)t être responsable(s) des symptômes de ce patient ?
+- Vibrio cholerae | Le choléra suppose un séjour en zone d'endémie ; le patient n'a pas voyagé. (Rédigé d'après le cours.)
++ Salmonella enterica | Œufs (œufs mimosas, tiramisu), volaille. (Rédigé d'après le cours.)
++ Escherichia coli | Steak haché (E. coli entérohémorragique). (Rédigé d'après le cours.)
++ Campylobacter jejuni | Volaille (brochettes de poulet). (Rédigé d'après le cours.)
+- Pseudomonas aeruginosa | Pas un agent de diarrhée alimentaire. (Rédigé d'après le cours.)
+Q 7 QROC [237,238] Au vu du traitement précédemment administré au patient, quelle autre espèce bactérienne faut-il rechercher ?
+= Clostridioides difficile ; Clostridium difficile ; C. difficile
+Q 8 QRM [238,239,240] Quelle(s) est (sont) la (les) proposition(s) vraie(s) concernant Clostridioides difficile ?
++ Il s'agit d'une bactérie sporulée.
+- Il s'agit d'une bactérie aéro-anaérobie. | Anaérobie stricte. (Rédigé d'après le cours.)
+- Il s'agit d'une bactérie spiralée. | Bacille à Gram positif. (Rédigé d'après le cours.)
+- Il s'agit d'une entérobactérie. | Les entérobactéries sont des bacilles à Gram négatif aéro-anaérobies. (Rédigé d'après le cours.)
+- Il s'agit d'une bactérie psychrophile. | Pas psychrophile (c'est le cas de Listeria, Yersinia). (Rédigé d'après le cours.)
+Q 9 QRM [240,241,242] Quelle(s) est (sont) la (les) proposition(s) vraie(s) concernant les aspects morphologiques de ces bactéries pathogènes observables au microscope après coloration de Gram ?
++ Clostridioides difficile est un bacille Gram positif.
+- Campylobacter jejuni n'est pas colorable par la coloration de Gram. | Campylobacter est un bacille à Gram négatif incurvé (spiralé), bien colorable. (Rédigé d'après le cours.)
++ Vibrio cholerae est un bacille Gram négatif.
+- Salmonella enterica est un cocci Gram négatif. | Salmonella est un bacille à Gram négatif (entérobactérie). (Rédigé d'après le cours.)
++ Escherichia coli est un bacille Gram négatif.
+Q 10 QRM [241,242] Comment le diagnostic microbiologique d'infection à C. difficile peut-il être réalisé ?
+- Antigénurie
++ Recherche d'antigène dans les selles
++ Détection de toxine dans les selles
+- Sérologie
+- Culture sur gélose Hektoen | La gélose Hektoen sert aux salmonelles et shigelles. (Rédigé d'après le cours.)

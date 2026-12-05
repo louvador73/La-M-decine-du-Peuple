@@ -90,7 +90,7 @@ export function Layout() {
     document.addEventListener("keydown", esc);
     return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", esc); };
   }, [trainOpen]);
-  const active = (to: string, isActive: boolean) => isActive || (to === "/libre" && TRAINING_PATHS.includes(pathname))
+  const active = (to: string, isActive: boolean) => isActive || (to === "/libre" && TRAINING_PATHS.some((p) => pathname === p || pathname.startsWith(p + "/")))
     || (to === "/classement" && (STANDINGS_PATHS.includes(pathname) || pathname.startsWith("/duel/")))
     || (to === "/outils" && pathname.startsWith("/outils"));
   return (
