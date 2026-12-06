@@ -24,16 +24,17 @@ const ICON: Record<string, ReactNode> = {
   "/admin": <><circle cx="12" cy="12" r="3" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" /></>,
 };
 
-// Navigation en 4 onglets (05/12, étape 3 de l'allègement) : Pass, Communauté et Boutique passent dans « Moi »,
+// Navigation allégée (05/12, étape 3) : le Pass reste un onglet (demande de Lounis) ; Communauté et Boutique passent dans « Moi »,
 // Fiches et Outils dans « Cours ».
 const LINKS: [string, string][] = [
   ["/", "Accueil"],
+  ["/parcours", "Pass"],
   ["/libre", "S'entraîner"],
   ["/fiches", "Cours"],
   ["/moi", "Moi"],
 ];
 // Pages rangées sous « Moi » : l'onglet reste allumé quand on y est.
-const ME_PATHS = ["/moi", "/parcours", "/classement", "/rangs", "/succes", "/progression", "/boutique", "/soutenir", "/retours", "/mot-de-passe", "/recap", "/joueur"];
+const ME_PATHS = ["/moi", "/classement", "/rangs", "/succes", "/progression", "/boutique", "/soutenir", "/retours", "/mot-de-passe", "/recap", "/joueur"];
 
 
 function useMedia(query: string): boolean {
@@ -126,7 +127,7 @@ export function Layout() {
             </div>
           ) : (
             <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => (active(to, isActive) ? "active" : "")}>
-              <NavIcon to={to} /><span className="nav-label">{label}</span>
+              <NavIcon to={to} /><span className="nav-label">{navLabel(to, label)}</span>
             </NavLink>
           ))}
           {canEdit && <NavLink to="/admin"><NavIcon to="/admin" /><span className="nav-label">Admin</span></NavLink>}
