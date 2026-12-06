@@ -486,7 +486,7 @@ function check(cond, msg) {
     check(true, "saison 2 : écran d'ouverture avec le choix du camp, repoussable");
     await page.waitForTimeout(1500); // la page d'accueil finit de charger (bibliothèque, progression) avant la mesure du cache
     page.on("request", onRequest);
-    await page.click(".nav >> text=Moi"); await page.click(".me-row[href='/parcours']");
+    await page.click(".nav >> text=Pass");
     await page.waitForSelector(".pass-zone");
     check(await page.locator(".pass-zone").count() === 5 && await page.isVisible(".pass-zone[data-zone='1'] >> text=Trachée")
       && await page.isVisible(".pass-zone[data-zone='5'] >> text=Moelle osseuse"), "pass de combat : carte en 5 zones (Trachée → Moelle osseuse)");
@@ -522,7 +522,7 @@ function check(cond, msg) {
       "classement : score des équipes en haut de Communauté, pseudo des joueurs à la couleur de leur camp");
     await shot("12b-classement-equipes");
     meProfile.promo_id = promoBefore;
-    await page.click(".nav >> text=Moi"); await page.click(".me-row[href='/parcours']");
+    await page.click(".nav >> text=Pass");
     await page.waitForSelector(".pass-zone");
     page.on("request", onRequest);
     await page.click(".nav >> text=Accueil");

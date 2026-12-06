@@ -13,7 +13,6 @@ export default function MePage() {
   const p2 = info?.exempt === "p2";
   const groups: [string, Row[]][] = [
     ["Ma progression", [
-      ["/parcours", p2 ? "Parcours" : "Pass de combat", "Paliers et récompenses de la saison"],
       ["/progression", "Statistiques", "Réussite par matière, ancrage"],
       ["/succes", "Succès", "Tes badges à collectionner"],
       ["/rangs", "Mon rang", "Ton grade et ton XP"],
