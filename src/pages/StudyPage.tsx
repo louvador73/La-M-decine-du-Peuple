@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { caseQuestions } from "../api/content";
 import { useAuth } from "../auth/AuthProvider";
@@ -51,6 +51,9 @@ const sepiNum = (name: string) => Number(/SEPI\s*(\d+)/i.exec(name)?.[1] ?? 99);
 
 // S'entraîner : on choisit la matière, l'origine des QCM, puis QCM simples ou dossiers progressifs ;
 // pour les QCM, le SEPI, la difficulté et la façon de faire la session. /libre?examen=1 arrive en mode examen chronométré.
+type Stage = "ue" | "source" | "format" | "sepi" | "difficulty";
+const STAGES: Stage[] = ["ue", "source", "format", "sepi", "difficulty"];
+
 export function StudyPage() {
   const { lib, error: e1 } = useLibrary();
   const { progress, error: e2, reload } = useProgress();
@@ -60,6 +63,11 @@ export function StudyPage() {
   // Retour d'un dossier : on retrouve la matière, l'origine et le format choisis avant (état de navigation).
   const back = (useLocation().state as { train?: Partial<Config> } | null)?.train;
   const [cfg, setCfg] = useState<Config>(() => (params.get("examen") ? { ...DEFAULTS, exam: true, timed: true } : { ...DEFAULTS, ...back }));
+  // Étapes dévoilées une à une (06/12, demande de Lounis) : une étape n'apparaît qu'une fois la précédente choisie.
+  // Retour d'un dossier : matière, origine et format sont déjà choisis.
+  const [picked, setPicked] = useState<Record<Stage, boolean>>(() => ({
+    ue: !!back?.ueId, source: !!back?.sourceId, format: !!back?.format, sepi: !!back?.sepiId, difficulty: !!back?.difficulty,
+  }));
   const mode = cfg.exam ? "colle" : "libre";
   const [running, setRunning] = useState<Question[] | null>(null);
   const [runLabel, setRunLabel] = useState<string | undefined>(undefined);
@@ -159,6 +167,16 @@ export function StudyPage() {
   }
 
   const set = (p: Partial<Config>) => setCfg((c) => ({ ...c, ...p }));
+  // Choisir une étape la valide et referme les suivantes (leur choix dépend de celle-ci).
+  const pick = (stage: Stage, p: Partial<Config>) => {
+    set(p);
+    setPicked((x) => {
+      const next = { ...x };
+      STAGES.slice(STAGES.indexOf(stage) + 1).forEach((k) => { next[k] = false; });
+      next[stage] = true;
+      return next;
+    });
+  };
   const size = cfg.count ? Math.min(cfg.count, pool.length) : pool.length;
   const ueName = cfg.ueId === "all" ? null : lib.tagById.get(cfg.ueId)?.name ?? null;
   // « Cardio · SEPI 3 » → « SEPI 3 » ; un tag sans numéro (« Infectio · Poly des profs ») garde son nom après le « · ».
@@ -193,6 +211,9 @@ export function StudyPage() {
     const qs = inUe.filter((q) => has(q, id));
     return qs.filter((q) => !q.case_id).length + new Set(qs.filter((q) => q.case_id).map((q) => q.case_id)).size;
   };
+  // Étape absente (pas de SEPI, pas de difficulté) = déjà franchie.
+  const sepiDone = picked.sepi || (sepis.length === 0 && caseOnlySepis.length === 0);
+  const levelDone = sepiDone && (picked.difficulty || levels.length === 0);
   let step = 0;
 
   return (
@@ -228,8 +249,8 @@ export function StudyPage() {
             {[{ id: "all", name: null as string | null, label: "Toutes", n: all.filter((q) => !q.case_id).length },
               ...ues.map((t) => ({ id: t.id, name: t.name as string | null, label: t.name, n: countWith(all.filter((q) => !q.case_id), t.id) }))]
               .map((u) => (
-                <button type="button" key={u.id} className={"subject-tile" + (cfg.ueId === u.id ? " on" : "")} aria-pressed={cfg.ueId === u.id}
-                  onClick={() => set({ ueId: u.id, sourceId: "all", sepiId: "all", difficulty: "all", annaleId: "" })}>
+                <button type="button" key={u.id} className={"subject-tile" + (picked.ue && cfg.ueId === u.id ? " on" : "")} aria-pressed={picked.ue && cfg.ueId === u.id}
+                  onClick={() => pick("ue", { ueId: u.id, sourceId: "all", sepiId: "all", difficulty: "all", annaleId: "" })}>
                   <SubjectIcon name={u.name} />
                   <span className="subject-name">{u.label}</span>
                   <span className="muted small">{u.n > 0 ? plural(u.n, "QCM") : plural(new Set(all.filter((q) => q.case_id && has(q, u.id)).map((q) => q.case_id)).size, "dossier")}</span>
@@ -238,26 +259,26 @@ export function StudyPage() {
           </div>
         </Step>
 
-        <Step n={++step} title="Origine">
+        {picked.ue && <Step n={++step} title="Origine">
           <div className="pick-row">
-            <Pick on={cfg.sourceId === "all"} icon="📚" label="Toutes" onClick={() => set({ sourceId: "all", sepiId: "all", difficulty: "all", annaleId: "" })} />
+            <Pick on={picked.source && cfg.sourceId === "all"} icon="📚" label="Toutes" onClick={() => pick("source", { sourceId: "all", sepiId: "all", difficulty: "all", annaleId: "" })} />
             {sources.filter((t) => sourceCount(t.id) > 0 || cfg.sourceId === t.id).map((t) => {
               const info = sourceInfo(t.name);
-              return <Pick key={t.id} on={cfg.sourceId === t.id} icon={info.icon} label={info.label} hint={info.hint}
-                onClick={() => set({ sourceId: t.id, sepiId: "all", difficulty: "all", annaleId: "" })} />;
+              return <Pick key={t.id} on={picked.source && cfg.sourceId === t.id} icon={info.icon} label={info.label} hint={info.hint}
+                onClick={() => pick("source", { sourceId: t.id, sepiId: "all", difficulty: "all", annaleId: "" })} />;
             })}
           </div>
-        </Step>
+        </Step>}
 
-        <Step n={++step} title="Format">
+        {picked.ue && picked.source && <><Step n={++step} title="Format">
           <div className="pick-row">
-            <Pick on={cfg.format === "qcm"} icon="✅" label="QCM" hint={plural(single.length, "QCM isolé")} onClick={() => set({ format: "qcm" })} />
-            {annales.length > 0 && <Pick on={cfg.format === "annales"} icon="📝" label="Annales par sujet" hint={plural(annales.length, "sujet")} onClick={() => set({ format: "annales" })} />}
-            <Pick on={cfg.format === "dossiers"} icon="🩺" label="Dossiers progressifs" hint={plural(dossiers.length, "dossier")} onClick={() => set({ format: "dossiers" })} />
+            <Pick on={picked.format && cfg.format === "qcm"} icon="✅" label="QCM" hint={plural(single.length, "QCM isolé")} onClick={() => pick("format", { format: "qcm" })} />
+            {annales.length > 0 && <Pick on={picked.format && cfg.format === "annales"} icon="📝" label="Annales par sujet" hint={plural(annales.length, "sujet")} onClick={() => pick("format", { format: "annales" })} />}
+            <Pick on={picked.format && cfg.format === "dossiers"} icon="🩺" label="Dossiers progressifs" hint={plural(dossiers.length, "dossier")} onClick={() => pick("format", { format: "dossiers" })} />
           </div>
         </Step>
 
-        {cfg.format === "annales" ? <>
+        {picked.format && (cfg.format === "annales" ? <>
           <Step n={++step} title="Annales">
             {annales.length === 0 ? <p className="muted">Aucune annale pour ces choix.</p> : (
               <div className="train-cases">
@@ -323,8 +344,8 @@ export function StudyPage() {
             <Step n={++step} title="SEPI">
               <div className="chips">
                 {[["all", "Tous", single.length] as const, ...sepis.map((t) => [t.id, sepiLabel(t), countWith(single, t.id)] as const)].map(([id, name, n]) => (
-                  <button type="button" key={id} className={"chip" + (cfg.sepiId === id ? " on" : "")} aria-pressed={cfg.sepiId === id}
-                    onClick={() => set({ sepiId: id, difficulty: "all" })}>
+                  <button type="button" key={id} className={"chip" + (picked.sepi && cfg.sepiId === id ? " on" : "")} aria-pressed={picked.sepi && cfg.sepiId === id}
+                    onClick={() => pick("sepi", { sepiId: id, difficulty: "all" })}>
                     {name} <span className="muted small">· {n}</span>
                   </button>
                 ))}
@@ -332,21 +353,21 @@ export function StudyPage() {
               {caseOnlySepis.length > 0 && (
                 <p className="muted small case-only-sepis">
                   En dossiers progressifs seulement : {caseOnlySepis.map((x) => `${sepiLabel(x.tag)} (${plural(x.cases, "dossier")})`).join(", ")}.{" "}
-                  <button type="button" className="linklike" onClick={() => set({ format: "dossiers" })}>Voir les dossiers ›</button>
+                  <button type="button" className="linklike" onClick={() => pick("format", { format: "dossiers" })}>Voir les dossiers ›</button>
                 </p>
               )}
             </Step>
           )}
 
-          {levels.length > 0 && (
+          {sepiDone && levels.length > 0 && (
             <Step n={++step} title="Difficulté">
               <div className="chips level-chips">
                 {[["all", "Toutes", inSepi.length] as const,
                   ...levels.map((t) => [t.id, `${LEVEL_ICON[t.name] ?? ""} ${t.name}`.trim(), countWith(inSepi, t.id)] as const)]
                   .filter(([id, , n]) => n > 0 || id === cfg.difficulty || id === "all")
                   .map(([id, name, n]) => (
-                    <button type="button" key={id} className={"chip" + (cfg.difficulty === id ? " on" : "")}
-                      aria-pressed={cfg.difficulty === id} onClick={() => set({ difficulty: id })}>
+                    <button type="button" key={id} className={"chip" + (picked.difficulty && cfg.difficulty === id ? " on" : "")}
+                      aria-pressed={picked.difficulty && cfg.difficulty === id} onClick={() => pick("difficulty", { difficulty: id })}>
                       {name} <span className="muted small">· {n}</span>
                     </button>
                   ))}
@@ -354,7 +375,7 @@ export function StudyPage() {
             </Step>
           )}
 
-          <Step n={++step} title="Ta session">
+          {levelDone && <><Step n={++step} title="Ta session">
             <div className="settings">
               <div className="setting-label">Correction</div>
               <Chips value={cfg.exam ? 1 : 0} onChange={(v) => set({ exam: v === 1 })} options={[
@@ -385,16 +406,21 @@ export function StudyPage() {
             <button type="button" className="btn primary block start-btn chunky" disabled={!size} onClick={start}>
               {size ? `Commencer (${plural(size, "QCM")})` : "Aucun QCM avec ces filtres"}
             </button>
-          </div>
-        </>}
+          </div></>}
+        </>)}</>}
       </div>
     </>
   );
 }
 
 function Step({ n, title, children }: { n: number; title: string; children: ReactNode }) {
+  // Une étape qui vient d'apparaître glisse dans l'écran (utile sur téléphone, où elle serait sous le pli).
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (n > 1) ref.current?.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <section className="train-step">
+    <section className="train-step" ref={ref}>
       <h3><span className="step">{n}</span> {title}</h3>
       {children}
     </section>

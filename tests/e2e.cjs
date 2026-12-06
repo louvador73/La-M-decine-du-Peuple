@@ -1,6 +1,26 @@
 // Parcours complet dans un vrai navigateur, contre le faux Supabase en mémoire.
 // Usage : npm run build:test && node tests/e2e.cjs [dossier-captures]
 const { chromium } = require("playwright");
+
+// S'entraîner → QCM : les étapes se dévoilent une à une (06/12). trainTo choisit la valeur par défaut
+// (« Toutes », « QCM », « Tous »…) de chaque étape pas encore choisie, jusqu'à l'étape demandée incluse.
+const TRAIN_STAGES = [
+  ["ue", ".train-step:has(h3:has-text('Matière'))", ".subject-tile", ".subject-tile.on"],
+  ["source", ".train-step:has(h3:has-text('Origine'))", ".pick", ".pick.on"],
+  ["format", ".train-step:has(h3:has-text('Format'))", ".pick:has-text('QCM') >> nth=0", ".pick.on"],
+  ["sepi", ".train-step:has(h3:has-text('SEPI'))", ".chip", ".chip.on"],
+  ["difficulty", ".train-step:has(h3:has-text('Difficulté'))", ".chip", ".chip.on"],
+];
+async function trainTo(page, upto = "difficulty") {
+  await page.waitForSelector(".subject-grid");
+  for (const [name, step, option, chosen] of TRAIN_STAGES) {
+    await page.waitForTimeout(80);
+    const s = page.locator(step);
+    if (await s.count() && !(await s.locator(chosen).count())) await s.locator(option).first().click();
+    if (name === upto) break;
+  }
+  await page.waitForTimeout(80);
+}
 const { spawn } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -202,6 +222,9 @@ function check(cond, msg) {
       backend.db.questions.filter((q) => !q.case_id).slice(0, 2).forEach((q) => backend.db.question_tags.push({ question_id: q.id, tag_id: facile.id }));
     }
     await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
+    await trainTo(page, "source");
+    check(!(await page.isVisible(".train-step:has(h3:has-text('SEPI'))")) && !(await page.isVisible("text=Commencer (")), "S'entraîner : les SEPI n'apparaissent qu'une fois le format choisi");
+    await trainTo(page);
     await page.waitForSelector(".level-chips");
     check(!(await page.isVisible(".level-chips button:has-text('Difficile')")), "difficulté : un niveau sans QCM n'est pas proposé");
     await page.click(".level-chips button:has-text('Facile')");
@@ -221,7 +244,9 @@ function check(cond, msg) {
     }
     await page.reload();
     await page.waitForSelector(".subject-grid");
+    await trainTo(page, "format");
     await page.click(".train-step:has(h3:has-text('SEPI')) .chip:has-text('Cardio · SEPI 4')");
+    await trainTo(page);
     await page.waitForSelector("text=Commencer (3 QCM)");
     check(true, "filtre par SEPI : 3 QCM ECG");
     if (!(await page.isVisible("button.chip:text-is('Réponses multiples')"))) await page.click("summary:has-text(\"Plus d'options\")");
@@ -273,7 +298,7 @@ function check(cond, msg) {
     // « Passer » : un QCM laissé de côté n'est pas enregistré (ni réponse fausse, ni XP)
     {
       const before = backend.db.attempts.length;
-      await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
+      await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')"); await trainTo(page);
       await page.click("button:has-text('Commencer (')"); // sélection ECG gardée
       await page.waitForSelector(".session-head");
       const n = Number((await page.textContent(".session-head .muted")).split("/")[1]);
@@ -291,7 +316,7 @@ function check(cond, msg) {
       const before = backend.db.attempts.length;
       // La suite du parcours compte les réponses du jour : on remet l'état d'avant après ce test.
       const savedCards = JSON.parse(JSON.stringify(backend.db.cards));
-      await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
+      await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')"); await trainTo(page);
       await page.click("button:has-text('Commencer (')");
       await page.waitForSelector(".session-head");
       await page.click(".opt >> nth=0");
@@ -312,7 +337,7 @@ function check(cond, msg) {
       const savedCards = JSON.parse(JSON.stringify(backend.db.cards));
       const inAncrage = () => backend.db.cards.filter((c) => c.state === "ancrage").length;
       const ancrageBefore = inAncrage();
-      await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
+      await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')"); await trainTo(page);
       await page.click("button:has-text('Commencer (')");
       await page.waitForSelector(".session-head");
       await page.click(".opt >> nth=0");
@@ -338,8 +363,9 @@ function check(cond, msg) {
       await page.reload(); // le porte-monnaie est gardé 2 minutes en mémoire
     }
     // QROC : tolérance aux accents et majuscules
-    await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
+    await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')"); await trainTo(page, "format");
     await page.click(".train-step:has(h3:has-text('SEPI')) .chip >> nth=0");
+    await trainTo(page);
     if (!(await page.isVisible("button.chip:text-is('Réponses multiples')"))) await page.click("summary:has-text(\"Plus d'options\")");
     await page.click("button.chip:has-text('QROC')");
     await page.click("text=Commencer (1 QCM)");
@@ -357,7 +383,7 @@ function check(cond, msg) {
     await page.click(".nav >> text=S'entraîner");
     check((await page.locator(".nav-sub .nav-sub-name").allTextContents()).join() === "QCM,Flashcards,Ancrage,Partiels,Duels",
       "S'entraîner : sous-menu QCM, Flashcards, Ancrage, Partiels et Duels");
-    await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
+    await page.click(".nav-sub .nav-sub-name:text-is('QCM')"); await trainTo(page);
     if (!(await page.isVisible("button.chip:text-is('Réponses multiples')"))) await page.click("summary:has-text(\"Plus d'options\")");
     await page.click("button.chip:text-is('Réponses multiples')");
     await page.click("button.chip:text-is('Mode examen (à la fin)')");
@@ -386,7 +412,7 @@ function check(cond, msg) {
       await page.waitForSelector(".quests");
       const before = backend.db.attempts.length;
       const savedCards = JSON.parse(JSON.stringify(backend.db.cards));
-      await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
+      await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')"); await trainTo(page);
       check(!(await page.isVisible(".resume-card")), "pas de session en cours au départ");
       await page.click("button:has-text('Commencer (')");
       await page.waitForSelector(".session-head");
@@ -400,7 +426,7 @@ function check(cond, msg) {
       if (await page.locator(".opt").count()) await page.click(".opt >> nth=0"); else await page.fill(".qroc-input", "test");
       await page.click(".nav >> text=Accueil");
       await page.waitForSelector(".quests");
-      await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
+      await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')"); await trainTo(page);
       await page.waitForSelector(".resume-card");
       check((await page.textContent(".resume-card")).includes(`1 / ${total} QCM faits`), "S'entraîner : session en cours proposée (1 QCM fait)");
       await shot("09b-reprendre-session");
@@ -554,7 +580,7 @@ function check(cond, msg) {
     await page.waitForSelector(".badge:has-text('Ancrage')");
     check(true, "le bouton de l'accueil lance directement l'ancrage");
     await page.click("text=Quitter");
-    await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
+    await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')"); await trainTo(page);
     await page.click(".train-tabs >> text=Ancrage");
     await page.waitForSelector("text=Réviser maintenant");
     await shot("13-ancrage");
@@ -738,7 +764,7 @@ function check(cond, msg) {
     dp.no_ancrage = true; // dossier sans ancrage (TD de LCA), vérifié plus bas
     backend.db.questions.push(extraQ);
     backend.db.question_tags.push({ question_id: extraQ.id, tag_id: ueCardio.id });
-    await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')");
+    await page.click(".nav >> text=S'entraîner"); await page.click(".nav-sub .nav-sub-name:text-is('QCM')"); await trainTo(page);
     await page.goto(`${BASE}/dossiers`);
     await page.waitForSelector(".case-group-title:has-text('UE 2 - Cardio')");
     check(await page.isVisible(".case-group-title:has-text('Autres')"), "dossiers rangés par matière (dossier sans UE dans « Autres »)");
@@ -746,6 +772,7 @@ function check(cond, msg) {
     check(await page.locator(".case-tile").count() === 1 && await page.isVisible(".case-tile:has-text('Syncope')"), "filtre des dossiers par matière");
     // S'entraîner → Format « Dossiers progressifs » : liste des dossiers, ouverture directe, « Retour » garde les choix.
     await page.goto(`${BASE}/libre`);
+    await trainTo(page, "source");
     await page.click(".pick:has-text('Dossiers progressifs')");
     await page.waitForSelector(".train-case");
     await shot("06c-entrainer-dossiers");
@@ -762,6 +789,7 @@ function check(cond, msg) {
       const iso = backend.db.questions.filter((q) => !q.case_id).slice(0, 3);
       iso.forEach((q) => backend.db.question_tags.push({ question_id: q.id, tag_id: sqi.id }));
       await page.goto(`${BASE}/libre`); await page.reload();
+      await trainTo(page, "source");
       await page.click(".pick:has-text('Annales par sujet')");
       await page.waitForSelector(".train-case:has-text('SQI Test 2022')");
       check(/3 QCM/.test(await page.textContent(".train-case:has-text('SQI Test 2022')")), "annales par sujet : nombre de QCM de l'annale");
@@ -1879,6 +1907,7 @@ function check(cond, msg) {
     // Bureau
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(`${BASE}/libre`);
+    await trainTo(page);
     await page.click("button:has-text('Commencer')");
     await page.waitForSelector(".session-head");
     // L'ordre est tiré au hasard : la première question peut être une QROC (sans propositions à cocher).
