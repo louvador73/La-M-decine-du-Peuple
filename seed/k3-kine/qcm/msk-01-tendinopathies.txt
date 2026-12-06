@@ -1,0 +1,90 @@
+# SQI
+% Facile
+Q* Quel score d'évaluation est spécifique de la tendinopathie d'Achille ?
++ Le VISA-A | Vrai : le cours l'associe au Royal London test.
+- Le VISA-P | Faux : il évalue la tendinopathie patellaire.
+- Le VISA-G | Faux : il évalue la tendinopathie glutéale.
+- Le Foot Function Index | Faux : il sert pour la douleur plantaire du talon.
+- La Tampa scale | Faux : elle mesure la kinésiophobie.
+! VISA-A Achille, VISA-P patellaire, VISA-G glutéale.
+Q* Quel test clinique est proposé pour le syndrome de la bandelette ilio-tibiale ?
++ Le test de Noble | Vrai : c'est le test cité par le cours.
+- Le test du treuil | Faux : il concerne l'aponévrose plantaire.
+- Le Royal London test | Faux : il concerne le tendon d'Achille.
+- Le FADDIR résisté | Faux : il concerne la tendinopathie glutéale.
+- Le test de Thompson | Faux : il n'est pas cité dans ce cours.
+! Bandelette ilio-tibiale : test de Noble.
+Q Concernant la composition du tendon sain, quelles propositions sont exactes ?
++ Il est composé majoritairement de collagène de type I | Vrai : 65 à 80 %.
++ Il s'adapte à la contrainte mécanique qu'il subit | Vrai : c'est un tissu dynamique.
+- L'élastine représente plus de la moitié de sa composition | Faux : elle représente 1 à 2 %.
+- Le collagène de type III y est majoritaire | Faux : il est en faible quantité ; il augmente dans le tendon pathologique.
+- Il ne contient pas de cellules | Faux : il contient des ténocytes et ténoblastes.
+! Tendon sain : collagène I ++, adaptation à la charge.
+Q Concernant le rôle de l'inflammation dans le tendon, quelles propositions sont exactes ?
++ Elle est nécessaire à la synthèse de collagène | Vrai : son absence inhibe la création de collagène.
++ Elle est responsable d'une partie de la douleur | Vrai : elle est présente dès les premiers stades.
+- Elle doit toujours être supprimée par des anti-inflammatoires | Faux : ils freinent l'adaptation du tendon.
+- Elle est absente des tendinopathies | Faux : on retrouve une inflammation de bas grade.
+- Elle est la seule explication de la douleur tendineuse | Faux : elle n'en explique qu'une partie.
+! L'inflammation est nécessaire au mécanisme d'adaptation du tendon.
+% Moyen
+Q* Selon le modèle de Cook et Purdam, quelle est la première étape après une surcharge d'un tendon normal ?
++ La tendinopathie réactive | Vrai : elle peut revenir à la normale avec une charge adaptée.
+- La tendinopathie dégénérative | Faux : c'est le dernier stade du continuum.
+- La rupture tendineuse | Faux : ce n'est pas une étape du modèle.
+- La ténosynovite | Faux : ce n'est pas une étape du modèle.
+- Le renforcement | Faux : c'est la réponse à une charge adaptée, pas à une surcharge.
+! Continuum : normal → réactif → altération → dégénératif.
+Q Concernant le tendon pathologique, quelles propositions sont exactes ?
++ Le collagène de type I est en partie remplacé par du collagène de type III | Vrai : avec destruction de l'élastine.
++ On observe une néovascularisation et une néo-innervation | Vrai : liées à l'augmentation du métabolisme.
+- Les fibres restent parfaitement alignées | Faux : le maillage est détruit et les fibres sont anarchiques.
+- La quantité d'eau diminue | Faux : elle augmente, liée aux GAGs.
+- La capacité de stockage et de restitution d'énergie augmente | Faux : elle diminue.
+! Tendon pathologique : collagène III, GAGs, eau, néovaisseaux, perte d'élasticité.
+Q Concernant le renforcement dans les tendinopathies, quelles propositions sont exactes ?
++ Des charges lourdes, d'au moins 70 % de la charge maximale, donnent de meilleurs résultats | Vrai : c'est le seuil cité par le cours.
++ Un temps de mise en tension long, autour de 4 secondes, semble meilleur que des cycles courts | Vrai : d'après Kubo et al.
+- L'excentrique est nettement supérieur au concentrique | Faux : excentrique, concentrique et isométrique ont une efficacité comparable.
+- La structure du tendon change significativement en 2 semaines | Faux : il faut au moins 24 semaines.
+- Plus la charge est élevée, mieux c'est, sans limite | Faux : au-delà d'un seuil, la charge devient pathologique.
+! Charge lourde, tension lente ; structure en ≥ 24 semaines, symptômes en 6-12 semaines.
+Q Concernant les facteurs de risque de tendinopathie, quelles propositions sont exactes ?
++ Le manque de sommeil est un facteur de risque extrinsèque | Vrai : avec la charge d'entraînement, le chaussage, le froid.
++ La force musculaire est un facteur intrinsèque modifiable | Vrai : comme le poids et la condition physique.
+- L'âge est un facteur intrinsèque modifiable | Faux : il est non modifiable.
+- Les tendinopathies du membre inférieur touchent surtout des sportifs | Faux : 65 % des cas surviennent chez des sédentaires.
+- Le diabète n'a aucun lien avec les tendinopathies | Faux : les maladies systémiques sont des facteurs de risque.
+! Facteurs extrinsèques, intrinsèques modifiables et non modifiables.
+% Difficile
+# DP Un coureur et son tendon d'Achille
+@ Un coureur de 22 ans, en période d'examens, dort peu. Il décrit une douleur à 2/10 du corps du tendon d'Achille en début d'entraînement et au réveil, qui disparaît après l'échauffement. C'est sa troisième récidive.
+Q* Comment classer cette tendinopathie selon le modèle de Cook ?
++ Une tendinopathie réactive | Vrai : douleur faible, liée à une surcharge récente, qui cède à l'échauffement.
+- Une tendinopathie dégénérative avancée | Faux : la clinique est modérée et il n'y a pas de perte de force.
+- Une rupture partielle | Faux : rien ne l'évoque.
+- Une ténosynovite des fibulaires | Faux : la douleur siège sur le corps du tendon d'Achille.
+- Une aponévrosite plantaire | Faux : la douleur n'est pas plantaire.
+! Cas clinique du cours : tendinopathie corporéale d'Achille en phase réactive.
+Q Quels éléments d'éducation proposez-vous ?
++ Quantifier sa charge d'entraînement et la reprendre progressivement | Vrai : c'est le cœur de l'éducation.
++ Améliorer son sommeil | Vrai : un sommeil de moins de 8 h augmente le risque de blessure.
+- Arrêter toute activité jusqu'à disparition complète de la douleur | Faux : le tendon a besoin d'une charge adaptée (« use it or lose it »).
+- Prendre des anti-inflammatoires avant chaque séance | Faux : ils freinent l'adaptation du tendon.
+- Considérer le stress des examens comme sans rapport avec son tendon | Faux : l'état mental est un facteur intrinsèque modifiable.
+! Éducation : charge, progressivité, sommeil, facteurs psychologiques.
+Q Quelles modalités de renforcement retenez-vous ?
++ Des exercices à charge lourde, au moins 70 % du maximum | Vrai : ils donnent de meilleurs résultats.
+- Uniquement de l'excentrique, seul efficace | Faux : excentrique, concentrique et isométrique se valent.
++ Des mises en tension lentes d'environ 4 secondes | Vrai : elles semblent plus efficaces que des cycles courts.
+- Des étirements seuls, sans renforcement | Faux : le renforcement est la base du traitement actif.
+- Un programme de 2 semaines suffit à normaliser le tendon | Faux : il faut au moins 24 semaines pour modifier sa structure.
+! Charge lourde, lente, progressive ; patience.
+Q Quelle place donnez-vous aux techniques passives ?
++ Elles peuvent aider à gérer la douleur | Vrai : massage, cryothérapie, ondes de choc.
+- Elles modifient la structure du tendon mieux que l'exercice | Faux : seule la mise en charge adapte la structure.
+- Elles doivent remplacer le renforcement | Faux : le traitement doit être basé sur des techniques actives.
++ Elles restent un complément du traitement actif | Vrai : « use it or lose it ».
+- Les PRP sont le traitement de première intention | Faux : ils font partie des stratégies passives, en complément.
+! Passif = gérer la douleur ; actif = adapter la structure.

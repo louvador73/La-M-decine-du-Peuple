@@ -59,8 +59,8 @@ function NavIcon({ to }: { to: string }) {
 export function Layout() {
   const { profile, canEdit, signOut } = useAuth();
   const { hess, notMember, info: access } = useAccess();
-  // P2 : pas de pass de combat cette saison (01/12), l'onglet garde son ancien nom « Parcours ».
-  const navLabel = (to: string, label: string) => (to === "/parcours" && access?.exempt === "p2" ? "Parcours" : label);
+  // P2 et K3 : pas de pass de combat cette saison (01/12), l'onglet garde son ancien nom « Parcours ».
+  const navLabel = (to: string, label: string) => (to === "/parcours" && (access?.exempt === "p2" || access?.exempt === "k3") ? "Parcours" : label);
   useApplySeasonTheme();
   const navigate = useNavigate();
   const { pathname } = useLocation();

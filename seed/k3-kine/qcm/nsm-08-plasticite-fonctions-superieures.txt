@@ -1,0 +1,88 @@
+# SQI
+% Facile
+Q* Quel type de mémoire permet de jouer d'un instrument de musique ?
++ La mémoire procédurale | Vrai : savoir-faire et automatismes moteurs, liés aux noyaux gris centraux.
+- La mémoire épisodique | Faux : elle concerne les souvenirs datés et situés.
+- La mémoire sémantique | Faux : elle concerne les connaissances et les concepts.
+- La mémoire de travail | Faux : ce n'est pas une mémoire à long terme.
+- La mémoire sensorielle | Faux : ce n'est pas une mémoire à long terme.
+! Procédurale = automatismes (marcher, écrire, jouer de la trompette).
+Q* Quel est l'hémisphère dominant pour le langage chez environ 95 % de la population ?
++ L'hémisphère gauche | Vrai : c'est aussi le cas de 70 à 85 % des gauchers.
+- L'hémisphère droit | Faux : il est surtout impliqué dans l'espace.
+- Les deux hémisphères à parts égales | Faux : la dominance gauche est la règle.
+- Le cervelet | Faux : il n'est pas le siège du langage.
+- Le tronc cérébral | Faux : il n'est pas le siège du langage.
+! Langage : hémisphère gauche dans 95 % des cas.
+Q Concernant la plasticité cérébrale, quelles propositions sont exactes ?
++ Le sprouting correspond à la pousse de nouvelles fibres formant de nouvelles connexions | Vrai : c'est un mécanisme de plasticité adaptative.
++ L'élagage synaptique conserve les réseaux les plus efficients et les plus utilisés | Vrai : c'est un mécanisme de plasticité développementale.
+- La plasticité adaptative n'existe que pendant l'enfance | Faux : elle existe toute la vie, plus efficace dans l'enfance.
+- La myélinisation est achevée à la naissance | Faux : elle se poursuit jusqu'à l'adolescence.
+- La neurogenèse est impossible chez l'adulte | Faux : une neurogenèse adulte existe.
+! Développementale : synaptogenèse, pruning, migration, myélinisation ; adaptative : rerouting, sprouting.
+Q Concernant l'héminégligence, quelles propositions sont exactes ?
++ Elle survient surtout après une lésion de l'hémisphère droit | Vrai : elle touche alors l'hémi-espace gauche.
++ Le test de barrage de cloches et la bissection de lignes permettent de la rechercher | Vrai : ce sont les tests décrits par le cours.
+- Elle est purement visuelle | Faux : elle est multimodale.
+- Elle s'accompagne toujours d'une bonne conscience du trouble | Faux : l'anosognosie est fréquente.
+- Le soignant doit se placer du côté sain | Faux : il doit se placer du côté négligé.
+! Négligence : lésion droite, espace gauche, multimodale, anosognosie fréquente.
+% Moyen
+Q* Un patient parle de façon abondante, avec des mots déformés et inventés, et ne comprend pas les consignes. Quel type d'aphasie évoquer ?
++ Une aphasie de Wernicke | Vrai : logorrhée, jargon, néologismes, compréhension très altérée.
+- Une aphasie de Broca | Faux : le discours y est réduit et la compréhension préservée.
+- Une aphasie de conduction | Faux : la compréhension y est préservée.
+- Une dysphasie | Faux : c'est un trouble du neurodéveloppement.
+- Une apraxie bucco-faciale | Faux : ce n'est pas un trouble du langage.
+! Wernicke : lésion temporale postérieure, discours fluide incompréhensible.
+Q Concernant l'aphasie de Broca, quelles propositions sont exactes ?
++ Le discours est réduit et laborieux | Vrai : avec des difficultés d'articulation.
++ Un agrammatisme est fréquent | Vrai : erreurs de syntaxe.
+- La compréhension est très altérée | Faux : elle est globalement préservée.
+- Elle est liée à une lésion temporale postérieure | Faux : la lésion est plus antérieure (frontale inférieure).
+- Elle se caractérise par une logorrhée | Faux : c'est le cas de l'aphasie de Wernicke.
+! Broca : non fluente, agrammatisme, compréhension préservée.
+Q Concernant les apraxies gestuelles, quelles propositions sont exactes ?
++ L'apraxie idéomotrice perturbe surtout les gestes symboliques et les pantomimes | Vrai : l'utilisation réelle de l'objet l'améliore.
++ L'apraxie idéatoire correspond à une perte de l'idée du geste | Vrai : difficultés à utiliser les objets.
+- L'apraxie idéomotrice est liée à une lésion préfrontale | Faux : elle est liée à une lésion pariétale gauche.
+- Une apraxie peut s'expliquer par un simple déficit moteur | Faux : par définition, elle n'est pas expliquée par un déficit moteur ou sensitif.
+- L'apraxie idéatoire est unilatérale | Faux : elle est bilatérale.
+! Motrice : préfrontale ; idéomotrice : pariétale gauche ; idéatoire : temporo-pariétale gauche.
+Q Concernant le syndrome amnésique, quelles propositions sont exactes ?
++ L'amnésie antérograde correspond à l'impossibilité d'apprendre de nouvelles informations | Vrai : oubli à mesure, souvent avec désorientation.
++ La loi de Ribot décrit la préservation des souvenirs les plus anciens | Vrai : dans l'amnésie rétrograde.
+- L'amnésie rétrograde efface les connaissances générales | Faux : elles sont épargnées.
+- L'ictus amnésique dure plusieurs semaines | Faux : il dure moins de 24 heures.
+- Le syndrome de Korsakoff est lié à une carence en vitamine B12 | Faux : il est lié à une carence en vitamine B1.
+! Antérograde : apprendre ; rétrograde : souvenirs passés, loi de Ribot.
+% Difficile
+Q Vous prenez en charge un patient avec une héminégligence gauche après un AVC droit. Quelles attitudes sont adaptées ?
++ Vous placer à la gauche du patient | Vrai : pour stimuler le côté négligé.
++ Travailler la négligence avant la motricité | Vrai : c'est la recommandation du cours.
+- Placer tous ses objets à sa droite pour qu'il les trouve facilement | Faux : seuls les objets vitaux (sonnette, boisson) restent accessibles, le reste sollicite la gauche.
+- Éviter de lui parler de son déficit pour ne pas le décourager | Faux : il faut le lui répéter pour qu'il en prenne conscience.
+- Considérer qu'un membre gauche non paralysé sera spontanément utilisé | Faux : la négligence motrice entraîne sa sous-utilisation.
+! Négligence : se placer du côté négligé, le stimuler, faire prendre conscience du déficit.
+Q Un patient de 50 ans, après un traumatisme crânien frontal, est distrait, persévère sur la même stratégie, fait des plaisanteries déplacées et ne s'adapte pas aux situations nouvelles. Quelles propositions sont exactes ?
++ Le tableau évoque un syndrome dysexécutif | Vrai : défaut d'inhibition, persévérations, rigidité mentale.
++ Il faut privilégier un environnement calme avant d'introduire la double tâche | Vrai : la distractibilité gêne le travail.
+- Il faut rire à ses plaisanteries pour garder une bonne relation | Faux : cela renforce le comportement ; il faut recadrer avec douceur.
+- Ce tableau ne peut pas être confondu avec un trouble psychiatrique | Faux : les modifications d'humeur et de comportement peuvent égarer.
+- Le syndrome dysexécutif n'atteint que les tâches complexes | Faux : il perturbe aussi les comportements les plus simples.
+! Dysexécutif : inhibition, flexibilité, mémoire de travail ; environnement calme, recadrer.
+Q Concernant la récupération après un AVC, quelles propositions sont exactes ?
++ Environ un quart des aphasies récupèrent complètement à un an | Vrai : et la moitié partiellement.
++ La récupération de l'aphasie se fait surtout dans les trois premiers mois | Vrai : puis plus lentement.
+- La première priorité thérapeutique est la thérapie cellulaire | Faux : il faut d'abord limiter la lésion (recanalisation).
+- L'angiogenèse ne joue aucun rôle dans la réparation | Faux : la niche vasculaire guide la neurogenèse.
+- La compensation et la récupération « vraie » sont une seule et même chose | Faux : le cours les distingue.
+! Limiter la lésion, puis réparation (neurogenèse, angiogenèse) et rééducation.
+Q Associez correctement les activités et les mémoires à long terme. Quelles propositions sont exactes ?
++ Raconter ses dernières vacances mobilise la mémoire épisodique | Vrai : souvenir situé dans le temps et l'espace.
+- Reconnaître une personnalité célèbre mobilise la mémoire épisodique | Faux : c'est la mémoire sémantique.
++ Choisir le bon outil quand on vous demande un tournevis mobilise la mémoire sémantique | Vrai : connaissance des objets et des concepts.
+- Marcher mobilise la mémoire sémantique | Faux : c'est la mémoire procédurale.
+- La mémoire procédurale dépend surtout de l'hippocampe | Faux : elle dépend des noyaux gris centraux.
+! Épisodique : souvenirs ; sémantique : connaissances ; procédurale : savoir-faire.

@@ -1,0 +1,90 @@
+# SQI
+% Facile
+Q* À partir de quelle durée parle-t-on de lombalgie chronique ?
++ Plus de 3 mois | Vrai : c'est la définition de la HAS.
+- Plus de 4 semaines | Faux : c'est le délai pour solliciter le médecin du travail.
+- Plus de 6 semaines | Faux : ce n'est pas le seuil retenu.
+- Plus de 6 mois | Faux : le seuil est de 3 mois.
+- Plus de 12 mois | Faux : 12 mois est la fenêtre de la lombalgie récidivante.
+! Chronique > 3 mois ; récidivante = récidive dans les 12 mois.
+Q* Quel questionnaire sert à stratifier la prise en charge selon le risque de chronicité ?
++ Le STarT Back | Vrai : prise en charge stratifiée en fonction du risque.
+- Le NDI | Faux : il évalue l'incapacité cervicale.
+- Le DN4 | Faux : il dépiste la douleur neuropathique.
+- Le score EIFEL | Faux : il suit l'évolution fonctionnelle.
+- Le CSI | Faux : il évalue la sensibilisation centrale.
+! STarT Back (stratification), Örebro (absentéisme), FABQ (peurs et croyances).
+Q Quels éléments sont des drapeaux rouges validés dans la lombalgie ?
++ Un antécédent de cancer | Vrai : il oriente vers une pathologie maligne.
++ Une prise prolongée de corticoïdes | Vrai : elle oriente vers une fracture.
+- Une douleur qui varie avec les positions | Faux : c'est une caractéristique mécanique.
+- Une préférence pour les traitements passifs | Faux : c'est un drapeau jaune.
+- Une douleur soulagée par le mouvement | Faux : ce n'est pas un signe d'alerte.
+! Red flags : cancer, perte de poids, traumatisme, corticoïdes, fièvre, VIH.
+Q Concernant l'imagerie dans la lombalgie commune, quelles propositions sont exactes ?
++ Elle n'est pas indiquée dans une lombalgie aiguë sans drapeau rouge | Vrai : recommandation HAS.
++ La connaissance des résultats d'imagerie peut aggraver l'évolution du patient | Vrai : d'après Ash 2008.
+- Une radiographie standard isolée est recommandée à chaque poussée | Faux : elle n'est utile que pour une instabilité ou un trouble de la statique.
+- Les images de « dégénérescence » expliquent toujours la douleur | Faux : il n'y a pas de corrélation systématique.
+- Elle permet presque toujours d'identifier la structure en cause | Faux : les faux positifs sont nombreux.
+! Imagerie : seulement si red flag, chronicité ou changement de traitement attendu.
+% Moyen
+Q* Un patient de 65 ans décrit des douleurs des deux jambes à la marche, soulagées en s'asseyant. Quelle hypothèse évoquer ?
++ Un canal lombaire étroit | Vrai : la règle de Cook réunit âge, symptômes bilatéraux, douleur à la marche et soulagement assis.
+- Une hernie discale avec préférence directionnelle en extension | Faux : le tableau bilatéral et lié à la marche oriente vers une sténose.
+- Un spondylolisthésis aggravé par la flexion | Faux : il est aggravé par l'extension.
+- Un dysfonctionnement sacro-iliaque | Faux : il donnerait un cluster de Laslett positif, sans claudication.
+- Une sensibilisation centrale | Faux : le tableau est typique et positionnel.
+! Canal lombaire étroit : claudication neurogène soulagée assis.
+Q Concernant les règles de décision clinique dans la lombalgie, quelles propositions sont exactes ?
++ Un cluster de Laslett positif à au moins 3 tests sur 5 oriente vers l'articulation sacro-iliaque | Vrai : distraction, compression, thigh thrust, Gaenslen, sacral thrust.
++ Les règles de Hancock (≥ 3/4) orientent vers une hernie discale avec atteinte radiculaire | Vrai : concordance de la douleur, de la sensibilité, de la force ou des réflexes.
+- Le réflexe achilléen explore la racine L4 | Faux : il explore S1 ; le rotulien explore L4.
+- Une centralisation positive oriente vers une arthrose zygapophysaire | Faux : elle oriente vers une discopathie.
+- Le PKB met en tension le nerf sciatique | Faux : il met en tension le nerf fémoral.
+! Laslett (SI), Hancock (radiculaire), centralisation (disque), Cook (canal étroit).
+Q Concernant la prise en charge d'une douleur lombaire mécanique d'origine discale avec centralisation, quelles propositions sont exactes ?
++ Les exercices dans la direction préférentielle sont recommandés de grade A | Vrai : mouvements répétés dans la direction qui soulage.
++ Ils peuvent être répétés 40 à 60 fois par jour | Vrai : à domicile et au travail.
+- Il faut éviter de bouger tant que la douleur persiste | Faux : le mouvement dans la bonne direction soulage.
+- La position assise prolongée est conseillée | Faux : il faut repérer et modifier les postures prolongées aggravantes.
+- La direction préférentielle est toujours la flexion | Faux : elle est propre à chaque patient (souvent l'extension).
+! Préférence directionnelle : répétitions, autogestion, postures adaptées.
+Q Concernant la douleur lombaire avec troubles psycho-sociaux, quelles interventions sont recommandées ?
++ L'éducation à la neurophysiologie de la douleur | Vrai : grade A.
++ Un programme d'exercices supervisés et non supervisés | Vrai : grade A.
+- Les tractions mécaniques | Faux : elles ne sont pas recommandées.
+- Le repos strict au lit | Faux : la reprise des activités est encouragée.
+- Des objectifs vagues pour ne pas mettre de pression | Faux : on fixe des objectifs SMART.
+! Psycho-social : éducation à la douleur, exercices, TCC, objectifs SMART, réassurance.
+% Difficile
+# DP Lombalgie au déménagement
+@ Monsieur T., 34 ans, déménageur, s'est bloqué le dos en soulevant un carton il y a 5 jours. Douleur lombaire basse irradiant à la fesse droite, majorée en position assise et à la toux. Pas de fièvre, pas de trouble urinaire, pas de déficit. Les extensions répétées debout font remonter la douleur de la fesse vers le bas du dos.
+Q* Comment qualifier ce que provoquent les extensions répétées ?
++ Une centralisation | Vrai : la douleur est abolie progressivement du distal vers le proximal.
+- Une périphérisation | Faux : la douleur se rapproche du rachis, elle ne s'en éloigne pas.
+- Une claudication neurogène | Faux : elle se déclenche à la marche.
+- Une sensibilisation centrale | Faux : la réponse mécanique est nette et cohérente.
+- Un signe de queue de cheval | Faux : aucun trouble sphinctérien ni anesthésie en selle.
+! Centralisation : facteur de bon pronostic, oriente vers une discopathie.
+Q Quelles propositions sur sa situation sont exactes ?
++ Il s'agit d'une poussée aiguë de lombalgie commune | Vrai : pas de drapeau rouge.
++ Une origine discale est probable | Vrai : effort de soulèvement, majoration assis et à la toux, centralisation.
+- Une IRM doit être demandée en urgence | Faux : pas d'indication sans drapeau rouge.
+- Il doit rester alité une semaine | Faux : il faut reprendre les activités.
+- Son métier rend la chronicité certaine | Faux : le risque se juge sur les drapeaux jaunes.
+! Lombalgie commune, profil discal, pas d'imagerie.
+Q Quel plan de traitement proposez-vous ?
++ Des extensions répétées plusieurs fois par jour | Vrai : exercices de préférence directionnelle.
++ Limiter les positions assises prolongées | Vrai : elles majorent ses symptômes.
+- Des flexions répétées pour étirer le dos | Faux : la direction qui soulage est l'extension.
+- Des tractions mécaniques | Faux : elles ne sont pas recommandées.
+- Une mobilisation passive seule | Faux : elle doit être associée à des exercices actifs.
+! Exercices dans la direction préférentielle, autogestion, postures.
+Q Lors de la 2e séance, il dit : « Avec mon métier, mon dos est foutu, je ne pourrai plus porter. » Quelles propositions sont exactes ?
++ Ce discours est un drapeau jaune | Vrai : croyance sur la nocivité de l'activité.
++ Un questionnaire comme le STarT Back ou l'Örebro aide à évaluer son risque | Vrai : l'Örebro est prédictif de l'absentéisme.
+- Il faut lui confirmer que porter est dangereux pour son dos | Faux : cela renforcerait ses croyances.
+- Les drapeaux jaunes ne s'évaluent qu'après 3 mois | Faux : dès la 1re ou 2e séance.
+- Il n'y a pas lieu d'impliquer le médecin du travail | Faux : il peut être sollicité si l'arrêt dépasse 4 semaines.
+! Drapeaux jaunes : repérer tôt, éduquer, rassurer.

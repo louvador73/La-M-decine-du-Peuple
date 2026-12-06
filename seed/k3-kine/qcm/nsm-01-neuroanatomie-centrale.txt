@@ -1,0 +1,83 @@
+# SQI
+% Facile
+Q* Quel faisceau de la voie cortico-spinale commande principalement les muscles distaux des membres ?
++ Le faisceau cortico-spinal latéral (croisé) | Vrai : il décusse au niveau des pyramides et projette sur la corne ventrale pour les muscles distaux.
+- Le faisceau cortico-spinal ventral (direct) | Faux : il projette de façon bilatérale sur les muscles axiaux.
+- Le faisceau géniculé | Faux : il gagne les noyaux moteurs des nerfs crâniens.
+- Le faisceau oculo-céphalogyre | Faux : il commande les mouvements des yeux et de la tête.
+- Le faisceau réticulo-spinal | Faux : il règle la posture et les muscles proximaux.
+! Faisceau croisé (latéral) → muscles distaux ; direct (ventral) → muscles axiaux.
+Q* Le système nerveux sympathique fait partie :
++ Du système nerveux végétatif | Vrai : il forme avec le parasympathique le système nerveux autonome (végétatif).
+- Du système nerveux somatique | Faux : le somatique commande la motricité volontaire.
+- Du système nerveux central uniquement | Faux : il comporte des ganglions et des fibres périphériques.
+- Du système nerveux accessoire | Faux : cette catégorie n'existe pas.
+! Sympathique et parasympathique = système nerveux végétatif (autonome).
+Q* Une lésion de l'aire de Broca entraîne typiquement :
++ Une aphasie d'expression | Vrai : l'aire de Broca est impliquée dans la production motrice du langage.
+- Une aphasie de compréhension | Faux : c'est l'aphasie de Wernicke.
+- Une prosopagnosie | Faux : elle relève du cortex temporal.
+- Une négligence controlatérale | Faux : elle relève du cortex pariétal droit.
+- Une hémianopsie latérale homonyme | Faux : elle relève de l'artère cérébrale postérieure.
+! Broca = production (aphasie d'expression) ; Wernicke = compréhension.
+Q Concernant le système nerveux autonome, quelles propositions sont exactes ?
++ Les fibres pré-ganglionnaires sympathiques émergent de la moelle thoracique et lombaire | Vrai : l'émergence sympathique est thoraco-lombaire.
++ La médullo-surrénale est considérée comme un ganglion sympathique | Vrai : elle libère ses catécholamines directement dans le sang.
+- Les fibres post-ganglionnaires sont émises directement par le système nerveux central | Faux : elles partent du ganglion où font relais les fibres pré-ganglionnaires.
+- Les fibres pré-ganglionnaires sympathiques gagnent la chaîne para-vertébrale par les rameaux communicants gris | Faux : ce sont les rameaux communicants blancs.
+- La médullo-surrénale libère de l'insuline dans le sang | Faux : l'insuline est sécrétée par le pancréas.
+! Sympathique : thoraco-lombaire, rameaux communicants blancs ; médullo-surrénale = ganglion sympathique.
+% Moyen
+Q Concernant l'activation d'un neurone pyramidal, quelles propositions sont exactes ?
++ Elle agit sur l'activation de plusieurs muscles, qui forment son champ musculaire | Vrai : un neurone pyramidal active plusieurs motoneurones.
+- Elle entraîne l'activation d'un seul motoneurone alpha | Faux : un neurone pyramidal diverge sur plusieurs motoneurones.
+- Elle permet la contraction isolée d'un seul muscle | Faux : elle agit sur un champ musculaire.
+- Sa fréquence de décharge est indépendante de la force musculaire développée | Faux : la fréquence de décharge est corrélée à l'amplitude de la force.
++ Un mouvement complexe résulte de l'activation coordonnée de plusieurs groupes de neurones pyramidaux agissant sur plusieurs groupes musculaires | Vrai : c'est la conclusion du TD de la séquence 1.
+! Neurone pyramidal → champ musculaire ; fréquence de décharge corrélée à la force.
+Q Un patient présente une paralysie faciale qui touche la totalité de l'hémiface droite, front compris. Quelles propositions sont exactes ?
++ Il s'agit d'une paralysie faciale périphérique | Vrai : la périphérique atteint toute l'hémiface.
++ L'atteinte est homolatérale à la lésion | Vrai : la lésion du nerf facial est du même côté que les signes.
+- Il s'agit d'une paralysie faciale centrale | Faux : la centrale n'atteint que le quadrant inférieur de l'hémiface.
+- La lésion siège dans l'hémisphère gauche | Faux : ce serait le cas d'une paralysie centrale droite, qui épargne le front.
+- Le front est épargné car sa commande est latéralisée | Faux : la partie supérieure de la face a une innervation bilatérale (axiale), d'où sa préservation dans l'atteinte centrale.
+! PF périphérique = toute l'hémiface homolatérale ; PF centrale = quadrant inférieur controlatéral.
+Q Concernant les réflexes de la régulation motrice périphérique, quelles propositions sont exactes ?
++ Le réflexe myotatique est déclenché par l'étirement du muscle | Vrai : il part du fuseau neuromusculaire.
++ Le réflexe myotatique inverse a pour afférence la fibre Ib | Vrai : elle vient de l'organe tendineux de Golgi.
+- Le réflexe myotatique est polysynaptique | Faux : il est monosynaptique.
+- L'innervation gamma rend le fuseau inefficace pendant la contraction | Faux : le motoneurone gamma maintient la sensibilité du fuseau.
+- Le réflexe cutané plantaire normal est une extension du gros orteil | Faux : l'extension (signe de Babinski) est pathologique.
+! Myotatique : monosynaptique (Ia) ; myotatique inverse : Ib ; gamma = réglage de la sensibilité du fuseau.
+Q Concernant les atteintes du thalamus, quelles propositions sont exactes ?
++ L'hyperpathie est très caractéristique | Vrai : tous les stimuli sont perçus de façon pénible, avec retard et diffusion.
++ Une distribution chéiro-orale des troubles sensitifs est évocatrice | Vrai : bouche et main.
+- Les troubles sensitifs siègent du même côté que la lésion | Faux : ils concernent l'hémicorps controlatéral.
+- Une lésion du thalamus gauche donne typiquement une négligence | Faux : la négligence s'observe dans les atteintes du thalamus droit du droitier.
+- Les troubles de la vigilance surviennent surtout dans les petites lésions unilatérales | Faux : ils s'observent dans les lésions étendues, généralement bilatérales.
+! Thalamus : douleurs thalamiques, hyperpathie, chéiro-oral, controlatéral ; négligence si droit, aphasie si gauche.
+% Difficile
+Q Une femme de 68 ans présente un déficit moteur gauche prédominant au membre inférieur, avec un comportement désinhibé. Quelles propositions sont exactes ?
++ Le tableau évoque une atteinte du territoire de l'artère cérébrale antérieure droite | Vrai : déficit à prédominance crurale et syndrome frontal.
+- Le tableau évoque une atteinte de l'artère cérébrale moyenne superficielle | Faux : elle donne un déficit à prédominance brachio-faciale.
+- Une hémianopsie latérale homonyme est le signe attendu de ce territoire | Faux : elle relève de l'artère cérébrale postérieure.
++ Ce territoire appartient à la circulation antérieure | Vrai : l'artère cérébrale antérieure est une branche de la carotide interne.
+- L'artère communicante antérieure relie la carotide interne à l'artère cérébrale postérieure | Faux : c'est le rôle de la communicante postérieure ; l'antérieure relie les deux cérébrales antérieures.
+! Cérébrale antérieure = déficit crural + syndrome frontal ; sylvienne superficielle = brachio-facial.
+Q Concernant les ganglions de la base dans la maladie de Parkinson, quelles propositions sont exactes ?
++ Le noyau subthalamique est hyperactif | Vrai : c'est la base du syndrome hypokinétique.
++ La stimulation à haute fréquence du noyau subthalamique améliore les signes moteurs | Vrai : elle inhibe le NST et lève l'inhibition du thalamus.
+- La stimulation du noyau subthalamique renforce l'inhibition du thalamus | Faux : elle lève le tonus inhibiteur exercé sur le thalamus.
+- Le retrait du noyau subthalamique aggrave les signes moteurs chez le singe | Faux : il entraîne une amélioration spectaculaire.
+- La maladie de Parkinson est un syndrome hyperkinétique | Faux : c'est un syndrome hypokinétique.
+! Parkinson : NST hyperactif → SNr → thalamus inhibé ; stimulation du NST = levée de l'inhibition.
+Q Un patient présente, après une ischémie centrale de la moelle cervicale, un déficit des deux membres supérieurs avec des membres inférieurs préservés. Quelles propositions sont exactes ?
++ Il s'agit d'une diplégie brachiale | Vrai : c'est le syndrome vasculaire décrit dans le cours.
++ Elle s'explique par la position médiale de la représentation du membre supérieur dans le faisceau cortico-spinal croisé | Vrai : la zone d'ischémie centrale touche d'abord ces fibres.
+- Les fibres du membre inférieur sont les plus médiales dans le faisceau croisé | Faux : ce sont celles du membre supérieur et de la main.
+- Ce tableau relève du territoire vertébro-basilaire cérébral | Faux : il s'agit d'une ischémie médullaire.
+- Un dermatome correspond au territoire musculaire d'un nerf périphérique | Faux : c'est le territoire cutané d'une racine.
+! Ischémie centrale de la moelle cervicale → diplégie brachiale (somatotopie du faisceau croisé).
+R Quel signe désigne l'extension du gros orteil lors de la stimulation de la plante du pied ?
+= Babinski ; signe de Babinski ; babinsky
+! Réflexe cutané plantaire en extension = signe de Babinski (atteinte de la voie pyramidale).

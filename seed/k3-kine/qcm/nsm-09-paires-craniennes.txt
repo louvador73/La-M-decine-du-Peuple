@@ -1,0 +1,99 @@
+# SQI
+% Facile
+Q* Quel nerf crânien innerve le muscle droit latéral de l'œil ?
++ Le nerf abducens (VI) | Vrai : son atteinte donne un strabisme interne.
+- Le nerf oculomoteur (III) | Faux : il innerve les autres muscles sauf droit latéral et oblique supérieur.
+- Le nerf trochléaire (IV) | Faux : il innerve l'oblique supérieur.
+- Le nerf optique (II) | Faux : il est sensoriel.
+- Le nerf facial (VII) | Faux : il innerve la mimique.
+! VI = droit latéral ; IV = oblique supérieur ; III = le reste.
+Q* Quel nerf assure la sensibilité de la face ?
++ Le nerf trijumeau (V) | Vrai : par ses branches V1, V2 et V3.
+- Le nerf facial (VII) | Faux : il assure la motricité de la face, pas sa sensibilité.
+- Le nerf hypoglosse (XII) | Faux : il est moteur de la langue.
+- Le nerf glossopharyngien (IX) | Faux : il innerve le pharynx et le tiers postérieur de la langue.
+- Le nerf accessoire (XI) | Faux : il innerve SCM et trapèze.
+! Sensibilité de la face = V ; mimique = VII.
+Q Quels signes évoquent une atteinte complète du nerf oculomoteur (III) ?
++ Un ptosis | Vrai : chute de la paupière.
++ Une mydriase | Vrai : par atteinte de la composante viscérale.
+- Un strabisme interne | Faux : le strabisme est externe.
+- Une abduction impossible | Faux : c'est l'adduction qui est limitée ; l'abduction dépend du VI.
+- Une paralysie faciale | Faux : elle relève du VII.
+! III : ptosis, mydriase, strabisme externe, déficit d'adduction, d'élévation et d'abaissement.
+Q Concernant les généralités sur les nerfs crâniens, quelles propositions sont exactes ?
++ Les nerfs olfactif et optique ne sont pas de « vrais » nerfs périphériques | Vrai : pas de gaine de Schwann, ils émanent du SNC.
++ Le nerf vague descend dans le thorax et l'abdomen | Vrai : c'est le seul à ne pas rester au niveau de la tête et du cou.
+- Tous les nerfs crâniens ont un noyau dans le tronc cérébral | Faux : le I et le II n'en ont pas.
+- Le nerf hypoglosse innerve le muscle palatoglosse | Faux : le palatoglosse dépend du X.
+- Le nerf facial est purement moteur | Faux : il a aussi des fibres viscérales et sensorielles (goût).
+! 10 « vraies » paires (III à XII) ; X = le grand voyageur.
+% Moyen
+Q* Un patient tire la langue, qui dévie nettement vers la droite. Quel est le côté atteint ?
++ Le nerf hypoglosse droit | Vrai : la langue tirée dévie vers le côté paralysé.
+- Le nerf hypoglosse gauche | Faux : la déviation se fait vers le côté paralysé.
+- Le nerf glossopharyngien droit | Faux : il ne commande pas la protraction de la langue.
+- Le nerf facial droit | Faux : il ne commande pas la langue.
+- Le nerf accessoire gauche | Faux : il commande SCM et trapèze.
+! XII : langue tirée déviée côté paralysé (dans la bouche, vers le côté sain).
+Q Concernant le nerf trochléaire (IV), quelles propositions sont exactes ?
++ Il innerve le muscle oblique supérieur | Vrai : un seul muscle mais important.
++ Son atteinte peut entraîner une inclinaison compensatrice de la tête vers le côté sain | Vrai : torticolis oculaire.
+- Son atteinte limite le regard vers le haut œil en abduction | Faux : elle limite le regard vers le bas, œil en adduction.
+- Son atteinte donne une mydriase | Faux : la mydriase relève du III.
+- Son atteinte ne donne jamais de diplopie | Faux : la diplopie est le symptôme principal.
+! IV : oblique supérieur, diplopie vers le bas en adduction.
+Q Concernant l'examen des nerfs crâniens, quelles propositions sont exactes ?
++ L'odorat se teste une narine à la fois, yeux fermés | Vrai : avec une substance non irritante.
++ Le réflexe cornéen explore le nerf trijumeau | Vrai : c'est sa composante sensitive (V1).
+- L'ammoniac est idéal pour tester l'olfaction | Faux : il sollicite d'autres terminaisons nerveuses (trijumeau).
+- L'angle de la mandibule teste la branche V3 | Faux : l'encoche massétérine dépend de C2.
+- Le nerf accessoire se teste par la protraction de la langue | Faux : il se teste par le haussement d'épaule et la rotation de la tête contre résistance.
+! Olfaction : narine par narine, yeux fermés, pas d'irritant ; angle de la mandibule = C2.
+Q Concernant les nerfs mixtes IX, X et XI, quelles propositions sont exactes ?
++ Ils sont fréquemment atteints ensemble | Vrai : leurs noyaux sont proches.
++ Une voix bitonale après une chirurgie thyroïdienne évoque une atteinte du nerf laryngé inférieur (récurrent) | Vrai : branche du X.
+- La névralgie du glossopharyngien est fréquente et de faible intensité | Faux : elle est exceptionnelle et d'intensité comparable à celle du trijumeau.
+- Le nerf vague n'a aucune fonction viscérale | Faux : il porte l'essentiel du parasympathique viscéral.
+- L'atteinte du XI donne une langue déviée | Faux : c'est l'atteinte du XII.
+! IX-X-XI souvent associés ; récurrent (X) : voix bitonale.
+% Difficile
+# DP Une paralysie du visage
+@ Madame L., 38 ans, se réveille avec le visage « de travers » à gauche. Elle ne peut pas fermer complètement l'œil gauche ; les rides du front ont disparu à gauche.
+Q* Quelle est votre hypothèse principale ?
++ Une paralysie faciale périphérique gauche | Vrai : l'atteinte du front et de l'occlusion de l'œil signe une atteinte de tout l'hémivisage.
+- Une paralysie faciale centrale gauche | Faux : le front serait épargné.
+- Une atteinte du trijumeau gauche | Faux : le trijumeau assure la sensibilité et la mastication.
+- Une atteinte du nerf oculomoteur gauche | Faux : il donnerait un ptosis, pas un défaut de fermeture.
+- Une atteinte de l'hypoglosse gauche | Faux : il commande la langue.
+! PF périphérique : tout l'hémivisage, front compris.
+Q Quels signes s'attendre à observer à gauche ?
++ Un signe de Charles Bell à la fermeture des yeux | Vrai : l'œil ne se ferme pas et le globe part vers le haut.
++ Un signe des cils de Souques | Vrai : les cils paraissent plus longs du côté atteint à la fermeture forcée.
+- Une bouche attirée vers la gauche | Faux : elle est attirée vers le côté sain, à droite.
+- Une hypoesthésie de toute la joue gauche | Faux : la sensibilité de la face dépend du trijumeau.
+- Une fente palpébrale rétrécie | Faux : elle est élargie.
+! Charles Bell, cils de Souques, bouche attirée côté sain.
+Q Pour préciser le niveau de l'atteinte, que recherchez-vous ?
++ Une agueusie des deux tiers antérieurs de l'hémilangue gauche | Vrai : le VII porte le goût de cette partie de la langue.
++ Une hypoesthésie de la conque de l'oreille gauche | Vrai : c'est un territoire sensitif du VII.
+- Une hypoesthésie du menton | Faux : elle relève du V3.
+- Une déviation de la luette | Faux : elle relève du IX-X.
+- Une faiblesse du haussement d'épaule | Faux : elle relève du XI.
+! Agueusie des 2/3 antérieurs et hypoesthésie de la conque : précisent le niveau d'une PF.
+Q Quelles propositions vous aident à distinguer une paralysie faciale centrale de cette paralysie ?
++ La paralysie centrale prédomine sur le bas du visage | Vrai : le front est épargné.
++ La paralysie centrale montre une dissociation automatico-volontaire | Vrai : l'asymétrie est plus nette sur consigne que lors du rire spontané.
+- La paralysie centrale empêche totalement la fermeture de l'œil | Faux : c'est un signe de paralysie périphérique.
+- La paralysie centrale est forcément du même côté que la lésion cérébrale | Faux : elle est controlatérale à la lésion.
+- On ne peut pas les distinguer cliniquement | Faux : l'atteinte du front et la dissociation automatico-volontaire les distinguent.
+! Centrale : bas du visage, controlatérale, dissociation automatico-volontaire.
+# SQI
+% Difficile
+Q Un patient opéré d'un curage ganglionnaire cervical a du mal à hausser l'épaule droite. Quelles propositions sont exactes ?
++ Une atteinte du nerf accessoire droit est évoquée | Vrai : il innerve le trapèze.
++ La rotation de la tête vers la gauche contre résistance peut être affaiblie | Vrai : le SCM droit tourne la tête vers le côté opposé.
+- La rotation de la tête vers la droite est la plus affaiblie | Faux : le cours décrit une faiblesse de la rotation côté sain.
+- Une déviation de la langue vers la droite est attendue | Faux : c'est le signe d'une atteinte du XII.
+- Une mydriase droite est attendue | Faux : elle relève du III.
+! XI : trapèze et SCM ; faiblesse du haussement d'épaule et de la rotation côté sain.

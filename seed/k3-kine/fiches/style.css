@@ -1,0 +1,42 @@
+@page { size: A4; margin: 14mm 13mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: Inter, "Helvetica Neue", Arial, sans-serif; color: #1e293b; font-size: 10.2pt; line-height: 1.42; margin: 0; }
+header { background: radial-gradient(circle at 50% 30%, #14897f 0%, #0f766e 45%, #0b4f4a 100%); color: #fff; border-radius: 12px; padding: 14px 18px; margin-bottom: 12px; }
+header .tag { display: inline-block; background: #fff; color: #0f766e; font-weight: 800; font-size: 8pt; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 99px; }
+header h1 { margin: 6px 0 2px; font-size: 19pt; font-weight: 900; letter-spacing: -.01em; }
+header p { margin: 0; font-size: 9pt; opacity: .92; }
+h2 { color: #0f766e; font-size: 12.5pt; margin: 14px 0 6px; padding-bottom: 3px; border-bottom: 2px solid #e0f2ef; break-after: avoid; }
+h3 { font-size: 10.5pt; margin: 9px 0 4px; break-after: avoid; }
+p { margin: 4px 0; }
+ul { margin: 3px 0 5px; padding-left: 17px; }
+li { margin: 1.5px 0; }
+.def { border-left: 5px solid #0d9488; background: #f0fdfa; border-radius: 8px; padding: 7px 10px; margin: 6px 0; break-inside: avoid; }
+.def b:first-child { color: #0f766e; }
+.trap { border-left: 5px solid #dc2626; background: #fef2f2; border-radius: 8px; padding: 7px 10px; margin: 6px 0; break-inside: avoid; }
+.trap::before { content: "⚠️ Piège : "; font-weight: 800; color: #b91c1c; }
+.tip { border-left: 5px solid #ca8a04; background: #fefce8; border-radius: 8px; padding: 7px 10px; margin: 6px 0; break-inside: avoid; }
+.tip::before { content: "💡 "; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 9.3pt; break-inside: avoid; }
+th, td { border: 1px solid #cbd5e1; padding: 4px 6px; vertical-align: top; text-align: left; }
+th { background: #e0f2ef; color: #0f4f4a; }
+.formula { font-family: "Cambria Math", Georgia, serif; background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 6px; padding: 4px 8px; display: inline-block; margin: 2px 0; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.src { font-size: 8pt; color: #64748b; margin-top: 10px; }
+/* Fiches maladies (parasito-myco) */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.box { border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 11px; break-inside: avoid; }
+.box h2 { margin-top: 2px; }
+.box.dx { border-color: #0d9488; background: #f0fdfa; }
+.box.tt { border-color: #ca8a04; background: #fefce8; }
+.box.tt h2 { color: #a16207; border-color: #fef08a; }
+.key { font-weight: 700; color: #0f766e; }
+.cover { border: 2px solid #0f766e; border-radius: 12px; padding: 10px 16px; margin-bottom: 12px; }
+.cover .tag { display: inline-block; background: #0f766e; color: #fff; font-weight: 800; font-size: 8pt; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 99px; }
+.cover h1 { margin: 6px 0 2px; font-size: 16pt; color: #0f4f4a; }
+.cover p { margin: 0; font-size: 9pt; color: #475569; }
+section header { margin-top: 0; }
+/* Fiches K3 kiné */
+.flow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+.flow .box.wide { grid-column: 1 / -1; }
+.box.retenir { border-color: #ca8a04; background: #fefce8; margin-top: 6px; }
+.box.retenir h2 { color: #a16207; border-color: #fef08a; }

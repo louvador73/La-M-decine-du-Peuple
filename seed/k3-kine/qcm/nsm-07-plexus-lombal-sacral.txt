@@ -1,0 +1,88 @@
+# SQI
+% Facile
+Q* Quel nerf innerve le muscle quadriceps ?
++ Le nerf fémoral | Vrai : par sa branche postérieure, le nerf du quadriceps.
+- Le nerf obturateur | Faux : il innerve les adducteurs.
+- Le nerf sciatique | Faux : il innerve la loge postérieure de la cuisse.
+- Le nerf glutéal supérieur | Faux : il innerve moyen et petit fessiers et le TFL.
+- Le nerf génitofémoral | Faux : il innerve le crémaster et la peau du triangle fémoral.
+! Fémoral (L2-L4) : quadriceps, sartorius, iliaque, psoas, pectiné.
+Q* Quel nerf innerve le muscle grand fessier ?
++ Le nerf glutéal inférieur | Vrai : L5-S1-S2, il sort sous le piriforme.
+- Le nerf glutéal supérieur | Faux : il innerve moyen et petit fessiers et le TFL.
+- Le nerf pudendal | Faux : il innerve le périnée.
+- Le nerf cutané postérieur de la cuisse | Faux : il est purement sensitif.
+- Le nerf obturateur | Faux : il innerve les adducteurs.
+! Glutéal inférieur = grand fessier.
+Q Concernant le nerf obturateur, quelles propositions sont exactes ?
++ Il naît des racines L2, L3 et L4 | Vrai : comme le nerf fémoral.
++ Il passe dans le canal obturateur sous la branche supérieure du pubis | Vrai : puis gagne la loge médiale de la cuisse.
+- Il émerge au bord latéral du grand psoas | Faux : il émerge à son bord médial.
+- Il innerve le quadriceps | Faux : il innerve les adducteurs et le gracile.
+- Il appartient au plexus sacral | Faux : il appartient au plexus lombal.
+! Obturateur : L2-L4, bord médial du psoas, canal obturateur, adducteurs.
+Q Quels muscles sont innervés par le nerf fibulaire profond ?
++ Le tibial antérieur | Vrai : muscle releveur du pied.
++ Le long extenseur de l'hallux | Vrai : loge antérieure de la jambe.
+- Le long fibulaire | Faux : il est innervé par le fibulaire superficiel.
+- Le tibial postérieur | Faux : il est innervé par le tibial.
+- Le soléaire | Faux : il est innervé par le tibial.
+! Fibulaire profond : loge antérieure (releveurs) ; superficiel : fibulaires (éverseurs).
+% Moyen
+Q* Un patient décrit des brûlures et un engourdissement de la face latérale de la cuisse, sans déficit moteur, aggravés par une ceinture serrée. Quel nerf est en cause ?
++ Le nerf cutané latéral de la cuisse | Vrai : comprimé sous le ligament inguinal près de l'EIAS : méralgie paresthésique.
+- Le nerf fémoral | Faux : il donnerait un déficit du quadriceps.
+- Le nerf obturateur | Faux : il innerve la face médiale de la cuisse.
+- Le nerf génitofémoral | Faux : il innerve le triangle fémoral et la région génitale.
+- Le nerf sciatique | Faux : il innerve la face postérieure du membre.
+! Méralgie paresthésique = nerf cutané latéral de la cuisse (L2-L3), purement sensitif.
+Q Concernant le plexus lombal, quelles propositions sont exactes ?
++ Il se forme dans l'épaisseur du grand psoas | Vrai : entre ses plans corporéal et transversaire.
++ Les nerfs ilio-hypogastrique et ilio-inguinal sont issus de L1 | Vrai : ce sont les deux nerfs d'une seule racine.
+- Le génitofémoral émerge au bord médial du psoas | Faux : il émerge à sa face antérieure.
+- Le fémoral est formé des racines L4-L5-S1 | Faux : il est formé de L2-L3-L4.
+- Il ne contribue pas au plexus sacral | Faux : il y contribue par L4-L5.
+! Plexus lombal : L1-L4 (+T12), dans le psoas ; 6 nerfs.
+Q Concernant le nerf sciatique, quelles propositions sont exactes ?
++ Il quitte le bassin sous le piriforme par le grand foramen ischiatique | Vrai : foramen infrapiriforme.
++ Il se divise en nerfs tibial et fibulaire commun vers le tiers distal de la cuisse | Vrai : c'est le niveau donné par le cours.
+- Il est formé des racines L2 à L4 | Faux : il est formé de L4 à S3.
+- Il passe en arrière du grand fessier | Faux : il passe en avant du grand fessier.
+- Il chemine en avant des pelvi-trochantériens | Faux : il descend en arrière des jumeaux et de l'obturateur interne.
+! Sciatique : L4-S3, infrapiriforme, entre ischion et grand trochanter.
+Q Concernant le nerf pudendal, quelles propositions sont exactes ?
++ Il est issu des racines S2, S3 et S4 | Vrai : c'est le nerf du périnée.
++ Il innerve les sphincters urétral et anal externes | Vrai : ainsi que les muscles du périnée.
+- Il descend dans le membre inférieur jusqu'au genou | Faux : il reste dans le bassin.
+- Il est purement sensitif | Faux : il est mixte.
+- Il innerve le muscle crémaster | Faux : c'est le génitofémoral.
+! Pudendal S2-S4 : périnée, sphincters externes, sensibilité génitale.
+% Difficile
+Q Après une chirurgie de prothèse de hanche par voie postérieure, une patiente présente une boiterie avec chute du bassin du côté opposé en appui unipodal. Quelles propositions sont exactes ?
++ Une atteinte du nerf glutéal supérieur est évoquée | Vrai : il innerve moyen et petit fessiers, stabilisateurs du bassin.
++ Ce nerf sort du bassin au-dessus du piriforme | Vrai : avec les vaisseaux glutéaux supérieurs.
+- Ce nerf innerve le grand fessier | Faux : c'est le rôle du glutéal inférieur.
+- Ce nerf est issu des racines L2-L3-L4 | Faux : il est issu de L4-L5-S1.
++ Le tenseur du fascia lata peut aussi être affaibli | Vrai : il est innervé par le glutéal supérieur.
+! Glutéal supérieur : L4-S1, supra-piriforme, moyen et petit fessiers, TFL.
+Q Un patient a passé la nuit jambes croisées. Au réveil, il ne peut plus relever le pied ni l'éverser et sent mal le dos du pied ; la flexion plantaire est normale. Quelles propositions sont exactes ?
++ Une compression du nerf fibulaire commun au col de la fibula est la plus probable | Vrai : il y est superficiel et palpable.
++ Le tibial antérieur et les fibulaires sont touchés | Vrai : branches profonde et superficielle.
+- La flexion plantaire normale oriente vers une atteinte du nerf tibial | Faux : elle montre au contraire que le tibial est épargné.
+- Le chef long du biceps fémoral est atteint | Faux : il dépend du tibial, et la lésion est sous le genou.
+- Une atteinte du nerf fémoral explique le tableau | Faux : le fémoral n'innerve pas les muscles de la jambe.
+! Col de la fibula → fibulaire commun : steppage, déficit d'éversion, hypoesthésie du dos du pied.
+Q Concernant le nerf tibial, quelles propositions sont exactes ?
++ Il innerve le chef long mais pas le chef court du biceps fémoral | Vrai : le chef court dépend du fibulaire commun.
++ Il passe dans le canal tarsien avant de donner les nerfs plantaires médial et latéral | Vrai : il se termine sous le pied.
+- Il passe en avant de la membrane interosseuse | Faux : c'est le trajet du fibulaire profond.
+- Il innerve le court et le long fibulaires | Faux : ils dépendent du fibulaire superficiel.
+- Il contourne le col de la fibula | Faux : c'est le fibulaire commun.
+! Tibial : loge postérieure, sous l'arcade du soléaire, canal tarsien.
+Q Concernant le nerf fémoral, quelles propositions sont exactes ?
++ Il passe sous le ligament inguinal en dehors de l'artère fémorale | Vrai : il se palpe en dehors du pouls fémoral.
+- Il émerge du bord médial du grand psoas | Faux : il émerge de son bord latéral.
++ Sa branche saphène innerve la face médiale du genou et de la jambe | Vrai : jusqu'au bord médial du pied.
+- Il innerve le grand adducteur à lui seul | Faux : le grand adducteur est innervé par l'obturateur et le tibial.
+- Il passe dans le canal obturateur | Faux : c'est le nerf obturateur.
+! Fémoral : bord latéral du psoas, en dehors de l'artère fémorale, quadriceps et saphène.

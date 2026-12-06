@@ -1356,8 +1356,16 @@ function check(cond, msg) {
       await page.goto(`${BASE}/rejoindre/p2-2026`);
       await page.waitForSelector(".year-choice [aria-checked=true]");
       check((await page.textContent(".year-choice [aria-checked=true]")).includes("P2"), "inscription : le lien P2 présélectionne l'année P2");
+      // Lien K3 (promo fermée) : promo imposée, pas de choix d'année (06/12).
+      const promoK3 = { id: "promo-k3", name: "K3 Kiné 2026-2027", level: "K3", open: false, created_at: now };
+      backend.db.promos.push(promoK3);
+      backend.db.invite_links.push({ code: "k3-kine", label: "K3 Kiné", promo_id: promoK3.id, max_uses: null, uses: 0, expires_at: null, active: true, created_at: now });
+      await page.goto(`${BASE}/rejoindre/k3-kine`);
+      await page.waitForSelector(".signup-card input[autocomplete=username]");
+      check(!(await page.isVisible(".year-choice")), "inscription : le lien K3 range d'office en K3, sans choix d'année");
       await page.goto(`${BASE}/rejoindre/instagram`);
       await page.waitForSelector(".year-choice [aria-checked=true]");
+      check(!(await page.textContent(".year-choice")).includes("K3"), "inscription : la promo K3 (fermée) n'est pas proposée aux autres");
       check((await page.textContent(".year-choice [aria-checked=true]")).includes("D1"), "inscription : le lien D1 présélectionne l'année D1");
       await page.click(".year-choice .choice:has-text('P2')");
       await shot("21c-choix-annee");

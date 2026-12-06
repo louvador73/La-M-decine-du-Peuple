@@ -49,10 +49,13 @@ Deno.serve(async (req) => {
   if (!valid) return json({ error: INVALID_LINK }, 404);
 
   // Promos ouvertes aux inscriptions : l'étudiant choisit son année (D1, P2…) ; le lien ne fait que la présélectionner.
-  const { data: promos } = await admin.from("promos").select("id, name, level").eq("open", true).order("name");
+  const { data: openPromos } = await admin.from("promos").select("id, name, level").eq("open", true).order("name");
+  // Lien rattaché à une promo fermée (ex. K3 de kiné, 06/12) : il range d'office dans cette promo, sans choix d'année.
+  const forced = !!link.promo_id && !(openPromos ?? []).some((p) => p.id === link.promo_id);
+  const promos = forced ? [] : openPromos ?? [];
 
   if (body.action === "check") {
-    return json({ label: link.label, promo_id: link.promo_id, promos: promos ?? [] });
+    return json({ label: link.label, promo_id: link.promo_id, promos });
   }
   if (body.action !== "signup") return json({ error: "Action inconnue" }, 400);
 
@@ -64,8 +67,8 @@ Deno.serve(async (req) => {
   const lastName = text(body.last_name, 60);
   const email = text(body.email, 200).toLowerCase();
   const password = String(body.password ?? "");
-  const promoId = promos?.some((p) => p.id === body.promo_id) ? String(body.promo_id) : link.promo_id;
-  if (promos?.length && !promoId) return json({ error: "Choisis ton année d'études" }, 400);
+  const promoId = promos.some((p) => p.id === body.promo_id) ? String(body.promo_id) : link.promo_id;
+  if (promos.length && !promoId) return json({ error: "Choisis ton année d'études" }, 400);
 
   if (!USERNAME_RE.test(username)) {
     return json({ error: "Pseudo invalide : 3 à 32 caractères, lettres sans accent, chiffres, . _ -" }, 400);

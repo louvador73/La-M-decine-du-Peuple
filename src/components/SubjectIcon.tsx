@@ -24,6 +24,10 @@ const SUBJECTS: { match: RegExp; color: string; path: string }[] = [
   { match: /sant[ée] publique/i, color: "#ca8a04", path: "M12 10a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM7.5 19.5v-1.5a4.5 4.5 0 0 1 9 0v1.5M5.5 11.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18.5 11.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM2.5 18v-.8a3 3 0 0 1 4-2.8M21.5 18v-.8a3 3 0 0 0-4-2.8" },
   // Balance de la justice
   { match: /l[ée]gal/i, color: "#475569", path: "M12 4v16M8 20h8M4 7h16M4 7l-2.5 7a2.5 2.5 0 0 0 5 0zM20 7l-2.5 7a2.5 2.5 0 0 0 5 0z" },
+  // Cerveau et moelle (K3 kiné, Anatomie NSM)
+  { match: /\bNSM\b|neuro/i, color: "#9333ea", path: "M12 5.5c-1-1.6-3.4-2-4.8-.8-1.6-.2-3 1.2-2.7 2.8-1.6.9-1.8 3.1-.6 4.2-.7 1.6.3 3.4 2 3.6.6 1.5 2.4 2 3.7 1.3.9.6 1.9.7 2.4.4M12 5.5c1-1.6 3.4-2 4.8-.8 1.6-.2 3 1.2 2.7 2.8 1.6.9 1.8 3.1.6 4.2.7 1.6-.3 3.4-2 3.6-.6 1.5-2.4 2-3.7 1.3-.9.6-1.9.7-2.4.4M12 5.5v11.5M12 17v4.5" },
+  // Genou : fémur, tibia et ligament (K3 kiné, PEC MSK)
+  { match: /\bMSK\b|kin[ée]/i, color: "#ea580c", path: "M9 2.5v8.5c0 1.4.9 2.3 2.2 2.3h1.6c1.3 0 2.2-.9 2.2-2.3V2.5M9.5 15.2h5M10 15.2v6.3M14 15.2v6.3M15 9.5c1.6.8 2 2.6 1.2 4.2" },
 ];
 const BOOK = { color: "#0f766e", path: "M4 5.5C6.5 4.3 9.5 4.3 12 6c2.5-1.7 5.5-1.7 8-.5V19c-2.5-1.2-5.5-1.2-8 .5-2.5-1.7-5.5-1.7-8-.5zM12 6v13.5" };
 // « Toutes les matières » : quatre carrés

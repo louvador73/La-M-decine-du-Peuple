@@ -1,0 +1,88 @@
+# SQI
+% Facile
+Q* Vers quel âge la tenue de tête est-elle acquise ?
++ Vers 3 mois | Vrai : son absence à 4 mois est un signe d'alerte.
+- Vers 1 mois | Faux : à 1 mois la tête décolle à peine du sol.
+- Vers 6 mois | Faux : c'est l'âge de la station assise en trépied.
+- Vers 9 mois | Faux : c'est l'âge de la station assise stable.
+- Vers 12 mois | Faux : c'est l'âge de la station debout sans appui quelques secondes.
+! Tenue de tête : 3 mois ; alerte à 4 mois.
+Q* Quel réflexe archaïque disparaît le plus tardivement ?
++ Le grasping plantaire | Vrai : il disparaît vers 15 mois.
+- Le grasping palmaire | Faux : il disparaît vers 6 mois.
+- Le réflexe de Moro | Faux : il disparaît vers 6 mois.
+- La marche automatique | Faux : elle disparaît vers 3 mois.
+- Le réflexe tonique asymétrique du cou | Faux : il disparaît vers 3 mois.
+! RTAC et marche automatique 3 mois ; Moro, grasping palmaire, points cardinaux 6 mois ; grasping plantaire 15 mois.
+Q Concernant les réflexes archaïques, quelles propositions sont exactes ?
++ Ils ont pour la plupart leur origine dans le tronc cérébral | Vrai : ils servent à la protection et à la survie.
++ Leur persistance tardive doit faire suspecter un problème neurologique | Vrai : de même que leur absence dans les premières semaines.
+- Le kinésithérapeute doit les travailler pour les faire disparaître | Faux : seule la maturation cérébrale les fait disparaître.
+- Ils nécessitent une intégrité corticale | Faux : ce sont les réactions posturales qui la nécessitent.
+- Ils persistent normalement toute la vie | Faux : ils disparaissent dans les premiers mois.
+! Réflexes archaïques : tronc cérébral, disparaissent avec la maturation.
+Q Concernant la motricité libre, quelles propositions sont exactes ?
++ Le bébé doit dormir sur le dos | Vrai : prévention de la mort subite du nourrisson.
++ Le bébé peut être mis sur le ventre plusieurs fois par jour dès la naissance pendant l'éveil | Vrai : cela stimule le tonus axial et prévient la plagiocéphalie.
+- Il faut asseoir le bébé dès 4 mois pour qu'il apprenne à tenir assis | Faux : on ne l'installe pas dans une position qu'il n'a pas acquise seul.
+- Le transat est recommandé pour favoriser son développement | Faux : il entrave la motricité.
+- Un tour de lit est conseillé pour la sécurité du sommeil | Faux : le lit doit être vide.
+! Motricité libre : au sol, sur le dos ou le ventre ; rien qui bloque le bébé.
+% Moyen
+Q* Un bébé tourne la tête vers la droite : son bras droit s'étend et son bras gauche se fléchit. De quel réflexe s'agit-il ?
++ Le réflexe tonique asymétrique du cou | Vrai : extension du côté de la rotation, flexion de l'autre côté.
+- Le réflexe de Moro | Faux : il est déclenché par une extension brusque de la tête.
+- Le réflexe des points cardinaux | Faux : il oriente la tête vers un contact près de la bouche.
+- Le grasping palmaire | Faux : c'est une flexion des doigts au contact de la paume.
+- La réaction posturale en suspension latérale | Faux : ce n'est pas un réflexe archaïque.
+! RTAC : disparaît vers 3 mois.
+Q Concernant les mouvements généraux décrits par Prechtl, quelles propositions sont exactes ?
++ Ils apparaissent dès 8 à 10 semaines d'aménorrhée | Vrai : in utero.
++ L'absence de fidgety movements fait fortement suspecter une paralysie cérébrale | Vrai : ce sont des indicateurs d'intégrité neurologique.
+- Les fidgety movements s'observent idéalement à la naissance | Faux : ils s'observent idéalement à 12 semaines post-terme.
+- Les writhing movements sont de petite amplitude | Faux : ils sont de grande amplitude, en vague.
+- Ils sont déclenchés par une stimulation de l'environnement | Faux : c'est une motricité spontanée.
+! Preterm → writhing (terme-8 sem.) → fidgety (8-20 sem., idéal 12 sem.).
+Q Concernant le développement de la préhension, quelles propositions sont exactes ?
++ Vers 3 mois, le bébé attrape un objet lorsqu'il touche sa main | Vrai : préhension contact.
++ La pince pouce-index avec la pulpe des doigts apparaît vers 9-10 mois | Vrai : c'est la dernière étape décrite.
+- La préhension en râteau précède la préhension ulno-palmaire | Faux : ulno-palmaire (4 mois) puis râteau (5 mois).
+- Le pouce est en dehors du poing à la naissance | Faux : les mains sont fermées, pouce dans le poing.
+- La préhension palmaire apparaît vers 9 mois | Faux : elle apparaît vers 6 mois.
+! Contact (3 m) → ulno-palmaire (4) → râteau (5) → palmaire (6) → pinces (7-10).
+Q Concernant l'acquisition de la marche, quelles propositions sont exactes ?
++ Elle s'acquiert entre 9 et 20 mois | Vrai : avec une grande variabilité.
++ Environ la moitié des enfants marchent à 14 mois | Vrai : et 75 % vers 16 mois.
+- Un enfant qui ne marche pas à 13 mois est forcément pathologique | Faux : la norme va jusqu'à 20 mois.
+- Asseoir tôt l'enfant accélère la marche | Faux : cela favorise les déplacements assis et peut la retarder.
+- La montée des escaliers en alternant les pieds est acquise vers 2 ans | Faux : sans alternance à 2 ans, avec alternance vers 3 ans.
+! Marche : 9-20 mois ; 50 % à 14 mois.
+% Difficile
+Q Lors du bilan d'un nourrisson de 10 mois, quels éléments sont inquiétants ?
++ L'absence de tout mode de déplacement à 12 mois, s'il se confirme | Vrai : un mode de déplacement est attendu à 9 mois, l'inquiétude est forte à 12 mois.
++ La persistance d'un réflexe de Moro | Vrai : il disparaît normalement vers 6 mois.
+- La persistance d'un grasping plantaire | Faux : il disparaît normalement vers 15 mois.
+- L'absence de marche autonome | Faux : la marche s'acquiert jusqu'à 20 mois.
+- La présence de réactions posturales | Faux : elles persistent normalement.
+! Repères : déplacement à 9 mois (alerte 12 mois), Moro disparu à 6 mois.
+Q Des parents demandent comment aider leur bébé de 3 mois qui a une tête plate. Quels conseils sont adaptés ?
++ Le mettre sur le ventre plusieurs fois par jour pendant les temps d'éveil | Vrai : en augmentant la durée au fil des semaines.
++ Placer les jouets sur les côtés pour stimuler les rotations de tête | Vrai : c'est ce que favorise la motricité libre.
+- Le faire dormir sur le ventre pour décharger l'arrière du crâne | Faux : le sommeil se fait toujours sur le dos.
+- L'installer dans un coussin de positionnement pendant l'éveil | Faux : il bloque le bébé dans une position.
+- Utiliser une arche d'éveil au-dessus de lui | Faux : elle limite sa motivation à tourner la tête.
+! Plagiocéphalie : mouvement ++ pendant l'éveil, sommeil sur le dos.
+Q Concernant les réactions posturales, quelles propositions sont exactes ?
++ Elles ne sont pas présentes à la naissance | Vrai : elles apparaissent après quelques semaines.
++ Elles nécessitent une intégrité corticale | Vrai : contrairement aux réflexes archaïques.
+- Elles disparaissent vers 6 mois comme le Moro | Faux : elles persistent dans un développement normal.
+- Elles ne répondent qu'à des informations visuelles | Faux : elles répondent à des informations proprioceptives, tactiles, vestibulaires et visuelles.
+- Elles sont identiques aux mouvements généraux | Faux : les mouvements généraux sont spontanés, sans changement de position.
+! Réactions posturales : apparaissent après la naissance, corticales, persistent.
+Q Concernant les étapes de la motricité globale, quelles propositions sont exactes ?
++ L'appui sur les avant-bras à plat ventre apparaît vers 3-4 mois | Vrai : avec la tenue de tête.
+- La station assise stable sans appui est acquise vers 6 mois | Faux : à 6 mois l'enfant tient assis en trépied ; la station stable sans appui vient vers 9 mois.
++ Tous les enfants ne passent pas par toutes les étapes, comme le rampé | Vrai : certains en sautent.
+- Le retournement du dos sur le ventre précède toujours celui du ventre sur le dos | Faux : le ventre-dos vient souvent en premier si l'enfant est souvent mis sur le ventre.
+- L'âge d'acquisition des étapes est le même chez tous les enfants | Faux : l'ordre est voisin mais les âges varient beaucoup.
+! Ordre semblable, âges variables ; assis stable sans appui vers 9 mois.

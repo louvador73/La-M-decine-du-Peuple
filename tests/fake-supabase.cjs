@@ -330,7 +330,7 @@ function createBackend() {
     const m = db.memberships.find((x) => x.user_id === uid);
     return ["admin", "editor"].includes(me.role) ? "staff"
       : db.purchases.some((x) => x.user_id === uid && x.item_id === "cadre-soutien") ? "soutien"
-      : level === "P2" ? "p2" : m && Date.parse(m.until) > Date.now() ? "adherent" : null;
+      : level === "P2" ? "p2" : level === "K3" ? "k3" : m && Date.parse(m.until) > Date.now() ? "adherent" : null;
   }
   // Pass de combat v2 : même règle que la migration 20261130010000_battle_pass_v2.sql (50 paliers, voies gratuite et Légendaire).
   // Coffres de rareté croissante et skins de saison selon l'équipe (migration 20261130120000_skin_slot_pass_skins.sql).
@@ -759,7 +759,9 @@ function createBackend() {
       const valid = link && link.active && (!link.expires_at || Date.parse(link.expires_at) > Date.now())
         && (link.max_uses == null || link.uses < link.max_uses);
       if (!valid) return reply(404, { error: "Ce lien d'invitation n'est plus valide. Demande un nouveau lien." });
-      const open = db.promos.filter((x) => x.open !== false);
+      const openAll = db.promos.filter((x) => x.open !== false);
+      // Lien rattaché à une promo fermée (K3) : promo imposée, pas de choix d'année.
+      const open = link.promo_id && !openAll.some((x) => x.id === link.promo_id) ? [] : openAll;
       if (body.action === "check") return reply(200, { label: link.label, promo_id: link.promo_id, promos: open.map(({ id, name, level }) => ({ id, name, level })) });
       const promoId = open.some((x) => x.id === body.promo_id) ? body.promo_id : link.promo_id;
       if (open.length && !promoId) return reply(400, { error: "Choisis ton année d'études" });

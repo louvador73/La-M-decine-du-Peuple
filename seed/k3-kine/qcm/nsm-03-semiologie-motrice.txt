@@ -1,0 +1,106 @@
+# SQI
+% Facile
+Q* Quel est le niveau radiculaire testé par le réflexe achilléen ?
++ S1 | Vrai : le réflexe achilléen (triceps sural) teste S1.
+- L4 | Faux : L4 est testé par le réflexe rotulien.
+- L5 | Faux : L5 n'a pas de réflexe ostéo-tendineux usuel dans le cours.
+- C7 | Faux : C7 est testé par le réflexe tricipital.
+- C8 | Faux : C8 est testé par le réflexe ulnaire (pronation).
+! Rotulien L4, achilléen S1, bicipital et stylo-radial C6, tricipital C7, ulnaire C8.
+Q* Quel type d'hypertonie caractérise le syndrome pyramidal ?
++ Une hypertonie élastique (spasticité) | Vrai : elle apparaît après la phase flasque.
+- Une hypertonie plastique en tuyau de plomb | Faux : c'est la rigidité du syndrome extrapyramidal.
+- Une hypotonie flasque définitive | Faux : la flaccidité n'est que transitoire dans l'atteinte centrale.
+- Une hypertonie en roue dentée | Faux : la roue dentée accompagne la rigidité parkinsonienne.
+- Un réflexe myotonique à la percussion | Faux : il relève du syndrome myogène.
+! Pyramidal = spasticité (élastique) ; extrapyramidal = rigidité (plastique, roue dentée).
+Q* Un patient marche en levant exagérément le genou car son pied tombe à chaque pas. Comment s'appelle cette marche ?
++ Un steppage | Vrai : il traduit une paralysie des releveurs du pied.
+- Un fauchage | Faux : le fauchage est la marche du syndrome pyramidal.
+- Une marche dandinante | Faux : elle traduit un déficit de la ceinture pelvienne (myogène).
+- Une festination | Faux : c'est l'accélération à petits pas du syndrome parkinsonien.
+- Un freezing | Faux : c'est un enrayage cinétique parkinsonien.
+! Steppage = releveurs du pied paralysés, souvent par compression du nerf fibulaire contre la tête de la fibula.
+Q Quels signes appartiennent au syndrome pyramidal ?
++ Le signe de Babinski | Vrai : extension lente et majestueuse du gros orteil.
++ Des réflexes ostéo-tendineux vifs, diffusés et polycinétiques | Vrai : ainsi que le clonus et la trépidation épileptoïde.
+- Une amyotrophie avec fasciculations | Faux : ce sont des signes d'atteinte périphérique.
+- Des réflexes cutanés abdominaux vifs | Faux : ils sont abolis.
+- Un tremblement de repos | Faux : il appartient au syndrome extrapyramidal.
+! Pyramidal : Babinski, ROT vifs, RCA abolis, pas d'amyotrophie ni de fasciculations.
+% Moyen
+Q* Un patient présente une hémiplégie motrice pure qui touche de la même façon la face, le membre supérieur et le membre inférieur. Quelle est la localisation la plus probable de la lésion ?
++ La capsule interne | Vrai : les fibres y sont regroupées, d'où l'hémiplégie proportionnelle pure.
+- Le cortex moteur | Faux : il donne une hémiplégie non proportionnelle, souvent avec des troubles sensitifs.
+- Le tronc cérébral | Faux : il donne un syndrome alterne avec atteinte d'un nerf crânien.
+- La moelle cervicale | Faux : elle donne une tétraplégie.
+- Le nerf fibulaire | Faux : c'est une atteinte périphérique distale.
+! Capsule interne = hémiplégie motrice pure proportionnelle ; cortex = non proportionnelle.
+Q Concernant le syndrome extrapyramidal parkinsonien, quelles propositions sont exactes ?
++ La rigidité cède par à-coups lors de la mobilisation passive (roue dentée) | Vrai : elle s'associe à une hypertonie plastique.
++ Le tremblement de repos diminue à l'initiation d'un mouvement volontaire | Vrai : c'est ce qui le distingue du tremblement d'action.
+- Le tremblement de repos est rapide, autour de 12 Hz | Faux : il est lent, de 4 à 6 Hz.
+- Le calcul mental fait disparaître le tremblement | Faux : le stress mental l'aggrave.
+- La micrographie traduit un déficit pyramidal | Faux : elle traduit l'hypokinésie.
+! Triade parkinsonienne : akinésie, rigidité plastique (roue dentée), tremblement de repos 4-6 Hz.
+Q Un patient de 30 ans se plaint d'une chute de la paupière gauche et d'une vision double qui s'aggravent en fin de journée, avec une voix qui s'éteint quand il parle longtemps. Quelles propositions sont exactes ?
++ Le tableau évoque un syndrome myasthénique | Vrai : la fatigabilité musculaire en est le signe clé.
++ L'ENMG peut montrer un décrément lors de la stimulation répétitive | Vrai : il traduit la fatigabilité.
+- L'atteinte siège dans la corne antérieure de la moelle | Faux : elle siège à la jonction neuromusculaire.
+- Les muscles distaux des membres sont les plus touchés | Faux : ce sont les muscles proximaux.
+- L'injection d'anticholinestérasique aggrave les symptômes | Faux : elle favorise la transmission et sert de test diagnostique.
+! Myasthénie : ptosis, diplopie, troubles phonation/déglutition, fatigabilité ; test anticholinestérasique, décrément ENMG.
+Q Un enfant de 8 ans présente une marche dandinante, un décollement des scapulas et de gros mollets peu contractiles. Quelles propositions sont exactes ?
++ Le tableau évoque un syndrome myogène | Vrai : déficit des ceintures, myopathie.
++ Les gros mollets correspondent à une pseudo-hypertrophie | Vrai : muscles volumineux mais peu contractiles.
+- La marche dandinante traduit un déficit de la ceinture scapulaire | Faux : elle traduit un déficit de la ceinture pelvienne.
+- Des réflexes ostéo-tendineux vifs avec Babinski sont attendus | Faux : ce sont des signes pyramidaux.
+- La lésion siège sur le nerf fibulaire | Faux : ce serait un steppage, pas une marche dandinante.
+! Myogène : ceintures (marche dandinante, scapula ailée), amyotrophie ou pseudo-hypertrophie, réflexe myotonique.
+% Difficile
+# DP Monsieur Dubois et son déficit moteur
+@ Monsieur Dubois, 62 ans, hypertendu, consulte au cabinet. Il présente depuis 15 jours une paralysie du membre supérieur gauche et de la moitié inférieure de la face à gauche ; le membre inférieur gauche est peu touché.
+Q* Quelle est votre première hypothèse ?
++ Une atteinte centrale corticale droite | Vrai : hémiplégie non proportionnelle brachio-faciale controlatérale, typique d'une lésion corticale (sylvienne superficielle).
+- Une atteinte de la capsule interne gauche | Faux : elle donnerait une hémiplégie proportionnelle, du côté droit.
+- Une paralysie faciale périphérique gauche isolée | Faux : le membre supérieur est atteint et seule la moitié inférieure de la face est touchée.
+- Une compression du nerf fibulaire | Faux : c'est une atteinte périphérique du membre inférieur.
+- Un syndrome myasthénique | Faux : il n'y a pas de fatigabilité et le déficit est latéralisé.
+! Hémiplégie brachio-faciale non proportionnelle = lésion corticale controlatérale.
+Q Quels signes recherchez-vous pour confirmer l'atteinte du premier motoneurone ?
++ Des réflexes ostéo-tendineux vifs et diffusés du côté gauche | Vrai : signe pyramidal.
++ Un signe de Babinski à gauche | Vrai : réflexe cutané plantaire en extension.
++ Un signe de Hoffmann à la main gauche | Vrai : c'est un signe pyramidal du membre supérieur.
+- Des fasciculations du membre supérieur gauche | Faux : elles orientent vers une atteinte périphérique.
+- Une amyotrophie rapide du membre supérieur gauche | Faux : il n'y a pas d'atrophie dans le syndrome pyramidal.
+! Pyramidal : ROT vifs, Babinski, Hoffmann ; pas de fasciculations ni d'amyotrophie.
+Q À distance, Monsieur Dubois marche en fauchant son membre inférieur gauche. Quelles propositions sont exactes ?
++ Le fauchage associe une extension du membre inférieur et un varus équin | Vrai : c'est la marche pyramidale décrite par le cours.
+- Le fauchage est dû à une paralysie isolée des releveurs par atteinte du nerf fibulaire | Faux : c'est le steppage, d'origine périphérique.
++ La spasticité prédomine sur les extenseurs du membre inférieur | Vrai : hypertonie élastique des fléchisseurs du MS et des extenseurs du MI.
+- Le fauchage traduit un déficit de la ceinture pelvienne d'origine musculaire | Faux : c'est la marche dandinante.
+- Le fauchage disparaît dès que la spasticité apparaît | Faux : il est justement lié à l'hypertonie du membre inférieur.
+! Fauchage = marche pyramidale ; steppage = périphérique ; dandinante = myogène.
+Q Quelles surveillances sont importantes dans sa prise en charge ?
++ Les troubles de la déglutition | Vrai : le cours les signale comme à ne pas manquer dans le syndrome pyramidal.
+- La recherche d'un décrément à l'ENMG | Faux : il sert au diagnostic de la myasthénie.
+- La recherche d'une pseudo-hypertrophie des mollets | Faux : elle relève des myopathies.
++ L'évolution de la spasticité | Vrai : l'hypertonie élastique s'installe après la phase flasque.
+- L'apparition d'un tremblement de repos | Faux : il n'est pas attendu dans une atteinte pyramidale.
+! Après une atteinte pyramidale : surveiller déglutition et spasticité.
+# SQI
+% Difficile
+Q Concernant les syndromes alternes du tronc cérébral, quelles propositions sont exactes ?
++ Ils associent l'atteinte d'un nerf crânien homolatéral à la lésion et une hémiplégie controlatérale | Vrai : c'est leur définition.
++ Le syndrome de Weber associe une atteinte du III et une hémiplégie controlatérale | Vrai : infarctus mésencéphalique.
+- Le syndrome de Wallenberg donne une hypoesthésie thermo-algique homolatérale du tronc et des membres | Faux : elle est controlatérale (voie spinothalamique).
+- Le syndrome de Wallenberg est dû à une lésion du mésencéphale | Faux : il est bulbaire.
+- Le syndrome de Claude Bernard-Horner du Wallenberg est controlatéral | Faux : il est homolatéral.
+! Alterne : nerf crânien homolatéral + voies longues controlatérales ; Weber = mésencéphale (III) ; Wallenberg = bulbe.
+Q Concernant les syndromes lobaires, quelles propositions sont exactes ?
++ Une lésion pariétale droite peut donner une héminégligence gauche | Vrai : l'héminégligence prédomine dans les lésions droites.
++ Une atteinte des radiations optiques dans le lobe temporal donne une quadranopsie supérieure | Vrai : la quadranopsie inférieure est pariétale.
+- Une lésion occipitale donne une hémianopsie latérale homonyme homolatérale | Faux : elle est controlatérale.
+- L'apathie du syndrome frontal s'accompagne toujours de tristesse | Faux : c'est une perte de motivation sans tristesse.
+- L'amnésie antérograde nécessite une lésion d'un seul hippocampe | Faux : le cours la décrit en cas de lésion des deux hippocampes.
+! Pariétal : négligence, quadranopsie inférieure ; temporal : Wernicke, quadranopsie supérieure ; occipital : HLH controlatérale.

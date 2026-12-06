@@ -14,7 +14,7 @@ export const HESS_START = Date.parse("2026-11-30T00:00:00+01:00");
 export const HESS_DAILY = 5;
 export const ACCESS = "access:";
 
-export type Exempt = "staff" | "soutien" | "p2" | "adherent" | null;
+export type Exempt = "staff" | "soutien" | "p2" | "k3" | "adherent" | null;
 export interface AccessInfo { exempt: Exempt; member_until: string | null; hess_from?: string }
 
 export async function fetchAccess(): Promise<AccessInfo> {

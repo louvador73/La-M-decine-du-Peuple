@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-12-06", icon: "🧠", title: "Bienvenue aux K3 de kiné", ue: "Anatomie NSM", to: "/fiches",
+    text: "Ton espace K3 est ouvert : des fiches de cours et des QCM avec une correction pour chaque proposition, chapitre par chapitre. Anatomie NSM (neuroanatomie, voies de la douleur, sémiologie motrice, cervelet, plexus, paires crâniennes, développement psychomoteur) et PEC MSK (tendinopathies, cervicalgies, lombalgies ; les autres chapitres arrivent). Fiches de cours pour lire, S'entraîner pour les QCM." },
   { date: "2026-12-05", icon: "🩺", title: "SEPI 4 de dig : sémiologie chirurgicale", ue: "Appareil digestif", to: "/libre",
     text: "295 nouveaux QCM de sémiologie chirurgicale dans S'entraîner → Appareil digestif → Dig · SEPI 4 : douleur abdominale aiguë, occlusion, hémorragie digestive, HTP et ascite, troubles du transit, hernies, traumatismes de l'abdomen… avec une correction pour chaque proposition." },
   { date: "2026-12-05", icon: "🫃", title: "+455 QCM de dig rangés par SEPI", ue: "Appareil digestif", to: "/libre",

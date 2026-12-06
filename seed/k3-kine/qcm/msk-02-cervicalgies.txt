@@ -1,0 +1,90 @@
+# SQI
+% Facile
+Q* Quel questionnaire validé est recommandé pour évaluer l'incapacité liée à une cervicalgie ?
++ Le Neck Disability Index (NDI) | Vrai : recommandé de grade A.
+- Le VISA-A | Faux : il concerne la tendinopathie d'Achille.
+- Le score de Glasgow | Faux : il évalue la conscience.
+- Le test de Spurling | Faux : c'est un test clinique, pas un questionnaire.
+- La classification KNGF | Faux : c'est une classification, pas un questionnaire.
+! NDI (incapacité) et PSFS (activités choisies par le patient).
+Q* Quelle est la limite inférieure de la région cervicale dans la définition de la cervicalgie ?
++ Le processus épineux de T1 | Vrai : entre la ligne courbe occipitale supérieure et T1.
+- Le processus épineux de C7 | Faux : la limite donnée est T1.
+- L'angle inférieur de la scapula | Faux : ce n'est pas un repère de la définition.
+- La clavicule | Faux : ce n'est pas un repère de la définition.
+- Le processus épineux de T4 | Faux : la limite donnée est T1.
+! Cervicalgie : de la ligne courbe occipitale supérieure à T1.
+Q Concernant l'imagerie dans la cervicalgie non traumatique, quelles propositions sont exactes ?
++ Elle est indiquée d'emblée en présence d'un drapeau rouge | Vrai : selon la HAS 2020.
++ Elle n'est pas indiquée dans une cervicalgie commune de moins de 4 à 6 semaines | Vrai : même avec une radiculalgie.
+- Elle est systématique avant toute séance de kinésithérapie | Faux : elle n'est utile que dans des cas définis.
+- Une radiculalgie de 2 semaines impose une IRM | Faux : la cervicalgie commune avec radiculalgie de moins de 4-6 semaines n'en relève pas.
+- Elle est contre-indiquée même après 6 semaines | Faux : elle se discute au-delà de 4 à 6 semaines.
+! HAS 2020 : imagerie si red flag, sinon pas avant 4-6 semaines.
+Q Quels éléments sont des facteurs de mauvais pronostic d'une cervicalgie ?
++ Une douleur initiale intense, EVA ≥ 6 | Vrai : facteur pronostique cité.
++ Un NDI supérieur à 30 % | Vrai : haut niveau d'incapacité auto-évaluée.
+- Le sexe masculin | Faux : c'est le sexe féminin qui est cité.
+- Une centralisation de la douleur | Faux : c'est un facteur de bon pronostic.
+- Une activité physique régulière | Faux : c'est la sédentarité qui est un facteur pronostique.
+! Mauvais pronostic : femme, âge, antécédents, EVA ≥ 6, NDI > 30 %, catastrophisme, sédentarité.
+% Moyen
+Q* Selon la classification KNGF, comment classer une cervicalgie sans drapeau rouge mais avec un déficit neurologique ?
++ Grade III | Vrai : présence de signes neurologiques, profil D.
+- Grade I | Faux : pas ou peu de limitation des AVQ, sans signe neurologique.
+- Grade II | Faux : limitation majeure des AVQ sans signe neurologique.
+- Grade IV | Faux : il correspond aux drapeaux rouges.
+- Profil C | Faux : il concerne les facteurs psychosociaux des grades I-II.
+! KNGF : I-II sans signe neurologique, III signes neurologiques, IV red flags.
+Q Concernant la règle Canadian C-Spine après un traumatisme cervical, quelles propositions sont exactes ?
++ Un âge de 65 ans ou plus est un facteur de risque majeur imposant l'imagerie | Vrai : comme les paresthésies et un mécanisme à risque.
++ Une chute d'au moins 1 mètre ou de 5 marches est un mécanisme à risque | Vrai : comme un plongeon ou un AVP à grande vitesse.
+- La simple collision par l'arrière impose toujours une imagerie | Faux : c'est un facteur mineur qui autorise l'examen.
+- Un patient capable de tourner activement la tête de 45° de chaque côté doit être radiographié | Faux : en l'absence de facteur majeur, cela permet de se passer d'imagerie.
+- Elle s'applique aux enfants de moins de 16 ans | Faux : ils font partie des critères d'exclusion.
+! C-Spine : facteur majeur → imagerie ; facteur mineur + rotation 45° → pas d'imagerie.
+Q Concernant le dépistage de la myélopathie cervicale (règle de Cook), quelles propositions sont exactes ?
++ Le signe de Hoffmann fait partie des critères | Vrai : avec le Babinski et la supination inversée.
++ Trois tests positifs ou plus permettent d'inclure le diagnostic | Vrai : un seul ou aucun permet de l'exclure.
+- Un âge inférieur à 45 ans est un critère | Faux : le critère est un âge supérieur à 45 ans.
+- Une marche normale est un critère | Faux : c'est une marche anormale (spastique, ataxique…).
+- Un seul test positif suffit à l'inclure | Faux : un test positif ou moins permet de l'exclure.
+! Cook 2010 : > 45 ans, Hoffmann, supination inversée, Babinski, marche ; ≤ 1 exclut, ≥ 3 inclut.
+Q Concernant la classification APTA des cervicalgies, quelles propositions sont exactes ?
++ Le Cranio-Cervical Flexion Test oriente vers une cervicalgie avec dysfonction musculaire | Vrai : il évalue les fléchisseurs profonds.
++ Le test de Spurling oriente vers une cervicalgie avec douleur irradiante au membre supérieur | Vrai : avec la distraction et les ULNT.
+- Les catégories sont exclusives : un patient n'appartient qu'à une seule | Faux : elles ne sont ni exclusives ni exhaustives.
+- Le test de flexion-rotation oriente vers une douleur irradiante | Faux : il oriente vers une perte de mobilité.
+- Les ULNT positifs prouvent une douleur neuropathique | Faux : ils traduisent une mécanosensibilité nerveuse.
+! APTA : mobilité (flexion-rotation), musculaire (CCFT), irradiante (Spurling), céphalées.
+% Difficile
+# DP Une cervicalgie au bureau
+@ Madame B., 42 ans, comptable, consulte pour une cervicalgie droite depuis 10 jours, sans traumatisme, avec une raideur en rotation droite qui reproduit sa douleur. Pas de signe neurologique, pas de drapeau rouge. Elle a peur que « ses vertèbres soient abîmées » et demande une radio.
+Q* Que répondez-vous à sa demande de radiographie ?
++ Elle n'est pas indiquée à ce stade | Vrai : cervicalgie commune de moins de 4-6 semaines sans drapeau rouge.
+- Elle est indispensable avant toute rééducation | Faux : l'imagerie n'a pas d'intérêt ici.
+- Elle doit être faite car la patiente a plus de 40 ans | Faux : l'âge seul n'est pas une indication hors traumatisme.
+- Une IRM est préférable à la radiographie | Faux : aucune imagerie n'est indiquée.
+- Elle sera indiquée si la douleur persiste plus de 3 jours | Faux : l'imagerie se discute au-delà de 4 à 6 semaines.
+! Pas d'imagerie avant 4-6 semaines de cervicalgie commune.
+Q Dans quelle catégorie APTA la classez-vous ?
++ Cervicalgie avec perte de mobilité | Vrai : limitation de mobilité qui reproduit les symptômes.
+- Cervicalgie avec douleur irradiante au membre supérieur | Faux : il n'y a ni irradiation ni signe neurologique.
+- Cervicalgie en lien avec des céphalées | Faux : pas de céphalée décrite.
+- Réorientation médicale urgente | Faux : pas de drapeau rouge.
+- KNGF grade IV | Faux : le grade IV correspond aux drapeaux rouges.
+! Perte de mobilité : douleur centrale ou unilatérale, mobilité limitée reproduisant la douleur.
+Q Quels éléments de prise en charge proposez-vous ?
++ Des exercices de mobilité cervicale | Vrai : recommandés (grade A) en phase aiguë de perte de mobilité.
++ Une éducation sur le caractère bénin de sa douleur | Vrai : sa croyance « vertèbres abîmées » est un drapeau jaune.
+- Le port d'un collier cervical plusieurs semaines | Faux : à limiter, très court terme.
+- De la thérapie manuelle seule, sans exercice | Faux : elle n'est qu'un complément d'une prise en charge multimodale.
+- L'arrêt de travail systématique | Faux : il faut faciliter la poursuite du travail.
+! Exercices, éducation, multimodal ; collier et passif limités.
+Q Après 8 semaines, la douleur ne bouge pas et la patiente évite de tourner la tête. Quelles propositions sont exactes ?
++ Selon le KNGF, elle relève désormais au moins du profil B | Vrai : évolution lente de plus de 6 semaines.
++ Sa peur du mouvement oriente vers un profil C si elle retarde la guérison | Vrai : facteurs psychosociaux à traiter en premier.
+- Le KNGF recommande alors laser et ultrasons | Faux : ils sont déconseillés dans le profil B.
+- Il faut arrêter toute prise en charge | Faux : on adapte le traitement et on réévalue.
+- L'imagerie reste toujours contre-indiquée | Faux : elle se discute après 4 à 6 semaines.
+! Réévaluer : évolution lente (B), facteurs psychosociaux (C).

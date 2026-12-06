@@ -1,0 +1,88 @@
+# SQI
+% Facile
+Q* Quelles racines forment le tronc inférieur du plexus brachial ?
++ C8 et T1 | Vrai : le tronc inférieur naît de C8 et T1.
+- C5 et C6 | Faux : elles forment le tronc supérieur.
+- C7 seule | Faux : elle forme le tronc moyen.
+- C6 et C7 | Faux : ce n'est pas un tronc du plexus.
+- T1 et T2 | Faux : T2 ne participe pas au plexus brachial.
+! Troncs : supérieur C5-C6, moyen C7, inférieur C8-T1.
+Q* Quel nerf innerve le muscle dentelé antérieur ?
++ Le nerf thoracique long | Vrai : il naît des racines C5-C6-C7 et donne un rameau par digitation.
+- Le nerf thoraco-dorsal | Faux : il innerve le grand dorsal.
+- Le nerf dorsal de la scapula | Faux : il innerve les rhomboïdes et l'élévateur de la scapula.
+- Le nerf suprascapulaire | Faux : il innerve les supra- et infra-épineux.
+- Le nerf axillaire | Faux : il innerve le deltoïde et le petit rond.
+! Thoracique long (C5-C7) = dentelé antérieur.
+Q Concernant le nerf axillaire, quelles propositions sont exactes ?
++ Il innerve le deltoïde et le petit rond | Vrai : ce sont ses deux muscles.
++ Il passe dans l'espace quadrangulaire et contourne le col chirurgical de l'humérus | Vrai : avec les vaisseaux circonflexes postérieurs.
+- Il naît du faisceau latéral | Faux : il naît du faisceau postérieur.
+- Il innerve le grand rond | Faux : le grand rond est innervé par le nerf subscapulaire inférieur.
+- Ses racines sont C8-T1 | Faux : ce sont C5-C6.
+! Axillaire : faisceau postérieur, C5-C6, deltoïde et petit rond.
+Q Concernant l'anatomie du nerf, quelles propositions sont exactes ?
++ L'épinèvre est la couche la plus externe et protège le nerf des étirements | Vrai : tissu conjonctif dense.
++ Les nervi nervorum participent à la nociception du tissu nerveux | Vrai : ils rendent le nerf sensible à l'étirement, la compression et l'inflammation.
+- L'endonèvre entoure un fascicule entier | Faux : il entoure un axone ; le périnèvre entoure le fascicule.
+- Un nerf sain est douloureux à la palpation douce | Faux : il est indolore, la réponse augmente en cas d'inflammation.
+- Les fascicules gardent toujours une continuité stricte d'un bout à l'autre du nerf | Faux : ils s'anastomosent, d'où des erreurs de trajectoire à la repousse.
+! Épinèvre (externe), périnèvre (fascicule), endonèvre (axone).
+% Moyen
+Q* Quelle fonction teste préférentiellement le myotome C6 ?
++ L'extension du poignet | Vrai : c'est la fonction associée à C6 dans le cours.
+- La flexion du coude | Faux : elle est associée à C5.
+- L'extension du coude | Faux : elle est associée à C7.
+- La flexion des doigts | Faux : elle est associée à C8.
+- L'abduction des doigts | Faux : elle est associée à T1.
+! C5 flexion du coude, C6 extension du poignet, C7 extension du coude, C8 flexion des doigts, T1 abduction des doigts.
+Q Concernant l'organisation du plexus brachial, quelles propositions sont exactes ?
++ Le faisceau postérieur réunit les branches dorsales des trois troncs | Vrai : il donne les nerfs axillaire et radial.
++ Les faisceaux sont nommés selon leur position par rapport à l'artère axillaire | Vrai : latéral, médial et postérieur.
+- Les divisions donnent naissance au nerf suprascapulaire | Faux : aucune branche ne naît des divisions ; le suprascapulaire naît du tronc supérieur.
+- Le faisceau médial est formé des branches ventrales des troncs supérieur et moyen | Faux : c'est le faisceau latéral.
+- Le plexus passe en avant du scalène antérieur | Faux : ses troncs passent entre les scalènes antérieur et moyen.
+! Racines → troncs → divisions → faisceaux → branches terminales.
+Q Quels muscles sont innervés par le nerf médian ?
++ Le rond pronateur | Vrai : le nerf passe d'ailleurs entre ses deux chefs.
++ Le court abducteur du pouce | Vrai : muscle de la loge thénarienne.
+- L'adducteur du pouce | Faux : il est innervé par le nerf ulnaire.
+- Le fléchisseur ulnaire du carpe | Faux : il est innervé par le nerf ulnaire.
+- Les interosseux | Faux : ils sont innervés par le nerf ulnaire.
+! Médian : pronateurs, fléchisseurs, loge thénarienne, lombricaux 1-2.
+Q Concernant le nerf radial, quelles propositions sont exactes ?
++ Il chemine dans le sillon spiral de l'humérus | Vrai : entre les chefs médial et latéral du triceps.
++ Sa branche profonde passe sous l'arcade de Fröhse et devient le nerf interosseux postérieur | Vrai : entre les deux chefs du supinateur.
+- Il innerve le biceps brachial | Faux : le biceps est innervé par le musculocutané.
+- Sa branche superficielle est motrice | Faux : elle est sensitive ; la branche profonde est motrice.
+- Il naît du faisceau médial | Faux : il naît du faisceau postérieur.
+! Radial : faisceau postérieur, sillon spiral, extenseurs ; branche profonde = motrice.
+% Difficile
+Q Un patient a été opéré d'une fracture du col chirurgical de l'humérus. Il ne peut plus écarter le bras et signale une zone insensible sur le moignon de l'épaule. Quelles propositions sont exactes ?
++ Une atteinte du nerf axillaire est probable | Vrai : il contourne le col chirurgical et innerve le deltoïde.
++ La rotation latérale peut être affaiblie par l'atteinte du petit rond | Vrai : le petit rond est aussi innervé par l'axillaire.
+- Le grand rond est forcément paralysé | Faux : il est innervé par le nerf subscapulaire inférieur.
+- La lésion porte sur le faisceau latéral | Faux : l'axillaire naît du faisceau postérieur.
+- L'extension du coude est attendue abolie | Faux : le triceps dépend du nerf radial.
+! Col chirurgical → nerf axillaire : deltoïde, petit rond, sensibilité du moignon de l'épaule.
+Q Une patiente présente un décollement de la scapula lors des poussées bras tendus contre un mur. Quelles propositions sont exactes ?
++ Une atteinte du nerf thoracique long est évoquée | Vrai : il innerve le dentelé antérieur.
++ Ce nerf est issu des racines C5, C6 et C7 | Vrai : il longe ensuite la paroi thoracique.
+- Ce nerf naît du faisceau postérieur | Faux : il naît directement des racines.
+- Le grand dorsal est le muscle en cause | Faux : il est innervé par le thoraco-dorsal et ne plaque pas la scapula.
++ L'élévateur de la scapula n'est pas innervé par ce nerf | Vrai : il dépend du nerf dorsal de la scapula.
+! Dentelé antérieur ← thoracique long (C5-C7), naissant des racines.
+Q Un patient souffre d'engourdissements du 5e doigt et d'une maladresse des mouvements fins de la main après des appuis prolongés sur le coude. Quelles propositions sont exactes ?
++ Une compression du nerf ulnaire au coude est évoquée | Vrai : il passe très superficiel en arrière de l'épicondyle médial.
++ Une faiblesse de l'écartement des doigts est attendue | Vrai : les interosseux sont innervés par l'ulnaire.
+- Une faiblesse de l'opposition du pouce est attendue | Faux : l'opposant est innervé par le médian.
+- Le nerf est issu du faisceau latéral | Faux : l'ulnaire est issu du faisceau médial.
+- Les fléchisseurs profonds des doigts II et III sont typiquement touchés | Faux : l'ulnaire innerve ceux des doigts IV et V.
+! Ulnaire : faisceau médial, épicondyle médial, interosseux, hypothénar, adducteur du pouce.
+Q Concernant les branches collatérales du plexus brachial, quelles propositions sont exactes ?
++ Le nerf suprascapulaire passe par l'échancrure supraglénoïdienne puis spinoglénoïdienne | Vrai : il innerve les supra- et infra-épineux.
++ Le nerf thoraco-dorsal innerve le grand dorsal | Vrai : il est issu du faisceau postérieur (C6-C8).
+- Le nerf dorsal de la scapula innerve le dentelé antérieur | Faux : il innerve les rhomboïdes et l'élévateur de la scapula.
+- Les nerfs cutanés médiaux du bras et de l'avant-bras sont mixtes | Faux : ils sont purement sensitifs.
+- Le nerf pectoral latéral innerve surtout le petit pectoral | Faux : c'est le nerf pectoral médial qui innerve surtout le petit pectoral.
+! Collatérales : dorsal de la scapula, thoracique long, suprascapulaire, pectoraux, subscapulaires, thoraco-dorsal.

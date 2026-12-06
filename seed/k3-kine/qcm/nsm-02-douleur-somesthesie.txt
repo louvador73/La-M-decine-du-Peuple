@@ -1,0 +1,83 @@
+# SQI
+% Facile
+Q* Selon la définition révisée de l'IASP (2020), la douleur est :
++ Une expérience sensorielle et émotionnelle désagréable associée à, ou ressemblant à celle associée à, une lésion tissulaire réelle ou potentielle | Vrai : c'est la définition révisée de 2020.
+- L'activité des nocicepteurs en réponse à un stimulus nocif | Faux : c'est la nociception.
+- Un signal transmis de la lésion jusqu'au centre cérébral de la douleur | Faux : il n'existe pas de centre de la douleur.
+- Une sensation uniquement sensorielle, sans composante émotionnelle | Faux : la définition inclut la dimension émotionnelle.
+- Une sensation qui exige toujours une lésion tissulaire | Faux : une douleur peut exister sans lésion (membre fantôme).
+! Douleur = expérience sensorielle ET émotionnelle (IASP 2020) ; nociception = mécanisme physiologique.
+Q* Quelles fibres afférentes primaires sont amyéliniques ?
++ Les fibres C | Vrai : diamètre < 1 µm, vitesse < 2 m/s.
+- Les fibres Aα | Faux : grosses fibres myélinisées, 80 à 120 m/s.
+- Les fibres Aβ | Faux : fibres myélinisées du tact.
+- Les fibres Aδ | Faux : elles sont peu myélinisées, mais myélinisées.
+! Fibres C : amyéliniques, seuil haut, lentes ; 60 à 80 % des fibres afférentes.
+Q* Comment appelle-t-on une douleur déclenchée par un stimulus normalement non nociceptif ?
++ Une allodynie | Vrai : ex. le simple contact des vêtements sur un coup de soleil.
+- Une hyperalgésie | Faux : c'est une réponse augmentée à un stimulus déjà nociceptif.
+- Une hyperpathie | Faux : ce terme désigne la perception pénible et diffuse des atteintes thalamiques.
+- Une paresthésie | Faux : c'est une sensation anormale non provoquée.
+- Une nociception | Faux : c'est un mécanisme physiologique, pas une perception.
+! Allodynie = douleur à un stimulus non douloureux ; hyperalgésie = plus de douleur à un stimulus douloureux.
+Q Concernant les récepteurs somesthésiques de la peau, quelles propositions sont exactes ?
++ Les corpuscules de Pacini, Meissner, Merkel et Ruffini sont des mécanorécepteurs encapsulés | Vrai : ils sont reliés aux fibres Aβ.
++ Les nocicepteurs sont surtout des terminaisons libres des fibres Aδ et C | Vrai : ce sont des terminaisons sans structure spécialisée.
+- Les récepteurs au froid sont reliés aux fibres C | Faux : le froid est porté par les fibres Aδ, le chaud par les fibres C.
+- Les récepteurs polymodaux ne répondent qu'à un seul type de stimulus | Faux : ils répondent aux stimuli mécaniques, thermiques et chimiques.
+- Les terminaisons libres codent le lieu du danger avec une grande précision | Faux : leur précision spatiale est faible.
+! Encapsulés = mécanorécepteurs Aβ ; terminaisons libres = nocicepteurs et thermorécepteurs Aδ/C.
+% Moyen
+Q Concernant la voie spinothalamique, quelles propositions sont exactes ?
++ Elle véhicule la nociception et la sensibilité thermique | Vrai : ainsi que le tact grossier (protopathique).
++ Son premier relais se fait dans la corne dorsale de la moelle homolatérale | Vrai : les fibres de petit diamètre s'y terminent.
+- Elle décusse au niveau du bulbe rachidien | Faux : elle décusse dans la moelle, au même étage.
+- Son premier relais se fait dans les noyaux gracile et cunéiforme | Faux : c'est le relais de la voie lemniscale.
+- Elle chemine dans les cordons postérieurs | Faux : elle chemine dans le cordon antéro-latéral controlatéral.
+! Spinothalamique : petites fibres, relais dans la corne dorsale, décussation médullaire, cordon antéro-latéral.
+Q Concernant la voie lemniscale, quelles propositions sont exactes ?
++ Elle véhicule la sensibilité proprioceptive et le tact fin épicritique | Vrai : par les fibres de gros diamètre.
++ Les fibres du membre inférieur font relais dans le noyau gracile | Vrai : le noyau cunéiforme reçoit les parties supérieures.
++ La décussation se fait au niveau du bulbe | Vrai : les axones forment alors le lemnisque médial.
+- Son deuxième relais se fait dans le cortex somesthésique | Faux : le deuxième relais est thalamique, puis le 3e neurone projette sur le cortex.
+- Elle mélange les informations tactiles et proprioceptives dès la moelle | Faux : il n'y a pas de mélange, les messages sont bien conservés.
+! Lemniscale : cordons postérieurs → gracile/cunéiforme → décussation bulbaire → lemnisque médial → thalamus → S1.
+Q Concernant la théorie du gate control, quelles propositions sont exactes ?
++ Elle a été décrite par Melzack et Wall en 1965 | Vrai : c'est la date et les auteurs cités dans le cours.
++ Les afférences tactiles et proprioceptives Aβ peuvent inhiber le neurone nociceptif | Vrai : par l'intermédiaire d'un interneurone.
+- L'inhibition passe directement des fibres C au cortex | Faux : elle se fait dans la corne dorsale de la moelle.
+- Elle repose sur l'activation des fibres Aδ par le toucher | Faux : ce sont les fibres Aβ qui portent le tact.
+- Elle décrit la libération d'endorphines à l'exercice | Faux : c'est l'analgésie induite par l'exercice, un autre mécanisme.
+! Gate control : Aβ → interneurone inhibiteur → neurone nociceptif de la corne dorsale.
+Q Un patient se plaint, depuis une entorse de cheville, que le simple frottement de sa chaussette sur la zone est douloureux, et que la zone douloureuse s'étend autour de la blessure. Quelles propositions sont exactes ?
++ Le frottement douloureux de la chaussette correspond à une allodynie | Vrai : le stimulus est non nociceptif.
++ L'inflammation abaisse le seuil d'activation des nocicepteurs | Vrai : c'est la sensibilisation périphérique.
++ L'inflammation neurogénique augmente la taille du champ réceptif autour de la blessure | Vrai : elle crée une zone de protection.
+- Ce tableau prouve une aggravation de la lésion ligamentaire | Faux : la sensibilisation augmente la réponse sans aggravation de la lésion.
+- La répétition d'un stimulus élève toujours le seuil des nocicepteurs | Faux : elle abaisse leur seuil et amplifie leur réponse.
+! Sensibilisation périphérique : seuil abaissé, champ élargi → hyperalgésie et allodynie.
+% Difficile
+Q Concernant la neuromatrice de Melzack, quelles propositions sont exactes ?
++ La douleur est une sortie (output) produite par le cerveau | Vrai : ce n'est pas un signal passif venant de la périphérie.
++ Elle intègre des facteurs cognitifs comme les croyances et l'attention | Vrai : ainsi que les facteurs émotionnels et les entrées sensorielles.
+- Elle confirme l'existence d'un centre cérébral unique de la douleur | Faux : cette hypothèse est aujourd'hui balayée.
+- Elle rend impossible une douleur sans lésion | Faux : le membre fantôme en est l'exemple.
+- La nociception y est une condition nécessaire et suffisante de la douleur | Faux : elle n'est ni nécessaire ni suffisante.
+! Neuromatrice : réseaux distribués, neurotag ; douleur = output → prise en charge bio-psycho-sociale.
+Q Concernant la sensibilisation centrale, quelles propositions sont exactes ?
++ Elle correspond à une réactivité accrue des neurones nociceptifs du SNC à des stimuli normaux ou infraliminaires | Vrai : c'est la définition de l'IASP.
++ Elle fait intervenir une plasticité synaptique proche des processus d'apprentissage et de mémorisation | Vrai : potentialisation à long terme, facilitation, baisse de l'inhibition.
+- Elle ne met en jeu que des mécanismes neuronaux | Faux : le système immunitaire (mécanismes non neuronaux) participe aussi.
+- Elle se limite à une baisse du seuil des nocicepteurs cutanés | Faux : cela décrit la sensibilisation périphérique.
+- Elle est due à une diminution du nombre de récepteurs synaptiques | Faux : le nombre de récepteurs augmente.
+! Sensibilisation centrale = amplification du signal dans le SNC (Woolf), mécanismes neuronaux et immunitaires.
+Q Concernant l'homonculus somesthésique, quelles propositions sont exactes ?
++ Il siège dans l'aire S1, en arrière du sillon central | Vrai : dans le cortex pariétal.
++ La taille d'une zone est proportionnelle à la densité d'innervation de la région du corps | Vrai : d'où les mains, les lèvres et la langue très représentées.
+- Il reçoit les informations de l'hémicorps homolatéral | Faux : S1 reçoit l'hémicorps controlatéral.
+- La face est représentée en haut et le membre inférieur en bas | Faux : c'est l'inverse.
+- La taille d'une zone dépend de la taille anatomique de la région | Faux : elle dépend de la densité d'innervation.
+! S1 : controlatéral, MI en haut, face en bas, taille ∝ densité d'innervation.
+R Comment appelle-t-on la sensibilité du tact grossier (par opposition au tact fin épicritique) ?
+= protopathique ; sensibilité protopathique ; tact protopathique
+! Protopathique = tact grossier (spinothalamique) ; épicritique = tact fin (lemniscale).

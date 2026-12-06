@@ -27,6 +27,7 @@ const STATUS: Record<string, string> = {
   staff: "Tu fais partie de l'équipe : accès complet.",
   soutien: "Tu as fait un don : le site t'est offert à vie 🎁",
   p2: "Le site est gratuit pour les P2 jusqu'à la fin de l'année 🎓",
+  k3: "Le site est gratuit pour les K3 de kiné 🎓",
 };
 
 function MemberStatus({ exempt, until }: { exempt: string; until: string | null }) {

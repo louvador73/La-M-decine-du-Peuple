@@ -1,0 +1,88 @@
+# SQI
+% Facile
+Q* Quelles racines donnent le nerf phrénique ?
++ C3 et C4, avec une contribution de C5 | Vrai : c'est l'origine décrite par le cours.
+- C1 et C2 | Faux : elles forment surtout l'anse cervicale et le petit occipital.
+- C5 et C6 | Faux : elles forment le tronc supérieur du plexus brachial.
+- C8 et T1 | Faux : elles forment le tronc inférieur du plexus brachial.
+- T4 à T6 | Faux : ce sont des nerfs intercostaux.
+! Phrénique : C3-C4 (C5), diaphragme, plèvre médiastinale, péricarde.
+Q* À quel niveau dermatomal se situe classiquement l'ombilic ?
++ T10 | Vrai : 10e paire intercostale.
+- T4 | Faux : T4 correspond aux mamelons.
+- T6 | Faux : T6 correspond au processus xiphoïde.
+- T12 | Faux : ce n'est pas le repère donné par le cours.
+- L1 | Faux : L1 est sous la paroi abdominale ombilicale.
+! T4 mamelons, T6 xiphoïde, T10 ombilic.
+Q Concernant le plexus cervical, quelles propositions sont exactes ?
++ Il est formé par les rameaux ventraux de C1 à C4 | Vrai : C5 participe selon les auteurs.
++ Il se forme en profondeur du sterno-cléido-mastoïdien | Vrai : en avant de l'élévateur de la scapula et du scalène moyen.
+- Le nerf grand occipital en fait partie | Faux : il est issu du rameau dorsal de C2.
+- Il est purement sensitif | Faux : il a aussi des branches motrices (anse cervicale, phrénique).
+- Ses branches sensitives émergent au bord antérieur du trapèze | Faux : elles émergent au milieu du bord postérieur du SCM.
+! Plexus cervical : rameaux ventraux C1-C4, sous le SCM.
+Q Quels nerfs sont des branches sensitives du plexus cervical ?
++ Le nerf grand auriculaire | Vrai : C2-C3, oreille externe et région parotidienne.
++ Le nerf supraclaviculaire | Vrai : C3-C4, jusqu'au moignon de l'épaule.
+- Le nerf phrénique | Faux : c'est une branche motrice.
+- Le nerf grand occipital | Faux : il vient d'un rameau dorsal.
+- Le nerf accessoire | Faux : c'est le XIe nerf crânien.
+! Sensitives : petit occipital, grand auriculaire, transverse du cou, supraclaviculaire.
+% Moyen
+Q* Quels muscles innerve l'anse cervicale ?
++ Les muscles infrahyoïdiens | Vrai : omo-, sterno-hyoïdien et sternothyroïdien notamment.
+- Le diaphragme | Faux : il est innervé par le nerf phrénique.
+- Les scalènes | Faux : ils reçoivent des branches directes des racines.
+- Le trapèze | Faux : il dépend du nerf accessoire, avec une contribution cervicale.
+- Le muscle sterno-cléido-mastoïdien | Faux : ce n'est pas un muscle infrahyoïdien.
+! Anse cervicale : C1-C3, liée au XII, muscles infrahyoïdiens.
+Q Concernant le nerf phrénique, quelles propositions sont exactes ?
++ Il descend en avant du muscle scalène antérieur | Vrai : en profondeur du fascia prévertébral.
++ Il innerve la plèvre médiastinale et le péricarde en plus du diaphragme | Vrai : c'est un nerf mixte.
+- Il passe entre les scalènes antérieur et moyen avec le plexus brachial | Faux : il chemine devant le scalène antérieur.
+- Il passe en avant de la veine subclavière | Faux : il passe en arrière d'elle.
+- Il naît des racines C6-C7 | Faux : il naît de C3-C4 (C5).
+! Phrénique : devant le scalène antérieur, derrière la veine subclavière.
+Q Concernant les nerfs intercostaux, quelles propositions sont exactes ?
++ Ils cheminent sous l'artère et la veine intercostales | Vrai : entre les muscles intercostaux internes et intimes.
++ Les derniers gagnent la paroi abdominale entre l'oblique interne et le transverse | Vrai : avec un trajet oblique en bas et en avant.
+- Les cinq premiers quittent leur espace pour rejoindre l'abdomen | Faux : ce sont les six suivants.
+- Leurs bandes cutanées sont plus larges en arrière qu'en avant | Faux : elles sont plus larges en avant.
+- Ils n'ont aucune fonction motrice | Faux : ils innervent intercostaux et muscles abdominaux.
+! 5 premiers : restent dans leur espace ; 6 suivants : paroi abdominale.
+Q Concernant le nerf grand occipital, quelles propositions sont exactes ?
++ Il est issu du rameau dorsal de C2 | Vrai : c'est pour cela qu'il est souvent exclu du plexus cervical.
++ Il perce le semi-épineux de la tête et le trapèze supérieur | Vrai : avant de devenir superficiel à l'occiput.
+- Il émerge entre l'occiput et l'atlas | Faux : il émerge entre l'arc postérieur de l'atlas et la lame de l'axis.
+- Il innerve l'oreille externe et la région parotidienne | Faux : c'est le territoire du grand auriculaire.
+- Il est palpable à environ 1 cm en dedans de la mastoïde | Faux : c'est le petit occipital ; le grand occipital est palpable à ~2 cm de la ligne médiane.
+! Grand occipital : rameau dorsal C2, cuir chevelu.
+% Difficile
+Q Une patiente consulte pour des douleurs cervicales hautes qui irradient vers le front et l'orbite. Quelles propositions sont exactes ?
++ Le noyau trigémino-cervical peut expliquer cette irradiation | Vrai : les afférences C1-C3 y convergent avec celles du trijumeau.
++ Une douleur d'origine trigéminale peut inversement être ressentie au cou | Vrai : la convergence fonctionne dans les deux sens.
+- Cette irradiation prouve une atteinte directe du nerf trijumeau | Faux : une cause cervicale suffit à l'expliquer.
+- Les afférences en cause viennent surtout de C6-C7 | Faux : ce sont les afférences C1 à C3.
+- La douleur suit fidèlement un dermatome cervical précis | Faux : le cours souligne l'absence de dermatome net au cou.
+! Céphalée cervicogénique : convergence C1-C3 / trijumeau dans le noyau trigémino-cervical.
+Q Concernant l'innervation des articulations zygapophysaires lombaires, quelles propositions sont exactes ?
++ Elles reçoivent les branches médiales des rameaux dorsaux du même niveau et du niveau sus-jacent | Vrai : ex. la facette L4-L5 reçoit L3 et L4.
++ Les mêmes branches médiales innervent les multifides | Vrai : ainsi que ligaments et périoste de l'arc vertébral.
+- Elles sont innervées par les rameaux ventraux | Faux : ce sont les rameaux dorsaux.
+- La facette L4-L5 est innervée par L4 et L5 | Faux : elle est innervée par L3 et L4.
+- Leur capsule est dépourvue de nocicepteurs | Faux : la capsule et les plicas en contiennent.
+! Facette : branches médiales des rameaux dorsaux, même niveau + niveau au-dessus.
+Q Concernant l'innervation du disque intervertébral, quelles propositions sont exactes ?
++ Le nerf sinuvertébral (de Luschka) participe à son innervation | Vrai : avec rameaux ventraux, rameaux communicants gris et sympathique.
++ Dans un disque dégénératif, l'innervation peut proliférer jusqu'au nucléus | Vrai : alors qu'elle est superficielle dans un disque sain.
+- Le disque sain est richement innervé jusqu'au nucléus | Faux : seule la paroi externe de l'annulus est innervée.
+- Il est démontré que le disque est totalement dépourvu de nerfs | Faux : les études histologiques montrent du tissu nerveux.
+- Son innervation a été établie surtout par des études fines in vivo chez l'humain | Faux : elle est extrapolée surtout de travaux chez le rat.
+! Disque : annulus externe innervé ; prolifération dans le disque dégénératif.
+Q Un patient présente une hypoesthésie du lobe de l'oreille et de la région de l'angle de la mandibule après une chirurgie cervicale latérale. Quelles propositions sont exactes ?
++ Le nerf grand auriculaire est le plus probablement en cause | Vrai : il innerve l'oreille externe et la région parotidienne.
+- Ce nerf est issu des rameaux dorsaux de C2 | Faux : il est issu des rameaux ventraux C2-C3.
+- Le nerf supraclaviculaire est le plus probablement en cause | Faux : il innerve la région claviculaire et le moignon de l'épaule.
+- Une paralysie du diaphragme est attendue avec cette lésion | Faux : le diaphragme dépend du phrénique.
++ Ce nerf longe le SCM en oblique vers le haut après avoir contourné le nerf accessoire | Vrai : c'est son trajet décrit dans le cours.
+! Grand auriculaire : C2-C3, oreille externe, mastoïde, région parotidienne.
