@@ -4,6 +4,7 @@ import { recordSheetRead } from "../api/quests";
 import { hessSheetIds, useAccess } from "../lib/access";
 import { HessLock } from "../components/Hess";
 import { CoursHeader } from "../components/CoursHeader";
+import { SubjectIcon } from "../components/SubjectIcon";
 import { getSheet, groupSheets, listSheets, sheetUrl } from "../api/sheets";
 import { Empty, ErrorBox, Spinner } from "../components/ui";
 import { useAuth } from "../auth/AuthProvider";
@@ -22,12 +23,13 @@ export function folderLink(subject?: string, chapter?: string | null) {
   return q ? `/fiches?${q}` : "/fiches";
 }
 
-function Folder({ to, name, count, sub }: { to: string; name: string; count: number; sub?: string }) {
+// subject : dossier d'une matière, avec son pictogramme (comme les tuiles des QCM) au lieu du dossier.
+function Folder({ to, name, count, sub, subject }: { to: string; name: string; count: number; sub?: string; subject?: boolean }) {
   return (
     <Link className="folder" to={to}>
-      <svg className="folder-icon" viewBox="0 0 24 24" aria-hidden="true">
+      {subject ? <SubjectIcon name={name} size={40} /> : <svg className="folder-icon" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4l2 2.5h7A2.5 2.5 0 0 1 21 9v8.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z" />
-      </svg>
+      </svg>}
       <span className="folder-name">{name}</span>
       <span className="muted small">{sub ? `${sub} · ` : ""}{plural(count, "fiche")}</span>
     </Link>
@@ -103,7 +105,7 @@ export function SheetsPage() {
         {[...groups].map(([s, chs]) => {
           const count = [...chs.values()].reduce((n, l) => n + l.length, 0);
           const named = [...chs.keys()].filter((c) => c).length;
-          return <Folder key={s} to={folderLink(s)} name={s} count={count} sub={named ? plural(named, "dossier") : undefined} />;
+          return <Folder key={s} to={folderLink(s)} name={s} count={count} sub={named ? plural(named, "dossier") : undefined} subject />;
         })}
       </div>
     );
