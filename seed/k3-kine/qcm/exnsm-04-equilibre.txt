@@ -1,0 +1,104 @@
+# SQI
+% Facile
+Q* Selon l'OMS, comment définit-on une chute ?
++ Le fait de se retrouver involontairement au sol ou dans une position de niveau inférieur | Vrai : définition reprise dans le cours.
+- Une perte de connaissance suivie d'un contact avec le sol | Faux : la perte de connaissance n'est pas exigée.
+- Un déséquilibre rattrapé sans contact avec le sol | Faux : c'est un trébuchement, à rechercher à l'interrogatoire.
+- Un contact volontaire avec le sol | Faux : la chute est involontaire.
+- Une sensation de vertige rotatoire | Faux : c'est un symptôme, pas une chute.
+! Chute (OMS) = se retrouver involontairement au sol ou à un niveau inférieur.
+Q Quels capteurs participent à la prise d'informations pour l'équilibre ?
++ La vue | Vrai : environnement et verticalité des objets.
++ Le système vestibulaire | Vrai : position de la tête, accélérations et décélérations.
++ La proprioception | Vrai : position du corps dans l'espace.
+- Le cortex préfrontal | Faux : ce n'est pas un capteur périphérique.
+- Le système olfactif | Faux : non cité.
+! Vue, vestibule, proprioception et sensibilité superficielle ; intégration par le tronc cérébral et le cervelet.
+Q* Lors d'un transfert assis-debout, le patient se tire vers le haut en s'aidant d'un appui vertical. Qu'est-ce que cela évoque d'abord ?
++ Un manque de force | Vrai : aide verticale = manque de force.
+- Un trouble de l'équilibre postural | Faux : c'est l'aide horizontale qui l'évoque.
+- Un syndrome vestibulaire | Faux : rien de spécifique ici.
+- Un trouble de la sensibilité | Faux : non spécifique.
+- Une dépendance visuelle | Faux : non spécifique.
+! Aide verticale = force ; aide horizontale = équilibre.
+Q Concernant le temps d'appui unipodal, quelles propositions sont exactes ?
++ Plus de 30 secondes correspond à un risque de chute faible | Vrai : seuil du cours (Hurvitz 2000).
++ Moins de 5 secondes correspond à un risque de chute fort | Vrai : seuil du cours.
+- Moins de 15 secondes correspond à un risque fort | Faux : le seuil de risque fort est 5 s.
+- Il se mesure obligatoirement yeux fermés | Faux : on compare les situations, l'unipodal est mesuré de chaque côté.
+- C'est une échelle validée sur 56 points | Faux : c'est le Berg qui est sur 56.
+! Unipodal : > 30 s faible risque, < 5 s risque fort.
+% Moyen
+Q Concernant l'échelle de Berg, quelles propositions sont exactes ?
++ Elle comporte 14 items cotés de 0 à 4 | Vrai : soit un total sur 56.
++ Un score supérieur à 45 correspond à un risque de chute faible | Vrai : seuil de Bogle.
+- Sa différence minimale cliniquement importante est de 2 points | Faux : la DMCI est de 8.
+- Elle est très sensible aux petits troubles de l'équilibre | Faux : le cours la dit peu sensible.
+- Elle est cotée sur 23 | Faux : c'est la Trunk Impairment Scale.
+! Berg : 14 items, /56, > 45 risque faible, DMCI 8, peu sensible.
+Q* Au Timed Up and Go, à partir de quel temps le risque de chute est-il élevé ?
++ Plus de 20 secondes | Vrai : seuil du cours.
+- Plus de 5 secondes | Faux : seuil trop bas.
+- Plus de 10 secondes | Faux : ce n'est pas le seuil donné.
+- Plus de 30 secondes | Faux : c'est le seuil de l'unipodal à risque faible.
+- Plus de 60 secondes | Faux : seuil trop élevé.
+! TUG reproductible, corrélé au Berg, > 20 s = risque élevé.
+Q Concernant le Functional Reach Test, quelles propositions sont exactes ?
++ Le patient est debout le long d'un mur, un bras tendu à l'horizontale | Vrai : il se penche en avant sans perdre l'équilibre.
++ On fait la moyenne de trois essais | Vrai : 3 fois de suite.
+- La norme est de 15 cm | Faux : la norme est de 25 cm ; 15 cm ou moins = risque de chute.
+- Le score augmente avec l'âge | Faux : il décroît avec l'âge.
+- Il est réservé aux blessés médullaires | Faux : neurologie, orthopédie et gériatrie.
+! FRT : norme 25 cm, risque ≤ 15 cm.
+Q À l'épreuve pieds joints, le temps de tenue est identique yeux ouverts et yeux fermés, mais les oscillations sont très augmentées. Quelle origine évoquez-vous en premier ?
++ Cérébelleuse | Vrai : temps égaux YO/YF avec oscillations augmentées.
+- Proprioceptive | Faux : la fermeture des yeux aggraverait nettement.
+- Vestibulaire | Faux : on attendrait un Romberg lent et latéralisé.
+- Psychogène obligatoirement | Faux : non.
+- Aucune, l'examen est normal | Faux : les oscillations sont pathologiques.
+! Cervelet : la vue ne compense pas, temps égaux.
+Q Quels tests orientent vers une atteinte vestibulaire ?
++ Le test de Fukuda | Vrai : piétinement yeux fermés, rotation.
++ La marche en étoile | Vrai : déviation progressive.
+- L'épreuve des marionnettes | Faux : c'est un test cérébelleux.
+- Le test de Stewart-Holmes | Faux : test cérébelleux.
+- La recherche d'une démarche talonnante | Faux : oriente vers une atteinte proprioceptive.
+! Vestibulaire : Fukuda, étoile, index, nystagmus, acouphènes, marche déviée.
+% Difficile
+Q Concernant les échelles d'équilibre du tronc, quelles propositions sont exactes ?
++ L'échelle de Boubée et Collot se passe assis sur un plan dur, pieds posés au sol | Vrai : cuisse-jambe à 90°, coussin qui ne touche pas.
++ L'ELST se passe assis sans dossier et sans appui des pieds au sol | Vrai : cotée de 0 à 5.
+- L'ELST est une échelle validée | Faux : elle n'est pas validée.
+- Les scores de Bourges sont validés chez le blessé médullaire | Faux : ils sont validés chez l'hémiplégique vasculaire.
+- La Trunk Impairment Scale est cotée sur 56 | Faux : elle est cotée de 0 à 23.
+! Boubée-Collot : blessé médullaire ; EPA/EPD : hémiplégique vasculaire ; ELST : non validée.
+Q* Aux scores posturaux de Bourges (EPA/EPD), vous hésitez entre deux niveaux N et N+1. Que cotez-vous ?
++ Le niveau N | Vrai : en cas d'hésitation on retient le niveau inférieur.
+- Le niveau N+1 | Faux : on ne surestime pas.
+- La moyenne des deux | Faux : chaque item est réalisé ou non.
+- On refait le test le lendemain sans coter | Faux : la règle est de choisir N.
+- Le niveau N-1 | Faux : on retient N.
+! Position acquise si tenue plus d'une minute ; hésitation → N.
+# DP Chutes à répétition
+@ Mme R., 75 ans, ancienne professeure, diabétique et hypertendue, chute une fois par semaine depuis 4 mois. Elle se tient pieds écartés, genoux fléchis, tronc antéfléchi. La marche est très difficile avec une canne.
+Q Quels éléments de l'interrogatoire recherchez-vous en priorité ?
++ La prise de médicaments sédatifs, hypnotiques, anxiolytiques ou antihypertenseurs | Vrai : facteurs de chute cités par le cours.
++ Les circonstances et les conséquences des chutes | Vrai : mode de survenue, fréquence, conséquences.
+- Son niveau d'études | Faux : sans intérêt pour le bilan d'équilibre.
+- Uniquement les chutes avec fracture | Faux : on recherche aussi les trébuchements et l'appréhension.
+- L'existence d'une rhinite | Faux : non pertinent.
+! Interrogatoire : chutes, médicaments, diabète, vertiges, appréhension.
+Q Au bilan : bipodal yeux ouverts 8 s, refus de fermer les yeux par peur, unipodal impossible, parachutes absents, force et sensibilité normales, le Reach test améliore sa posture. Quelles conclusions sont exactes ?
++ Le risque de chute est fort | Vrai : unipodal impossible, donc moins de 5 s.
++ Le tableau évoque un syndrome post-chute | Vrai : diagnostic retenu dans le cours.
+- Le tableau évoque d'abord une neuropathie proprioceptive | Faux : la sensibilité est normale.
+- Les réactions parachutes sont normales | Faux : elles sont absentes.
+- Aucune rééducation n'est utile | Faux : la rééducation est indiquée.
+! Syndrome post-chute : peur, rétropulsion, parachutes absents.
+Q Quels axes de rééducation proposez-vous ?
++ La lutte contre la rétropulsion | Vrai : axe retenu dans le cours.
++ L'apprentissage du relever du sol | Vrai : systématique.
++ Un travail global de l'équilibre en double tâche | Vrai : axe retenu.
+- Le repos strict pour éviter toute nouvelle chute | Faux : il aggrave le déconditionnement.
+- La suppression de la canne d'emblée | Faux : elle reste nécessaire.
+! Post-chute : rétropulsion, double tâche, relever du sol.

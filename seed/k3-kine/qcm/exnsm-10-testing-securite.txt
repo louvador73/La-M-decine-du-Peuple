@@ -1,0 +1,88 @@
+# SQI
+% Facile
+Q* Par quelle cotation commence-t-on un testing musculaire ?
++ 3 | Vrai : mouvement contre la pesanteur.
+- 0 | Faux : on part de 3 puis on monte ou on descend.
+- 1 | Faux : idem.
+- 5 | Faux : idem.
+- 4 | Faux : on ne teste 4 qu'après avoir validé 3.
+! 3 réussi → 4 puis 5 ; 3 échoué → 2, 1, 0.
+Q Selon l'échelle MRC, quelles propositions sont exactes ?
++ La cotation 2 correspond à un mouvement complet sans pesanteur | Vrai : définition.
++ La cotation 4 correspond à un mouvement contre pesanteur et résistance | Vrai : définition.
+- La cotation 1 correspond à un mouvement contre pesanteur | Faux : 1 = contraction sans mouvement.
+- La cotation 3 correspond à un mouvement contre résistance | Faux : 3 = contre la pesanteur seule.
+- La cotation 0 correspond à une contraction palpable | Faux : 0 = aucune contraction.
+! MRC 0 à 5.
+Q* Le testing manuel muscle par muscle est surtout adapté à :
++ Une atteinte nerveuse périphérique | Vrai : on évalue un muscle à la fois.
+- Une hémiplégie vasculaire | Faux : on évalue plutôt par fonction (HPD).
+- Un syndrome cérébelleux | Faux : non.
+- Une maladie de Parkinson | Faux : non.
+- Un traumatisme crânien | Faux : atteinte centrale.
+! Périphérique = testing ; central = par fonction.
+Q Que faites-vous avant de tester un muscle ?
++ Observer et mesurer un œdème ou une amyotrophie | Vrai : marqueurs quantitatifs.
++ Vérifier les amplitudes et l'extensibilité des antagonistes | Vrai : sinon la cotation est faussée.
++ Palper (température, consistance) | Vrai : étape du cours.
+- Commencer par une résistance maximale | Faux : on commence par la cotation 3.
+- Ignorer les drapeaux rouges | Faux : vigilance yellow et red flags.
+! Observation, palpation, amplitudes.
+% Moyen
+Q Concernant l'affinage des cotations, quelles propositions sont exactes ?
++ Le signe « + » indique une légère résistance supplémentaire | Vrai : définition.
++ Le signe « − » indique une amplitude incomplète | Vrai : définition.
+- On utilise couramment les cotations 4− et 5− | Faux : trop imprécises, on n'affine que jusqu'à 3.
+- La cotation 3+ n'existe pas | Faux : elle fait partie des cotations possibles.
+- L'affinage remplace l'installation rigoureuse | Faux : la standardisation reste essentielle.
+! 0, 1, 1+, 2−, 2, 2+, 3−, 3, 3+, 4, 5.
+Q Concernant la fiabilité du testing, quelles propositions sont exactes ?
++ La fidélité intra-observateur est jugée bonne | Vrai : surtout si l'examinateur est expérimenté.
++ C'est un bon outil sous la cotation 3 | Vrai : valeurs validées par dynamométrie.
+- La fiabilité inter-observateur est meilleure que l'intra | Faux : elle est moins bonne.
+- Il est très sensible pour distinguer 4 et 5 | Faux : sensibilité mauvaise pour 4 et 5.
+- Il est très sensible au changement | Faux : il l'est peu.
+! Effet plafond au-delà de 3.
+Q Quels sont les avantages du dynamomètre ?
++ Il est pratique et polyvalent | Vrai : avantage du cours.
++ Il est sensible aux variations | Vrai : avantage du cours.
+- Il mesure tous les types de contraction | Faux : il est isométrique ; c'est l'isocinétisme qui les mesure tous.
+- Il est facile à standardiser | Faux : la standardisation est difficile.
+- Il nécessite un espace dédié coûteux | Faux : c'est l'isocinétisme.
+! Isocinétisme : précis mais onéreux ; dynamomètre : pratique mais isométrique.
+Q* Lors du testing, comment limiter une compensation par un muscle agoniste ?
++ Placer cet agoniste en insuffisance active ou passive | Vrai : piste du cours.
+- Augmenter fortement la résistance | Faux : cela favorise les compensations.
+- Faire le test rapidement sans installation | Faux : l'installation est déterminante.
+- Tester plusieurs muscles à la fois | Faux : on teste un muscle.
+- Laisser le patient choisir sa position | Faux : position rigoureuse et standardisée.
+! Standardisation et reproductibilité.
+% Difficile
+Q Concernant la validité du testing, quelles propositions sont exactes ?
++ Un même score ne correspond pas à la même force selon le muscle | Vrai : un quadriceps à 3 est plus proche de la normale qu'un biceps.
++ Les praticiens ont tendance à surcoter les personnes âgées | Vrai : ils jugent la force normale pour l'âge.
+- Une cotation 4 correspond toujours à au moins 75 % de la force maximale | Faux : au coude ou au genou, elle peut valoir moins de 10 %.
+- La force de l'examinateur ne limite jamais le test | Faux : elle limite si le patient est plus fort (quadriceps).
+- La sensibilité augmente quand le déficit diminue | Faux : 0,72 pour 30 % de déficit, 63 % pour 15 %.
+! Testing : rapide, gratuit, mais subjectif au-delà de 3.
+Q Quels points de vigilance de sécurité sont cités pour un patient après un AVC ?
++ L'héminégligence | Vrai : point du TP.
++ Le comportement « pusher » | Vrai : point du TP.
++ L'épaule et le poignet | Vrai : points du TP.
+- Le freezing | Faux : c'est un point de vigilance de la maladie de Parkinson.
+- Les contre-indications rachidiennes post-opératoires | Faux : elles concernent le blessé médullaire.
+! AVC : épaule, poignet, genou, pied, pusher, tonus, équilibre, héminégligence.
+Q Concernant l'examen de l'UE Examen NSM, quelles propositions sont exactes ?
++ L'écrit compte pour 50 % et dure environ 2 heures | Vrai : modalités de l'UE.
++ Il faut valider 2 stations sur 3 à l'examen pratique | Vrai : règle du quitus.
+- L'examen pratique comporte 5 stations | Faux : 3 stations d'environ 10 minutes.
+- L'écrit est validé dès 8/20 | Faux : il faut plus de 10/20.
+- Les deux épreuves ont lieu à des dates différentes | Faux : les deux le 10 décembre 2026.
+! Écrit 50 % + examen structuré pratique 50 %.
+Q* À un examen pratique, vous installez un blessé médullaire. Quels risques anticipez-vous en priorité selon le TP ?
++ Hypotension, spasmes, contre-indications et équilibre | Vrai : liste du TP.
+- Freezing et blocages | Faux : maladie de Parkinson.
+- Héminégligence et pusher | Faux : AVC.
+- Aucun risque particulier en position assise | Faux : hypotension et équilibre.
+- Uniquement la douleur | Faux : la liste est plus large.
+! Sécurité : anticiper, organiser l'environnement, expliciter ses choix.

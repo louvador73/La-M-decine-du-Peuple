@@ -1,0 +1,104 @@
+# SQI
+% Facile
+Q Quels symptômes appartiennent aux troubles moteurs de la maladie de Parkinson ?
++ Le tremblement | Vrai : il fait partie de la triade.
++ L'akinésie | Vrai : akinésie vraie, hypokinésie, bradykinésie.
++ La rigidité | Vrai : troisième élément de la triade.
+- La spasticité | Faux : elle relève d'une atteinte pyramidale.
+- L'ataxie cérébelleuse | Faux : elle n'est pas un signe de la maladie.
+! Triade : tremblement, akinésie, rigidité.
+Q* Quelle structure est principalement atteinte dans la maladie de Parkinson ?
++ La substance noire compacte | Vrai : destruction de plus de 50 % de ses neurones.
+- Le cervelet | Faux : il n'est pas la cible de la maladie.
+- La moelle épinière | Faux : non.
+- Le cortex moteur primaire | Faux : non.
+- Le nerf vestibulaire | Faux : non.
+! SNc → déplétion en dopamine du striatum → hyperexcitabilité du NST et du GPi.
+Q Concernant l'épidémiologie de la maladie de Parkinson en France, quelles propositions sont exactes ?
++ C'est la deuxième maladie neurodégénérative | Vrai : chiffre du cours.
++ Elle touche environ deux tiers d'hommes | Vrai : 2/3 d'hommes.
+- Elle débute avant 50 ans dans la majorité des cas | Faux : plus de 65 ans dans 85 % des cas.
+- Les formes génétiques représentent la moitié des cas | Faux : environ 15 %.
+- Son incidence est de 2 500 nouveaux cas par an | Faux : environ 25 000 par an.
+! Incidence 25 000/an, prévalence 1/380, pic à 80 ans.
+Q* Au stade 3 de Hoehn et Yahr, qu'est-ce qui apparaît ?
++ Une atteinte de l'équilibre et de la posture | Vrai : définition du stade 3.
+- Une atteinte d'un seul côté du corps | Faux : c'est le stade 1.
+- Une atteinte bilatérale sans trouble de l'équilibre | Faux : c'est le stade 2.
+- Le besoin d'une aide pour les AVQ | Faux : c'est le stade 5.
+- Une perte de la marche | Faux : au stade 4, le patient marche encore.
+! Stades 1 unilatéral, 2 bilatéral, 3 équilibre, 4 gêne mais marche, 5 aide.
+% Moyen
+Q Concernant les traitements médicamenteux, quelles propositions sont exactes ?
++ La lévodopa est introduite le plus tard possible | Vrai : fluctuations, nausées, HTO.
++ Les agonistes dopaminergiques sont évités chez la personne âgée | Vrai : hallucinations, psychose, dépendance.
+- Les agonistes sont plus puissants que la lévodopa | Faux : ils sont moins puissants.
+- Les IMAO diminuent les dyskinésies | Faux : ils les augmentent.
+- Toute la lévodopa absorbée atteint le cerveau | Faux : environ 10 % seulement.
+! Lévodopa le plus tard possible ; agonistes pas chez la PA.
+Q Quelles sont les indications de la stimulation cérébrale profonde citées dans le cours ?
++ Une bonne sensibilité à la lévodopa | Vrai : critère d'indication.
++ L'absence de troubles cognitifs | Vrai : critère d'indication.
+- Un âge supérieur à 75 ans | Faux : le patient doit avoir moins de 70 ans.
+- Un stade sans fluctuations | Faux : l'indication porte sur le stade de fluctuations.
+- Une implantation dans le cervelet | Faux : les électrodes vont dans le noyau sous-thalamique.
+! SCP : NST, < 70 ans, sensible à la L-dopa, sans trouble cognitif, fluctuations.
+Q* À l'UPDRS III, la rigidité n'est retrouvée qu'avec la manœuvre de Froment. Quelle cotation donnez-vous ?
++ 1 | Vrai : présente uniquement avec Froment.
+- 0 | Faux : 0 = absente.
+- 2 | Faux : 2 = spontanée, amplitude libre.
+- 3 | Faux : 3 = spontanée avec réduction d'amplitude.
+- 4 | Faux : 4 = mobilisations difficiles.
+! Chaque item de l'UPDRS III est coté de 0 à 4.
+Q Concernant les échelles d'évaluation, quelles propositions sont exactes ?
++ L'UPDRS aide à la décision opératoire | Vrai : et au suivi post-opératoire.
++ Le GABS aide à fixer les objectifs de rééducation | Vrai : il est centré sur le fonctionnel.
+- L'UPDRS comporte 3 sections | Faux : 6 sections dans le CM (4 parties dans la version MDS présentée en e-learning).
+- Le GABS est centré sur les symptômes | Faux : c'est l'UPDRS.
+- La section III de l'UPDRS évalue la qualité de vie | Faux : c'est l'examen moteur.
+! UPDRS = symptômes ; GABS = fonction.
+% Difficile
+Q Concernant le LSVT-BIG, quelles propositions sont exactes ?
++ Il cible une seule chose : l'amplitude des mouvements | Vrai : contre l'hypo- et la bradykinésie.
++ Il se déroule sur 4 séances par semaine pendant 4 semaines | Vrai : 16 séances.
+- Il est dérivé d'un programme de rééducation de l'équilibre vestibulaire | Faux : il dérive du LSVT-LOUD, programme d'orthophonie.
+- Les tâches fonctionnelles changent à chaque séance | Faux : elles restent identiques pendant les 16 séances.
+- Il est contre-indiqué en cas de troubles cognitifs légers | Faux : sa cible unique le rend adapté.
+! LSVT-BIG : amplitude, intensité, recalibration sensorielle.
+Q* Au pull test de l'UPDRS III, le patient recule de 4 pas puis se rattrape seul. Quelle cotation donnez-vous ?
++ 1 | Vrai : rétropulsion rattrapée seul en 3 à 5 pas.
+- 0 | Faux : 0 = 1 à 2 pas.
+- 2 | Faux : 2 = plus de 5 pas.
+- 3 | Faux : 3 = tomberait sans soutien.
+- 4 | Faux : 4 = perd l'équilibre spontanément.
+! Pull test : compter les pas de rattrapage.
+Q* À l'item akinésie de l'UPDRS III, la réduction d'amplitude apparaît dès le début des répétitions avec plus de 5 ruptures de rythme, mais la tâche reste effectuée. Quelle cotation donnez-vous ?
++ 3 | Vrai : ralentissement modéré, réduction dès le début.
+- 1 | Faux : 1 = réduction en fin de répétitions.
+- 2 | Faux : 2 = réduction en milieu de répétitions.
+- 4 | Faux : 4 = tâche mal effectuée.
+- 0 | Faux : 0 = normal.
+! Fin = 1, milieu = 2, début = 3.
+# DP Freezing chez un parkinsonien
+@ M. B., 72 ans, parkinsonien depuis 9 ans, sous lévodopa, a des blocages au démarrage, au demi-tour et devant les portes. Il est tombé deux fois ce mois-ci et vient pour améliorer sa marche.
+Q Quelles stratégies de freezing pouvez-vous lui enseigner ?
++ Enjamber un obstacle réel ou imaginaire | Vrai : astuce du cours.
++ Faire les demi-tours en équerre ou larges | Vrai : astuce du cours.
++ Anticiper les situations déclenchantes | Vrai : astuce du cours.
+- Accélérer pour passer le blocage | Faux : il faut s'arrêter, compter, se balancer.
+- Pivoter rapidement sur place | Faux : le demi-tour se fait en équerre ou large.
+! Freezing : s'arrêter, compter, se balancer, enjamber, taper le talon, anticiper.
+Q Au GABS, vous cotez le demi-tour. Il est décomposé, sans blocage. Quelles propositions sont exactes ?
++ Il est coté 1 | Vrai : 1 = décomposé.
++ Un demi-tour normal se fait avec pivot | Vrai : coté 0.
+- Il est coté 2 | Faux : 2 = blocages ou freezing.
+- Le GABS ne comporte pas d'item de demi-tour | Faux : c'est l'item 16.
+- Le GABS est une sous-partie de l'UPDRS | Faux : ce sont deux échelles distinctes.
+! GABS : informations générales, performances, tâches chronométrées.
+Q Il se plaint de douleurs de l'épaule. Que proposez-vous ?
++ Des étirements | Vrai : traitement cité.
++ Un TENS | Vrai : traitement cité.
+- Des massages | Faux : le cours précise « pas de massage ».
+- Le repos complet de l'épaule | Faux : exercices spécifiques d'épaule.
+- L'arrêt de la lévodopa | Faux : ce n'est pas du ressort du kiné et ce n'est pas indiqué.
+! Douleurs : étirements, TENS, exercices d'épaule, pas de massage.

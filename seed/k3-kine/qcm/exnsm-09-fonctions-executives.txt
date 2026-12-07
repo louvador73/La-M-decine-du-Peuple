@@ -1,0 +1,88 @@
+# SQI
+% Facile
+Q* Que mesure-t-on en demandant de répéter une série de chiffres à rebours ?
++ La mémoire de travail | Vrai : maintien et manipulation de l'information.
+- La flexibilité mentale | Faux : on ne change pas de règle.
+- La mémoire épisodique | Faux : elle concerne les souvenirs d'événements.
+- L'inhibition | Faux : rien à inhiber ici.
+- La planification | Faux : aucune organisation d'étapes.
+! Mémoire de travail : 5 à 9 éléments, quelques minutes.
+Q Concernant la définition des fonctions exécutives, quelles propositions sont exactes ?
++ Elles sont sollicitées dans les situations nouvelles | Vrai : quand les stratégies habituelles ne suffisent pas.
++ Elles gèrent comportements, pensées et émotions | Vrai : définition du cours.
+- Elles correspondent aux automatismes | Faux : elles s'en distinguent.
+- Elles forment une seule fonction indivisible | Faux : plusieurs fonctions indépendantes mais interreliées.
+- Elles dépendent surtout du lobe occipital | Faux : surtout du cortex préfrontal.
+! FE : surveillance, décision, résolution de problèmes, planification, mémoire de travail, flexibilité, inhibition.
+Q* Un patient poursuit l'exercice précédent quand on en change. Quel trouble cela évoque-t-il ?
++ Un trouble de la flexibilité | Vrai : persévération.
+- Un trouble de la mémoire de travail | Faux : il ne s'agit pas d'oubli de la consigne.
+- Un trouble de la planification | Faux : il ne désorganise pas les étapes.
+- Une apraxie | Faux : non évoquée ici.
+- Un syndrome cérébelleux | Faux : non.
+! Flexibilité : adaptation au changement ; trouble = persévération, blocage.
+Q Quelles régions sont citées pour les fonctions exécutives ?
++ Le cortex préfrontal dorsolatéral | Vrai : mémoire de travail, planification, flexibilité.
++ Le cortex cingulaire antérieur | Vrai : détection des erreurs, conflits, motivation.
+- Le cortex visuel primaire | Faux : non cité.
+- Le cervelet seul | Faux : non.
+- Le cortex auditif | Faux : non cité.
+! Dorsolatéral, ventrolatéral, orbitofrontal, cingulaire antérieur + ganglions de la base.
+% Moyen
+Q* Quelle région est surtout impliquée dans l'inhibition et la régulation émotionnelle ?
++ Le cortex préfrontal ventrolatéral | Vrai : inhibition, sélection des réponses.
+- Le cortex préfrontal dorsolatéral | Faux : mémoire de travail, planification, flexibilité.
+- Le cortex cingulaire antérieur | Faux : détection des erreurs, motivation.
+- Le cortex moteur primaire | Faux : exécution du mouvement.
+- Le lobe occipital | Faux : vision.
+! Ventrolatéral = inhibition ; orbitofrontal = récompense, comportement social.
+Q Une patiente de 82 ans oublie la consigne juste après l'avoir entendue et ne réalise qu'une étape sur deux. Quelles pistes sont adaptées ?
++ Donner une consigne à la fois | Vrai : piste du cours.
++ Lui faire reformuler ce qu'on va faire | Vrai : « Qu'est-ce qu'on va faire ? ».
+- Varier la formulation à chaque essai | Faux : il faut répéter la même formulation.
+- Enchaîner plusieurs consignes pour gagner du temps | Faux : cela surcharge la mémoire de travail.
+- Supprimer toute démonstration | Faux : démonstration et guidage physique aident.
+! Mémoire de travail : consignes une à une, repères visuels.
+Q Concernant l'inhibition, quelles propositions sont exactes ?
++ Elle peut être motrice, cognitive ou comportementale | Vrai : trois niveaux.
++ Elle permet de filtrer les distracteurs | Vrai : inhibition cognitive.
+- Elle n'a aucun rôle dans le vieillissement | Faux : c'est un facteur du déclin cognitif.
+- Un trouble de l'inhibition rend le patient plus prudent | Faux : il le rend impulsif.
+- Elle se teste en répétant des chiffres à l'endroit | Faux : on la teste par exemple en complétant une phrase par un mot sans rapport.
+! Inhibition : contrôle des automatismes, impulsivité.
+Q Concernant le lien entre fonctions exécutives et motricité, quelles propositions sont exactes ?
++ La planification permet d'organiser les séquences motrices | Vrai : et de les coordonner dans le temps.
++ Le lien entre FE et activité physique est bidirectionnel | Vrai : un exercice soutenu améliore les FE.
+- Les FE n'interviennent pas dans l'initiation | Faux : elles soutiennent motivation et initiation.
+- La flexibilité empêche d'adapter le geste | Faux : elle permet de l'ajuster.
+- Un trouble exécutif ne gêne pas l'apprentissage moteur | Faux : il le ralentit.
+! FE : planification, inhibition, flexibilité au service du geste.
+% Difficile
+Q Un patient parkinsonien marche tout droit au lieu de contourner un obstacle quand la consigne change. Quelles pistes proposez-vous ?
++ Un cueing rythmique avec un métronome | Vrai : piste du cours.
++ Ne changer qu'une seule variable à la fois | Vrai : piste du cours.
+- Changer de consigne en cours de route pour l'entraîner | Faux : c'est la situation la plus difficile pour lui.
+- Multiplier les exercices nouveaux à chaque séance | Faux : il faut des consignes stables et répétitives.
+- Supprimer les repères visuels | Faux : ils signalent le changement.
+! Flexibilité : stabilité, une variable à la fois, du temps.
+Q* Une patiente de 74 ans devient instable dès qu'on lui pose une question pendant la marche. Par quoi commencez-vous ?
++ Stabiliser la marche en simple tâche | Vrai : avant toute double tâche.
+- Une double tâche cognitive complexe d'emblée | Faux : on progresse du simple au complexe.
+- Une marche avec conversation soutenue | Faux : trop difficile au début.
+- Supprimer définitivement toute double tâche | Faux : elle sera introduite progressivement.
+- Marcher dans un environnement chargé | Faux : risque de chute.
+! Marcher → marcher + parler → marcher + tâche simple, sans dégrader l'équilibre.
+Q Un traumatisé crânien sévère retire la main courante sans prévenir et ne comprend pas pourquoi on l'encadre. Quelles propositions sont exactes ?
++ Il présente un trouble de l'inhibition | Vrai : identifié dans le cours.
++ Une démonstration objective par vidéo ou miroir peut l'aider | Vrai : piste du cours.
+- Il faut débattre longuement avec lui de ses limites | Faux : neutralité, éviter les discussions philosophiques.
+- Il surestime ses capacités par simple mauvaise volonté | Faux : c'est une anosognosie.
+- On peut alléger la sécurité puisqu'il se sent capable | Faux : l'environnement doit être très sécurisé.
+! Inhibition + anosognosie : danger, alliance difficile.
+Q* Lors d'un transfert lit-fauteuil, une patiente se lève avant de poser les pieds et change d'étape en plein milieu. Quel trouble est en cause ?
++ Un trouble de la planification | Vrai : désorganisation des étapes.
+- Un trouble de la mémoire de travail isolé | Faux : elle n'oublie pas la consigne mais désorganise l'action.
+- Une ataxie cérébelleuse | Faux : non.
+- Un trouble de la sensibilité | Faux : non.
+- Une apathie | Faux : elle agit au contraire.
+! Planification : séquencer, pictogrammes, guidage verbal, ritualiser.

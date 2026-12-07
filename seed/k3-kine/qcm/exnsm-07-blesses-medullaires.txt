@@ -1,0 +1,111 @@
+# SQI
+% Facile
+Q* Comment définit-on le niveau d'une lésion médullaire selon la classification internationale ?
++ Par le dernier niveau sain | Vrai : règle rappelée dans le cours.
+- Par le niveau de la fracture vertébrale | Faux : la lésion médullaire ne correspond pas forcément à la fracture.
+- Par le premier niveau atteint | Faux : on retient le dernier niveau sain.
+- Par le niveau de la douleur | Faux : non.
+- Par le niveau de la cicatrice | Faux : non.
+! Dernier niveau sain ; lésion possible dans les 3 plans.
+Q Quels muscles clés de l'ASIA sont correctement associés à leur myotome ?
++ C5 : flexion du coude | Vrai : muscle clé C5.
++ L3 : extension du genou | Vrai : muscle clé L3.
++ S1 : flexion plantaire de cheville | Vrai : muscle clé S1.
+- C6 : extension du coude | Faux : C6 = extension du poignet ; l'extension du coude est C7.
+- L4 : long extenseur de l'hallux | Faux : c'est L5 ; L4 = flexion dorsale de cheville.
+! C5 flex coude, C6 ext poignet, C7 ext coude, C8 flex dernière phalange, T1 abd 5e doigt.
+Q* Quel point clé sensitif correspond à l'ombilic ?
++ T10 | Vrai : repère du cours.
+- T4 | Faux : T4 = mamelon.
+- T6 | Faux : T6 = xiphoïde.
+- T12 | Faux : T12 = milieu de l'arcade crurale.
+- L1 | Faux : L1 = pli inguinal.
+! T4 mamelon, T6 xiphoïde, T10 ombilic.
+Q Concernant l'épidémiologie des blessés médullaires en France, quelles propositions sont exactes ?
++ Environ 1 200 nouveaux cas par an | Vrai : chiffre du cours.
++ Les trois quarts sont des hommes | Vrai : âge moyen d'environ 30 ans.
+- La majorité des lésions est d'origine médicale | Faux : 3/4 sont traumatiques.
+- La moelle descend jusqu'au sacrum | Faux : elle s'arrête en L1-L2.
+- La paraplégie suppose une atteinte cervicale | Faux : c'est la tétraplégie.
+! Traumatiques : AVP, sport, suicide, agression.
+% Moyen
+Q Concernant l'hyperréflexie autonome, quelles propositions sont exactes ?
++ Elle concerne les lésions situées au-dessus de T6 | Vrai : « orage végétatif ».
++ Elle provoque des céphalées violentes et une hypertension | Vrai : avec sueurs et rougeur du visage.
+- Elle se traite d'abord en allongeant le patient à plat | Faux : on lève la cause et on verticalise.
+- Elle n'a pas de facteur déclenchant | Faux : épine irritative, changement de position, étirement.
+- Elle s'accompagne d'une hypotension artérielle | Faux : la tension augmente.
+! HRA : lever l'épine irritative (globe vésical, escarre…).
+Q Concernant les contre-indications après une lésion vertébrale, quelles propositions sont exactes ?
++ Elles durent environ 3 mois, voire 4 en cas de greffe osseuse | Vrai : durée du cours.
++ Elles sont levées par le neurochirurgien | Vrai : jamais par le kiné.
+- La torsion du tronc est autorisée dès la 2e semaine | Faux : mobilisation en monobloc.
+- La position assise est toujours autorisée | Faux : parfois interdite en cas de fracture lombaire.
+- L'ostéosynthèse supprime toute contre-indication | Faux : un corset peut s'y ajouter.
+! Monobloc : pas de torsion, d'inclinaison, de flexion, peu d'extension.
+Q* Une lésion médullaire est complète si :
++ Il n'y a ni contraction anale volontaire, ni sensibilité S4-S5, ni pression anale profonde | Vrai : les trois conditions.
+- Le patient ne bouge plus les MI | Faux : la définition repose sur S4-S5.
+- Le niveau moteur est cervical | Faux : sans rapport.
+- Une ZPP est présente | Faux : la ZPP se note justement dans une lésion complète, elle ne la définit pas.
+- La sensibilité S4-S5 est altérée mais présente | Faux : la lésion est alors incomplète.
+! Complète = aucune épargne sacrée.
+Q Concernant les syndromes médullaires topographiques, quelles propositions sont exactes ?
++ Le syndrome de Brown-Séquard donne un déficit moteur homolatéral | Vrai : avec sensibilité thermo-algique controlatérale.
++ Le syndrome centromédullaire atteint surtout les MS | Vrai : MI et viscères récupèrent bien.
+- Le syndrome cordonal antérieur est à prédominance sensitive | Faux : il est à prédominance motrice.
+- Le Brown-Séquard donne une atteinte thermo-algique homolatérale | Faux : elle est controlatérale.
+- Le syndrome cordonal postérieur est à prédominance motrice | Faux : il est sensitif.
+! Antérieur moteur, postérieur sensitif, central MS, latéral Brown-Séquard.
+% Difficile
+Q Un patient a un niveau moteur C6. Quelles propositions sont exactes ?
++ Il a une extension active du poignet | Vrai : muscle clé C6.
++ Il peut utiliser une prise par ténodèse | Vrai : extension du poignet → flexion passive des doigts.
+- Il n'a pas de syndrome respiratoire restrictif | Faux : tous les tétraplégiques en ont un.
+- Son extension du coude est cotée au moins 3 | Faux : l'extension du coude dépend de C7, sous le niveau moteur.
+- Il est à risque de bradycardie réflexe nul | Faux : la bradycardie réflexe concerne les tétraplégiques hauts.
+! C6 = ténodèse ; tous les tétraplégiques sont restrictifs.
+Q Concernant le grade AIS, quelles propositions sont exactes ?
++ AIS B : sensibilité préservée en S4-S5 sans motricité sous le niveau | Vrai : incomplet sensitif.
++ AIS D : au moins la moitié des muscles clés sous le niveau cotés 3 ou plus | Vrai : incomplet moteur fonctionnel.
+- AIS C : au moins la moitié des muscles clés sous le niveau cotés 3 ou plus | Faux : c'est la définition de D.
+- AIS A : sensibilité présente en S4-S5 | Faux : A = aucune fonction en S4-S5.
+- Les ZPP se notent pour tous les grades | Faux : seulement pour les lésions complètes.
+! A complet, B sensitif, C et D moteurs selon la moitié des muscles ≥ 3.
+Q* Un patient a une sensibilité préservée en S4-S5, pas de contraction anale volontaire, et une fonction motrice à plus de 3 niveaux sous son niveau moteur d'un côté. Quel grade AIS retenez-vous ?
++ C ou D selon la cotation des muscles clés | Vrai : c'est l'exception qui fait sortir du grade B.
+- A | Faux : la sensibilité sacrée est préservée.
+- B obligatoirement | Faux : l'exception s'applique.
+- E | Faux : la fonction n'est pas normale.
+- Non classable | Faux : il est classable.
+! Exception : motricité > 3 niveaux sous le niveau moteur → C ou D.
+Q* Au-dessus d'une lésion, tous les muscles clés sont à 5. L'extension du poignet est à 4, l'extension du coude à 3, la flexion de la dernière phalange à 2. Quel est le niveau moteur ?
++ C6 | Vrai : le muscle C7 est à 3 mais C6, au-dessus, n'est pas à 5.
+- C7 | Faux : pour retenir C7, le muscle C6 devrait être à 5.
+- C8 | Faux : C8 est à 2.
+- C5 | Faux : C6 est à 4, donc au moins 3 avec C5 à 5.
+- T1 | Faux : non.
+! Niveau moteur : dernier muscle ≥ 3 avec tous les sus-jacents à 5.
+# DP Paraplégie traumatique
+@ M. V., 24 ans, chute à moto il y a 2 mois. Fracture de T8 opérée par ostéosynthèse. Il est en centre de rééducation, encore sous contre-indications.
+Q En séance, il se plaint brutalement de céphalées violentes, il est rouge et en sueur. Que faites-vous ?
++ Rechercher une épine irritative, notamment un globe vésical | Vrai : cause fréquente de l'HRA.
++ Le verticaliser ou l'asseoir | Vrai : conduite à tenir du cours.
+- Le mettre en décubitus strict tête basse | Faux : cela aggrave l'hypertension.
+- Poursuivre les étirements prévus | Faux : un étirement peut être le déclencheur.
+- Ignorer le symptôme, fréquent et sans risque | Faux : risque d'hypertension intracrânienne.
+! HRA : lever la cause, verticaliser, alerter.
+Q Quelles précautions respectez-vous pendant cette phase ?
++ Une mobilisation du tronc en monobloc | Vrai : CI de torsion, inclinaison, flexion.
++ Une verticalisation progressive en surveillant la tension | Vrai : risque d'hypotension orthostatique.
+- Des torsions du tronc pour entretenir la mobilité | Faux : contre-indiquées.
+- Une levée des CI décidée par le kiné à 6 semaines | Faux : c'est le neurochirurgien qui les lève.
+- Des efforts à glotte fermée répétés | Faux : à éviter, notamment pour la syringomyélie.
+! Phase intermédiaire avec CI : rééducation > réadaptation.
+Q Quelles capacités attendez-vous à ce niveau lésionnel ?
++ Une préhension normale | Vrai : les MS et les intrinsèques sont préservés.
++ Un équilibre du tronc incomplet | Vrai : abdominaux de T6 à T12 partiellement atteints.
+- Une marche sans aide | Faux : il n'a pas de motricité des MI.
+- Une dépendance pour les transferts | Faux : il peut être autonome au fauteuil manuel.
+- Une prise par ténodèse obligatoire | Faux : elle concerne les tétraplégiques C6.
+! Paraplégie thoracique : MS sains, tronc plus ou moins atteint.

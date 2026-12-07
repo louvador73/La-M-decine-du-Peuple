@@ -1,0 +1,90 @@
+# SQI
+% Facile
+Q Quelles caractéristiques définissent l'hypertonie spastique ?
++ Elle est vitesse-dépendante | Vrai : définition de Lance, la résistance croît avec la vitesse d'étirement.
++ Elle cède en « lame de canif » | Vrai : forte résistance au début puis relâchement brusque (organes de Golgi).
+- Elle cède en « roue dentée » | Faux : c'est la rigidité plastique extrapyramidale.
+- Elle est constante quelle que soit la vitesse | Faux : c'est la rigidité extrapyramidale.
+- Elle reste figée en « tuyau de plomb » | Faux : c'est la rigidité plastique.
+! Spasticité : élastique, vitesse-dépendante, lame de canif.
+Q* Combien de cotations comporte l'échelle d'Ashworth modifiée ?
++ 6 | Vrai : 0, 1, 1+, 2, 3, 4.
+- 5 | Faux : c'est l'échelle d'Ashworth d'origine.
+- 4 | Faux : il y en a 6.
+- 7 | Faux : il y en a 6.
+- 10 | Faux : il y en a 6.
+! Ashworth modifiée (Bohannon et Smith, 1987) : ajout du 1+.
+Q* Quelle est la triade du syndrome parkinsonien ?
++ Tremblement de repos, akinésie, rigidité | Vrai : définition du Collège de neurologie.
+- Tremblement d'action, ataxie, hypotonie | Faux : c'est plutôt cérébelleux.
+- Déficit moteur, spasticité, ROT vifs | Faux : c'est le syndrome pyramidal.
+- Clonus, spasmes, ROT vifs | Faux : ce sont des signes d'hyperréflexie.
+- Paralysie flasque, aréflexie, hypotonie | Faux : c'est le choc spinal.
+! Tremblement de repos + akinésie + rigidité plastique.
+Q Concernant le choc spinal, quelles propositions sont exactes ?
++ Il associe paralysie flasque, hypotonie et aréflexie | Vrai : c'est une sidération après traumatisme médullaire.
++ La spasticité apparaît à sa fin | Vrai : pas de spasticité pendant le choc spinal.
+- Il s'accompagne d'une spasticité majeure | Faux : il n'y a pas de spasticité.
+- Il dure toujours plus de 6 mois | Faux : de 1 jour à plusieurs semaines, jusqu'à 3 mois.
+- Les ROT y sont vifs | Faux : il y a une aréflexie.
+! Choc spinal = flasque, aréflexique, transitoire.
+% Moyen
+Q Concernant l'échelle de Tardieu, quelles propositions sont exactes ?
++ R1 est l'angle de l'accrochage lors d'un étirement rapide (V2 ou V3) | Vrai : il renseigne sur le moment où le réflexe d'étirement est trop actif.
++ R2 est l'amplitude passive mesurée à vitesse lente (V1) | Vrai : elle reflète la longueur du muscle au repos.
+- V1 sert à évaluer la spasticité | Faux : V1 mesure l'amplitude passive ; seules V2 et V3 évaluent la spasticité.
+- Un petit écart entre R1 et R2 évoque une composante dynamique importante | Faux : il évoque une contracture fixe.
+- Elle ne tient pas compte de la vitesse d'étirement | Faux : c'est justement son intérêt par rapport à l'Ashworth.
+! Grand écart R2-R1 = spasticité ; petit écart = contracture.
+Q Concernant la topographie du déficit dans le syndrome pyramidal, quelles propositions sont exactes ?
++ Une lésion de la capsule interne donne un déficit controlésionnel proportionnel | Vrai : face, MS et MI également atteints, souvent massif.
++ Une lésion corticale de l'artère cérébrale moyenne donne un déficit à prédominance brachio-faciale | Vrai : face externe de l'hémisphère.
+- Une lésion corticale donne un déficit proportionnel | Faux : il est non proportionnel.
+- Une lésion au-dessus de la décussation bulbaire donne un déficit homolatéral | Faux : il est controlésionnel.
+- Une lésion de l'artère cérébrale antérieure donne un déficit brachio-facial | Faux : elle donne un déficit à prédominance crurale.
+! Cortex = non proportionnel ; capsule = proportionnel ; moelle = sous-lésionnel.
+Q* Sur quels muscles prédomine la spasticité ?
++ Les extenseurs au membre inférieur et les fléchisseurs au membre supérieur | Vrai : le cours le précise.
+- Les fléchisseurs aux quatre membres | Faux : c'est la rigidité extrapyramidale qui prédomine sur les fléchisseurs.
+- Les extenseurs aux quatre membres | Faux : au MS, ce sont les fléchisseurs.
+- Les fléchisseurs au MI et les extenseurs au MS | Faux : c'est l'inverse.
+- Les muscles axiaux seulement | Faux : la spasticité touche les membres.
+! MS en flexion, MI en extension.
+Q Quelles propositions sur la comparaison des échelles sont exactes ?
++ L'échelle de Tardieu est fréquemment utilisée chez l'enfant | Vrai : le cours le précise.
++ La cotation 1+ améliore la sensibilité de l'Ashworth modifiée mais diminue sa reproductibilité | Vrai : les désaccords portent surtout sur 1 et 1+.
+- L'Ashworth a une meilleure validité convergente avec l'EMG que le Tardieu | Faux : c'est le Tardieu qui a une excellente validité avec l'EMG.
+- L'Ashworth est plus reproductible au genou qu'au coude | Faux : la reproductibilité est meilleure au coude et au poignet.
+- Un score de 4 à l'Ashworth signifie une absence d'hypertonie | Faux : 4 = segment rigide.
+! Tardieu : spasticité vs contracture ; Ashworth : tonus anormal, plus utilisé chez l'adulte.
+% Difficile
+# DP Spasticité après un AVC
+@ Mme L., 62 ans, a fait un AVC sylvien gauche il y a 4 mois. Elle a une hémiparésie droite à prédominance brachio-faciale. Vous évaluez son tonus en séance.
+Q* Quelle position choisissez-vous pour évaluer son membre supérieur selon l'échelle de Tardieu ?
++ Assise | Vrai : MS assis, MI en décubitus dorsal.
+- Debout | Faux : la position assise est recommandée pour le MS.
+- En décubitus ventral | Faux : non recommandé.
+- En décubitus dorsal | Faux : c'est la position pour le MI.
+- Indifférente | Faux : il faut la même position et le même moment de la journée à chaque évaluation.
+! Tardieu : MS assis, MI en décubitus dorsal.
+Q En étirant ses fléchisseurs du coude rapidement, vous sentez une forte résistance qui cède brusquement. Quelles propositions sont exactes ?
++ Il s'agit d'une résistance en lame de canif | Vrai : signe de spasticité.
++ Un étirement lent devrait trouver moins de résistance | Vrai : la spasticité est vitesse-dépendante.
+- C'est une rigidité plastique | Faux : la rigidité est constante et cède par à-coups.
+- La manœuvre de Froment est indispensable pour confirmer | Faux : elle sensibilise la rigidité extrapyramidale.
+- Cette résistance s'explique par une hypoactivité du réflexe myotatique | Faux : c'est une hyperactivité.
+! Lame de canif : hyperactivité de la boucle myotatique puis Golgi.
+Q Lors de l'évaluation de l'épaule droite, quelles précautions prenez-vous ?
++ Une contre-prise sur la glénohumérale | Vrai : risque de luxation par parésie de la coiffe.
++ Une mobilisation prudente si l'épaule est douloureuse | Vrai : syndrome épaule-main, SDRC.
+- Une mobilisation rapide et ample d'emblée | Faux : il faut être prudent.
+- Aucune installation particulière | Faux : le relâchement du patient est essentiel.
+- Mesurer l'angle depuis la position d'étirement maximal | Faux : l'angle se mesure depuis la position musculaire la plus courte.
+! Épaule hémiplégique : contre-prise GH, prudence, relâchement.
+Q* À la cheville, vous trouvez R2 = 10° et R1 = 5° de flexion dorsale. Qu'en concluez-vous ?
++ Un faible écart évoquant une contracture prédominante | Vrai : petit écart R2-R1 = contracture fixe.
+- Une spasticité pure sans contracture | Faux : il faudrait un grand écart.
+- Une rigidité extrapyramidale | Faux : le Tardieu ne la mesure pas ainsi.
+- Un examen normal | Faux : l'amplitude passive est réduite.
+- Une erreur de cotation car R1 est toujours supérieur à R2 | Faux : R1 est l'angle d'accrochage rapide, inférieur ou égal à R2.
+! Écart R2-R1 faible = composante fixe.

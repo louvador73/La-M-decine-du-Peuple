@@ -1,0 +1,111 @@
+# SQI
+% Facile
+Q* Lorsqu'on demande au patient de fléchir le coude droit, le coude gauche se fléchit aussi. De quel type de syncinésie s'agit-il ?
++ Une syncinésie d'imitation | Vrai : elle survient sur le membre opposé.
+- Une syncinésie de coordination | Faux : elle survient sur le même membre.
+- Une syncinésie d'effort | Faux : elle touche une autre partie du corps (MI, visage).
+- Une dyskinésie | Faux : c'est un mouvement anormal induit par la L-dopa.
+- Un tremblement intentionnel | Faux : signe cérébelleux.
+! Imitation = membre opposé ; coordination = même membre ; effort = ailleurs.
+Q Concernant l'échelle de Held et Pierrot-Deseilligny, quelles propositions sont exactes ?
++ Elle est cotée de 0 à 5 | Vrai : cotation du cours.
++ Il faut préciser la position, l'amplitude parcourue et les syncinésies | Vrai : obligatoire.
+- Elle tient compte de la pesanteur | Faux : c'est l'échelle MRC du testing qui en tient compte.
+- La cotation 2 exige une amplitude complète | Faux : 2 = déplacement quel que soit l'angle parcouru.
+- Elle évalue la récupération selon les stades de Brunnstrom | Faux : c'est la Fugl-Meyer.
+! HPD = force motrice (commande), 0 à 5.
+Q* Au stade 1 de Brunnstrom, comment se présente le patient ?
++ Flasque, sans motricité ni spasticité | Vrai : définition du stade 1.
+- Avec une spasticité à son apogée | Faux : c'est le stade 3.
+- Avec des mouvements dissociés mais maladroits | Faux : c'est le stade 6.
+- Avec un tonus normal | Faux : c'est le stade 7.
+- Avec des mouvements automatico-réflexes en triple flexion | Faux : c'est le stade 2.
+! 7 stades : de la flaccidité au tonus normal.
+Q Quels signes appartiennent au syndrome cérébelleux ?
++ La dysmétrie | Vrai : trouble spatial, la cible est dépassée ou non atteinte.
++ L'adiadococinésie | Vrai : trouble des mouvements alternatifs rapides.
++ La danse des tendons du tibial antérieur | Vrai : trouble statique.
+- Le signe de la roue dentée | Faux : il signe une rigidité parkinsonienne.
+- Le tremblement de repos à 4-6 Hz | Faux : tremblement parkinsonien.
+! Cervelet : statique, hypotonie, cinétique, marche pseudo-ébrieuse.
+% Moyen
+Q Concernant la partie motrice de l'échelle de Fugl-Meyer, quelles propositions sont exactes ?
++ Elle est notée sur 100 points | Vrai : 66 pour le MS, 34 pour le MI.
++ Elle permet de coter un patient qui n'a qu'une motricité en synergie | Vrai : elle reprend les stades de Brunnstrom.
+- Sa version française est validée | Faux : on utilise la version anglaise.
+- Elle n'est utilisable qu'en phase aiguë | Faux : elle sert à toutes les phases, un peu moins en chronique.
+- Le MS compte 34 points | Faux : MS 66, MI 34.
+! FMA : très utilisée en recherche et à l'international.
+Q* Au test de coordination-vitesse de la Fugl-Meyer, le patient réalise les 5 doigt-nez en 4 secondes. Quel score de temps obtient-il ?
++ 1 | Vrai : entre 2 et 5 s.
+- 0 | Faux : 0 = 6 s ou plus.
+- 2 | Faux : 2 = moins de 2 s.
+- 3 | Faux : les items de la Fugl-Meyer vont de 0 à 2.
+- Il ne se cote pas | Faux : le temps est coté.
+! Temps : 0 si ≥ 6 s, 1 si 2-5 s, 2 si < 2 s.
+Q Concernant la rigidité parkinsonienne, quelles propositions sont exactes ?
++ Elle n'est pas dépendante de la vitesse de mobilisation | Vrai : à l'inverse de la spasticité.
++ Le segment reste dans la position où on le lâche | Vrai : elle n'a pas de caractère élastique.
+- Elle est élastique | Faux : c'est la spasticité qui est élastique.
+- Elle s'accompagne de ROT vifs et d'un signe de Babinski | Faux : il n'y a pas de signe pyramidal.
+- Elle diminue quand le patient bouge le membre opposé | Faux : ce mouvement sensibilise la roue dentée.
+! Rigidité plastique, tuyau de plomb, roue dentée.
+Q Concernant le tremblement parkinsonien, quelles propositions sont exactes ?
++ C'est un tremblement de repos | Vrai : il disparaît à la contraction et au sommeil.
++ Il est aggravé par les émotions et le calcul mental | Vrai : caractéristique du cours.
+- Il touche souvent la tête et la voix | Faux : jamais la tête ni la voix, contrairement au tremblement essentiel.
+- Sa fréquence est d'environ 3 Hz | Faux : 4 à 6 Hz ; 3 Hz = tremblement intentionnel.
+- Il est toujours présent au début de la maladie | Faux : absent dans 30 % des cas.
+! Repos 4-6 Hz, distal, asymétrique.
+Q* La manœuvre de Stewart-Holmes recherche quel signe ?
++ Une hypotonie cérébelleuse | Vrai : le patient ne freine pas le mouvement quand on lâche.
+- Une rigidité extrapyramidale | Faux : on la recherche par la mobilisation passive.
+- Une spasticité | Faux : elle se recherche par l'étirement rapide.
+- Un déficit proprioceptif | Faux : non.
+- Une apraxie | Faux : non.
+! Hypotonie : Stewart-Holmes, ballant du poignet, ROT pendulaires.
+% Difficile
+Q Un patient se tient debout pieds serrés. Ses oscillations sont importantes yeux ouverts et peu aggravées yeux fermés. Quelles propositions sont exactes ?
++ Cela évoque une ataxie cérébelleuse | Vrai : instabilité déjà présente yeux ouverts.
++ On peut rechercher une danse des tendons du tibial antérieur | Vrai : trouble statique cérébelleux.
+- Cela évoque une ataxie proprioceptive | Faux : elle est compensée yeux ouverts et très aggravée yeux fermés.
+- Cela évoque une ataxie labyrinthique | Faux : elle apparaît yeux fermés, toujours du même côté.
+- L'échelle SARA n'est validée que dans la maladie de Parkinson | Faux : elle a été développée pour l'atrophie spino-cérébelleuse et validée pour l'AVC et la SEP.
+! Cervelet : la vue ne compense pas.
+Q Concernant les mouvements anormaux, quelles propositions sont exactes ?
++ Le ballisme est le plus souvent lié à une lésion du noyau sous-thalamique | Vrai : mouvement choréique proximal et ample.
++ Un tic peut être contrôlé quelques minutes au prix d'une tension croissante | Vrai : avec rebond ensuite.
+- Le tremblement essentiel est un tremblement de repos | Faux : c'est un tremblement d'action postural.
+- Les dyskinésies de la L-dopa s'observent en période OFF | Faux : en période ON.
+- La chorée survient sur un fond d'hypertonie | Faux : sur un fond d'hypotonie.
+! Chorée, ballisme, dystonie, myoclonies, tics, dyskinésies.
+Q Concernant les modèles de la fonction motrice, quelles propositions sont exactes ?
++ Le modèle intention-action part du cortex préfrontal | Vrai : puis cortex associatif, aires motrices, cortex moteur primaire.
++ Le modèle perception-action conduit à des approches bottom-up | Vrai : modifier les informations sensitives pour améliorer le contrôle.
+- Une atteinte du cortex prémoteur donne une apathie | Faux : elle donne une apraxie ; l'apathie vient du préfrontal.
+- Le cortex moteur primaire se situe sur le gyrus postcentral | Faux : sur le gyrus précentral.
+- Les deux homoncules moteur et somesthésique sont identiques | Faux : ils sont différents.
+! Intention-action → top-down ; perception-action → bottom-up.
+# DP Hémiparésie après un AVC
+@ M. T., 58 ans, a fait un AVC ischémique droit il y a 6 semaines. Il présente une hémiparésie gauche. Vous réalisez son bilan moteur.
+Q En position assise, il fléchit le coude gauche sur la moitié de l'amplitude contre une légère résistance ; le poignet se fléchit en même temps. Comment le notez-vous ?
++ Flexion du coude à 3/5 en position assise sur 1/2 amplitude | Vrai : légère résistance = 3, position et amplitude précisées.
++ Avec une syncinésie de coordination | Vrai : mouvement associé sur le même membre.
+- Flexion du coude à 4/5 | Faux : 4 = résistance plus importante.
+- Avec une syncinésie d'imitation | Faux : elle toucherait le membre opposé.
+- Flexion du coude à 2/5 car l'amplitude est incomplète | Faux : 2 = déplacement sans résistance, l'amplitude se précise à part.
+! HPD : cotation + position + amplitude + syncinésies.
+Q Vous voulez suivre sa récupération motrice au fil des semaines, y compris quand il ne bouge qu'en synergie, et communiquer avec des équipes à l'international. Quelle échelle choisissez-vous en priorité ?
++ La Fugl-Meyer | Vrai : elle suit les stades de Brunnstrom et a de bonnes qualités psychométriques.
+- La Held et Pierrot-Deseilligny | Faux : peu informative si la fonction est inférieure à 2, surtout utilisée en France.
+- L'UPDRS III | Faux : échelle du syndrome parkinsonien.
+- La SARA | Faux : échelle du syndrome cérébelleux.
+- L'échelle MRC | Faux : elle mesure la force musculaire, pas la commande.
+! FMA : récupération ; HPD : force motrice, échanges avec les médecins.
+Q Pour rédiger ses objectifs, quelles propositions sont conformes au cours ?
++ Les objectifs doivent être mesurables et avoir un sens pour le patient | Vrai : M de SMARTER.
++ Les objectifs doivent être réévalués et révisés régulièrement | Vrai : E et R de SMARTER.
+- Les objectifs sont fixés par le kiné seul | Faux : ils sont décidés avec le patient.
+- Une limitation d'activité est propre à chaque personne | Faux : c'est la restriction de participation.
+- Un objectif n'a pas besoin de délai | Faux : il est limité dans le temps.
+! CIF : déficience → limitation d'activité → restriction de participation.

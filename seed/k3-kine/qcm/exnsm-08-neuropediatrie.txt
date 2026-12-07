@@ -1,0 +1,104 @@
+# SQI
+% Facile
+Q* Chez un enfant né prématuré, jusqu'à quel âge tient-on compte de l'âge corrigé ?
++ 2 ans | Vrai : règle du cours.
+- 6 mois | Faux : trop tôt.
+- 1 an | Faux : trop tôt.
+- 5 ans | Faux : trop tard.
+- On ne le corrige jamais | Faux : il faut le corriger.
+! Prématuré = né avant 37 SA.
+Q Quels outils d'évaluation de la douleur sont adaptés ?
++ L'EVA chez un enfant communiquant de 6 ans ou plus | Vrai : utilisable et fiable dès 6 ans.
++ L'échelle des visages avant 6 ans | Vrai : alternative avant 6 ans.
++ L'échelle de San Salvadour chez un enfant polyhandicapé | Vrai : enfant non communiquant.
+- L'EVA chez un enfant de 3 ans | Faux : pas fiable avant 6 ans.
+- La San Salvadour chez un adolescent communiquant | Faux : elle est réservée aux enfants non communiquants.
+! EVA ≥ 6 ans, visages < 6 ans, San Salvadour si non communiquant.
+Q* Jusqu'à quel âge peut-on utiliser l'AIMS ?
++ 18 mois | Vrai : tous les enfants jusqu'à 18 mois.
+- 6 semaines d'âge corrigé | Faux : c'est la limite de la HNNE.
+- 24 mois | Faux : c'est la limite de la HINE.
+- 16 ans | Faux : c'est la limite de l'EMFG.
+- 20 semaines | Faux : c'est la limite des mouvements généraux.
+! AIMS : repérage d'un retard de motricité globale.
+Q Concernant le bilan en neuropédiatrie, quelles propositions sont exactes ?
++ Il commence par une anamnèse avec les parents | Vrai : elle renseigne aussi sur leur inquiétude.
++ Il doit être répété avec des outils standardisés | Vrai : pour comparer dans le temps.
+- Il n'est utile qu'au début de la prise en charge | Faux : évaluation régulière.
+- Il ne peut pas aider au diagnostic médical | Faux : il peut le soutenir.
+- On évite d'observer l'enfant pendant l'anamnèse | Faux : on observe sa motricité spontanée.
+! Bilan : diagnostic, point de départ, évolution, décisions thérapeutiques.
+% Moyen
+Q Concernant la HINE, quelles propositions sont exactes ?
++ Elle s'utilise de 2 à 24 mois | Vrai : âge du cours.
++ Elle est prédictive à 90 % de paralysie cérébrale | Vrai : chiffre du cours.
+- Elle nécessite une formation certifiée | Faux : accessible à tous les cliniciens.
+- Elle est notée sur 34 | Faux : sur 78 ; 34 est le total de la HNNE.
+- Elle ne repère pas les asymétries | Faux : 4 asymétries = forte disposition à la PC.
+! HINE : 5 sections scorées, /78.
+Q Concernant l'AIMS, quelles propositions sont exactes ?
++ Elle repère les retards de motricité globale | Vrai : objectif de l'échelle.
++ Un score sous le 10e percentile justifie une intervention kiné | Vrai : seuil du cours.
+- Elle est prédictive de la paralysie cérébrale | Faux : elle n'est ni pronostique ni prédictive.
+- Elle détecte bien les asymétries | Faux : il faut alors faire une HINE.
+- Elle repose sur des normes françaises | Faux : normes canadiennes.
+! AIMS : 84 items, 4 domaines.
+Q* Selon l'échelle de Boyd, une dorsiflexion complète réalisée par le tibial antérieur mais accompagnée d'une flexion de hanche et de genou est cotée :
++ 3 | Vrai : complète mais non isolée.
+- 4 | Faux : 4 = isolée, sans flexion de hanche ni de genou.
+- 2 | Faux : 2 = dorsiflexion limitée.
+- 1 | Faux : 1 = limitée par les extenseurs des orteils.
+- 0 | Faux : 0 = aucun mouvement.
+! Boyd : sélectivité de la dorsiflexion.
+Q Concernant l'évaluation de la spasticité chez l'enfant, quelles propositions sont exactes ?
++ L'Ashworth modifiée est peu sensible au changement | Vrai : peu utile pour juger un traitement.
++ Il est recommandé d'évaluer la spasticité dans l'activité | Vrai : marche, activités du MS.
+- La spasticité est stable dans les premières années | Faux : elle évolue beaucoup.
+- L'Ashworth est indépendante de l'état émotionnel de l'enfant | Faux : elle en dépend beaucoup.
+- La force se mesure quelle que soit la commande sélective | Faux : seulement si la CMS est cotée 1,5 ou 2.
+! Spasticité : augmentation vitesse-dépendante du tonus (Lance).
+% Difficile
+Q Concernant l'EMFG et la MFM, quelles propositions sont exactes ?
++ L'EMFG ne tient pas compte des compensations | Vrai : évaluation quantitative.
++ La MFM est validée dans les maladies neuromusculaires | Vrai : Duchenne, amyotrophie spinale…
+- La MFM ignore les compensations | Faux : elle en tient compte.
+- Les items de l'EMFG sont cotés de 0 à 5 | Faux : de 0 à 3.
+- L'EMFG est validée de la naissance à 6 mois | Faux : de 6 mois à 16 ans.
+! EMFG : 5 rubriques, 100 % à 5 ans ; MFM : 3 domaines.
+Q* Un enfant diplégique marche avec un excès de flexion du genou en milieu d'appui. Comment nomme-t-on ce schéma ?
++ Crouch gait | Vrai : classification de Sutherland.
+- Jump knee | Faux : excès de flexion en début d'appui.
+- Stiff knee | Faux : défaut de flexion en phase oscillante.
+- Recurvatum knee | Faux : excès d'extension en milieu d'appui.
+- Marche festinante | Faux : signe parkinsonien.
+! Sutherland : position du genou.
+Q Concernant la HNNE, quelles propositions sont exactes ?
++ Elle se passe 2 heures après le repas, bébé calme | Vrai : conditions de passation.
++ Chaque manœuvre est réalisée 3 fois, on garde le meilleur résultat | Vrai : règle du cours.
+- Elle s'utilise jusqu'à 24 mois | Faux : jusqu'à 6 semaines d'âge corrigé.
+- Le score optimal d'un enfant né à terme est de 26 | Faux : 30,5 ; 26 pour le prématuré de moins de 34 SA.
+- Elle n'est pas validée en français | Faux : elle l'est.
+! HNNE : 6 catégories, /34.
+# DP Paralysie cérébrale unilatérale
+@ Lina, 7 ans, a une paralysie cérébrale unilatérale droite. Elle marche sans aide. Vous faites son bilan avant une injection de toxine botulique.
+Q Pour évaluer l'utilisation spontanée de sa main droite dans les tâches bimanuelles, quelle échelle choisissez-vous ?
++ L'AHA (Assisting Hand Assessment) | Vrai : main atteinte en tâche bimanuelle, PC unilatérale.
+- La MFM | Faux : maladies neuromusculaires.
+- La BoHA | Faux : version pour les PC bilatérales.
+- L'AIMS | Faux : jusqu'à 18 mois.
+- La HINE | Faux : nourrisson de 2 à 24 mois.
+! MA-2 : capacité du MS atteint ; AHA : usage spontané en bimanuel.
+Q Vous filmez sa marche. Quelles conditions sont recommandées ?
++ Filmer de face et de profil | Vrai : deux plans.
++ Filmer avec et sans appareillage | Vrai : pieds nus puis attelles et chaussures.
+- Filmer seulement les pieds | Faux : il faut le corps entier, bassin et rachis visibles.
+- Filmer à contre-jour | Faux : fond neutre, sans contre-jour.
+- Regarder uniquement au ralenti | Faux : d'abord en vitesse réelle, puis au ralenti.
+! Vidéo : face, profil, avec et sans appareillage.
+Q Vous mesurez l'angle poplité. Quelles propositions sont exactes ?
++ L'angle poplité bilatéral est plus reproductible que l'unilatéral | Vrai : affirmation du cours.
++ La hanche du membre testé est placée à 90° de flexion | Vrai : protocole standardisé.
+- On réalise une flexion du genou | Faux : le mouvement est une extension du genou.
+- Le membre opposé est en extension de hanche | Faux : il est en flexion de hanche.
+- Un pied valgus est sans lien avec la flexion dorsale | Faux : il est lié à un manque important de flexion dorsale.
+! Mesures standardisées au goniomètre.

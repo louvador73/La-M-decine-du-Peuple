@@ -1,0 +1,88 @@
+# SQI
+% Facile
+Q* Quelle racine explore le réflexe rotulien ?
++ L4 | Vrai : réflexe rotulien, racine L4, nerf fémoral.
+- L2 | Faux : le rotulien explore L4.
+- L5 | Faux : L5 n'a pas de ROT dans le tableau du cours.
+- S1 | Faux : S1 correspond à l'achilléen.
+- L3 | Faux : le cours retient L4.
+! Rotulien L4 (fémoral), achilléen S1 (tibial).
+Q* Quel est le récepteur du réflexe myotatique ?
++ Le fuseau neuromusculaire | Vrai : son centre équatorial est sensible aux variations de longueur.
+- L'organe tendineux de Golgi | Faux : c'est le récepteur du réflexe myotatique inverse.
+- Le corpuscule de Pacini | Faux : ce n'est pas le récepteur de l'arc réflexe décrit.
+- La plaque motrice | Faux : c'est la jonction neuromusculaire, côté effecteur.
+- Le motoneurone γ | Faux : c'est une fibre motrice qui règle la sensibilité du fuseau.
+! Fuseau neuromusculaire, fibre Ia, sensible à la longueur.
+Q Concernant l'arc réflexe myotatique, quelles propositions sont exactes ?
++ Il est monosynaptique | Vrai : une seule synapse entre la fibre Ia et le motoneurone α.
++ La synapse se fait dans la moelle épinière | Vrai : c'est le centre d'intégration.
+- L'afférence est une fibre Ib | Faux : c'est la fibre Ia ; la Ib vient des organes de Golgi.
+- L'efférence est le motoneurone γ | Faux : c'est le motoneurone α, qui innerve les fibres extrafusales.
+- La fibre Ia décharge davantage pendant la contraction du muscle | Faux : elle décharge à l'étirement et s'arrête pendant la contraction.
+! Fuseau → Ia → synapse médullaire → motoneurone α → muscle strié.
+Q Quel couple réflexe / racine est exact ?
++ Bicipital : C5 | Vrai : nerf musculo-cutané.
++ Tricipital : C7 | Vrai : nerf radial.
+- Stylo-radial : C8 | Faux : il explore C6.
+- Cubito-pronateur : C6 | Faux : il explore C8 (nerf ulnaire).
+- Achilléen : L5 | Faux : il explore S1.
+! C5 bicipital, C6 stylo-radial, C7 tricipital, C8 cubito-pronateur.
+% Moyen
+Q Quelles caractéristiques des ROT évoquent un syndrome pyramidal ?
++ Des ROT vifs | Vrai : hyperréflexie par atteinte du motoneurone supérieur.
++ Des ROT diffusés et polycinétiques | Vrai : signes décrits dans le syndrome pyramidal.
+- Des ROT abolis de façon définitive | Faux : l'abolition ne se voit qu'à la phase initiale « flasque ».
+- Des ROT toujours normaux | Faux : ils sont modifiés.
+- Une abolition limitée à un seul territoire radiculaire | Faux : c'est le profil d'une atteinte périphérique.
+! Pyramidal : vifs, diffusés, polycinétiques.
+Q Concernant le réflexe myotatique inverse, quelles propositions sont exactes ?
++ Son récepteur est l'organe tendineux de Golgi | Vrai : situé dans le tendon, sensible à la tension.
++ Il inhibe le réflexe myotatique | Vrai : il régule la tension pendant la contraction volontaire.
+- Il passe par la fibre Ia | Faux : il passe par la fibre Ib.
+- Il est sensible aux variations de longueur du muscle | Faux : il est sensible à la tension tendineuse.
+- Il inhibe les muscles antagonistes | Faux : il facilite leur réponse.
+! Golgi, Ib, tension : inhibe l'agoniste, facilite l'antagoniste.
+Q* Quel est le rôle du motoneurone γ ?
++ Régler la tension du fuseau neuromusculaire indépendamment de la longueur du muscle | Vrai : la co-activation α-γ garde l'information proprioceptive pendant la contraction.
+- Innerver les fibres extrafusales | Faux : c'est le rôle du motoneurone α.
+- Transmettre l'information de tension tendineuse | Faux : c'est la fibre Ib.
+- Déclencher le réflexe de flexion à la douleur | Faux : c'est un réflexe polysynaptique.
+- Inhiber les muscles antagonistes | Faux : c'est l'innervation réciproque.
+! Co-activation α-γ : précision proprioceptive, réflexe préservé pendant la contraction.
+Q Concernant l'atteinte de la moelle, quelles propositions sont exactes ?
++ Au niveau de la lésion, les ROT sont abolis | Vrai : syndrome lésionnel, de type périphérique.
++ En dessous de la lésion, les ROT sont vifs et diffusés | Vrai : syndrome sous-lésionnel, de type central.
+- Les ROT sont abolis à tous les étages | Faux : ils sont vifs sous la lésion.
+- Les ROT sont normaux au-dessus et au niveau de la lésion | Faux : ils sont abolis au niveau de la lésion.
+- Le syndrome sous-lésionnel est de type périphérique | Faux : il est de type central.
+! Lésionnel = périphérique (aréflexie) ; sous-lésionnel = central (hyperréflexie).
+% Difficile
+Q Quelles propositions sur les ROT selon le syndrome sont exactes ?
++ Une atteinte de la queue de cheval abolit les ROT aux deux membres inférieurs | Vrai : atteinte pluriradiculaire.
++ Dans le syndrome myasthénique, les ROT sont normaux, sauf dans le syndrome de Lambert-Eaton | Vrai : où ils sont faibles ou absents.
+- Une polyradiculonévrite donne des ROT vifs | Faux : elle donne une abolition diffuse.
+- Une atteinte tronculaire abolit tous les ROT des quatre membres | Faux : seulement s'il existe un ROT dans le territoire atteint.
+- Une hyperréflexie oriente vers une atteinte du motoneurone inférieur | Faux : elle oriente vers une atteinte centrale.
+! Périphérique : abolition dans le territoire ; queue de cheval : 2 MI ; polyradiculonévrite : diffuse.
+Q* Un patient présente une aréflexie diffuse des quatre membres d'installation rapide, avec un déficit moteur. Quel tableau du cours est évoqué ?
++ Une polyradiculonévrite (Guillain-Barré) | Vrai : poly-radiculo-neuropathie → abolition diffuse des ROT.
+- Un AVC | Faux : atteinte centrale, ROT vifs (sauf phase flasque initiale) et non diffusément abolis.
+- Une maladie de Parkinson | Faux : elle n'abolit pas les ROT.
+- Une myasthénie | Faux : les ROT sont normaux.
+- Une atteinte médullaire cervicale | Faux : les ROT seraient vifs sous la lésion.
+! Guillain-Barré : abolition diffuse.
+Q Concernant l'interprétation des ROT, quelles propositions sont exactes ?
++ Il faut comparer le côté droit et le côté gauche | Vrai : c'est le premier élément d'interprétation.
++ Des ROT très faibles peuvent être constitutionnels, sans pathologie | Vrai : le cours le précise.
+- Une anomalie des ROT suffit à poser le diagnostic | Faux : il faut l'associer aux autres évaluations.
+- Le ROT n'est indiqué qu'en cas de déficit sensitif | Faux : il l'est devant tout déficit moteur ou sensitif.
+- La différence membres supérieurs / inférieurs n'a pas d'intérêt | Faux : elle aide à localiser l'atteinte.
+! Comparer G/D et haut/bas, associer aux autres évaluations.
+Q* Le réflexe de flexion à la douleur se caractérise par :
++ Une flexion homolatérale et une extension controlatérale | Vrai : réflexe de protection polysynaptique.
+- Une extension homolatérale et une flexion controlatérale | Faux : c'est l'inverse.
+- Un arc monosynaptique | Faux : il est polysynaptique.
+- Un récepteur fusorial | Faux : le stimulus est douloureux.
+- L'inhibition des deux membres | Faux : il y a flexion d'un côté et extension de l'autre.
+! Réflexe de flexion/extension croisée : polysynaptique.
