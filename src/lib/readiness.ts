@@ -144,3 +144,9 @@ export function weakSession(part: ReadyPart, attempts: Attempt[], cardList: Card
     ...good.sort((x, y) => at(x) - at(y)),
   ].slice(0, size);
 }
+
+// « Prêt pour le partiel ? » est réservé aux P2 (07/12, demande de Lounis) : seules les UE de P2 y figurent,
+// même pour un P2 qui a des années en plus ou pour l'admin (une UE sans année reste, comme dans les tests).
+export function p2Ue(u: UeReadiness): boolean {
+  return !u.ue.level || u.ue.level === "P2";
+}

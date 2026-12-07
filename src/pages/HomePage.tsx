@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { AfterExamCard, ReadinessCard } from "../components/Readiness";
-import { buildReadiness, recentExam } from "../lib/readiness";
+import { buildReadiness, p2Ue, recentExam } from "../lib/readiness";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { syncAchievements } from "../api/player";
 import { claimQuest, dailyQuests } from "../api/quests";
@@ -79,7 +79,7 @@ export function HomePage() {
   // « Prêt pour le partiel ? » (jauge et compte à rebours) : réservé aux P2, qui ont le prochain partiel (07/12, demande de Lounis) ; l'admin le voit aussi.
   const showReady = access.info?.exempt === "p2" || profile?.role === "admin";
   const examDone = useMemo(() => (lib ? recentExam(lib.tags) : null), [lib]);
-  const readiness = useMemo(() => (lib && progress ? buildReadiness(lib.questions, lib.tags, progress.attempts, progress.cards) : []), [lib, progress]);
+  const readiness = useMemo(() => (lib && progress ? buildReadiness(lib.questions, lib.tags, progress.attempts, progress.cards).filter(p2Ue) : []), [lib, progress]);
   // Accueil épuré : la série et les nouveautés tiennent dans deux pastilles, leur détail s'ouvre au clic.
   const [pop, setPop] = useState<"streak" | "news" | null>(null);
   const [newsSeen] = useState(seenNewsDate);

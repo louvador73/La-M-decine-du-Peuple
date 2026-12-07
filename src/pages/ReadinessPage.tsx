@@ -7,7 +7,7 @@ import { useAuth } from "../auth/AuthProvider";
 import { useAccess } from "../lib/access";
 import { ExamCountdown, UeDetail } from "../components/Readiness";
 import { ErrorBox, Spinner } from "../components/ui";
-import { buildReadiness, weakSession, type ReadyPart, type UeReadiness } from "../lib/readiness";
+import { buildReadiness, p2Ue, weakSession, type ReadyPart, type UeReadiness } from "../lib/readiness";
 import { useLibrary, useProgress } from "../lib/useLibrary";
 import { StudySession } from "../study/StudySession";
 import type { Question } from "../types";
@@ -22,7 +22,7 @@ export function ReadinessPage() {
   const access = useAccess();
 
   const list = useMemo<UeReadiness[]>(() => (lib && progress
-    ? buildReadiness(lib.questions, lib.tags, progress.attempts, progress.cards) : []), [lib, progress]);
+    ? buildReadiness(lib.questions, lib.tags, progress.attempts, progress.cards).filter(p2Ue) : []), [lib, progress]);
 
   function work(u: UeReadiness, p: ReadyPart) {
     if (!progress) return;
