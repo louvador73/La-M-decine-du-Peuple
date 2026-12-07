@@ -1,0 +1,33 @@
+# SQI
+% Facile
+Q* Quel est le principal vecteur de transmission croisée des micro-organismes entre patients à l'hôpital ?
+- L'air circulant dans l'établissement | Faux : la transmission aérienne existe mais n'est pas le vecteur principal.
+- L'eau du réseau | Faux : l'eau est un réservoir, pas le vecteur principal.
++ Les mains des soignants | Vrai : premier vecteur, en l'absence d'hygiène des mains.
+- Le sol des chambres | Faux : rôle mineur.
+- Les visiteurs | Faux : ils ne sont pas le vecteur principal.
+! Les mains des soignants sont le premier vecteur de la transmission croisée : d'où l'hygiène des mains.
+% Moyen
+Q Concernant les modes de transmission, quelles sont les propositions exactes ?
++ La transmission « gouttelettes » concerne des particules de plus de 5 µm | Vrai : elles retombent à courte distance.
++ La transmission « air » concerne des particules de moins de 5 µm qui peuvent atteindre les alvéoles | Vrai : elles restent en suspension.
++ La tuberculose pulmonaire se transmet par voie aérienne | Vrai : précautions « air » et FFP2.
++ La grippe se transmet principalement par gouttelettes | Vrai : précautions « gouttelettes », masque chirurgical.
+- Clostridioides difficile se transmet principalement par voie aérienne | Faux : transmission par contact (mains, environnement).
+! Gouttelettes > 5 µm (grippe) ; air < 5 µm (tuberculose) ; contact (C. difficile, BMR).
+% Facile
+Q Concernant les précautions standard, quelles sont les propositions exactes ?
++ Elles s'appliquent à tous les patients, quel que soit leur statut infectieux | Vrai : c'est leur principe.
++ Elles s'appliquent aux patients reçus en consultation | Vrai : quel que soit le lieu de soins.
+- Elles sont remplacées par les précautions complémentaires chez un porteur de BMR | Faux : les précautions complémentaires s'ajoutent, elles ne remplacent pas.
++ Elles comprennent la gestion des déchets et du linge | Vrai : comme l'hygiène des mains, les EPI et la prévention des AES.
+- Elles comprennent le port de sur-chaussures au bloc opératoire | Faux : pas de sur-chaussures dans les précautions standard.
+! Précautions standard : pour tous les patients, partout ; les précautions complémentaires s'y ajoutent.
+% Moyen
+Q Dans le cadre des précautions standard, quelles sont les conduites adaptées pour un soignant ?
++ Porter un masque chirurgical s'il tousse | Vrai : il protège le patient et l'entourage.
+- Porter des gants pour tout contact avec la peau saine d'un patient porteur de BMR | Faux : pas de gants sur peau saine, même pour une BMR.
++ Porter des lunettes de protection en cas de risque de projection | Vrai : avec masque et tablier.
++ Protéger sa tenue par un tablier lors d'un soin mouillant ou souillant | Vrai : tablier plastique à usage unique.
+- Recapuchonner les aiguilles avant de les jeter | Faux : le recapuchonnage est interdit (risque d'AES).
+! Équipements selon le risque d'exposition : masque si on tousse, lunettes si projection, tablier si soin mouillant ; jamais de recapuchonnage.

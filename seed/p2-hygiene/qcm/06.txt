@@ -1,0 +1,33 @@
+# SQI
+% Facile
+Q Concernant le masque chirurgical, quelles sont les propositions exactes ?
++ Il filtre l'air expiré | Vrai : il protège l'entourage et le champ opératoire.
++ Il protège le soignant des gouttelettes | Vrai : particules de plus de 5 µm.
+- Il suffit pour soigner un patient atteint de tuberculose pulmonaire contagieuse | Faux : le masque FFP2 est obligatoire.
++ Il doit être porté par le soignant enrhumé | Vrai : pour ne pas contaminer les patients.
+- Il garde son efficacité toute la journée de travail | Faux : son efficacité est limitée à quelques heures ; il est changé quand il est humide ou souillé.
+! Masque chirurgical : filtre l'air expiré, protège des gouttelettes, porté par le soignant qui tousse ; insuffisant pour la tuberculose.
+% Moyen
+Q Concernant le masque FFP2, quelles sont les propositions exactes ?
++ Il protège le porteur contre l'inhalation d'aérosols | Vrai : c'est un appareil de protection respiratoire.
+- Il répond à la norme EN 14683, celle des masques chirurgicaux | Faux : le FFP2 répond à la norme EN 149.
++ Il doit être porté pour un prélèvement nasopharyngé chez un patient atteint de COVID-19 | Vrai : geste à risque d'aérosolisation.
+- Il doit être porté par le patient tuberculeux lors de ses déplacements | Faux : le patient porte un masque chirurgical (le FFP2 ne filtre pas l'air expiré).
++ Il nécessite un test d'étanchéité (fit-check) à chaque pose | Vrai : sinon l'air passe par les fuites.
+! FFP2 (EN 149) : protège le porteur des aérosols, fit-check à chaque pose ; le patient contagieux porte un masque chirurgical.
+% Facile
+Q Concernant les règles d'utilisation du masque, quelles sont les propositions exactes ?
++ Ajuster la barrette sur le nez | Vrai : pour limiter les fuites.
+- Le garder sous le menton entre deux soins | Faux : un masque retiré est jeté.
++ Faire une hygiène des mains avant de le prendre dans la boîte | Vrai : pour ne pas contaminer les autres masques.
++ Faire une hygiène des mains après l'avoir jeté | Vrai : sa face externe est contaminée.
+- Le repositionner régulièrement avec les doigts | Faux : on ne le touche plus une fois en place.
+! Masque : hygiène des mains avant et après, barrette ajustée, ne plus le toucher, jamais sous le menton.
+% Difficile
+Q Parmi les gestes suivants, lesquels sont considérés comme à risque d'aérosolisation ?
++ Intubation et extubation | Vrai : geste aérosolisant.
+- Injection intramusculaire | Faux : pas d'aérosol.
++ Fibroscopie bronchique | Vrai : geste aérosolisant.
++ Oxygénothérapie à haut débit | Vrai : geste aérosolisant.
++ Kinésithérapie respiratoire de désencombrement | Vrai : elle fait tousser le patient.
+! Gestes aérosolisants (intubation, fibroscopie, oxygène à haut débit, kiné respiratoire, aspiration) : FFP2 même en précautions gouttelettes.

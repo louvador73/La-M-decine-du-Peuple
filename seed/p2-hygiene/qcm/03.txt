@@ -1,0 +1,48 @@
+# SQI
+% Moyen
+Q Parmi les situations suivantes, lesquelles correspondent à une indication d'hygiène des mains ?
++ Avant de prendre le pouls d'un patient | Vrai : avant contact patient.
++ Avant de poser une sonde urinaire | Vrai : avant un geste aseptique.
++ Après avoir rangé l'adaptable du patient | Vrai : après contact avec l'environnement du patient.
+- Avant de toucher l'environnement du patient | Faux : ce n'est pas une des 5 indications ; c'est après avoir touché l'environnement qu'elle s'impose.
++ Après avoir vidé une poche à urine | Vrai : après risque d'exposition à un liquide biologique.
+! 5 indications : avant contact patient, avant geste aseptique, après exposition à un liquide biologique, après contact patient, après contact avec son environnement.
+% Facile
+Q Concernant la friction hydro-alcoolique (FHA), quelles sont les propositions exactes ?
++ Elle dure au moins 30 secondes | Vrai : jusqu'à séchage complet.
++ Elle se réalise sur des mains sèches et visuellement propres | Vrai : sinon lavage au savon.
+- Elle provoque plus de sécheresse cutanée que le lavage au savon | Faux : les produits contiennent des émollients : meilleure tolérance.
++ Son introduction a permis de réduire les IAS et la diffusion du SARM | Vrai : c'est la technique de référence.
+- Elle doit être précédée d'un lavage des mains au savon | Faux : pas de lavage préalable systématique.
+! FHA = technique de référence : 30 s, mains sèches et propres, mieux tolérée que le savon.
+% Moyen
+Q Sur quels agents la friction hydro-alcoolique est-elle efficace ?
++ Staphylococcus aureus | Vrai : bactérie végétative.
++ Le virus de la grippe | Vrai : virus enveloppé.
+- Les spores de Clostridioides difficile | Faux : les bactéries sporulées résistent à l'alcool : lavage au savon.
+- Sarcoptes scabiei (gale) | Faux : l'alcool est inefficace sur la gale : lavage au savon.
++ Escherichia coli | Vrai : bactérie végétative.
+! FHA inefficace sur les spores (C. difficile) et la gale : lavage des mains au savon dans ces cas.
+Q Dans quelles situations le lavage des mains à l'eau et au savon est-il indiqué ?
++ Quand les mains sont visiblement souillées | Vrai : la FHA ne s'applique que sur des mains propres.
++ Quand les mains sont humides | Vrai : la FHA ne s'applique que sur des mains sèches.
+- Quand les mains sont propres et sèches | Faux : on fait alors une FHA.
++ Après une projection de liquide biologique sur la peau | Vrai : lavage puis antisepsie.
+- Après chaque série de 10 frictions | Faux : aucune recommandation de ce type.
+! Savon si mains souillées, humides, exposées à un liquide biologique (ou spores, gale) ; sinon FHA.
+% Difficile
+Q Concernant les prérequis à l'hygiène des mains, quelles sont les propositions exactes ?
+- L'alliance est tolérée | Faux : aucun bijou, alliance et montre comprises.
++ Les ongles doivent être courts | Vrai : ils retiennent moins les micro-organismes.
+- Un vernis incolore est accepté | Faux : même incolore, le vernis s'écaille et crée des niches microbiennes.
+- Les faux ongles sont tolérés s'ils sont courts | Faux : ils sont interdits ; des épidémies ont été liées à des faux ongles de soignants.
++ L'utilisation régulière d'une crème protectrice est recommandée | Vrai : elle préserve la peau des soignants.
+! Prérequis : avant-bras dégagés, ni bijou ni montre (alliance comprise), ongles courts sans vernis ni faux ongles, crème protectrice.
+% Facile
+Q Parmi les étapes suivantes, lesquelles font partie de la technique de lavage simple des mains ?
+- Prendre le savon sur des mains sèches avant de les mouiller | Faux : on mouille d'abord les mains, puis on prend le savon.
++ Savonner toutes les zones et les poignets | Vrai : paumes, dos, espaces interdigitaux, pouces, ongles, poignets.
++ Rincer abondamment | Vrai : pour éliminer le savon.
+- Sécher par frottement énergique avec un essuie-mains en tissu | Faux : séchage par tamponnement, essuie-mains papier à usage unique.
++ Fermer le robinet avec l'essuie-mains | Vrai : pour ne pas recontaminer les mains.
+! Lavage : mouiller, savonner toutes les zones, rincer, sécher par tamponnement (papier à usage unique), fermer le robinet avec l'essuie-mains.

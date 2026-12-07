@@ -1,0 +1,48 @@
+# SQI
+% Moyen
+Q Concernant la classification des dispositifs médicaux (DM), quelles sont les propositions exactes ?
++ Un instrument de chirurgie est un DM critique | Vrai : il pénètre dans des tissus stériles.
++ Un endoscope bronchique est un DM semi-critique | Vrai : contact avec une muqueuse.
++ Un stéthoscope relève d'une désinfection de bas niveau | Vrai : DM non critique, en contact avec la peau saine.
+- Un DM critique relève d'une désinfection de bas niveau | Faux : il est stérilisé.
+- Un brassard à tension souillé de sang est désinfecté en un seul temps sans nettoyage | Faux : souillé, il est nettoyé puis désinfecté (2 temps).
+! Critique (tissus stériles) : stérilisation ; semi-critique (muqueuse) : désinfection de niveau intermédiaire ou haut ; non critique (peau saine) : bas niveau.
+% Difficile
+Q Concernant la stérilisation des dispositifs médicaux, quelles sont les propositions exactes ?
++ Elle élimine tous les micro-organismes, y compris les spores | Vrai : c'est sa définition.
++ Elle s'applique à un objet préalablement parfaitement nettoyé | Vrai : on ne stérilise pas un objet sale.
++ Le cycle d'autoclave comporte un plateau de 18 minutes à 134 °C | Vrai : il détruit aussi les agents transmissibles non conventionnels (prions).
+- Le nettoyage a lieu après le conditionnement | Faux : prétraitement, nettoyage, conditionnement, puis stérilisation.
+- Le résultat peut être vérifié par un contrôle sur le produit fini | Faux : procédé spécial : on maîtrise chaque étape.
+! Stérilisation : objet propre, autoclave 134 °C 18 min (prions), procédé validé étape par étape.
+% Facile
+Q Concernant l'antisepsie, la désinfection et l'asepsie, quelles sont les propositions exactes ?
++ L'antisepsie s'applique aux tissus vivants | Vrai : peau, muqueuses, plaies.
++ La désinfection s'applique aux milieux inertes | Vrai : surfaces, dispositifs médicaux.
++ L'asepsie vise à empêcher l'apport de micro-organismes | Vrai : ensemble des mesures préventives.
+- La désinfection détruit durablement tous les micro-organismes | Faux : résultat momentané, elle ne détruit pas toutes les formes.
++ L'antisepsie a un effet momentané | Vrai : limité au moment de l'opération.
+! Antisepsie = tissus vivants ; désinfection = milieux inertes ; toutes deux momentanées ; asepsie = empêcher l'apport de germes.
+Q Concernant les règles d'utilisation des antiseptiques, quelles sont les propositions exactes ?
++ Ce sont des médicaments | Vrai : ils ont une autorisation de mise sur le marché.
+- On peut mélanger deux antiseptiques de gammes différentes pour renforcer leur action | Faux : risque d'antagonisme ou de toxicité.
++ La date d'ouverture doit être notée sur le flacon | Vrai : le délai d'utilisation court à partir de l'ouverture.
++ Le délai d'utilisation après ouverture est en général de 28 jours | Vrai : sauf mention contraire du fabricant.
+- Un flacon vide peut être rempli à nouveau avec le même antiseptique | Faux : pas de transvasement ni de réutilisation.
+! Antiseptiques : médicaments, une seule gamme, date d'ouverture notée, pas de reconditionnement.
+% Moyen
+Q Concernant la préparation cutanée avant un acte invasif, quelles sont les propositions exactes ?
+- La détersion est obligatoire même sur une peau propre | Faux : seulement si la peau est souillée.
++ Après détersion, il faut rincer puis sécher | Vrai : avant l'application de l'antiseptique.
++ L'antiseptique est appliqué en allant du centre vers la périphérie | Vrai : technique de l'escargot.
+- On essuie l'antiseptique avec une compresse pour accélérer le séchage | Faux : séchage spontané à l'air : il conditionne le temps d'action.
++ Pour une injection intramusculaire, une seule application d'antiseptique alcoolique suffit | Vrai : antisepsie en 1 temps.
+! Détersion seulement si peau souillée (puis rinçage, séchage) ; antiseptique du centre vers la périphérie, séchage spontané.
+% Difficile
+Q Parmi les associations antiseptique / indication suivantes, lesquelles sont recommandées ?
++ Chlorhexidine alcoolique à 2 % pour la pose d'un cathéter | Vrai : antiseptique alcoolique de référence.
+- Antiseptique alcoolique sur une plaie traumatique | Faux : jamais d'alcool sur une plaie.
++ Povidone iodée aqueuse sur une muqueuse | Vrai : forme aqueuse pour les muqueuses.
+- Alcool modifié chez un nourrisson de 12 mois | Faux : contre-indiqué avant 30 mois.
+- Antiseptique appliqué systématiquement sur une plaie chronique | Faux : on évite les antiseptiques, toxiques pour la cicatrisation.
+! Alcoolique sur peau saine (cathéter), aqueux sur muqueuse et plaie ; pas d'alcool avant 30 mois ; pas d'antiseptique sur plaie chronique.

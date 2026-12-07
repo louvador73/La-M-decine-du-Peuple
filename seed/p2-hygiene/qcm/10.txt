@@ -1,0 +1,24 @@
+# SQI
+% Facile
+Q Concernant les précautions complémentaires, quelles sont les propositions exactes ?
+- Elles remplacent les précautions standard | Faux : elles s'y ajoutent.
++ Elles relèvent d'une prescription médicale | Vrai : elles sont prescrites.
++ Une signalisation est apposée sur la porte de la chambre | Vrai : pour informer les intervenants.
++ Les déplacements du patient sont limités | Vrai : pour limiter la diffusion.
++ En précautions « air », toute personne entrant dans la chambre porte un FFP2 | Vrai : protection contre les aérosols.
+! Précautions complémentaires (contact, gouttelettes, air) : prescrites, signalées, en plus des précautions standard.
+% Moyen
+Q Pour un patient atteint de grippe (précautions gouttelettes), quelles sont les mesures adaptées ?
++ Le soignant porte un masque chirurgical | Vrai : protection contre les gouttelettes.
++ Le patient porte un masque chirurgical lorsqu'il sort de sa chambre | Vrai : il filtre l'air expiré.
++ Un FFP2 est requis pour une aspiration endotrachéale | Vrai : geste aérosolisant.
+- Les gants sont obligatoires pour toute entrée dans la chambre | Faux : gants selon les précautions standard.
+- La porte doit obligatoirement rester fermée | Faux : c'est une exigence des précautions « air ».
+! Gouttelettes : masque chirurgical (soignant et patient qui sort), FFP2 pour les gestes aérosolisants ; porte fermée seulement en précautions « air ».
+Q Concernant l'identification du patient, quelles sont les propositions exactes ?
+- Les erreurs d'identification sont sans gravité | Faux : elles peuvent être graves (erreur de patient, de transfusion…).
+- Elles relèvent de la seule responsabilité du médecin | Faux : tous les professionnels sont concernés.
++ Avant un acte, on demande au patient de décliner lui-même son identité | Vrai : question ouverte.
+- On peut se contenter de lire le nom à voix haute et de demander au patient de confirmer | Faux : question fermée : risque de réponse « oui » par erreur.
++ La date de naissance fait partie des traits d'identification | Vrai : avec le nom de naissance, le prénom et le sexe.
+! Identitovigilance : question ouverte au patient (« quels sont vos nom, prénom, date de naissance ? »), puis vérification du bracelet.

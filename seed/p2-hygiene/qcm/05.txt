@@ -1,0 +1,25 @@
+# SQI
+% Facile
+Q Dans quelles situations le port de gants non stériles à usage unique est-il indiqué ?
++ Réaliser un prélèvement sanguin | Vrai : risque d'exposition au sang.
+- Prendre la tension artérielle | Faux : contact avec la peau saine.
++ Réaliser un soin de bouche | Vrai : contact avec une muqueuse.
++ Transporter un bassin | Vrai : risque de contact avec un liquide biologique.
+- Répondre au téléphone du service | Faux : aucune indication, et les gants contamineraient le téléphone.
+! Gants si risque de contact avec du sang, un liquide biologique, une muqueuse ou une peau lésée ; jamais pour la peau saine.
+% Moyen
+Q Concernant le bon usage des gants, quelles sont les propositions exactes ?
+- Ils remplacent l'hygiène des mains lors d'un soin à risque | Faux : ils ne la remplacent jamais.
++ Une hygiène des mains est nécessaire après leur retrait | Vrai : les mains peuvent avoir été contaminées.
++ On change de gants entre deux soins chez un même patient | Vrai : un soin, une paire de gants.
+- Une FHA sur les gants permet de les garder entre deux patients | Faux : on ne désinfecte jamais des mains gantées.
++ Pour un soin long, on change de gants au bout de 30 minutes | Vrai : cela évite les micro-perforations.
+! Une paire de gants par soin, changée toutes les 30 min, FHA après le retrait ; jamais de FHA sur des gants.
+% Difficile
+Q Concernant les types de gants, quelles sont les propositions exactes ?
++ Les gants en nitrile protègent contre le risque chimique | Vrai : ce sont les seuls gants de soins efficaces contre ce risque.
+- Les gants en polyéthylène conviennent aux actes longs et précis | Faux : ils servent aux actes ponctuels et brefs.
++ Les gants de soins sont choisis non poudrés | Vrai : pour permettre la FHA au retrait.
++ En cas de piqûre, le gant diminue l'inoculum | Vrai : l'aiguille est en partie essuyée en traversant le gant.
+- Des gants stériles peuvent être utilisés à la place des gants de soins | Faux : les gants stériles sont réservés aux gestes qui l'exigent.
+! Nitrile contre le risque chimique, polyéthylène pour les actes brefs, gants non poudrés ; le gant réduit l'inoculum en cas de piqûre.

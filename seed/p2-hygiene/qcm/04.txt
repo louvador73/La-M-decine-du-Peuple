@@ -1,0 +1,24 @@
+# SQI
+% Facile
+Q Concernant la tenue professionnelle, quelles sont les propositions exactes ?
++ Elle doit être changée tous les jours | Vrai : et chaque fois qu'elle est souillée.
++ Les zones les plus contaminées sont le thorax et l'abdomen | Vrai : ainsi que le haut des cuisses.
+- Elle peut être portée au self | Faux : elle est réservée aux zones de soins.
+- Le port d'un gilet à manches longues pendant les soins est autorisé | Faux : avant-bras dégagés pendant les soins.
++ Elle peut transmettre des micro-organismes même sans souillure visible | Vrai : elle se contamine au fil des soins.
+! Tenue changée chaque jour et dès qu'elle est souillée, manches courtes, jamais hors des zones de soins.
+% Moyen
+Q Concernant le tablier plastique à usage unique, quelles sont les propositions exactes ?
++ Il est imperméable | Vrai : il protège la tenue des liquides.
++ Il est indiqué pour la toilette d'un patient | Vrai : soin mouillant ou souillant.
+- Il est indiqué pour palper l'abdomen d'un patient | Faux : contact avec la peau saine, pas de risque de souillure.
+- Il peut être gardé pour circuler dans le couloir entre deux chambres | Faux : seule exception : le transport du bassin jusqu'au lave-bassin.
++ Il est retiré en le roulant sans toucher la face exposée | Vrai : puis jeté, et hygiène des mains.
+! Tablier imperméable pour tout soin mouillant ou souillant ; un tablier par soin, retiré en le roulant.
+Q Concernant la surblouse à manches longues à usage unique, quelles sont les propositions exactes ?
+- Elle est imperméable | Faux : elle n'est pas imperméable : ajouter un tablier si le soin est mouillant.
++ Elle protège les avant-bras | Vrai : c'est sa différence avec le tablier.
++ Elle est indiquée lors des branchements et débranchements de dialyse | Vrai : soin plus couvrant.
++ Elle est indiquée lors d'une endoscopie | Vrai : risque de projections importantes.
+- Elle est retirée à l'extérieur de la chambre | Faux : elle est retirée dans la chambre.
+! Surblouse : couvre les avant-bras, non imperméable (+ tablier si soin mouillant), retirée dans la chambre.

@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-12-07", icon: "🧴", title: "Hygiène hospitalière : annales, QCM et fiches", ue: "Hygiène hospitalière", to: "/libre",
+    text: "Nouvelle matière pour ton stage : dans S'entraîner → Hygiène hospitalière, 2 annales corrigées (52 questions, rubrique « Annales par sujet ») et 46 QCM de cours avec une correction pour chaque proposition (IAS, hygiène des mains, gants, masques, déchets et AES, précautions complémentaires…). Les fiches récap et les annales corrigées en PDF sont dans Fiches de cours." },
   { date: "2026-12-07", icon: "⏳", title: "Partiel du jeudi 17 : ton compte à rebours", ue: "Appareil digestif", to: "/pret",
     text: "Sur l'accueil, « Prêt pour le partiel ? » affiche le compte à rebours jusqu'au jeudi 17/12 à 9 h, et pour la dig et la loco si la matière est maîtrisée ✅, à consolider 🟠 ou pas encore maîtrisée ❌. « Détail par SEPI » te montre ton point faible et lance 20 QCM ciblés dessus." },
   { date: "2026-12-06", icon: "🧠", title: "Bienvenue aux K3 de kiné", ue: "Anatomie NSM", to: "/fiches",

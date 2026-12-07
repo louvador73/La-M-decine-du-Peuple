@@ -1,0 +1,41 @@
+# SQI
+% Moyen
+Q Lesquels de ces déchets doivent être éliminés dans la filière DASRI ?
++ Une aiguille ayant servi à préparer un médicament | Vrai : tout piquant ou coupant, souillé ou non.
++ Une compresse macroscopiquement souillée de sang | Vrai : risque infectieux.
+- Une serviette hygiénique | Faux : DAOM.
++ Une poche de produit sanguin | Vrai : DASRI.
+- Le change d'un enfant sans diarrhée infectieuse | Faux : DAOM.
+! DASRI : tout piquant-coupant, tout objet souillé de sang, produits sanguins ; changes et protections sans infection : DAOM.
+% Facile
+Q Concernant le collecteur pour objets piquants-coupants-tranchants, quelles sont les propositions exactes ?
++ Il doit être placé au plus près du soin | Vrai : on y jette l'aiguille dès le geste fini.
+- Il est tenu à la main pendant le soin pour être au plus près du geste | Faux : il est posé sur un support stable.
++ Sa limite de remplissage doit être respectée | Vrai : un collecteur trop plein expose à la piqûre.
+- Il est laissé dans le couloir pour ne pas encombrer la chambre | Faux : il doit être au plus près du soin.
++ La fermeture provisoire est activée entre deux utilisations | Vrai : fermeture définitive quand il est plein.
+! Collecteur : au plus près du soin, sur un support, limite de remplissage respectée, fermeture provisoire entre deux utilisations.
+% Moyen
+Q Concernant la gestion des déchets d'activité de soins, quelles sont les propositions exactes ?
++ Le tri se fait à la source | Vrai : au moment du soin.
+- Les déchets d'un pansement peuvent être jetés dans la corbeille à papier de la chambre | Faux : aucun déchet de soins dans la chambre.
++ Le producteur de déchets en est responsable jusqu'à leur élimination | Vrai : responsabilité du producteur.
++ Les DASRI peuvent être incinérés | Vrai : ou désinfectés par un appareil agréé.
+- Les emballages DASRI sont de couleur dominante noire | Faux : ils sont jaunes.
+! Tri à la source, emballages DASRI jaunes, producteur responsable jusqu'à l'élimination (incinération ou désinfection).
+% Difficile
+Q Un étudiant se pique avec une aiguille ayant servi à une prise de sang. Quelles sont les conduites adaptées ?
+- Faire une friction hydro-alcoolique et reprendre le travail | Faux : il faut nettoyer la plaie, l'antiseptiser et consulter en urgence.
++ Nettoyer à l'eau et au savon, rincer, puis appliquer du Dakin au moins 5 minutes | Vrai : premiers soins de l'AES.
++ Prévenir l'équipe et consulter en urgence le référent AES | Vrai : pour discuter un traitement post-exposition.
++ Rechercher le statut sérologique VIH, VHB, VHC du patient source, avec son accord | Vrai : il oriente la prise en charge.
++ Déclarer l'accident du travail dans les 48 heures | Vrai : obligation administrative.
+! AES : lavage eau et savon, Dakin 5 min, référent AES en urgence, sérologies du patient source, déclaration sous 48 h.
+% Facile
+Q Concernant la gestion du linge, quelles sont les propositions exactes ?
++ Le linge sale est considéré comme contaminé | Vrai : il est manipulé comme tel.
+- Le linge propre est fréquemment responsable d'IAS | Faux : très rarement (patients immunodéprimés).
++ Le circuit sépare le linge propre et le linge sale à toutes les étapes | Vrai : principe de non-croisement.
++ Le linge propre est manipulé avec des mains désinfectées | Vrai : pour ne pas le contaminer.
+- Les sacs à linge sale sont placés à l'autre bout du service pour limiter les odeurs | Faux : au plus près de la chambre.
+! Linge sale = contaminé ; circuits propre et sale séparés ; linge propre touché avec des mains désinfectées.

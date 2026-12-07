@@ -1,0 +1,161 @@
+# Format : voir seed/p2-endocrino/2025-2026.txt.
+# SQI
+Q Les bactéries commensales chez l'Homme sont normalement retrouvées au niveau :
++ Du tube digestif | Vrai.
++ De la cavité buccale | Vrai.
++ De la peau | Vrai.
+- De la vessie | Faux.
+- Du sang | Faux.
+! Vessie et sang stériles.
+Q Les précautions standard doivent être appliquées pour :
++ Les patients porteurs du VIH | Vrai.
++ Les patients porteurs d'une BHRe | Vrai.
++ Les patients hospitalisés dans un établissement de santé | Vrai.
++ Les patients porteurs d'une bactérie multirésistante aux antibiotiques | Vrai.
++ Les patients en consultation | Vrai.
+! Tous les patients, quel que soit le lieu ou le statut infectieux.
+Q* Quel est le principal mode de transmission croisée des germes entre les patients dans un établissement de soins ?
+- L'eau circulant dans l'établissement | Faux.
+- L'utilisation de DM (stéthoscope, brassard…) auprès de plusieurs patients | Faux.
+- L'air circulant dans l'établissement | Faux.
+- L'exposition des patients à des surfaces contaminées (lits, chaises, tables, sols) | Faux.
++ Les mains des soignants en l'absence d'hygiène des mains | Vrai.
+! Les mains = 1er vecteur.
+Q Les précautions standard proposent de :
++ Porter un masque de type chirurgical en cas de symptomatologie respiratoire supposée d'origine infectieuse | Vrai.
++ Porter un tablier à usage unique pour protéger la tenue lors d'un soin mouillant | Vrai.
+- Porter des gants en entrant dans la chambre pour un soin | Faux.
+- Porter des gants pour les contacts physiques avec les patients | Faux.
+- Porter des sur-chaussures pour faciliter l'entretien des sols | Faux.
+! Gants seulement sur indication, juste avant le geste ; pas de sur-chaussures.
+Q À propos de la FHA et du lavage des mains au savon et à l'eau :
++ La friction au GHA est plus efficace contre les germes que le lavage au savon et à l'eau | Vrai.
++ L'utilisation du GHA diminue les IAS | Vrai.
+- La friction au GHA provoque une plus grande sécheresse cutanée que le lavage | Faux.
+- Il est recommandé de procéder au lavage puis au GHA des mains | Faux.
++ La friction au GHA est plus rapide que le lavage au savon et à l'eau | Vrai.
+! « Plus efficace » est accepté ; ce qui est refusé, c'est un chiffre comme « 100 fois plus efficace ». La FHA est plus rapide, mieux tolérée, et diminue les IAS ; pas de lavage préalable systématique.
+Q* Quelle est la durée minimale de la FHA pour éliminer les germes présents sur les mains ?
++ 30 s | Vrai.
+- 2 min | Faux.
+- 10 s | Faux.
+- 1 min | Faux.
+- 3 s | Faux.
+! Correction du débrief, sans commentaire.
+Q La désinfection des mains au GHA est efficace sur :
+- Clostridium (C. difficile) | Faux.
++ Les virus des gastro-entérites | Vrai.
++ Les virus de la grippe | Vrai.
++ Les entérobactéries | Vrai.
++ Les staphylocoques | Vrai.
+! Tout sauf spores et gale.
+Q À quel(s) moment(s) est-il indiqué de réaliser une FHA ?
++ Après avoir touché le patient | Vrai.
+- Après un geste aseptique | Faux.
+- Avant de toucher l'environnement du patient | Faux.
++ Après avoir touché l'environnement du patient | Vrai.
++ Avant de toucher le patient | Vrai.
+! FHA avant de toucher le patient, avant un geste aseptique, après exposition à un liquide biologique, après avoir touché le patient et après avoir touché son environnement. Le geste aseptique est une indication avant, pas après.
+Q À quel(s) moment(s) est-il indiqué de faire une FHA ?
++ Après avoir lavé un bassin sale | Vrai.
+- Après un AES | Faux.
++ Avant de faire une injection | Vrai.
++ Après avoir enlevé des gants de soins | Vrai.
++ Avant la palpation d'un patient | Vrai.
+! AES : lavage + antiseptique, pas de FHA.
+Q À quel(s) moment(s) est-il indiqué de réaliser un lavage des mains à l'eau et au savon ?
+- Quand les mains sont sèches | Faux.
+- Toutes les autres propositions sont fausses | Faux.
+- Quand les mains sont visuellement propres | Faux.
++ Quand les mains sont humides | Vrai.
++ Quand les mains sont visiblement souillées | Vrai.
+! Correction du débrief, sans commentaire.
+Q Parmi les situations suivantes, laquelle (lesquelles) convient-il d'éviter ?
++ Le port d'ongles artificiels | Vrai.
+- L'utilisation régulière d'une crème ou d'une lotion protectrice pour les mains | Faux.
++ La présence de lésions cutanées | Vrai.
++ Le port de vernis | Vrai.
++ Le port de bijoux | Vrai.
+! La crème protectrice est recommandée.
+Q* Concernant la tenue vestimentaire des professionnels soignants :
+- Les zones les plus contaminées au cours des soins sont les épaules | Faux.
+- Tout est faux | Faux.
+- La tenue doit être changée après un risque d'exposition à un liquide biologique | Faux.
+- Il est nécessaire de vêtir une surblouse lors de l'entretien du matériel | Faux.
++ La tenue permet de protéger les professionnels de santé | Vrai.
+! Thorax et abdomen ; changement quotidien ou si souillée ; tablier (pas surblouse) pour l'entretien du matériel.
+Q Pour quel(s) soin(s) doit-on protéger sa tenue avec un tablier de protection ou une surblouse ?
++ La toilette corporelle | Vrai.
++ Le transport du matériel souillé | Vrai.
++ Une fibroscopie digestive | Vrai.
++ Le nettoyage/désinfection des DM | Vrai.
+- La distribution de médicaments | Faux.
+! Correction du débrief, sans commentaire.
+Q Quelles sont les consignes à respecter pour le port des gants à usage unique ?
++ Changer de gants entre deux soins | Vrai.
++ Pratiquer une hygiène des mains avant de les mettre | Vrai.
++ Changer de gants entre 2 patients | Vrai.
++ Pratiquer une hygiène des mains après les avoir quittés | Vrai.
++ Mettre les gants sur des mains correctement séchées | Vrai.
+! Correction du débrief, sans commentaire.
+Q Le port des gants à usage unique non stériles est indispensable pour :
+- Aider un patient à se remettre au lit | Faux.
++ Réaliser une aspiration trachéale | Vrai.
+- Réaliser l'examen clinique du thorax et de l'abdomen | Faux.
++ Réaliser une prise de sang | Vrai.
++ L'ablation d'un pansement | Vrai.
+! Correction du débrief, sans commentaire.
+Q Le masque chirurgical permet de :
++ Protéger le soignant des projections liquidiennes | Vrai.
+- Protéger le soignant prenant en charge un patient tuberculeux | Faux.
++ Filtrer l'air expiré | Vrai.
++ Protéger le soignant prenant en charge un patient grippé | Vrai.
+- Filtrer l'air inspiré | Faux.
+! Correction du débrief, sans commentaire.
+Q Dans quelle(s) situation(s) mettre un masque chirurgical ?
++ Lors de l'ablation d'un drain | Vrai.
++ Lorsque vous êtes au bloc | Vrai.
+- Pour réaliser une injection | Faux.
++ Lorsque vous êtes enrhumé | Vrai.
++ Lors d'une aspiration trachéale | Vrai.
+! Ablation de drain et aspiration trachéale : risque de projection.
+Q* Quelle(s) règle(s) respecter lors de l'utilisation d'un masque chirurgical ?
+- Le placer dans sa poche entre 2 utilisations | Faux.
+- Toutes les propositions sont fausses | Faux.
+- Le placer sous le menton entre 2 utilisations | Faux.
++ Se frictionner les mains après avoir jeté un masque | Vrai.
+- Laisser sortir le nez pour mieux respirer | Faux.
+! Correction du débrief, sans commentaire.
+Q Quelle(s) est (sont) la (les) pratique(s) d'élimination des déchets conforme(s) ?
+- Lors d'un soin avec production d'aiguilles souillées, je laisse le collecteur sur un guéridon dans le couloir | Faux.
+- Tout est faux | Faux.
++ Après un pansement, je ramène les déchets à l'office de soins dans un haricot en vue d'effectuer leur tri | Vrai.
++ En pédiatrie, j'élimine le change complet souillé dans la filière DAOM si le patient ne présente pas de diarrhée infectieuse | Vrai.
+- En chirurgie, j'élimine les déchets d'un pansement d'ulcère de jambe dans la corbeille à papier de la chambre | Faux.
+! Collecteur au plus près du soin, rien de médical dans la corbeille de la chambre, changes sans infection en DAOM. Point discuté : « ramener les déchets à l'office pour les trier » est compté juste ici mais faux dans l'annale « Débrief » ; le cours insiste sur le tri à la source, au moment du soin.
+Q Pour la bonne utilisation du collecteur à objets piquants-tranchants, il est nécessaire au cours d'un soin que :
++ Le dispositif soit placé au plus près du soin | Vrai.
+- Tout est faux | Faux.
+- La fermeture provisoire soit activée pendant le soin | Faux.
+- Le dispositif soit placé à l'extérieur de la chambre | Faux.
++ Le niveau de remplissage soit respecté | Vrai.
+! Collecteur au plus près du soin et limite de remplissage respectée. La fermeture provisoire est activée entre deux utilisations, pas pendant le soin (proposition mal retranscrite dans le débrief, non comptée par la clé).
+Q* Les erreurs d'identification du patient sont :
+- Inévitables | Faux.
++ Tout est faux | Vrai.
+- Plus fréquentes au moment de l'admission du patient | Faux.
+- De la responsabilité du médecin | Faux.
+- Sans gravité | Faux.
+! Correction du débrief, sans commentaire.
+Q* Les informations d'identification d'un patient sont :
+- Nom de naissance, prénom, date de naissance, ville (ou pays) de naissance, sexe | Faux.
+- Nom de naissance, prénom, date de naissance, sexe, commune de résidence | Faux.
++ Nom de naissance, nom d'usage, prénom, date de naissance, sexe | Vrai.
+! Seulement 3 propositions retranscrites.
+Q* Avant de réaliser un acte interventionnel, la première chose à faire est de :
+- Vérifier nom, prénom, date de naissance sur le bracelet | Faux.
++ Demander nom, prénom, date de naissance au patient | Vrai.
+- Lire nom, prénom, date de naissance à voix haute et demander confirmation au patient | Faux.
+- Demander nom, prénom, date de naissance au soignant qui vous aide | Faux.
+- Demander nom, prénom, date de naissance aux proches | Faux.
+! Correction du débrief, sans commentaire.

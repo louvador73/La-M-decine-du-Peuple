@@ -1,0 +1,55 @@
+# SQI
+% Moyen
+Q Concernant la définition des infections associées aux soins (IAS), quelles sont les propositions exactes ?
++ Une IAS n'était ni présente ni en incubation au début de la prise en charge | Vrai : c'est le cœur de la définition de 2007.
++ Si l'état infectieux initial n'est pas connu, un délai d'au moins 48 h après le début de la prise en charge est couramment retenu | Vrai : 48 h, ou un délai supérieur à la période d'incubation.
+- Une infection survenant après des soins infirmiers à domicile ne peut pas être une IAS | Faux : l'IAS couvre aussi les soins délivrés hors établissement ; seul le terme « nosocomial » est réservé aux établissements de santé.
+- Les visiteurs ne peuvent pas être victimes d'une IAS | Faux : les IAS concernent les patients, les professionnels de santé et les visiteurs.
++ Une infection du site opératoire peut être retenue jusqu'à un an après l'intervention en cas de pose d'une prothèse | Vrai : 30 jours en général, 1 an si implant ou prothèse.
+! IAS : ni présente ni en incubation au début de la prise en charge (≥ 48 h, ou > incubation) ; patients, soignants et visiteurs ; site opératoire 30 jours, 1 an si prothèse.
+Q Concernant les mécanismes des infections associées aux soins, quelles sont les propositions exactes ?
++ L'infection endogène est due aux propres micro-organismes du patient | Vrai : flore cutanée, digestive, ORL du patient.
++ La pose d'un cathéter intravasculaire favorise l'infection endogène | Vrai : le dispositif invasif ouvre une porte d'entrée à la flore du patient.
+- Une grippe transmise par un voisin de chambre est une infection endogène | Faux : le virus vient d'une autre personne : infection exogène.
+- Une infection transmise par les mains d'un soignant est une infection endogène | Faux : micro-organismes apportés de l'extérieur : infection exogène.
++ Une légionellose contractée lors d'une douche à l'hôpital est une infection exogène d'origine environnementale | Vrai : l'eau est le réservoir de Legionella pneumophila.
+! Endogène = flore du patient (favorisée par les dispositifs invasifs) ; exogène = autre patient, soignant (mains) ou environnement (eau, air).
+% Facile
+Q Où trouve-t-on normalement une flore commensale chez l'être humain ?
++ Sur la peau | Vrai : 10² à 10⁵ bactéries/cm² selon le site.
++ Dans le tube digestif | Vrai : le côlon en contient environ 10¹¹ par gramme.
++ Dans la cavité buccale | Vrai : environ 10⁸ bactéries/mL, streptocoques dominants.
+- Dans le sang | Faux : le sang est stérile.
+- Dans la vessie | Faux : la vessie est stérile ; seul l'urètre distal est colonisé.
+! Flore commensale : peau, sphère ORL et bouche, tube digestif. Sang, vessie, articulations : stériles.
+% Moyen
+Q Concernant l'épidémiologie des infections associées aux soins en France (enquête nationale de prévalence), quelles sont les propositions exactes ?
++ L'enquête nationale de prévalence est réalisée tous les 5 ans | Vrai : elle donne la photographie des IAS un jour donné.
++ L'infection urinaire fait partie des 3 IAS les plus fréquentes | Vrai : avec la pneumopathie et l'infection du site opératoire.
+- La bactériémie liée au cathéter est l'IAS la plus fréquente | Faux : les 3 premières sont l'infection urinaire, la pneumopathie et l'infection du site opératoire.
++ Escherichia coli est le micro-organisme le plus souvent isolé | Vrai : devant Staphylococcus aureus.
+- Les champignons et parasites représentent environ 40 % des IAS | Faux : environ 4 %, surtout Candida.
+! Enquête de prévalence tous les 5 ans ; 3 IAS les plus fréquentes : urinaire, pneumopathie, site opératoire ; E. coli puis S. aureus.
+Q Parmi les bactéries suivantes, lesquelles sont des bactéries hautement résistantes émergentes (BHRe) ?
+- Staphylococcus aureus résistant à la méticilline (SARM) | Faux : c'est une BMR.
++ Entérobactérie productrice de carbapénémase (EPC) | Vrai : BHRe.
++ Enterococcus faecium résistant aux glycopeptides (ERG) | Vrai : BHRe.
+- Entérobactérie productrice de β-lactamase à spectre étendu (BLSE) | Faux : c'est une BMR.
+- Pseudomonas aeruginosa multirésistant | Faux : c'est une BMR.
+! BHRe = EPC et ERG (entérocoque résistant aux glycopeptides) ; SARM et BLSE = BMR.
+% Facile
+Q Parmi les terrains suivants, lesquels favorisent la survenue d'une infection associée aux soins ?
++ La prématurité | Vrai : immunité immature, incubateur chaud et humide, dispositifs invasifs.
++ Un traitement immunosuppresseur | Vrai : il diminue les défenses de l'hôte.
++ Des brûlures étendues | Vrai : perte de la barrière cutanée.
+- Un âge compris entre 20 et 40 ans sans comorbidité | Faux : ce sont les âges extrêmes (prématuré, sujet âgé) qui sont à risque.
++ La réalisation d'un acte invasif | Vrai : par un orifice naturel ou par voie transcutanée.
+! Terrains à risque : âges extrêmes, immunodépression, brûlures, actes et dispositifs invasifs.
+% Difficile
+Q Concernant l'aspergillose invasive associée aux soins, quelles sont les propositions exactes ?
+- Elle est transmise par l'eau du réseau | Faux : transmission aérienne, par inhalation de spores.
++ Elle survient surtout chez les patients sévèrement immunodéprimés | Vrai : greffés, aplasies prolongées en hématologie.
++ Les travaux produisant de la poussière augmentent le risque | Vrai : démolition, faux plafonds…
+- Sa létalité est faible | Faux : elle est importante.
++ La terre des plantes en pot peut contenir des spores d'Aspergillus | Vrai : d'où l'absence de plantes dans les secteurs protégés.
+! Aspergillose : spores inhalées (poussières de travaux, terre), patients très immunodéprimés, létalité élevée.

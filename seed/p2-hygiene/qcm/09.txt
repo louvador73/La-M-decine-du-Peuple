@@ -1,0 +1,40 @@
+# SQI
+% Moyen
+Q Concernant les infections urinaires associées aux soins, quelles sont les propositions exactes ?
++ Le sondage vésical est le principal facteur de risque | Vrai : la sonde est la porte d'entrée.
++ La voie extraluminale est la plus fréquente | Vrai : environ 70 % des bactériuries chez le patient sondé.
+- Le sexe masculin est un facteur de risque | Faux : c'est le sexe féminin (urètre court).
++ Les germes en cause sont surtout des bacilles à Gram négatif | Vrai : E. coli, P. aeruginosa.
+- L'application quotidienne d'une pommade antibiotique sur le méat est recommandée | Faux : inefficace : toilette au savon doux.
+! Infection urinaire : sonde, voie extraluminale, femme, bacilles à Gram négatif ; toilette simple du méat.
+% Facile
+Q Quelles mesures préviennent une infection urinaire chez un patient sondé ?
++ Utiliser un système de drainage clos | Vrai : on ne l'ouvre jamais.
+- Changer la sonde systématiquement chaque semaine | Faux : pas de changement systématique.
++ Réévaluer chaque jour l'indication de la sonde | Vrai : la retirer le plus tôt possible.
+- Traiter par antibiotique une colonisation urinaire asymptomatique | Faux : cela aggrave les résistances.
++ Utiliser des gants stériles pour la pose | Vrai : pose aseptique.
+! Sonde : pose aseptique, système clos, indication réévaluée chaque jour ; pas de changement systématique ni d'antibiotique pour une colonisation.
+% Difficile
+Q Concernant les infections du site opératoire (ISO), quelles sont les propositions exactes ?
++ Le principal réservoir est la flore endogène du patient | Vrai : surtout la flore cutanée.
++ Une chirurgie avec ouverture contrôlée du tube digestif est de classe 2 d'Altemeier | Vrai : chirurgie propre-contaminée.
+- Le rasage la veille réduit le risque d'ISO | Faux : il l'augmente ; préférer la tondeuse le jour même.
++ Un score ASA de 3 compte pour 1 point dans le score NNISS | Vrai : ASA ≥ 3.
+- L'antibioprophylaxie est poursuivie plusieurs jours après l'intervention | Faux : elle est administrée en préopératoire, de façon brève.
+! ISO : flore endogène, classes d'Altemeier, score NNISS (ASA ≥ 3) ; pas de rasage, antibioprophylaxie préopératoire brève.
+Q Concernant les infections liées aux cathéters, quelles sont les propositions exactes ?
++ Les staphylocoques à coagulase négative sont fréquemment en cause | Vrai : flore cutanée.
++ La colonisation par le trajet sous-cutané à partir de la peau est la voie la plus fréquente | Vrai : voie extraluminale.
+- Pour un cathéter veineux central, le site sous-clavier est le plus à risque infectieux | Faux : fémoral > jugulaire > sous-clavier.
++ Un cathéter veineux périphérique est changé au plus tard dans les 96 heures | Vrai : règle du cours.
++ Le pansement doit laisser le point de ponction visible | Vrai : pansement transparent.
+! Cathéter : SCN, voie cutanée ; site fémoral le plus à risque, sous-clavier le moins ; cathéter périphérique ≤ 96 h ; pansement transparent.
+% Moyen
+Q Parmi les mesures suivantes, lesquelles préviennent les pneumopathies acquises sous ventilation mécanique ?
++ Position semi-assise, tête à 30° | Vrai : limite l'inhalation.
+- Intubation nasotrachéale plutôt qu'orotrachéale | Faux : c'est l'inverse.
++ Préférer la ventilation non invasive quand c'est possible | Vrai : éviter l'intubation.
+- Sédation profonde prolongée | Faux : limiter la sédation pour préserver la toux.
++ Aspiration des sécrétions sous-glottiques | Vrai : elle limite les micro-inhalations.
+! Pneumopathie sous ventilation : tête à 30°, ventilation non invasive si possible, intubation orotrachéale, sédation limitée, aspiration sous-glottique.
