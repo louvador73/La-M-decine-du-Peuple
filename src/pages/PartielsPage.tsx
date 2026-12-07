@@ -10,7 +10,7 @@ import {
   type Grade, type Partiel, type PartielAnswer, type PartielQuestion,
 } from "../lib/partiels";
 
-// Onglet S'entraîner → Partiels (04/12, demande de Lounis) : les épreuves de décembre 2026 avec la correction
+// Onglet S'entraîner → Partiels (04/12, demande de Lounis) : les épreuves de novembre 2026 avec la correction
 // projetée par les profs. Deux façons de s'en servir : refaire l'épreuve (note calculée au barème de la fac)
 // ou parcourir la correction en se notant soi-même question par question (+1, +0,5, +0,2 ou 0).
 
@@ -73,8 +73,8 @@ function PartielsList({ list }: { list: Partiel[] }) {
     <>
       <TrainingHeader />
       <div className="partiels-head">
-        <h2>Partiels de décembre 2026</h2>
-        <p className="muted">Les sujets et la correction projetée par les profs. <b>Refais l'épreuve</b> pour avoir ta note au barème de la fac, ou <b>parcours la correction</b> en te notant question par question.</p>
+        <h2>Partiels de novembre 2026 · débriefs</h2>
+        <p className="muted">Les débriefs des partiels de novembre : les sujets et la correction projetée par les profs. <b>Refais l'épreuve</b> pour avoir ta note au barème de la fac, ou <b>parcours la correction</b> en te notant question par question.</p>
         <p className="muted small">Barème : 1 point sans erreur, 0,5 avec 1 discordance, 0,2 avec 2 discordances, 0 au-delà (QRU et QROC : tout ou rien). Les questions neutralisées ne comptent pas.</p>
       </div>
       {list.length === 0 && <p className="muted">Les partiels de ton année arrivent bientôt.</p>}
@@ -117,7 +117,7 @@ function EpHead({ ep, title }: { ep: Partiel; title: string }) {
   return (
     <header className="ep-head">
       <Link to="/partiels" className="link small">‹ Tous les partiels</Link>
-      <div className="eyebrow">Partiels de décembre 2026 · {title}</div>
+      <div className="eyebrow">Partiels de novembre 2026 · {title}</div>
       <h1 className="ep-title">{ep.title}</h1>
       <p className="ep-sub">{ep.subtitle}</p>
       {ep.note && <p className="ep-note">{ep.note}</p>}

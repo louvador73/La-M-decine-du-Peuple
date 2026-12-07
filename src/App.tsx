@@ -171,7 +171,7 @@ export function App() {
                 <Route path="lecture/:caseId" element={<ArticlePage />} />
                 <Route path="dossiers" element={<CasesPage />} />
               </Route>
-              {/* Partiels de décembre 2026 : ouverts à tous, Mode Hess compris (correction des profs). */}
+              {/* Partiels de novembre 2026 : ouverts à tous, Mode Hess compris (correction des profs). */}
               <Route path="partiels" element={<PartielsPage />} />
               <Route path="partiels/:id/:mode" element={<PartielsPage />} />
               <Route path="pret" element={<ReadinessPage />} />

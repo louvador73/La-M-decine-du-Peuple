@@ -1,4 +1,4 @@
-// Partiels de décembre 2026 (D1) : sujets et corrections des profs, d'après les photos de la séance de correction.
+// Partiels de novembre 2026 (D1) : sujets et corrections des profs, d'après les photos de la séance de correction.
 // Données générées par seed/partiels-2026/build.py (src/data/partiels2026.json).
 import data from "../data/partiels2026.json";
 

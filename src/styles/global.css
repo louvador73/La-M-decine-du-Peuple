@@ -2197,7 +2197,7 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
 .team-score p { margin: 0; }
 .anchor-clear-all { margin: 0 0 12px; }
 
-/* S'entraîner → Partiels (04/12) : sujets et correction des profs des partiels de décembre 2026. */
+/* S'entraîner → Partiels (04/12) : sujets et correction des profs des partiels de novembre 2026. */
 .partiels-head h2 { margin: 6px 0 4px; }
 .partiels-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 12px; }
 .partiel-card h3, .partiel-theme h3 { margin: 4px 0 2px; font-size: 20px; text-transform: none; letter-spacing: normal; color: var(--text); }

@@ -889,7 +889,7 @@ function check(cond, msg) {
       await game.close();
     }
 
-    // Partiels de décembre 2026 : refaire l'épreuve (note au barème) et correction des profs (auto-notation)
+    // Partiels de novembre 2026 : refaire l'épreuve (note au barème) et correction des profs (auto-notation)
     {
       const pt = await ctx.newPage();
       await closeFx(pt); await closeNotice(pt);
