@@ -2,7 +2,9 @@
 // et sessions « point faible » de 20 QCM (ratés d'abord, puis jamais faits). ?ue=<id> met une UE en tête,
 // ?travailler=<clé du SEPI> lance directement la session (bouton de l'accueil).
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Navigate, useSearchParams } from "react-router-dom";
+import { useAuth } from "../auth/AuthProvider";
+import { useAccess } from "../lib/access";
 import { ExamCountdown, UeDetail } from "../components/Readiness";
 import { ErrorBox, Spinner } from "../components/ui";
 import { buildReadiness, weakSession, type ReadyPart, type UeReadiness } from "../lib/readiness";
@@ -15,6 +17,9 @@ export function ReadinessPage() {
   const { progress, error: e2, reload } = useProgress();
   const [params, setParams] = useSearchParams();
   const [session, setSession] = useState<{ questions: Question[]; label: string } | null>(null);
+  // Réservé aux P2 (et à l'admin) : ce sont eux qui ont le prochain partiel.
+  const { profile } = useAuth();
+  const access = useAccess();
 
   const list = useMemo<UeReadiness[]>(() => (lib && progress
     ? buildReadiness(lib.questions, lib.tags, progress.attempts, progress.cards) : []), [lib, progress]);
@@ -37,6 +42,7 @@ export function ReadinessPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [workParam, ueParam, list.length]);
 
+  if (access.loaded && access.info?.exempt !== "p2" && profile?.role !== "admin") return <Navigate to="/" replace />;
   if (e1 || e2) return <ErrorBox message={(e1 || e2)!} />;
   if (!lib || !progress) return <Spinner />;
   if (session) {

@@ -76,6 +76,8 @@ export function HomePage() {
   // Jauge « Prêt pour le partiel ? » : recalculée seulement quand les QCM ou les réponses changent.
   // Message « Changement du site » (adhésion) après le partiel : pas pour les P2 et les K3, qui ont le site gratuit.
   const freeYear = access.info?.exempt === "p2" || access.info?.exempt === "k3";
+  // « Prêt pour le partiel ? » (jauge et compte à rebours) : réservé aux P2, qui ont le prochain partiel (07/12, demande de Lounis) ; l'admin le voit aussi.
+  const showReady = access.info?.exempt === "p2" || profile?.role === "admin";
   const examDone = useMemo(() => (lib ? recentExam(lib.tags) : null), [lib]);
   const readiness = useMemo(() => (lib && progress ? buildReadiness(lib.questions, lib.tags, progress.attempts, progress.cards) : []), [lib, progress]);
   // Accueil épuré : la série et les nouveautés tiennent dans deux pastilles, leur détail s'ouvre au clic.
@@ -134,7 +136,7 @@ export function HomePage() {
   // Session de QCM laissée en cours (S'entraîner la garde dans le navigateur).
   const savedRaw = profile ? loadSession(sessionKey(profile.id)) : null;
   const saved = savedRaw ? restorable(savedRaw, new Map(lib.questions.map((q) => [q.id, q]))) : null;
-  const weak = examDone === null ? readiness.find((u) => u.weakest) ?? null : null;
+  const weak = examDone === null && showReady ? readiness.find((u) => u.weakest) ?? null : null;
 
   // « Continuer » : une seule action évidente, choisie pour l'étudiant (05/12, refonte de l'accueil).
   const next: { eyebrow: string; title: string; detail: string; to: string; cta: string; why: QuestId | "weak" | "resume" } =
@@ -229,7 +231,7 @@ export function HomePage() {
         <InstallApp />
       </div>
 
-      {(examDone === null || freeYear) && <ReadinessCard list={readiness} hideGo />}
+      {showReady && (examDone === null || freeYear) && <ReadinessCard list={readiness} hideGo />}
 
       <h2 className="quest-heading">Choisis ta quête</h2>
       <div className="quests">
