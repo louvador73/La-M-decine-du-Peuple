@@ -4,7 +4,9 @@ import { useAuth } from "../auth/AuthProvider";
 import { TrainingHeader } from "../components/TrainingHeader";
 import { ArticleLink } from "../components/ArticleLink";
 import { Spinner } from "../components/ui";
-import { hiddenUeNames } from "../lib/useLibrary";
+import { myLevel } from "../lib/useLibrary";
+import { isHiddenLevel } from "../lib/levels";
+import { listTags } from "../api/content";
 import {
   PARTIELS, PARTIEL_UE, GRADES, TYPE_LABEL, discordances, figUrl, fmt, gradeQuestion, partLabel, partQuestions, photoUrl, promoFigures, qRange, qrocCorrect, scored, total,
   type Grade, type Partiel, type PartielAnswer, type PartielQuestion,
@@ -43,13 +45,19 @@ function useSaved(ep: string) {
   return [saved, update] as const;
 }
 
-/** Épreuves des UE de l'année du compte (un P2 ne voit pas les partiels de D1). */
+/** Épreuves des UE de l'année du compte (un P2 ne voit pas les partiels de D1). Une UE archivée (« D1-archive » :
+ *  matière du semestre passé, retirée de S'entraîner) compte comme son année : les partiels restent visibles des D1. */
+async function hiddenPartielUes(profile: Parameters<typeof myLevel>[0]): Promise<Set<string>> {
+  const [tags, level] = await Promise.all([listTags(), myLevel(profile)]);
+  return new Set(tags.filter((t) => t.category === "UE" && isHiddenLevel(t.level?.replace(/-archive$/, ""), level)).map((t) => t.name));
+}
+
 function useVisible(): Partiel[] | null {
   const { profile } = useAuth();
   const [hidden, setHidden] = useState<Set<string> | null>(null);
   useEffect(() => {
     let alive = true;
-    hiddenUeNames(profile).then((h) => alive && setHidden(h)).catch(() => alive && setHidden(new Set()));
+    hiddenPartielUes(profile).then((h) => alive && setHidden(h)).catch(() => alive && setHidden(new Set()));
     return () => { alive = false; };
   }, [profile]);
   return useMemo(() => (hidden ? PARTIELS.filter((p) => !hidden.has(PARTIEL_UE[p.id])) : null), [hidden]);

@@ -1376,6 +1376,13 @@ function check(cond, msg) {
       await page.goto(`${BASE}/libre`);
       await page.waitForSelector(`text=${ueD1.name}`);
       check(!(await page.isVisible("text=Endocrinologie")), "D1 : les UE de P2 sont masquées");
+      // Matières du semestre passé archivées (« D1-archive », comme en base depuis décembre) : les partiels restent visibles des D1.
+      const archived = backend.db.tags.filter((t) => t.category === "UE" && ["Cardiologie", "Infectiologie", "LCA", "Santé publique", "Médecine légale"].includes(t.name) && t.level === "D1");
+      archived.forEach((t) => { t.level = "D1-archive"; });
+      await page.goto(`${BASE}/partiels`);
+      await page.waitForSelector(".partiel-card");
+      check(await page.locator(".partiel-card").count() === 5, "D1 : les 5 partiels restent visibles quand leurs matières sont archivées");
+      archived.forEach((t) => { t.level = "D1"; });
       await page.goto(`${BASE}/outils`);
       await page.waitForSelector("text=Atlas ECG");
       await page.goto(`${BASE}/moi`); await page.click("button:has-text('Déconnexion')");
