@@ -463,6 +463,8 @@ function check(cond, msg) {
     // « Prêt pour le partiel ? » (25/11) : jauge par UE sur l'accueil, détail par SEPI sur /pret, session « point faible ».
     await page.waitForSelector("[data-testid=readiness-card]");
     check(await page.isVisible("[data-testid=readiness-card] .ready-bar"), "accueil : jauge « Prêt pour le partiel ? » par UE");
+    check(/Maîtrisée|À consolider|Pas maîtrisée/.test(await page.textContent("[data-testid=readiness-card] [data-testid=ready-verdict] >> nth=0")),
+      "accueil : verdict en clair par UE (maîtrisée, à consolider, pas maîtrisée)");
     const cd1 = await page.textContent("[data-testid=exam-countdown] .exam-cd-digits");
     await page.waitForTimeout(1200);
     const cd2 = await page.textContent("[data-testid=exam-countdown] .exam-cd-digits");

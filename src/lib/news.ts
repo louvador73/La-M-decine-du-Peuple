@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-12-07", icon: "⏳", title: "Partiel du jeudi 17 : ton compte à rebours", ue: "Appareil digestif", to: "/pret",
+    text: "Sur l'accueil, « Prêt pour le partiel ? » affiche le compte à rebours jusqu'au jeudi 17/12 à 9 h, et pour la dig et la loco si la matière est maîtrisée ✅, à consolider 🟠 ou pas encore maîtrisée ❌. « Détail par SEPI » te montre ton point faible et lance 20 QCM ciblés dessus." },
   { date: "2026-12-06", icon: "🧠", title: "Bienvenue aux K3 de kiné", ue: "Anatomie NSM", to: "/fiches",
     text: "Ton espace K3 est ouvert : des fiches de cours et des QCM avec une correction pour chaque proposition, chapitre par chapitre. Anatomie NSM (neuroanatomie, voies de la douleur, sémiologie motrice, cervelet, plexus, paires crâniennes, développement psychomoteur) et PEC MSK (tendinopathies, cervicalgies, lombalgies ; les autres chapitres arrivent). Fiches de cours pour lire, S'entraîner pour les QCM." },
   { date: "2026-12-05", icon: "🩺", title: "SEPI 4 de dig : sémiologie chirurgicale", ue: "Appareil digestif", to: "/libre",

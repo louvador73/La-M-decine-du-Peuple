@@ -74,6 +74,8 @@ export function HomePage() {
   const { lib, error: e1 } = useLibrary();
   const { progress, error: e2 } = useProgress();
   // Jauge « Prêt pour le partiel ? » : recalculée seulement quand les QCM ou les réponses changent.
+  // Message « Changement du site » (adhésion) après le partiel : pas pour les P2 et les K3, qui ont le site gratuit.
+  const freeYear = access.info?.exempt === "p2" || access.info?.exempt === "k3";
   const examDone = useMemo(() => (lib ? recentExam(lib.tags) : null), [lib]);
   const readiness = useMemo(() => (lib && progress ? buildReadiness(lib.questions, lib.tags, progress.attempts, progress.cards) : []), [lib, progress]);
   // Accueil épuré : la série et les nouveautés tiennent dans deux pastilles, leur détail s'ouvre au clic.
@@ -216,7 +218,7 @@ export function HomePage() {
 
       {/* Une seule annonce à la fois : la première affichée cache les suivantes (CSS .home-notices). */}
       <div className="home-notices">
-        {examDone !== null && <AfterExamCard examAt={examDone} />}
+        {examDone !== null && !freeYear && <AfterExamCard examAt={examDone} />}
         {chests.data && <ChestCard chests={chests.data} onOpened={() => { chests.reload(); daily.reload(); }} />}
         {profile && wallet.owned.has("cadre-soutien") && (
           <SupporterGift userId={profile.id} equipped={equipped.frame?.id === "cadre-soutien"} onEquipped={() => daily.reload()} />
@@ -227,7 +229,7 @@ export function HomePage() {
         <InstallApp />
       </div>
 
-      {examDone === null && <ReadinessCard list={readiness} hideGo />}
+      {(examDone === null || freeYear) && <ReadinessCard list={readiness} hideGo />}
 
       <h2 className="quest-heading">Choisis ta quête</h2>
       <div className="quests">

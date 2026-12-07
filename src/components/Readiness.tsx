@@ -7,6 +7,13 @@ import { SubjectIcon } from "./SubjectIcon";
 
 const pct = (m: number) => `${Math.round(100 * m)} %`;
 
+/** Verdict en clair (07/12, demande de Lounis : « chaque matière, maîtrisée ou non ») : mêmes seuils que les couleurs. */
+export const VERDICT: Record<string, string> = { green: "✅ Maîtrisée", orange: "🟠 À consolider", red: "❌ Pas maîtrisée" };
+
+function Verdict({ level }: { level: string }) {
+  return <span className={`ready-verdict ready-${level}`} data-testid="ready-verdict">{VERDICT[level]}</span>;
+}
+
 const two = (n: number) => String(n).padStart(2, "0");
 
 /** « jeudi 26/11 à 9 h » : date du partiel en heure de Paris. */
@@ -81,7 +88,7 @@ export function ReadinessCard({ list, hideGo = false }: { list: UeReadiness[]; h
               <span className="ready-main">
                 <span className="ready-title">
                   <strong>{u.ue.name}</strong>
-                  <span className={`ready-pct ready-${u.level}`}>{pct(u.mastery)} maîtrisé</span>
+                  <span className="ready-tail"><Verdict level={u.level} /><span className={`ready-pct ready-${u.level}`}>{pct(u.mastery)}</span></span>
                 </span>
                 <ReadyBar mastery={u.mastery} level={u.level} label={`${u.ue.name} : ${pct(u.mastery)} maîtrisé`} />
                 <span className="ready-meta muted small">
@@ -111,7 +118,7 @@ export function UeDetail({ u, onWork }: { u: UeReadiness; onWork: (part: ReadyPa
         <span className="ready-main">
           <span className="ready-title">
             <strong>{u.ue.name}</strong>
-            <span className={`ready-pct ready-${u.level}`}>{pct(u.mastery)} maîtrisé</span>
+            <span className="ready-tail"><Verdict level={u.level} /><span className={`ready-pct ready-${u.level}`}>{pct(u.mastery)}</span></span>
           </span>
           <ReadyBar mastery={u.mastery} level={u.level} label={`${u.ue.name} : ${pct(u.mastery)} maîtrisé`} />
           <span className="ready-meta muted small">
@@ -126,7 +133,7 @@ export function UeDetail({ u, onWork }: { u: UeReadiness; onWork: (part: ReadyPa
             <span className="ready-main">
               <span className="ready-title">
                 <span>{p.title}</span>
-                <span className={`ready-pct ready-${p.level}`}>{pct(p.mastery)}</span>
+                <span className="ready-tail"><Verdict level={p.level} /><span className={`ready-pct ready-${p.level}`}>{pct(p.mastery)}</span></span>
               </span>
               <ReadyBar mastery={p.mastery} level={p.level} label={`${p.title} : ${pct(p.mastery)} maîtrisé`} />
               <span className="muted small">{p.done} / {plural(p.total, "QCM")} faits</span>
