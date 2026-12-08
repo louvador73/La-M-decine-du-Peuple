@@ -285,21 +285,21 @@ q(28,"ex3","La régression logistique qui a été réalisée incluait comme vari
 ("La catégorie d'exposition aux champs électromagnétiques",T,"Vrai : exposition étudiée."),
 ],"Variable dépendante = cas ou témoin ; variables indépendantes = exposition et facteurs d'ajustement.")
 
-q(29,"ex3","Le résultat de la régression logistique pour l'association entre l'exposition professionnelle des parents aux champs électromagnétiques de très faible fréquence et la survenue de leucémies aiguës chez leurs enfants était le suivant (tableau 1, mesure d'association ajustée) :\n- ≤ 0,2 µT : 1,0\n- > 0,2 µT : 0,85 (IC 95 % : 0,70-1,03)\n\nD'après les résultats du tableau 1 :",[
+q(29,"ex3","Le résultat de la régression logistique pour l'association entre l'exposition professionnelle des parents aux champs électromagnétiques de très faible fréquence et la survenue de leucémies aiguës chez leurs enfants est présenté dans le tableau 1 ci-dessous.\n\nD'après les résultats du tableau 1 :",[
 ("Le risque absolu de leucémie aiguë est de 1,0",F,"Faux : 1,0 est la valeur de la catégorie de référence (OR = 1)."),
 ("L'exposition aux champs électromagnétiques de très faible fréquence ≤ 0,2 µT est la catégorie de référence pour la mesure d'association",T,"Vrai."),
 ("Il n'y a pas d'association entre la catégorie d'exposition professionnelle des parents (≤ 0,2 µT ou > 0,2 µT) et les leucémies aiguës chez leurs enfants",F,"Point discuté. Faux au sens strict : l'IC contient 1, l'association n'est pas statistiquement significative, mais on ne peut pas affirmer l'absence d'association. Certains corrigés acceptent cette formulation."),
 ("La mesure d'association obtenue est un hazard ratio",F,"Faux : odds ratio (régression logistique, cas-témoins)."),
 ("La mesure d'association obtenue prend en compte le facteur de confusion lié au type de zone d'habitation",T,"Vrai : variable incluse dans le modèle."),
-],"OR ajusté = 0,85 (0,70-1,03) : non significatif, ajusté sur le statut socio-économique et la zone d'habitation.")
+],"OR ajusté = 0,85 (0,70-1,03) : non significatif, ajusté sur le statut socio-économique et la zone d'habitation.", IMG + "champs-tableau-1.jpg")
 
-q(30,"ex3","Les auteurs ont réalisé une seconde analyse statistique (régression logistique) qui incluait en plus l'âge de la mère à la naissance de l'enfant comme variable indépendante. Mesure d'association ajustée obtenue (tableau 2) :\n- ≤ 0,2 µT : 1,0\n- > 0,2 µT : 0,84 (IC 95 % : 0,68-1,02)\n\nL'âge de la mère :",[
+q(30,"ex3","Les auteurs ont réalisé une seconde analyse statistique (régression logistique) qui incluait en plus l'âge de la mère à la naissance de l'enfant comme variable indépendante. La mesure d'association ajustée obtenue est présentée dans le tableau 2 ci-dessous.\n\nL'âge de la mère :",[
 ("Est un facteur de confusion important",F,"Faux : l'OR passe de 0,85 à 0,84, ce qui est négligeable."),
 ("Est associé à une diminution de la survenue des leucémies aiguës chez les enfants",F,"Faux : on ne connaît pas l'OR de l'âge maternel."),
 ("Est associé à une augmentation des expositions aux champs électromagnétiques de très faible fréquence > 0,2 µT",F,"Faux : non renseigné."),
 ("Est à l'origine d'une interaction entre l'exposition professionnelle des parents et la survenue de leucémies aiguës chez leurs enfants",F,"Faux : une interaction se recherche par des analyses stratifiées ou un terme d'interaction, pas par un simple ajustement."),
 ("Toutes les autres propositions sont fausses",T,"Vrai."),
-],"Ajouter une variable qui ne modifie pas l'OR : pas de confusion notable par cette variable.")
+],"Ajouter une variable qui ne modifie pas l'OR : pas de confusion notable par cette variable.", IMG + "champs-tableau-2.jpg")
 
 q(31,"ex3","Les auteurs ont calculé que la puissance statistique était de 94 % pour détecter une mesure d'association de 1,5 entre une exposition professionnelle des parents aux champs électromagnétiques de très faible fréquence supérieure à 0,2 µT et la survenue d'une leucémie aiguë chez les enfants. Vous pouvez affirmer que :",[
 ("La puissance statistique de l'étude est faible",F,"Faux : 94 % est une puissance élevée (on vise souvent ≥ 80-90 %)."),

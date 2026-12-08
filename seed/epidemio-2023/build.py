@@ -293,10 +293,6 @@ q(27,"ex3","Les auteurs ont réalisé une analyse stratifiée par classe d'IMC (
 
 q(28,"ex3","""Le tableau suivant présente les résultats d'un modèle de Cox réalisé chez les participants avec un IMC ≥ 25 kg/m². Le hazard ratio de cancer du pancréas a été ajusté sur le tabagisme et l'âge.
 
-Tableau 3 (IMC ≥ 25 kg/m²), consommation de magnésium faible / moyenne / élevée :
-- Nombre de personnes-années : 82 565 / 78 785 / 69 779
-- Hazard ratio ajusté : 1,0 / 0,74 (0,51-1,08) / 0,67 (0,46-0,99)
-
 D'après le tableau 3 :""",[
 ("La consommation de magnésium a été prise en compte sous la forme d'une variable quantitative continue",F,"Faux : variable qualitative ordinale en 3 classes (faible / moyenne / élevée)."),
 ("Le hazard ratio a été estimé par un modèle incluant plusieurs variables indépendantes",T,"Vrai : magnésium, âge et tabagisme (modèle multivarié)."),
@@ -428,5 +424,6 @@ for num,case,stem,opts,g in Q:
         out.append(f"insert into question_tags(question_id,tag_id) values ('{qid}',{tg});")
     print(num, corr)
 out.append(f"update case_files set image_url='/annales-epidemio/cs2-tableau.png' where id='{cid['ex2']}';")  # tableau des HR (capture de l'énoncé)
+out.append(f"update questions set image_url='/annales-epidemio/magnesium-tableau-3.png' where case_id='{cid['ex3']}' and position in (28,29);")  # tableau 3 (capture de l'énoncé)
 out.append("commit;")
 open("/tmp/claude-0/s/657085302862/scratchpad/gen/insert.sql","w").write("\n".join(out))

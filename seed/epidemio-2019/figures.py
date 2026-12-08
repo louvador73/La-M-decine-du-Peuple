@@ -13,6 +13,8 @@ FIGS = [
     (6, "retino-forest", (84, 600, 892, 872), 0.4),
     (7, "retino-sousgroupes", (158, 392, 982, 540), 1.2),
     (7, "retino-funnel", (262, 740, 780, 1000), 0.6),
+    (9, "champs-tableau-1", (100, 1150, 820, 1365), 0.0),
+    (10, "champs-tableau-2", (105, 434, 775, 630), 0.0),
 ]
 for page, name, box, angle in FIGS:
     im = Image.open(f"{src}/d-{page:03d}.ppm").convert("L")
