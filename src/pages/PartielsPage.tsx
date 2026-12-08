@@ -49,7 +49,7 @@ function useSaved(ep: string) {
  *  matière du semestre passé, retirée de S'entraîner) compte comme son année : les partiels restent visibles des D1. */
 async function hiddenPartielUes(profile: Parameters<typeof myLevel>[0]): Promise<Set<string>> {
   const [tags, level] = await Promise.all([listTags(), myLevel(profile)]);
-  return new Set(tags.filter((t) => t.category === "UE" && isHiddenLevel(t.level?.replace(/-archive$/, ""), level)).map((t) => t.name));
+  return new Set(tags.filter((t) => t.category === "UE" && isHiddenLevel(t.level?.replace(/-archive(?=,|$)/g, ""), level)).map((t) => t.name));
 }
 
 function useVisible(): Partiel[] | null {

@@ -10,10 +10,17 @@ export interface RawLibrary {
 
 export const DEFAULT_LEVEL = "D1";
 
+// Années d'une UE : une UE peut être partagée entre plusieurs années, écrites « D1,P2 » dans `tags.level`
+// (08/12, demande de Lounis : l'UE « Épidémio » pour les D1 et les P2).
+export function ueLevels(ueLevel: string | null | undefined): string[] {
+  return (ueLevel ?? "").split(",").map((l) => l.trim()).filter(Boolean);
+}
+
 // Vrai si une UE de cette année n'est pas ouverte au joueur (levels = ses années ; null = tout voir).
 export function isHiddenLevel(ueLevel: string | null | undefined, levels: string | string[] | null): boolean {
   if (!levels || !ueLevel) return false;
-  return Array.isArray(levels) ? !levels.includes(ueLevel) : ueLevel !== levels;
+  const mine = Array.isArray(levels) ? levels : [levels];
+  return !ueLevels(ueLevel).some((l) => mine.includes(l));
 }
 
 // Garde le contenu de l'année de l'étudiant : un QCM rattaché à une UE d'une autre année est masqué,

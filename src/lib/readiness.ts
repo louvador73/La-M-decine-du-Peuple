@@ -7,6 +7,7 @@
 // elles n'ont de sens que dans leur dossier). Chaque QCM répondu fait donc monter la jauge, juste ou non : faire
 // un QCM jamais vu compte, le réussir compte plus.
 import type { Attempt, Card, Question, Tag } from "../types";
+import { ueLevels } from "./levels";
 
 export type ReadyLevel = "red" | "orange" | "green";
 
@@ -148,5 +149,5 @@ export function weakSession(part: ReadyPart, attempts: Attempt[], cardList: Card
 // « Prêt pour le partiel ? » est réservé aux P2 (07/12, demande de Lounis) : seules les UE de P2 y figurent,
 // même pour un P2 qui a des années en plus ou pour l'admin (une UE sans année reste, comme dans les tests).
 export function p2Ue(u: UeReadiness): boolean {
-  return !u.ue.level || u.ue.level === "P2";
+  return !u.ue.level || ueLevels(u.ue.level).includes("P2");
 }

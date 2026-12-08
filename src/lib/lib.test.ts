@@ -239,6 +239,14 @@ describe("espaces par année", () => {
     expect(scopeLibrary(raw, ["P2"]).questions.map((x) => x.id)).toEqual(["p2", "libre"]);
   });
 
+  it("une UE partagée entre deux années (« D1,P2 ») est vue par les deux", () => {
+    const shared = { ...raw, tags: [...tags, { id: "epi", name: "Épidémio", category: "UE", color: null, level: "D1,P2" }] as typeof tags,
+      questions: [...raw.questions, q("epi", ["epi"])] };
+    expect(scopeLibrary(shared, "D1").questions.map((x) => x.id)).toContain("epi");
+    expect(scopeLibrary(shared, "P2").questions.map((x) => x.id)).toContain("epi");
+    expect(scopeLibrary(shared, "K3").questions.map((x) => x.id)).not.toContain("epi");
+  });
+
   it("les QCM signalés par le joueur sont mis de côté, avec tout leur dossier", () => {
     const s = withoutReported(raw, new Set(["p2", "libre"]));
     expect(s.questions.map((x) => x.id)).toEqual(["d1"]);
