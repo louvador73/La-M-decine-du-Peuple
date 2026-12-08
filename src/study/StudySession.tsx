@@ -594,8 +594,13 @@ function Feedback({ question, result, adjust, committed, preview, current, noAnc
 }
 
 // Énoncé commun du dossier progressif, rappelé au-dessus de chaque question.
+// Plusieurs figures possibles : adresses séparées par « | » dans case_files.image_url.
+function caseImages(url: string | null | undefined): string[] {
+  return (url ?? "").split("|").map((u) => u.trim()).filter(Boolean);
+}
+
 export function CaseIntro({ file, step, recall }: { file: CaseFile; step?: number | null; recall?: boolean }) {
-  const [zoom, setZoom] = useState(false);
+  const [zoom, setZoom] = useState<string | null>(null);
   const p = partFor(file, step);
   return (
     <section className={"card case-intro" + (recall ? " case-recall" : "")}>
@@ -604,15 +609,15 @@ export function CaseIntro({ file, step, recall }: { file: CaseFile; step?: numbe
       <h3 className="case-title">{p ? p.part.title : file.title}</h3>
       <p className="case-text">{p ? p.part.intro : file.intro}</p>
       {file.article_path && <ArticleLink caseId={file.id} />}
-      {file.image_url && (
-        <button type="button" className="q-img" onClick={() => setZoom(true)}>
-          <img src={file.image_url} alt="Image du dossier" />
+      {caseImages(file.image_url).map((src, i, all) => (
+        <button key={src} type="button" className="q-img" onClick={() => setZoom(src)}>
+          <img src={src} alt={all.length > 1 ? `Figure ${i + 1} du dossier` : "Image du dossier"} />
           <span className="zoom-hint">Agrandir</span>
         </button>
-      )}
-      {zoom && file.image_url && (
-        <div className="lightbox" onClick={() => setZoom(false)} role="dialog" aria-label="Image agrandie">
-          <img src={file.image_url} alt="" />
+      ))}
+      {zoom && (
+        <div className="lightbox" onClick={() => setZoom(null)} role="dialog" aria-label="Image agrandie">
+          <img src={zoom} alt="" />
         </div>
       )}
     </section>
