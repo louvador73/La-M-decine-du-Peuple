@@ -49,10 +49,7 @@ Un auto-questionnaire recueillait notamment les habitudes tabagiques, les activi
 
 La survenue des décès et leur cause étaient recueillies à partir du fichier national d'identification des décès, qui enregistre de façon exhaustive les décès dans ce pays.
 
-Hazard ratios obtenus par un modèle de Cox (résultats fictifs), exposition au CS₂ :
-- Mortalité coronarienne : HR brut 5,0 [1,9-7,8] ; HR ajusté* 2,5 [1,2-3,6]
-- Mortalité non coronarienne : HR brut 6,0 [0,8-45,0] ; HR ajusté* 4,0 [0,7-22,8]
-* Ajustement sur le statut tabagique (fumeur ou non-fumeur)."""),
+Les hazard ratios obtenus par un modèle de Cox sont présentés dans le tableau ci-dessous (résultats fictifs ; ajustement sur le statut tabagique, fumeur ou non-fumeur)."""),
 "ex3": ("Épidémio 2023 · Exercice 3 : magnésium et cancer du pancréas",
 """Annale Master 1 UE MAWA0040 « Méthodes en épidémiologie », session 1, 14 décembre 2023 (questions 21 à 30). Énoncé élaboré à partir de Kesavan et al., Am J Epidemiol 2010;171:233-241 (certains points modifiés).
 
@@ -430,5 +427,6 @@ for num,case,stem,opts,g in Q:
     for tg in [tag_ue, tag_an, "(select id from tags where name='Épidémiologie' and category='Matière')", "(select id from tags where name='Faculté' and category='Source')", "(select id from tags where name='Moyen' and category='Difficulté')"]:
         out.append(f"insert into question_tags(question_id,tag_id) values ('{qid}',{tg});")
     print(num, corr)
+out.append(f"update case_files set image_url='/annales-epidemio/cs2-tableau.png' where id='{cid['ex2']}';")  # tableau des HR (capture de l'énoncé)
 out.append("commit;")
 open("/tmp/claude-0/s/657085302862/scratchpad/gen/insert.sql","w").write("\n".join(out))
