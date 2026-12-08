@@ -11,7 +11,7 @@ export interface NewsItem {
 
 export const NEWS: NewsItem[] = [
   { date: "2026-12-08", icon: "📊", title: "Nouvelle matière : Épidémio", ue: "Épidémio", to: "/libre",
-    text: "L'annale de l'UE « Méthodes en épidémiologie » (Master 1, 14 décembre 2023) est en ligne avec une correction pour chaque proposition : 3 exercices en dossiers progressifs (syndrome congénital du Zika avec ses figures, disulfure de carbone et mortalité coronarienne, magnésium et cancer du pancréas) et 10 questions isolées. Dans S'entraîner → Épidémio." },
+    text: "Deux années d'annales de l'UE « Méthodes en épidémiologie » (Master 1) avec une correction pour chaque proposition. 2023 : 3 dossiers progressifs (Zika, disulfure de carbone, magnésium et cancer du pancréas) et 10 questions isolées. 2019 : l'examen de décembre en 3 dossiers (diabète de type 2 et mortalité, méta-analyse sur la rétinopathie du prématuré, champs électromagnétiques et leucémies de l'enfant), avec leurs figures, et les 20 questions du contrôle continu de novembre. Dans S'entraîner → Épidémio." },
   { date: "2026-12-07", icon: "🧴", title: "Hygiène hospitalière : annales, QCM et fiches", ue: "Hygiène hospitalière", to: "/libre",
     text: "Pour le partiel d'hygiène du jeudi 17/12 : dans S'entraîner → Hygiène hospitalière, 2 annales corrigées (52 questions, rubrique « Annales par sujet ») et 46 QCM de cours avec une correction pour chaque proposition (IAS, hygiène des mains, gants, masques, déchets et AES, précautions complémentaires…). Les fiches récap et les annales corrigées en PDF sont dans Fiches de cours, et l'hygiène a sa jauge et son compte à rebours sur l'accueil." },
   { date: "2026-12-07", icon: "⏳", title: "Partiel du jeudi 17 : ton compte à rebours", ue: "Appareil digestif", to: "/pret",
