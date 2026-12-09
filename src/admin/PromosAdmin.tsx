@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { deletePromo, listPrizes, listPromos, savePrize, savePromo } from "../api/leaderboard";
+import { deletePromo, listPrizes, listPromos, savePrize, savePromo, setPromoFiliere } from "../api/leaderboard";
+import { asFiliere, FILIERES, filierePreview, setFilierePreview, useFiliere, type FiliereId } from "../lib/filiere";
 import { Empty, ErrorBox, Spinner } from "../components/ui";
 import { useAsync } from "../lib/useAsync";
 
@@ -46,12 +47,19 @@ export function PromosAdmin() {
           {promos.map((p) => (
             <li key={p.id}>
               <span>{p.name}</span>
-              <span className="qx"><button type="button" className="link" onClick={() => remove(p.id, p.name)}>Supprimer</button></span>
+              <span className="qx">
+                {/* Filière (09/12) : couleurs, logo et nom du site pour les étudiants de cette promo. */}
+                <select className="input input-sm" aria-label={`Filière de ${p.name}`} value={asFiliere(p.filiere)}
+                  onChange={async (e) => { await setPromoFiliere(p.id, e.target.value as FiliereId); reload(); }}>
+                  {Object.values(FILIERES).map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}
+                </select>
+                <button type="button" className="link" onClick={() => remove(p.id, p.name)}>Supprimer</button></span>
             </li>
           ))}
         </ul>
       )}
     </section>
+    <FilierePreview />
     <PrizesAdmin />
     </>
   );
@@ -89,6 +97,26 @@ function PrizesAdmin() {
       <div className="actions">
         <button type="button" className="btn primary" onClick={save}>Enregistrer les lots</button>
         {saved && <span className="muted small">Lots enregistrés.</span>}
+      </div>
+    </section>
+  );
+}
+
+// Aperçu du site aux couleurs d'une filière, dans ce navigateur seulement (les étudiants ne voient que la leur).
+function FilierePreview() {
+  const current = useFiliere();
+  const preview = filierePreview();
+  return (
+    <section className="card">
+      <h2>Aperçu des filières</h2>
+      <p className="muted small">Pour voir le site comme un étudiant de chaque filière. Seulement sur cet appareil.</p>
+      <div className="toolbar">
+        {Object.values(FILIERES).map((f) => (
+          <button type="button" key={f.id} className={"chip" + (current.id === f.id ? " on" : "")} onClick={() => setFilierePreview(f.id)}>
+            <img className="filiere-chip-logo" src={f.logo} alt="" /> {f.brand}
+          </button>
+        ))}
+        {preview && <button type="button" className="link" onClick={() => setFilierePreview(null)}>Revenir à ma filière</button>}
       </div>
     </section>
   );

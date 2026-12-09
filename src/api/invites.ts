@@ -14,7 +14,7 @@ async function call<T>(body: Record<string, unknown>): Promise<T> {
 }
 
 export const checkInvite = (code: string) =>
-  call<{ label: string; promo_id: string | null; promos: Promo[] }>({ action: "check", code });
+  call<{ label: string; promo_id: string | null; promos: Promo[]; filiere?: Promo["filiere"] }>({ action: "check", code });
 
 export interface SignupInput {
   code: string;

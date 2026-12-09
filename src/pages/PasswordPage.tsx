@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { useAuth } from "../auth/AuthProvider";
+import { Brand } from "../lib/filiere";
 
 const MIN = 8;
 
@@ -60,7 +61,7 @@ export function FirstPasswordPage() {
   return (
     <div className="login">
       <div className="card login-card">
-        <div className="brand big-brand"><img className="logo" src="/favicon.svg" alt="" />La Médecine du Peuple</div>
+        <Brand big />
         <h2>Bienvenue {profile?.display_name || profile?.username} !</h2>
         <p className="muted">Pour commencer, choisis ton propre mot de passe. Celui qu'on t'a donné ne fonctionnera plus.</p>
         <PasswordForm forced />

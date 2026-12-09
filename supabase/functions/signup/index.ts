@@ -49,13 +49,19 @@ Deno.serve(async (req) => {
   if (!valid) return json({ error: INVALID_LINK }, 404);
 
   // Promos ouvertes aux inscriptions : l'étudiant choisit son année (D1, P2…) ; le lien ne fait que la présélectionner.
-  const { data: openPromos } = await admin.from("promos").select("id, name, level").eq("open", true).order("name");
+  const { data: openPromos } = await admin.from("promos").select("id, name, level, filiere").eq("open", true).order("name");
   // Lien rattaché à une promo fermée (ex. K3 de kiné, 06/12) : il range d'office dans cette promo, sans choix d'année.
   const forced = !!link.promo_id && !(openPromos ?? []).some((p) => p.id === link.promo_id);
   const promos = forced ? [] : openPromos ?? [];
 
   if (body.action === "check") {
-    return json({ label: link.label, promo_id: link.promo_id, promos });
+    // Filière du lien (09/12) : la page d'inscription prend d'emblée ses couleurs et son nom (ex. « Les Kinés du Peuple »).
+    let filiere: string | null = null;
+    if (link.promo_id) {
+      const { data: lp } = await admin.from("promos").select("filiere").eq("id", link.promo_id).maybeSingle();
+      filiere = lp?.filiere ?? null;
+    }
+    return json({ label: link.label, promo_id: link.promo_id, promos, filiere });
   }
   if (body.action !== "signup") return json({ error: "Action inconnue" }, 400);
 

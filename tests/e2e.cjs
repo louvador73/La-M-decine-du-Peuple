@@ -1394,12 +1394,30 @@ function check(cond, msg) {
       await page.waitForSelector(".year-choice [aria-checked=true]");
       check((await page.textContent(".year-choice [aria-checked=true]")).includes("P2"), "inscription : le lien P2 présélectionne l'année P2");
       // Lien K3 (promo fermée) : promo imposée, pas de choix d'année (06/12).
-      const promoK3 = { id: "promo-k3", name: "K3 Kiné 2026-2027", level: "K3", open: false, created_at: now };
+      const promoK3 = { id: "promo-k3", name: "K3 Kiné 2026-2027", level: "K3", open: false, filiere: "kine", created_at: now };
       backend.db.promos.push(promoK3);
       backend.db.invite_links.push({ code: "k3-kine", label: "K3 Kiné", promo_id: promoK3.id, max_uses: null, uses: 0, expires_at: null, active: true, created_at: now });
       await page.goto(`${BASE}/rejoindre/k3-kine`);
       await page.waitForSelector(".signup-card input[autocomplete=username]");
       check(!(await page.isVisible(".year-choice")), "inscription : le lien K3 range d'office en K3, sans choix d'année");
+      // Filières (09/12) : le lien kiné donne au site ses couleurs, son logo et son nom.
+      await page.waitForSelector("html[data-filiere=kine]");
+      check((await page.textContent(".big-brand")).includes("Les Kinés du Peuple"), "filière : le lien K3 affiche « Les Kinés du Peuple »");
+      check((await page.getAttribute(".big-brand img", "src")) === "/logo-kine.svg", "filière : logo kiné sur l'inscription");
+      check((await page.title()) === "Les Kinés du Peuple", "filière : titre de l'onglet kiné");
+      // Promo de pharma ouverte : la page propose d'abord la filière, et le site passe au vert en choisissant Pharma.
+      const promoPh = { id: "promo-ph", name: "Pharma 2 2026-2027", level: "PH2", open: true, filiere: "pharma", created_at: now };
+      backend.db.promos.push(promoPh);
+      await page.goto(`${BASE}/rejoindre/instagram`);
+      await page.waitForSelector("[data-filiere-choice=pharma]");
+      check(!(await page.isVisible("html[data-filiere]")) && (await page.textContent(".big-brand")).includes("La Médecine du Peuple"), "filière : le lien D1 reste en médecine");
+      check(!(await page.textContent(".year-choice >> nth=1")).includes("PH2"), "filière : les années de pharma ne sont pas proposées en médecine");
+      await page.click("[data-filiere-choice=pharma]");
+      await page.waitForSelector("html[data-filiere=pharma]");
+      check((await page.textContent(".big-brand")).includes("La Pharma du Peuple"), "filière : choisir Pharma affiche « La Pharma du Peuple »");
+      check((await page.textContent(".year-choice >> nth=1")).includes("PH2") && !(await page.textContent(".year-choice >> nth=1")).includes("D1"), "filière : seules les années de pharma sont proposées");
+      await shot("21d-filiere-pharma");
+      backend.db.promos.splice(backend.db.promos.indexOf(promoPh), 1);
       await page.goto(`${BASE}/rejoindre/instagram`);
       await page.waitForSelector(".year-choice [aria-checked=true]");
       check(!(await page.textContent(".year-choice")).includes("K3"), "inscription : la promo K3 (fermée) n'est pas proposée aux autres");

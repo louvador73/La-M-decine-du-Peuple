@@ -2345,3 +2345,36 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
 .me-label { font-weight: 700; }
 .me-hint { font-size: 13px; color: var(--muted); }
 .me-chevron { font-size: 22px; color: var(--muted); }
+
+/* ---------- Filières (09/12) ----------
+   Un seul site : la promo de l'étudiant donne la filière (src/lib/filiere.tsx), posée en data-filiere sur <html>.
+   Médecine garde le vert canard d'origine (pas d'attribut). Kiné : jaune, texte sombre sur les boutons. Pharma : vert. */
+:root[data-filiere="kine"] {
+  --accent: #b88a00;
+  --accent-soft: #fdf5d3;
+  --on-accent: #1c1400;
+  --accent-deep: #8a6700;
+  --q-fiches: #b88a00;
+}
+:root[data-filiere="kine"] .btn.primary { background: #eab308; border-color: #eab308; border-bottom-color: #a16207; color: #1c1400; }
+:root[data-filiere="pharma"] {
+  --accent: #15803d;
+  --accent-soft: #e3f5e8;
+  --on-accent: #ffffff;
+  --accent-deep: #0f5a2b;
+  --q-fiches: #15803d;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-filiere="kine"]:not([data-theme="light"]) { --accent: #facc15; --accent-soft: #3a300a; --on-accent: #1c1400; --accent-deep: #a16207; --q-fiches: #facc15; }
+  :root[data-filiere="pharma"]:not([data-theme="light"]) { --accent: #4ade80; --accent-soft: #123a20; --on-accent: #062610; --accent-deep: #15803d; --q-fiches: #4ade80; }
+}
+:root[data-filiere="kine"][data-theme="dark"] { --accent: #facc15; --accent-soft: #3a300a; --on-accent: #1c1400; --accent-deep: #a16207; --q-fiches: #facc15; }
+:root[data-filiere="pharma"][data-theme="dark"] { --accent: #4ade80; --accent-soft: #123a20; --on-accent: #062610; --accent-deep: #15803d; --q-fiches: #4ade80; }
+/* Écrans pleins (fête, cérémonie, récap) dessinés en vert canard : couleurs de la filière. */
+:root[data-filiere="kine"] .celebrate-pill, :root[data-filiere="kine"] .season-pill, :root[data-filiere="kine"] .recap-pill { color: #8a6700; }
+:root[data-filiere="kine"] .combo-word, :root[data-filiere="kine"] .flash-grade.easy { background: #eab308; color: #1c1400; }
+:root[data-filiere="pharma"] .celebrate-pill, :root[data-filiere="pharma"] .season-pill, :root[data-filiere="pharma"] .recap-pill { color: #15803d; }
+:root[data-filiere="pharma"] .combo-word, :root[data-filiere="pharma"] .flash-grade.easy { background: #15803d; }
+.filiere-choice-logo { width: 34px; height: 34px; border-radius: 9px; margin-bottom: 4px; }
+.filiere-chip-logo { width: 18px; height: 18px; border-radius: 5px; vertical-align: -4px; }
+.input-sm { width: auto; padding: 4px 8px; font-size: 13px; margin-right: 8px; }

@@ -762,7 +762,11 @@ function createBackend() {
       const openAll = db.promos.filter((x) => x.open !== false);
       // Lien rattaché à une promo fermée (K3) : promo imposée, pas de choix d'année.
       const open = link.promo_id && !openAll.some((x) => x.id === link.promo_id) ? [] : openAll;
-      if (body.action === "check") return reply(200, { label: link.label, promo_id: link.promo_id, promos: open.map(({ id, name, level }) => ({ id, name, level })) });
+      if (body.action === "check") {
+        const filiere = db.promos.find((x) => x.id === link.promo_id)?.filiere ?? (link.promo_id ? "medecine" : null);
+        return reply(200, { label: link.label, promo_id: link.promo_id, filiere,
+          promos: open.map(({ id, name, level, filiere: f }) => ({ id, name, level, filiere: f ?? "medecine" })) });
+      }
       const promoId = open.some((x) => x.id === body.promo_id) ? body.promo_id : link.promo_id;
       if (open.length && !promoId) return reply(400, { error: "Choisis ton année d'études" });
       const username = String(body.username || "").toLowerCase();

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { useAuth } from "../auth/AuthProvider";
+import { Brand } from "../lib/filiere";
 
 export function LoginPage() {
   const { signIn } = useAuth();
@@ -26,7 +27,7 @@ export function LoginPage() {
   return (
     <div className="login">
       <form className="card login-card" onSubmit={submit}>
-        <div className="brand big-brand"><img className="logo" src="/favicon.svg" alt="" />La Médecine du Peuple</div>
+        <Brand big />
         {duelCode ? (
           <div className="alert ok duel-invite">
             ⚔️ <strong>On te défie en duel de QCM !</strong> Connecte-toi pour relever le défi.<br />

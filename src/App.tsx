@@ -2,6 +2,7 @@ import { lazy, useEffect } from "react";
 import { HessGate } from "./components/Hess";
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { AuthProvider, useAuth } from "./auth/AuthProvider";
+import { useApplyFiliere } from "./lib/filiere";
 import { Layout } from "./components/Layout";
 import { Spinner } from "./components/ui";
 import { isConfigured } from "./lib/supabase";
@@ -109,6 +110,13 @@ function usePreloadPages() {
   }, []);
 }
 
+// Couleurs, logo et nom du site selon la filière (09/12) : sur toutes les pages, inscription comprise.
+function FiliereTheme() {
+  const { session, profile } = useAuth();
+  useApplyFiliere(session ? profile : null);
+  return null;
+}
+
 function Gate() {
   const { loading, session, profile } = useAuth();
   if (loading) return <div className="wrap"><Spinner /></div>;
@@ -145,6 +153,7 @@ export function App() {
   if (!isConfigured) return <NotConfigured />;
   return (
     <AuthProvider>
+      <FiliereTheme />
       <BrowserRouter>
         <Routes>
           <Route path="rejoindre/:code" element={<SignupPage />} />

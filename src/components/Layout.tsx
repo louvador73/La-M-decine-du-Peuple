@@ -10,6 +10,7 @@ import { AvisLink } from "./AvisLink";
 import { useAuth } from "../auth/AuthProvider";
 import { Spinner } from "./ui";
 import { useApplySeasonTheme } from "./SeasonTheme";
+import { useFiliere } from "../lib/filiere";
 
 // Icônes maison de la navigation (traits épais, arrondis, dans la couleur du lien).
 const ICON: Record<string, ReactNode> = {
@@ -65,6 +66,7 @@ export function Layout() {
   // P2 et K3 : pas de pass de combat cette saison (01/12), l'onglet garde son ancien nom « Parcours ».
   const navLabel = (to: string, label: string) => (to === "/parcours" && (access?.exempt === "p2" || access?.exempt === "k3") ? "Parcours" : label);
   useApplySeasonTheme();
+  const filiere = useFiliere();
   const { pathname } = useLocation();
   const [trainOpen, setTrainOpen] = useState(false);
   const trainRef = useRef<HTMLDivElement>(null);
@@ -92,7 +94,7 @@ export function Layout() {
     <>
       <header className={notMember ? "top with-hess" : "top"}>
         <div className="top-in">
-          <NavLink to="/" className="brand"><img className="logo" src="/favicon.svg" alt="" /><span className="brand-name">La Médecine du Peuple</span></NavLink>
+          <NavLink to="/" className="brand"><img className="logo" src={filiere.logo} alt="" /><span className="brand-name">{filiere.brand}</span></NavLink>
           <div className="user">
             <AvisLink />
             {/* Sans adhésion, la pastille « Mode Hess » remplace le lien « Soutenir » (même page). */}

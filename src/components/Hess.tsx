@@ -5,6 +5,7 @@ import { Link, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
 import { HESS_DAILY, useAccess } from "../lib/access";
 import { startCheckout } from "../api/payment";
+import { useFiliere } from "../lib/filiere";
 
 export const HESS_LOCKED = "classement, outils, duels, dossiers progressifs, ancrage, flashcards, boutique et voie Légendaire du pass de combat";
 
@@ -50,6 +51,7 @@ export function AdhesionNotice() {
   const { pathname } = useLocation();
   const { notMember, started } = useAccess();
   const [closed, setClosed] = useState(false);
+  const brand = useFiliere().brand;
   if (!profile || profile.must_change_password || closed || !notMember || pathname.startsWith("/soutenir")) return null;
   const key = `lmdp-adhesion-vue.${profile.id}`;
   try { if (sessionStorage.getItem(key) === "1") return null; } catch { /* navigateur sans stockage : on l'affiche */ }
@@ -62,7 +64,7 @@ export function AdhesionNotice() {
       <div className="celebrate-card support-notice-card">
         <span className="celebrate-pill">Adhésion libre</span>
         <div className="support-notice-heart" aria-hidden="true">💚</div>
-        <h2 id="adhesion-title" className="celebrate-title">La Médecine du Peuple</h2>
+        <h2 id="adhesion-title" className="celebrate-title">{brand}</h2>
         <p>
           Le site fonctionne maintenant avec une <strong>adhésion libre, de 5 à 15 €</strong> : tu choisis la somme,
           et tu as accès à <strong>tout le site jusqu'à la fin des partiels de février</strong>.

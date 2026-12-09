@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useFiliere } from "../lib/filiere";
 import { canPromptInstall, isIos, isStandalone, onInstallChange, promptInstall } from "../lib/pwa";
 
 const KEY = "appli-masquee";
@@ -6,6 +7,7 @@ const KEY = "appli-masquee";
 // Encart « Installe l'appli » sur l'accueil (téléphone, hors appli déjà installée), jusqu'à ce qu'on le ferme.
 export function InstallApp() {
   const [, refresh] = useState(0);
+  const filiere = useFiliere();
   const [hidden, setHidden] = useState(() => {
     try { return localStorage.getItem(KEY) === "1"; } catch { return false; }
   });
@@ -18,11 +20,11 @@ export function InstallApp() {
   }
   return (
     <section className="card install-app">
-      <img src="/icons/icon-192.png" alt="" className="install-icon" />
+      <img src={filiere.id === "medecine" ? "/icons/icon-192.png" : filiere.logo} alt="" className="install-icon" />
       <div className="install-text">
         <strong>📱 Installe l'appli</strong>
         <span className="muted small">
-          {canPromptInstall() ? "La Médecine du Peuple sur ton écran d'accueil, en plein écran, en un clic."
+          {canPromptInstall() ? `${filiere.brand} sur ton écran d'accueil, en plein écran, en un clic.`
             : isIos() ? <>Dans Safari : touche <b className="ink">Partager</b> (le carré avec la flèche), puis <b className="ink">« Sur l'écran d'accueil »</b>.</>
             : <>Dans le menu du navigateur (⋮) : <b className="ink">« Installer l'application »</b> ou <b className="ink">« Ajouter à l'écran d'accueil »</b>.</>}
         </span>

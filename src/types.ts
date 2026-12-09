@@ -162,6 +162,8 @@ export interface Promo {
   name: string;
   level?: string | null;
   open?: boolean;
+  // Filière (09/12) : couleurs, logo et nom du site pour les étudiants de la promo.
+  filiere?: "medecine" | "kine" | "pharma" | null;
   // Lots propres à la promo (sinon les lots communs) et message affiché dessous.
   prizes?: Prize[] | null;
   prize_note?: string | null;
