@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
-import { HESS_DAILY, useAccess } from "../lib/access";
+import { HESS_DAILY, isBeta, useAccess } from "../lib/access";
 import { startCheckout } from "../api/payment";
 import { useFiliere } from "../lib/filiere";
 
@@ -82,6 +82,40 @@ export function AdhesionNotice() {
         <button type="button" className="btn adhesion-later" onClick={close}>{started ? "Continuer en Mode Hess" : "Plus tard"}</button>
         <p className="muted small">Tu as déjà fait un don sans recevoir le cadre « Soutien » ? Écris-nous dans 💬 Avis : le site t'est offert à vie 🎁</p>
         <p className="muted small support-notice-sign">— La Médecine du Peuple</p>
+      </div>
+    </div>
+  );
+}
+
+/** Version bêta gratuite (09/12, demande de Lounis) : l'adhésion libre ne vaut que pour les D1 de médecine ;
+ * les autres promos (P2, K3, pharma…) voient une fois ce message à la place. */
+export function BetaNotice() {
+  const { profile } = useAuth();
+  const { info } = useAccess();
+  const [closed, setClosed] = useState(false);
+  const brand = useFiliere().brand;
+  if (!profile || profile.must_change_password || closed || !isBeta(info?.exempt)) return null;
+  const key = `lmdp-beta-vu.${profile.id}`;
+  try { if (localStorage.getItem(key) === "1") return null; } catch { /* navigateur sans stockage : on l'affiche */ }
+  const close = () => {
+    try { localStorage.setItem(key, "1"); } catch { /* rien */ }
+    setClosed(true);
+  };
+  return (
+    <div className="celebrate support-notice beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-title" data-beta-notice>
+      <div className="celebrate-card support-notice-card">
+        <span className="celebrate-pill">Version bêta</span>
+        <div className="support-notice-heart" aria-hidden="true">🧪</div>
+        <h2 id="beta-title" className="celebrate-title">{brand}</h2>
+        <p>
+          Le site pour ta promo est en <strong>version bêta de test</strong> : du coup, <strong>c'est gratuit</strong> 🎁
+        </p>
+        <p className="muted">
+          Tu as accès à tout le site. Un QCM faux, une idée, un bug ? Dis-le-nous dans 💬 Avis : c'est comme ça qu'on
+          l'améliore pour ta promo.
+        </p>
+        <button type="button" className="btn primary block chunky beta-ok" onClick={close}>C'est parti</button>
+        <p className="muted small support-notice-sign">— {brand}</p>
       </div>
     </div>
   );

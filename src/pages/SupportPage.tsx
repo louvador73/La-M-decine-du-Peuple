@@ -5,7 +5,7 @@ import { SUPPORT_FRAME } from "../lib/support";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { AdhesionSlider } from "../components/Hess";
-import { ACCESS, useAccess } from "../lib/access";
+import { ACCESS, isBeta, useAccess } from "../lib/access";
 import { invalidate } from "../lib/dataCache";
 import type { ShopItem } from "../types";
 import { HESS_DAILY } from "../lib/access";
@@ -23,11 +23,15 @@ const COSTS: [string, string, string][] = [
   ["⏳", "Le temps", "Convertir une annale, vérifier le corrigé, dessiner un ECG : ce sont des soirées entières."],
 ];
 
+const BETA_TEXT = "Le site pour ta promo est en version bêta de test : il est gratuit 🧪";
+
 const STATUS: Record<string, string> = {
   staff: "Tu fais partie de l'équipe : accès complet.",
   soutien: "Tu as fait un don : le site t'est offert à vie 🎁",
-  p2: "Le site est gratuit pour les P2 jusqu'à la fin de l'année 🎓",
-  k3: "Le site est gratuit pour les K3 de kiné 🎓",
+  // Version bêta gratuite (09/12) : toutes les promos sauf les D1 de médecine.
+  p2: BETA_TEXT,
+  k3: BETA_TEXT,
+  beta: BETA_TEXT,
 };
 
 function MemberStatus({ exempt, until }: { exempt: string; until: string | null }) {
@@ -42,10 +46,10 @@ function MemberStatus({ exempt, until }: { exempt: string; until: string | null 
 
 // P2 : le site leur est gratuit, mais ils peuvent faire un don (même paiement Stripe que l'adhésion),
 // et en refaire un après un premier don (05/12).
-function P2Support({ donated }: { donated: boolean }) {
+function P2Support({ donated, exempt }: { donated: boolean; exempt: string }) {
   return (
     <>
-      <MemberStatus exempt="p2" until={null} />
+      <MemberStatus exempt={exempt} until={null} />
       {donated && <p className="card adhesion-ok" data-p2-donated>💚 Merci pour ton don ! Tu fais vivre le site.</p>}
       <div data-p2-don>
         <p className="small">{donated
@@ -94,9 +98,9 @@ export function SupportPage() {
       <section className="card support-hero">
         <span className="support-heart" aria-hidden="true">💚</span>
         <div>
-          {access.info?.exempt === "p2" ? (
+          {isBeta(access.info?.exempt) ? (
             <p className="support-lead" data-p2-lead>
-              Le site est <strong>gratuit pour les P2</strong> jusqu'à la fin de l'année. Si tu veux nous aider à le faire vivre,
+              Le site pour ta promo est en <strong>version bêta de test</strong> : il est <strong>gratuit</strong>. Si tu veux nous aider à le faire vivre,
               tu peux faire <strong>un don libre, de 5 à 15 €</strong> : c'est toi qui choisis, et ce n'est jamais obligatoire 💚
             </p>
           ) : (
@@ -106,7 +110,7 @@ export function SupportPage() {
             </p>
           )}
           <PaymentReturn />
-          {access.info?.exempt === "p2" ? <P2Support donated={!!access.info.member_until} />
+          {isBeta(access.info?.exempt) ? <P2Support exempt={access.info!.exempt!} donated={!!access.info.member_until} />
             : access.info?.exempt ? <MemberStatus exempt={access.info.exempt} until={access.info.member_until} /> : <AdhesionSlider />}
           <p className="support-joke small">🪙 Soutenir le projet aujourd'hui, c'est comme investir dans le bitcoin en 2009… sauf qu'ici, le seul rendement garanti, c'est notre reconnaissance éternelle (et un cadre stylé).</p>
           <p className="muted small">Tu as déjà fait un don ? Le site t'est offert à vie 🎁</p>
@@ -120,7 +124,7 @@ export function SupportPage() {
           <li>la 1re fiche de chaque matière ;</li>
           <li>pas d'accès : {HESS_LOCKED}.</li>
         </ul>
-        <p className="muted small">Accès complet sans payer : les donateurs (à vie) et les P2 (jusqu'à la fin de l'année).</p>
+        <p className="muted small">Accès complet sans payer : les donateurs (à vie) et les promos en version bêta de test (toutes sauf les D1).</p>
       </section>
 
       <h2 className="support-h2">À quoi sert ton don ?</h2>

@@ -4,8 +4,8 @@ import { createPortal } from "react-dom";
 import { COURS_PATHS } from "./CoursHeader";
 import { TRAINING_MENU, TRAINING_PATHS } from "./TrainingHeader";
 import { DuelBell } from "./DuelBell";
-import { AdhesionNotice, HessPill } from "./Hess";
-import { useAccess } from "../lib/access";
+import { AdhesionNotice, BetaNotice, HessPill } from "./Hess";
+import { isBeta, useAccess } from "../lib/access";
 import { AvisLink } from "./AvisLink";
 import { useAuth } from "../auth/AuthProvider";
 import { Spinner } from "./ui";
@@ -64,7 +64,7 @@ export function Layout() {
   const { canEdit } = useAuth();
   const { hess, notMember, info: access } = useAccess();
   // P2 et K3 : pas de pass de combat cette saison (01/12), l'onglet garde son ancien nom « Parcours ».
-  const navLabel = (to: string, label: string) => (to === "/parcours" && (access?.exempt === "p2" || access?.exempt === "k3") ? "Parcours" : label);
+  const navLabel = (to: string, label: string) => (to === "/parcours" && isBeta(access?.exempt) ? "Parcours" : label);
   useApplySeasonTheme();
   const filiere = useFiliere();
   const { pathname } = useLocation();
@@ -137,6 +137,7 @@ export function Layout() {
       </header>
       {hess ? <HessPill /> : <><HessPill beside /><DuelBell /></>}
       <AdhesionNotice />
+      <BetaNotice />
       <div className="shell">
         <main className="wrap">
           {/* Pages chargées à la demande (voir App.tsx) : la navigation reste affichée pendant le chargement. */}

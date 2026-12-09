@@ -53,11 +53,18 @@ function check(cond, msg) {
   let noticeSeen = 0;
   const rewards = [];
   // Pop-up « Adhésion libre » (à chaque connexion d'un compte sans adhésion) : fermé par « Plus tard ».
-  const closeNotice = (p) => p.addLocatorHandler(p.locator(".support-notice"), async () => {
+  // Message « Version bêta » (09/12) : une fois par compte pour les promos hors D1, fermé par « C'est parti ».
+  let betaSeen = 0;
+  const closeBeta = (p) => p.addLocatorHandler(p.locator("[data-beta-notice]"), async () => {
+    betaSeen++;
+    if (betaSeen === 1) await p.waitForTimeout(600).then(() => p.screenshot({ path: path.join(OUT, "00-version-beta.png") }));
+    await p.click(".beta-ok");
+  });
+  const closeNotice = (p) => closeBeta(p).then(() => p.addLocatorHandler(p.locator(".support-notice:not([data-beta-notice])"), async () => {
     noticeSeen++;
     if (noticeSeen === 1) await p.waitForTimeout(600).then(() => p.screenshot({ path: path.join(OUT, "00-adhesion-libre.png") }));
     await p.click(".adhesion-later");
-  });
+  }));
   const closeFx = (p) => p.addLocatorHandler(p.locator(".celebrate:not(.support-notice)"), async () => {
     celebrations.push(await p.textContent(".celebrate-title").catch(() => ""));
     if (await p.isVisible(".celebrate-reward")) rewards.push(await p.textContent(".celebrate-reward"));
@@ -1433,6 +1440,10 @@ function check(cond, msg) {
       await page.check(".consent input");
       await page.click("button:has-text('Créer mon compte')");
       await page.waitForSelector("text=Bonjour lea.p2");
+      if (!betaSeen) await page.waitForSelector("[data-beta-notice]", { timeout: 5000 }).catch(() => {});
+      check(betaSeen > 0 || (await page.isVisible("[data-beta-notice]") && (await page.textContent("[data-beta-notice]")).includes("version bêta de test")),
+        "version bêta : un P2 voit le message « version bêta de test, gratuit »");
+      check(!(await page.isVisible("[data-adhesion-notice]")), "version bêta : pas de pop-up d'adhésion libre pour un P2");
       check(backend.db.profiles.find((x) => x.username === "lea.p2")?.promo_id === promoP2.id, "inscription : l'année choisie (P2) l'emporte sur celle du lien");
       await page.goto(`${BASE}/libre`);
       await page.waitForSelector("text=Endocrinologie");
@@ -1458,7 +1469,8 @@ function check(cond, msg) {
       await page.click("[data-testid=p2-don-card] a.btn");
       await page.waitForSelector("[data-p2-lead]");
       await page.waitForSelector("[data-p2-don] .adhesion-go:has-text('Faire un don')");
-      check(await page.isVisible("[data-member-status=p2]"), "P2 : statut « gratuit pour les P2 » sur Soutenir");
+      check(await page.isVisible("[data-member-status=p2]"), "P2 : statut « version bêta gratuite » sur Soutenir");
+      check((await page.textContent("[data-member-status=p2]")).includes("version bêta de test"), "P2 : le statut parle de la version bêta");
       await page.click("[data-p2-don] .adhesion-go");
       await page.waitForSelector("[data-payment=active]:has-text('Merci pour ton don')");
       check(await page.isVisible("[data-p2-donated]") && await page.isVisible("[data-p2-don] .adhesion-go"), "P2 : don enregistré, la jauge reste pour redonner");

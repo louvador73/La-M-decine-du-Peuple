@@ -1,5 +1,5 @@
 // Adhésion libre et « Mode Hess » (28/11, demande de Lounis ; migration 20261128000000_memberships.sql).
-// Accès complet : admins et rédacteurs, donateurs (cadre Soutien, à vie), P2 (gratuit jusqu'à la fin de l'année),
+// Accès complet : admins et rédacteurs, donateurs (cadre Soutien, à vie), promos en version bêta gratuite (toutes sauf les D1, 09/12),
 // adhérents (5 à 15 €, jusqu'à la fin des partiels de février, enregistrés à la main par un admin).
 // Les autres passent en Mode Hess à partir du lundi 30/11, 0 h (heure de Paris) : 5 QCM d'annales par jour et la
 // 1re fiche du premier SEPI de chaque matière ; pas de classement, outils, duels, dossiers, ancrage, flashcards,
@@ -14,7 +14,10 @@ export const HESS_START = Date.parse("2026-11-30T00:00:00+01:00");
 export const HESS_DAILY = 5;
 export const ACCESS = "access:";
 
-export type Exempt = "staff" | "soutien" | "p2" | "k3" | "adherent" | null;
+export type Exempt = "staff" | "soutien" | "p2" | "k3" | "beta" | "adherent" | null;
+
+/** Promos en version bêta gratuite (09/12) : toutes sauf les D1 de médecine (P2, K3, pharma…). */
+export const isBeta = (e: Exempt | undefined) => e === "p2" || e === "k3" || e === "beta";
 export interface AccessInfo { exempt: Exempt; member_until: string | null; hess_from?: string }
 
 export async function fetchAccess(): Promise<AccessInfo> {

@@ -330,7 +330,8 @@ function createBackend() {
     const m = db.memberships.find((x) => x.user_id === uid);
     return ["admin", "editor"].includes(me.role) ? "staff"
       : db.purchases.some((x) => x.user_id === uid && x.item_id === "cadre-soutien") ? "soutien"
-      : level === "P2" ? "p2" : level === "K3" ? "k3" : m && Date.parse(m.until) > Date.now() ? "adherent" : null;
+      : level === "P2" ? "p2" : level === "K3" ? "k3" : level && level !== "D1" ? "beta"
+      : m && Date.parse(m.until) > Date.now() ? "adherent" : null;
   }
   // Pass de combat v2 : même règle que la migration 20261130010000_battle_pass_v2.sql (50 paliers, voies gratuite et Légendaire).
   // Coffres de rareté croissante et skins de saison selon l'équipe (migration 20261130120000_skin_slot_pass_skins.sql).

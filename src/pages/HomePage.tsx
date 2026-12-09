@@ -33,7 +33,7 @@ import { newsFor } from "../lib/news";
 import { isDue } from "../lib/srs";
 import { useAsync } from "../lib/useAsync";
 import { useLibrary, useProgress } from "../lib/useLibrary";
-import { useAccess } from "../lib/access";
+import { isBeta, useAccess } from "../lib/access";
 import { loadSession, restorable, sessionDone, sessionKey } from "../lib/savedSession";
 import type { DailyQuest } from "../types";
 
@@ -75,7 +75,7 @@ export function HomePage() {
   const { progress, error: e2 } = useProgress();
   // Jauge « Prêt pour le partiel ? » : recalculée seulement quand les QCM ou les réponses changent.
   // Message « Changement du site » (adhésion) après le partiel : pas pour les P2 et les K3, qui ont le site gratuit.
-  const freeYear = access.info?.exempt === "p2" || access.info?.exempt === "k3";
+  const freeYear = isBeta(access.info?.exempt);
   // « Prêt pour le partiel ? » (jauge et compte à rebours) : réservé aux P2, qui ont le prochain partiel (07/12, demande de Lounis) ; l'admin le voit aussi.
   const showReady = access.info?.exempt === "p2" || profile?.role === "admin";
   const examDone = useMemo(() => (lib ? recentExam(lib.tags) : null), [lib]);
@@ -423,7 +423,7 @@ function P2DonCard({ userId }: { userId: string }) {
     <section className="card welcome-pack supporter-gift" data-testid="p2-don-card">
       <Emblem name="soutien" className="welcome-emblem" />
       <div className="welcome-text">
-        <strong>💚 Le site est gratuit pour les P2</strong>
+        <strong>💚 Version bêta : le site est gratuit pour ta promo</strong>
         <span className="muted small">
           Si tu veux nous aider à payer l'hébergement et l'IA, tu peux faire un don libre de 5 à 15 €. Jamais obligatoire !
         </span>
