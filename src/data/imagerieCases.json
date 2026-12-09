@@ -1,0 +1,1166 @@
+[
+ {
+  "id": "sepi5-canal",
+  "ue": "dig",
+  "mod": "TDM",
+  "theme": "Pancréas",
+  "title": "Dilatation du canal pancréatique corporéo-caudal",
+  "prompt": "Pointe le canal pancréatique dilaté.",
+  "caption": "Scanner injecté (temps portal). Le canal pancréatique est dilaté dans le corps et la queue du pancréas. Les deux flèches blanches désignent la veine porte (à gauche) et le tronc cœliaque (à droite). Voies biliaires intra-hépatiques non dilatées (non visibles).",
+  "source": "SEPI 5 présentiel de dig, cas clinique",
+  "w": 525,
+  "h": 428,
+  "targets": [
+   [
+    0.6724,
+    0.4112,
+    0.2,
+    0.1168
+   ]
+  ]
+ },
+ {
+  "id": "sepi5-masse",
+  "ue": "dig",
+  "mod": "TDM",
+  "theme": "Pancréas",
+  "title": "Masse pancréatique d'allure tumorale",
+  "prompt": "Pointe la masse pancréatique.",
+  "caption": "Même patient, coupe plus basse : masse hypodense de la tête du pancréas, d'allure tumorale, au contact de la veine mésentérique supérieure et de l'artère mésentérique supérieure (juste à sa droite sur l'image). La veine est plus grosse que l'artère.",
+  "source": "SEPI 5 présentiel de dig, cas clinique",
+  "w": 756,
+  "h": 541,
+  "targets": [
+   [
+    0.4709,
+    0.3105,
+    0.0728,
+    0.1017
+   ]
+  ]
+ },
+ {
+  "id": "calcul-echo",
+  "ue": "dig",
+  "mod": "Échographie",
+  "theme": "Voies biliaires",
+  "title": "Calcul vésiculaire",
+  "prompt": "Pointe le calcul vésiculaire.",
+  "caption": "Calcul vésiculaire en échographie : image hyperéchogène (blanche) avec un cône d'ombre postérieur. Il est mobile et déclive.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 700,
+  "h": 795,
+  "targets": [
+   [
+    0.3,
+    0.5849,
+    0.0643,
+    0.0377
+   ]
+  ]
+ },
+ {
+  "id": "calcul-tdm",
+  "ue": "dig",
+  "mod": "TDM",
+  "theme": "Voies biliaires",
+  "title": "Calcul biliaire au scanner",
+  "prompt": "Pointe le calcul biliaire.",
+  "caption": "Calcul biliaire en TDM : souvent hyperdense, mais d'aspect variable selon sa composition. 20 % des calculs biliaires sont invisibles au scanner (isodenses à la bile).",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 385,
+  "h": 325,
+  "targets": [
+   [
+    0.4857,
+    0.2585,
+    0.0623,
+    0.0738
+   ]
+  ]
+ },
+ {
+  "id": "cholecystite-echo",
+  "ue": "dig",
+  "mod": "Échographie",
+  "theme": "Voies biliaires",
+  "title": "Cholécystite aiguë",
+  "prompt": "Pointe la paroi vésiculaire épaissie.",
+  "caption": "Cholécystite en échographie : calculs déclives, sludge (bile épaisse) et épaississement de la paroi vésiculaire.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 670,
+  "h": 765,
+  "targets": [
+   [
+    0.2164,
+    0.4575,
+    0.2239,
+    0.0549
+   ]
+  ]
+ },
+ {
+  "id": "cholecystite-tdm",
+  "ue": "dig",
+  "mod": "TDM",
+  "theme": "Voies biliaires",
+  "title": "Cholécystite aiguë au scanner",
+  "prompt": "Pointe la vésicule inflammatoire.",
+  "caption": "Cholécystite en TDM : épaississement de la paroi vésiculaire et infiltration (perte de transparence) de la graisse au contact.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 770,
+  "h": 690,
+  "targets": [
+   [
+    0.2468,
+    0.442,
+    0.1234,
+    0.1739
+   ]
+  ]
+ },
+ {
+  "id": "angiocholite-echo",
+  "ue": "dig",
+  "mod": "Échographie",
+  "theme": "Voies biliaires",
+  "title": "Angiocholite : signe du « canon de fusil »",
+  "prompt": "Pointe la voie biliaire dilatée.",
+  "caption": "Angiocholite : dilatation des voies biliaires intra-hépatiques en échographie, avec une image en double canal (« canon de fusil ») : la voie biliaire dilatée court à côté de la branche portale.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 485,
+  "h": 450,
+  "targets": [
+   [
+    0.6392,
+    0.5,
+    0.2268,
+    0.0711
+   ]
+  ]
+ },
+ {
+  "id": "vbih-tdm",
+  "ue": "dig",
+  "mod": "TDM",
+  "theme": "Voies biliaires",
+  "title": "Dilatation des voies biliaires intra-hépatiques",
+  "prompt": "Pointe les voies biliaires dilatées.",
+  "caption": "Dilatation des voies biliaires intra-hépatiques en TDM : structures tubulées hypodenses (bile) le long des branches portales.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 505,
+  "h": 400,
+  "targets": [
+   [
+    0.1881,
+    0.5,
+    0.1683,
+    0.2375
+   ]
+  ]
+ },
+ {
+  "id": "calcul-vbp-irm",
+  "ue": "dig",
+  "mod": "Bili-IRM",
+  "theme": "Voies biliaires",
+  "title": "Calcul de la voie biliaire principale",
+  "prompt": "Pointe le calcul de la voie biliaire principale.",
+  "caption": "Bili-IRM (hyper-pondération T2) : la bile est blanche ; un calcul de la voie biliaire principale apparaît comme un défaut noir au sein de la bile, en amont d'une dilatation.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 570,
+  "h": 735,
+  "targets": [
+   [
+    0.6491,
+    0.8095,
+    0.0737,
+    0.0707
+   ]
+  ]
+ },
+ {
+  "id": "calcul-vbp-irm-2",
+  "ue": "dig",
+  "mod": "Bili-IRM",
+  "theme": "Voies biliaires",
+  "title": "Calcul du bas cholédoque",
+  "prompt": "Pointe le calcul.",
+  "caption": "Bili-IRM : visualisation des voies biliaires (en blanc, sans injection) et recherche de calculs de la voie biliaire principale (défaut noir dans la bile).",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 557,
+  "h": 470,
+  "targets": [
+   [
+    0.4937,
+    0.8128,
+    0.0503,
+    0.0638
+   ]
+  ]
+ },
+ {
+  "id": "pancreatite",
+  "ue": "dig",
+  "mod": "TDM",
+  "theme": "Pancréas",
+  "title": "Pancréatite sur migration lithiasique",
+  "prompt": "Pointe l'infiltration de la graisse péri-pancréatique.",
+  "caption": "Pancréatite sur migration lithiasique en TDM : infiltration de la graisse péri-pancréatique.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 702,
+  "h": 627,
+  "targets": [
+   [
+    0.7593,
+    0.4896,
+    0.1211,
+    0.1754
+   ]
+  ]
+ },
+ {
+  "id": "kyste-echo",
+  "ue": "dig",
+  "mod": "Échographie",
+  "theme": "Foie",
+  "title": "Kyste biliaire",
+  "prompt": "Pointe le kyste.",
+  "caption": "Kyste biliaire en échographie : lésion anéchogène (noire), bien limitée, avec renforcement postérieur.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 740,
+  "h": 585,
+  "targets": [
+   [
+    0.5,
+    0.4701,
+    0.1284,
+    0.1231
+   ]
+  ]
+ },
+ {
+  "id": "kyste-tdm",
+  "ue": "dig",
+  "mod": "TDM",
+  "theme": "Foie",
+  "title": "Kyste biliaire au scanner",
+  "prompt": "Pointe le kyste.",
+  "caption": "Kyste biliaire en TDM : densité liquidienne (0 à 20 UH), sans rehaussement après injection.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 704,
+  "h": 600,
+  "targets": [
+   [
+    0.2017,
+    0.2833,
+    0.0369,
+    0.04
+   ]
+  ]
+ },
+ {
+  "id": "kyste-irm-t2",
+  "ue": "dig",
+  "mod": "IRM",
+  "theme": "Foie",
+  "title": "Kyste biliaire en IRM T2",
+  "prompt": "Pointe le kyste.",
+  "caption": "Kyste biliaire en IRM : franc hypersignal T2 (comme les liquides).",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 485,
+  "h": 400,
+  "targets": [
+   [
+    0.2371,
+    0.4625,
+    0.134,
+    0.125
+   ]
+  ]
+ },
+ {
+  "id": "kyste-irm-t1",
+  "ue": "dig",
+  "mod": "IRM",
+  "theme": "Foie",
+  "title": "Kyste biliaire en IRM T1 injectée",
+  "prompt": "Pointe le kyste.",
+  "caption": "Kyste biliaire en IRM : hyposignal T1, sans rehaussement après gadolinium.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 515,
+  "h": 530,
+  "targets": [
+   [
+    0.2291,
+    0.3396,
+    0.1068,
+    0.083
+   ]
+  ]
+ },
+ {
+  "id": "angiome-echo",
+  "ue": "dig",
+  "mod": "Échographie",
+  "theme": "Foie",
+  "title": "Angiome hépatique",
+  "prompt": "Pointe l'angiome.",
+  "caption": "Angiome en échographie : lésion hyperéchogène homogène, à contours nets, avec renforcement postérieur.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 530,
+  "h": 525,
+  "targets": [
+   [
+    0.6132,
+    0.5714,
+    0.083,
+    0.0838
+   ]
+  ]
+ },
+ {
+  "id": "angiome-tdm",
+  "ue": "dig",
+  "mod": "TDM",
+  "theme": "Foie",
+  "title": "Angiome au scanner",
+  "prompt": "Pointe l'angiome.",
+  "caption": "Angiome en TDM : prise de contraste en mottes périphériques au temps artériel, puis remplissage centripète au temps veineux.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 363,
+  "h": 480,
+  "targets": [
+   [
+    0.7052,
+    0.2604,
+    0.1157,
+    0.0792
+   ]
+  ]
+ },
+ {
+  "id": "angiome-irm",
+  "ue": "dig",
+  "mod": "IRM",
+  "theme": "Foie",
+  "title": "Angiome en IRM T2",
+  "prompt": "Pointe l'angiome.",
+  "caption": "Angiome en IRM : hypersignal T2 très franc ; en T1 avec gadolinium, prise de contraste en mottes périphériques puis remplissage centripète.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 395,
+  "h": 260,
+  "targets": [
+   [
+    0.3038,
+    0.6154,
+    0.1316,
+    0.2615
+   ]
+  ]
+ },
+ {
+  "id": "hnf-tdm",
+  "ue": "dig",
+  "mod": "TDM",
+  "theme": "Foie",
+  "title": "Hyperplasie nodulaire focale (HNF)",
+  "prompt": "Pointe le nodule.",
+  "caption": "HNF en TDM : nodule hypervasculaire, avec franche prise de contraste au temps artériel.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 595,
+  "h": 435,
+  "targets": [
+   [
+    0.2353,
+    0.7126,
+    0.079,
+    0.1011
+   ]
+  ]
+ },
+ {
+  "id": "calcul-echo-2",
+  "ue": "dig",
+  "mod": "Échographie",
+  "theme": "Voies biliaires",
+  "title": "Calcul vésiculaire (2)",
+  "prompt": "Pointe le calcul.",
+  "caption": "Pathologie vésiculo-biliaire en échographie : calcul vésiculaire hyperéchogène avec cône d'ombre postérieur.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 490,
+  "h": 380,
+  "targets": [
+   [
+    0.5306,
+    0.4211,
+    0.0816,
+    0.0737
+   ]
+  ]
+ },
+ {
+  "id": "vbih-echo",
+  "ue": "dig",
+  "mod": "Échographie",
+  "theme": "Voies biliaires",
+  "title": "Voies biliaires intra-hépatiques dilatées",
+  "prompt": "Pointe la voie biliaire dilatée.",
+  "caption": "Dilatation des voies biliaires intra-hépatiques en échographie.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 515,
+  "h": 345,
+  "targets": [
+   [
+    0.3495,
+    0.4348,
+    0.132,
+    0.0812
+   ]
+  ]
+ },
+ {
+  "id": "metastases-echo",
+  "ue": "dig",
+  "mod": "Échographie",
+  "theme": "Foie",
+  "title": "Métastases hépatiques en échographie",
+  "prompt": "Pointe les nodules.",
+  "caption": "Lésions focales malignes en échographie : envahissement diffus du foie par de multiples nodules hypoéchogènes (métastases).",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 587,
+  "h": 445,
+  "targets": [
+   [
+    0.4821,
+    0.4382,
+    0.2896,
+    0.3146
+   ]
+  ]
+ },
+ {
+  "id": "chc-tdm",
+  "ue": "dig",
+  "mod": "TDM",
+  "theme": "Foie",
+  "title": "Carcinome hépato-cellulaire sur cirrhose",
+  "prompt": "Pointe le nodule hypervasculaire.",
+  "caption": "CHC sur cirrhose en TDM : foie dysmorphique avec ascite ; nodule hypervasculaire au temps artériel, avec lavage au temps veineux.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 510,
+  "h": 530,
+  "targets": [
+   [
+    0.5686,
+    0.3019,
+    0.0824,
+    0.0792
+   ]
+  ]
+ },
+ {
+  "id": "metastases-tdm",
+  "ue": "dig",
+  "mod": "TDM",
+  "theme": "Foie",
+  "title": "Métastases hépatiques au scanner",
+  "prompt": "Pointe une métastase.",
+  "caption": "Métastases hépatiques en TDM : lésions nodulaires multiples, hypodenses, avec un discret rehaussement périphérique en « cocarde ».",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 550,
+  "h": 495,
+  "targets": [
+   [
+    0.3327,
+    0.5919,
+    0.0873,
+    0.0848
+   ],
+   [
+    0.14,
+    0.3535,
+    0.0582,
+    0.0646
+   ],
+   [
+    0.2455,
+    0.3374,
+    0.0509,
+    0.0566
+   ],
+   [
+    0.5091,
+    0.3798,
+    0.0655,
+    0.0646
+   ],
+   [
+    0.1273,
+    0.0848,
+    0.0582,
+    0.0606
+   ],
+   [
+    0.2273,
+    0.1414,
+    0.0582,
+    0.0606
+   ]
+  ]
+ },
+ {
+  "id": "abces-tdm",
+  "ue": "dig",
+  "mod": "TDM",
+  "theme": "Foie",
+  "title": "Abcès hépatiques",
+  "prompt": "Pointe un abcès.",
+  "caption": "Abcès hépatiques en TDM : centre hypodense (pus) et coque périphérique rehaussée.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 685,
+  "h": 540,
+  "targets": [
+   [
+    0.6161,
+    0.1574,
+    0.073,
+    0.0741
+   ],
+   [
+    0.2774,
+    0.5926,
+    0.1139,
+    0.1333
+   ]
+  ]
+ },
+ {
+  "id": "metastases-irm",
+  "ue": "dig",
+  "mod": "IRM",
+  "theme": "Foie",
+  "title": "Métastases hépatiques en IRM",
+  "prompt": "Pointe une métastase.",
+  "caption": "Métastases hépatiques en IRM : lésions nodulaires multiples hypo-intenses (hyposignal, et non « hypodenses » : ce mot est réservé au scanner), avec discret rehaussement en « cocarde ».",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 595,
+  "h": 375,
+  "targets": [
+   [
+    0.084,
+    0.3333,
+    0.0639,
+    0.112
+   ],
+   [
+    0.1429,
+    0.48,
+    0.0538,
+    0.0853
+   ],
+   [
+    0.1429,
+    0.6933,
+    0.0706,
+    0.112
+   ]
+  ]
+ },
+ {
+  "id": "chc-irm",
+  "ue": "dig",
+  "mod": "IRM",
+  "theme": "Foie",
+  "title": "Carcinome hépato-cellulaire en IRM",
+  "prompt": "Pointe le nodule.",
+  "caption": "CHC en IRM : hypersignal T2 modéré ; en T1, prise de contraste artérielle, lavage au temps veineux et rehaussement d'une capsule périphérique.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 354,
+  "h": 362,
+  "targets": [
+   [
+    0.339,
+    0.5083,
+    0.0791,
+    0.0773
+   ]
+  ]
+ },
+ {
+  "id": "thrombose-porte",
+  "ue": "dig",
+  "mod": "TDM",
+  "theme": "Vaisseaux",
+  "title": "Thrombose portale",
+  "prompt": "Pointe le défaut de rehaussement portal.",
+  "caption": "Thrombose portale en TDM (coupe coronale) : défaut de rehaussement du tronc porte et des branches portales droites.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 685,
+  "h": 705,
+  "targets": [
+   [
+    0.1635,
+    0.227,
+    0.0467,
+    0.0397
+   ],
+   [
+    0.3358,
+    0.2128,
+    0.0467,
+    0.0397
+   ],
+   [
+    0.2073,
+    0.2766,
+    0.0467,
+    0.0369
+   ]
+  ]
+ },
+ {
+  "id": "ischemie-sagittal",
+  "ue": "dig",
+  "mod": "TDM",
+  "theme": "Vaisseaux",
+  "title": "Ischémie mésentérique : thrombose de l'AMS",
+  "prompt": "Pointe la thrombose artérielle.",
+  "caption": "Ischémie mésentérique en TDM (coupe sagittale) : thrombose de l'artère mésentérique supérieure, qui entraîne une nécrose des anses digestives.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 482,
+  "h": 650,
+  "targets": [
+   [
+    0.3465,
+    0.5231,
+    0.0581,
+    0.0769
+   ]
+  ]
+ },
+ {
+  "id": "aeroportie",
+  "ue": "dig",
+  "mod": "TDM",
+  "theme": "Vaisseaux",
+  "title": "Aéroportie",
+  "prompt": "Pointe le gaz anormal.",
+  "caption": "Ischémie mésentérique évoluée : gaz dans les veines mésentériques et portales (aéroportie), traduisant la nécrose des anses digestives.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 575,
+  "h": 420,
+  "targets": [
+   [
+    0.4,
+    0.3095,
+    0.1304,
+    0.131
+   ]
+  ]
+ },
+ {
+  "id": "pneumoperitoine-tdm",
+  "ue": "dig",
+  "mod": "TDM",
+  "theme": "Urgences",
+  "title": "Pneumopéritoine",
+  "prompt": "Pointe le gaz extra-digestif.",
+  "caption": "Pneumopéritoine en TDM : bulles de gaz extra-digestives, traduisant une perforation digestive.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 541,
+  "h": 440,
+  "targets": [
+   [
+    0.2994,
+    0.2386,
+    0.1146,
+    0.0545
+   ]
+  ]
+ },
+ {
+  "id": "pneumoperitoine-tdm-2",
+  "ue": "dig",
+  "mod": "TDM",
+  "theme": "Urgences",
+  "title": "Pneumopéritoine (2)",
+  "prompt": "Pointe une bulle de gaz extra-digestive.",
+  "caption": "Pneumopéritoine en TDM : bulles de gaz extra-digestives, traduisant une perforation digestive.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 560,
+  "h": 440,
+  "targets": [
+   [
+    0.375,
+    0.4886,
+    0.0536,
+    0.0545
+   ],
+   [
+    0.4196,
+    0.4773,
+    0.0536,
+    0.0545
+   ],
+   [
+    0.1071,
+    0.6818,
+    0.0536,
+    0.0591
+   ],
+   [
+    0.1696,
+    0.2386,
+    0.0714,
+    0.0455
+   ],
+   [
+    0.7589,
+    0.2386,
+    0.0714,
+    0.0455
+   ]
+  ]
+ },
+ {
+  "id": "pneumoperitoine-fenetre",
+  "ue": "dig",
+  "mod": "TDM",
+  "theme": "Urgences",
+  "title": "Pneumopéritoine en fenêtre pulmonaire",
+  "prompt": "Pointe le pneumopéritoine.",
+  "caption": "Intérêt du re-fenêtrage : en fenêtre pulmonaire, le pneumopéritoine (croissant d'air en avant du foie) est mieux visible qu'en fenêtre abdominale.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 540,
+  "h": 415,
+  "targets": [
+   [
+    0.3981,
+    0.1084,
+    0.213,
+    0.0627
+   ]
+  ]
+ },
+ {
+  "id": "occlusion-tdm",
+  "ue": "dig",
+  "mod": "TDM",
+  "theme": "Tube digestif",
+  "title": "Occlusion : zone de disparité de calibre",
+  "prompt": "Pointe l'obstacle.",
+  "caption": "Syndrome occlusif en TDM : anses dilatées en amont d'une zone de disparité de calibre (syndrome jonctionnel), ici due à une tumeur de la charnière recto-sigmoïdienne.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 595,
+  "h": 550,
+  "targets": [
+   [
+    0.3361,
+    0.5909,
+    0.1261,
+    0.1
+   ]
+  ]
+ },
+ {
+  "id": "pancreas-canal",
+  "ue": "dig",
+  "mod": "TDM",
+  "theme": "Pancréas",
+  "title": "Cancer du pancréas : canal dilaté",
+  "prompt": "Pointe le canal pancréatique dilaté.",
+  "caption": "Cancer de la tête du pancréas en TDM : masse hypodense céphalique, atrophie du pancréas et dilatation du canal pancréatique en amont.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 440,
+  "h": 355,
+  "targets": [
+   [
+    0.5682,
+    0.3944,
+    0.1091,
+    0.0901
+   ]
+  ]
+ },
+ {
+  "id": "colon-axial",
+  "ue": "dig",
+  "mod": "TDM",
+  "theme": "Tube digestif",
+  "title": "Cancer du côlon droit",
+  "prompt": "Pointe la masse colique.",
+  "caption": "Cancer colique : le coloscanner montre une masse suspecte du côlon droit. Il ne remplace pas la coloscopie, qui permet la biopsie.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 540,
+  "h": 440,
+  "targets": [
+   [
+    0.213,
+    0.4205,
+    0.1259,
+    0.1545
+   ]
+  ]
+ },
+ {
+  "id": "colon-coronal",
+  "ue": "dig",
+  "mod": "TDM",
+  "theme": "Tube digestif",
+  "title": "Cancer du côlon droit (coronal)",
+  "prompt": "Pointe la masse colique.",
+  "caption": "Cancer colique : masse suspecte du côlon droit au coloscanner (reconstruction coronale).",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 535,
+  "h": 645,
+  "targets": [
+   [
+    0.2523,
+    0.4961,
+    0.0972,
+    0.0744
+   ]
+  ]
+ },
+ {
+  "id": "sigmoidite-abces",
+  "ue": "dig",
+  "mod": "TDM",
+  "theme": "Tube digestif",
+  "title": "Sigmoïdite compliquée d'abcès",
+  "prompt": "Pointe l'abcès.",
+  "caption": "Sigmoïdite diverticulaire en TDM : diverticule au rehaussement accentué entouré d'une infiltration de la graisse ; évolution vers un abcès du mésentère.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 535,
+  "h": 430,
+  "targets": [
+   [
+    0.5421,
+    0.3837,
+    0.1346,
+    0.1163
+   ]
+  ]
+ },
+ {
+  "id": "rate-tdm",
+  "ue": "dig",
+  "mod": "TDM",
+  "theme": "Urgences",
+  "title": "Contusion splénique",
+  "prompt": "Pointe la lésion traumatique.",
+  "caption": "Traumatisme de rate en TDM : plage hypodense de contusion splénique.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 601,
+  "h": 405,
+  "targets": [
+   [
+    0.7854,
+    0.7531,
+    0.1131,
+    0.1926
+   ]
+  ]
+ },
+ {
+  "id": "hemoperitoine-tdm",
+  "ue": "dig",
+  "mod": "TDM",
+  "theme": "Urgences",
+  "title": "Hémopéritoine du cul-de-sac de Douglas",
+  "prompt": "Pointe l'épanchement.",
+  "caption": "Traumatisme abdominal : hémopéritoine (épanchement de sang) dans le cul-de-sac de Douglas.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 475,
+  "h": 385,
+  "targets": [
+   [
+    0.5684,
+    0.6753,
+    0.1011,
+    0.1169
+   ]
+  ]
+ },
+ {
+  "id": "crohn-irm-axial",
+  "ue": "dig",
+  "mod": "IRM",
+  "theme": "Tube digestif",
+  "title": "Maladie de Crohn (entéro-IRM T2)",
+  "prompt": "Pointe l'anse pathologique.",
+  "caption": "Maladie de Crohn en entéro-IRM : épaississement de la dernière anse iléale en T2, au contact du cæcum.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 593,
+  "h": 355,
+  "targets": [
+   [
+    0.2226,
+    0.4225,
+    0.054,
+    0.107
+   ]
+  ]
+ },
+ {
+  "id": "crohn-irm-coronal",
+  "ue": "dig",
+  "mod": "IRM",
+  "theme": "Tube digestif",
+  "title": "Maladie de Crohn (T1 gadolinium)",
+  "prompt": "Pointe l'anse pathologique.",
+  "caption": "Maladie de Crohn en entéro-IRM : épaississement et rehaussement accentué de la dernière anse iléale en T1 après gadolinium.",
+  "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
+  "w": 470,
+  "h": 620,
+  "targets": [
+   [
+    0.1702,
+    0.5968,
+    0.0894,
+    0.0774
+   ]
+  ]
+ },
+ {
+  "id": "hernie-tdm",
+  "ue": "loco",
+  "mod": "TDM",
+  "theme": "Rachis",
+  "title": "Hernie discale L4-L5",
+  "prompt": "Pointe la hernie discale.",
+  "caption": "Hernie discale au scanner (coupe axiale du disque L4-L5) : volumineux déplacement de matériel discal postérieur, central gauche, qui comprime le sac dural et probablement la racine L5 gauche.",
+  "source": "Cours rédigé « Sémiologie radiologique de l'os » (Dr Reymond)",
+  "w": 631,
+  "h": 566,
+  "targets": [
+   [
+    0.561,
+    0.6131,
+    0.0983,
+    0.0813
+   ]
+  ]
+ },
+ {
+  "id": "hernie-irm-sag",
+  "ue": "loco",
+  "mod": "IRM",
+  "theme": "Rachis",
+  "title": "Hernie discale L5-S1 (sagittal T2)",
+  "prompt": "Pointe la hernie discale.",
+  "caption": "Hernie discale en IRM (sagittale T2) : perte du signal du disque L5-S1 (disque « noir », dégénéré) et hernie postérieure.",
+  "source": "Cours rédigé « Sémiologie radiologique de l'os » (Dr Reymond)",
+  "w": 752,
+  "h": 825,
+  "targets": [
+   [
+    0.5811,
+    0.5733,
+    0.0559,
+    0.0582
+   ]
+  ]
+ },
+ {
+  "id": "hernie-irm-ax",
+  "ue": "loco",
+  "mod": "IRM",
+  "theme": "Rachis",
+  "title": "Hernie discale L5-S1 (axial T2)",
+  "prompt": "Pointe la hernie discale.",
+  "caption": "Coupe axiale T2 du disque L5-S1 : hernie postéro-latérale gauche à base large.",
+  "source": "Cours rédigé « Sémiologie radiologique de l'os » (Dr Reymond)",
+  "w": 659,
+  "h": 651,
+  "targets": [
+   [
+    0.563,
+    0.5269,
+    0.0789,
+    0.0584
+   ]
+  ]
+ },
+ {
+  "id": "meta-vert-t1",
+  "ue": "loco",
+  "mod": "IRM",
+  "theme": "Rachis",
+  "title": "Métastase vertébrale (cancer du sein)",
+  "prompt": "Pointe la vertèbre envahie.",
+  "caption": "IRM sagittale T1 : tumeur en hyposignal qui remplace la moelle jaune d'un corps vertébral ; la moelle graisseuse normale (blanche) est visible dans le reste du rachis.",
+  "source": "Cours rédigé « Sémiologie radiologique de l'os » (Dr Reymond)",
+  "w": 308,
+  "h": 701,
+  "targets": [
+   [
+    0.4805,
+    0.4037,
+    0.2532,
+    0.0856
+   ]
+  ]
+ },
+ {
+  "id": "meta-vert-arc",
+  "ue": "loco",
+  "mod": "IRM",
+  "theme": "Rachis",
+  "title": "Métastase du corps vertébral",
+  "prompt": "Pointe la métastase.",
+  "caption": "Métastases du corps vertébral et de l'arc postérieur en IRM : zones en hyposignal T1.",
+  "source": "Cours rédigé « Sémiologie radiologique de l'os » (Dr Reymond)",
+  "w": 341,
+  "h": 973,
+  "targets": [
+   [
+    0.6041,
+    0.1799,
+    0.2287,
+    0.0534
+   ]
+  ]
+ },
+ {
+  "id": "plateau-tibial-irm",
+  "ue": "loco",
+  "mod": "IRM",
+  "theme": "Fractures",
+  "title": "Fracture du plateau tibial",
+  "prompt": "Pointe la fracture.",
+  "caption": "Fracture du plateau tibial en IRM : l'image T1 montre le trait de fracture et l'œdème de la moelle jaune (zones sombres). La radiographie peut être normale.",
+  "source": "Cours rédigé « Sémiologie radiologique de l'os » (Dr Reymond)",
+  "w": 585,
+  "h": 571,
+  "targets": [
+   [
+    0.2444,
+    0.6515,
+    0.1624,
+    0.1086
+   ]
+  ]
+ },
+ {
+  "id": "col-femur-irm",
+  "ue": "loco",
+  "mod": "IRM",
+  "theme": "Fractures",
+  "title": "Fracture du col du fémur en IRM",
+  "prompt": "Pointe la fracture.",
+  "caption": "Fracture de l'extrémité supérieure du fémur en IRM : trait en hyposignal sur les séquences T1 et œdème en hypersignal sur la séquence T2.",
+  "source": "Cours rédigé « Sémiologie radiologique de l'os » (Dr Reymond)",
+  "w": 369,
+  "h": 611,
+  "targets": [
+   [
+    0.542,
+    0.4795,
+    0.1409,
+    0.0786
+   ]
+  ]
+ },
+ {
+  "id": "meta-femur",
+  "ue": "loco",
+  "mod": "IRM",
+  "theme": "Tumeurs",
+  "title": "Métastase du fémur",
+  "prompt": "Pointe la métastase.",
+  "caption": "Remplacement de la moelle jaune par une métastase : le signal en T1 est diminué (zone sombre au sein de la moelle normalement blanche).",
+  "source": "Cours rédigé « Sémiologie radiologique de l'os » (Dr Reymond)",
+  "w": 638,
+  "h": 904,
+  "targets": [
+   [
+    0.3339,
+    0.6858,
+    0.0972,
+    0.1438
+   ]
+  ]
+ },
+ {
+  "id": "tumeur-os-ax",
+  "ue": "loco",
+  "mod": "IRM",
+  "theme": "Tumeurs",
+  "title": "Tumeur osseuse en IRM",
+  "prompt": "Pointe la tumeur.",
+  "caption": "Tumeur osseuse en IRM : la lésion est en hyposignal en T1 (coupes sagittale et axiale) et en signal hétérogène en T2.",
+  "source": "Cours rédigé « Sémiologie radiologique de l'os » (Dr Reymond)",
+  "w": 465,
+  "h": 692,
+  "targets": [
+   [
+    0.5935,
+    0.422,
+    0.1677,
+    0.104
+   ]
+  ]
+ },
+ {
+  "id": "tumeur-os-sag",
+  "ue": "loco",
+  "mod": "IRM",
+  "theme": "Tumeurs",
+  "title": "Tumeur osseuse (sagittal T1)",
+  "prompt": "Pointe la tumeur.",
+  "caption": "Tumeur osseuse en IRM : lésion en hyposignal T1, qui remplace la moelle graisseuse (blanche).",
+  "source": "Cours rédigé « Sémiologie radiologique de l'os » (Dr Reymond)",
+  "w": 366,
+  "h": 671,
+  "targets": [
+   [
+    0.3798,
+    0.4769,
+    0.1694,
+    0.1371
+   ]
+  ]
+ },
+ {
+  "id": "fracture-tdm-ax",
+  "ue": "loco",
+  "mod": "TDM",
+  "theme": "Fractures",
+  "title": "Fracture articulaire au scanner",
+  "prompt": "Pointe le trait de fracture.",
+  "caption": "Le scanner est plus précis que la radiographie pour les fractures complexes articulaires : il analyse précisément les traits et les déplacements.",
+  "source": "Cours rédigé « Sémiologie radiologique de l'os » (Dr Reymond)",
+  "w": 347,
+  "h": 486,
+  "targets": [
+   [
+    0.3746,
+    0.5947,
+    0.1499,
+    0.0988
+   ]
+  ]
+ },
+ {
+  "id": "fracture-tdm-cor",
+  "ue": "loco",
+  "mod": "TDM",
+  "theme": "Fractures",
+  "title": "Fracture articulaire (reformation)",
+  "prompt": "Pointe le trait de fracture.",
+  "caption": "Scanner d'une fracture complexe articulaire : le trait de fracture est bien analysé sur les reformations.",
+  "source": "Cours rédigé « Sémiologie radiologique de l'os » (Dr Reymond)",
+  "w": 475,
+  "h": 465,
+  "targets": [
+   [
+    0.5221,
+    0.5075,
+    0.08,
+    0.2043
+   ]
+  ]
+ }
+]

@@ -2378,3 +2378,21 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
 .filiere-choice-logo { width: 34px; height: 34px; border-radius: 9px; margin-bottom: 4px; }
 .filiere-chip-logo { width: 18px; height: 18px; border-radius: 5px; vertical-align: -4px; }
 .input-sm { width: auto; padding: 4px 8px; font-size: 13px; margin-right: 8px; }
+
+/* Outils → Imagerie (P2) : pointe l'anomalie */
+.imag-wrap { display: flex; justify-content: center; margin: 6px 0; }
+.imag-frame { position: relative; display: inline-block; max-width: 100%; line-height: 0; }
+.imag-frame img { display: block; max-width: 100%; max-height: 62vh; width: auto; height: auto; border-radius: 10px; user-select: none; -webkit-user-drag: none; }
+.imag-frame.pickable { cursor: crosshair; touch-action: manipulation; }
+.imag-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.imag-zone { fill: rgba(34, 197, 94, .18); stroke: #22c55e; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.imag-dot { fill: #f43f5e; stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.imag-help { margin: 0 0 6px; text-align: center; width: 100%; }
+.imag-group { font-size: 17px; margin: 18px 0 8px; }
+.imag-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.imag-card { display: flex; flex-direction: column; gap: 6px; }
+.imag-card img { width: 100%; height: auto; border-radius: 8px; background: #000; }
+.imag-card h3 { margin: 0; font-size: 15px; }
+.imag-card p { margin: 0; }
+.tool-imag { padding: 0; overflow: hidden; aspect-ratio: 400 / 140; }
+.tool-imag img { width: 100%; height: 100%; object-fit: cover; display: block; }

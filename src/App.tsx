@@ -50,6 +50,7 @@ const SheetView = lazy(() => import("./pages/SheetsPage").then((m) => ({ default
 const ShopPage = lazy(() => import("./pages/ShopPage").then((m) => ({ default: m.ShopPage })));
 const SurveyAdmin = lazy(() => import("./admin/SurveyAdmin").then((m) => ({ default: m.SurveyAdmin })));
 const FeedbackPage = lazy(() => import("./pages/FeedbackPage").then((m) => ({ default: m.FeedbackPage })));
+const ImagerieAtlasPage = lazy(() => import("./pages/ImagerieAtlasPage").then((m) => ({ default: m.ImagerieAtlasPage })));
 const HistoAtlasPage = lazy(() => import("./pages/HistoAtlasPage").then((m) => ({ default: m.HistoAtlasPage })));
 const RadioAtlasPage = lazy(() => import("./pages/RadioAtlasPage").then((m) => ({ default: m.RadioAtlasPage })));
 const ArticlePage = lazy(() => import("./pages/ArticlePage").then((m) => ({ default: m.ArticlePage })));
@@ -91,6 +92,7 @@ const PAGES = [
   () => import("./pages/PlayerPage"),
   () => import("./pages/ProgressPage"),
   () => import("./pages/HistoAtlasPage"),
+  () => import("./pages/ImagerieAtlasPage"),
   () => import("./pages/RadioAtlasPage"),
   () => import("./pages/RanksPage"),
   () => import("./pages/ReadinessPage"),
@@ -177,6 +179,7 @@ export function App() {
                 <Route path="outils/gram" element={<GramGamePage />} />
                 <Route path="outils/radio" element={<RadioAtlasPage />} />
                 <Route path="outils/histologie" element={<HistoAtlasPage />} />
+                <Route path="outils/imagerie" element={<ImagerieAtlasPage />} />
                 <Route path="lecture/:caseId" element={<ArticlePage />} />
                 <Route path="dossiers" element={<CasesPage />} />
               </Route>

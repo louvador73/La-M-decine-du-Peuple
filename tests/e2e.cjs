@@ -1014,6 +1014,46 @@ function check(cond, msg) {
       check(/\d+ \/ 15/.test(await hx.textContent("[data-testid=histo-score] .big")), "histologie : score sur 15 en fin de partie");
       await hx.close();
     }
+
+    // Pointe l'anomalie (P2, dig et loco) : toucher la zone de l'anomalie sur la coupe, puis correction
+    {
+      const CASES = require("../src/data/imagerieCases.json");
+      const ix = await ctx.newPage();
+      await closeFx(ix); await closeNotice(ix);
+      ix.on("pageerror", (e) => errors.push(e.message));
+      await ix.goto(`${BASE}/outils`);
+      await ix.click(".tool-card:has-text(\"Pointe l'anomalie\")");
+      await ix.waitForSelector("[data-testid=imag-frame] img");
+      check(await ix.isDisabled(".ecg-validate"), "imagerie : Valider grisé tant qu'aucun point n'est posé");
+      const tapCase = async (good) => {
+        const id = await ix.getAttribute("[data-imag]", "data-imag");
+        const c = CASES.find((x) => x.id === id);
+        const img = ix.locator("[data-testid=imag-frame] img");
+        await img.evaluate((el) => el.complete || new Promise((r) => { el.onload = r; }));
+        await img.evaluate((el) => el.scrollIntoView({ block: "center" }));
+        const box = await img.boundingBox();
+        const [cx, cy] = c.targets[0];
+        const far = c.targets.every(([tx, ty]) => Math.hypot(tx - 0.02, ty - 0.02) > 0.3) ? [0.02, 0.02] : [0.98, 0.98];
+        const [x, y] = good ? [cx, cy] : far;
+        await ix.mouse.click(box.x + x * box.width, box.y + y * box.height);
+        await ix.click(".ecg-validate");
+        await ix.waitForSelector(".ecg-verdict");
+        return c;
+      };
+      const c1 = await tapCase(true);
+      check((await ix.textContent(".ecg-verdict")) === "Bien vu !" && (await ix.textContent(".ecg-title")) === c1.title && await ix.isVisible(".imag-zone")
+        && /-r\.jpg$/.test(await ix.getAttribute(".histo-quiz-img img", "src")), "imagerie : un toucher dans la zone est juste, avec la zone, le diagnostic et l'image fléchée du cours");
+      await ix.screenshot({ path: path.join(OUT, "17j-imagerie-quiz.png") });
+      await ix.click(".radio-next");
+      await tapCase(false);
+      check((await ix.textContent(".ecg-verdict")).startsWith("Raté"), "imagerie : un toucher hors de la zone est faux");
+      await ix.click(".radio-next");
+      for (let k = 2; k < 15; k++) await tapCase(true).then(() => ix.click(".radio-next"));
+      check((await ix.textContent("[data-testid=imag-score] .big")) === "14 / 15", "imagerie : score sur 15 en fin de partie");
+      await ix.click(".chip:has-text('Atlas')");
+      check(await ix.locator("[data-atlas]").count() === CASES.length, "imagerie : l'atlas montre toutes les coupes");
+      await ix.close();
+    }
     delete dp.article_path;
     // Épreuve en plusieurs parties : chaque partie affiche son propre énoncé au-dessus de ses questions.
     dp.parts = [{ from: 1, title: "Partie A : arrivée aux urgences", intro: dp.intro }, { from: 2, title: "Partie B : la suite", intro: dp.intro + " Suite du dossier." }];
@@ -1373,6 +1413,8 @@ function check(cond, msg) {
       backend.db.promos.push(promoP2);
       const ueP2 = { id: "ue-p2", name: "Endocrinologie", category: "UE", color: null, level: "P2" };
       backend.db.tags.push(ueP2);
+      const ueDig = { id: "ue-dig", name: "Appareil digestif", category: "UE", color: null, level: "P2" };
+      backend.db.tags.push(ueDig);
       // UE de D1 des outils (atlas ECG et radio : cardio ; Gram : infectio ; vocabulaire : LCA).
       for (const name of ["Hémato-Cancéro", "Cardiologie", "Infectiologie", "LCA", "Santé publique", "Médecine légale"]) backend.db.tags.push({ id: `ue-${name}`, name, category: "UE", color: null, level: "D1" });
       const ueD1 = backend.db.tags.find((t) => t.category === "UE" && t.level === "D1");
@@ -1450,8 +1492,8 @@ function check(cond, msg) {
       check(!(await page.isVisible(`text=${ueD1.name}`)), "P2 : seules les UE de P2 sont proposées");
       await shot("21b-p2-entrainement");
       await page.goto(`${BASE}/outils`);
-      await page.waitForSelector("text=Les outils de ton année arrivent bientôt");
-      check(!(await page.isVisible("text=Atlas ECG")), "P2 : les outils de D1 sont masqués");
+      await page.waitForSelector(".tool-card:has-text(\"Pointe l'anomalie\")");
+      check(!(await page.isVisible("text=Atlas ECG")) && await page.locator(".tool-card").count() === 1, "P2 : les outils de D1 sont masqués, seul l'outil d'imagerie de P2 est proposé");
       await page.goto(`${BASE}/partiels`);
       await page.waitForSelector("text=Les partiels de ton année arrivent bientôt");
       check(await page.locator(".partiel-card").count() === 0, "P2 : les partiels de D1 sont masqués");
@@ -1487,7 +1529,7 @@ function check(cond, msg) {
     await page.waitForSelector("text=Bonjour Karim");
 
     // Largeur : pas de défilement horizontal sur mobile
-    for (const p of ["/", "/libre", "/colle", "/ancrage", "/partiels", "/partiels/cardio/refaire", "/partiels/lca/correction", "/outils", "/outils/ecg", "/outils/radio", "/outils/histologie", "/fiches", "/progression", "/rangs", "/boutique", "/classement", "/dossiers", "/rejoindre/instagram"]) {
+    for (const p of ["/", "/libre", "/colle", "/ancrage", "/partiels", "/partiels/cardio/refaire", "/partiels/lca/correction", "/outils", "/outils/ecg", "/outils/radio", "/outils/histologie", "/outils/imagerie", "/fiches", "/progression", "/rangs", "/boutique", "/classement", "/dossiers", "/rejoindre/instagram"]) {
       await page.goto(BASE + p);
       await page.waitForTimeout(400);
       const w = await page.evaluate(() => document.documentElement.scrollWidth);

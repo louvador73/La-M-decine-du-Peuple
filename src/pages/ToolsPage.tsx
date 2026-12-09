@@ -6,10 +6,11 @@ import { CoursHeader } from "../components/CoursHeader";
 import { Spinner } from "../components/ui";
 import { DRAWN_CARDS } from "../lib/ecgAtlas";
 import { HISTO_FIGURES, HISTO_QUIZ } from "../lib/histoAtlas";
+import { IMAGERIE_CASES } from "../lib/imagerieAtlas";
 import { hiddenUeNames } from "../lib/useLibrary";
 
-// UE de chaque outil : un étudiant ne voit que les outils des UE de son année (les P2 ne voient pas ceux de D1).
-const TOOL_UE = { histo: "Hémato-Cancéro", ecg: "Cardiologie", radio: "Cardiologie", gram: "Infectiologie", vocab: "LCA" } as const;
+// UE de chaque outil (une liste = visible si l'une des UE l'est) : un étudiant ne voit que les outils des UE de son année (les P2 ne voient pas ceux de D1).
+const TOOL_UE = { imag: ["Appareil digestif", "Appareil locomoteur"], histo: "Hémato-Cancéro", ecg: "Cardiologie", radio: "Cardiologie", gram: "Infectiologie", vocab: "LCA" } as const;
 
 // Onglet « Outils » : les aides à la révision qui ne sont pas des QCM.
 export function ToolsPage() {
@@ -21,13 +22,20 @@ export function ToolsPage() {
     return () => { alive = false; };
   }, [profile]);
   if (!hidden) return <Spinner />;
-  const show = (k: keyof typeof TOOL_UE) => !hidden.has(TOOL_UE[k]);
+  const show = (k: keyof typeof TOOL_UE) => ([] as string[]).concat(TOOL_UE[k]).some((ue) => !hidden.has(ue));
   const none = !(Object.keys(TOOL_UE) as (keyof typeof TOOL_UE)[]).some(show);
   return (
     <>
       <CoursHeader />
       {none && <p className="muted">Les outils de ton année arrivent bientôt : en attendant, entraîne-toi sur les QCM et les annales.</p>}
       <div className="tools-grid">
+        {show("imag") && <Link to="/outils/imagerie" className="tool-card">
+          <div className="tool-visual tool-imag" aria-hidden="true"><img src="/imagerie/colon-axial.jpg" alt="" /></div>
+          <div>
+            <h2>Pointe l'anomalie</h2>
+            <p className="muted small">{IMAGERIE_CASES.length} coupes de scanner, d'IRM et d'échographie de dig et de loco : touche l'anomalie, puis vois les flèches du prof et l'explication du cours.</p>
+          </div>
+        </Link>}
         {show("histo") && <Link to="/outils/histologie" className="tool-card">
           <div className="tool-visual tool-histo" aria-hidden="true"><img src="/histo/quiz/q-22.jpg" alt="" /></div>
           <div>

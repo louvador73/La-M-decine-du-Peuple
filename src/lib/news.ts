@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-12-09", icon: "🎯", title: "Nouvel outil : pointe l'anomalie", ue: "Appareil digestif", to: "/outils/imagerie",
+    text: "Dans Cours → Outils : 54 coupes de scanner, d'IRM et d'échographie de dig et de loco (cas clinique du SEPI 5 présentiel, cours d'imagerie digestive et de sémiologie radiologique de l'os). Touche l'anomalie sur la coupe (calcul, kyste, métastase, pneumopéritoine, hernie discale, fracture…), valide, puis vois la zone, l'image du cours avec les flèches du prof et l'explication. Mode Atlas pour réviser toutes les coupes." },
   { date: "2026-12-08", icon: "📊", title: "Nouvelle matière : Épidémio", ue: "Épidémio", to: "/libre",
     text: "Deux années d'annales de l'UE « Méthodes en épidémiologie » (Master 1) avec une correction pour chaque proposition. 2023 : 3 dossiers progressifs (Zika, disulfure de carbone, magnésium et cancer du pancréas) et 10 questions isolées. 2019 : l'examen de décembre en 3 dossiers (diabète de type 2 et mortalité, méta-analyse sur la rétinopathie du prématuré, champs électromagnétiques et leucémies de l'enfant), avec leurs figures, et les 20 questions du contrôle continu de novembre. Dans S'entraîner → Épidémio." },
   { date: "2026-12-07", icon: "🧴", title: "Hygiène hospitalière : annales, QCM et fiches", ue: "Hygiène hospitalière", to: "/libre",
