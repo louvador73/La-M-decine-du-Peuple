@@ -1,0 +1,166 @@
+# SQI
+% Moyen
+Q Les mesures suivantes renseignent sur la fréquence d'une maladie :
+- Le risque attribuable | Faux : c'est une mesure d'impact (part des cas attribuable à l'exposition), pas une mesure de fréquence.
+- Le risque relatif | Faux : c'est une mesure d'association entre une exposition et une maladie.
++ Le taux d'incidence brut | Vrai : nombre de nouveaux cas rapporté aux personnes-temps à risque.
++ Le taux d'incidence standardisé | Vrai : taux d'incidence ajusté sur la structure d'âge d'une population type.
++ La prévalence | Vrai : proportion de malades dans la population à un instant donné.
+! Fréquence : incidence (brute, standardisée, cumulée), prévalence. Association : RR, OR, HR. Impact : risque attribuable.
+Q Dans le suivi d'une cohorte dont l'objectif est de déterminer le taux d'incidence :
+- La date de point correspond à la date de survenue de la maladie | Faux : la date de point est la date au-delà de laquelle on arrête de tenir compte des informations sur les individus pour l'analyse.
++ La date des dernières nouvelles correspond à la date de recueil d'information la plus récente concernant l'état de santé | Vrai : c'est sa définition.
++ Les individus qui refusent de continuer à participer à l'étude sont des perdus de vue | Vrai : le perdu de vue quitte l'étude sans avoir subi l'événement (déménagement, refus de participer) ; sa durée de vie est censurée à droite.
++ Un exclu vivant est un individu qui n'a pas encore subi l'événement à la fin de l'étude | Vrai : durée de vie censurée à droite à la date de point.
++ Un perdu de vue est un individu qui a quitté l'étude à une date à laquelle il n'avait pas encore subi l'événement | Vrai : c'est sa définition.
+! Date d'origine → date des dernières nouvelles → date de point. Censures à droite : perdus de vue et exclus vivants.
+Q Vous souhaitez comparer le taux d'incidence d'une maladie en 2007 à celui de 2010 en enlevant l'effet du vieillissement de la population. Pour effectuer cette comparaison, vous pouvez calculer :
+- L'incidence cumulée | Faux : c'est un risque (proportion de nouveaux cas sur une période), il ne retire pas l'effet de la structure d'âge.
+- Le taux d'incidence brut | Faux : nouveaux cas / taille de la population au cours de ∆t ; il dépend de la structure d'âge de la population.
++ Le taux d'incidence standardisé sur la population mondiale | Vrai : TIs = Σ Wi × TIi, avec la structure d'âge de la population type mondiale.
+- Le risque de cancer du sein | Faux : R(∆t) = 1 − exp(−∫ taux d'incidence), ce n'est pas un taux standardisé sur l'âge.
++ Le taux d'incidence standardisé sur la population européenne | Vrai : même principe avec la population type européenne.
+! Pour comparer des taux à structure d'âge égale : standardisation directe sur une population type (mondiale, européenne…).
+Q La standardisation sur l'âge des taux d'incidence permet :
++ De comparer l'incidence parmi plusieurs populations issues de différents pays | Vrai : chaque taux est ramené à une même structure d'âge.
++ De comparer l'incidence calculée au cours de différentes périodes dans une même région | Vrai : on retire l'effet du vieillissement de la population.
++ De comparer l'incidence dans différentes populations en s'affranchissant des différences de structure d'âge entre populations | Vrai : c'est le principe même de la standardisation.
+- De calculer l'incidence cumulée | Faux : l'incidence cumulée (risque) se calcule à partir des taux d'incidence, pas par standardisation.
+- De calculer la prévalence | Faux : la prévalence est une proportion de malades à un instant donné.
+! Standardiser = comparer des taux en neutralisant les différences de structure d'âge.
+Q* Calculer le taux d'incidence de la maladie M parmi les 10 individus suivis pendant 12 mois représentés ci-dessous (M : maladie ; PDV : perdu de vue ; durées d'observation en mois et en années à droite).
++ 0,227 cas par personne-année, soit environ 23 cas pour 100 personnes-années | Vrai : 2 cas (sujets E et G) / 8,83 personnes-années (somme des durées d'observation) = 0,227.
+- 0,20 cas par personne-année | Faux : 2 cas / 10 personnes ignore que tous les sujets n'ont pas été observés 12 mois (la durée s'arrête à la maladie ou au perdu de vue).
+- 0,30 cas par personne-année | Faux : c'est compter le perdu de vue comme un cas.
+- 0,25 cas par personne-année | Faux : c'est rapporter les 2 cas aux 8 sujets restés indemnes au lieu des personnes-temps.
+- 0,24 cas par personne-année | Faux : le dénominateur est la somme des durées d'observation (8,83 personnes-années), sujets malades et perdu de vue compris jusqu'à leur sortie.
+! TI = nombre de nouveaux cas / somme des durées d'observation à risque (personnes-temps). Chaque sujet contribue jusqu'à la maladie, sa perte de vue ou la fin du suivi.
+Q* Quelle précaution doit-on prendre lorsqu'on veut comparer 2 SMR (ratios standardisés de mortalité) ?
++ S'assurer que les structures d'âge des 2 populations sont comparables | Vrai : chaque SMR = décès observés / décès attendus calculés sur la structure d'âge propre à la population ; deux SMR ne sont comparables que si ces structures sont proches.
+- Il suffit que les 2 SMR soient calculés avec les mêmes taux de référence | Faux : même avec les mêmes taux de référence, les décès attendus sont pondérés par la structure d'âge de chaque population étudiée.
+- S'assurer que les 2 populations ont le même effectif | Faux : l'effectif joue sur la précision (intervalle de confiance), pas sur la comparabilité des SMR.
+- Comparer d'abord les taux bruts des 2 populations | Faux : les taux bruts dépendent eux aussi de la structure d'âge.
+- Aucune précaution : deux SMR sont toujours directement comparables | Faux : la standardisation indirecte ne permet de comparer chaque population qu'à la population de référence.
+! Question ouverte du SEPI transformée en QCM d'après la correction du prof : « S'assurer que les structures d'âge des 2 populations sont comparables ».
+Q Dans une étude cas-témoins :
++ Le coût est relativement faible par rapport à une étude de cohorte | Vrai : pas de suivi, effectifs plus faibles.
++ Un groupe d'individus porteurs de la maladie (les cas) est comparé à un groupe d'individus indemnes de la maladie (les témoins) | Vrai : c'est la définition de l'étude cas-témoins.
+- Le taux d'incidence de la maladie peut être calculé directement | Faux : les nombres de cas et de témoins sont fixés par l'investigateur ; on ne connaît pas la population à risque ni le temps de suivi.
++ La mesure de l'exposition peut être biaisée | Vrai : recueil rétrospectif (biais de mémorisation, de prévarication, protopathique).
+- Toutes les propositions précédentes sont fausses | Faux : plusieurs propositions sont exactes.
+! Cas : individus malades au moment de l'étude ; témoins : échantillon d'individus sans la maladie. On compare la fréquence de l'exposition (odds ratio).
+Q Parmi les études suivantes, quelles sont les études cas-témoins ?
+- Étude de la tendance de l'incidence et de la mortalité des cancers au cours des 10 années précédentes, dans un département | Faux : c'est une étude descriptive (registre).
+- Analyse des études antérieures pour élaborer des hypothèses sur les facteurs de risque d'une maladie | Faux : c'est une revue de la littérature.
++ Étude des antécédents d'un groupe de cas et comparaison avec les antécédents d'un groupe comparatif pour déterminer la fréquence de l'exposition étudiée | Vrai : c'est le schéma cas-témoins.
+- Étude de l'incidence des cancers dans un groupe d'hommes ayant arrêté de fumer | Faux : c'est une étude de cohorte (suivi d'un groupe et mesure de l'incidence).
+- Étude expérimentale | Faux : dans une étude expérimentale, l'exposition est attribuée par l'investigateur ; l'étude cas-témoins est observationnelle.
+! Études observationnelles étiologiques : cas-témoins (exposition chez malades / non malades), cohortes (maladie chez exposés / non exposés), transversales.
+Q Une étude de cohorte :
+- Implique que le nombre d'individus exposés et non exposés doit être égal | Faux : les effectifs des groupes peuvent être différents.
+- Implique qu'au début de l'étude, les individus malades et les individus non malades ont des risques identiques d'avoir été exposés au facteur de risque étudié | Faux : la cohorte inclut des individus indemnes de la maladie et compare la survenue de la maladie selon l'exposition.
++ Inclut uniquement des individus non malades | Vrai : les individus sont initialement indemnes de la maladie étudiée.
+- Est adaptée à l'étude des maladies rares | Faux : il faudrait suivre des effectifs très importants ; les maladies rares relèvent des études cas-témoins.
++ Est exposée au biais lié aux perdus de vue | Vrai : biais de sélection si les perdus de vue diffèrent des sujets suivis.
+! Cohorte : groupes initialement indemnes, suivis dans le temps, comparaison de la morbidité / mortalité selon l'exposition.
+Q Par rapport à une étude cas-témoins, une étude de cohorte présente comme avantage :
+- Un coût inférieur | Faux : la cohorte est plus coûteuse (suivi, grands effectifs).
++ La possibilité de mesurer précisément l'exposition | Vrai : l'exposition est mesurée avant la survenue de la maladie.
++ La possibilité de calculer un taux d'incidence | Vrai : on connaît la population à risque et le temps de suivi.
++ La possibilité d'étudier simultanément plusieurs maladies | Vrai : on suit la survenue de plusieurs événements chez les mêmes sujets.
++ Un biais de mémorisation moins important | Vrai : l'exposition n'est pas recueillie rétrospectivement chez des malades.
+! Cohorte : temporalité respectée, incidence calculable, plusieurs maladies ; mais coût et durée importants, perdus de vue.
+Q Les biais rencontrés dans une étude transversale à visée étiologique peuvent comprendre :
++ Le non-respect de la temporalité entre exposition et maladie | Vrai : exposition et maladie sont mesurées au même moment ; on ne sait pas si l'exposition a précédé la maladie.
++ Le retrait de l'échantillon des individus exposés et malades | Vrai : biais de sélection (décès, départs) des sujets exposés et malades avant le temps de l'étude.
+- Le biais de Berkson | Faux : c'est un biais de sélection des études cas-témoins à témoins hospitalisés (l'exposition est liée à la probabilité d'hospitalisation d'un des groupes).
++ Le biais protopathique | Vrai : l'exposition déclarée peut être la conséquence de la maladie.
++ Le biais du travailleur sain | Vrai : en milieu de travail, les sujets malades ont pu quitter le poste exposé.
+! Étude transversale à visée étiologique : temporalité incertaine, sélection des survivants, biais protopathique.
+Q Quelles mesures d'association peuvent être calculées dans une étude cas-témoins ?
+- Différence de risque | Faux : les risques ne sont pas calculables dans une étude cas-témoins.
+- Risque relatif | Faux : il nécessite les risques chez les exposés et les non exposés (étude de cohorte) ; l'OR l'approche seulement si la maladie est rare.
+- Hazard ratio | Faux : il nécessite un suivi dans le temps (modèle de Cox).
++ Odds ratio | Vrai : rapport des odds d'exposition chez les cas et chez les témoins.
+- Prevalence rate ratio | Faux : c'est une mesure des études transversales.
+! Cas-témoins → OR ; OR ≈ RR si la maladie est rare.
+Q La valeur neutre (absence d'association entre une exposition et une maladie) est :
+- 0 pour le risque relatif | Faux : la valeur neutre du RR est 1 (mesure multiplicative).
++ 1 pour l'odds ratio | Vrai : mesure multiplicative.
+- 1 pour l'excès de risque | Faux : l'excès de risque est une différence ; sa valeur neutre est 0.
+- 0 pour le hazard ratio | Faux : la valeur neutre du HR est 1.
++ 1 pour le rapport de prévalence | Vrai : mesure multiplicative.
+! Mesures multiplicatives (RR, OR, HR, rapport de prévalence) : valeur neutre 1. Mesures additives (différence, excès de risque) : valeur neutre 0.
+Q On enregistre les décès après remplacement valvulaire aortique au cours de la période postopératoire (J30) chez 890 patients : 160 ont une insuffisance cardiaque gauche (ICG), dont 63 décèdent ; 730 n'en ont pas, dont 170 décèdent (schéma ci-dessous). Quelles sont les propositions exactes ?
++ Le critère de jugement est le décès | Vrai : décès à J30.
++ Le facteur étudié est l'insuffisance cardiaque gauche | Vrai : exposés = ICG, non exposés = sans ICG.
++ Le risque de décès est de 63/160 ≈ 39 % chez les patients avec ICG et de 170/730 ≈ 23 % chez les patients sans ICG | Vrai : risques calculés directement car les patients sont suivis de J0 à J30.
++ Le risque relatif de décès associé à l'ICG est d'environ 1,7 | Vrai : RR = [63/(63 + 97)] / [170/(170 + 560)] = 1,7 : l'ICG est un facteur de risque de décès.
+- L'odds ratio est la mesure d'association à calculer ici | Faux : les patients sont suivis (schéma de cohorte), on calcule directement les risques et le RR ; l'OR (≈ 2,1) surestime le RR car le décès n'est pas rare.
+! Question ouverte du SEPI transformée en QCM d'après la correction du prof. Tableau : ICG 63 décès / 97 en vie ; sans ICG 170 / 560. RR = a/(a + b) ÷ c/(c + d) = 1,7.
+Q Dans une étude cas-cohorte :
++ Les cas sont comparés à un échantillon de la cohorte au départ | Vrai : les témoins forment une sous-cohorte tirée au début du suivi.
++ Le risque relatif peut être calculé | Vrai : la sous-cohorte est représentative de la cohorte initiale.
++ Les témoins sont constitués d'un échantillon d'individus constituant la cohorte au départ | Vrai : c'est la définition de l'étude cas-cohorte.
+- Les témoins sont constitués d'un échantillon d'individus restant dans la cohorte lors de l'apparition du cas | Faux : c'est l'étude cas-témoins nichée dans une cohorte.
++ La temporalité entre l'exposition et la maladie est respectée | Vrai : l'exposition est mesurée au départ de la cohorte.
+! Cas-cohorte : témoins = échantillon de la cohorte au départ. Cas-témoins niché : témoins = sujets encore à risque au moment de chaque cas.
+Q Les études de cohorte rétrospectives :
++ Comprennent 2 groupes d'individus : exposés et non exposés | Vrai : comme toute cohorte.
++ Permettent le calcul du taux d'incidence | Vrai : on reconstitue le suivi depuis le passé jusqu'au présent.
+- Présentent une taille d'échantillon inférieure par rapport à une étude de cohorte prospective | Faux : la taille ne dépend pas du caractère rétrospectif ; l'avantage est une durée d'étude et un coût moindres.
+- Sont adaptées à l'étude des maladies rares | Faux : les maladies rares relèvent des études cas-témoins.
++ Sont adaptées lorsque le temps d'induction d'une maladie est long | Vrai : la cohorte a été constituée dans le passé, on n'attend pas la survenue de la maladie.
+! Cohorte historique : constituée dans le passé, « suivi » jusqu'au présent. Inconvénient : dépend des informations disponibles dans les dossiers.
+Q Pour étudier la relation entre la consommation de graisse alimentaire et le risque de cancer du sein, on étudie la mortalité par cancer du sein en 1965 d'une quarantaine de pays des cinq continents en fonction du niveau de consommation de graisse par habitant la même année, estimée à partir des chiffres des ventes par catégorie d'aliments dans chaque pays (figure ci-dessous). Quelles sont les propositions exactes ?
++ Il s'agit d'une étude écologique | Vrai : les données sont agrégées au niveau des pays ; avantage : disponibilité des données, facilité de réalisation.
++ L'unité d'analyse est le pays | Vrai : pas de données individuelles.
+- La mortalité par cancer du sein est un bon indicateur de l'incidence du cancer du sein | Faux : la mortalité ne reflète pas uniquement l'incidence (elle dépend aussi de la survie, donc du diagnostic et du traitement).
++ L'étude explore l'existence d'une relation dose-effet | Vrai : la consommation de graisse est de niveau différent selon les pays.
+- Cette étude permet de conclure à une relation causale entre la consommation de graisse et le cancer du sein | Faux : les facteurs de confusion ne sont pas pris en compte, et une association entre pays ne reflète pas forcément l'association individuelle (biais écologique).
+! Question ouverte du SEPI transformée en QCM d'après la correction du prof : étude écologique, unité = pays, mortalité ≠ incidence, relation dose-effet oui, facteurs de confusion non, causalité non.
+Q Dans une étude écologique, le biais d'agrégation :
+- Survient lorsque l'exposition est évaluée dans des groupes de grande taille plutôt que dans des groupes de petite taille | Faux : il ne tient pas à la taille des groupes, mais au passage du niveau agrégé au niveau individuel.
++ Survient lorsque des données agrégées sont utilisées pour réaliser des inférences au niveau individuel | Vrai : c'est le biais écologique.
++ Survient lorsque les caractéristiques moyennes du groupe sont attribuées à chacun des individus du groupe | Vrai : l'exposition moyenne d'un pays n'est pas celle de chaque individu.
+- Est un biais de sélection | Faux : il ne vient pas du mode de constitution de l'échantillon mais du niveau d'analyse agrégé.
++ Aboutit à ce qu'une association observée à un niveau agrégé ne reflète pas l'association au niveau individuel | Vrai : c'est sa conséquence.
+! Biais écologique : une association observée entre 2 variables à un niveau agrégé ne représente pas l'association individuelle.
+Q* Vous souhaitez étudier s'il existe une association entre le travail d'un père dans une imprimerie et un risque augmenté de cancer chez les enfants. Quel type d'étude vous semble le plus adapté ?
++ Cas-témoins | Vrai : cas = enfants avec un cancer, témoins = enfants sans cancer ; on compare la fréquence du travail du père en imprimerie (odds ratio). Difficulté : exposition peu fréquente.
+- Cohorte prospective | Faux : la maladie est rare, il faudrait une cohorte d'effectif très important.
+- Cohorte rétrospective | Faux : le recueil repose sur des dossiers existants, sur des conditions de travail anciennes.
+- Transversale | Faux : la maladie est rare, et la temporalité exposition-maladie n'est pas garantie.
+- Essai randomisé | Faux : impossible d'attribuer au hasard une exposition potentiellement nocive (et un métier).
+! Maladie rare (cancer de l'enfant) → étude cas-témoins.
+Q Une étude cas-témoins dont l'objectif était d'estimer l'association entre l'exposition au benzène et la survenue de leucémie retrouve le résultat suivant : OR = 1,4 (IC 95 % : 1,1-1,8). Quelles sont les explications possibles de ce résultat ?
++ Association causale entre l'exposition au benzène et la leucémie | Vrai : une relation statistiquement significative peut traduire une relation causale.
++ Hasard | Vrai : risque α, inflation du risque lors de comparaisons multiples.
++ Biais de sélection | Vrai : il peut créer une association.
+- Manque de puissance statistique | Faux : il explique une différence non significative ; ici l'IC exclut 1.
++ Biais de classement | Vrai : il peut aussi fausser l'association.
+! Relation significative : hasard, biais (sélection, classement), confusion ou relation causale. Différence non significative : puissance insuffisante, manque de spécificité, absence d'effet.
+# DP Mortalité dans deux régions
+@ Voici le nombre de décès par classe d'âge dans la population de 2 régions, et la structure d'âge de la population type mondiale (tableaux ci-dessous).
+% Moyen
+Q Calcul des taux de mortalité bruts dans chacune des 2 régions. Quelles sont les propositions exactes ?
++ Le taux brut de la région A est de 36 712 / 3 962 000 ≈ 0,009266, soit 926,6 pour 100 000 | Vrai : décès totaux / population totale.
++ Le taux brut de la région B est de 9 723 / 723 000 ≈ 0,013448, soit 1 344,8 pour 100 000 | Vrai : décès totaux / population totale.
+- Le taux brut est la somme des taux de mortalité spécifiques par classe d'âge | Faux : c'est la moyenne des taux spécifiques pondérée par la structure d'âge de la population (pour A, la somme vaudrait 0,0633).
+- Le taux brut de la région A est de 926,6 pour 1 000 | Faux : 0,009266 = 926,6 pour 100 000 (9,3 pour 1 000).
+- Le taux brut plus élevé de la région B montre que la mortalité y est plus élevée à âge égal | Faux : le taux brut dépend de la structure d'âge ; les 65 ans et plus représentent 21 % de la population de B contre 12 % de celle de A.
+! Taux brut = décès / population. Il ne permet pas de comparer des populations de structures d'âge différentes.
+Q Calcul des taux de mortalité standardisés sur la population mondiale. Quelles sont les propositions exactes ?
++ Le taux standardisé de la région A est de 649,9 pour 100 000 | Vrai : 0,000776 × 62 000 + 0,006848 × 31 000 + 0,055642 × 7 000 = 48,1 + 212,3 + 389,5.
++ Le taux standardisé de la région B est de 581,3 pour 100 000 | Vrai : 0,000728 × 62 000 + 0,005019 × 31 000 + 0,054373 × 7 000 = 45,1 + 155,6 + 380,6.
++ On applique les taux spécifiques par âge de chaque région à la structure d'âge de la population type mondiale | Vrai : standardisation directe, TIs = Σ Wi × TIi.
+- On applique les taux par âge de la population mondiale à la structure d'âge de chaque région | Faux : c'est la standardisation indirecte (calcul des décès attendus et du SMR).
+- Le taux standardisé de la région B est supérieur à celui de la région A | Faux : 581,3 contre 649,9 pour 100 000.
+! Standardisation directe : taux spécifiques de la population étudiée × effectifs de la population type (100 000 personnes).
+Q Comment peut-on comparer les taux standardisés des 2 régions (A : taux brut 926,6, taux standardisé 649,9 pour 100 000 ; B : taux brut 1 344,8, taux standardisé 581,3 pour 100 000) ?
++ En calculant le rapport des taux standardisés (comparative mortality figure, CMF) : 649,9 / 581,3 = 1,12 | Vrai : c'est le calcul de la correction.
++ À structure d'âge identique, la mortalité de la région A est environ 12 % plus élevée que celle de la région B | Vrai : CMF = 1,12.
+- La mortalité est plus élevée dans la région B, car son taux brut est plus élevé | Faux : le taux brut de B est gonflé par la plus forte proportion de personnes âgées.
+- Le rapport des taux bruts (≈ 0,69) est la mesure adaptée pour comparer les 2 régions | Faux : il dépend des structures d'âge des 2 régions.
+- Deux taux standardisés ne peuvent pas être comparés entre eux | Faux : ils sont comparables s'ils sont standardisés sur la même population type.
+! Question ouverte du SEPI transformée en QCM d'après la correction du prof (CMF = 649,9 / 581,3 = 1,12).

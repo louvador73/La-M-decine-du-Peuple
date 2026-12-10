@@ -1,0 +1,92 @@
+# SQI
+% Moyen
+Q Le tableau ci-dessous montre des taux d'incidence de cancer pour 100 000 personnes par classe d'âge et par année de diagnostic. À sa lecture, il est conclu que le vieillissement n'est pas associé à une augmentation de l'incidence du cancer, mais qu'il pourrait être associé à une diminution de l'incidence. Quelles sont les propositions exactes ?
++ Cette conclusion est fausse : pour chaque cohorte de naissance (lecture du tableau en diagonale), le taux d'incidence augmente avec l'âge | Vrai : par exemple, la cohorte qui a 20-24 ans en 1950 passe de 10 à 44 pour 100 000 quand elle atteint 55-59 ans en 1985.
+- Cette conclusion est juste : pour une même année de diagnostic, les classes d'âge les plus élevées ont les taux d'incidence les plus faibles | Faux : cette lecture transversale compare des personnes de cohortes de naissance différentes ; elle confond l'effet de l'âge et l'effet cohorte.
++ Le taux d'incidence augmente d'une cohorte de naissance à la suivante | Vrai : effet cohorte, les cohortes les plus récentes ont des taux plus élevés à âge égal.
++ En lecture transversale, les taux des classes d'âge élevées sont plus faibles parce qu'ils proviennent de cohortes plus anciennes | Vrai : c'est l'explication donnée par la correction du SEPI.
+- Le tableau ne permet aucune analyse par cohorte de naissance | Faux : année de naissance ≈ année de diagnostic − âge ; on suit une cohorte en lisant le tableau en diagonale.
+! Question ouverte du SEPI transformée en QCM d'après la correction du prof (réponse : « Non »). Analyse transversale ≠ analyse par cohorte : l'incidence augmente avec l'âge dans chaque cohorte, et d'une cohorte à l'autre.
+Q* On souhaite étudier l'évolution de l'incidence du cancer du sein au cours de la période 1990-2019 dans le département de l'Isère. Quel est le modèle statistique adapté pour cette analyse ?
+- Le modèle de Cox | Faux : il analyse des délais de survenue d'un événement avec censures (incidence instantanée, hazard ratio), pas l'évolution de taux d'incidence dans une population.
++ La régression de Poisson | Vrai : la variable dépendante est un nombre de cas (comptage), rapporté aux personnes-années ; on modélise un taux d'incidence.
+- La régression logistique | Faux : elle modélise une variable binaire (malade ou non), la fréquence étant mesurée par un risque.
+- La régression linéaire | Faux : elle modélise une variable quantitative continue.
+- La méta-analyse | Faux : c'est la synthèse quantitative des résultats de plusieurs études.
+! Évolution d'une incidence (nombre de cas, personnes-années) → régression de Poisson, résultat exprimé en Incidence Rate Ratio (IRR).
+Q On souhaite étudier l'évolution de l'incidence du cancer du sein au cours de la période 1990-2019 dans le département de l'Isère. La régression de Poisson suivante est utilisée : TI = exp(α + β1 × Âge + β2 × Année de naissance). Quelles sont les propositions exactes ?
++ L'année de naissance est une variable indépendante | Vrai : c'est une variable explicative du modèle, avec l'âge.
++ Le nombre de cancers du sein est la variable dépendante | Vrai : variable de comptage qui suit une loi de Poisson, rapportée à l'effectif de la population pour modéliser le taux d'incidence.
++ La modélisation comprend un effet cohorte | Vrai : l'année de naissance représente l'effet cohorte.
++ La modélisation de l'effet de l'âge peut se faire par une variable catégorielle | Vrai : classes d'âge codées par k − 1 variables indicatrices, avec une classe de référence.
++ La modélisation de l'effet de l'âge peut se faire par un spline | Vrai : spline cubique restreint, polynômes de degré 3 définis par morceaux entre des nœuds.
+! Variable quantitative dans un modèle : effet log-linéaire, variable catégorielle (indicatrices), polynôme ou polynôme fractionnaire, spline cubique restreint.
+Q La figure ci-dessous montre l'évolution du nombre annuel de cas de cancers du sein in situ et invasifs entre 1990 et 2012 (invasifs : 515 → 951, + 85 % ; in situ : 57 → 124, + 117 %). Quelles sont les explications possibles de cette augmentation du nombre annuel de cas ?
++ Le taux d'incidence du cancer du sein est en augmentation | Vrai : le taux d'incidence est la vitesse de production de nouveaux cas ; s'il augmente, le nombre de cas augmente.
++ La population s'accroît | Vrai : à taux d'incidence constant, plus de personnes à risque donnent plus de nouveaux cas.
++ La population vieillit | Vrai : l'incidence du cancer du sein augmente avec l'âge.
++ L'exposition aux facteurs de risque de cancer du sein est de plus en plus fréquente | Vrai : elle fait varier le taux d'incidence.
++ La pratique du dépistage par mammographie se répand | Vrai : avance au diagnostic (et surdiagnostic) : les cancers sont diagnostiqués plus tôt, en particulier les cancers in situ.
+! Un nombre de cas augmente avec le taux d'incidence, la taille et l'âge de la population, les facteurs de risque et le dépistage.
+Q L'analyse de données de survie peut être réalisée par quelles méthodes ?
++ Par un modèle de Cox | Vrai : il modélise l'incidence instantanée en tenant compte des censures (hazard ratio).
+- Par une régression logistique | Faux : elle ne tient compte ni du délai de survenue ni des censures ; si l'on prend en compte la date de survenue ou des censures, on utilise le modèle de Cox.
+- Par la moyenne des durées de survie | Faux : les durées des sujets censurés sont incomplètes, la moyenne brute est biaisée.
++ Par la méthode de Kaplan-Meier | Vrai : estimation non paramétrique de la fonction de survie avec censures.
+- Par la médiane des durées de survie | Faux : comme la moyenne, la médiane des durées observées ne tient pas compte des censures.
+! Données de survie (délai + censures) : Kaplan-Meier pour décrire, modèle de Cox pour expliquer.
+Q* Le graphique ci-dessous représente le suivi de 10 personnes d'une étude de cohorte (D : décès, C : censure, entre parenthèses le mois). Quelle est l'estimation de la fonction de survie à 3 mois par la méthode de Kaplan-Meier ?
++ 0,788 | Vrai : 1 mois : 1 décès sur 10 à risque → 0,900 ; 2 mois : 1 censure ; 3 mois : 1 décès sur 8 à risque → 0,875 ; survie cumulée 0,900 × 0,875 = 0,788.
+- 0,800 | Faux : 8/10 ignore la censure à 2 mois (le sujet censuré sort de l'effectif à risque).
+- 0,700 | Faux : c'est compter le sujet censuré comme un décès.
+- 0,875 | Faux : c'est seulement la probabilité conditionnelle de survie à 3 mois, il faut la multiplier par la survie cumulée à 1 mois.
+- 0,900 | Faux : c'est la survie cumulée à 1 mois.
+! Kaplan-Meier : à chaque décès, sᵢ = 1 − dᵢ/nᵢ ; survie cumulée = produit des sᵢ ; un sujet censuré quitte l'effectif à risque sans compter comme événement.
+# DP Possession d'un animal et survie
+@ Christopoulos K, Benetou V, Riza E, Pantazis N. Pet ownership and survival of European older adults. Eur J Ageing 2022. Les études sur les animaux de compagnie et la santé sont surtout transversales ; certaines suggèrent un bénéfice (santé mentale, facteurs de risque cardiovasculaire), d'autres des risques (allergies, zoonoses, chutes, morsures). Objectif : étudier l'association entre la possession d'un animal (n'importe lequel, chat, chien, oiseau, poisson) et la mortalité toutes causes, cardiovasculaire et par cancer chez des Européens de 50 ans ou plus. 23 274 participants de 15 pays de l'enquête longitudinale SHARE (Survey of Health, Ageing and Retirement in Europe, débutée en 2004, interrogations tous les 2 ans environ), suivi médian 119 mois : 5 163 décès toutes causes, 1 832 cardiovasculaires, 1 346 par cancer, analysés par des modèles à risques proportionnels de Cox selon la possession d'un animal à l'inclusion. Données de survie : date de naissance et date d'entrée recueillies à l'inclusion ; sortie de l'étude au décès ou par censure à droite (date de la dernière interview) ; date et cause du décès rapportées par un proche, causes recodées en cancer, maladie cardiovasculaire et autres. Exposition : questionnaire écrit à l'inclusion (« Do you currently have one or more of the following pets in your household? » : chien, chat, oiseau, poisson, autre, aucun). Autres variables : démographiques, socio-économiques, mode de vie, informations médicales.
+% Difficile
+Q À propos des modèles rapportés dans le tableau 1 ci-dessous, quelles sont les propositions exactes ?
++ Les événements considérés dans l'analyse sont les décès toutes causes | Vrai : tableau 1 = HR de décès toutes causes.
+- Les décès sont considérés comme des censures | Faux : les décès sont les événements ; les sujets vivants à leur dernière interview sont censurés.
++ Le modèle 1 comprend comme variables indépendantes l'âge, le genre et la possession d'un animal | Vrai : modèle 1 ajusté sur l'âge et le genre.
++ Le modèle 4 est celui qui ajuste sur le plus grand nombre de facteurs de confusion | Vrai : chaque modèle ajoute des variables au précédent.
+- La possession d'un animal augmente significativement le taux d'incidence instantané des décès dans le modèle 4 | Faux : HR = 1,04 (IC 95 % 0,97-1,11), l'IC contient 1.
+! Modèles emboîtés : 1 (âge, genre) ⊂ 2 ⊂ 3 ⊂ 4 ; association significative seulement si l'IC du HR exclut 1.
+Q Le hazard ratio de décès associé à la possession d'un animal est de 1,09 (IC 95 % : 1,03-1,16) dans le modèle 1 et de 1,04 (IC 95 % : 0,97-1,11) dans le modèle 4 (tableau 1 ci-dessous). Ce changement de valeur du hazard ratio peut être expliqué par l'effet :
+- De l'âge | Faux : l'âge est déjà dans le modèle 1, il ne peut pas expliquer le changement entre les modèles 1 et 4.
+- Du genre | Faux : le genre est déjà dans le modèle 1.
++ De l'asthme | Vrai : ajouté dans le modèle 2 (facteur de confusion potentiel : allergies et animaux).
++ Du nombre de pathologies de la personne | Vrai : ajouté dans le modèle 3.
++ Du tabagisme | Vrai : ajouté dans le modèle 4.
+! Le changement d'une mesure d'association entre deux modèles s'explique par les variables ajoutées entre ces modèles (confusion).
+Q L'absence d'association entre la possession d'un animal et les décès toutes causes (tableau 1 ci-dessous) peut être expliquée par :
++ L'existence de facteurs de confusion non pris en compte dans les analyses | Vrai : confusion résiduelle, toujours possible dans une étude observationnelle.
++ L'absence d'association réelle entre la possession d'un animal et les décès toutes causes | Vrai : c'est l'hypothèse la plus simple.
++ Un biais lié à la mesure de l'exposition | Vrai : possession mesurée une seule fois à l'inclusion, alors qu'elle peut changer pendant près de 10 ans de suivi (erreur de classement qui rapproche le HR de 1).
+- Un biais de confusion lié au tabagisme | Faux : le tabac est pris en compte dans le modèle 4.
++ Un manque de puissance statistique | Vrai : une absence de significativité n'est pas une preuve d'absence d'association.
+! Une association non significative : vraie absence d'association, confusion résiduelle, biais de mesure ou manque de puissance.
+Q À propos des modèles rapportés dans le tableau 2 ci-dessous (HR de décès par cause), quelles sont les propositions exactes ?
++ Des modèles différents ont été réalisés pour étudier chaque type de cause de décès | Vrai : un modèle par cause (HR spécifiques de cause, csHR).
+- Le type de cause de décès est une variable indépendante du modèle | Faux : la cause définit l'événement de chaque modèle.
+- Le taux de mortalité instantané par cancer n'est pas significativement supérieur au taux de mortalité instantané par maladies cardiovasculaires | Faux : le tableau ne compare pas les causes entre elles ; chaque HR compare les possesseurs d'un animal aux autres.
+- Posséder un animal n'est pas associé à une augmentation significative de l'incidence des cancers | Faux : l'événement étudié est la mortalité par cancer, pas l'incidence des cancers.
++ L'analyse des décès par cancer a une puissance statistique inférieure à l'analyse des décès toutes causes | Vrai : 1 346 décès par cancer contre 5 163 toutes causes, d'où des IC plus larges.
+! Mortalité par cause : un modèle par cause ; moins d'événements = moins de puissance.
+# DP Survie nette du cancer du sein
+@ Allemani C, et al. Global surveillance of cancer survival 1995-2009: analysis of individual data for 25 676 887 patients from 279 population-based registries in 67 countries (CONCORD-2). Lancet 2015. Pour chaque pays, les auteurs présentent la survie nette à 5 ans standardisée sur l'âge pour chaque cancer. La survie nette est la probabilité cumulée que les patients atteints de cancer survivent un temps donné (par exemple 5 ans) dans la situation hypothétique où le cancer serait la seule cause de décès possible. La figure ci-dessous montre la survie nette à 5 ans des femmes atteintes de cancer du sein au cours de la période 2005-2009, par pays.
+% Difficile
+Q Ce graphique représente :
+- Des survies à 5 ans prenant en compte toutes les causes de décès | Faux : la survie nette ne prend en compte que les décès liés au cancer du sein.
+- La proportion de patientes décédées de cancer du sein à 5 ans | Faux : c'est la proportion de patientes qui ont survécu à 5 ans après élimination des autres causes de décès.
+- Des survies brutes | Faux : ce sont des survies nettes.
++ Des survies standardisées sur l'âge | Vrai : survie nette standardisée sur l'âge.
++ Des survies à 5 ans prenant en compte uniquement les décès liés au cancer du sein | Vrai : c'est la définition de la survie nette.
+! Survie nette = survie si le cancer était la seule cause de décès ; standardisée sur l'âge pour comparer les pays.
+Q Les différences de survie nette à 5 ans constatées entre la France et l'Estonie pourraient être expliquées par :
+- Des différences de structure d'âge des deux populations | Faux : la survie est standardisée sur l'âge.
++ Une participation plus importante de la population française au dépistage du cancer du sein | Vrai : avance au diagnostic, surdiagnostic, diagnostic à des stades plus précoces et baisse de la mortalité par cancer du sein.
+- Davantage de décès par maladies cardiovasculaires dans la population estonienne | Faux : la survie nette élimine les autres causes de décès.
++ Une meilleure prise en charge des cancers du sein en France | Vrai : elle diminue la mortalité par cancer du sein.
++ Davantage de cancers du sein diagnostiqués à des stades précoces en France | Vrai : les traitements sont plus efficaces aux stades précoces.
+! Différences de survie nette entre pays : dépistage (avance au diagnostic, surdiagnostic), stade au diagnostic, qualité de la prise en charge ; pas l'âge (standardisée) ni les autres causes de décès.

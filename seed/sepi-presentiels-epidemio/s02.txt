@@ -1,0 +1,157 @@
+# SQI
+% Moyen
+Q Dans une enquête statistique, les fluctuations d'échantillonnage :
++ Sont inévitables | Vrai : dès que les individus ne sont pas tous identiques, les résultats obtenus fluctuent obligatoirement d'un échantillon à un autre.
+- Sont indépendantes de la taille de l'échantillon | Faux : un échantillon de grande taille est moins sensible aux fluctuations d'échantillonnage, l'estimation est plus proche de la réalité.
++ Éloignent l'estimation (échantillon) du vrai résultat (population cible) dans un sens imprévisible | Vrai : le hasard en est responsable, l'estimation peut être inférieure comme supérieure au vrai résultat.
++ Peuvent être cumulées à un biais de sélection | Vrai : avec une méthode biaisée, les estimations d'un échantillon à l'autre oscillent autour d'un résultat biaisé au lieu d'encadrer le vrai résultat.
+- Ne se produisent que dans les sondages aléatoires simples | Faux : quelle que soit la technique de sondage aléatoire (simple, systématique, stratifié, en grappes…), dès que le hasard intervient, il y a des fluctuations d'échantillonnage.
+! Fluctuations d'échantillonnage : inévitables, d'autant plus faibles que l'échantillon est grand, dans un sens imprévisible ; elles s'ajoutent aux biais éventuels.
+Q La taille moyenne des femmes françaises est de 1,63 m. Une enquête réalisée sur un échantillon représentatif de 500 femmes iséroises donne une moyenne de 1,66 m [IC 95 % : 1,62 m ; 1,70 m]. On peut conclure que :
+- Les femmes iséroises sont statistiquement plus grandes que la moyenne nationale | Faux : la moyenne nationale (1,63 m) est comprise dans l'intervalle de confiance à 95 % ; un autre échantillon aurait pu donner une estimation plus proche de 1,63 m, voire inférieure.
++ La taille moyenne de l'ensemble des femmes iséroises a 95 % de chances de se situer entre 1,62 m et 1,70 m | Vrai : c'est la définition d'un intervalle de confiance à 95 %.
++ Si l'on avait obtenu le même résultat moyen (1,66 m) sur un plus grand échantillon (2 000 femmes), on aurait sans doute pu conclure que les femmes iséroises sont plus grandes que la moyenne nationale | Vrai : √2000 = 2 × √500, l'intervalle passe de ± 4 cm à ± 2 cm (≈ [1,64 ; 1,68]) et n'inclut plus 1,63 m.
+- Si l'on renouvelle la même enquête (tirage aléatoire de 500 femmes iséroises), on obtiendra forcément la même taille moyenne (1,66 m) | Faux : le résultat sera sans doute proche, mais pas forcément identique, à cause des fluctuations d'échantillonnage.
+! IC 95 % d'une moyenne : m ± 1,96 × s/√n ; n au dénominateur : plus n augmente, plus l'intervalle se resserre.
+Q Une étude réalisée sur un échantillon représentatif de 400 étudiants grenoblois estime que 10 % ont une durée de sommeil inférieure à 6 heures par nuit :
++ On peut en déduire que la proportion exacte d'étudiants dormant moins de 6 heures par nuit a 95 % de chances d'être comprise entre 7,1 et 12,9 % (± 2,9 %) | Vrai : p(1 − p)/n = 0,09/400 = 0,000225 ; √0,000225 = 0,015 ; 1,96 × 0,015 = 0,029, d'où [7,1 % ; 12,9 %].
+- Cet intervalle de confiance à 95 % serait plus large si on augmentait la taille de l'échantillon | Faux : augmenter n fiabilise le résultat et resserre l'intervalle (n est au dénominateur).
++ Cet intervalle de confiance à 95 % serait plus large si l'on s'intéressait à un paramètre touchant 50 % de l'échantillon | Vrai : p(1 − p) vaut 0,25 pour p = 0,50 contre 0,09 pour p = 0,10.
+- Cet intervalle de confiance à 95 % serait plus large si l'on s'intéressait à un paramètre touchant 90 % de l'échantillon | Faux : pour p = 0,90, p(1 − p) = 0,09 comme pour p = 0,10 : l'intervalle serait identique.
++ Cet intervalle serait plus large si l'on calculait un intervalle de confiance à 99 % | Vrai : pour augmenter la probabilité d'encadrer la vraie valeur, l'intervalle s'élargit (1,96 devient 2,58).
+! IC 95 % d'un pourcentage : p ± 1,96 × √[p(1 − p)/n]. Il est maximal pour p = 50 % et symétrique entre p et 1 − p.
+Q Un sondage stratifié :
+- Consiste à répartir la population en différentes strates et à sélectionner les individus appartenant à une strate tirée aléatoirement | Faux : la population est répartie en strates (sexe, classes d'âge, CSP…) et l'on tire au sort des individus à l'intérieur de chaque strate.
++ Peut se combiner avec un sondage en grappes et/ou avec un sondage aléatoire simple | Vrai : chaque strate est une sous-population où toutes les techniques de sondage peuvent être appliquées (exemple de l'enquête sur les substances psychotropes dans les collèges et lycées de l'Isère).
+- Est recommandé en cas d'homogénéité du paramètre étudié entre les différentes strates | Faux : il est préconisé quand le paramètre est homogène à l'intérieur des strates et hétérogène entre les strates (la taille selon le sexe, par exemple).
++ Permet d'améliorer la précision du sondage sans augmenter la taille de l'échantillon | Vrai : si la variance est plus faible dans les strates que dans la population, l'intervalle de confiance est plus étroit.
++ Nécessite de connaître le poids de chaque strate dans la population source | Vrai : il faut pondérer le résultat de chaque strate par son poids dans la population pour estimer le résultat global.
+! Sondage stratifié : tirage dans chaque strate, résultat pondéré par le poids des strates (Wh = Nh/N), gain de précision si les strates sont homogènes.
+% Difficile
+Q* Une étude de cohorte a pour objectif d'estimer les facteurs de risque de cancer du poumon. Une première analyse porte sur l'association entre le genre et la survenue de cancer du poumon (tableaux ci-dessous : RR brut global 1,60 ; RR chez les fumeurs 1,00 ; RR chez les non-fumeurs 1,00). Pour cette relation, le tabagisme actif est un facteur :
++ De confusion | Vrai : l'association entre le genre et le cancer du poumon disparaît après ajustement sur le tabac (RR ajusté = 1,00).
+- D'interaction | Faux : les RR des deux strates sont identiques (1,00 et 1,00), l'association ne varie pas selon le tabagisme.
+- Causal | Faux : la question porte sur son rôle dans la relation genre / cancer du poumon, qu'il explique entièrement.
+- Intermédiaire | Faux : le tabagisme n'est pas une étape du chemin causal entre le genre et le cancer.
+- Toutes les autres propositions sont fausses | Faux : le tabac est un facteur de confusion.
+! Facteur de confusion : associé à l'exposition et associé de façon causale à la maladie, sans être une variable intermédiaire ; l'association brute disparaît ou change après ajustement.
+Q* Une étude cas-témoins a pour objectif d'estimer les facteurs de risque de cancer de la vessie. L'analyse porte sur l'association entre le type de tabac (brun ou blond) et le cancer de la vessie (tableaux ci-dessous : OR brut global 1,9 ; OR chez les sujets qui inhalent 2,4 ; OR chez ceux qui n'inhalent pas 1,1 ; p d'interaction = 0,04). L'inhalation de la fumée est un facteur :
+- De confusion | Faux : les OR diffèrent selon la strate, ce n'est pas une simple correction de l'OR brut.
++ D'interaction | Vrai : OR₁ ≠ OR₂ avec un test d'interaction significatif ; interaction quantitative car les 2 OR sont > 1.
+- Causal | Faux : on étudie son rôle de modificateur de l'association type de tabac / cancer de la vessie.
+- Intermédiaire | Faux : l'inhalation n'est pas une étape entre le type de tabac et le cancer dans ce raisonnement.
+- Toutes les autres propositions sont fausses | Faux : l'inhalation est un facteur d'interaction.
+! Interaction : l'association varie selon la valeur d'un 3e facteur (test d'interaction significatif). Quantitative si les 2 OR sont du même côté de 1, qualitative si l'un est < 1 et l'autre > 1.
+Q* Une étude cas-témoins a pour objectif d'estimer les facteurs de risque de fibrose pulmonaire. L'analyse porte sur l'association entre le tabagisme et la fibrose pulmonaire, selon le genre et la présence d'une exposition professionnelle (tableau ci-dessous ; test d'interaction exposition professionnelle / pas d'exposition : hommes p < 0,05, femmes p > 0,05). Dans la relation entre le tabagisme et la fibrose pulmonaire chez les hommes, l'exposition professionnelle constitue un facteur :
+- De confusion | Faux : l'OR du tabac diffère selon la strate d'exposition, avec un test d'interaction significatif.
+- Intermédiaire | Faux : elle ne se situe pas sur le chemin causal entre tabac et fibrose.
++ D'interaction | Vrai : chez les hommes, OR du tabac 1,97 sans exposition professionnelle et 4,63 avec (p < 0,05) : interaction quantitative.
+- Causal | Faux : la question porte sur la modification de l'effet du tabac.
+- Toutes les autres propositions sont fausses | Faux : l'exposition professionnelle est un facteur d'interaction chez les hommes.
+! Chez les femmes, OR identiques (1,10 et 1,10) : pas d'interaction. Chez les exposés professionnellement, le genre est aussi un facteur d'interaction (4,63 contre 1,10).
+% Moyen
+Q* Une étude montrait une association entre la durée d'allaitement maternel et le développement cognitif plus marquée chez les enfants prématurés que chez les enfants nés à terme. Quelle expression qualifie ce phénomène ?
+- Un biais | Faux : un biais est une erreur systématique dans l'estimation d'un paramètre.
+- Un facteur de confusion | Faux : un facteur de confusion est associé à la fois à l'exposition et au critère de jugement, il fausse l'association globale.
++ Une interaction | Vrai : l'association varie quantitativement selon la prématurité.
+- Un sur-ajustement | Faux : c'est un ajustement sur une variable qui n'aurait pas dû l'être (variable intermédiaire, par exemple).
+- Toutes les autres propositions sont fausses | Faux : il s'agit d'une interaction.
+! Interaction : l'association entre l'exposition et le critère de jugement varie qualitativement ou quantitativement selon la valeur du facteur d'interaction.
+Q Dans une étude cas-témoins, on souhaite limiter un biais de confusion potentiel lié à l'âge et au sexe. Il est possible de :
+- Tirer au sort les témoins dans la population générale | Faux : le tirage au sort qui contrôle la confusion est la randomisation de l'exposition, possible seulement en situation expérimentale ; tirer les témoins au hasard ne rend pas comparables l'âge et le sexe des cas et des témoins.
++ Restreindre la population pour une classe d'âge et de sexe prédéfinie | Vrai : restriction (limite la portée de l'étude à la sous-catégorie étudiée).
++ Apparier sur l'âge et le sexe | Vrai : un témoin de même âge et de même sexe pour chaque cas ; on ne peut plus étudier le lien entre ces facteurs et la maladie.
++ Réaliser une modélisation au moment de l'analyse statistique | Vrai : ajustement par un modèle multivarié.
+- Toutes les autres propositions sont fausses | Faux : plusieurs méthodes conviennent.
+! Limiter la confusion : tirage au sort (expérimental), restriction, appariement (attention au sur-appariement), stratification, modélisation.
+Q Pour limiter les biais de classement dans une étude cas-témoins portant sur l'association cancer / expositions chimiques, il est possible de :
+- Recueillir les expositions lors d'entretiens semi-directifs | Faux : cela introduit un biais de subjectivité ; biais de classement différentiel possible (les cas se souviennent mieux, les enquêteurs peuvent insister davantage avec les cas).
++ Évaluer les expositions à partir de la description détaillée de l'histoire professionnelle des sujets | Vrai : cela limite le biais de mémorisation.
++ Recueillir les expositions en aveugle du statut cas / témoins | Vrai : l'enquêteur n'est pas influencé, cela limite le biais de classement différentiel.
++ Recueillir les expositions à partir de questionnaires standardisés déjà testés et validés | Vrai : cela limite le biais de classement non différentiel.
+! Biais de classement : procédure standardisée, recueil en aveugle, outils validés, histoire professionnelle détaillée.
+# DP Complications des pneumonies de l'enfant
+@ Une étude porte sur les complications suppuratives (pleurésies, abcès) des pneumonies de l'enfant. En 2004, les dossiers d'enfants hospitalisés pour une pneumonie communautaire de 1995 à 2003 sont étudiés : 767 dossiers d'enfants. Recueil de l'apparition d'une complication dans le suivi : pneumonie compliquée 90, non compliquée 677. Recueil des données démographiques et cliniques, bactériologiques, et des traitements avant l'hospitalisation. Résultats concernant les traitements reçus avant l'hospitalisation : tableau ci-dessous.
+% Moyen
+Q* Il s'agit d'une étude :
+- De cohorte prospective | Faux : les dossiers sont étudiés en 2004 pour des hospitalisations de 1995 à 2003.
+- Cas-témoins | Faux : les enfants ne sont pas sélectionnés selon la survenue de la complication.
+- Exposé non exposé | Faux : les enfants ne sont pas sélectionnés selon une exposition.
++ Pronostique | Vrai : un groupe de sujets ayant une pathologie précise (pneumonie) est suivi pour comparer la fréquence d'un événement (complication) selon des facteurs pronostiques.
+- De cohorte rétrospective | Faux : la réponse retenue par la correction est l'étude pronostique.
+! Étude pronostique : sujets atteints d'une même maladie, recueil des facteurs pronostiques, comparaison de la survenue des complications ou des décès.
+Q L'association entre l'aminopénicilline et la survenue de complications en analyse univariée (OR = 2,07 ; IC 95 % : 1,29-3,32) :
+- Est statistiquement significative car l'intervalle de confiance ne contient pas la valeur 0 | Faux : elle est significative car l'IC ne contient pas 1, valeur neutre de l'OR.
++ Peut être due au hasard | Vrai : risque α, fluctuations d'échantillonnage.
+- Peut être liée à un manque de puissance de l'étude | Faux : un manque de puissance explique une association non significative.
++ Peut traduire une vraie relation entre la prise d'aminopénicilline et la complication | Vrai : c'est l'une des explications possibles.
++ Peut être liée à un facteur de confusion | Vrai : en multivarié, l'OR ajusté devient 1,57 (0,91-2,72), non significatif.
+! Une association significative peut traduire une vraie relation, être due au hasard, à un facteur de confusion ou à un biais (sélection, information).
+Q Les résultats concernant l'association entre l'ibuprofène et la survenue de complications (analyse univariée : OR = 3,35 ; IC 95 % : 2,08-5,38 ; analyse multivariée : ORa = 2,57 ; IC 95 % : 1,51-4,35) :
++ Signifient que la prise d'ibuprofène est indépendamment associée à la survenue de complications | Vrai : l'association persiste après ajustement sur les autres variables du modèle.
++ Peuvent être dus au hasard | Vrai : un risque α persiste toujours.
+- Permettent de retenir que la prise d'ibuprofène est une cause de complication | Faux : une association, même ajustée, ne suffit pas ; il faut argumenter la causalité (critères de Hill).
+- Éliminent la possibilité de facteur de confusion | Faux : seuls les facteurs mesurés et inclus dans le modèle sont pris en compte.
+- Toutes les propositions sont fausses | Faux : A et B sont justes.
+! L'énoncé projeté pendant le SEPI donnait OR = 2,07 en univarié (chiffre de l'aminopénicilline) ; le tableau de l'article donne 3,35 pour l'ibuprofène, sans changement pour la réponse.
+Q La prise d'ibuprofène avant l'hospitalisation est associée à la survenue des complications suppuratives : OR ajusté = 2,57 (IC 95 % : 1,51-4,35). Quels sont, parmi les critères de causalité internes à l'étude, ceux qui sont vérifiés dans l'énoncé ?
+- Respect de la séquence temporelle | Faux : la prise d'ibuprofène peut être la conséquence des premiers symptômes de la complication (biais protopathique, causalité inversée) ; la temporalité n'est pas établie.
+- Force de l'association | Faux : un OR de 2,57 est une association modérée.
+- Existence d'une relation dose-effet | Faux : l'énoncé ne donne pas de résultat selon la dose.
+- Cohérence de l'étude (= absence de biais) | Faux : étude rétrospective sur dossiers, biais possibles.
++ Toutes les autres propositions sont fausses | Vrai : réponse de la correction.
+! Critères de Hill internes : séquence temporelle (obligatoire), force de l'association, relation dose-effet, cohérence de l'étude (absence de biais de sélection, de classement, de confusion).
+Q Les auteurs signalent dans la discussion que cette association a été décrite dans une étude américaine (OR = 4 ; IC 95 % : 2,5-6,5) et que l'ibuprofène a été impliqué dans la survenue de fasciites nécrosantes compliquant une varicelle. Sur quel(s) critère(s) de causalité externe(s) à l'étude s'appuie cette argumentation ?
++ Constance de l'association | Vrai : l'association est retrouvée dans une autre étude, ailleurs.
+- Plausibilité biologique | Faux : aucun mécanisme d'action n'est proposé.
+- Preuve expérimentale | Faux : aucun modèle expérimental n'est cité.
++ Analogie | Vrai : l'association ressemble à une autre (fasciites nécrosantes compliquant une varicelle).
+- Toutes les propositions sont fausses | Faux : A et D sont justes.
+! Critères de Hill externes : constance, plausibilité biologique, preuve expérimentale, analogie.
+# DP Contraceptifs oraux et cancer du col
+@ Une étude a pour but d'étudier la relation entre l'utilisation de contraceptifs oraux et la survenue de cancer du col de l'utérus. Tous les cas de cancer du col enregistrés au sein du registre du cancer de l'Isère en 2014 sont sélectionnés : 583 cancers in situ et 293 cancers invasifs. À partir d'un recensement effectué en Isère, 938 témoins sont sélectionnés. Interrogatoire entre le 01/03/2016 et le 30/06/2016 sur l'histoire reproductive, la contraception et les habitudes sexuelles.
+% Moyen
+Q* De quel type d'étude s'agit-il ?
+- Descriptive | Faux : elle étudie une relation entre une exposition et une maladie (visée étiologique).
+- De cohorte | Faux : les sujets sont sélectionnés selon la maladie, pas selon l'exposition.
++ Cas-témoins | Vrai : cas de cancer du col comparés à des témoins sur leur exposition aux contraceptifs oraux.
+- De survie | Faux : il n'y a pas de suivi jusqu'à un événement.
+- Aucune de ces réponses n'est juste | Faux : c'est une étude cas-témoins.
+! Cas-témoins : sujets sélectionnés selon la maladie (cas de cancer du col du registre, témoins du recensement), puis comparaison de l'exposition passée.
+Q À propos du mode de sélection des cas, quelles sont les propositions exactes ?
++ Un registre enregistre de façon exhaustive tous les cas incidents dans une zone géographique donnée | Vrai : c'est la définition d'un registre.
++ Le registre est une source non biaisée pour sélectionner les cas d'une enquête cas-témoins à recrutement géographique | Vrai : tous les cas de la zone sont recensés.
+- Le recrutement hospitalier des cas est préférable au registre | Faux : sans registre, on recourt souvent au recrutement hospitalier, mais l'inclusion dépend alors de la probabilité d'admission dans les services participants.
+- Les cas d'un registre sont forcément des cas prévalents | Faux : un registre enregistre les cas incidents ; c'est le délai avant l'interrogatoire qui pose problème ici.
+- Le registre ne permet pas de recruter des témoins issus de la même population | Faux : les témoins sont ici issus d'un recensement de la même zone géographique.
+! Question ouverte du SEPI transformée en QCM d'après la correction du prof.
+Q À propos des cas et des témoins :
+- Les cas sont des cas incidents | Faux : sélectionnés dans le registre en 2014 mais interrogés 2 ans plus tard, les cas étaient malades avant d'être inclus.
++ Les cas sont des cas prévalents | Vrai : ce sont des sujets malades avant leur inclusion, un sous-groupe de cas incidents sélectionné par la survie (biais de survie sélective).
++ Les témoins sont issus de la même population que les cas | Vrai : recensement effectué en Isère, comme le registre.
+- Les témoins ne sont pas issus de la même population que les cas | Faux : même zone géographique.
+! Cas incidents : inclus au moment où ils deviennent malades. Cas prévalents : malades avant leur inclusion, sélectionnés par la survie.
+Q Le tableau ci-dessous indique les raisons pour lesquelles les interrogatoires n'ont éventuellement pas été pratiqués. Quelles sont les propositions exactes ?
++ La proportion de décès est beaucoup plus importante dans le groupe des cancers invasifs | Vrai : 19,1 % contre 0,2 % chez les cancers in situ.
++ Ce résultat n'est pas surprenant, car il s'agit des cas les plus graves | Vrai : les cancers invasifs ont un moins bon pronostic.
++ Un biais de sélection est possible si les cas décédés diffèrent des autres cas quant à l'exposition | Vrai : par exemple, si la prise de contraceptifs oraux augmente les décès par maladie thrombo-embolique, leur utilisation sera sous-estimée dans le groupe des cancers invasifs.
+- Les décès entraînent toujours un biais de sélection | Faux : si les cas décédés ne diffèrent pas des autres quant à l'exposition, il n'y a pas de biais.
+- Les non-réponses n'entraînent jamais de biais quand les sujets ont seulement refusé ou n'ont pas été contactés | Faux : quelle qu'en soit la raison (non contactés, incapables de répondre, refus), il y a biais si les sujets inclus diffèrent de l'ensemble des sujets éligibles.
+! Question ouverte du SEPI transformée en QCM d'après la correction du prof : biais lié aux non-réponses.
+# DP Cohorte des travailleurs exposés au bitume
+@ Étude de cohorte sur la mortalité par cancer parmi les travailleurs exposés au bitume. Inclusion des ouvriers ou agents de maîtrise présents en 1979 ou embauchés ultérieurement pour une durée d'au moins 6 mois dans deux compagnies de travaux publics. Inclusion des seuls salariés de nationalité française, car il est difficile de retrouver le statut vital et la cause de décès des personnes retournant dans leur pays d'origine. Suivi jusqu'en 1996 : mesure de l'association entre l'exposition aux fumées et la mortalité par cancer. Comparaison à la mortalité des hommes en population générale.
+% Difficile
+Q L'exclusion des professionnels étrangers peut-elle introduire un biais de sélection ? Quelles sont les propositions exactes ?
+- Oui, car leur exclusion est liée à leur statut vital | Faux : l'exclusion se fait sur la nationalité, à l'inclusion, pas d'après le statut vital.
++ Leur exclusion peut réduire le niveau d'exposition aux fumées de bitume dans la cohorte si les étrangers occupent plus souvent des postes à forte exposition | Vrai : cela entraîne une perte de puissance.
++ Il y a biais de sélection seulement si les travailleurs étrangers ont un risque de cancer différent de celui des travailleurs français à exposition équivalente | Vrai : les travailleurs français ne seraient alors pas représentatifs de l'ensemble des travailleurs.
+- L'exclusion d'un sous-groupe introduit toujours un biais de sélection | Faux : une restriction ne biaise l'association que si elle est liée à la fois à l'exposition et au risque de la maladie.
+- Leur exclusion rend la cohorte plus représentative de la population générale | Faux : l'objectif est d'avoir un suivi complet ; la représentativité de la population générale n'est pas en jeu.
+! Question ouverte du SEPI transformée en QCM d'après la correction du prof.
+Q Comment expliquer les résultats du tableau ci-dessous (SMR par rapport à la population générale masculine) ?
++ Les SMR inférieurs à 1 traduisent un effet du travailleur sain (healthy worker effect) | Vrai : les personnes en meilleure santé sont sélectionnées pour occuper un poste.
++ La sélection à l'embauche, et au cours de la vie professionnelle, explique un risque de maladie ou de décès inférieur à celui de la population générale | Vrai : c'est la définition de l'effet du travailleur sain.
+- L'exposition au bitume protège contre le décès | Faux : les non-exposés ont même un SMR toutes causes plus bas (0,76 contre 0,90) ; le SMR < 1 vient de la comparaison à la population générale.
+- La population générale est le groupe de référence idéal pour une cohorte professionnelle | Faux : elle comprend des personnes malades ou incapables de travailler ; un groupe de travailleurs non exposés est une meilleure référence.
+- Le SMR des travailleurs exposés au bitume pour les décès par cancer est significativement supérieur à 1 | Faux : 0,93 (IC 0,72-1,18), l'IC contient 1.
+! Question ouverte du SEPI transformée en QCM d'après la correction du prof : healthy worker effect.
