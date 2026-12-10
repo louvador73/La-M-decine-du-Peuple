@@ -15,4 +15,4 @@ Source : Drive « Méthodologie en recherche épidémiologique » (tutorat AEBG,
   modèles de prédiction (Renaud, Crit Care 2009, 6 questions), revue systématique et méta-analyse (Willi, JAMA 2007, 13 questions),
   score de propension (Labarère, Arch Intern Med 2007, 8 questions, réponses d'étudiant sur le PDF, article dans le dossier).
 
-Tag SEPI (10/12, demande de Lounis) : toutes ces questions sont sous le seul SEPI « Épidémio · SEPI présentiel » (affiché « SEPI présentiel ») ; le numéro du SEPI est dans le Chapitre « SEPI présentiel n ». Pour un prochain import : 3e argument `"Épidémio · SEPI présentiel"` au lieu de `"Épidémio · SEPI n"`.
+Tag SEPI (10/12) : un tag par SEPI, « Épidémio · SEPI n » (affiché « SEPI n »), comme à l'import. Une fusion en un seul tag a été annulée à la demande de Lounis.
