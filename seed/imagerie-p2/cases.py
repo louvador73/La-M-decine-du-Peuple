@@ -6,6 +6,8 @@ DIG = "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'apparei
 OS = "Cours rédigé « Sémiologie radiologique de l'os » (Dr Reymond)"
 SEPI5 = "SEPI 5 présentiel de dig, cas clinique"
 SEPIL = "SEPI 1 présentiel de loco, radio-anatomie et sémiologie de l'os (Pr Kastler)"
+SEPIL3A = "SEPI 3 présentiel de loco, rhumatologie (retranscription 2025, dossier archives)"
+SEPIL4A = "SEPI 4 présentiel de loco, traumatologie du genou (retranscription 2025, dossier archives)"
 
 CASES = [
  # --- SEPI 5 présentiel (cas clinique : M. G.F., 75 ans, altération de l'état général) ---
@@ -195,6 +197,15 @@ CASES = [
       targets=[(105,275,25,30)], title="Fracture des processus épineux cervicaux", source=SEPIL,
       prompt="Pointe la fracture.",
       caption="Scanner du rachis cervical, reconstruction sagittale (patient de 67 ans, chute à skis, tétraparésie). En arrière des corps vertébraux, les processus épineux sont fracturés en plusieurs fragments. Le scanner analyse l'os et les fractures ; le canal et la moelle se voient mal au scanner et s'étudient en IRM."),
+ # --- Archives : SEPI 3 et 4 présentiels de loco (retranscriptions 2025) ---
+ dict(id="arch-gonarthrose", ue="loco", mod="Radiographie", theme="Genou", src="a3sp1/i-015-029", crop=(1140,560,1450,990), sat=255,
+      targets=[(1265,755,75,42)], title="Gonarthrose stade IV", source=SEPIL3A,
+      prompt="Pointe l'interligne articulaire détruit.",
+      caption="Radiographie du genou de face, dernier stade d'une série « Gonarthrose stade I à IV » montrée par le prof. Au stade IV, l'interligne fémoro-tibial a disparu : pincement complet, avec un os sous-chondral remanié et condensé. Aux stades précoces, le pincement est focalisé (un seul compartiment) et on peut voir des géodes. Les signes radiologiques de l'arthrose : pincement de l'interligne, ostéophytes, condensation sous-chondrale, géodes."),
+ dict(id="arch-luxation-genou", ue="loco", mod="TDM", theme="Genou", src="a4sp2/i-003-006", crop=(2390,830,3210,1960), sat=255,
+      erase=[(2795,1180,2925,1228)], targets=[(2745,1205,60,45)], title="Luxation du genou : lésion de l'artère poplitée", source=SEPIL4A,
+      prompt="Pointe la lésion artérielle.",
+      caption="Angioscanner du genou après une luxation. L'artère poplitée, bien opacifiée au-dessus du genou, perd brutalement son calibre et son opacification à hauteur du genou (le prof avait fléché cet endroit) : lésion de l'artère poplitée. Une luxation du genou est une urgence vasculaire : examiner « peau, pouls, nerfs ». Le pouls conditionne la suite, mais des pouls distaux restent présents dans 10 % des lésions intimales de l'artère poplitée : l'angioscanner est indispensable."),
 ]
 
 # Planches « Quelle structure observe-t-on ? » (SEPI 1 présentiel de loco).

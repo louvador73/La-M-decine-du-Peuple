@@ -1248,5 +1248,45 @@
     0.0723
    ]
   ]
+ },
+ {
+  "id": "arch-gonarthrose",
+  "ue": "loco",
+  "mod": "Radiographie",
+  "theme": "Genou",
+  "title": "Gonarthrose stade IV",
+  "prompt": "Pointe l'interligne articulaire détruit.",
+  "caption": "Radiographie du genou de face, dernier stade d'une série « Gonarthrose stade I à IV » montrée par le prof. Au stade IV, l'interligne fémoro-tibial a disparu : pincement complet, avec un os sous-chondral remanié et condensé. Aux stades précoces, le pincement est focalisé (un seul compartiment) et on peut voir des géodes. Les signes radiologiques de l'arthrose : pincement de l'interligne, ostéophytes, condensation sous-chondrale, géodes.",
+  "source": "SEPI 3 présentiel de loco, rhumatologie (retranscription 2025, dossier archives)",
+  "w": 310,
+  "h": 430,
+  "targets": [
+   [
+    0.4032,
+    0.4535,
+    0.2419,
+    0.0977
+   ]
+  ]
+ },
+ {
+  "id": "arch-luxation-genou",
+  "ue": "loco",
+  "mod": "TDM",
+  "theme": "Genou",
+  "title": "Luxation du genou : lésion de l'artère poplitée",
+  "prompt": "Pointe la lésion artérielle.",
+  "caption": "Angioscanner du genou après une luxation. L'artère poplitée, bien opacifiée au-dessus du genou, perd brutalement son calibre et son opacification à hauteur du genou (le prof avait fléché cet endroit) : lésion de l'artère poplitée. Une luxation du genou est une urgence vasculaire : examiner « peau, pouls, nerfs ». Le pouls conditionne la suite, mais des pouls distaux restent présents dans 10 % des lésions intimales de l'artère poplitée : l'angioscanner est indispensable.",
+  "source": "SEPI 4 présentiel de loco, traumatologie du genou (retranscription 2025, dossier archives)",
+  "w": 820,
+  "h": 1130,
+  "targets": [
+   [
+    0.4329,
+    0.3319,
+    0.0732,
+    0.0398
+   ]
+  ]
  }
 ]
