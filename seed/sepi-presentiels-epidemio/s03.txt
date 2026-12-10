@@ -1,0 +1,104 @@
+# SQI
+% Moyen
+Q Une analyse multivariée est réalisée dans une étude cas-témoins pour prendre en compte :
+- Un biais de sélection des témoins | Faux : un biais de sélection ne se corrige pas par l'analyse ; il se prévient dans la constitution des groupes.
+- Un biais de mémorisation | Faux : c'est un biais de classement, il se prévient au recueil (procédure standardisée, aveugle).
++ Un facteur de confusion | Vrai : l'analyse multivariée estime l'association entre une exposition et une maladie en ajustant sur un ou plusieurs facteurs de confusion.
+- Une erreur de mesure sur le critère de jugement principal | Faux : c'est un biais de classement, non corrigé par l'ajustement.
+- Un appariement des cas et des témoins | Faux : l'appariement est une méthode de prise en compte de la confusion au moment du recrutement ; il impose une analyse appariée, mais ce n'est pas ce que l'analyse multivariée « prend en compte ».
+! Facteur de confusion : associé à l'exposition, associé de façon causale à la maladie, pas variable intermédiaire. Exemple : tabagisme dans la relation café / cancer du poumon.
+Q Le modèle logistique peut être utilisé lorsque :
++ Les variables indépendantes sont continues | Vrai : les variables explicatives peuvent être quantitatives.
+- La variable dépendante est continue | Faux : on utilise alors une régression linéaire.
++ Les données sont issues d'une étude cas-témoins | Vrai : le modèle estime des OR, calculables dans une étude cas-témoins.
++ La variable dépendante est dichotomique | Vrai : malade / non malade (ou décès / vivant).
++ Les variables indépendantes sont catégorielles | Vrai : codées en variables indicatrices.
+! Régression logistique : variable dépendante binaire, variables indépendantes quantitatives ou qualitatives.
+Q Le modèle logistique est largement utilisé en épidémiologie car :
++ Il est basé sur la fonction logistique, qui est comprise entre 0 et 1 | Vrai : 0 ≤ f(z) ≤ 1, il décrit une probabilité (le risque de maladie), ce qui n'est pas toujours vrai pour d'autres modèles.
+- La forme de la fonction logistique est linéaire | Faux : elle est sigmoïde (en S), proche de 0 puis de 1 aux extrémités.
++ Il permet de calculer la probabilité de maladie pour des valeurs données des variables indépendantes dans une étude de cohorte sans perdus de vue | Vrai : une fois α et les βi estimés, on calcule le risque prédit.
+- Il permet de calculer la probabilité de maladie à partir des données d'une étude cas-témoins | Faux : l'estimation de α nécessite de connaître la proportion de malades dans la population ; elle n'est pas valide en cas-témoins (les βi, et donc les OR, restent valides).
++ Il permet de prendre en compte des facteurs de confusion | Vrai : c'est un modèle multivarié.
+! α : estimation valide en cohorte seulement (risque prédit). βi : OR, calculables pour les études avec suivi, cas-témoins et transversales.
+Q Le modèle logistique :
++ Peut s'écrire sous la forme P(X) = 1 / {1 + exp[−(α + Σ βi Xi)]} | Vrai : forme logistique.
++ Peut s'écrire sous la forme logit P(X) = α + Σ βi Xi | Vrai : forme logit, ln de l'odds de développer la maladie, ln[P(X)/(1 − P(X))].
++ Permet de calculer l'odds ratio comparant 2 groupes de variables X par l'expression exp[Σ βi (X1i − X0i)] | Vrai : rapport des odds des deux profils.
++ Permet de calculer l'OR d'une variable Xi par l'expression exp(βi) à partir du modèle logit P(X) = α + Σ βi Xi | Vrai : OR associé à une augmentation d'une unité de Xi, les autres variables fixées.
+- Permet d'analyser des données de survie comportant des perdus de vue | Faux : il ne tient compte ni du délai de survenue ni des censures ; on utilise le modèle de Cox.
+! Forme logit : ln odds = α + Σ βi Xi ; OR = exp(βi).
+% Facile
+Q* Le tableau ci-dessous présente la conclusion d'un test statistique en fonction de la réalité. La formule de la puissance statistique est :
+- α | Faux : c'est le risque de première espèce (rejeter H0 alors qu'elle est vraie).
+- β | Faux : c'est le risque de deuxième espèce (ne pas rejeter H0 alors que H1 est vraie).
+- 1 − α | Faux : c'est la probabilité de ne pas rejeter H0 quand elle est vraie.
++ 1 − β | Vrai : probabilité de rejeter H0 quand H1 est vraie (mettre en évidence une association qui existe).
+- α + β | Faux : cette somme n'a pas de signification particulière.
+! H0 : OR = 1 (absence d'association) ; H1 : OR ≠ 1. Puissance = 1 − β.
+% Moyen
+Q En considérant un test de comparaison de moyennes sur 2 échantillons indépendants, la puissance statistique augmente avec :
++ Le risque d'erreur alpha | Vrai : α ↑ → Zα/2 ↓ → Z1−β ↓ → puissance ↑.
+- La variance du paramètre à estimer | Faux : σ² ↑ → puissance ↓.
++ Le nombre de sujets de l'étude | Vrai : n1 et n2 ↑ → puissance ↑ (meilleure puissance pour des effectifs égaux dans les deux groupes).
++ L'écart des valeurs théoriques comparées | Vrai : plus l'écart est grand, plus il est facile à mettre en évidence.
+- La réalisation d'un test bilatéral au lieu d'un test unilatéral | Faux : le test unilatéral a une meilleure puissance (Zα = 1,645 au lieu de Zα/2 = 1,96).
+! La puissance augmente avec α, n, l'écart à détecter et un test unilatéral ; elle diminue quand la variance augmente.
+Q La maximisation de la puissance statistique lors de la conception du protocole d'une étude cas-témoins implique :
+- Une grande hétérogénéité des cas | Faux : on recherche au contraire l'homogénéité des sujets (écart maximal, variance minimale).
+- Une faible fréquence de l'exposition chez les cas | Faux : pour un OR donné, le nombre de sujets nécessaires est minimal quand la fréquence de l'exposition est proche de 50 %.
++ De prendre en compte les facteurs de confusion lors de l'analyse | Vrai : cela réduit la variabilité de la variable de santé (appariement, stratification, ajustement).
++ De minimiser les valeurs manquantes | Vrai : elles entraînent biais et perte de puissance.
++ D'augmenter le nombre de sujets | Vrai : influence directe sur la puissance.
+! Puissance : population homogène et sensible à l'exposition, proportion d'exposés suffisante, prise en compte de la confusion, mesures sans biais de classement, effectifs suffisants et équilibrés, peu de valeurs manquantes.
+# DP Facteurs associés à un faible poids de naissance
+@ Une étude cas-témoins est réalisée pour déterminer quels sont les facteurs associés à un faible poids de naissance. Variables étudiées : low = poids de naissance inférieur à 2 500 g ; age = âge de la mère à la naissance ; lwt = poids de la mère avant la grossesse (livres) ; smoke = tabagisme ; ptl = antécédent de travail précoce ; ht = antécédent d'hypertension ; ui = présence d'irritabilité utérine. Résultats de la régression logistique (sortie du logiciel ci-dessous).
+% Moyen
+Q À propos du modèle logistique défini par la variable dépendante « poids de naissance inférieur à 2 500 g » et les variables indépendantes âge, poids de la mère avant la grossesse, tabagisme, antécédent de travail précoce, antécédent d'hypertension et irritabilité utérine, quelles sont les propositions exactes ?
++ Il s'écrit logit P(low = 1) = α + β1 age + β2 lwt + β3 smoke + β4 ptl + β5 ht + β6 ui | Vrai : forme logit du modèle.
++ Il s'écrit P(low = 1) = 1 / {1 + exp[−(α + β1 age + β2 lwt + β3 smoke + β4 ptl + β5 ht + β6 ui)]} | Vrai : forme logistique.
+- La variable dépendante est le poids de naissance en grammes | Faux : c'est la variable binaire low (< 2 500 g ou non).
+- Un modèle de régression linéaire serait plus adapté | Faux : la variable dépendante est dichotomique.
+- L'odds ratio du tabagisme vaut β3 | Faux : OR = exp(β3).
+! Question ouverte du SEPI transformée en QCM d'après la correction du prof (« Écrivez le modèle logistique »).
+Q D'après les résultats du modèle (tableau ci-dessous), quelles sont les propositions exactes ?
++ Le tabagisme de la mère est associé à un faible poids de naissance : OR = 2,52 (IC 95 % : 1,15-5,52) | Vrai : l'IC ne contient pas 1 (p = 0,021).
++ L'âge n'est pas associé à un faible poids de naissance : OR = 0,97 (IC 95 % : 0,91-1,05) | Vrai : l'IC contient 1 (p = 0,457).
++ L'antécédent d'hypertension est associé à un faible poids de naissance : OR = 6,25 (IC 95 % : 1,61-24,24) | Vrai : p = 0,008.
+- L'antécédent de travail précoce est significativement associé à un faible poids de naissance | Faux : OR = 1,72 (IC 95 % : 0,87-3,39), l'IC contient 1 (p = 0,118).
+- L'irritabilité utérine est significativement associée à un faible poids de naissance | Faux : OR = 2,14 (IC 95 % : 0,87-5,25), p = 0,099.
+! Dans la sortie du logiciel : OR = exp(β), erreur standard de l'OR, test de l'hypothèse OR = 1 (z, p), IC 95 % de l'OR.
+Q* Calculer le risque de faible poids de naissance (< 2 500 g) pour une femme de 40 ans, fumeuse, pesant 100 livres avant la grossesse, présentant un antécédent de travail précoce, un antécédent d'hypertension et une irritabilité utérine :
+- Environ 50 % | Faux : aucun risque ne peut être calculé avec ces données.
+- Environ 90 % | Faux : aucun risque ne peut être calculé avec ces données.
+- Il est égal au produit des OR de chaque facteur | Faux : un produit d'OR n'est pas un risque.
++ Le calcul n'est pas possible, car les données proviennent d'une étude cas-témoins | Vrai : le calcul nécessite de connaître la proportion de malades dans la population de l'étude ; α n'est pas estimé de façon valide.
+- Il est égal à exp(constante) = 1,59 | Faux : la constante n'est pas interprétable dans une étude cas-témoins, et une probabilité ne peut pas dépasser 1.
+! Question ouverte du SEPI transformée en QCM d'après la correction du prof.
+# DP Téléphone portable et tumeurs cérébrales
+@ L'utilisation du téléphone portable augmente depuis les années 1980 ; les expositions aux champs électromagnétiques préoccupent. Étude internationale cas-témoins de l'association entre l'utilisation du téléphone portable et la survenue de tumeurs cérébrales (Cardis E et al. INTERPHONE. Int J Epidemiol 2010;39:675-94). Cas (France) : gliomes et méningiomes diagnostiqués parmi les habitants des agglomérations de Lyon et Paris en 2000-2004. Témoins (France) : tirés des listes électorales, appariés sur l'âge, le sexe et le lieu de résidence. Mesure de l'exposition : questionnaire sur le type de téléphone, la quantification de l'utilisation, le côté… Résultats : tableau ci-dessous.
+% Difficile
+Q Les OR ajustés de l'utilisation régulière du téléphone portable depuis au moins 1 an sont de 0,79 (IC 95 % : 0,68-0,91) pour le méningiome et de 0,81 (IC 95 % : 0,70-0,94) pour le gliome. Quelle est votre conclusion ?
++ L'OR brut du méningiome est d'environ 0,87 | Vrai : (1 262/1 488) / (1 147/1 174) = 0,87.
+- L'utilisation régulière du téléphone portable augmente le risque de gliome | Faux : l'OR ajusté est inférieur à 1 (0,81).
+- On peut conclure à un effet protecteur du téléphone portable | Faux : un effet protecteur est peu probable ; il faut d'abord discuter les biais.
++ Ce résultat inattendu doit faire rechercher un biais de sélection, un biais de classement ou un facteur de confusion | Vrai : validité interne à discuter (participation des témoins selon leur usage du téléphone, mémorisation de l'exposition…).
++ La validité externe est limitée : cas de 2000-2004 et exposition des années 1990 | Vrai : les usages du téléphone ont beaucoup changé depuis.
+! Question ouverte du SEPI transformée en QCM d'après la correction du prof : principal résultat = réduction de l'odds de tumeur cérébrale chez les utilisateurs, effet protecteur peu probable.
+# DP Statut social et mortalité cardiovasculaire
+@ L'objectif d'une étude est d'estimer si le statut social est associé à la mortalité cardiovasculaire. Un total de 200 hommes de plus de 60 ans ont été suivis pendant 12 ans. L'analyse a été conduite par une régression logistique en ajustant sur le statut tabagique et la pression artérielle. Deux modèles ont été définis selon la présence ou non d'interactions (coefficients ci-dessous ; SOC = 1 : haute classe sociale ; FUM = 1 : fumeur ; TAS : pression artérielle systolique).
+% Difficile
+Q* En utilisant le modèle 1, calculer le risque de décès par maladie cardiovasculaire pour un individu de haute classe sociale (SOC = 1), fumeur (FUM = 1) et présentant une pression artérielle systolique de 150 (TAS = 150) :
++ 0,262 | Vrai : z = −1,18 − 0,52 + 0,04 × 150 − 0,56 − 0,033 × 150 + 0,175 = −1,035 ; P = 1 / (1 + e^1,035) = 1 / (1 + 2,815) = 0,262.
+- 0,738 | Faux : c'est 1 − P, la probabilité de ne pas décéder.
+- 0,977 | Faux : c'est le résultat obtenu en oubliant les termes d'interaction (z = 3,74).
+- 0,200 | Faux : c'est le résultat obtenu en prenant − 0,175 au lieu de + 0,175 pour le terme SOC × FUM.
+- 2,815 | Faux : c'est e^1,035 ; une probabilité est comprise entre 0 et 1.
+! Modèle 1 : logit P = −1,18 − 0,52 SOC + 0,04 TAS − 0,56 FUM − 0,033 SOC × TAS + 0,175 SOC × FUM. La diapo de correction écrit « − 0,175 » mais calcule avec + 0,175 (coefficient du tableau).
+Q En utilisant le modèle 2, on calcule le risque de décès par maladie cardiovasculaire de l'individu 1 (SOC = 1, FUM = 1, TAS = 150) et de l'individu 2 (SOC = 0, FUM = 1, TAS = 150). Quelles sont les propositions exactes ?
++ Le risque de l'individu 1 est de 0,352 | Vrai : z = −1,19 − 0,50 + 0,01 × 150 − 0,42 = −0,61 ; P = 1 / (1 + 1,84) = 0,352.
++ Le risque de l'individu 2 est de 0,473 | Vrai : z = −1,19 + 1,5 − 0,42 = −0,11 ; P = 1 / (1 + 1,116) = 0,473.
++ Le risque relatif de décès des classes sociales basses par rapport aux classes sociales hautes est de 1,34 | Vrai : RR = 0,473 / 0,352 = 1,344 : le risque est plus élevé dans les classes sociales basses.
+- Le modèle 2 comprend des termes d'interaction | Faux : ce sont les termes SOC × TAS et SOC × FUM du modèle 1.
+- Le risque relatif de 1,34 est égal à exp(−0,50) | Faux : exp(−0,50) = 0,61 est l'OR (haute vs basse classe) ; le RR se calcule à partir des risques prédits, possible ici car c'est une cohorte.
+! Questions ouvertes du SEPI (écriture des modèles, calcul des risques et du RR) transformées en QCM d'après la correction du prof.

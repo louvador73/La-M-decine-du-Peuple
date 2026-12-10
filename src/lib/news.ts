@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-12-10", icon: "📊", title: "Épidémio : les SEPI présentiels 1, 2 et 3", ue: "Épidémio", to: "/libre",
+    text: "57 questions des SEPI 1 à 3 avec le corrigé du prof : incidence et standardisation, types d'études et mesures d'association (SEPI 1), échantillonnage, confusion, interaction, causalité et biais de sélection (SEPI 2), régression logistique et puissance (SEPI 3), dont 7 dossiers progressifs, avec les tableaux des diapos. Dans S'entraîner → Épidémio, origine « SEPI présentiels »." },
   { date: "2026-12-10", icon: "📊", title: "Épidémio : le SEPI présentiel 4", ue: "Épidémio", to: "/libre",
     text: "Les 12 questions du SEPI 4 (tendance de l'incidence, régression de Poisson, analyse de survie, Kaplan-Meier) avec le corrigé du prof, dont 2 dossiers progressifs (possession d'un animal et survie, survie nette du cancer du sein). Dans S'entraîner → Épidémio, origine « SEPI présentiels »." },
   { date: "2026-12-08", icon: "📊", title: "Nouvelle matière : Épidémio", ue: "Épidémio", to: "/libre",
