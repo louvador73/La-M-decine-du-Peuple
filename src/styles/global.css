@@ -2396,3 +2396,10 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
 .imag-card p { margin: 0; }
 .tool-imag { padding: 0; overflow: hidden; aspect-ratio: 400 / 140; }
 .tool-imag img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Quiz « Quelle structure ? » : repères numérotés sur l'image et légende */
+.imag-mark circle { fill: #f59e0b; stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.imag-mark text { fill: #111; font-weight: 800; text-anchor: middle; font-family: system-ui, sans-serif; }
+.imag-legend { margin: 6px 0; padding-left: 22px; }
+.imag-legend li { margin: 2px 0; }
+.imag-legend li.hl { font-weight: 700; color: #15803d; }
+.imag-card .imag-frame { display: block; }

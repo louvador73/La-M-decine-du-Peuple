@@ -1,9 +1,11 @@
 # Coupes « Pointe l'anomalie » (P2, dig + loco).
 # src : image extraite (pdfimages -j -p) du PDF source, dans le dossier passé à build.py
+# sat (facultatif) : seuil de saturation des annotations à effacer (70 par défaut, 255 = rien).
 # crop : x0 y0 x1 y1 (pixels de l'image source) ; targets : ellipses (cx, cy, rx, ry) dans les mêmes pixels.
 DIG = "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)"
 OS = "Cours rédigé « Sémiologie radiologique de l'os » (Dr Reymond)"
 SEPI5 = "SEPI 5 présentiel de dig, cas clinique"
+SEPIL = "SEPI 1 présentiel de loco, radio-anatomie et sémiologie de l'os (Pr Kastler)"
 
 CASES = [
  # --- SEPI 5 présentiel (cas clinique : M. G.F., 75 ans, altération de l'état général) ---
@@ -36,7 +38,7 @@ CASES = [
       caption="Dilatation des voies biliaires intra-hépatiques en TDM : structures tubulées hypodenses (bile) le long des branches portales."),
  dict(id="calcul-vbp-irm", ue="dig", mod="Bili-IRM", theme="Voies biliaires", src="digradio/i-017-018", crop=(715,90,1285,825),
       targets=[(1085,685,42,52)], title="Calcul de la voie biliaire principale", source=DIG, prompt="Pointe le calcul de la voie biliaire principale.",
-      caption="Bili-IRM (hyper-pondération T2) : la bile est blanche ; un calcul de la voie biliaire principale apparaît comme un défaut noir au sein de la bile, en amont d'une dilatation."),
+      caption="Bili-IRM (hyper-pondération T2) : la bile est blanche ; un calcul de la voie biliaire principale apparaît comme un défaut noir au sein de la bile ; la voie biliaire est dilatée en amont du calcul."),
  dict(id="calcul-vbp-irm-2", ue="dig", mod="Bili-IRM", theme="Voies biliaires", src="digradio/i-038-055", crop=(183,230,740,700),
       targets=[(458,612,28,30)], title="Calcul du bas cholédoque", source=DIG, prompt="Pointe le calcul.",
       caption="Bili-IRM : visualisation des voies biliaires (en blanc, sans injection) et recherche de calculs de la voie biliaire principale (défaut noir dans la bile)."),
@@ -81,13 +83,13 @@ CASES = [
       targets=[(470,290,42,42)], title="Carcinome hépato-cellulaire sur cirrhose", source=DIG, prompt="Pointe le nodule hypervasculaire.",
       caption="CHC sur cirrhose en TDM : foie dysmorphique avec ascite ; nodule hypervasculaire au temps artériel, avec lavage au temps veineux."),
  dict(id="metastases-tdm", ue="dig", mod="TDM", theme="Foie", src="digradio/i-034-047", crop=(735,330,1285,825),
-      targets=[(918,623,48,42),(812,505,32,32),(870,497,28,28),(1015,518,36,32),(805,372,32,30),(860,400,32,30)], title="Métastases hépatiques au scanner", source=DIG, prompt="Pointe une métastase.",
+      targets=[(925,628,45,42),(812,517,30,30),(862,512,28,28),(1002,534,34,32),(933,385,30,28),(991,412,30,30)], title="Métastases hépatiques au scanner", source=DIG, prompt="Pointe une métastase.",
       caption="Métastases hépatiques en TDM : lésions nodulaires multiples, hypodenses, avec un discret rehaussement périphérique en « cocarde »."),
  dict(id="abces-tdm", ue="dig", mod="TDM", theme="Foie", src="digradio/i-036-050", crop=(600,150,1285,690),
       targets=[(1022,235,50,40),(790,470,78,72)], title="Abcès hépatiques", source=DIG, prompt="Pointe un abcès.",
       caption="Abcès hépatiques en TDM : centre hypodense (pus) et coque périphérique rehaussée."),
  dict(id="metastases-irm", ue="dig", mod="IRM", theme="Foie", src="digradio/i-039-056", crop=(690,395,1285,770),
-      targets=[(740,520,38,42),(775,575,32,32),(775,655,42,42)], title="Métastases hépatiques en IRM", source=DIG, prompt="Pointe une métastase.",
+      targets=[(748,520,38,42),(788,578,34,34),(850,594,26,24),(788,658,42,42)], title="Métastases hépatiques en IRM", source=DIG, prompt="Pointe une métastase.",
       caption="Métastases hépatiques en IRM : lésions nodulaires multiples hypo-intenses (hyposignal, et non « hypodenses » : ce mot est réservé au scanner), avec discret rehaussement en « cocarde »."),
  dict(id="chc-irm", ue="dig", mod="IRM", theme="Foie", src="digradio/i-039-057", crop=(508,378,862,740),
       targets=[(628,562,28,28)], title="Carcinome hépato-cellulaire en IRM", source=DIG, prompt="Pointe le nodule.",
@@ -159,7 +161,7 @@ CASES = [
       caption="Fracture du plateau tibial en IRM : l'image T1 montre le trait de fracture et l'œdème de la moelle jaune (zones sombres). La radiographie peut être normale."),
  dict(id="col-femur-irm", ue="loco", mod="IRM", theme="Fractures", src="locobone/i-056-077", crop=(5,262,374,873),
       targets=[(205,555,52,48)], title="Fracture du col du fémur en IRM", source=OS, prompt="Pointe la fracture.",
-      caption="Fracture de l'extrémité supérieure du fémur en IRM : trait en hyposignal sur les séquences T1 et œdème en hypersignal sur la séquence T2."),
+      caption="Fracture de l'extrémité supérieure du fémur en IRM : le trait de fracture est en hyposignal (noir) en T1, au sein de la moelle graisseuse blanche ; en T2, l'œdème autour est en hypersignal."),
  dict(id="meta-femur", ue="loco", mod="IRM", theme="Tumeurs", src="locobone/i-052-070", crop=(37,80,675,984),
       targets=[(250,700,62,130)], title="Métastase du fémur", source=OS, prompt="Pointe la métastase.",
       caption="Remplacement de la moelle jaune par une métastase : le signal en T1 est diminué (zone sombre au sein de la moelle normalement blanche)."),
@@ -172,7 +174,63 @@ CASES = [
  dict(id="fracture-tdm-ax", ue="loco", mod="TDM", theme="Fractures", src="locobone/i-045-059", crop=(45,41,392,527),
       targets=[(175,330,52,48)], title="Fracture articulaire au scanner", source=OS, prompt="Pointe le trait de fracture.",
       caption="Le scanner est plus précis que la radiographie pour les fractures complexes articulaires : il analyse précisément les traits et les déplacements."),
- dict(id="fracture-tdm-cor", ue="loco", mod="TDM", theme="Fractures", src="locobone/i-045-059", crop=(942,14,1417,479),
+ dict(id="fracture-tdm-cor", ue="loco", mod="TDM", theme="Fractures", src="locobone/i-045-059", crop=(942,14,1417,479), erase=[(942,196,964,252),(942,316,1010,370)],
       targets=[(1190,250,38,95)], title="Fracture articulaire (reformation)", source=OS, prompt="Pointe le trait de fracture.",
       caption="Scanner d'une fracture complexe articulaire : le trait de fracture est bien analysé sur les reformations."),
+
+ # --- SEPI 1 présentiel de loco ---
+ dict(id="sepi-lipohemarthrose", ue="loco", mod="Radiographie", theme="Fractures", src="l1sp2/image1", crop=(130,215,810,680), sat=255,
+      targets=[(640,325,170,40)], title="Lipohémarthrose du genou", source=SEPIL,
+      prompt="Pointe l'anomalie dans la cavité articulaire.",
+      caption="Radiographie du genou de profil. Au-dessus de la rotule, dans le cul-de-sac sous-quadricipital, un niveau liquide-liquide sépare deux liquides de densités différentes : en haut la graisse (plus noire), en bas le sang. C'est une lipohémarthrose : la graisse vient de la moelle osseuse, il faut rechercher une fracture intra-articulaire."),
+ dict(id="sepi-motte-beurre", ue="loco", mod="Radiographie", theme="Fractures", src="l1sp2/image27", crop=(40,250,340,712),
+      targets=[(160,530,55,30)], title="Fracture en motte de beurre du radius", source=SEPIL,
+      prompt="Pointe la fracture.",
+      caption="Radiographie de l'avant-bras de face chez un enfant. Sur le radius distal, une bande de surdensité transversale avec un petit bourrelet de la corticale : c'est une fracture « en motte de beurre », une fracture par impaction (l'os se tasse sur lui-même), sans trait net."),
+ dict(id="sepi-tassement", ue="loco", mod="TDM", theme="Rachis", src="l1sp2/image13", crop=(205,80,385,250),
+      targets=[(300,168,55,28)], title="Tassement vertébral", source=SEPIL,
+      prompt="Pointe la vertèbre anormale.",
+      caption="Scanner du rachis, reconstruction sagittale (homme de 54 ans, chute il y a 6 semaines). Une vertèbre n'a pas le même aspect que les autres : elle est tassée et sa structure est remaniée. C'est un tassement vertébral. Le scanner montre l'os cassé ; l'IRM montre l'œdème des vertèbres contuses (hypersignal T2), parfois plus nombreuses que les vertèbres cassées."),
+ dict(id="sepi-epineux", ue="loco", mod="TDM", theme="Rachis", src="l1sp1/i-012-025", crop=(0,90,185,505),
+      targets=[(105,275,25,30)], title="Fracture des processus épineux cervicaux", source=SEPIL,
+      prompt="Pointe la fracture.",
+      caption="Scanner du rachis cervical, reconstruction sagittale (patient de 67 ans, chute à skis, tétraparésie). En arrière des corps vertébraux, les processus épineux sont fracturés en plusieurs fragments. Le scanner analyse l'os et les fractures ; le canal et la moelle se voient mal au scanner et s'étudient en IRM."),
+]
+
+# Planches « Quelle structure observe-t-on ? » (SEPI 1 présentiel de loco).
+# marks : (x, y, réponse) en pixels de l'image source ; choices : réponses proposées (toutes affichées) ;
+# sat : seuil de saturation des annotations à effacer (70 par défaut ; 255 = ne rien effacer, image déjà bleutée) ;
+# erase : rectangles (x0, y0, x1, y1) à effacer en plus des annotations de couleur (numéros du prof).
+STRUCTS = [
+ dict(id="st-vertebre-tdm", ue="loco", mod="TDM", theme="Rachis", src="l1sp1/i-007-016", crop=(5,262,700,612),
+      erase=[(134,386,154,410),(164,526,184,553),(482,332,504,358),(446,426,468,452),(556,448,580,474),(417,488,440,514)],
+      marks=[(140,385,"Disque intervertébral"),(155,540,"Processus épineux"),(495,325,"Corps vertébral"),(462,432,"Pédicule"),(560,468,"Zygapophyse (processus articulaire)"),(432,500,"Processus transverse")],
+      choices=["Corps vertébral","Pédicule","Zygapophyse (processus articulaire)","Processus transverse","Processus épineux","Disque intervertébral"],
+      title="Vertèbre lombaire en TDM axiale", source=SEPIL,
+      caption="Scanner, coupes axiales du rachis lombaire. À gauche, fenêtre « parties molles » (au niveau du disque) : on distingue le disque, les muscles, la graisse et les viscères, mais mal l'intérieur du canal rachidien (il faut l'IRM). À droite, fenêtre osseuse : la corticale est blanche et fait le tour de la vertèbre ; à l'intérieur, l'os spongieux a un aspect grillagé. On reconnaît le corps vertébral, les pédicules, les zygapophyses (processus articulaires), les processus transverses et le processus épineux."),
+ dict(id="st-irm-axiale", ue="loco", mod="IRM", theme="Rachis", src="l1sp1/i-009-020", crop=(45,110,460,530), erase=[],
+      marks=[(100,238,"Muscle psoas"),(236,225,"Disque intervertébral"),(236,345,"Queue de cheval (dans le LCR)"),(165,450,"Muscles directeurs du rachis")],
+      choices=["Muscle psoas","Disque intervertébral","Queue de cheval (dans le LCR)","Muscles directeurs du rachis","Graisse péridurale"],
+      title="IRM axiale T2 du rachis lombaire (L4-L5)", source=SEPIL,
+      caption="IRM, coupe axiale en T2 à l'étage L4-L5 : c'est du T2 car le LCR est blanc (la graisse, elle, est blanche en T1 comme en T2). En avant, le disque intervertébral, encadré par les deux muscles psoas. Au centre, le canal rachidien : les racines de la queue de cheval baignent dans le LCR, entouré de graisse péridurale. En arrière, les muscles directeurs du rachis (paravertébraux)."),
+ dict(id="st-irm-sagittale", ue="loco", mod="IRM", theme="Rachis", src="l1sp1/i-008-017", crop=(10,95,283,505), erase=[],
+      marks=[(88,265,"LCR en T1 (noir)"),(214,250,"LCR en T2 (blanc)"),(60,315,"Corps vertébral")],
+      choices=["LCR en T1 (noir)","LCR en T2 (blanc)","Corps vertébral","Disque intervertébral","Graisse sous-cutanée"],
+      title="IRM sagittale du rachis lombaire : T1 et T2", source=SEPIL,
+      caption="Deux coupes sagittales du rachis lombaire. À gauche, le LCR est noir : séquence T1. À droite, le LCR est blanc : séquence T2 (« T1 = gris gris, blanc blanc ; T2 = blanc blanc, gris gris »). Attention : dans le crâne, le LCR peut être noir même en T1. L'IRM analyse les trois segments du rachis d'avant en arrière : corps vertébraux et disques, canal (fourreau dural), arc postérieur."),
+ dict(id="st-hanche-rx", ue="loco", mod="Radiographie", theme="Hanche", src="l1sp2/image8", crop=(325,250,675,645), sat=100, erase=[],
+      marks=[(485,425,"Tête fémorale"),(420,462,"Col fémoral"),(352,470,"Grand trochanter"),(448,560,"Petit trochanter")],
+      choices=["Tête fémorale","Col fémoral","Grand trochanter","Petit trochanter","Acetabulum (cotyle)"],
+      title="Radiographie de hanche de face", source=SEPIL,
+      caption="Radiographie de la hanche de face. La tête fémorale s'articule avec l'acetabulum (cotyle) ; le col fémoral la relie au massif trochantérien, avec le grand trochanter en haut et en dehors et le petit trochanter en bas et en dedans. Ce sont les repères à connaître avant de chercher les signes d'arthrose : pincement de l'interligne, ostéophytes, géodes et ostéocondensation sous-chondrales."),
+ dict(id="st-genou-croissance", ue="loco", mod="Radiographie", theme="Genou", src="l1sp1/i-002-004", crop=(40,95,455,380), erase=[],
+      marks=[(95,212,"Cartilage de croissance"),(375,247,"Interligne articulaire fémoro-tibial")],
+      choices=["Cartilage de croissance","Interligne articulaire fémoro-tibial","Trait de fracture","Rotule"],
+      title="Genou de l'enfant à l'adulte", source=SEPIL,
+      caption="Radiographies du genou de face, de l'enfant (à gauche) à l'adulte (à droite). Chez l'enfant, le cartilage de croissance forme une bande claire (radio-transparente) entre l'épiphyse et la métaphyse : à ne pas confondre avec un trait de fracture. Il s'ossifie avec la croissance et n'est plus visible chez l'adulte : il n'est donc pas toujours visible en radiographie standard."),
+ dict(id="st-genou-tdm", ue="loco", mod="TDM", theme="Genou", src="l1sp1/i-006-014", crop=(15,25,285,415), sat=255, erase=[],
+      marks=[(167,232,"Échancrure intercondylienne"),(225,206,"Condyle fémoral"),(211,330,"Plateau tibial"),(232,294,"Interligne (cartilage et ménisque)")],
+      choices=["Échancrure intercondylienne","Condyle fémoral","Plateau tibial","Interligne (cartilage et ménisque)","Rotule"],
+      title="Genou en TDM (reconstruction coronale)", source=SEPIL,
+      caption="Scanner du genou, reconstruction coronale en fenêtre osseuse : extrémité inférieure du fémur avec ses deux condyles séparés par l'échancrure intercondylienne, et plateau tibial en dessous. Le cartilage et les ménisques sont radio-transparents : on ne les voit pas et l'interligne paraît vide (le prof a dessiné leur place en rouge et jaune). On ne voit pas non plus les lésions du cartilage, sauf si on injecte un produit de contraste dans l'articulation, qui les moule."),
 ]

@@ -1051,7 +1051,32 @@ function check(cond, msg) {
       for (let k = 2; k < 15; k++) await tapCase(true).then(() => ix.click(".radio-next"));
       check((await ix.textContent("[data-testid=imag-score] .big")) === "14 / 15", "imagerie : score sur 15 en fin de partie");
       await ix.click(".chip:has-text('Atlas')");
-      check(await ix.locator("[data-atlas]").count() === CASES.length, "imagerie : l'atlas montre toutes les coupes");
+      const STRUCTS = require("../src/data/imagerieStructures.json");
+      check(await ix.locator("[data-atlas]").count() === CASES.length + STRUCTS.length, "imagerie : l'atlas montre toutes les coupes et les images de structures");
+      // Quelle structure ? : un repère sur une image normale du SEPI de loco, choisir la structure
+      await ix.click(".chip:has-text('Quelle structure ?')");
+      await ix.waitForSelector("[data-imag-st]");
+      const pickStructure = async (good) => {
+        const [sid, k] = (await ix.getAttribute("[data-imag-st]", "data-imag-st")).split(":");
+        const s = STRUCTS.find((x) => x.id === sid);
+        const answer = s.marks[Number(k)][2];
+        const choice = good ? answer : s.choices.find((c) => c !== answer);
+        await ix.click(`.ecg-choice:text-is("${choice}")`);
+        await ix.waitForSelector(".ecg-verdict");
+        return s;
+      };
+      check(await ix.locator("[data-imag-st] .imag-mark").count() === 1, "structure : un seul repère affiché pendant la question");
+      const s1 = await pickStructure(true);
+      check((await ix.textContent(".ecg-verdict")) === "Bien vu !" && await ix.locator("[data-imag-st] .imag-mark").count() === s1.marks.length
+        && await ix.locator(".imag-legend li").count() === s1.marks.length && (await ix.textContent(".radio-caption")) === s1.caption,
+        "structure : bonne réponse, puis tous les repères, la légende et la description de l'image");
+      await ix.screenshot({ path: path.join(OUT, "17k-imagerie-structure.png") });
+      await ix.click(".radio-next");
+      await pickStructure(false);
+      check((await ix.textContent(".ecg-verdict")).startsWith("Raté : c'est"), "structure : mauvaise réponse corrigée");
+      await ix.click(".radio-next");
+      for (let k = 2; k < 15; k++) await pickStructure(true).then(() => ix.click(".radio-next"));
+      check((await ix.textContent("[data-testid=imag-st-score] .big")) === "14 / 15", "structure : score sur 15 en fin de partie");
       await ix.close();
     }
     delete dp.article_path;

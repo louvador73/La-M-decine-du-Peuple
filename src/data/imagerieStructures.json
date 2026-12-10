@@ -1,0 +1,237 @@
+[
+ {
+  "id": "st-vertebre-tdm",
+  "ue": "loco",
+  "mod": "TDM",
+  "theme": "Rachis",
+  "title": "Vertèbre lombaire en TDM axiale",
+  "caption": "Scanner, coupes axiales du rachis lombaire. À gauche, fenêtre « parties molles » (au niveau du disque) : on distingue le disque, les muscles, la graisse et les viscères, mais mal l'intérieur du canal rachidien (il faut l'IRM). À droite, fenêtre osseuse : la corticale est blanche et fait le tour de la vertèbre ; à l'intérieur, l'os spongieux a un aspect grillagé. On reconnaît le corps vertébral, les pédicules, les zygapophyses (processus articulaires), les processus transverses et le processus épineux.",
+  "source": "SEPI 1 présentiel de loco, radio-anatomie et sémiologie de l'os (Pr Kastler)",
+  "choices": [
+   "Corps vertébral",
+   "Pédicule",
+   "Zygapophyse (processus articulaire)",
+   "Processus transverse",
+   "Processus épineux",
+   "Disque intervertébral"
+  ],
+  "w": 695,
+  "h": 350,
+  "marks": [
+   [
+    0.1942,
+    0.3514,
+    "Disque intervertébral"
+   ],
+   [
+    0.2158,
+    0.7943,
+    "Processus épineux"
+   ],
+   [
+    0.705,
+    0.18,
+    "Corps vertébral"
+   ],
+   [
+    0.6576,
+    0.4857,
+    "Pédicule"
+   ],
+   [
+    0.7986,
+    0.5886,
+    "Zygapophyse (processus articulaire)"
+   ],
+   [
+    0.6144,
+    0.68,
+    "Processus transverse"
+   ]
+  ]
+ },
+ {
+  "id": "st-irm-axiale",
+  "ue": "loco",
+  "mod": "IRM",
+  "theme": "Rachis",
+  "title": "IRM axiale T2 du rachis lombaire (L4-L5)",
+  "caption": "IRM, coupe axiale en T2 à l'étage L4-L5 : c'est du T2 car le LCR est blanc (la graisse, elle, est blanche en T1 comme en T2). En avant, le disque intervertébral, encadré par les deux muscles psoas. Au centre, le canal rachidien : les racines de la queue de cheval baignent dans le LCR, entouré de graisse péridurale. En arrière, les muscles directeurs du rachis (paravertébraux).",
+  "source": "SEPI 1 présentiel de loco, radio-anatomie et sémiologie de l'os (Pr Kastler)",
+  "choices": [
+   "Muscle psoas",
+   "Disque intervertébral",
+   "Queue de cheval (dans le LCR)",
+   "Muscles directeurs du rachis",
+   "Graisse péridurale"
+  ],
+  "w": 415,
+  "h": 420,
+  "marks": [
+   [
+    0.1325,
+    0.3048,
+    "Muscle psoas"
+   ],
+   [
+    0.4602,
+    0.2738,
+    "Disque intervertébral"
+   ],
+   [
+    0.4602,
+    0.5595,
+    "Queue de cheval (dans le LCR)"
+   ],
+   [
+    0.2892,
+    0.8095,
+    "Muscles directeurs du rachis"
+   ]
+  ]
+ },
+ {
+  "id": "st-irm-sagittale",
+  "ue": "loco",
+  "mod": "IRM",
+  "theme": "Rachis",
+  "title": "IRM sagittale du rachis lombaire : T1 et T2",
+  "caption": "Deux coupes sagittales du rachis lombaire. À gauche, le LCR est noir : séquence T1. À droite, le LCR est blanc : séquence T2 (« T1 = gris gris, blanc blanc ; T2 = blanc blanc, gris gris »). Attention : dans le crâne, le LCR peut être noir même en T1. L'IRM analyse les trois segments du rachis d'avant en arrière : corps vertébraux et disques, canal (fourreau dural), arc postérieur.",
+  "source": "SEPI 1 présentiel de loco, radio-anatomie et sémiologie de l'os (Pr Kastler)",
+  "choices": [
+   "LCR en T1 (noir)",
+   "LCR en T2 (blanc)",
+   "Corps vertébral",
+   "Disque intervertébral",
+   "Graisse sous-cutanée"
+  ],
+  "w": 273,
+  "h": 410,
+  "marks": [
+   [
+    0.2857,
+    0.4146,
+    "LCR en T1 (noir)"
+   ],
+   [
+    0.7473,
+    0.378,
+    "LCR en T2 (blanc)"
+   ],
+   [
+    0.1832,
+    0.5366,
+    "Corps vertébral"
+   ]
+  ]
+ },
+ {
+  "id": "st-hanche-rx",
+  "ue": "loco",
+  "mod": "Radiographie",
+  "theme": "Hanche",
+  "title": "Radiographie de hanche de face",
+  "caption": "Radiographie de la hanche de face. La tête fémorale s'articule avec l'acetabulum (cotyle) ; le col fémoral la relie au massif trochantérien, avec le grand trochanter en haut et en dehors et le petit trochanter en bas et en dedans. Ce sont les repères à connaître avant de chercher les signes d'arthrose : pincement de l'interligne, ostéophytes, géodes et ostéocondensation sous-chondrales.",
+  "source": "SEPI 1 présentiel de loco, radio-anatomie et sémiologie de l'os (Pr Kastler)",
+  "choices": [
+   "Tête fémorale",
+   "Col fémoral",
+   "Grand trochanter",
+   "Petit trochanter",
+   "Acetabulum (cotyle)"
+  ],
+  "w": 350,
+  "h": 395,
+  "marks": [
+   [
+    0.4571,
+    0.443,
+    "Tête fémorale"
+   ],
+   [
+    0.2714,
+    0.5367,
+    "Col fémoral"
+   ],
+   [
+    0.0771,
+    0.557,
+    "Grand trochanter"
+   ],
+   [
+    0.3514,
+    0.7848,
+    "Petit trochanter"
+   ]
+  ]
+ },
+ {
+  "id": "st-genou-croissance",
+  "ue": "loco",
+  "mod": "Radiographie",
+  "theme": "Genou",
+  "title": "Genou de l'enfant à l'adulte",
+  "caption": "Radiographies du genou de face, de l'enfant (à gauche) à l'adulte (à droite). Chez l'enfant, le cartilage de croissance forme une bande claire (radio-transparente) entre l'épiphyse et la métaphyse : à ne pas confondre avec un trait de fracture. Il s'ossifie avec la croissance et n'est plus visible chez l'adulte : il n'est donc pas toujours visible en radiographie standard.",
+  "source": "SEPI 1 présentiel de loco, radio-anatomie et sémiologie de l'os (Pr Kastler)",
+  "choices": [
+   "Cartilage de croissance",
+   "Interligne articulaire fémoro-tibial",
+   "Trait de fracture",
+   "Rotule"
+  ],
+  "w": 415,
+  "h": 285,
+  "marks": [
+   [
+    0.1325,
+    0.4105,
+    "Cartilage de croissance"
+   ],
+   [
+    0.8072,
+    0.5333,
+    "Interligne articulaire fémoro-tibial"
+   ]
+  ]
+ },
+ {
+  "id": "st-genou-tdm",
+  "ue": "loco",
+  "mod": "TDM",
+  "theme": "Genou",
+  "title": "Genou en TDM (reconstruction coronale)",
+  "caption": "Scanner du genou, reconstruction coronale en fenêtre osseuse : extrémité inférieure du fémur avec ses deux condyles séparés par l'échancrure intercondylienne, et plateau tibial en dessous. Le cartilage et les ménisques sont radio-transparents : on ne les voit pas et l'interligne paraît vide (le prof a dessiné leur place en rouge et jaune). On ne voit pas non plus les lésions du cartilage, sauf si on injecte un produit de contraste dans l'articulation, qui les moule.",
+  "source": "SEPI 1 présentiel de loco, radio-anatomie et sémiologie de l'os (Pr Kastler)",
+  "choices": [
+   "Échancrure intercondylienne",
+   "Condyle fémoral",
+   "Plateau tibial",
+   "Interligne (cartilage et ménisque)",
+   "Rotule"
+  ],
+  "w": 270,
+  "h": 390,
+  "marks": [
+   [
+    0.563,
+    0.5308,
+    "Échancrure intercondylienne"
+   ],
+   [
+    0.7778,
+    0.4641,
+    "Condyle fémoral"
+   ],
+   [
+    0.7259,
+    0.7821,
+    "Plateau tibial"
+   ],
+   [
+    0.8037,
+    0.6897,
+    "Interligne (cartilage et ménisque)"
+   ]
+  ]
+ }
+]

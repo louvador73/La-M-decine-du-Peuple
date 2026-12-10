@@ -166,7 +166,7 @@
   "theme": "Voies biliaires",
   "title": "Calcul de la voie biliaire principale",
   "prompt": "Pointe le calcul de la voie biliaire principale.",
-  "caption": "Bili-IRM (hyper-pondération T2) : la bile est blanche ; un calcul de la voie biliaire principale apparaît comme un défaut noir au sein de la bile, en amont d'une dilatation.",
+  "caption": "Bili-IRM (hyper-pondération T2) : la bile est blanche ; un calcul de la voie biliaire principale apparaît comme un défaut noir au sein de la bile ; la voie biliaire est dilatée en amont du calcul.",
   "source": "Cours rédigé « Radio-anatomie et sémiologie radiologique de l'appareil digestif » (Pr Bricault)",
   "w": 570,
   "h": 735,
@@ -472,39 +472,39 @@
   "h": 495,
   "targets": [
    [
-    0.3327,
-    0.5919,
-    0.0873,
+    0.3455,
+    0.602,
+    0.0818,
     0.0848
    ],
    [
     0.14,
-    0.3535,
-    0.0582,
-    0.0646
+    0.3778,
+    0.0545,
+    0.0606
    ],
    [
-    0.2455,
-    0.3374,
+    0.2309,
+    0.3677,
     0.0509,
     0.0566
    ],
    [
-    0.5091,
-    0.3798,
-    0.0655,
+    0.4855,
+    0.4121,
+    0.0618,
     0.0646
    ],
    [
-    0.1273,
-    0.0848,
-    0.0582,
-    0.0606
+    0.36,
+    0.1111,
+    0.0545,
+    0.0566
    ],
    [
-    0.2273,
-    0.1414,
-    0.0582,
+    0.4655,
+    0.1657,
+    0.0545,
     0.0606
    ]
   ]
@@ -548,20 +548,26 @@
   "h": 375,
   "targets": [
    [
-    0.084,
+    0.0975,
     0.3333,
     0.0639,
     0.112
    ],
    [
-    0.1429,
-    0.48,
-    0.0538,
-    0.0853
+    0.1647,
+    0.488,
+    0.0571,
+    0.0907
    ],
    [
-    0.1429,
-    0.6933,
+    0.2689,
+    0.5307,
+    0.0437,
+    0.064
+   ],
+   [
+    0.1647,
+    0.7013,
     0.0706,
     0.112
    ]
@@ -1050,7 +1056,7 @@
   "theme": "Fractures",
   "title": "Fracture du col du fémur en IRM",
   "prompt": "Pointe la fracture.",
-  "caption": "Fracture de l'extrémité supérieure du fémur en IRM : trait en hyposignal sur les séquences T1 et œdème en hypersignal sur la séquence T2.",
+  "caption": "Fracture de l'extrémité supérieure du fémur en IRM : le trait de fracture est en hyposignal (noir) en T1, au sein de la moelle graisseuse blanche ; en T2, l'œdème autour est en hypersignal.",
   "source": "Cours rédigé « Sémiologie radiologique de l'os » (Dr Reymond)",
   "w": 369,
   "h": 611,
@@ -1160,6 +1166,86 @@
     0.5075,
     0.08,
     0.2043
+   ]
+  ]
+ },
+ {
+  "id": "sepi-lipohemarthrose",
+  "ue": "loco",
+  "mod": "Radiographie",
+  "theme": "Fractures",
+  "title": "Lipohémarthrose du genou",
+  "prompt": "Pointe l'anomalie dans la cavité articulaire.",
+  "caption": "Radiographie du genou de profil. Au-dessus de la rotule, dans le cul-de-sac sous-quadricipital, un niveau liquide-liquide sépare deux liquides de densités différentes : en haut la graisse (plus noire), en bas le sang. C'est une lipohémarthrose : la graisse vient de la moelle osseuse, il faut rechercher une fracture intra-articulaire.",
+  "source": "SEPI 1 présentiel de loco, radio-anatomie et sémiologie de l'os (Pr Kastler)",
+  "w": 680,
+  "h": 465,
+  "targets": [
+   [
+    0.75,
+    0.2366,
+    0.25,
+    0.086
+   ]
+  ]
+ },
+ {
+  "id": "sepi-motte-beurre",
+  "ue": "loco",
+  "mod": "Radiographie",
+  "theme": "Fractures",
+  "title": "Fracture en motte de beurre du radius",
+  "prompt": "Pointe la fracture.",
+  "caption": "Radiographie de l'avant-bras de face chez un enfant. Sur le radius distal, une bande de surdensité transversale avec un petit bourrelet de la corticale : c'est une fracture « en motte de beurre », une fracture par impaction (l'os se tasse sur lui-même), sans trait net.",
+  "source": "SEPI 1 présentiel de loco, radio-anatomie et sémiologie de l'os (Pr Kastler)",
+  "w": 300,
+  "h": 462,
+  "targets": [
+   [
+    0.4,
+    0.6061,
+    0.1833,
+    0.0649
+   ]
+  ]
+ },
+ {
+  "id": "sepi-tassement",
+  "ue": "loco",
+  "mod": "TDM",
+  "theme": "Rachis",
+  "title": "Tassement vertébral",
+  "prompt": "Pointe la vertèbre anormale.",
+  "caption": "Scanner du rachis, reconstruction sagittale (homme de 54 ans, chute il y a 6 semaines). Une vertèbre n'a pas le même aspect que les autres : elle est tassée et sa structure est remaniée. C'est un tassement vertébral. Le scanner montre l'os cassé ; l'IRM montre l'œdème des vertèbres contuses (hypersignal T2), parfois plus nombreuses que les vertèbres cassées.",
+  "source": "SEPI 1 présentiel de loco, radio-anatomie et sémiologie de l'os (Pr Kastler)",
+  "w": 180,
+  "h": 170,
+  "targets": [
+   [
+    0.5278,
+    0.5176,
+    0.3056,
+    0.1647
+   ]
+  ]
+ },
+ {
+  "id": "sepi-epineux",
+  "ue": "loco",
+  "mod": "TDM",
+  "theme": "Rachis",
+  "title": "Fracture des processus épineux cervicaux",
+  "prompt": "Pointe la fracture.",
+  "caption": "Scanner du rachis cervical, reconstruction sagittale (patient de 67 ans, chute à skis, tétraparésie). En arrière des corps vertébraux, les processus épineux sont fracturés en plusieurs fragments. Le scanner analyse l'os et les fractures ; le canal et la moelle se voient mal au scanner et s'étudient en IRM.",
+  "source": "SEPI 1 présentiel de loco, radio-anatomie et sémiologie de l'os (Pr Kastler)",
+  "w": 185,
+  "h": 415,
+  "targets": [
+   [
+    0.5676,
+    0.4458,
+    0.1351,
+    0.0723
    ]
   ]
  }
