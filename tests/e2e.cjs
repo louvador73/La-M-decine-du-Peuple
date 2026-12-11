@@ -1023,7 +1023,14 @@ function check(cond, msg) {
       await hd.goto(`${BASE}/outils/histologie-dig`);
       await hd.waitForSelector("[data-testid=hd-count]");
       const c0 = await hd.textContent("[data-testid=hd-count]");
-      check(/^1 \/ \d+$/.test(c0) && await hd.isVisible("[data-testid=hd-cap]"), "histo dig : 1re coupe avec sa légende");
+      check(/^1 \/ \d+/.test(c0) && await hd.locator("[data-testid=hd-cap]").count() === 0, "histo dig : 1re coupe, sans légende ajoutée");
+      await hd.check("[data-testid=hd-hide]");
+      const occ = await hd.locator("[data-testid=hd-occ]").count();
+      check(occ > 0, "histo dig : « Cacher les légendes » pose des caches sur la coupe");
+      await hd.click("[data-testid=hd-occ] >> nth=0");
+      check(await hd.locator("[data-testid=hd-occ]").count() === occ - 1, "histo dig : toucher un cache révèle cette légende");
+      await hd.uncheck("[data-testid=hd-hide]");
+      await hd.evaluate(() => document.activeElement.blur());
       await hd.keyboard.press("ArrowRight");
       check(/^2 \//.test(await hd.textContent("[data-testid=hd-count]")), "histo dig : flèche droite → coupe suivante");
       const stage = () => hd.evaluate(() => getComputedStyle(document.querySelector(".zv-stage")).transform);
@@ -1044,7 +1051,7 @@ function check(cond, msg) {
       check(!(await hd.isVisible("[data-testid=hd-mark] b")), "histo dig : structure pointée sans son nom");
       await hd.click(".ecg-choice >> nth=0"); await hd.click(".ecg-validate");
       await hd.waitForSelector("[data-testid=hd-mark] b");
-      check(await hd.locator(".hd-mask").count() === 0, "histo dig : après la réponse, nom affiché et légendes du cours dévoilées");
+      check(await hd.locator(".hd-occ").count() === 0, "histo dig : après la réponse, nom affiché et légendes du cours dévoilées");
       await hd.screenshot({ path: path.join(OUT, "17m-histo-dig-pointe.png") });
       await hd.close();
     }

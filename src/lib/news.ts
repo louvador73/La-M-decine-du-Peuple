@@ -11,7 +11,7 @@ export interface NewsItem {
 
 export const NEWS: NewsItem[] = [
   { date: "2026-12-11", icon: "🔬", title: "Nouvel outil : l'histologie de l'appareil digestif", ue: "Appareil digestif", to: "/outils/histologie-dig",
-    text: "Dans Cours → Outils : les 134 figures des 4 cours d'histologie du SEPI 1 de dig (œsophage et estomac, grêle et côlon, foie, glandes annexes), en grand écran et zoomables comme au microscope, avec la légende du cours. Deux quiz : « Quelle coupe ? » (reconnais l'organe) et « Élément pointé » (nomme la structure, légendes floutées jusqu'à ta réponse)." },
+    text: "Dans Cours → Outils : les 134 figures des 4 cours d'histologie du SEPI 1 de dig (œsophage et estomac, grêle et côlon, foie, glandes annexes), en grand écran et zoomables comme au microscope, sans texte autour. Coche « Cacher les légendes » pour réviser comme avec Anki Image Occlusion : chaque légende est cachée, touche un cache pour la révéler. Deux quiz : « Quelle coupe ? » (reconnais l'organe) et « Élément pointé » (nomme la structure, légendes cachées jusqu'à ta réponse)." },
   { date: "2026-12-11", icon: "🫁", title: "Pneumo : 80 QCM d'Onur rangés par SEPI", ue: "Pneumologie", to: "/libre",
     text: "Les QCM d'Onur pour la pneumo : 20 par SEPI, de la SEPI 1 à la SEPI 4, avec une correction pour chaque proposition. Dans S'entraîner → Pneumologie, filtre par SEPI ou origine « QCM de Onur GULER »." },
   { date: "2026-12-11", icon: "🩸", title: "Hémato-Cancéro : 120 QCM d'Onur rangés par SEPI", ue: "Hémato-Cancéro", to: "/libre",
