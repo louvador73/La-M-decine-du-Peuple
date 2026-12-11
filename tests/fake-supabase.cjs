@@ -87,10 +87,13 @@ function createBackend() {
     create_duel: (me, b) => {
       if (b.p_opponent && !friendship(me, b.p_opponent)?.accepted) fail("Tu ne peux défier directement que tes amis (ou envoie un lien de défi)");
       const ue = b.p_ue ? db.tags.find((t) => t.id === b.p_ue) : null;
-      const pool = db.questions.filter((q) => !q.case_id && (!ue || db.question_tags.some((qt) => qt.question_id === q.id && qt.tag_id === ue.id)));
-      if (pool.length < 10) fail("Pas assez de QCM pour un duel dans cette UE");
+      const src = b.p_source ? db.tags.find((t) => t.id === b.p_source && t.category === "Source") || fail("Origine inconnue") : null;
+      const has = (q, t) => db.question_tags.some((qt) => qt.question_id === q.id && qt.tag_id === t.id);
+      const pool = db.questions.filter((q) => !q.case_id && (!ue || has(q, ue)) && (!src || has(q, src)));
+      if (pool.length < 10) fail(src ? "Pas assez de QCM de cette origine pour un duel (10 au moins)" : "Pas assez de QCM pour un duel dans cette UE");
+      const srcLabel = src ? ({ "Faculté": "Annales des profs", Claude: "QCM IA", "SEPI présentiel": "SEPI présentiels" })[src.name] ?? src.name : null;
       const d = { id: "duel-" + (db.duels.length + 1), code: "code" + (db.duels.length + 1), challenger: me, opponent: b.p_opponent || null,
-        ue_name: ue?.name ?? null, question_ids: pool.slice(0, 10).map((q) => q.id), challenger_score: null, challenger_seconds: null,
+        ue_name: src ? `${ue?.name ?? "Toutes matières"} · ${srcLabel}` : ue?.name ?? null, question_ids: pool.slice(0, 10).map((q) => q.id), challenger_score: null, challenger_seconds: null,
         opponent_score: null, opponent_seconds: null, winner: null, created_at: new Date().toISOString(), finished_at: null,
         challenger_ready_at: null, opponent_ready_at: null, start_at: null, challenger_progress: 0, opponent_progress: 0 };
       db.duels.push(d);

@@ -1928,6 +1928,28 @@ function check(cond, msg) {
       await lp.waitForSelector(".duel-feed-item");
       check(/a battu .+ !!!|à égalité/.test(await lp.textContent(".duel-feed-item")), "duel : le fil annonce « X a battu Y »");
       await lp.screenshot({ path: path.join(OUT, "34-duels.png"), fullPage: true });
+      // Duel ciblé sur une origine (11/12) : « Annales des profs » → 10 QCM tous de cette origine, libellé « · Annales des profs ».
+      {
+        const fac = { id: "src-faculte", name: "Faculté", category: "Source", color: null, level: null };
+        const ia = { id: "src-claude", name: "Claude", category: "Source", color: null, level: null };
+        backend.db.tags.push(fac, ia);
+        const facIds = backend.db.duels[0].question_ids.slice(0, 10);
+        for (const id of facIds) backend.db.question_tags.push({ question_id: id, tag_id: fac.id });
+        for (const q of backend.db.questions.filter((x) => !x.case_id)) backend.db.question_tags.push({ question_id: q.id, tag_id: ia.id });
+        await page.goto(BASE + "/duels");
+        await page.reload();
+        await page.waitForSelector("[data-testid=duel-source]");
+        await page.click("[data-testid=duel-source] button.chip:has-text('Annales des profs')");
+        await page.click(".duel-launch");
+        await page.waitForURL(/\/duel\/code2$/);
+        const d = backend.db.duels[1];
+        check(d.ue_name === "Toutes matières · Annales des profs" && d.question_ids.every((id) => facIds.includes(id)),
+          "duel : origine choisie (annales des profs), 10 QCM de cette origine seulement");
+        backend.db.duels.pop();
+        backend.db.tags = backend.db.tags.filter((t) => t !== fac && t !== ia);
+        backend.db.question_tags = backend.db.question_tags.filter((qt) => qt.tag_id !== fac.id && qt.tag_id !== ia.id);
+        await page.reload();
+      }
       // Défi par lien, relevé par un joueur qui n'est pas encore ami
       await page.goto(BASE + "/duels");
       await page.click(".duel-launch");

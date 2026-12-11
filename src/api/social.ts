@@ -65,8 +65,9 @@ export async function removeFriend(id: string): Promise<void> {
 }
 
 // Défie un ami (opponent) ou crée un défi ouvert à partager par lien (opponent null). ue null = toutes les UE.
-export async function createDuel(opponent: string | null, ue: string | null): Promise<{ id: string; code: string }> {
-  return must(await supabase.rpc("create_duel", { p_opponent: opponent, p_ue: ue })) as { id: string; code: string };
+// source : tag « Source » (annales des profs, SEPI présentiels, IA…) pour cibler le duel, null = toutes origines.
+export async function createDuel(opponent: string | null, ue: string | null, source: string | null = null): Promise<{ id: string; code: string }> {
+  return must(await supabase.rpc("create_duel", { p_opponent: opponent, p_ue: ue, p_source: source })) as { id: string; code: string };
 }
 
 export async function joinDuel(code: string): Promise<{ id: string; code: string; question_ids: string[]; ue_name: string | null }> {
