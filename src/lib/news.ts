@@ -10,6 +10,10 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-12-11", icon: "🫁", title: "Pneumo : 80 QCM d'Onur rangés par SEPI", ue: "Pneumologie", to: "/libre",
+    text: "Les QCM d'Onur pour la pneumo : 20 par SEPI, de la SEPI 1 à la SEPI 4, avec une correction pour chaque proposition. Dans S'entraîner → Pneumologie, filtre par SEPI ou origine « QCM de Onur GULER »." },
+  { date: "2026-12-11", icon: "🩸", title: "Hémato-Cancéro : 120 QCM d'Onur rangés par SEPI", ue: "Hémato-Cancéro", to: "/libre",
+    text: "Les QCM d'Onur pour l'hémato-cancéro : 20 par SEPI, de la SEPI 1 à la SEPI 6 (dont l'hémostase et l'imagerie et les marqueurs en oncologie), avec une correction pour chaque proposition. Dans S'entraîner → Hémato-Cancéro, filtre par SEPI ou origine « QCM de Onur GULER »." },
   { date: "2026-12-10", icon: "🦴", title: "Imagerie : les SEPI de loco et « Quelle structure ? »", ue: "Appareil locomoteur", to: "/outils/imagerie",
     text: "Dans Cours → Outils → Pointe l'anomalie : les images du SEPI 1 présentiel de loco. 4 nouvelles anomalies (lipohémarthrose, fracture en motte de beurre, tassement vertébral, fracture des épineux), 2 cas tirés des archives des SEPI 3 et 4 (gonarthrose stade IV, lésion de l'artère poplitée après luxation du genou) et un nouveau quiz « Quelle structure ? » sur les images normales (vertèbre au scanner, IRM T1 et T2 du rachis, hanche, genou de l'enfant, genou au scanner) : un repère sur l'image, tu choisis la structure, puis la description de ce qu'on voit." },
   { date: "2026-12-10", icon: "📊", title: "Épidémio : les SEPI présentiels 1, 2 et 3", ue: "Épidémio", to: "/libre",
