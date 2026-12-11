@@ -43,6 +43,11 @@ h1 em{font-style:normal;color:#14a394}
 .bar{position:absolute;left:70px;right:70px;bottom:70px;background:#0b4f4a;color:#fff;border-radius:28px;padding:26px 42px;display:flex;align-items:center;justify-content:space-between}
 .bar span{font-size:28px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
 .bar b{font-size:44px;font-weight:900}
+.ideas{display:flex;flex-direction:column;gap:26px;width:100%;margin-top:60px}
+.ideas div{background:#fff;border-radius:26px;padding:34px 38px;display:flex;align-items:center;gap:26px;text-align:left;font-size:36px;font-weight:700;color:#1f2937;box-shadow:0 8px 22px rgba(11,79,74,.12)}
+.ideas i{font-style:normal;flex:none;width:76px;height:76px;border-radius:50%;background:#e0f2ef;display:grid;place-items:center;font-size:42px}
+.ask{margin-top:60px;font-size:46px;font-weight:900;color:#0b3f3b}
+.ask em{font-style:normal;color:#14a394}
 </style></head><body>
 <!-- 1 · couverture -->
 <section class="s" id="s1">
@@ -115,7 +120,21 @@ h1 em{font-style:normal;color:#14a394}
     <div class="arrow">▼</div>
     <div class="step"><div class="n">3</div><div class="t">« Pointe l’anomalie »<small>la carte avec la coupe de scanner</small></div></div>
   </div>
-  <div class="bar"><span>Partiel le 17/12</span><b>Lien en bio 👆</b></div>
+  <div class="bar"><span>Partiel le 17/12</span><b>Swipe 👉</b></div>
+</section>
+<!-- 6 · idées d'outils -->
+<section class="s" id="s6">
+  <div class="p2">P2</div>
+  <div class="brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f766e"/><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>La Médecine du Peuple</div>
+  <div class="pill">À toi de jouer</div>
+  <h1 style="margin-top:30px;font-size:84px">Quel outil tu veux<br><em>pour la suite ?</em></h1>
+  <div class="ideas">
+    <div><i>🧠</i>Un quiz, un atlas, un jeu…</div>
+    <div><i>📚</i>Sur la matière qui te pose problème</div>
+    <div><i>⭐</i>Les idées les plus demandées passent en priorité</div>
+  </div>
+  <div class="ask">Dis-le en <em>commentaire</em> 👇</div>
+  <div class="bar"><span>Gratuit pour les P2</span><b>Lien en bio 👆</b></div>
 </section>
 <script>const id=(location.hash||'#s1').slice(1);document.getElementById(id).classList.add('on')</script>
 </body></html>
