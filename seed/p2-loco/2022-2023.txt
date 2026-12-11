@@ -156,7 +156,7 @@ Q Une rupture du ligament croisé postérieur se caractérise par :
 # DP Traumatisme du genou après une chute
 @ Une jeune femme de 22 ans se présente aux urgences en sautillant à cloche-pied sur le pied droit. Elle est soutenue sous les aisselles par 2 amis. Elle est étudiante en M2 de commerce.
 Q* Quel syndrome vous évoque sa présentation à l'accueil ?
-- Un syndrome grippal | Faux. Point discuté : le débrief étudiant indique A, sans doute une erreur de retranscription ; seule la D décrit la présentation.
+- Un syndrome grippal | Faux. Le corrigé UNESS donne D (le débrief étudiant indiquait A par erreur).
 - Une fracture de la colonne vertébrale | Faux. Elle se tient debout et sautille.
 - Une intoxication alimentaire | Faux.
 + Une impotence fonctionnelle du membre inférieur gauche | Vrai. Elle ne pose pas le pied gauche et marche à cloche-pied sur le droit.
@@ -197,7 +197,8 @@ Q Si vous suspectez une fracture pathologique, quelles sont les propositions ci-
 + Fracture survenue lors d'un traumatisme à faible énergie chez un adulte jeune | Vrai. Disproportion entre le traumatisme et la lésion.
 + Fracture sans chute | Vrai.
 - Fracture survenue lors d'un traumatisme à haute énergie chez un adulte âgé de plus de 75 ans | Faux. Le traumatisme suffit à l'expliquer.
-Q La radiographie du genou est réalisée (image non disponible : radiographies de face et de profil, possible trait de fracture de l'épiphyse tibiale proximale sur le profil). Quelle est votre interprétation ?
+Q La radiographie du genou est réalisée (face et profil du genou gauche ci-dessous). Quelle est votre interprétation ?
+% loco-2022-dp08.jpg
 - La radio n'est pas interprétable | Faux.
 - Vous concluez à une lésion du LCA | Faux. Un ligament ne se voit pas en radiographie standard.
 - Vous visualisez une tumeur ostéolytique de la rotule | Faux.
@@ -244,7 +245,7 @@ Q La patiente est très inquiète après son passage au scanner. Quels élément
 - Elle ne pourra plus jamais marcher normalement | Faux. Le pronostic est bon avec une prise en charge adaptée.
 Q Quelles peuvent être les différentes évolutions d'une fracture du tibia non traitée ?
 + Consolidation avec une angulation en varus | Vrai. Consolidation en mauvaise position.
-+ Cal vicieux | Vrai.
++ Cal vicieux en valgus | Vrai.
 + Non consolidation avec pseudarthrose | Vrai.
 + Embolie pulmonaire | Vrai. Complication thrombo-embolique de l'immobilisation.
 + Douleur chronique | Vrai.
