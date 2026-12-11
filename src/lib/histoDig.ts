@@ -4,11 +4,13 @@
 // (générées par seed/histo-dig/ : figs.py → build.py → points.py).
 // `org` : organe d'une coupe utilisable au quiz « Quelle coupe ? » ; `points` : repères du quiz « Élément pointé »
 // (x, y en % de l'image ; `masks` = rectangles en % qui cachent les légendes d'origine jusqu'à la réponse).
+// `labels` : rectangles en % posés sur chaque légende de l'image (caches de l'atlas, façon Anki Image Occlusion).
+// Les images sont recadrées sans le texte de légende du cours (titres, « Figure N — … ») : seules restent la coupe et les noms des structures.
 import data from "../data/histoDig.json";
 import { shuffle } from "./shuffle";
 
 export type DigChapter = "oeso_estomac" | "grele_colon" | "foie" | "glandes";
-export interface DigFigure { id: string; ch: DigChapter; n: number; t: string; cap: string; w: number; h: number; org?: string }
+export interface DigFigure { id: string; ch: DigChapter; n: number; t: string; cap: string; w: number; h: number; org?: string; labels?: number[][] }
 export interface DigPoint { x: number; y: number; a: string }
 export interface DigPointImage { id: string; title: string; w: number; h: number; masks: number[][]; pts: DigPoint[] }
 

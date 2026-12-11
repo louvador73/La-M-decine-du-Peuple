@@ -3,7 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { Chips } from "../components/ui";
 import { ZoomViewer } from "../components/ZoomViewer";
 import {
-  DIG_CHAPTERS, DIG_FIGURES, DIG_SOURCE, POINT_ITEMS, QUIZ_FIGURES, digLabel, digUrl, figureOf, isCoupe, organChoices, pointChoices,
+  DIG_CHAPTERS, DIG_CHAPTER_NAME, DIG_FIGURES, DIG_SOURCE, POINT_ITEMS, QUIZ_FIGURES, digLabel, digUrl, figureOf, isCoupe, organChoices, pointChoices,
   type DigChapter, type DigFigure,
 } from "../lib/histoDig";
 import { shuffle } from "../lib/shuffle";
@@ -18,23 +18,38 @@ const store = {
   set: (k: string, v: string) => { try { localStorage.setItem("lmdp-histo-dig." + k, v); } catch { /* navigation privée */ } },
 };
 
-// Défiler les coupes : une figure en grand, zoomable, flèches / balayage / vignettes, légende du cours affichable.
+/** Caches façon « Anki Image Occlusion » : un rectangle sur chaque légende de l'image, toucher pour la révéler. */
+function Occlusion({ labels, revealed, onReveal }: { labels: number[][]; revealed: Set<number>; onReveal: (k: number) => void }) {
+  return <>{labels.map(([a, b, c, d], k) => revealed.has(k) ? null : (
+    <button key={k} type="button" className="hd-occ" aria-label="Révéler cette légende" data-testid="hd-occ"
+      style={{ left: `${a}%`, top: `${b}%`, width: `${c - a}%`, height: `${d - b}%` }}
+      onClick={(e) => { e.stopPropagation(); onReveal(k); }} />
+  ))}</>;
+}
+
+// Défiler les coupes : une figure en grand, zoomable, flèches / balayage / vignettes ; légendes de l'image cachables.
 function Atlas() {
   const [ch, setCh] = useState<Ch>(() => store.get("ch", "tout") as Ch);
   const [all, setAll] = useState(() => store.get("tout", "0") === "1");
-  const [cap, setCap] = useState(() => store.get("cap", "1") === "1");
+  const [hide, setHide] = useState(() => store.get("cacher", "0") === "1");
   const list = useMemo(() => DIG_FIGURES.filter((f) => (ch === "tout" || f.ch === ch) && (all || isCoupe(f))), [ch, all]);
   const [i, setI] = useState(0);
+  const [revealed, setRevealed] = useState<Set<number>>(new Set());
   useEffect(() => { setI(0); }, [ch, all]);
   const f = list[Math.min(i, list.length - 1)];
+  useEffect(() => { setRevealed(new Set()); }, [f, hide]);
   const go = (d: number) => setI((k) => (k + d + list.length) % list.length);
+  const toggleHide = () => setHide((h) => { store.set("cacher", h ? "0" : "1"); return !h; });
+  const labels = f?.labels ?? [];
+  const allShown = revealed.size >= labels.length;
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement).closest("input, textarea, select") || e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
       else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
-      else if (e.key === "l" || e.key === "L") setCap((c) => { store.set("cap", c ? "0" : "1"); return !c; });
+      else if (e.key === "h" || e.key === "H") toggleHide();
+      else if (e.key === " " && hide) { e.preventDefault(); setRevealed(allShown ? new Set() : new Set(labels.map((_, k) => k))); }
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
@@ -48,20 +63,19 @@ function Atlas() {
     <>
       <div className="histo-filters">
         <Chips value={ch} onChange={(v) => { setCh(v); store.set("ch", v); }} options={CHAPTERS} />
-        <label className="histo-check"><input type="checkbox" checked={all} onChange={(e) => { setAll(e.target.checked); store.set("tout", e.target.checked ? "1" : "0"); }} /> Avec les schémas et la ME</label>
+        <label className="histo-check"><input type="checkbox" checked={all} onChange={(e) => { setAll(e.target.checked); store.set("tout", e.target.checked ? "1" : "0"); }} /> Avec les schémas</label>
+        <label className="histo-check"><input type="checkbox" checked={hide} onChange={toggleHide} data-testid="hd-hide" /> Cacher les légendes (touche un cache pour le révéler)</label>
       </div>
       <ZoomViewer key={f.id} src={digUrl(f.id)} w={f.w} h={f.h} alt={digLabel(f)} onSwipe={go} className="hd-view"
         top={<>
-          <span className="hd-count" data-testid="hd-count">{list.indexOf(f) + 1} / {list.length}</span>
+          <span className="hd-count" data-testid="hd-count">{list.indexOf(f) + 1} / {list.length} · {DIG_CHAPTER_NAME[f.ch]}</span>
           <button type="button" className="hd-nav prev" aria-label="Figure précédente" onClick={() => go(-1)}>‹</button>
           <button type="button" className="hd-nav next" aria-label="Figure suivante" onClick={() => go(1)}>›</button>
-          <button type="button" className={"hd-captoggle" + (cap ? " on" : "")} aria-pressed={cap} title="Légende (L)"
-            onClick={() => { setCap(!cap); store.set("cap", cap ? "0" : "1"); }}>Légende</button>
-          {cap && <div className="hd-cap" data-testid="hd-cap">
-            <h2><span className={"hd-tag" + (isCoupe(f) ? "" : " s")}>{isCoupe(f) ? "Coupe MO" : f.t}</span>{digLabel(f)}</h2>
-            <p>{f.cap}</p>
-          </div>}
-        </>} />
+          {hide && labels.length > 0 && <button type="button" className="hd-reveal" onClick={() => setRevealed(allShown ? new Set() : new Set(labels.map((_, k) => k)))}>
+            {allShown ? "Tout recacher" : `Tout révéler (${labels.length - revealed.size})`}</button>}
+        </>}>
+        {hide && <Occlusion labels={labels} revealed={revealed} onReveal={(k) => setRevealed((r) => new Set(r).add(k))} />}
+      </ZoomViewer>
       <div className="hd-thumbs">
         {list.map((x, k) => (
           <button key={x.id} type="button" data-i={k} aria-current={x === f} title={digLabel(x)} onClick={() => setI(k)}>
@@ -69,7 +83,7 @@ function Atlas() {
           </button>
         ))}
       </div>
-      <p className="ecg-credit">← → pour défiler · L : légende · double-clic ou pincer pour zoomer · Figures du cours · {DIG_SOURCE}</p>
+      <p className="ecg-credit">← → défiler · H cacher les légendes · Espace tout révéler · double-clic ou pincer pour zoomer · {DIG_SOURCE}</p>
     </>
   );
 }
@@ -149,7 +163,7 @@ function Quiz({ title, make }: { title: string; make: (ch: Ch) => Round[] }) {
   );
 }
 
-const after = (f: DigFigure) => <><p className="radio-caption"><b>{digLabel(f)}</b> — {f.cap}</p><p className="ecg-credit">Figure du cours · {DIG_SOURCE}</p></>;
+const after = (f: DigFigure) => <p className="ecg-credit">{digLabel(f)} · {DIG_SOURCE}</p>;
 
 function makeCoupe(ch: Ch): Round[] {
   return shuffle(QUIZ_FIGURES.filter((f) => ch === "tout" || f.ch === ch)).slice(0, ROUNDS).map((f) => ({
@@ -165,7 +179,7 @@ function makePointe(ch: Ch): Round[] {
       <>
         <p className="muted small hd-sub">{it.img.title}</p>
         <ZoomViewer src={digUrl(it.img.id)} w={it.img.w} h={it.img.h} alt="Coupe avec une structure pointée" className="hd-view hd-quiz">
-          {!done && it.img.masks.map(([a, b, c, d], k) => <div key={k} className="hd-mask" style={{ left: `${a}%`, top: `${b}%`, width: `${c - a}%`, height: `${d - b}%` }} />)}
+          {!done && it.img.masks.map(([a, b, c, d], k) => <div key={k} className="hd-occ fixed" style={{ left: `${a}%`, top: `${b}%`, width: `${c - a}%`, height: `${d - b}%` }} />)}
           <div className={"hd-mark" + (done ? " done" : "")} style={{ left: `${it.pt.x}%`, top: `${it.pt.y}%` }} data-testid="hd-mark">
             <i />{done && <b>{it.pt.a}</b>}
           </div>
@@ -187,9 +201,9 @@ export function HistoDigPage() {
       <h1 className="page-title">Histologie de l'appareil digestif</h1>
       <div className="ecg-toolbar"><Chips value={mode} onChange={setMode} options={MODES} /></div>
       <p className="muted small">
-        {mode === "atlas" && `Les ${DIG_FIGURES.length} figures des 4 cours d'histologie du SEPI 1 de dig (œsophage et estomac, grêle et côlon, foie, glandes annexes), avec la légende du cours. Zoome comme au microscope ; ⛶ pour le plein écran.`}
+        {mode === "atlas" && `Les figures des 4 cours d'histologie du SEPI 1 de dig. Zoome comme au microscope, ⛶ pour le plein écran ; coche « Cacher les légendes » pour réviser comme avec Anki Image Occlusion.`}
         {mode === "coupe" && `De quel organe vient cette coupe ? ${ROUNDS} coupes par partie, nouvel ordre à chaque fois. Touches 1 à 4 puis Entrée.`}
-        {mode === "pointe" && `Quelle structure est pointée ? Les légendes du cours sont floutées jusqu'à ta réponse. ${ROUNDS} questions par partie.`}
+        {mode === "pointe" && `Quelle structure est pointée ? Les légendes de l'image sont cachées jusqu'à ta réponse. ${ROUNDS} questions par partie.`}
       </p>
       {mode === "atlas" && <Atlas />}
       {mode === "coupe" && <Quiz key="coupe" title="De quel organe provient cette coupe ?" make={makeCoupe} />}
