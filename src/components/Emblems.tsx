@@ -405,6 +405,155 @@ export const EMBLEMS: Record<string, ReactNode> = {
       </g>
     </>
   ),
+  // Tata Chantal (11/12, demande de Lounis, d'après une photo fournie par Lounis) : « aka CDP, la goat de la direction » :
+  // cheveux bruns bouclés et volumineux, grand sourire, écharpe bordeaux, chemise bleu marine à motifs ; pastille « CDP »,
+  // petite chèvre couronnée et « GOAT ».
+  tata_chantal: (
+    <>
+      <defs>
+        <linearGradient id="tch-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff7ed"/><stop offset=".55" stopColor="#fecdd3"/><stop offset="1" stopColor="#fb7185"/></linearGradient>
+        <linearGradient id="tch-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f8d5bd"/><stop offset="1" stopColor="#eab595"/></linearGradient>
+        <linearGradient id="tch-hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#6b4330"/><stop offset=".5" stopColor="#4a2c1e"/><stop offset="1" stopColor="#2e1a12"/></linearGradient>
+        <linearGradient id="tch-scarf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#b4313f"/><stop offset="1" stopColor="#7f1d2a"/></linearGradient>
+      </defs>
+      <rect width="64" height="64" fill="url(#tch-bg)"/>
+      <g fill="#fff" opacity=".7">
+        <circle cx="6" cy="30" r="1"/><circle cx="58" cy="32" r="1"/><circle cx="5" cy="44" r=".7"/><circle cx="59.5" cy="45" r=".7"/>
+      </g>
+      <path d="M9.5 50Q6.8 48.4 8 44Q5.9 41.9 7.8 38Q6.1 28.8 9.9 19.8Q8.7 17.4 11.3 17.1Q10.1 14.3 13.1 14.5Q12.4 11.7 15.3 12.2Q15.2 9.6 17.8 10.2Q17.9 7.2 20.7 8.6Q21.3 6 23.7 7.3Q24.7 4.5 27 6.5Q28.3 4.1 30.3 6.1Q32 3.9 33.7 6.1Q35.7 3.8 37 6.5Q39.5 4.1 40.3 7.3Q42.7 6 43.3 8.6Q46 7.5 46.2 10.2Q49.2 9.1 48.7 12.2Q52 11.3 50.9 14.5Q54 14.2 52.7 17.1Q55.6 17.3 54.1 19.8Q58.2 28.8 56.2 38Q58 41.9 56 44Q57.6 48.8 54.5 50Q32 54 9.5 50z" fill="url(#tch-hair)" stroke={INK} strokeWidth="2.2" strokeLinejoin="round"/>
+      <path d="M2 66q1-14 18-18l12 4 12-4q17 4 18 18z" fill="#1e2a4a" stroke={INK} strokeWidth="2.6" strokeLinejoin="round"/>
+      <g fill="#f8fafc" opacity=".9">
+        <circle cx="8" cy="59" r="1"/><circle cx="13" cy="55" r=".9"/><circle cx="15" cy="61.5" r="1"/><circle cx="51" cy="55" r=".9"/><circle cx="56" cy="59" r="1"/><circle cx="49" cy="61.5" r="1"/>
+        <path d="M10.6 62.6l.6-1.4.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6zM52.6 57.6l.6-1.4.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6z"/>
+      </g>
+      <path d="M26.5 40h11v8q-5.5 3-11 0z" fill="#eab595" stroke={INK} strokeWidth="2" strokeLinejoin="round"/>
+      <path d="M32 11c-8.4 0-13.6 6.2-13.6 15 0 6.2 1.6 11 4.6 14.2 2.6 2.8 5.7 4.1 9 4.1s6.4-1.3 9-4.1c3-3.2 4.6-8 4.6-14.2C45.6 17.2 40.4 11 32 11z" fill="url(#tch-skin)" stroke={INK} strokeWidth="2.2" strokeLinejoin="round"/>
+      <path d="M17.4 32Q15 18 22 12.2Q27 7.4 33 7.8Q41.4 7.6 45.4 13.4Q49.2 19.4 46.8 31Q45.4 27.4 45.4 24.2Q43.6 23.4 43.2 20.4Q40.8 21.2 39.2 18.8Q36.6 21 34 19Q31.6 21.4 29 19.6Q26.6 22 24.2 20.6Q23 23.6 20.8 24Q21 27 19.2 28.4Q19 30.6 17.4 32z" fill="url(#tch-hair)" stroke={INK} strokeWidth="2" strokeLinejoin="round"/>
+      <g stroke="#8a5a40" strokeWidth="1.1" fill="none" strokeLinecap="round" opacity=".9">
+        <path d="M24 12.4q3 1.6 2 4.4M30 10.6q2.6 1.4 1.6 4.2M37 10.8q-2.2 1.6-1 4.2M42.6 14q-2.4 1-1.8 3.8"/>
+        <path d="M12.6 20q2.4 1.6 1.6 4.4M11 30q2.4 1.4 1.6 4.2M12 41q2.2 1.2 1.4 3.8M51.4 20q-2.4 1.6-1.6 4.4M53 30q-2.4 1.4-1.6 4.2M52 41q-2.2 1.2-1.4 3.8M20 9.6q1.4 2 .2 4M44.4 9.8q-1.4 2-.2 4"/>
+      </g>
+      <path d="M22.4 23.8q3-1.8 6.4-.8M41.6 23.8q-3-1.8-6.4-.8" stroke="#3b2418" strokeWidth="1.8" fill="none" strokeLinecap="round"/>
+      <ellipse cx="26.4" cy="27.6" rx="2.4" ry="1.8" fill="#fff" stroke={INK} strokeWidth=".9"/>
+      <ellipse cx="37.6" cy="27.6" rx="2.4" ry="1.8" fill="#fff" stroke={INK} strokeWidth=".9"/>
+      <circle cx="26.6" cy="27.8" r="1.35" fill="#3b2314"/><circle cx="37.4" cy="27.8" r="1.35" fill="#3b2314"/>
+      <circle cx="27" cy="27.3" r=".45" fill="#fff"/><circle cx="37.8" cy="27.3" r=".45" fill="#fff"/>
+      <path d="M23.8 26.8q2.6-2 5.4-.4M40.2 26.8q-2.6-2-5.4-.4" stroke={INK} strokeWidth="1.3" fill="none" strokeLinecap="round"/>
+      <path d="M24.2 29.8q2.2.9 4.4 0M35.4 29.8q2.2.9 4.4 0" stroke="#b07a5a" strokeWidth=".8" fill="none" strokeLinecap="round"/>
+      <path d="M32.2 28.6q.4 3-1 4.2 1 .6 2.2 0" stroke="#b9765a" strokeWidth="1.1" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+      <ellipse cx="23.6" cy="33.4" rx="2.6" ry="1.5" fill="#f43f5e" opacity=".3"/>
+      <ellipse cx="40.4" cy="33.4" rx="2.6" ry="1.5" fill="#f43f5e" opacity=".3"/>
+      <path d="M27 35.8q5 2.2 10 0-1 3.8-5 3.8t-5-3.8z" fill="#7a2230" stroke={INK} strokeWidth="1.3" strokeLinejoin="round"/>
+      <path d="M27.8 36.1q4.2 1.6 8.4 0l-.4 1q-3.8 1.2-7.6 0z" fill="#fff"/>
+      <path d="M25.6 35.2q.6-.2 1 .4M38.4 35.2q-.6-.2-1 .4" stroke="#b9765a" strokeWidth=".8" fill="none" strokeLinecap="round"/>
+      <path d="M14 51q8-5.6 18-3 10-2.6 18 3-2 5.4-8 6-5 .4-10-2.4-5 2.8-10 2.4-6-.6-8-6z" fill="url(#tch-scarf)" stroke={INK} strokeWidth="2" strokeLinejoin="round"/>
+      <path d="M33 53.6q4 1.6 4.4 6.6L36 66h-7.6l1.4-7q.8-4.2 3.2-5.4z" fill="url(#tch-scarf)" stroke={INK} strokeWidth="1.8" strokeLinejoin="round"/>
+      <path d="M18 52.4q6 1.6 11 .4M35.4 52.6q6 1 10.6-.6M31.8 58.4l-.8 6M34.6 58.6l-.2 6" stroke="#5a1220" strokeWidth=".9" fill="none" strokeLinecap="round" opacity=".7"/>
+      <g transform="translate(9.6 13.4) rotate(-8)">
+        <rect x="0" y="0" width="14" height="7" rx="3.5" fill="#7f1d2a" stroke={INK} strokeWidth="1.2"/>
+        <text x="7" y="5.4" textAnchor="middle" fontSize="5.2" fontWeight="900" fontFamily="'Arial Black', Impact, system-ui, sans-serif" fill="#fff">CDP</text>
+      </g>
+      <g transform="translate(49.4 12.6) scale(.85)">
+        <path d="M-4.6-6.4l1.6 2.2 1.4-2.8L0-4.2l1.6-2.8 1.4 2.8 1.6-2.2-.6 3.6h-8z" fill="#fbbf24" stroke={INK} strokeWidth=".9" strokeLinejoin="round"/>
+        <path d="M-3.6-2.6q-2.6-2.4-3.6-.4 1.2 1.6 3 1.4M3.6-2.6q2.6-2.4 3.6-.4-1.2 1.6-3 1.4" fill="#f5f5f4" stroke={INK} strokeWidth=".9" strokeLinejoin="round"/>
+        <path d="M-3.8-2.8q3.8-1.6 7.6 0 .4 4-1.2 6.6-1.4 1.6-2.6 1.6t-2.6-1.6q-1.6-2.6-1.2-6.6z" fill="#f5f5f4" stroke={INK} strokeWidth="1" strokeLinejoin="round"/>
+        <path d="M-1 5.2q1 3.4 2 0" fill="#d6d3d1" stroke={INK} strokeWidth=".8" strokeLinejoin="round"/>
+        <circle cx="-1.6" cy=".2" r=".7" fill={INK}/><circle cx="1.6" cy=".2" r=".7" fill={INK}/>
+        <path d="M-.6 3q.6.5 1.2 0" stroke={INK} strokeWidth=".7" fill="none" strokeLinecap="round"/>
+      </g>
+      <text x="49.4" y="23.2" transform="rotate(8 49.4 22)" textAnchor="middle" fontSize="4.6" fontWeight="900" fontFamily="'Arial Black', Impact, system-ui, sans-serif"
+        fill="#fbbf24" stroke={INK} strokeWidth="1.3" paintOrder="stroke" strokeLinejoin="round">GOAT</text>
+    </>
+  ),
+  // FerraRaph (11/12, demande de Lounis, d'après une photo fournie par Lounis) : étudiant, brun aux cheveux courts
+  // avec une frange décoiffée, air confiant presque arrogant (sourcil, paupières mi-closes, sourire en coin),
+  // maillot de foot rose (col en V et bords crème, sans logos de marque) ; derrière lui, soirée chic (sapin rouge, guirlande) avec quatre femmes
+  // en robes de soirée, ambiance inspirée d'une photo fournie par Lounis, personnages inventés.
+  ferraraph: (
+    <>
+      <defs>
+        <linearGradient id="frp-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f7d6c1"/><stop offset="1" stopColor="#e8b598"/></linearGradient>
+        <linearGradient id="frp-hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#4b3328"/><stop offset="1" stopColor="#24170f"/></linearGradient>
+        <linearGradient id="frp-jersey" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#d9467a"/><stop offset="1" stopColor="#b0275a"/></linearGradient>
+        <pattern id="frp-dots" width="2.4" height="2.4" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r=".45" fill="#fff" opacity=".18"/></pattern>
+      </defs>
+      <rect width="64" height="64" fill="#1c0a10"/>
+      <path d="M0 4q16 6 32 2t32 3" stroke="#3f2a2a" strokeWidth=".5" fill="none"/>
+      <g fill="#fde68a"><circle cx="4" cy="5.6" r=".9"/><circle cx="12" cy="7.6" r=".9"/><circle cx="20" cy="7.8" r=".9"/><circle cx="44" cy="6.4" r=".9"/><circle cx="52" cy="7.4" r=".9"/><circle cx="60" cy="8.2" r=".9"/></g>
+      <g fill="#b91c1c" stroke="#7f1d1d" strokeWidth=".6" strokeLinejoin="round">
+        <path d="M32 2l9 10h-4l10 11h-4l11 13H10l11-13h-4l10-11h-4z"/>
+      </g>
+      <path d="M22 26l2 1M41 25l2 1M15 33l2 1M47 33l2 1M51 30l2 1M12 30l2 1" stroke="#fca5a5" strokeWidth=".7" strokeLinecap="round"/>
+      <path d="M0 52h64v12H0z" fill="#3b2418"/>
+      <g transform="translate(7.4 26) scale(.78)">
+        <path d="M-3.8 0q-.8-5.6 3.8-5.8 4.6.2 3.8 5.8l.6 7q-4.4 1.6-8.8 0z" fill="#d6b37a" stroke={INK} strokeWidth="1.1" strokeLinejoin="round"/>
+        <path d="M-1.2 3.6h2.4v3.4h-2.4z" fill="#f3d2b8"/>
+        <path d="M-5.4 9.6q.4-3 5.4-3t5.4 3l1.4 32H-6.8z" fill="#dc2626" stroke={INK} strokeWidth="1.1" strokeLinejoin="round"/>
+        <path d="M-5 9.8q5-1.6 10 0" stroke="#f3d2b8" strokeWidth="1.6" fill="none"/>
+        <ellipse cx="0" cy="0" rx="3.2" ry="3.8" fill="#f3d2b8" stroke={INK} strokeWidth="1.1"/>
+        <path d="M-3.4-.8q.4-3.8 3.4-4 3 .2 3.4 4-2-2.2-3.4-2.2T-3.4-.8z" fill="#d6b37a"/>
+        <path d="M-1.9.2h1M.9.2h1" stroke={INK} strokeWidth=".8" strokeLinecap="round"/>
+        <path d="M-.9 2.2q.9.6 1.8 0" stroke="#9f1239" strokeWidth=".7" fill="none" strokeLinecap="round"/>
+      </g>
+      <g transform="translate(16.4 24.6) scale(.78)">
+        <path d="M-3.8 0q-.8-5.6 3.8-5.8 4.6.2 3.8 5.8l.6 7q-4.4 1.6-8.8 0z" fill="#111827" stroke={INK} strokeWidth="1.1" strokeLinejoin="round"/>
+        <path d="M-1.2 3.6h2.4v3.4h-2.4z" fill="#e9b99a"/>
+        <path d="M-5.4 9.6q.4-3 5.4-3t5.4 3l1.4 32H-6.8z" fill="#e5e7eb" stroke={INK} strokeWidth="1.1" strokeLinejoin="round"/>
+        <path d="M-5 9.8q5-1.6 10 0" stroke="#e9b99a" strokeWidth="1.6" fill="none"/>
+        <ellipse cx="0" cy="0" rx="3.2" ry="3.8" fill="#e9b99a" stroke={INK} strokeWidth="1.1"/>
+        <path d="M-3.4-.8q.4-3.8 3.4-4 3 .2 3.4 4-2-2.2-3.4-2.2T-3.4-.8z" fill="#111827"/>
+        <path d="M-1.9.2h1M.9.2h1" stroke={INK} strokeWidth=".8" strokeLinecap="round"/>
+        <path d="M-.9 2.2q.9.6 1.8 0" stroke="#9f1239" strokeWidth=".7" fill="none" strokeLinecap="round"/>
+        <path d="M-3.4 14l1 .4M2.4 18l1 .4M-1.6 24l1 .4M3 28l1 .4M-3 32l1 .4" stroke="#fff" strokeWidth=".7" strokeLinecap="round"/>
+      </g>
+      <g transform="translate(47.6 24.6) scale(.78)">
+        <path d="M-4 1.6q-1-7 4-7.2 5 .2 4 7.2-1.4 1-2.4.2-1.6.6-3.2 0-1.2.8-2.4-.2z" fill="#1f1611" stroke={INK} strokeWidth="1.1" strokeLinejoin="round"/>
+        <path d="M-1.2 3.6h2.4v3.4h-2.4z" fill="#eec3a5"/>
+        <path d="M-5.4 9.6q.4-3 5.4-3t5.4 3l1.4 32H-6.8z" fill="#f8fafc" stroke={INK} strokeWidth="1.1" strokeLinejoin="round"/>
+        <path d="M-5 9.8q5-1.6 10 0" stroke="#eec3a5" strokeWidth="1.6" fill="none"/>
+        <ellipse cx="0" cy="0" rx="3.2" ry="3.8" fill="#eec3a5" stroke={INK} strokeWidth="1.1"/>
+        <path d="M-3.4-.8q.4-3.8 3.4-4 3 .2 3.4 4-2-2.2-3.4-2.2T-3.4-.8z" fill="#1f1611"/>
+        <path d="M-1.9.2h1M.9.2h1" stroke={INK} strokeWidth=".8" strokeLinecap="round"/>
+        <path d="M-.9 2.2q.9.6 1.8 0" stroke="#9f1239" strokeWidth=".7" fill="none" strokeLinecap="round"/>
+      </g>
+      <g transform="translate(56.6 26) scale(.78)">
+        <path d="M-3.8 0q-.8-5.6 3.8-5.8 4.6.2 3.8 5.8l.6 7q-4.4 1.6-8.8 0z" fill="#0f0f14" stroke={INK} strokeWidth="1.1" strokeLinejoin="round"/>
+        <path d="M-1.2 3.6h2.4v3.4h-2.4z" fill="#e7b896"/>
+        <path d="M-5.4 9.6q.4-3 5.4-3t5.4 3l1.4 32H-6.8z" fill="#111827" stroke={INK} strokeWidth="1.1" strokeLinejoin="round"/>
+        <path d="M-5 9.8q5-1.6 10 0" stroke="#e7b896" strokeWidth="1.6" fill="none"/>
+        <ellipse cx="0" cy="0" rx="3.2" ry="3.8" fill="#e7b896" stroke={INK} strokeWidth="1.1"/>
+        <path d="M-3.4-.8q.4-3.8 3.4-4 3 .2 3.4 4-2-2.2-3.4-2.2T-3.4-.8z" fill="#0f0f14"/>
+        <path d="M-1.9.2h1M.9.2h1" stroke={INK} strokeWidth=".8" strokeLinecap="round"/>
+        <path d="M-.9 2.2q.9.6 1.8 0" stroke="#9f1239" strokeWidth=".7" fill="none" strokeLinecap="round"/>
+        <path d="M-3.4 14l1 .4M2.4 18l1 .4M-1.6 24l1 .4M3 28l1 .4M-3 32l1 .4" stroke="#f5e6c8" strokeWidth=".7" strokeLinecap="round"/>
+      </g>
+      <path d="M27.4 38h9.2v9.4q-4.6 1.8-9.2 0z" fill="#e8b598" stroke={INK} strokeWidth="1.8" strokeLinejoin="round"/>
+      <path d="M2 66q1-14 18-18l12 3.4 12-3.4q17 4 18 18z" fill="url(#frp-jersey)" stroke={INK} strokeWidth="2.6" strokeLinejoin="round"/>
+      <path d="M2 66q1-14 18-18l12 3.4 12-3.4q17 4 18 18z" fill="url(#frp-dots)"/>
+      <path d="M14 50l18 14 18-14M22 66l10-9 10 9" stroke="#e86a98" strokeWidth="2.4" fill="none" opacity=".55" strokeLinejoin="round"/>
+      <path d="M20 48l12 3.4 12-3.4" stroke="#f5efe0" strokeWidth="1.4" fill="none" strokeLinecap="round"/>
+      <path d="M4.6 60q1.4-3.4 4.4-5.6M59.4 60q-1.4-3.4-4.4-5.6" stroke="#f5efe0" strokeWidth="2.2" fill="none" strokeLinecap="round"/>
+      <path d="M24.6 46.6l7.4 8.6 7.4-8.6" fill="#f5efe0" stroke={INK} strokeWidth="1.6" strokeLinejoin="round"/>
+      <path d="M27.2 46.8l4.8 5.4 4.8-5.4" fill="#e8b598" stroke={INK} strokeWidth="1.2" strokeLinejoin="round"/>
+      <circle cx="43.6" cy="57.6" r="3" fill="#f5efe0" stroke={INK} strokeWidth="1"/>
+      <circle cx="43.6" cy="57.6" r="1.7" fill="none" stroke="#c9a227" strokeWidth=".9"/>
+      <path d="M41.8 54.6l.6-1.2.6.8.6-1 .6 1 .6-.8.6 1.2z" fill="#c9a227" stroke={INK} strokeWidth=".5" strokeLinejoin="round"/>
+      <ellipse cx="19.4" cy="28.4" rx="2.8" ry="3.8" fill="url(#frp-skin)" stroke={INK} strokeWidth="2"/>
+      <ellipse cx="44.6" cy="28.4" rx="2.8" ry="3.8" fill="url(#frp-skin)" stroke={INK} strokeWidth="2"/>
+      <path d="M32 12c-7.8 0-12.4 5.8-12.4 14 0 6 1.4 10.4 4.2 13.4 2.3 2.5 5.1 3.6 8.2 3.6s5.9-1.1 8.2-3.6c2.8-3 4.2-7.4 4.2-13.4 0-8.2-4.6-14-12.4-14z" fill="url(#frp-skin)" stroke={INK} strokeWidth="2.2" strokeLinejoin="round"/>
+      <path d="M19.6 26Q17.8 16 22.4 11.2Q21.8 8.4 25 8.6Q26.4 5.8 29.6 7Q32 4.8 34.8 6.6Q38 5.4 39.6 8.2Q43.2 8.2 43.4 11.6Q46.8 15.8 44.6 25.6Q43.4 21.6 41.8 19.6Q41.4 22 39.4 22.6Q39.6 20.4 38.2 19.2Q36.6 22.4 33.4 22.8Q34.6 20.8 34.2 19.4Q31.4 22.2 27.6 22.4Q29 20.6 29 19.2Q26.4 21.6 23.4 21.4Q21.6 23 19.6 26z" fill="url(#frp-hair)" stroke={INK} strokeWidth="2.1" strokeLinejoin="round"/>
+      <path d="M24.4 12.6q3-2.6 7-2.4M27 17.4q3.6-4 9-4.4M36.4 10q3.6.6 5.2 3.6M22.4 18.6q1.6-3.6 4.4-5.2M39.6 15.6q1.6 1.8 1.8 4" stroke="#7a5a48" strokeWidth="1.1" fill="none" strokeLinecap="round"/>
+      <path d="M22.8 24q3-2.2 6.2-.6M40.8 25.8q-2.8-.6-5.8-.2" stroke="#2a1a12" strokeWidth="1.9" fill="none" strokeLinecap="round"/>
+      <ellipse cx="26.6" cy="28" rx="2.2" ry="1.6" fill="#fff" stroke={INK} strokeWidth=".8"/>
+      <ellipse cx="37.4" cy="28" rx="2.2" ry="1.6" fill="#fff" stroke={INK} strokeWidth=".8"/>
+      <circle cx="27" cy="28.1" r="1.25" fill="#3b2a1d"/><circle cx="37.8" cy="28.1" r="1.25" fill="#3b2a1d"/>
+      <circle cx="27.4" cy="27.6" r=".42" fill="#fff"/><circle cx="38.2" cy="27.6" r=".42" fill="#fff"/>
+      <path d="M24.2 28q2.4-2.6 4.8-.4v-2H24.2zM39.8 28.2q-2.4-2.4-4.8-.2v-2h4.8z" fill="#f2c8ae"/>
+      <path d="M24.2 28q2.4-1.4 4.8-.4M39.8 28.2q-2.4-1.2-4.8-.2" stroke={INK} strokeWidth="1.3" fill="none" strokeLinecap="round"/>
+      <path d="M32.2 28.8q.4 3-.8 4.2 1 .6 2.2 0" stroke="#b9765a" strokeWidth="1.1" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M28.4 36.8q3.6.4 6.4-1.2l1.2-1" stroke="#8a3b2c" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+    </>
+  ),
   // Le Cérébelleux (24/11, demande de Lounis) : étudiant lambda de 3e année, brun, cheveux courts, peau claire,
   // maigre, dos et cou très voûtés (cyphose), qui rigole en se frottant les mains ; petit cervelet en haut à gauche.
   cerebelleux: (

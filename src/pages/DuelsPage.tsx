@@ -14,6 +14,11 @@ import { ShareDuel } from "./DuelPlayPage";
 // « en Infectiologie », ou « toutes matières confondues ».
 const inUe = (ue: string | null) => (ue ? `en ${ue}` : "toutes matières confondues");
 
+// Origine des QCM (tags « Source »), mêmes noms que dans S'entraîner.
+const SOURCE_LABELS: Record<string, string> = { "Faculté": "🎓 Annales des profs", "SEPI présentiel": "🏫 SEPI présentiels", Claude: "✨ QCM IA" };
+const sourceLabel = (name: string) => SOURCE_LABELS[name] ?? `🧑‍🎓 ${name}`;
+const sourceRank = (name: string) => { const i = Object.keys(SOURCE_LABELS).indexOf(name); return i < 0 ? 9 : i; };
+
 // Communauté → Duels : défier un ami ou n'importe qui par un lien, mes duels, mes amis et le fil des duels de la promo.
 export function DuelsPage() {
   const navigate = useNavigate();
@@ -24,6 +29,7 @@ export function DuelsPage() {
   }, []);
   const [opponent, setOpponent] = useState<string>("lien");
   const [ue, setUe] = useState<string>("all");
+  const [source, setSource] = useState<string>("all");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -32,6 +38,13 @@ export function DuelsPage() {
   const { friends, duels, feed } = data.data;
   const pals = friends.filter((f) => f.status === "ami");
   const ues = lib.tags.filter((t) => t.category === "UE" && lib.questions.some((q) => !q.case_id && q.tag_ids.includes(t.id)));
+  // Origines (tags « Source ») qui ont au moins DUEL_SIZE QCM isolés dans la matière choisie.
+  const pool = lib.questions.filter((q) => !q.case_id && (ue === "all" || q.tag_ids.includes(ue)));
+  const sources = lib.tags.filter((t) => t.category === "Source")
+    .map((t) => ({ t, n: pool.filter((q) => q.tag_ids.includes(t.id)).length }))
+    .filter((x) => x.n >= DUEL_SIZE)
+    .sort((a, b) => sourceRank(a.t.name) - sourceRank(b.t.name) || b.n - a.n);
+  const src = sources.some((x) => x.t.id === source) ? source : "all";
   const toPlay = duels.filter((d) => d.my_score === null && !d.expired);
   const played = duels.filter((d) => d.my_score !== null);
 
@@ -39,7 +52,7 @@ export function DuelsPage() {
     setBusy(true);
     setError(null);
     try {
-      const d = await createDuel(opponent === "lien" ? null : opponent, ue === "all" ? null : ue);
+      const d = await createDuel(opponent === "lien" ? null : opponent, ue === "all" ? null : ue, src === "all" ? null : src);
       navigate(`/duel/${d.code}`);
     } catch (e) {
       setError((e as Error).message);
@@ -62,6 +75,13 @@ export function DuelsPage() {
           ["lien", "🔗 Un lien à partager"], ...pals.map((f) => [f.id, f.name] as [string, string])]} />
         <div className="setting-label">Matière</div>
         <Chips value={ue} onChange={setUe} options={[["all", "Toutes"], ...ues.map((t) => [t.id, t.name] as [string, string])]} />
+        {sources.length > 1 && (
+          <div data-testid="duel-source">
+            <div className="setting-label">Origine des QCM</div>
+            <Chips value={src} onChange={setSource} options={[["all", "Toutes"],
+              ...sources.map(({ t, n }) => [t.id, `${sourceLabel(t.name)} (${n})`] as [string, string])]} />
+          </div>
+        )}
         {error && <div className="alert bad">{error}</div>}
         <button type="button" className="btn primary block duel-launch" disabled={busy} onClick={launch}>
           {busy ? "Préparation…" : opponent === "lien" ? "Jouer, puis envoyer le lien" : `Défier ${pals.find((f) => f.id === opponent)?.name}`}
