@@ -1,0 +1,156 @@
+# Format : « # SQI » pour des questions isolées, « Q » (QRM, comme sur UNESS), « + » juste / « - » fausse, « | » explication, « ! » commentaire, « % » image (public/annales-uness/).
+# « SQI 1 » d'appareil locomoteur (annales UNESS, 25 questions) envoyée par Babacar Diop le 11/12 (PDF « loco QCM SQI1 UNESS »), corrigé et commentaires de la plateforme UNESS ; énoncés gardés tels quels (anglais compris).
+# SQI
+Q The following questions are related to the structure shown on the illustration below:
+% loco-articulation-synoviale.jpg
+- the structure shown in 1 is made of fibrous cartilage | Faux. 1 = cartilage articulaire, fait de cartilage hyalin.
++ the structure shown in 2 contains a lubricating fluid | Vrai. 2 = cavité articulaire, qui contient le liquide synovial.
++ the structure shown in 3 contains an inner synovial membrane | Vrai. 3 = capsule articulaire, tapissée en dedans par la membrane synoviale.
+- the structure shown in 4 is a tendon | Faux. 4 = ligament (il unit deux os).
+- none of the other answers is true | Faux. Deux propositions sont justes.
+Q What are the classic signs of joint inflammation ?
++ redness | Vrai. Rougeur : un des signes cardinaux de l'inflammation.
++ heat | Vrai. Chaleur locale.
++ swelling | Vrai. Gonflement (tuméfaction, épanchement).
+- disability | Faux. L'impotence est une conséquence de l'arthrite, pas un signe cardinal de l'inflammation.
++ pain | Vrai. Douleur.
+Q What are the classic causes of arthritis ?
++ crystals | Vrai. Arthrites microcristallines (goutte, chondrocalcinose).
++ chronic inflammatory rheumatic diseases | Vrai. Rhumatismes inflammatoires chroniques (polyarthrite rhumatoïde, spondyloarthrites…).
+- ageing | Faux. Le vieillissement est un facteur de risque d'arthrose, pas une cause d'arthrite.
++ joint infection | Vrai. Arthrite septique.
+- none of the answers are correct | Faux. Cristaux, rhumatismes inflammatoires et infection sont les grandes causes d'arthrite.
+Q L'arthrose est une atteinte primitive
++ du cartilage | Vrai. L'arthrose est une maladie primitive du cartilage articulaire, qui touche ensuite l'os sous-chondral et la synoviale.
+- de l'os | Faux. L'os sous-chondral est atteint secondairement (ostéocondensation, géodes, ostéophytes).
+- de la membrane synoviale | Faux. Atteinte primitive de la synoviale : polyarthrite rhumatoïde.
+- de la capsule articulaire | Faux. La capsule n'est pas le siège primitif de l'arthrose.
+- de l'enthèse | Faux. Atteinte de l'enthèse : spondyloarthrites.
+Q Quelle est la structure histologique en cause dans la spondylarthrite ankylosante ?
+- la membrane synoviale | Faux. Atteinte synoviale : polyarthrite rhumatoïde.
++ l'enthèse | Vrai. La spondyloarthrite est une enthésopathie inflammatoire.
+- de la membrane synoviale | Faux. Même proposition que la première (sic) : la synoviale est la cible de la polyarthrite rhumatoïde.
+- l'os sous chondral | Faux. Il est remanié dans l'arthrose.
+- le cartilage | Faux. Le cartilage est la cible primitive de l'arthrose.
+Q La masse osseuse
++ est estimée par la densité minérale osseuse | Vrai. La DMO est le reflet de la masse osseuse.
++ augmente jusqu'à atteindre un pic vers 20 ans chez la femme | Vrai. Le pic de masse osseuse est atteint à la fin de l'adolescence, vers 20 ans.
+- augmente jusqu'à atteindre un pic vers 50 ans chez l'homme | Faux. Chez l'homme aussi le pic est atteint vers 20-30 ans ; à 50 ans la masse osseuse diminue déjà.
++ diminue chez la femme au moment de la ménopause du fait de la chute de la production des oestrogènes | Vrai. La carence en œstrogènes accélère la résorption osseuse.
++ est estimée par absorptiométrie biphotonique | Vrai. L'absorptiométrie biphotonique à rayons X (DXA) mesure la DMO.
+Q Non steroidal anti-inflammatory drugs
++ are a chemically heterogenous class of drugs | Vrai. Les AINS ont des structures chimiques variées, avec un mécanisme commun : l'inhibition des cyclo-oxygénases.
+- can be use safely during pregnancy | Faux. Contre-indiqués à partir de 24 SA (fermeture du canal artériel, toxicité rénale fœtale) et à éviter le reste de la grossesse.
+- are clinically used only as antipyretic drugs | Faux. Ils sont aussi anti-inflammatoires et antalgiques.
++ are often responsible for gastritis | Vrai. Toxicité digestive (gastrite, ulcère) par inhibition des prostaglandines protectrices de la muqueuse.
+- increase the renal glomerular filtration rate | Faux. Ils diminuent le débit de filtration glomérulaire (inhibition des prostaglandines vasodilatatrices rénales).
+Q Parmis ces tests, lesquels peuvent vous faire suspecter une lésion méniscale ?
++ Le grinding test | Vrai. Test méniscal (douleur à la compression-rotation en décubitus ventral).
++ Le test de mac murray | Vrai. Test méniscal (douleur ou claquement en flexion-rotation puis extension).
+- Le test de mac murray permet de rechercher un ressaut rotatoire | Faux. Le ressaut rotatoire (pivot shift) se recherche dans les ruptures du LCA.
++ Le test de mac murray et le grinding test permettent tous les 2 de rechercher une lésion méniscale | Vrai. Ce sont deux tests méniscaux.
++ Une douleur à la palpation de l'interligne fémoro tibial peut faire évoquer une lésion méniscale | Vrai. Signe classique du syndrome méniscal.
+Q A propos des ruptures du ligament croisé antérieur
++ le ligament croisé antérieur est un frein à la translation antérieur du tibia | Vrai. Le LCA empêche le tibia d'avancer sous le fémur.
++ un arrêt mou au test de Lachman fera suspecter une rupture du ligament croisé antérieur | Vrai. Lachman avec arrêt mou = rupture du LCA.
++ un tiroir antérieur à 90 ° peut être observé dans les ruptures du ligament croisé antérieur | Vrai. Tiroir antérieur genou fléchi à 90°.
+- un arrêt dur au test de lachman fera craindre une rupture du ligament croisé antérieur | Faux. Au contraire, un arrêt dur signe plutôt un LCA compétent.
+- On peut observer un avalement de la tubérosité tibial antérieure dans les ruptures du ligament croisé antérieur | Faux. L'avalement de la TTA se voit dans les ruptures du LCP, frein de la translation postérieure du tibia.
+Q A propos des ruptures du ligament croisé postérieur
+- Les ruptures du ligament croisé postérieur sont plus fréquente que les ruptures du LCA | Faux. C'est l'inverse.
++ Les ruptures du LCP peuvent être observée dans les traumatismes par choc direct sur la face antérieur tibia | Vrai. Mécanisme typique : choc antéro-postérieur sur le tibia genou fléchi (choc contre le tableau de bord).
++ On peut observer un faux tiroir antérieur dans les ruptures du LCP | Vrai. Le tibia, spontanément reculé, revient en position neutre : faux tiroir antérieur.
++ On peut observer un avalement de la tubérosité tibial antérieur | Vrai. Signe de la rupture du LCP.
+- le ligament croisé postérieur est un frein à la translation antérieur du tibia | Faux. C'est un frein à la translation postérieure.
+Q Chez un patient présentant une gonarthrose, on peut observer :
++ La survenue d'épisode d'épanchement intra articulaire | Vrai. Poussées congestives avec épanchement mécanique.
++ La survenue d'une raideur d'apparition progressive | Vrai. Raideur progressive.
++ Une limitation du périmètre de marche | Vrai. Retentissement fonctionnel classique.
++ Des symptômes fluctuants et évoluant par poussés | Vrai. Évolution par poussées.
+- Les symptômes sont exclusivement d'horaire mécaniques | Faux. Les patients peuvent décrire des douleurs nocturnes (poussées congestives).
+Q Dans le cadre du bilan radiologique d'une gonarthrose
+- Le bilan radiologique se limite à des clichés de genou de face, de profil et de défilés fémoro patellaires | Faux. Il ne faut pas oublier le schuss et la goniométrie (pangonogramme).
++ On peut observer la présence d'ostéophytes et de géodes | Vrai. Deux des 4 signes radiologiques de l'arthrose.
+- On peut noter la présence d'un liseré d'ostéo déminéralisation de l'os sous chondral | Faux. C'est une ostéocondensation de l'os sous-chondral.
++ Le pincement de l'interligne articulaire est l'un des 4 principaux signes radiologiques visible sur une radiographie lors d'une gonarthrose | Vrai. Pincement, ostéophytes, ostéocondensation sous-chondrale, géodes.
++ Un arthro scanner ou une IRM peut être réalisé en cas de doute diagnostic | Vrai. Examens de seconde intention.
+Q Concernant l'anatomie des ménisques
++ Le ménisque interne et le ménisque externe sont reliés en avant par un ligament inter méniscal | Vrai. Ligament transverse du genou (ligament inter-méniscal antérieur).
+- la vascularisation est centrifuge | Faux. La vascularisation est centripète et se fait de la périphérie vers le centre.
++ la vascularisation du ménisque est uniquement périphérique | Vrai. Seule la périphérie (zone rouge) est vascularisée, d'où la mauvaise cicatrisation des lésions centrales.
++ le ménisque externe est plus mobile que le ménisque interne | Vrai. Le ménisque interne, adhérent au ligament collatéral médial, est moins mobile.
++ le ménisque discoïde est une anomalie congénitale des ménisques | Vrai. Le plus souvent externe.
+Q Un syndrome méniscal interne
++ peut être confondu avec une tendinopathie de la patte d'oie | Vrai. Diagnostic différentiel classique de la douleur interne du genou.
++ se caractérise par une douleur à la palpation de l'interligne fémoro-tibial interne | Vrai. Signe principal.
+- se caractérise par une laxité en valgus forcé | Faux. Une laxité en valgus oriente vers une lésion du ligament collatéral médial.
++ se caractérise par une douleur déclenchée au test de McMurrey | Vrai. Test méniscal.
+- se caractérise par un tiroir antérieur | Faux. Le tiroir antérieur signe une rupture du LCA.
+Q Une rupture du ligament croisé postérieur se caractérise par
++ la présence d'un avalement de la tubérosité tibiale antérieure | Vrai. Le tibia recule sous le fémur.
+- un tiroir antérieur | Faux. Signe de rupture du LCA.
++ un tiroir postérieur | Vrai. Signe direct de rupture du LCP.
+- un test de Lachman positif | Faux. Le Lachman explore le LCA.
+- un signe du rabot positif | Faux. Le signe du rabot explore l'articulation fémoro-patellaire.
+Q A propos de l'histologie de la réparation de l'os après une fracture :
+- l'os réticulaire du cal osseux n'est pas remodelé en os lamellaire secondaire | Faux. L'os primaire réticulaire est toujours remplacé par de l'os secondaire lamellaire.
++ une ossification enchondrale permet le remplacement du cal cartilagineux par un cal osseux | Vrai. Le cal cartilagineux sert de modèle, comme dans l'ossification enchondrale.
+- la formation d'un tissu de granulation s'effectue après la formation d'un cal cartilagineux | Faux. Le cal cartilagineux se forme après le tissu de granulation (hématome → granulation → cal cartilagineux → cal osseux → remodelage).
++ le cal cartilagineux est formé par des chondroblastes issus de cellules mésenchymateuses | Vrai. Différenciation des cellules mésenchymateuses (périoste) en chondroblastes.
+- toutes les autres propositions sont fausses | Faux. Deux propositions sont justes.
+Q Les glucocorticoïdes peuvent induire
++ une hypertension artérielle | Vrai. Par rétention hydrosodée (effet minéralocorticoïde).
+- une hypoglycémie | Faux. Ils induisent une hyperglycémie (diabète cortico-induit).
++ une atrophie cutanée | Vrai. Effet cutané classique de la corticothérapie prolongée.
++ une rétention hydrosodée | Vrai. Effet minéralocorticoïde.
+- une hyperkaliémie | Faux. Ils induisent une hypokaliémie.
+Q A propos de l'histologie des tendons et des ligaments :
++ les tendons et les ligaments sont des tissus conjonctifs | Vrai. Tissus conjonctifs denses orientés.
+- les fibres majoritaires dans les tendons sont les fibres d'élastine | Faux. Les fibres majoritaires sont les fibres de collagène de type I.
++ le collagène de type I est responsable de la résistance à la traction | Vrai. Fibres parallèles, très résistantes à la traction.
++ au sein des articulations, les ligaments ont un rôle de stabilisation | Vrai. Ils unissent les os et stabilisent l'articulation.
+- toutes les autres propositions sont fausses | Faux. Trois propositions sont justes.
+Q Les biphosphonates
++ peuvent être utilisés en perfusion intraveineuse annuelle | Vrai. Acide zolédronique : une perfusion par an dans l'ostéoporose.
+- ont une excellente biodisponibilité per os | Faux. Biodisponibilité orale très faible (< 1 %), d'où la prise à jeun avec de l'eau.
++ peuvent induire rarement une fracture atypique de la diaphyse fémorale | Vrai. Effet indésirable rare des traitements prolongés.
+- sont néphrotoxiques | Faux selon le corrigé UNESS. Point discuté : par voie IV, la fonction rénale doit être vérifiée avant chaque perfusion et ils sont contre-indiqués en cas d'insuffisance rénale sévère.
+- présentent une 1/2 vie d'élimination très courte, de l'ordre d'une heure | Faux. Fixés à l'os, ils y persistent des années (demi-vie osseuse très longue).
+Q A propos de l'histologie des enthèses :
++ les enthèses sont des sites d'insertion | Vrai. Insertion des tendons, ligaments et capsules sur l'os.
++ les enthèses recouvrent une surface variable sur l'os | Vrai. Leur étendue varie selon l'enthèse.
++ les enthèses sont des sites concentrant les stress mécaniques | Vrai. Zones de transmission des forces.
+- les enthésopathies sont très rares | Faux. Les enthésopathies sont fréquentes.
+- toutes les autres propositions sont fausses | Faux. Trois propositions sont justes.
+Q La colchicine
++ est éliminée par voie rénale | Vrai. Élimination rénale (et biliaire) : posologie à réduire en cas d'insuffisance rénale.
+- est un médicament hypouricémiant | Faux. C'est un anti-inflammatoire de la crise de goutte ; les hypouricémiants sont l'allopurinol et le fébuxostat.
++ est biotransformée par le CYP3A4 | Vrai. D'où les interactions avec les inhibiteurs du CYP3A4 (macrolides…).
++ peut induire une atteinte hématologique à type d'agranulocytose, thrombopénie, anémie, ou pancytopénie | Vrai. Toxicité hématologique, surtout en surdosage.
+- induit des nausées et vomissements à doses thérapeutiques | Faux selon le corrigé UNESS : les troubles digestifs (la diarrhée surtout) sont le premier signe de surdosage.
+Q The following questions are related to the structure shown on the micrograph below:
+% loco-cartilage-de-croissance.jpg
+- the structure shown in 3 is the reserve zone | Faux. 3 = zone de maturation et d'hypertrophie.
+- the structure shown in 2 is the zone of provisional calcification | Faux. 2 = zone de prolifération.
+- the structure shown in 4 is the proliferative zone | Faux. 4 = zone de calcification provisoire.
+- the structure shown in 5 is the zone of maturation and hypertrophy | Faux. 5 = zone d'ossification.
++ none of the other answers is true | Vrai. Toutes les autres propositions sont fausses.
+Q The following questions are related to the histology of ossification:
++ during endochondral ossification, a cartilage template is replaced by bone | Vrai. Une maquette cartilagineuse est remplacée par de l'os.
++ intramembranous ossification occurs in areas of mesenchyme | Vrai. Ossification directe au sein du mésenchyme (os plats du crâne…).
+- during intramembranous ossification, the cartilage template is partially resorbed by osteoclasts | Faux. Il n'y a pas de maquette cartilagineuse dans l'ossification de membrane.
++ both intramembranous and endochondral ossification can result in the formation of both spongy bone and compact bone | Vrai. Les deux modes donnent de l'os spongieux et de l'os compact.
+- none of the other answers is true | Faux. Trois propositions sont justes.
+Q A propos de l'histologie de l'ostéogenèse :
++ la formation des ostéones s'effectue par apposition de lamelles osseuses concentriques autour de vaisseaux sanguins | Vrai. Lamelles concentriques autour du canal de Havers.
+- l'os spongieux est constitué d'os primaire | Faux. L'os spongieux adulte est de l'os lamellaire secondaire.
++ l'ossification périostique est un cas particulier d'ossification de membrane | Vrai. Le périoste forme l'os directement, sans maquette cartilagineuse.
++ l'ossification primaire consiste en la formation d'un tissu osseux sur un support non osseux | Vrai. Sur du mésenchyme ou du cartilage.
+- toutes les autres propositions sont fausses | Faux. Trois propositions sont justes.
+Q The following questions are related to the structure shown in the micrograph below:
+% loco-enthese-fibrocartilagineuse.jpg
+- the structure shown in 1 is made of elastic cartilage | Faux. 1 = os trabéculaire.
++ the structure shown in 2 provides a barrier against diffusion from blood vessels | Vrai. 2 = fibrocartilage calcifié, barrière à la diffusion depuis les vaisseaux de l'os.
+- the structure shown in 4 is made of primary bone | Faux. 4 = fibrocartilage non calcifié.
++ the structure shown in 3 is the calcification front | Vrai. 3 = front de calcification (tidemark).
+- none of the other answers is true | Faux. Deux propositions sont justes.
