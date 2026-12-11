@@ -31,7 +31,7 @@ const KINDS: [Tab, string][] = [
 // les exclusifs des coffres et le reste. Un rayon vide n'est pas affiché.
 const SECTIONS: { id: string; title: string; test: (i: ShopItem) => boolean }[] = [
   { id: "pass", title: "🏆 Pass de combat", test: (i) => !!i.style.pass },
-  { id: "profs", title: "👨‍🏫 Profs", test: (i) => ["cadre-baddie", "cadre-la-barriere", "cadre-belier"].includes(i.id) },
+  { id: "profs", title: "👨‍🏫 Profs", test: (i) => ["cadre-baddie", "cadre-la-barriere", "cadre-belier", "cadre-tata-chantal"].includes(i.id) },
   { id: "etudiants", title: "🎓 Étudiants", test: (i) => ["cadre-oussama", "cadre-oussama-saiyan"].includes(i.id) },
   { id: "coffres", title: "🎁 Dans les coffres", test: (i) => !!i.style.chest },
   { id: "autres", title: "✨ Autres", test: () => true },
