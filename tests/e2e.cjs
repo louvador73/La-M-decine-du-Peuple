@@ -1363,6 +1363,33 @@ function check(cond, msg) {
     await page.waitForSelector("text=Bonjour sara.pseudo");
     check(true, "connexion avec le nouveau pseudo (l'ancien ne marche plus)");
 
+    // Mot de passe ou pseudo oublié (11/12) : e-mail avec le pseudo et un lien, nouveau mot de passe, connexion.
+    await page.goto(`${BASE}/moi`); await page.click("button:has-text('Déconnexion')");
+    await page.waitForSelector("[data-testid=forgot-link]");
+    await page.click("[data-testid=forgot-link]");
+    await page.fill(".forgot-card input", "SARA@example.com");
+    await page.click("button:has-text(\"M'envoyer le lien\")");
+    await page.waitForSelector("[data-testid=reset-sent]");
+    const mail = (backend.db.sentMails || []).at(-1);
+    check(mail && mail.to === "sara@example.com" && mail.username === "sara.pseudo", "oubli : e-mail envoyé à l'adresse d'inscription avec le pseudo");
+    await shot("21b-mot-de-passe-oublie");
+    await page.goto(`${BASE}${mail.link}`);
+    await page.waitForSelector("[data-testid=reset-username]:has-text('sara.pseudo')");
+    await page.fill("input[autocomplete=new-password] >> nth=0", "sara-nouveau2");
+    await page.fill("input[autocomplete=new-password] >> nth=1", "sara-nouveau2");
+    await page.click("button:has-text('Enregistrer et me connecter')");
+    await page.waitForSelector("text=Bonjour sara.pseudo");
+    await page.goto(`${BASE}${mail.link}`);
+    await page.waitForSelector("text=plus valable");
+    check(true, "oubli : nouveau mot de passe enregistré, connecté, lien à usage unique");
+    await page.goto(`${BASE}/moi`); await page.click("button:has-text('Déconnexion')");
+    await page.waitForSelector("input[autocomplete=username]");
+    await page.fill("input[autocomplete=username]", "sara.pseudo");
+    await page.fill("input[type=password]", "sara-nouveau2");
+    await page.click("button:has-text('Se connecter')");
+    await page.waitForSelector("text=Bonjour sara.pseudo");
+    check(true, "oubli : connexion avec le nouveau mot de passe");
+
     // Espaces par année : le lien P2 range en P2, et chaque promo ne voit que les QCM et les outils de ses UE.
     {
       const now = new Date().toISOString();

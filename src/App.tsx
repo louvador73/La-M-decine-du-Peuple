@@ -10,6 +10,7 @@ import { HomePage } from "./pages/HomePage";
 import { LoginPage } from "./pages/LoginPage";
 import { FirstPasswordPage, PasswordPage } from "./pages/PasswordPage";
 import { SignupPage } from "./pages/SignupPage";
+import { ForgotPasswordPage, ResetPasswordPage } from "./pages/ForgotPasswordPage";
 import { StudyPage } from "./pages/StudyPage";
 
 // Pages chargées à la demande (25/11) : avant, tout le site (administration comprise) partait dans un seul fichier
@@ -157,6 +158,8 @@ export function App() {
       <BrowserRouter>
         <Routes>
           <Route path="rejoindre/:code" element={<SignupPage />} />
+          <Route path="mot-de-passe-oublie" element={<ForgotPasswordPage />} />
+          <Route path="reinitialiser" element={<ResetPasswordPage />} />
           <Route element={<Gate />}>
             <Route element={<Layout />}>
               <Route index element={<HomePage />} />

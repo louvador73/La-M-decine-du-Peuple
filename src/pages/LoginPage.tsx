@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
 import { Brand } from "../lib/filiere";
 
@@ -46,6 +47,7 @@ export function LoginPage() {
         </label>
         {error && <div className="alert bad">{error}</div>}
         <button className="btn primary block" disabled={busy}>{busy ? "Connexion…" : "Se connecter"}</button>
+        <p className="center"><Link className="link" to="/mot-de-passe-oublie" data-testid="forgot-link">Mot de passe ou pseudo oublié ?</Link></p>
       </form>
     </div>
   );

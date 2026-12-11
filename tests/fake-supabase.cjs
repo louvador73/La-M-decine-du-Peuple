@@ -787,6 +787,34 @@ function createBackend() {
       });
       return reply(200, { username });
     }
+    // Mot de passe ou pseudo oublié (password-reset) : comme la vraie fonction, mais l'e-mail est gardé dans db.sentMails.
+    if (p.startsWith("/functions/v1/password-reset")) {
+      const b = json() || {};
+      db.passwordResets ||= []; db.sentMails ||= [];
+      if (b.action === "request") {
+        const id = String(b.identifier || "").trim().toLowerCase();
+        const prof = db.profiles.find((x) => (id.includes("@") ? (x.contact_email || "").toLowerCase() === id : x.username === id));
+        if (prof?.contact_email) {
+          const token = `jeton-${db.passwordResets.length + 1}-${Math.random().toString(36).slice(2)}`;
+          db.passwordResets.push({ token, user_id: prof.id, expires_at: Date.now() + 3600000, used_at: null });
+          db.sentMails.push({ to: prof.contact_email, username: prof.username, link: `/reinitialiser?jeton=${token}` });
+        }
+        return reply(200, { ok: true, message: "Si un compte correspond, un e-mail vient de partir. Regarde aussi dans tes spams." });
+      }
+      const row = db.passwordResets.find((x) => x.token === b.token);
+      const bad = "Ce lien n'est plus valable. Refais une demande « Mot de passe ou pseudo oublié ».";
+      if (!row || row.used_at || row.expires_at < Date.now()) return reply(404, { error: bad });
+      const prof = db.profiles.find((x) => x.id === row.user_id);
+      if (b.action === "check") return reply(200, { username: prof.username });
+      if (b.action === "reset") {
+        if ((b.password || "").length < 8) return reply(400, { error: "Mot de passe trop court (8 caractères minimum)" });
+        row.used_at = Date.now();
+        [...users.values()].find((u) => u.id === row.user_id).password = b.password;
+        prof.must_change_password = false;
+        return reply(200, { username: prof.username });
+      }
+      return reply(400, { error: "Action inconnue" });
+    }
     // Paiement de l'adhésion (stripe-checkout) : le faux serveur simule aussi le webhook Stripe (adhésion enregistrée).
     if (p.startsWith("/functions/v1/stripe-checkout")) {
       if (!user) return reply(401, { error: "Connecte-toi pour adhérer" });
