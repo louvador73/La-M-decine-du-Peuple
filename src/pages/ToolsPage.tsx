@@ -6,11 +6,12 @@ import { CoursHeader } from "../components/CoursHeader";
 import { Spinner } from "../components/ui";
 import { DRAWN_CARDS } from "../lib/ecgAtlas";
 import { HISTO_FIGURES, HISTO_QUIZ } from "../lib/histoAtlas";
+import { DIG_FIGURES, POINT_ITEMS } from "../lib/histoDig";
 import { IMAGERIE_CASES } from "../lib/imagerieAtlas";
 import { hiddenUeNames } from "../lib/useLibrary";
 
 // UE de chaque outil (une liste = visible si l'une des UE l'est) : un étudiant ne voit que les outils des UE de son année (les P2 ne voient pas ceux de D1).
-const TOOL_UE = { imag: ["Appareil digestif", "Appareil locomoteur"], histo: "Hémato-Cancéro", ecg: "Cardiologie", radio: "Cardiologie", gram: "Infectiologie", vocab: "LCA" } as const;
+const TOOL_UE = { histodig: "Appareil digestif", imag: ["Appareil digestif", "Appareil locomoteur"], histo: "Hémato-Cancéro", ecg: "Cardiologie", radio: "Cardiologie", gram: "Infectiologie", vocab: "LCA" } as const;
 
 // Onglet « Outils » : les aides à la révision qui ne sont pas des QCM.
 export function ToolsPage() {
@@ -29,6 +30,13 @@ export function ToolsPage() {
       <CoursHeader />
       {none && <p className="muted">Les outils de ton année arrivent bientôt : en attendant, entraîne-toi sur les QCM et les annales.</p>}
       <div className="tools-grid">
+        {show("histodig") && <Link to="/outils/histologie-dig" className="tool-card">
+          <div className="tool-visual tool-histo" aria-hidden="true"><img src="/histo-dig/oeso_estomac-035-053.jpg" alt="" /></div>
+          <div>
+            <h2>Histologie de l'appareil digestif</h2>
+            <p className="muted small">Les {DIG_FIGURES.length} figures des cours d'histologie du SEPI 1 de dig, en grand et zoomables comme au microscope. Deux quiz : reconnais l'organe d'une coupe, ou nomme la structure pointée ({POINT_ITEMS.length} repères).</p>
+          </div>
+        </Link>}
         {show("imag") && <Link to="/outils/imagerie" className="tool-card">
           <div className="tool-visual tool-imag" aria-hidden="true"><img src="/imagerie/colon-axial.jpg" alt="" /></div>
           <div>
