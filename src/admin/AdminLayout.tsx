@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import { Spinner } from "../components/ui";
 import { useAuth } from "../auth/AuthProvider";
+import { useAsync } from "../lib/useAsync";
+import { editorLevels } from "../lib/useLibrary";
 
 const TABS: [string, string][] = [
   ["/admin", "QCM"],
@@ -17,9 +19,12 @@ const TABS: [string, string][] = [
 ];
 
 export function AdminLayout() {
-  const { isAdmin } = useAuth();
+  const { isAdmin, profile } = useAuth();
+  // Rédacteur : le contenu de l'année de sa promo seulement (11/12) ; l'atlas ECG (cardio) est réservé aux D1.
+  const { data: levels } = useAsync(() => editorLevels(profile), [profile?.id]);
+  const own = TABS.filter(([to]) => to !== "/admin/ecg" || isAdmin || !!levels?.includes("D1"));
   // Les comptes sont réservés aux admins ; les rédacteurs ne gèrent que le contenu.
-  const tabs: [string, string][] = isAdmin ? [...TABS, ["/admin/promos", "Promos et lots"], ["/admin/invitations", "Invitations"], ["/admin/comptes", "Comptes"]] : TABS;
+  const tabs: [string, string][] = isAdmin ? [...TABS, ["/admin/promos", "Promos et lots"], ["/admin/invitations", "Invitations"], ["/admin/comptes", "Comptes"]] : own;
   return (
     <>
       <h1 className="page-title">Administration</h1>

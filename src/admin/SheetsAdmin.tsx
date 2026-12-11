@@ -2,12 +2,24 @@ import { useState } from "react";
 import { deleteSheet, groupSheets, listSheets, updateSheet, uploadSheet } from "../api/sheets";
 import { Empty, ErrorBox, Spinner } from "../components/ui";
 import { useAsync } from "../lib/useAsync";
+import { useAuth } from "../auth/AuthProvider";
+import { listTags } from "../api/content";
+import { isHiddenLevel } from "../lib/levels";
+import { editorLevels } from "../lib/useLibrary";
 import type { CourseSheet } from "../types";
 
 const titleFromFile = (name: string) => name.replace(/\.pdf$/i, "").trim();
 
 export function SheetsAdmin() {
-  const { data: sheets, error, reload } = useAsync(listSheets, []);
+  const { profile } = useAuth();
+  // Rédacteur : seulement les fiches des UE de l'année de sa promo (11/12) ; null = tout (admin).
+  const { data: allowed } = useAsync(async () => {
+    const levels = await editorLevels(profile);
+    if (!levels) return null;
+    return new Set((await listTags()).filter((t) => t.category === "UE" && t.level && !isHiddenLevel(t.level, levels)).map((t) => t.name));
+  }, [profile?.id]);
+  const { data: allSheets, error, reload } = useAsync(listSheets, []);
+  const sheets = allSheets && allowed !== undefined ? (allowed ? allSheets.filter((s) => allowed.has(s.subject)) : allSheets) : null;
   const [subject, setSubject] = useState("");
   const [chapter, setChapter] = useState("");
   const [files, setFiles] = useState<File[]>([]);
@@ -19,11 +31,12 @@ export function SheetsAdmin() {
   if (error) return <ErrorBox message={error} />;
   if (!sheets) return <Spinner />;
 
-  const subjects = [...new Set(sheets.map((s) => s.subject))];
+  const subjects = [...new Set([...sheets.map((s) => s.subject), ...(allowed ?? [])])];
   const chapters = [...new Set(sheets.filter((s) => s.subject === subject.trim() && s.chapter).map((s) => s.chapter!))];
 
   async function upload() {
     if (!subject.trim()) { setProblem("Indique la matière."); return; }
+    if (allowed && !allowed.has(subject.trim())) { setProblem(`Tu peux seulement ajouter des fiches de ton année : ${[...allowed].join(", ")}.`); return; }
     if (!files.length) { setProblem("Choisis au moins un PDF."); return; }
     setProblem(null);
     const done: string[] = [];

@@ -36,6 +36,16 @@ export async function myLevel(profile: Profile | null): Promise<string[] | null>
   return [base, ...extra_levels.filter((l) => l !== base)];
 }
 
+// Années que le compte peut rédiger (11/12, demande de Lounis : un rédacteur P2 n'a accès qu'au contenu P2).
+// Admin : tout (null). Rédacteur : l'année de sa promo et ses UE archivées (« P2 », « P2-archive ») ; les années en plus
+// (extra_levels) ouvrent la lecture, pas la rédaction. Sans promo : rien. Même règle en base (level_editable).
+export async function editorLevels(profile: Profile | null): Promise<string[] | null> {
+  if (!profile || profile.role === "admin") return null;
+  const { promo_id } = await getMySettings(profile.id);
+  const promo = promo_id ? (await listPromos()).find((p) => p.id === promo_id) : undefined;
+  return promo?.level ? [promo.level, `${promo.level}-archive`] : [];
+}
+
 // Noms des UE d'une autre année que celle de l'étudiant (leurs fiches de cours sont masquées).
 export async function hiddenUeNames(profile: Profile | null): Promise<Set<string>> {
   const [tags, level] = await Promise.all([listTags(), myLevel(profile)]);
@@ -43,7 +53,7 @@ export async function hiddenUeNames(profile: Profile | null): Promise<Set<string
 }
 
 // Contenu de la banque (QCM, tags, banques, dossiers). Côté étudiant, limité à l'année de sa promo ;
-// les QCM qu'il a signalés (non traités) sont mis de côté. Les pages d'administration passent { all: true } pour tout voir.
+// les QCM qu'il a signalés (non traités) sont mis de côté. Les pages d'administration passent { all: true } : tout pour l'admin, l'année de sa promo pour un rédacteur.
 export function useLibrary({ all = false }: { all?: boolean } = {}) {
   const { profile } = useAuth();
   // Mode Hess (src/lib/access.ts) : seuls les QCM isolés d'annales restent (pas pour les pages d'admin).
@@ -64,7 +74,7 @@ export function useLibrary({ all = false }: { all?: boolean } = {}) {
       return raw;
     };
     const [{ questions, tags, banks, cases }, level, reported] = await Promise.all(
-      [loadRaw(), all ? null : myLevel(profile),
+      [loadRaw(), all ? editorLevels(profile) : myLevel(profile),
         all || !profile ? new Set<string>() : myOpenReports(profile.id)] as const);
     const lib = withoutReported(scopeLibrary({ questions, tags, banks, cases }, level), reported);
     return hess ? { ...lib, questions: hessQuestions(lib.questions, lib.tags), cases: [] } : lib;

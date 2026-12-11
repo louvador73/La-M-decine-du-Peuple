@@ -8,6 +8,9 @@ import { AdhesionNotice, BetaNotice, HessPill } from "./Hess";
 import { isBeta, useAccess } from "../lib/access";
 import { AvisLink } from "./AvisLink";
 import { useAuth } from "../auth/AuthProvider";
+import { myPass } from "../api/pass";
+import { load, ME, ME_TTL } from "../lib/dataCache";
+import { useAsync } from "../lib/useAsync";
 import { Spinner } from "./ui";
 import { useApplySeasonTheme } from "./SeasonTheme";
 import { useFiliere } from "../lib/filiere";
@@ -61,10 +64,13 @@ function NavIcon({ to }: { to: string }) {
 // Mise en page façon jeu : barre latérale d'icônes sur ordinateur, barre d'onglets en bas sur téléphone,
 // et colonne de droite avec la série, les pièces, le classement et les quêtes du jour sur grand écran.
 export function Layout() {
-  const { canEdit } = useAuth();
+  const { canEdit, profile } = useAuth();
   const { hess, notMember, info: access } = useAccess();
   // P2 et K3 : pas de pass de combat cette saison (01/12), l'onglet garde son ancien nom « Parcours ».
-  const navLabel = (to: string, label: string) => (to === "/parcours" && isBeta(access?.exempt) ? "Parcours" : label);
+  // Aussi pour tout compte sans pass (11/12 : rédacteurs P2, qui suivent l'année de leur promo).
+  const { data: pass, loading: passLoading, error: passError } = useAsync(() => load(`${ME}pass`, myPass, ME_TTL), [profile?.id]);
+  const noPass = isBeta(access?.exempt) || (!passLoading && !passError && !pass);
+  const navLabel = (to: string, label: string) => (to === "/parcours" && noPass ? "Parcours" : label);
   useApplySeasonTheme();
   const filiere = useFiliere();
   const { pathname } = useLocation();

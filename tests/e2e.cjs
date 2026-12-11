@@ -207,6 +207,10 @@ function check(cond, msg) {
     await page.click("text=Créer le compte");
     await page.waitForSelector("text=Identifiants à transmettre");
     check(backend.db.profiles.some((p) => p.username === "karim" && p.role === "editor"), "compte rédacteur créé");
+    // Un rédacteur ne rédige que le contenu de l'année de sa promo (11/12) : karim est rédacteur des D1.
+    backend.db.promos[0].level = "D1";
+    backend.db.profiles.find((p) => p.username === "karim").promo_id = backend.db.promos[0].id;
+    if (!backend.db.tags.some((t) => t.name === "Cardiologie" && t.category === "UE")) backend.db.tags.push({ id: "ue-Cardiologie", name: "Cardiologie", category: "UE", color: null, level: "D1" });
     await page.click("text=Nouveau compte");
     await page.fill("input[placeholder='prenom.nom']", "oubli");
     await page.click("text=Créer le compte");
@@ -1349,6 +1353,13 @@ function check(cond, msg) {
     await page.waitForSelector("text=2 fiches ajoutées");
     check(backend.db.course_sheets.length === 2 && backend.db.course_sheets[0].chapter === "SEPI 1", "2 fiches de cours enregistrées");
     await shot("15-admin-fiches");
+    // Rédacteur D1 : les UE des autres années n'apparaissent pas dans Admin → Tags (11/12).
+    backend.db.tags.push({ id: "ue-tmp-p2", name: "UE P2 cachée", category: "UE", color: null, level: "P2" });
+    await page.click(".tabs >> text=Tags");
+    await page.waitForSelector(".tag:has-text('Cardiologie')");
+    check(await page.locator(".tag:has-text('UE P2 cachée')").count() === 0, "rédacteur D1 : UE de P2 absente des tags");
+    check(await page.locator(".tabs >> text=ECG").count() === 1, "rédacteur D1 : onglet ECG présent");
+    backend.db.tags = backend.db.tags.filter((t) => t.id !== "ue-tmp-p2");
     await page.click(".nav >> text=Cours");
     await page.click(".folder:has-text('Cardiologie')");
     await page.waitForSelector(".folder:has-text('SEPI 1')");
@@ -1482,7 +1493,7 @@ function check(cond, msg) {
       const ueDig = { id: "ue-dig", name: "Appareil digestif", category: "UE", color: null, level: "P2" };
       backend.db.tags.push(ueDig);
       // UE de D1 des outils (atlas ECG et radio : cardio ; Gram : infectio ; vocabulaire : LCA).
-      for (const name of ["Hémato-Cancéro", "Cardiologie", "Infectiologie", "LCA", "Santé publique", "Médecine légale"]) backend.db.tags.push({ id: `ue-${name}`, name, category: "UE", color: null, level: "D1" });
+      for (const name of ["Hémato-Cancéro", "Cardiologie", "Infectiologie", "LCA", "Santé publique", "Médecine légale"]) if (!backend.db.tags.some((t) => t.id === `ue-${name}`)) backend.db.tags.push({ id: `ue-${name}`, name, category: "UE", color: null, level: "D1" });
       const ueD1 = backend.db.tags.find((t) => t.category === "UE" && t.level === "D1");
       const modelQ = backend.db.questions.find((q) => !q.case_id);
       const qP2 = { ...modelQ, id: "q-p2", stem: "Quelle hormone est sécrétée par la thyroïde (question P2) ?", case_id: null, case_step: null };

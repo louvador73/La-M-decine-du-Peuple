@@ -4,18 +4,24 @@ import { tagStyle } from "../components/QuestionView";
 import { Empty, ErrorBox, Spinner } from "../components/ui";
 import { plural } from "../lib/format";
 import { useAsync } from "../lib/useAsync";
+import { useAuth } from "../auth/AuthProvider";
+import { isHiddenLevel } from "../lib/levels";
+import { editorLevels } from "../lib/useLibrary";
 import type { Tag } from "../types";
 
 const COLORS = ["", "#0f766e", "#2563eb", "#7c3aed", "#db2777", "#dc2626", "#ea580c", "#ca8a04", "#16a34a"];
 
 export function TagsAdmin() {
-  const { data, error, reload } = useAsync(() => Promise.all([listTags(), tagUsage()]), []);
+  const { profile } = useAuth();
+  // Rédacteur : seulement les UE de l'année de sa promo (11/12) ; une UE qu'il crée prend cette année.
+  const { data, error, reload } = useAsync(() => Promise.all([listTags(), tagUsage(), editorLevels(profile)]), [profile?.id]);
   const [editing, setEditing] = useState<Partial<Tag> | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
 
   if (error) return <ErrorBox message={error} />;
   if (!data) return <Spinner />;
-  const [tags, usage] = data;
+  const [allTags, usage, levels] = data;
+  const tags = levels ? allTags.filter((t) => t.category !== "UE" || (t.level ? !isHiddenLevel(t.level, levels) : false)) : allTags;
   const categories = [...new Set(tags.map((t) => t.category))];
 
   async function save() {
@@ -23,6 +29,7 @@ export function TagsAdmin() {
     try {
       await saveTag(editing.id ?? null, {
         name: editing.name.trim(), category: editing.category.trim(), color: editing.color || null,
+        ...(!editing.id && levels && editing.category.trim() === "UE" ? { level: levels[0] ?? null } : {}),
       });
       setEditing(null);
       setProblem(null);
