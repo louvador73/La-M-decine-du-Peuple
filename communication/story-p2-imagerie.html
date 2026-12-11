@@ -1,0 +1,74 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:'Inter Display','Inter',sans-serif}
+.s{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;padding:210px 70px 0;color:#0b4f4a;text-align:center;
+  background:radial-gradient(circle at 50% 22%,#f2faf8 0%,#dcefeb 45%,#b9ddd7 100%)}
+.s.on{display:flex}
+.brand{position:absolute;top:120px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:18px;font-weight:800;font-size:34px;color:#0b4f4a}
+.brand svg{width:60px;height:60px}
+.p2{position:absolute;top:96px;right:70px;width:128px;height:128px;border-radius:50%;background:#0f766e;color:#fff;border:6px solid #fff;display:grid;place-items:center;font-weight:900;font-size:54px;letter-spacing:-.02em;box-shadow:0 8px 22px rgba(11,79,74,.25)}
+.pill{background:#0f766e;color:#fff;font-weight:800;font-size:34px;letter-spacing:.06em;text-transform:uppercase;padding:16px 40px;border-radius:99px;margin-top:20px}
+.big{font-weight:900;font-size:250px;line-height:.9;letter-spacing:-.04em;color:#0f766e;margin-top:34px}
+h1{font-weight:900;font-size:96px;line-height:1.02;letter-spacing:-.02em;color:#0b3f3b;margin-top:8px}
+h1 em{font-style:normal;color:#14a394}
+.sub{font-size:38px;font-weight:600;color:#3d5a57;margin-top:22px;line-height:1.3}
+.shot{position:relative;margin-top:44px;border-radius:30px;overflow:hidden;border:8px solid #fff;box-shadow:0 14px 34px rgba(11,79,74,.25);background:#000}
+.shot img{display:block;width:100%}
+.ring{position:absolute;border:7px solid #22c55e;border-radius:50%;box-shadow:0 0 0 4px rgba(0,0,0,.25)}
+.tap{position:absolute;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:rgba(20,163,148,.35);border:6px solid #fff;display:grid;place-items:center;font-size:44px}
+.tag{position:absolute;left:24px;top:24px;background:rgba(11,63,59,.85);color:#fff;font-weight:800;font-size:28px;padding:10px 22px;border-radius:99px}
+.q{margin-top:26px;font-size:40px;font-weight:800;color:#0b3f3b}
+.path{display:flex;flex-direction:column;gap:22px;width:100%;margin-top:56px}
+.step{background:#fff;border-radius:28px;padding:28px 38px;display:flex;align-items:center;gap:30px;text-align:left;box-shadow:0 8px 22px rgba(11,79,74,.12)}
+.step .n{flex:none;width:84px;height:84px;border-radius:50%;background:#0f766e;color:#fff;display:grid;place-items:center;font-size:46px;font-weight:900}
+.step .t{font-size:44px;font-weight:800;color:#1f2937}
+.step .t small{display:block;font-size:30px;font-weight:500;color:#5b6472;margin-top:4px}
+.arrow{font-size:40px;color:#14a394;font-weight:900;line-height:.6}
+.rows{display:flex;gap:18px;width:100%;margin-top:40px}
+.r{flex:1;background:#fff;border-radius:24px;padding:22px 10px;box-shadow:0 8px 22px rgba(11,79,74,.12)}
+.r b{display:block;font-size:64px;font-weight:900;color:#0f766e}
+.r span{font-size:28px;font-weight:600;color:#3d4450}
+.bar{position:absolute;left:70px;right:70px;bottom:230px;background:#0b4f4a;color:#fff;border-radius:30px;padding:30px 44px;display:flex;align-items:center;justify-content:space-between}
+.bar span{font-size:30px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.bar b{font-size:50px;font-weight:900}
+</style></head><body>
+
+<!-- 1 · annonce : une vraie coupe du quiz -->
+<section class="s" id="s1">
+  <div class="p2">P2</div>
+  <div class="brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f766e"/><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>La Médecine du Peuple</div>
+  <div class="pill">Nouveau · Dig et loco</div>
+  <div class="big">60</div>
+  <h1>coupes où tu<br><em>pointes l’anomalie</em></h1>
+  <div class="sub">Scanner, IRM, écho et radio des SEPI et des cours</div>
+  <div class="shot" style="width:760px">
+    <img src="../public/imagerie/sepi5-masse.jpg" alt="">
+    <div class="tag">TDM · SEPI 5 de dig</div>
+    <div class="tap" style="left:47.1%;top:31%">☝️</div>
+  </div>
+  <div class="q">Touche la masse pancréatique 👆</div>
+  <div class="bar"><span>Gratuit pour les P2</span><b>Lien en bio 👆</b></div>
+</section>
+
+<!-- 2 · chemin d'accès -->
+<section class="s" id="s2">
+  <div class="p2">P2</div>
+  <div class="brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f766e"/><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>La Médecine du Peuple</div>
+  <div class="pill">Où le trouver</div>
+  <h1 style="margin-top:44px;font-size:90px">3 touches<br>sur le <em>site</em></h1>
+  <div class="path">
+    <div class="step"><div class="n">1</div><div class="t">Onglet « Cours »<small>barre du bas sur téléphone, à gauche sur ordi</small></div></div>
+    <div class="arrow">▼</div>
+    <div class="step"><div class="n">2</div><div class="t">« Outils »<small>en haut de la page Cours</small></div></div>
+    <div class="arrow">▼</div>
+    <div class="step"><div class="n">3</div><div class="t">« Pointe l’anomalie »<small>la carte avec la coupe de scanner</small></div></div>
+  </div>
+  <div class="rows">
+    <div class="r"><b>60</b><span>anomalies</span></div>
+    <div class="r"><b>23</b><span>structures<br>à nommer</span></div>
+    <div class="r"><b>1</b><span>atlas pour<br>tout revoir</span></div>
+  </div>
+  <div class="bar" style="bottom:200px"><span>Gratuit pour les P2</span><b>Lien en bio 👆</b></div>
+</section>
+<script>const id=(location.hash||'#s1').slice(1);document.getElementById(id).classList.add('on')</script>
+</body></html>
