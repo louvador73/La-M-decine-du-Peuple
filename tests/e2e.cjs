@@ -1015,6 +1015,40 @@ function check(cond, msg) {
       await hx.close();
     }
 
+    // Histologie digestive (P2) : figures en grand et zoomables, quiz « quelle coupe ? » et « élément pointé »
+    {
+      const hd = await ctx.newPage();
+      await closeFx(hd); await closeNotice(hd);
+      hd.on("pageerror", (e) => errors.push(e.message));
+      await hd.goto(`${BASE}/outils/histologie-dig`);
+      await hd.waitForSelector("[data-testid=hd-count]");
+      const c0 = await hd.textContent("[data-testid=hd-count]");
+      check(/^1 \/ \d+$/.test(c0) && await hd.isVisible("[data-testid=hd-cap]"), "histo dig : 1re coupe avec sa légende");
+      await hd.keyboard.press("ArrowRight");
+      check(/^2 \//.test(await hd.textContent("[data-testid=hd-count]")), "histo dig : flèche droite → coupe suivante");
+      const stage = () => hd.evaluate(() => getComputedStyle(document.querySelector(".zv-stage")).transform);
+      const before = await stage();
+      await hd.click(".zv-tools button[aria-label=Zoomer]");
+      check((await stage()) !== before, "histo dig : le bouton + zoome sur la coupe");
+      await hd.screenshot({ path: path.join(OUT, "17l-histo-dig-atlas.png") });
+      await hd.click(".chip:has-text('Quiz : quelle coupe ?')");
+      await hd.waitForSelector(".ecg-choice");
+      check(await hd.locator(".ecg-choice").count() === 4, "histo dig : quatre organes proposés");
+      await hd.keyboard.press("1"); await hd.keyboard.press("Enter");
+      await hd.waitForSelector(".ecg-verdict");
+      for (let k = 1; k < 15; k++) { await hd.click(".radio-next"); await hd.click(".ecg-choice >> nth=1"); await hd.click(".ecg-validate"); }
+      await hd.click(".radio-next");
+      check(/\d+ \/ 15/.test(await hd.textContent("[data-testid=hd-score] .big")), "histo dig : score sur 15 en fin de partie");
+      await hd.click(".chip:has-text('Quiz : élément pointé')");
+      await hd.waitForSelector("[data-testid=hd-mark]", { state: "attached" });
+      check(!(await hd.isVisible("[data-testid=hd-mark] b")), "histo dig : structure pointée sans son nom");
+      await hd.click(".ecg-choice >> nth=0"); await hd.click(".ecg-validate");
+      await hd.waitForSelector("[data-testid=hd-mark] b");
+      check(await hd.locator(".hd-mask").count() === 0, "histo dig : après la réponse, nom affiché et légendes du cours dévoilées");
+      await hd.screenshot({ path: path.join(OUT, "17m-histo-dig-pointe.png") });
+      await hd.close();
+    }
+
     // Pointe l'anomalie (P2, dig et loco) : toucher la zone de l'anomalie sur la coupe, puis correction
     {
       const CASES = require("../src/data/imagerieCases.json");
@@ -1518,7 +1552,7 @@ function check(cond, msg) {
       await shot("21b-p2-entrainement");
       await page.goto(`${BASE}/outils`);
       await page.waitForSelector(".tool-card:has-text(\"Pointe l'anomalie\")");
-      check(!(await page.isVisible("text=Atlas ECG")) && await page.locator(".tool-card").count() === 1, "P2 : les outils de D1 sont masqués, seul l'outil d'imagerie de P2 est proposé");
+      check(!(await page.isVisible("text=Atlas ECG")) && await page.locator(".tool-card").count() === 2 && await page.isVisible(".tool-card:has-text(\"Histologie de l'appareil digestif\")"), "P2 : les outils de D1 sont masqués, seuls les outils de P2 (imagerie, histologie digestive) sont proposés");
       await page.goto(`${BASE}/partiels`);
       await page.waitForSelector("text=Les partiels de ton année arrivent bientôt");
       check(await page.locator(".partiel-card").count() === 0, "P2 : les partiels de D1 sont masqués");
@@ -1554,7 +1588,7 @@ function check(cond, msg) {
     await page.waitForSelector("text=Bonjour Karim");
 
     // Largeur : pas de défilement horizontal sur mobile
-    for (const p of ["/", "/libre", "/colle", "/ancrage", "/partiels", "/partiels/cardio/refaire", "/partiels/lca/correction", "/outils", "/outils/ecg", "/outils/radio", "/outils/histologie", "/outils/imagerie", "/fiches", "/progression", "/rangs", "/boutique", "/classement", "/dossiers", "/rejoindre/instagram"]) {
+    for (const p of ["/", "/libre", "/colle", "/ancrage", "/partiels", "/partiels/cardio/refaire", "/partiels/lca/correction", "/outils", "/outils/ecg", "/outils/radio", "/outils/histologie", "/outils/histologie-dig", "/outils/imagerie", "/fiches", "/progression", "/rangs", "/boutique", "/classement", "/dossiers", "/rejoindre/instagram"]) {
       await page.goto(BASE + p);
       await page.waitForTimeout(400);
       const w = await page.evaluate(() => document.documentElement.scrollWidth);
