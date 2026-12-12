@@ -2435,3 +2435,22 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
 .hd-key { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: rgba(127,127,127,.18); font-size: 12px; font-weight: 800; margin-right: 8px; }
 .hd-sub { margin: 0 0 6px; }
 @media (max-width: 600px) { .hd-view { min-height: 52dvh; } .hd-nav { width: 40px; height: 48px; } }
+
+/* ---------- Revoir dans le cours (12/12) : src/components/CourseLookup.tsx ---------- */
+.btn.course-link { display: flex; width: fit-content; margin: 18px auto 0 0; gap: 6px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-color: transparent; }
+body.cl-open { overflow: hidden; }
+.cl-overlay { position: fixed; inset: 0; z-index: 90; overflow-y: auto; background: var(--bg); -webkit-overflow-scrolling: touch; }
+.cl-bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.cl-bar-title { font-weight: 800; color: var(--accent); }
+.cl-body { max-width: 1000px; margin: 0 auto; padding: 16px 12px calc(40px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; }
+.cl-stem { margin: 0; color: var(--muted); font-size: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.cl-where { display: flex; flex-direction: column; gap: 6px; }
+.cl-unsure { margin: 0; padding: 8px 12px; border-radius: 10px; background: var(--warn-soft); color: var(--warn); font-size: 14px; font-weight: 600; }
+.cl-page-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; }
+.cl-page canvas { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 6px; background: #fff; }
+.cl-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.cl-nav .btn { font-size: 14px; white-space: nowrap; }
+.cl-nav .muted { white-space: nowrap; }
+.cl-others h3 { margin: 6px 0 8px; font-size: 15px; }
+.cl-whole { align-self: flex-start; }
+.cl-note { font-size: 13px; }
