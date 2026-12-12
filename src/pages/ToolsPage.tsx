@@ -6,7 +6,7 @@ import { CoursHeader } from "../components/CoursHeader";
 import { Spinner } from "../components/ui";
 import { DRAWN_CARDS } from "../lib/ecgAtlas";
 import { HISTO_FIGURES, HISTO_QUIZ } from "../lib/histoAtlas";
-import { DIG_FIGURES, POINT_ITEMS } from "../lib/histoDig";
+import { POINT_ITEMS } from "../lib/histoDig";
 import { IMAGERIE_CASES } from "../lib/imagerieAtlas";
 import { hiddenUeNames } from "../lib/useLibrary";
 
@@ -34,7 +34,7 @@ export function ToolsPage() {
           <div className="tool-visual tool-histo" aria-hidden="true"><img src="/histo-dig/oeso_estomac-035-053.jpg" alt="" /></div>
           <div>
             <h2>Histologie de l'appareil digestif</h2>
-            <p className="muted small">Les {DIG_FIGURES.length} figures des cours d'histologie du SEPI 1 de dig, en grand et zoomables comme au microscope. Deux quiz : reconnais l'organe d'une coupe, ou nomme la structure pointée ({POINT_ITEMS.length} repères).</p>
+            <p className="muted small">Deux quiz sur les coupes des cours d'histologie du SEPI 1 de dig : reconnais l'organe d'une coupe, ou nomme la structure pointée ({POINT_ITEMS.length} repères).</p>
           </div>
         </Link>}
         {show("imag") && <Link to="/outils/imagerie" className="tool-card">

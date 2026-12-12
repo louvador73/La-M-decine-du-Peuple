@@ -1025,22 +1025,13 @@ function check(cond, msg) {
       await closeFx(hd); await closeNotice(hd);
       hd.on("pageerror", (e) => errors.push(e.message));
       await hd.goto(`${BASE}/outils/histologie-dig`);
-      await hd.waitForSelector("[data-testid=hd-count]");
-      const c0 = await hd.textContent("[data-testid=hd-count]");
-      check(/^1 \/ \d+/.test(c0) && await hd.locator("[data-testid=hd-cap]").count() === 0, "histo dig : 1re coupe, sans légende ajoutée");
-      await hd.check("[data-testid=hd-hide]");
-      const occ = await hd.locator("[data-testid=hd-occ]").count();
-      check(occ > 0, "histo dig : « Cacher les légendes » pose des caches sur la coupe");
-      await hd.click("[data-testid=hd-occ] >> nth=0");
-      check(await hd.locator("[data-testid=hd-occ]").count() === occ - 1, "histo dig : toucher un cache révèle cette légende");
-      await hd.uncheck("[data-testid=hd-hide]");
-      await hd.evaluate(() => document.activeElement.blur());
-      await hd.keyboard.press("ArrowRight");
-      check(/^2 \//.test(await hd.textContent("[data-testid=hd-count]")), "histo dig : flèche droite → coupe suivante");
-      const stage = () => hd.evaluate(() => getComputedStyle(document.querySelector(".zv-stage")).transform);
-      const before = await stage();
-      await hd.click(".zv-tools button[aria-label=Zoomer]");
-      check((await stage()) !== before, "histo dig : le bouton + zoome sur la coupe");
+      // Étudiant : pas de mode « Défiler les coupes », seulement les deux quiz (12/12).
+      await hd.waitForSelector(".ecg-choice");
+      check(await hd.locator(".chip:has-text('Défiler')").count() === 0 && await hd.locator("[data-testid=hd-count]").count() === 0,
+        "histo dig : pas de mode « Défiler les coupes » pour un étudiant, le quiz s'ouvre directement");
+      await hd.goto(`${BASE}/outils/histologie-dig?mode=atlas`);
+      await hd.waitForSelector(".ecg-choice");
+      check(await hd.locator("[data-testid=hd-count]").count() === 0, "histo dig : ?mode=atlas ne rouvre pas le défilement pour un étudiant");
       await hd.screenshot({ path: path.join(OUT, "17l-histo-dig-atlas.png") });
       await hd.click(".chip:has-text('Quiz : quelle coupe ?')");
       await hd.waitForSelector(".ecg-choice");

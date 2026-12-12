@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { useAuth } from "../auth/AuthProvider";
 import { Chips } from "../components/ui";
 import { ZoomViewer } from "../components/ZoomViewer";
 import {
@@ -193,13 +194,18 @@ function makePointe(ch: Ch): Round[] {
 // et deux quiz : reconnaître l'organe d'une coupe, ou nommer la structure pointée (légendes d'origine floutées).
 export function HistoDigPage() {
   const [params, setParams] = useSearchParams();
-  const mode = (MODES.some(([m]) => m === params.get("mode")) ? params.get("mode") : "atlas") as Mode;
-  const setMode = (m: Mode) => setParams(m === "atlas" ? {} : { mode: m }, { replace: true });
+  const { profile } = useAuth();
+  // Les étudiants (P2) n'ont que les quiz (demande de Lounis du 12/12) ; l'équipe garde « Défiler les coupes ».
+  const staff = profile?.role === "admin" || profile?.role === "editor";
+  const modes = staff ? MODES : MODES.filter(([m]) => m !== "atlas");
+  const first = modes[0][0];
+  const mode = (modes.some(([m]) => m === params.get("mode")) ? params.get("mode") : first) as Mode;
+  const setMode = (m: Mode) => setParams(m === first ? {} : { mode: m }, { replace: true });
   return (
     <>
       <p className="crumbs"><Link to="/outils">Outils</Link> › Histologie digestive</p>
       <h1 className="page-title">Histologie de l'appareil digestif</h1>
-      <div className="ecg-toolbar"><Chips value={mode} onChange={setMode} options={MODES} /></div>
+      <div className="ecg-toolbar"><Chips value={mode} onChange={setMode} options={modes} /></div>
       <p className="muted small">
         {mode === "atlas" && `Les figures des 4 cours d'histologie du SEPI 1 de dig. Zoome comme au microscope, ⛶ pour le plein écran ; coche « Cacher les légendes » pour réviser comme avec Anki Image Occlusion.`}
         {mode === "coupe" && `De quel organe vient cette coupe ? ${ROUNDS} coupes par partie, nouvel ordre à chaque fois. Touches 1 à 4 puis Entrée.`}
