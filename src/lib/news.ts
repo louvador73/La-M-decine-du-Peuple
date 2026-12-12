@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-12-12", icon: "🃏", title: "Flashcards : 45 cas cliniques de dig", ue: "Appareil digestif", to: "/flashcards",
+    text: "Nouveau paquet officiel « UE4 Digestif · Cas cliniques » : 45 cartes, un cas clinique au recto, la fiche au verso (diagnostic, examens, différentiels, prise en charge, pièges). 9 sous-paquets : paroi, traumatismes, occlusions, infections intrapéritonéales, douleurs aiguës, hémorragies hautes et basses, HTP et ascite, troubles du transit. Dans S'entraîner → Flashcards, « Paquets suggérés »." },
   { date: "2026-12-12", icon: "🧰", title: "Les outils ont leur propre onglet", to: "/outils",
     text: "Plus besoin de passer par Cours : les atlas, les quiz d'images et les jeux sont dans l'onglet « Outils » de la barre de navigation (en bas sur téléphone, à gauche sur ordinateur)." },
   { date: "2026-12-11", icon: "🔬", title: "Nouvel outil : l'histologie de l'appareil digestif", ue: "Appareil digestif", to: "/outils/histologie-dig",
