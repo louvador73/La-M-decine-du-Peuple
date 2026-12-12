@@ -4,7 +4,7 @@ import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom
 import { AuthProvider, useAuth } from "./auth/AuthProvider";
 import { useApplyFiliere } from "./lib/filiere";
 import { Layout } from "./components/Layout";
-import { Spinner } from "./components/ui";
+import { Splash } from "./components/Splash";
 import { isConfigured } from "./lib/supabase";
 import { HomePage } from "./pages/HomePage";
 import { LoginPage } from "./pages/LoginPage";
@@ -123,7 +123,7 @@ function FiliereTheme() {
 
 function Gate() {
   const { loading, session, profile } = useAuth();
-  if (loading) return <div className="wrap"><Spinner /></div>;
+  if (loading) return <Splash />;
   if (!session) return <LoginPage />;
   return profile?.must_change_password ? <FirstPasswordPage /> : <Outlet />;
 }

@@ -13,9 +13,44 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Méd. du Peuple">
+  <style>
+    /* Écran de chargement (12/12) : aussi utilisé par src/components/Splash.tsx. */
+    .splash { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; box-sizing: border-box; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text, #16181d); background: radial-gradient(circle at 50% 30%, var(--accent-soft, #e0f2ef) 0%, var(--bg, #f6f7f9) 70%); }
+    .splash-logo { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 10px 30px rgba(15, 118, 110, .25); animation: splash-beat 1.6s ease-in-out infinite; }
+    .splash-brand { font-size: 1.7rem; font-weight: 900; letter-spacing: -.02em; color: var(--accent, #0f766e); margin-top: 6px; }
+    .splash-tagline { margin: 0; max-width: 340px; font-size: 1.05rem; font-weight: 700; line-height: 1.35; }
+    .splash-med { margin: 4px 0 0; max-width: 340px; font-size: .95rem; line-height: 1.4; color: var(--muted, #5e6673); }
+    .splash-med strong { color: var(--accent, #0f766e); }
+    .splash-spin { margin-top: 14px; width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--line, #e3e6eb); border-top-color: var(--accent, #0f766e); animation: splash-turn .8s linear infinite; }
+    @keyframes splash-turn { to { transform: rotate(360deg); } }
+    @keyframes splash-beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.08); } 30% { transform: scale(1); } 45% { transform: scale(1.05); } }
+    @media (prefers-color-scheme: dark) { .splash { color: #e9ebef; background: radial-gradient(circle at 50% 30%, #123532 0%, #0f1115 70%); } .splash-brand, .splash-med strong { color: var(--accent, #2dd4bf); } .splash-med { color: #9aa3b0; } }
+    @media (prefers-reduced-motion: reduce) { .splash-logo, .splash-spin { animation: none; } }
+  </style>
 </head>
 <body>
-  <div id="root"></div>
+  <div id="root">
+    <!-- Écran de chargement statique, remplacé par le site dès que le JavaScript est prêt (même contenu que src/components/Splash.tsx). -->
+    <div class="splash" role="status" aria-live="polite">
+      <img class="splash-logo" src="/favicon.svg" alt="">
+      <div class="splash-brand">La Médecine du Peuple</div>
+      <p class="splash-tagline">L'entraîneur officiel des études de santé de la fac de Grenoble</p>
+      <p class="splash-med"><strong>En médecine</strong> : pour exceller pendant ta P2-D1 et arriver confiant aux EDN.</p>
+      <span class="splash-spin" aria-label="Chargement"></span>
+    </div>
+    <script>
+      // Kiné / pharma : nom et logo de la filière gardée dans le navigateur, sans la ligne médecine.
+      try {
+        var f = localStorage.getItem("lmdp-filiere-apercu") || localStorage.getItem("lmdp-filiere");
+        var b = { kine: ["Les Kinés du Peuple", "/logo-kine.svg"], pharma: ["La Pharma du Peuple", "/logo-pharma.svg"] }[f];
+        if (b) {
+          document.querySelector(".splash-brand").textContent = b[0];
+          document.querySelector(".splash-logo").src = b[1];
+          document.querySelector(".splash-med").remove();
+        }
+      } catch (e) {}
+    </script>
+  </div>
   <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
