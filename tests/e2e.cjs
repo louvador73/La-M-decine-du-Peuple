@@ -1368,6 +1368,13 @@ function check(cond, msg) {
     await page.waitForSelector("text=Pathologie vasculaire");
     check(true, "navigation par dossiers matière › chapitre");
     await shot("16-fiches");
+    await page.click(".nav >> text=Outils");
+    await page.waitForSelector(".tool-card");
+    check(page.url().endsWith("/outils") && await page.isVisible(".nav a.active:has-text('Outils')"), "onglet Outils dans la barre de navigation");
+    await page.click(".nav >> text=Cours");
+    await page.click(".folder:has-text('Cardiologie')");
+    await page.click(".folder:has-text('SEPI 1')");
+    await page.waitForSelector("text=Pathologie vasculaire");
     await page.click("text=Physiologie cardiaque");
     await page.waitForSelector("iframe.pdf-frame");
     const src = await page.getAttribute("a:has-text('Ouvrir le PDF')", "href");

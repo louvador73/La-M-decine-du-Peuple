@@ -29,12 +29,13 @@ const ICON: Record<string, ReactNode> = {
 };
 
 // Navigation allégée (05/12, étape 3) : le Pass reste un onglet (demande de Lounis) ; Communauté et Boutique passent dans « Moi »,
-// Fiches et Outils dans « Cours ».
+// Fiches dans « Cours » ; Outils en onglet à part depuis le 12/12 (demande de Lounis : plus accessible).
 const LINKS: [string, string][] = [
   ["/", "Accueil"],
   ["/parcours", "Pass"],
   ["/libre", "S'entraîner"],
   ["/fiches", "Cours"],
+  ["/outils", "Outils"],
   ["/moi", "Moi"],
 ];
 // Pages rangées sous « Moi » : l'onglet reste allumé quand on y est.
@@ -95,6 +96,7 @@ export function Layout() {
   }, [trainOpen]);
   const active = (to: string, isActive: boolean) => isActive || (to === "/libre" && [...TRAINING_PATHS, "/duels", "/duel"].some((p) => pathname === p || pathname.startsWith(p + "/")))
     || (to === "/fiches" && COURS_PATHS.some((p) => pathname === p || pathname.startsWith(p + "/")))
+    || (to === "/outils" && pathname.startsWith("/outils/"))
     || (to === "/moi" && ME_PATHS.some((p) => pathname === p || pathname.startsWith(p + "/")));
   return (
     <>

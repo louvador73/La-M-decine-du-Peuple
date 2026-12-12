@@ -27,7 +27,7 @@ export function ToolsPage() {
   const none = !(Object.keys(TOOL_UE) as (keyof typeof TOOL_UE)[]).some(show);
   return (
     <>
-      <CoursHeader />
+      <CoursHeader title="Outils" />
       {none && <p className="muted">Les outils de ton année arrivent bientôt : en attendant, entraîne-toi sur les QCM et les annales.</p>}
       <div className="tools-grid">
         {show("histodig") && <Link to="/outils/histologie-dig" className="tool-card">
