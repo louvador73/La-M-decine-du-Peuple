@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
+import { releaseSplash } from "../lib/splash";
 
 // Choix de la quête en plein écran, comme l'écran de sélection d'un jeu vidéo (12/12, demande de Lounis) :
 // ouvert par le bouton « Commencer » de l'écran de chargement (src/lib/splash.ts), une fois par session du navigateur.
@@ -43,6 +44,7 @@ export function QuestPicker({ quests, advised, name, onClose }: {
 
   useEffect(() => {
     document.body.classList.add("qp-open");
+    releaseSplash();
     return () => document.body.classList.remove("qp-open");
   }, []);
 

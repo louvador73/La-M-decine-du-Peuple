@@ -87,7 +87,7 @@ export function HomePage() {
   // Choix de la quête façon jeu vidéo, ouvert par « Commencer » sur l'écran de chargement (src/lib/splash.ts).
   const [picker, setPicker] = useState(takeIntro);
   useEffect(() => {
-    const open = () => { if (takeIntro()) setPicker(true); };
+    const open = (e: Event) => { if (takeIntro()) { e.preventDefault(); setPicker(true); } };
     window.addEventListener(INTRO_EVENT, open);
     return () => window.removeEventListener(INTRO_EVENT, open);
   }, []);

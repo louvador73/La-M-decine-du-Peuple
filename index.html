@@ -95,6 +95,10 @@
   <script>
     (function () {
       var el = document.getElementById("splash");
+      // Déjà vu dans cette session du navigateur (rechargement) : pas d'écran de chargement du tout (12/12, demande de Lounis).
+      try {
+        if (sessionStorage.getItem("lmdp-splash-vu") && !/[?&]intro\b/.test(location.search)) { el.remove(); return; }
+      } catch (e) {}
       try {
         var f = localStorage.getItem("lmdp-filiere-apercu") || localStorage.getItem("lmdp-filiere");
         var b = { kine: ["Les Kinés du Peuple", "/logo-kine.svg"], pharma: ["La Pharma du Peuple", "/logo-pharma.svg"] }[f];

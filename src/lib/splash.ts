@@ -9,10 +9,18 @@ const FAKE = String(import.meta.env.VITE_SUPABASE_URL ?? "").includes("fake.supa
 const MIN_MS = FAKE ? 0 : 1600;
 const INTRO_MS = FAKE ? 0 : 2600; // le temps que tout le texte soit écrit
 const INTRO_KEY = "lmdp-intro-vue";
+const SEEN_KEY = "lmdp-splash-vu"; // lu par index.html : pas d'écran de chargement aux rechargements
 export const INTRO_EVENT = "lmdp-intro";
 
 let done = false;
 let introStarted = false;
+let release: (() => void) | null = null;
+
+/** Appelé par le choix de la quête une fois affiché : l'écran titre s'efface par-dessus (le site n'apparaît jamais entre les deux). */
+export function releaseSplash() {
+  release?.();
+  release = null;
+}
 
 function wantsIntro(): boolean {
   try {
@@ -39,6 +47,7 @@ export function hideSplash() {
   clearTimeout((window as unknown as { __lmdpSplashSafety?: number }).__lmdpSplashSafety);
   const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   const fadeOut = () => {
+    try { sessionStorage.setItem(SEEN_KEY, "1"); } catch { /* navigation privée */ }
     el.classList.add("out");
     setTimeout(() => el.remove(), reduced ? 0 : 600);
   };
@@ -55,8 +64,13 @@ export function hideSplash() {
     document.removeEventListener("keydown", onKey);
     try { sessionStorage.setItem(INTRO_KEY, "1"); } catch { /* navigation privée */ }
     introStarted = true;
-    window.dispatchEvent(new Event(INTRO_EVENT));
-    fadeOut();
+    // L'accueil annule l'évènement s'il va ouvrir le choix de la quête : l'écran titre reste alors jusqu'à ce que ce choix
+    // soit affiché (releaseSplash), au plus 8 s. Sinon (pas connecté), fondu tout de suite.
+    const handled = !window.dispatchEvent(new Event(INTRO_EVENT, { cancelable: true }));
+    if (!handled) { fadeOut(); return; }
+    el.classList.remove("ready");
+    const safety = setTimeout(fadeOut, 8000);
+    release = () => { clearTimeout(safety); fadeOut(); };
   };
   const onKey = (e: KeyboardEvent) => {
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); start(); }

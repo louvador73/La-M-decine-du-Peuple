@@ -475,6 +475,12 @@ function check(cond, msg) {
     await page.waitForSelector("#splash.ready #sp-start");
     await page.waitForTimeout(700); await page.screenshot({ path: path.join(OUT, "02a-ecran-titre.png") });
     check(await page.isVisible("#splash .sp-tagline") && await page.isVisible("#splash .sp-med"), "écran titre : le texte reste affiché avec le bouton Commencer");
+    await page.evaluate(() => {
+      const sp = document.getElementById("splash");
+      new MutationObserver(() => {
+        if (sp.classList.contains("out") && window.__pickerAtOut === undefined) window.__pickerAtOut = !!document.querySelector("[data-testid=quest-picker]");
+      }).observe(sp, { attributes: true });
+    });
     await page.keyboard.press("Enter");
     await page.waitForSelector("[data-testid=quest-picker] .qp-card.sel");
     await page.waitForTimeout(1200); await page.screenshot({ path: path.join(OUT, "02b-choix-quete.png") });
@@ -482,6 +488,8 @@ function check(cond, msg) {
     await page.screenshot({ path: path.join(OUT, "02c-choix-quete-ordi.png") });
     await page.setViewportSize({ width: 390, height: 844 });
     check(await page.locator("[data-testid=quest-picker] .qp-card").count() === 4, "choix de la quête : 4 quêtes");
+    check(await page.evaluate(() => window.__pickerAtOut === true),
+      "choix de la quête : l'écran titre s'efface par-dessus (le site n'apparaît pas entre les deux)");
     check(await page.getAttribute("[data-testid=quest-picker] .qp-card.sel", "data-quest") === "ancrage"
       && await page.isVisible("[data-testid=quest-picker] .qp-card.sel .qp-ribbon"), "choix de la quête : la quête conseillée est présélectionnée");
     await page.keyboard.press("ArrowLeft");
@@ -495,9 +503,9 @@ function check(cond, msg) {
     await page.click("[data-testid=quest-picker] [data-quest=fiches]");
     await page.waitForURL(/\/fiches/);
     check(!(await page.$("[data-testid=quest-picker]")), "choix de la quête : toucher une carte lance la quête");
-    await page.goto(`${BASE}/`);
+    await page.goto(`${BASE}/`, { waitUntil: "domcontentloaded" });
+    check(!(await page.$("#splash")), "rechargement : plus d'écran de chargement une fois vu dans la session");
     await page.waitForSelector("[data-testid=next-card]");
-    check(!(await page.$("#splash.intro")), "sans écran titre, pas de bouton Commencer");
     await page.waitForSelector("#splash", { state: "detached", timeout: 3000 });
     check(Number(await page.textContent(".player-badge")) >= 0, "niveau du joueur affiché");
     // « Prêt pour le partiel ? » (25/11) : jauge par UE sur l'accueil, détail par SEPI sur /pret, session « point faible ».
