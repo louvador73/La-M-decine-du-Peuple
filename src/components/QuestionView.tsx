@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { AnswerValue, Result } from "../lib/scoring";
 import { TYPE_LABEL } from "../lib/format";
 import { ReportButton } from "./ReportButton";
+import { CourseLinkButton, hasCourseLink } from "./CourseLinkButton";
 import type { Question, Tag } from "../types";
 
 interface Props {
@@ -114,6 +115,7 @@ export function QuestionView({ question: q, answer, onChange, corrected, result,
       )}
 
       {corrected && q.explanation && <div className="explanation">{q.explanation}</div>}
+      {reportable && corrected && tags && hasCourseLink(q, tags) && <CourseLinkButton key={`cours-${q.id}`} questionId={q.id} />}
       {reportable && corrected && <ReportButton key={q.id} questionId={q.id} />}
     </article>
   );

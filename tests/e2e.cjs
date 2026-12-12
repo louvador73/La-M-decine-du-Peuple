@@ -1565,6 +1565,47 @@ function check(cond, msg) {
       await page.goto(`${BASE}/libre`);
       await page.waitForSelector("text=Endocrinologie");
       check(!(await page.isVisible(`text=${ueD1.name}`)), "P2 : seules les UE de P2 sont proposées");
+      // « 📄 Revoir dans le cours » (12/12) : un QCM de dig ouvre la fiche de son chapitre à la page qui en parle.
+      {
+        const sepiDig = { id: "sepi-dig3", name: "Dig · SEPI 3", category: "SEPI", color: null, level: null };
+        const chapDig = { id: "chap-estomac", name: "Physiologie de l'estomac", category: "Chapitre", color: null, level: null };
+        backend.db.tags.push(sepiDig, chapDig);
+        const qDig = { ...modelQ, id: "q-dig-cours", type: "single", case_id: null, case_step: null, position: null, image_url: null,
+          stem: "Quelles cellules gastriques sécrètent l'acide chlorhydrique ?", explanation: "Pompe H+/K+ ATPase des cellules pariétales, stimulée par la gastrine et l'histamine.",
+          options: [{ key: "A", text: "Les cellules pariétales (bordantes)", correct: true, explanation: "Vrai. Elles sécrètent HCl et facteur intrinsèque." },
+            { key: "B", text: "Les cellules principales", correct: false, explanation: "Faux : elles sécrètent le pepsinogène." }] };
+        backend.db.questions.push(qDig);
+        for (const t of [ueDig, sepiDig, chapDig]) backend.db.question_tags.push({ question_id: qDig.id, tag_id: t.id });
+        const maker = await browser.newPage();
+        const pg = (t) => `<div style="page-break-after:always;font:18px Arial">${t}</div>`;
+        await maker.setContent(pg("<h1>Physiologie de l'estomac</h1><p>Plan du cours : motricité, sécrétions, régulation.</p>")
+          + pg("<h2>Motricité gastrique</h2><p>Vidange gastrique, ondes péristaltiques et rôle du pylore.</p>")
+          + pg("<h2>Sécrétion acide</h2><p>Les cellules pariétales (bordantes) sécrètent l'acide chlorhydrique HCl grâce à la pompe H+/K+ ATPase, et le facteur intrinsèque. La gastrine et l'histamine stimulent la sécrétion acide.</p>")
+          + "<div style='font:18px Arial'><h2>Sécrétion enzymatique</h2><p>Les cellules principales sécrètent le pepsinogène.</p></div>");
+        backend.files.set("fiches/dig/test-estomac.pdf", { data: await maker.pdf({ format: "A5" }), type: "application/pdf" });
+        await maker.close();
+        backend.db.course_sheets.push({ id: "sheet-estomac", subject: "Appareil digestif", chapter: "SEPI 3", title: "Physiologie de l'estomac", file_path: "dig/test-estomac.pdf", file_size: 1000, created_at: now });
+        await page.reload();
+        await page.waitForSelector(".subject-grid");
+        await page.click(".subject-tile:has-text('Appareil digestif')");
+        await trainTo(page);
+        await page.click("button:has-text('Commencer (')");
+        await page.waitForSelector(".session-head");
+        await page.click(".opt[data-key='B']");
+        await page.click("button:has-text('Valider')");
+        await page.waitForSelector("[data-testid=course-link]");
+        await page.click("[data-testid=course-link]");
+        await page.waitForSelector("[data-testid=course-lookup] .cl-page canvas", { timeout: 20000 });
+        check(await page.getAttribute(".cl-page", "data-page") === "3" && (await page.textContent(".cl-where")).includes("Physiologie de l'estomac"),
+          "revoir dans le cours : la fiche du chapitre s'ouvre à la page de la sécrétion acide (p. 3)");
+        await shot("21e-revoir-cours");
+        await page.click(".cl-nav button:has-text('Suivante')");
+        await page.waitForSelector(".cl-page[data-page='4'] canvas");
+        check(true, "revoir dans le cours : page suivante");
+        await page.click("[data-testid=course-lookup-close]");
+        check(await page.isVisible(".feedback") && !(await page.isVisible(".cl-overlay")), "revoir dans le cours : fermer revient à la correction");
+        await page.goto(`${BASE}/libre`);
+      }
       await shot("21b-p2-entrainement");
       await page.goto(`${BASE}/outils`);
       await page.waitForSelector(".tool-card:has-text(\"Pointe l'anomalie\")");

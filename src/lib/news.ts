@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-12-12", icon: "📄", title: "Revoir dans le cours, en un clic", ue: "Appareil digestif", to: "/libre",
+    text: "Après la correction d'un QCM de dig ou de loco, le bouton « 📄 Revoir dans le cours » ouvre la fiche de cours directement à la page qui en parle. Pas le bon passage ? Les autres pages possibles sont proposées juste en dessous." },
   { date: "2026-12-12", icon: "🃏", title: "Flashcards : 45 cas cliniques de dig", ue: "Appareil digestif", to: "/flashcards",
     text: "Nouveau paquet officiel « UE4 Digestif · Cas cliniques » : 45 cartes, un cas clinique au recto, la fiche au verso (diagnostic, examens, différentiels, prise en charge, pièges). 9 sous-paquets : paroi, traumatismes, occlusions, infections intrapéritonéales, douleurs aiguës, hémorragies hautes et basses, HTP et ascite, troubles du transit. Dans S'entraîner → Flashcards, « Paquets suggérés »." },
   { date: "2026-12-12", icon: "🧰", title: "Les outils ont leur propre onglet", to: "/outils",
