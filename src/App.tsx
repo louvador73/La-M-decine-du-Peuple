@@ -4,7 +4,7 @@ import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom
 import { AuthProvider, useAuth } from "./auth/AuthProvider";
 import { useApplyFiliere } from "./lib/filiere";
 import { Layout } from "./components/Layout";
-import { Splash } from "./components/Splash";
+import { hideSplash } from "./lib/splash";
 import { isConfigured } from "./lib/supabase";
 import { HomePage } from "./pages/HomePage";
 import { LoginPage } from "./pages/LoginPage";
@@ -116,14 +116,15 @@ function usePreloadPages() {
 
 // Couleurs, logo et nom du site selon la filière (09/12) : sur toutes les pages, inscription comprise.
 function FiliereTheme() {
-  const { session, profile } = useAuth();
+  const { session, profile, loading } = useAuth();
   useApplyFiliere(session ? profile : null);
+  useEffect(() => { if (!loading) hideSplash(); }, [loading]);
   return null;
 }
 
 function Gate() {
   const { loading, session, profile } = useAuth();
-  if (loading) return <Splash />;
+  if (loading) return null; // l'écran de chargement animé de index.html reste affiché (src/lib/splash.ts)
   if (!session) return <LoginPage />;
   return profile?.must_change_password ? <FirstPasswordPage /> : <Outlet />;
 }
@@ -154,7 +155,7 @@ function NotConfigured() {
 
 export function App() {
   usePreloadPages();
-  if (!isConfigured) return <NotConfigured />;
+  if (!isConfigured) { hideSplash(); return <NotConfigured />; }
   return (
     <AuthProvider>
       <FiliereTheme />
