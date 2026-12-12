@@ -470,6 +470,35 @@ function check(cond, msg) {
     check(lounisCards.some((c) => c.question_id === backend.db.question_reports[0].question_id) && due === lounisCards.length - 1,
       "le QCM signalé (non traité) est retiré de l'ancrage du joueur");
     check((await page.textContent("[data-testid=next-card]")).includes("Revois tes erreurs"), "l'accueil met l'ancrage en avant quand des QCM sont dus");
+    // Écran titre (12/12) : le texte reste affiché avec « Commencer », puis choix de la quête façon jeu vidéo.
+    await page.goto(`${BASE}/?intro=1`);
+    await page.waitForSelector("#splash.ready #sp-start");
+    await page.waitForTimeout(700); await page.screenshot({ path: path.join(OUT, "02a-ecran-titre.png") });
+    check(await page.isVisible("#splash .sp-tagline") && await page.isVisible("#splash .sp-med"), "écran titre : le texte reste affiché avec le bouton Commencer");
+    await page.keyboard.press("Enter");
+    await page.waitForSelector("[data-testid=quest-picker] .qp-card.sel");
+    await page.waitForTimeout(1200); await page.screenshot({ path: path.join(OUT, "02b-choix-quete.png") });
+    await page.setViewportSize({ width: 1280, height: 800 }); await page.waitForTimeout(300);
+    await page.screenshot({ path: path.join(OUT, "02c-choix-quete-ordi.png") });
+    await page.setViewportSize({ width: 390, height: 844 });
+    check(await page.locator("[data-testid=quest-picker] .qp-card").count() === 4, "choix de la quête : 4 quêtes");
+    check(await page.getAttribute("[data-testid=quest-picker] .qp-card.sel", "data-quest") === "ancrage"
+      && await page.isVisible("[data-testid=quest-picker] .qp-card.sel .qp-ribbon"), "choix de la quête : la quête conseillée est présélectionnée");
+    await page.keyboard.press("ArrowLeft");
+    check(await page.getAttribute("[data-testid=quest-picker] .qp-card.sel", "data-quest") === "qcm", "choix de la quête : les flèches changent de quête");
+    await page.keyboard.press("Escape");
+    await page.waitForSelector("[data-testid=quest-picker]", { state: "detached" });
+    await page.waitForSelector("#splash", { state: "detached", timeout: 3000 });
+    check(await page.isVisible("[data-testid=next-card]"), "choix de la quête : Échap mène à l'accueil");
+    await page.goto(`${BASE}/?intro=1`);
+    await page.click("#splash.ready #sp-start");
+    await page.click("[data-testid=quest-picker] [data-quest=fiches]");
+    await page.waitForURL(/\/fiches/);
+    check(!(await page.$("[data-testid=quest-picker]")), "choix de la quête : toucher une carte lance la quête");
+    await page.goto(`${BASE}/`);
+    await page.waitForSelector("[data-testid=next-card]");
+    check(!(await page.$("#splash.intro")), "sans écran titre, pas de bouton Commencer");
+    await page.waitForSelector("#splash", { state: "detached", timeout: 3000 });
     check(Number(await page.textContent(".player-badge")) >= 0, "niveau du joueur affiché");
     // « Prêt pour le partiel ? » (25/11) : jauge par UE sur l'accueil, détail par SEPI sur /pret, session « point faible ».
     await page.waitForSelector("[data-testid=readiness-card]");

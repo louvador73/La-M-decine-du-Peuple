@@ -15,7 +15,8 @@
   <meta name="apple-mobile-web-app-title" content="Méd. du Peuple">
   <style>
     /* Écran de chargement animé (12/12, demande de Lounis) : affiché dès la 1re seconde, avant le JavaScript, puis effacé
-       en fondu par hideSplash() (src/lib/splash.ts) une fois la session chargée (au moins 1,6 s pour voir l'animation). */
+       en fondu par hideSplash() (src/lib/splash.ts) une fois la session chargée (au moins 1,6 s pour voir l'animation) ;
+       à la 1re ouverture de la session, bouton « Commencer » puis choix de la quête (QuestPicker). */
     #splash { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #16181d; background: radial-gradient(circle at 50% 35%, #e0f2ef 0%, #f6f7f9 65%); overflow: hidden; transition: opacity .55s ease, transform .55s ease, filter .55s ease; }
     #splash.out { opacity: 0; transform: scale(1.06); filter: blur(6px); pointer-events: none; }
     .sp-logo { position: relative; width: 96px; height: 96px; margin-bottom: 8px; animation: sp-pop .7s cubic-bezier(.2, 1.6, .4, 1) both; }
@@ -39,6 +40,15 @@
     @keyframes sp-up { to { opacity: 1; transform: none; } }
     @keyframes sp-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
     @keyframes sp-sweep { from { stroke-dashoffset: 400; } to { stroke-dashoffset: 0; } }
+    /* Première ouverture de la session : bouton « Commencer » comme l'écran titre d'un jeu (splash.ts ajoute .ready). */
+    .sp-start { margin-top: 22px; padding: 14px 34px; border: 0; border-radius: 999px; font: inherit; font-size: 1.1rem; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: linear-gradient(135deg, #14a394, #0f766e); box-shadow: 0 10px 26px rgba(15, 118, 110, .35); cursor: pointer; opacity: 0; transform: translateY(10px) scale(.9); pointer-events: none; transition: opacity .5s ease, transform .5s cubic-bezier(.2, 1.4, .4, 1); }
+    .sp-start:focus-visible { outline: 3px solid #2dd4bf; outline-offset: 4px; }
+    .sp-hint { margin: 6px 0 0; font-size: .8rem; color: #8a929e; opacity: 0; transition: opacity .5s .3s ease; }
+    #splash.ready .sp-start { opacity: 1; transform: none; pointer-events: auto; animation: sp-glow 1.8s .5s ease-in-out infinite; }
+    #splash.ready .sp-hint { opacity: 1; }
+    #splash:not(.intro) .sp-start, #splash:not(.intro) .sp-hint { display: none; }
+    @keyframes sp-glow { 0%, 100% { box-shadow: 0 10px 26px rgba(15, 118, 110, .35); transform: scale(1); } 50% { box-shadow: 0 10px 40px rgba(20, 163, 148, .7); transform: scale(1.05); } }
+    @media (hover: none) { .sp-hint { display: none; } }
     @media (prefers-color-scheme: dark) {
       #splash { color: #e9ebef; background: radial-gradient(circle at 50% 35%, #123532 0%, #0f1115 65%); }
       .sp-brand, .sp-med strong { color: #2dd4bf; }
@@ -69,6 +79,8 @@
       <path class="sp-ecg-bg" d="M0 20h60l8-6 8 6h14l6-16 8 28 6-12h20h60l8-6 8 6h14l6-16 8 28 6-12h20h70"/>
       <path d="M0 20h60l8-6 8 6h14l6-16 8 28 6-12h20h60l8-6 8 6h14l6-16 8 28 6-12h20h70"/>
     </svg>
+    <button id="sp-start" class="sp-start" type="button" tabindex="-1">▶ Commencer</button>
+    <p class="sp-hint">ou appuie sur Entrée</p>
   </div>
   <script>
     (function () {
@@ -93,8 +105,8 @@
         s.style.animationDelay = (0.55 + i * 0.025) + "s";
         brand.appendChild(s);
       }
-      // Filet de sécurité : jamais bloqué sur l'écran de chargement.
-      setTimeout(function () { if (el.parentNode) { el.className += " out"; setTimeout(function () { el.remove(); }, 600); } }, 15000);
+      // Filet de sécurité : jamais bloqué sur l'écran de chargement (annulé par splash.ts quand le site répond).
+      window.__lmdpSplashSafety = setTimeout(function () { if (el.parentNode) { el.className += " out"; setTimeout(function () { el.remove(); }, 600); } }, 15000);
     })();
   </script>
   <div id="root"></div>

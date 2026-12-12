@@ -28,6 +28,8 @@ import { currentMonth, monthLabel, prevMonth, recapMonths } from "../lib/recap";
 import { play } from "../lib/fx";
 import { levelFor, rankFor, xpFor } from "../lib/game";
 import { TeamPickScreen } from "../components/TeamPick";
+import { QuestPicker } from "../components/QuestPicker";
+import { INTRO_EVENT, takeIntro } from "../lib/splash";
 import { BloodCells, SeasonThemeChip, XpBar, seasonThemeAvailable } from "../components/SeasonTheme";
 import { newsFor } from "../lib/news";
 import { isDue } from "../lib/srs";
@@ -82,6 +84,13 @@ export function HomePage() {
   const readiness = useMemo(() => (lib && progress ? buildReadiness(lib.questions, lib.tags, progress.attempts, progress.cards).filter(p2Ue) : []), [lib, progress]);
   // Accueil épuré : la série et les nouveautés tiennent dans deux pastilles, leur détail s'ouvre au clic.
   const [pop, setPop] = useState<"streak" | "news" | null>(null);
+  // Choix de la quête façon jeu vidéo, ouvert par « Commencer » sur l'écran de chargement (src/lib/splash.ts).
+  const [picker, setPicker] = useState(takeIntro);
+  useEffect(() => {
+    const open = () => { if (takeIntro()) setPicker(true); };
+    window.addEventListener(INTRO_EVENT, open);
+    return () => window.removeEventListener(INTRO_EVENT, open);
+  }, []);
   const [newsSeen] = useState(seenNewsDate);
   const { data: sheets, error: e3 } = useAsync(listSheets, []);
   const daily = useAsync(async () => {
@@ -174,6 +183,7 @@ export function HomePage() {
 
   return (
     <>
+      {picker && <QuestPicker quests={quests} advised={advised} name={name} onClose={() => setPicker(false)} />}
       {seasonTheme && <BloodCells />}
       <div className="home-chips">
         {seasonTheme && <SeasonThemeChip all={profile?.role === "admin"} />}
