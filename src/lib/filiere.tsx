@@ -24,7 +24,7 @@ export const FILIERES: Record<FiliereId, Filiere> = {
   medecine: { id: "medecine", brand: "La Médecine du Peuple", short: "Méd. du Peuple", label: "Médecine", logo: "/favicon.svg", themeColor: "#0f766e" },
   kine: { id: "kine", brand: "Les Kinés du Peuple", short: "Kinés du Peuple", label: "Kiné", logo: "/logo-kine.svg", themeColor: "#eab308" },
   pharma: { id: "pharma", brand: "La Pharma du Peuple", short: "Pharma du Peuple", label: "Pharma", logo: "/logo-pharma.svg", themeColor: "#15803d" },
-  maieutique: { id: "maieutique", brand: "La Maïeu du Peuple", short: "Maïeu du Peuple", label: "Maïeutique", logo: "/logo-maieutique.svg", themeColor: "#0ea5e9" },
+  maieutique: { id: "maieutique", brand: "La Maïeu du Peuple", short: "Maïeu du Peuple", label: "Maïeutique", logo: "/logo-maieu.svg", themeColor: "#0ea5e9" },
 };
 
 export const DEFAULT_FILIERE: FiliereId = "medecine";

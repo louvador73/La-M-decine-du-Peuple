@@ -105,7 +105,7 @@
       } catch (e) {}
       try {
         var f = localStorage.getItem("lmdp-filiere-apercu") || localStorage.getItem("lmdp-filiere");
-        var b = { kine: ["Les Kinés du Peuple", "/logo-kine.svg"], pharma: ["La Pharma du Peuple", "/logo-pharma.svg"], maieutique: ["La Maïeu du Peuple", "/logo-maieutique.svg"] }[f];
+        var b = { kine: ["Les Kinés du Peuple", "/logo-kine.svg"], pharma: ["La Pharma du Peuple", "/logo-pharma.svg"], maieutique: ["La Maïeu du Peuple", "/logo-maieu.svg"] }[f];
         if (b) {
           el.className = f;
           el.querySelector(".sp-brand").setAttribute("data-brand", b[0]);

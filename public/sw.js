@@ -1,7 +1,7 @@
 // Service worker de l'appli (PWA) : l'appli s'ouvre même avec un réseau capricieux.
 // Pages : réseau d'abord, sinon la dernière version en cache. Fichiers du site (JS, CSS, images, polices) :
 // cache d'abord (leurs noms changent à chaque mise en ligne). Les appels à Supabase ne sont jamais mis en cache.
-const CACHE = "mdp-v1";
+const CACHE = "mdp-v2";
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/", "/manifest.webmanifest", "/icons/icon-192.png"])));
@@ -27,7 +27,8 @@ self.addEventListener("fetch", (e) => {
   }
   if (/\.(js|css|png|jpg|svg|woff2?|webmanifest)$/.test(url.pathname)) {
     e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+      // Jamais de page HTML gardée à la place d'un fichier (adresse inconnue renvoyée vers index.html par Vercel).
+      if (res.ok && !(res.headers.get("content-type") || "").includes("text/html")) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
       return res;
     })));
   }
