@@ -27,6 +27,7 @@ import { QUESTS_ANCHOR, QUESTS_CHANGED, scrollToQuests } from "../lib/questsNav"
 import { currentMonth, monthLabel, prevMonth, recapMonths } from "../lib/recap";
 import { play } from "../lib/fx";
 import { levelFor, rankFor, xpFor } from "../lib/game";
+import { useFiliere } from "../lib/filiere";
 import { TeamPickScreen } from "../components/TeamPick";
 import { QuestPicker } from "../components/QuestPicker";
 import { INTRO_EVENT, takeIntro } from "../lib/splash";
@@ -72,6 +73,7 @@ const ICONS: Record<QuestId, ReactNode> = {
 // Accueil façon écran de sélection de quête : profil du joueur, puis trois façons de réviser.
 export function HomePage() {
   const { profile } = useAuth();
+  const filiere = useFiliere().id;
   const access = useAccess();
   const { lib, error: e1 } = useLibrary();
   const { progress, error: e2 } = useProgress();
@@ -198,7 +200,7 @@ export function HomePage() {
       <section className="player" style={equipped.color ? { "--badge-a": equipped.color.style.a, "--badge-b": equipped.color.style.b } as CSSProperties : undefined}>
         <LevelBadge level={level} frame={equipped.frame} skin={equipped.skin} color={equipped.color} />
         <div className="player-main">
-          <Link to="/rangs" className="player-rank">{rankFor(level)} · niveau {level}</Link>
+          <Link to="/rangs" className="player-rank">{rankFor(level, filiere)} · niveau {level}</Link>
           <h1 className="player-name">Bonjour {name} <TitleChip title={equipped.title} /></h1>
           <XpBar into={into} needed={needed} />
           <div className="player-meta">

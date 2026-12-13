@@ -10,7 +10,8 @@ import { LevelBadge, TitleChip } from "../components/Cosmetics";
 import { RankIcon } from "../components/RankIcon";
 import { Chips, Empty, ErrorBox, Spinner } from "../components/ui";
 import { plural } from "../lib/format";
-import { levelFor, RANKS, rankIndexFor, SEASON_ONE_START, seasonOf } from "../lib/game";
+import { levelFor, rankIndexFor, ranksFor, SEASON_ONE_START, seasonOf } from "../lib/game";
+import { useFiliere } from "../lib/filiere";
 import { useAsync } from "../lib/useAsync";
 import type { LeaderboardPeriod, LeaderboardRow, LeaderboardScope, ShopItem } from "../types";
 
@@ -233,7 +234,8 @@ function Avatar({ row, items, size }: { row: LeaderboardRow; items: Map<string, 
 // Grade du joueur au classement : d'après l'XP de la période affichée (remise à zéro chaque mois),
 // pour qu'il suive toujours la place. Le grade de l'accueil, lui, garde l'XP depuis l'inscription.
 function Grade({ row }: { row: LeaderboardRow }) {
-  const rank = RANKS[rankIndexFor(levelFor(Number(row.xp)).level)];
+  const filiere = useFiliere().id;
+  const rank = ranksFor(filiere)[rankIndexFor(levelFor(Number(row.xp)).level, filiere)];
   return (
     <span className="board-grade" title={`Grade : ${rank.name}`}>
       <RankIcon rank={rank} size={30} />

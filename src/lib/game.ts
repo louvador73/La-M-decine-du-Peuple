@@ -34,7 +34,12 @@ export function xpForLevel(n: number): number {
 // Grades par ordre croissant : niveau à partir duquel on les obtient, icône et couleur (page Rangs).
 export interface Rank { level: number; name: string; icon: string; color: string; minXp: number }
 
-export const RANKS: Rank[] = ([
+type RankRow = readonly [number, string, string, string];
+const toRanks = (rows: readonly RankRow[]): Rank[] =>
+  rows.map(([level, name, icon, color]) => ({ level, name, icon, color, minXp: xpForLevel(level) }));
+
+// Grades de médecine (aussi utilisés par les filières qui n'ont pas les leurs : kiné, maïeutique).
+export const RANKS: Rank[] = toRanks([
   [0, "Tahane", "sprout", "#8b8f98"],
   [1, "P1 fébrile en pré-rentrée", "coffee", "#b7794a"],
   [3, "P1 aguerri", "book", "#94a3b8"],
@@ -45,14 +50,33 @@ export const RANKS: Rank[] = ([
   [20, "Chef de clinique", "shield", "#a855f7"],
   [25, "Professeur", "cap", "#e11d48"],
   [30, "PU-PH", "crown", "#06b6d4"],
-] as const).map(([level, name, icon, color]) => ({ level, name, icon, color, minXp: xpForLevel(level) }));
+]);
 
-export function rankIndexFor(level: number): number {
-  return RANKS.reduce((found, r, i) => (level >= r.level ? i : found), 0);
+// Grades de pharmacie (13/12, demande de Rayan) : mêmes paliers et mêmes couleurs que la médecine.
+export const PHARMA_RANKS: Rank[] = toRanks([
+  [0, "Farhane", "sprout", "#8b8f98"],
+  [1, "P1 fébrile en pré-rentrée", "coffee", "#b7794a"],
+  [3, "P1 aguerri", "book", "#94a3b8"],
+  [5, "Bicraveur de doliprane", "pill", "#d4a017"],
+  [8, "Stagiaire d'officine", "mortar", "#14b8a6"],
+  [12, "Externe en pharmacie", "clipboard", "#3b82f6"],
+  [16, "Interne en pharmacie", "flask", "#6366f1"],
+  [20, "Docteur en pharmacie", "cap", "#a855f7"],
+  [25, "Pharmacien titulaire", "cross", "#e11d48"],
+  [30, "PU-PH", "crown", "#06b6d4"],
+]);
+
+/** Grades de la filière (seule la pharma a les siens pour l'instant). */
+export function ranksFor(filiere?: string): Rank[] {
+  return filiere === "pharma" ? PHARMA_RANKS : RANKS;
 }
 
-export function rankFor(level: number): string {
-  return RANKS[rankIndexFor(level)].name;
+export function rankIndexFor(level: number, filiere?: string): number {
+  return ranksFor(filiere).reduce((found, r, i) => (level >= r.level ? i : found), 0);
+}
+
+export function rankFor(level: number, filiere?: string): string {
+  return ranksFor(filiere)[rankIndexFor(level, filiere)].name;
 }
 
 // Jours consécutifs avec au moins une réponse, jusqu'à aujourd'hui (ou hier si rien encore aujourd'hui).

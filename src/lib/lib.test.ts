@@ -6,7 +6,7 @@ import { partFor } from "./caseParts";
 import { parseImport, parseTag } from "./importFormat";
 import { gradeFor, normalize, scoreAnswer } from "./scoring";
 import { DAY, isDue, review, startOfDay, type Grade, type Schedule } from "./srs";
-import { levelFor, rankFor, seasonOf, streakFor, xpFor } from "./game";
+import { levelFor, rankFor, ranksFor, seasonOf, streakFor, xpFor } from "./game";
 import { scopeLibrary, withoutReported } from "./levels";
 import { NEWS, newsFor } from "./news";
 import { shuffleOptions } from "./shuffle";
@@ -158,6 +158,21 @@ describe("accueil ludique", () => {
     expect(rankFor(16)).toBe("Docteur");
     expect(rankFor(29)).toBe("Professeur");
     expect(rankFor(40)).toBe("PU-PH");
+  });
+
+  it("donne les grades de la filière (pharma à part, kiné = médecine)", () => {
+    expect(rankFor(0, "pharma")).toBe("Farhane");
+    expect(rankFor(2, "pharma")).toBe("P1 fébrile en pré-rentrée");
+    expect(rankFor(5, "pharma")).toBe("Bicraveur de doliprane");
+    expect(rankFor(9, "pharma")).toBe("Stagiaire d'officine");
+    expect(rankFor(12, "pharma")).toBe("Externe en pharmacie");
+    expect(rankFor(16, "pharma")).toBe("Interne en pharmacie");
+    expect(rankFor(20, "pharma")).toBe("Docteur en pharmacie");
+    expect(rankFor(29, "pharma")).toBe("Pharmacien titulaire");
+    expect(rankFor(40, "pharma")).toBe("PU-PH");
+    expect(rankFor(8, "medecine")).toBe("Externe");
+    expect(rankFor(0, "kine")).toBe("Tahane");
+    expect(ranksFor("pharma").map((r) => r.level)).toEqual(ranksFor("medecine").map((r) => r.level));
   });
 
   it("compte la série de jours consécutifs", () => {

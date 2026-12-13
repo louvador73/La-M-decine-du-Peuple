@@ -3,7 +3,8 @@ import { StandingsHeader } from "../components/StandingsHeader";
 import { loadWallet } from "../api/shop";
 import { RankIcon } from "../components/RankIcon";
 import { ErrorBox, Spinner } from "../components/ui";
-import { levelFor, rankIndexFor, RANKS, xpFor } from "../lib/game";
+import { levelFor, rankIndexFor, ranksFor, xpFor } from "../lib/game";
+import { useFiliere } from "../lib/filiere";
 import { startOfDay } from "../lib/srs";
 import { useAsync } from "../lib/useAsync";
 import { useProgress } from "../lib/useLibrary";
@@ -13,6 +14,8 @@ const fmt = (n: number) => n.toLocaleString("fr-FR");
 // Mon grade, le niveau en cours et tous les grades à débloquer, avec l'XP qu'il faut pour chacun.
 export function RanksPage() {
   const { progress, error } = useProgress();
+  const filiere = useFiliere().id;
+  const RANKS = ranksFor(filiere);
   const wallet = useAsync(loadWallet, []);
   const track = useRef<HTMLDivElement>(null);
   // Sur mobile, la frise défile : on la centre sur le curseur.
@@ -26,7 +29,7 @@ export function RanksPage() {
 
   const xp = xpFor(progress.attempts) + wallet.data.earnedXp;
   const { level, into, needed } = levelFor(xp);
-  const idx = rankIndexFor(level);
+  const idx = rankIndexFor(level, filiere);
   const rank = RANKS[idx];
   const next = RANKS[idx + 1];
 

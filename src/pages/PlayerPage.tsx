@@ -9,6 +9,7 @@ import { LevelBadge, TitleChip } from "../components/Cosmetics";
 import { ErrorBox, Spinner } from "../components/ui";
 import { ACHIEVEMENT_COUNT, unlockedFrom } from "../lib/achievements";
 import { levelFor, rankFor } from "../lib/game";
+import { useFiliere } from "../lib/filiere";
 import { useAsync } from "../lib/useAsync";
 
 const fmt = (n: number) => Number(n).toLocaleString("fr-FR");
@@ -17,6 +18,7 @@ const fmt = (n: number) => Number(n).toLocaleString("fr-FR");
 export function PlayerPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const filiere = useFiliere().id;
   const { data, error, reload } = useAsync(async () => {
     const [card, items] = await Promise.all([playerCard(id!), listItems()]);
     return { card, items: new Map(items.map((i) => [i.id, i])) };
@@ -38,7 +40,7 @@ export function PlayerPage() {
   }
 
   const { level, into, needed } = levelFor(Number(card.xp));
-  const rank = rankFor(level);
+  const rank = rankFor(level, filiere);
   const rate = card.answers ? Math.round((100 * card.perfect) / card.answers) : 0;
   const badges = unlockedFrom(card.achievements);
   const frame = card.frame ? items.get(card.frame) : undefined;

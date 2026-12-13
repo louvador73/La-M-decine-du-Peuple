@@ -8,6 +8,7 @@ import { ErrorBox, Spinner } from "../components/ui";
 import { plural } from "../lib/format";
 import { COMBO_STEPS, comboLabel, play, setSoundOn, soundOn } from "../lib/fx";
 import { levelFor, rankFor, xpFor } from "../lib/game";
+import { useFiliere } from "../lib/filiere";
 import { sanitizeHtml } from "../lib/sanitize";
 import { answer, answerLabel, learningOf, type Learning } from "../lib/flashSteps";
 import { DAY, startOfDay, type Grade, type Schedule } from "../lib/srs";
@@ -62,6 +63,7 @@ export function queueCounts(queue: FlashCard[], relearning: Set<string>) {
 
 // `subdecks` : sous-paquets à réviser (vide = tout le paquet).
 export function FlashReview({ deck, subdecks = [], onExit, onBrowse }: { deck: FlashDeck; subdecks?: string[]; onExit: () => void; onBrowse?: () => void }) {
+  const filiere = useFiliere().id;
   const [cards, setCards] = useState<FlashCard[] | null>(null);
   const [queue, setQueue] = useState<FlashCard[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -172,11 +174,11 @@ export function FlashReview({ deck, subdecks = [], onExit, onBrowse }: { deck: F
     <Celebration
       pill="Niveau supérieur"
       big={<span className="celebrate-level">{levelUp}</span>}
-      title={rankFor(levelUp) !== rankFor(levelUp - 1) ? `Nouveau grade : ${rankFor(levelUp)} !` : `Niveau ${levelUp} !`}
-      text={<>Tes flashcards paient : tu es <strong>{rankFor(levelUp)}</strong> 💪</>}
+      title={rankFor(levelUp, filiere) !== rankFor(levelUp - 1, filiere) ? `Nouveau grade : ${rankFor(levelUp, filiere)} !` : `Niveau ${levelUp} !`}
+      text={<>Tes flashcards paient : tu es <strong>{rankFor(levelUp, filiere)}</strong> 💪</>}
       reward={<>🎁 Un coffre t'attend sur l'accueil</>}
-      share={{ pill: "NIVEAU SUPÉRIEUR", big: String(levelUp), title: rankFor(levelUp), subtitle: `${name} vient de passer niveau ${levelUp} sur La Médecine du Peuple 🔥` }}
-      message={`🔥 Je viens de passer niveau ${levelUp} (${rankFor(levelUp)}) sur La Médecine du Peuple ! Viens réviser avec moi ⚔️`}
+      share={{ pill: "NIVEAU SUPÉRIEUR", big: String(levelUp), title: rankFor(levelUp, filiere), subtitle: `${name} vient de passer niveau ${levelUp} sur La Médecine du Peuple 🔥` }}
+      message={`🔥 Je viens de passer niveau ${levelUp} (${rankFor(levelUp, filiere)}) sur La Médecine du Peuple ! Viens réviser avec moi ⚔️`}
       fileName={`niveau-${levelUp}.png`}
       onClose={() => setLevelUp(null)}
     />
