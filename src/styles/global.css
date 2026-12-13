@@ -2375,6 +2375,21 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
 :root[data-filiere="kine"] .combo-word, :root[data-filiere="kine"] .flash-grade.easy { background: #eab308; color: #1c1400; }
 :root[data-filiere="pharma"] .celebrate-pill, :root[data-filiere="pharma"] .season-pill, :root[data-filiere="pharma"] .recap-pill { color: #15803d; }
 :root[data-filiere="pharma"] .combo-word, :root[data-filiere="pharma"] .flash-grade.easy { background: #15803d; }
+/* Maïeutique (13/12, demande de Lounis : « à la place du vert canard, le site en bleu ciel »). */
+:root[data-filiere="maieutique"] {
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --on-accent: #ffffff;
+  --accent-deep: #075985;
+  --q-fiches: #0284c7;
+}
+:root[data-filiere="maieutique"] .btn.primary { background: #0ea5e9; border-color: #0ea5e9; border-bottom-color: #0369a1; color: #ffffff; }
+@media (prefers-color-scheme: dark) {
+  :root[data-filiere="maieutique"]:not([data-theme="light"]) { --accent: #38bdf8; --accent-soft: #0c2e44; --on-accent: #04223a; --accent-deep: #0284c7; --q-fiches: #38bdf8; }
+}
+:root[data-filiere="maieutique"][data-theme="dark"] { --accent: #38bdf8; --accent-soft: #0c2e44; --on-accent: #04223a; --accent-deep: #0284c7; --q-fiches: #38bdf8; }
+:root[data-filiere="maieutique"] .celebrate-pill, :root[data-filiere="maieutique"] .season-pill, :root[data-filiere="maieutique"] .recap-pill { color: #0369a1; }
+:root[data-filiere="maieutique"] .combo-word, :root[data-filiere="maieutique"] .flash-grade.easy { background: #0ea5e9; }
 .filiere-choice-logo { width: 34px; height: 34px; border-radius: 9px; margin-bottom: 4px; }
 .filiere-chip-logo { width: 18px; height: 18px; border-radius: 5px; vertical-align: -4px; }
 .input-sm { width: auto; padding: 4px 8px; font-size: 13px; margin-right: 8px; }
