@@ -4,12 +4,14 @@ import { FEEDBACK_KINDS, FEEDBACK_STATUSES, markRepliesSeen, myFeedback, replies
 import { useAuth } from "../auth/AuthProvider";
 import { Empty, ErrorBox, Spinner } from "../components/ui";
 import { useAsync } from "../lib/useAsync";
+import { useSiteName } from "../lib/filiere";
 
 const STATUS_LABEL = new Map(FEEDBACK_STATUSES.map(([v, l]) => [v, l] as const));
 const KIND_LABEL = new Map(FEEDBACK_KINDS.map(([v, l]) => [v, l] as const));
 
 // « Donner mon avis » : idée, remarque, correction ou problème, lus par l'équipe dans Admin → Retours.
 export function FeedbackPage() {
+  const site = useSiteName();
   const { profile } = useAuth();
   const { state } = useLocation() as { state: { from?: string } | null };
   const [kind, setKind] = useState<FeedbackKind | null>(null);
@@ -102,7 +104,7 @@ export function FeedbackPage() {
               <p className="report-comment">{f.message}</p>
               {f.reply && (
                 <div className="feedback-reply">
-                  <strong>Réponse de La Médecine du Peuple</strong>
+                  <strong>Réponse de {site}</strong>
                   {replyTime(f) > seenBefore && <span className="tag new-reply">Nouvelle</span>}
                   <p className="report-comment">{f.reply}</p>
                 </div>

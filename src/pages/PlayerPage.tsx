@@ -9,13 +9,14 @@ import { LevelBadge, TitleChip } from "../components/Cosmetics";
 import { ErrorBox, Spinner } from "../components/ui";
 import { ACHIEVEMENT_COUNT, unlockedFrom } from "../lib/achievements";
 import { levelFor, rankFor } from "../lib/game";
-import { useFiliere } from "../lib/filiere";
 import { useAsync } from "../lib/useAsync";
+import { useFiliere, useSiteName } from "../lib/filiere";
 
 const fmt = (n: number) => Number(n).toLocaleString("fr-FR");
 
 // Carte joueur : avatar, niveau, grade, statistiques et succès d'un joueur de sa promo (ou d'un ami).
 export function PlayerPage() {
+  const site = useSiteName();
   const { id } = useParams();
   const navigate = useNavigate();
   const filiere = useFiliere().id;
@@ -106,7 +107,7 @@ export function PlayerPage() {
               <ShareButton className="btn primary" label="📤 Partager ma carte à mes amis" fileName="ma-carte-joueur.png" onDone={setMsg}
                 card={{ pill: "MA CARTE JOUEUR", big: String(level), title: rank,
                   subtitle: `${card.name} · ${fmt(card.answers)} QCM · ${rate} % sans faute · ${badges.length} succès` }}
-                message={`🪪 Ma carte sur La Médecine du Peuple : niveau ${level} (${rank}), ${fmt(card.answers)} QCM, ${rate} % sans faute, ${badges.length} succès. Viens me défier en duel ⚔️`} />
+                message={`🪪 Ma carte sur ${site} : niveau ${level} (${rank}), ${fmt(card.answers)} QCM, ${rate} % sans faute, ${badges.length} succès. Viens me défier en duel ⚔️`} />
               <Link className="btn" to="/recap">📊 Mon récap du mois</Link>
               <Link className="btn" to="/succes">Mes succès</Link>
             </>

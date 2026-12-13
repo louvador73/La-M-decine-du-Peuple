@@ -5,6 +5,8 @@
 // Écran titre (12/12, demande de Lounis : « on n'a pas le temps de lire le texte ») : à la 1re ouverture de la session
 // du navigateur, sur l'accueil, le texte reste affiché et un bouton « Commencer » apparaît (Entrée / Espace) ; il ouvre
 // le choix de la quête (QuestPicker, sur l'accueil). Contre le faux Supabase, seulement avec ?intro=1 dans l'adresse.
+import { siteName } from "./filiere";
+
 const FAKE = String(import.meta.env.VITE_SUPABASE_URL ?? "").includes("fake.supabase.test");
 const MIN_MS = FAKE ? 0 : 1600;
 const INTRO_MS = FAKE ? 0 : 2600; // le temps que tout le texte soit écrit
@@ -77,7 +79,7 @@ export function hideSplash() {
   };
   setTimeout(() => {
     el.classList.add("ready");
-    el.setAttribute("aria-label", "La Médecine du Peuple : appuie sur Commencer");
+    el.setAttribute("aria-label", `${siteName()} : appuie sur Commencer`);
     btn.tabIndex = 0;
     btn.addEventListener("click", start, { once: true });
     document.addEventListener("keydown", onKey);

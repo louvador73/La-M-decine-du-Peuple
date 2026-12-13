@@ -463,6 +463,21 @@ describe("nouveautés", () => {
     expect(d1.every((n) => !n.ue || ["Cardiologie", "Infectiologie", "LCA"].includes(n.ue))).toBe(true);
     expect(d1.some((n) => n.ue === "Appareil locomoteur")).toBe(false);
   });
+  it("les pharma ne voient que les annonces qui leur sont destinées, les autres filières rien de changé", () => {
+    const now = new Date("2026-12-13T12:00:00Z");
+    const items = [
+      { date: "2026-12-10", icon: "x", title: "générale", text: "" },
+      { date: "2026-12-10", icon: "x", title: "pharma", text: "", filieres: ["pharma"] },
+      { date: "2026-12-10", icon: "x", title: "médecine", text: "", filieres: ["medecine"] },
+    ];
+    expect(newsFor(new Set(), items, now, "pharma").map((n) => n.title)).toEqual(["pharma"]);
+    expect(newsFor(new Set(), items, now, "medecine").map((n) => n.title)).toEqual(["générale", "médecine"]);
+    expect(newsFor(new Set(), items, now).map((n) => n.title)).toEqual(["générale", "médecine"]);
+    expect(newsFor(new Set(), items, now, "kine").map((n) => n.title)).toEqual(["générale"]);
+    // Aucune annonce actuelle n'est marquée : le fil des pharma est vide, celui des autres inchangé.
+    expect(newsFor(new Set(), NEWS, now, "pharma")).toEqual([]);
+    expect(newsFor(new Set(["Cardiologie"]), NEWS, now, "medecine")).toEqual(newsFor(new Set(["Cardiologie"]), NEWS, now));
+  });
 });
 
 describe("pictogramme des matières", () => {

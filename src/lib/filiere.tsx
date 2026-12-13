@@ -74,6 +74,16 @@ export function useFiliere(): Filiere {
   return FILIERES[useSyncExternalStore(subscribe, currentFiliere, () => DEFAULT_FILIERE)];
 }
 
+/** Nom du site dans les messages de partage et les signatures (13/12, demande de Rayan) :
+ *  « La Pharma du Peuple » pour les pharma ; les autres filières gardent « La Médecine du Peuple ». */
+export function siteName(f: FiliereId = currentFiliere()): string {
+  return f === "pharma" ? FILIERES.pharma.brand : FILIERES.medecine.brand;
+}
+
+export function useSiteName(): string {
+  return siteName(useFiliere().id);
+}
+
 export function rememberFiliere(f: FiliereId) {
   if (read(KEY) !== f) write(KEY, f);
 }

@@ -7,6 +7,7 @@ import { ErrorBox, Spinner } from "../components/ui";
 import { clock, fmtScore } from "../lib/format";
 import { useAsync } from "../lib/useAsync";
 import { StudySession } from "../study/StudySession";
+import { useSiteName } from "../lib/filiere";
 
 const inUe = (ue: string | null) => (ue ? `en ${ue}` : "toutes matières confondues");
 
@@ -222,10 +223,11 @@ function DuelResult({ duel }: { duel: Duel }) {
 
 // Partage du lien de défi : menu de partage du téléphone si possible, sinon copie.
 export function ShareDuel({ code, compact }: { code: string; compact?: boolean }) {
+  const site = useSiteName();
   const [copied, setCopied] = useState(false);
   const url = duelLink(code);
   async function share() {
-    const text = "Je te défie en duel sur La Médecine du Peuple ⚔️ 10 QCM, le meilleur gagne !";
+    const text = `Je te défie en duel sur ${site} ⚔️ 10 QCM, le meilleur gagne !`;
     try {
       if (navigator.share) { await navigator.share({ title: "Duel de QCM", text, url }); return; }
     } catch { /* partage annulé : on copie */ }

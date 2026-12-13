@@ -1,5 +1,7 @@
 // Image jointe aux messages « Partager à mes amis » (1080 × 1920) aux couleurs du compte Instagram : vert canard, grille blanche,
 // pastille en capitales, gros titre blanc, pied de page « @la.medecine.du.peuple ».
+import { siteName } from "./filiere";
+
 export interface ShareCard {
   pill: string;      // ex. « NIVEAU SUPÉRIEUR »
   big: string;       // ex. « 8 » ou « 🎯 »
@@ -65,7 +67,7 @@ export function drawShareCard(card: ShareCard): HTMLCanvasElement {
   g.font = font(800, 44); g.fillStyle = "#fff";
   g.fillText("@la.medecine.du.peuple", W / 2, H - 170);
   g.font = font(600, 34); g.fillStyle = "rgba(255,255,255,.75)";
-  g.fillText("La Médecine du Peuple", W / 2, H - 110);
+  g.fillText(siteName(), W / 2, H - 110);
   return c;
 }
 
