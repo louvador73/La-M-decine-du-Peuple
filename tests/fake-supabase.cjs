@@ -1030,7 +1030,11 @@ function createBackend() {
       }
       const sec = (x) => (x.seconds == null ? Infinity : x.seconds);
       rows.sort((a, b) => b.score - a.score || sec(a) - sec(b) || new Date(a.finished_at) - new Date(b.finished_at));
-      return reply(200, rows);
+      rows.forEach((r, i) => { r.rank = i + 1; r.participants = rows.length; });
+      // Classement anonyme : un étudiant ne reçoit que sa ligne, l'admin et les rédacteurs tout.
+      if (me.role === "admin" || me.role === "editor") return reply(200, rows.length ? rows : [{ username: null, total: qs.length, participants: 0 }]);
+      const mine = rows.filter((r) => r.username === me.username);
+      return reply(200, mine.length ? mine : [{ username: null, display_name: null, promo: null, score: null, total: qs.length, seconds: null, finished_at: null, rank: null, participants: rows.length }]);
     }
     // Comme change_username() : une seule fois (sauf admin), pseudo libre, identifiant de connexion changé aussi.
     if (p === "/rest/v1/rpc/change_username") {

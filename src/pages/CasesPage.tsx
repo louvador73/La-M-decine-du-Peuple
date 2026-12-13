@@ -67,16 +67,41 @@ function CaseRanking({ caseId }: { caseId: string }) {
 
   if (error) return <p className="muted small">Classement indisponible pour l'instant.</p>;
   if (!rows) return <p className="muted small">Chargement du classement…</p>;
-  if (!rows.length) return <p className="muted small">Personne n'a encore terminé l'épreuve. À toi d'ouvrir le classement 🏆</p>;
+  const players = rows.filter((r) => r.username != null);
+  const count = rows[0]?.participants ?? players.length;
+  if (!count) return <p className="muted small">Personne n'a encore terminé l'épreuve. À toi d'ouvrir le classement 🏆</p>;
+  const medal = (n: number) => (n === 1 ? "🥇" : n === 2 ? "🥈" : n === 3 ? "🥉" : `${n}.`);
+  // Classement anonyme : un étudiant ne reçoit que sa ligne (ou aucune s'il n'est pas classé).
+  if (players.length < count) {
+    const me = players[0];
+    return (
+      <div className="case-runs">
+        <h3>Classement de l'épreuve <span className="muted small nowrap">· {plural(count, "participant")}</span></h3>
+        {me ? (
+          <ol className="case-rank" data-testid="case-my-rank">
+            <li className={me.rank === 1 ? "best" : ""}>
+              <span className="case-rank-pos">{medal(me.rank ?? 0)}</span>
+              <span className="case-rank-name">Ta place : {me.rank}{me.rank === 1 ? "re" : "e"} sur {count}</span>
+              <span className="case-run-score">{fmtScore(me.score ?? 0)} / {me.total}</span>
+              <span className="muted small nowrap">{me.seconds == null ? "temps non mesuré" : mmss(me.seconds)}</span>
+            </li>
+          </ol>
+        ) : (
+          <p className="muted small">Termine l'épreuve pour connaître ta place.</p>
+        )}
+        <p className="muted small">Classement anonyme : tu vois ta place, pas celle des autres.</p>
+      </div>
+    );
+  }
   return (
     <div className="case-runs">
-      <h3>Classement de l'épreuve <span className="muted small nowrap">· {plural(rows.length, "participant")}</span></h3>
+      <h3>Classement de l'épreuve <span className="muted small nowrap">· {plural(count, "participant")}</span></h3>
       <ol className="case-rank">
-        {rows.map((r, i) => (
+        {players.map((r, i) => (
           <li key={r.username} className={i === 0 ? "best" : ""}>
-            <span className="case-rank-pos">{i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `${i + 1}.`}</span>
+            <span className="case-rank-pos">{medal(r.rank ?? i + 1)}</span>
             <span className="case-rank-name">{r.display_name}</span>
-            <span className="case-run-score">{fmtScore(r.score)} / {r.total}</span>
+            <span className="case-run-score">{fmtScore(r.score ?? 0)} / {r.total}</span>
             <span className="muted small nowrap">{r.seconds == null ? "temps non mesuré" : mmss(r.seconds)}</span>
           </li>
         ))}

@@ -246,15 +246,19 @@ export interface CaseFile {
 
 export interface CasePart { from: number; title: string; intro: string }
 
-// Une ligne du classement d'une épreuve (fonction case_ranking).
+// Une ligne du classement d'une épreuve (fonction case_ranking). Classement anonyme : un étudiant ne reçoit
+// que sa propre ligne (rang, participants), ou une ligne sans joueur (username null) s'il n'est pas classé ;
+// l'admin et les rédacteurs reçoivent tout.
 export interface CaseRank {
-  username: string;
-  display_name: string;
+  username: string | null;
+  display_name: string | null;
   promo: string | null;
-  score: number;
+  score: number | null;
   total: number;
   seconds: number | null; // null : temps non mesuré (épreuve finie avant l'enregistrement du temps)
-  finished_at: string;
+  finished_at: string | null;
+  rank?: number | null;
+  participants?: number | null;
 }
 
 export interface InviteLink {

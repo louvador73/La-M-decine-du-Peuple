@@ -1290,6 +1290,24 @@ function check(cond, msg) {
       await page.waitForSelector(".case-rank li");
       const rankRow = await page.textContent(".case-rank li");
       check(rankRow.includes("90 min 00 s"), "épreuve : classement avec le temps mesuré (" + rankRow + ")");
+      // Classement anonyme : un 2e participant (meilleur) → l'étudiant ne voit que sa place, pas les autres.
+      {
+        const other = backend.db.profiles.find((x) => x.username !== "amine" && x.leaderboard_visible && x.role === "user")
+          || backend.db.profiles.find((x) => x.username !== "amine" && x.leaderboard_visible);
+        const at = new Date(t0 + 5000).toISOString();
+        for (const q of dpQs) backend.db.attempts.push({ id: "anon-" + q.id, user_id: other.id, question_id: q.id, score: 1, correct: true, mode: "colle", created_at: at, answer: { selected: [], elapsed_ms: 60000 } });
+        await page.click("button:has-text('Retour')").catch(() => {});
+        await page.goto(`${BASE}/dossiers`);
+        await page.click(".case-tile:has-text('Douleur thoracique')");
+        await page.waitForSelector("[data-testid=case-my-rank]");
+        const box = await page.textContent(".case-runs:has([data-testid=case-my-rank])");
+        check(box.includes("Ta place : 2e sur 2") && box.includes("2 participants") && !box.includes(other.display_name || other.username),
+          "épreuve : classement anonyme, l'étudiant voit sa place sans les autres (" + box + ")");
+        backend.db.attempts = backend.db.attempts.filter((a) => !String(a.id).startsWith("anon-"));
+        await page.goto(`${BASE}/dossiers`);
+        await page.click(".case-tile:has-text('Douleur thoracique')");
+        await page.waitForSelector(".case-rank li");
+      }
       await shot("20c-epreuve-classement");
       // Copie rendue : correction consultable, et le dossier se refait librement (plus de chrono qui renverrait une copie vide).
       check(await page.isVisible("button:has-text('Voir ma correction')"), "épreuve rendue : bouton « Voir ma correction »");
