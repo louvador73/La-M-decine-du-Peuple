@@ -10,6 +10,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-12-13", icon: "🧴", title: "L'épreuve blanche d'hygiène est ouverte", ue: "Hygiène hospitalière", to: "/dossiers?dossier=c1afece2-1559-42ee-95b5-a1521a0ab9d6",
+    text: "Touche cette annonce pour l'ouvrir directement. Sinon : S'entraîner → QCM → Hygiène hospitalière → « Épreuve blanche » → « Dossiers progressifs » → « Épreuve blanche d'hygiène hospitalière n° 1 ». 26 questions en 30 minutes, en mode examen. Classement anonyme jusqu'au lundi 14/12 à 17 h 30 : tu vois ta place, pas celle des autres." },
   { date: "2026-12-12", icon: "📄", title: "Revoir dans le cours, en un clic", ue: "Appareil digestif", to: "/libre",
     text: "Après la correction d'un QCM de dig ou de loco, le bouton « 📄 Revoir dans le cours » ouvre la fiche de cours directement à la page qui en parle. Pas le bon passage ? Les autres pages possibles sont proposées juste en dessous." },
   { date: "2026-12-12", icon: "🃏", title: "Flashcards : 45 cas cliniques de dig", ue: "Appareil digestif", to: "/flashcards",
