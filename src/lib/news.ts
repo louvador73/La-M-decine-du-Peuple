@@ -1,5 +1,7 @@
 // Nouveautés du site affichées sur l'accueil, de la plus récente à la plus ancienne.
 // `ue` : nom du tag UE concerné ; l'annonce n'est montrée qu'aux étudiants qui voient cette UE.
+// `filieres` : filières à qui l'annonce s'adresse. Les pharma ne voient que les annonces qui les citent
+// (13/12, demande de Rayan) ; les autres filières voient en plus toutes les annonces sans `filieres`, comme avant.
 export interface NewsItem {
   date: string; // AAAA-MM-JJ
   icon: string;
@@ -7,6 +9,7 @@ export interface NewsItem {
   text: string;
   to?: string;
   ue?: string;
+  filieres?: string[];
 }
 
 export const NEWS: NewsItem[] = [
@@ -210,7 +213,10 @@ export const NEWS: NewsItem[] = [
 
 // Annonces visibles pour un étudiant qui voit les UE `ueNames`. Une annonce datée d'un jour futur
 // (heure de Paris) reste cachée jusqu'à ce jour : on peut la préparer à l'avance.
-export function newsFor(ueNames: Set<string>, items: NewsItem[] = NEWS, now = new Date()): NewsItem[] {
+export function newsFor(ueNames: Set<string>, items: NewsItem[] = NEWS, now = new Date(), filiere?: string): NewsItem[] {
   const today = now.toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
-  return items.filter((n) => n.date <= today && (!n.ue || ueNames.has(n.ue)));
+  const forFiliere = (n: NewsItem) => filiere === "pharma"
+    ? !!n.filieres?.includes("pharma")
+    : !n.filieres || n.filieres.includes(filiere ?? "medecine");
+  return items.filter((n) => n.date <= today && (!n.ue || ueNames.has(n.ue)) && forFiliere(n));
 }

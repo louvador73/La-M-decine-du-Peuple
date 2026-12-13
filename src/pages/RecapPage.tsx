@@ -9,6 +9,7 @@ import { questionInfoFrom } from "../lib/achievements";
 import { currentMonth, monthLabel, prevMonth, recapFor, recapMonths, type Recap } from "../lib/recap";
 import { useAsync } from "../lib/useAsync";
 import { useLibrary, useProgress } from "../lib/useLibrary";
+import { siteName, useSiteName } from "../lib/filiere";
 
 const fmt = (n: number) => n.toLocaleString("fr-FR");
 const dayLabel = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
@@ -17,6 +18,7 @@ interface Slide { key: string; pill: string; body: ReactNode }
 
 // Récap du mois façon « Wrapped » : une diapo par chiffre marquant, à faire défiler en touchant l'écran.
 export function RecapPage() {
+  const site = useSiteName();
   const [params, setParams] = useSearchParams();
   const { profile } = useAuth();
   const { lib, error: e1 } = useLibrary();
@@ -82,7 +84,7 @@ export function RecapPage() {
                     rank.data ? [`${rank.data.rank}ᵉ`, `sur ${rank.data.of} de ma promo`] : [fmt(recap.xp), "XP gagnés"],
                   ],
                 }}
-                message={`📊 Mon mois de ${recap.label.split(" ")[0]} sur La Médecine du Peuple : ${fmt(recap.answers)} QCM, ${recap.rate} % sans faute${recap.ues[0] ? `, matière n°1 : ${recap.ues[0].name}` : ""}${rank.data ? `, ${rank.data.rank}ᵉ de ma promo` : ""}. Et toi ? 👀`} />
+                message={`📊 Mon mois de ${recap.label.split(" ")[0]} sur ${site} : ${fmt(recap.answers)} QCM, ${recap.rate} % sans faute${recap.ues[0] ? `, matière n°1 : ${recap.ues[0].name}` : ""}${rank.data ? `, ${rank.data.rank}ᵉ de ma promo` : ""}. Et toi ? 👀`} />
               <button type="button" className="btn" onClick={() => setI(0)}>Revoir</button>
             </div>
           )}
@@ -101,7 +103,7 @@ function slidesFor(r: Recap, rank: { rank: number; of: number } | null, ongoing:
   }
   const out: Slide[] = [{
     key: "intro", pill: r.label,
-    body: <><div className="recap-big">📊</div><h2 className="recap-title">{ongoing ? `Ton mois de ${month}, pour l'instant` : `Ton mois de ${month}`}</h2><p className="recap-text">Ce que tu as fait sur La Médecine du Peuple. Prêt ?</p></>,
+    body: <><div className="recap-big">📊</div><h2 className="recap-title">{ongoing ? `Ton mois de ${month}, pour l'instant` : `Ton mois de ${month}`}</h2><p className="recap-text">Ce que tu as fait sur {siteName()}. Prêt ?</p></>,
   }];
   const diff = r.prevAnswers ? Math.round((100 * (r.answers - r.prevAnswers)) / r.prevAnswers) : null;
   out.push({

@@ -27,7 +27,6 @@ import { QUESTS_ANCHOR, QUESTS_CHANGED, scrollToQuests } from "../lib/questsNav"
 import { currentMonth, monthLabel, prevMonth, recapMonths } from "../lib/recap";
 import { play } from "../lib/fx";
 import { levelFor, rankFor, xpFor } from "../lib/game";
-import { useFiliere } from "../lib/filiere";
 import { TeamPickScreen } from "../components/TeamPick";
 import { QuestPicker } from "../components/QuestPicker";
 import { INTRO_EVENT, takeIntro } from "../lib/splash";
@@ -39,6 +38,7 @@ import { useLibrary, useProgress } from "../lib/useLibrary";
 import { isBeta, useAccess } from "../lib/access";
 import { loadSession, restorable, sessionDone, sessionKey } from "../lib/savedSession";
 import type { DailyQuest } from "../types";
+import { useFiliere, useSiteName } from "../lib/filiere";
 
 type QuestId = "qcm" | "ancrage" | "fiches" | "duel";
 
@@ -134,7 +134,7 @@ export function HomePage() {
   // Thème de la saison pneumo-hémato : proposé aux étudiants qui voient ces UE (D1), pendant la saison.
   const seasonTheme = seasonThemeAvailable() && lib.tags.some((t) => t.category === "UE" && (t.name === "Hémato-Cancéro" || t.name === "Pneumologie"));
   const name = profile?.display_name || profile?.username;
-  const news = newsFor(new Set(lib.tags.filter((t) => t.category === "UE").map((t) => t.name)));
+  const news = newsFor(new Set(lib.tags.filter((t) => t.category === "UE").map((t) => t.name)), undefined, undefined, filiere);
 
   const friends = social.data?.friends ?? [];
   const pals = friends.filter((f) => f.status === "ami");
@@ -449,6 +449,7 @@ function P2DonCard({ userId }: { userId: string }) {
 }
 
 function SupporterGift({ userId, equipped, onEquipped }: { userId: string; equipped: boolean; onEquipped: () => void }) {
+  const site = useSiteName();
   const key = `lmdp-soutien-vu.${userId}`;
   const [hidden, setHidden] = useState(() => {
     try { return localStorage.getItem(key) === "1"; } catch { return false; }
@@ -472,7 +473,7 @@ function SupporterGift({ userId, equipped, onEquipped }: { userId: string; equip
           Tu reçois le cadre exclusif <strong className="ink">Soutien</strong>, réservé à celles et ceux qui font vivre le site.
           Et comme promis : le site t'est offert à vie 🎁
         </span>
-        <span className="muted small">— La Médecine du Peuple</span>
+        <span className="muted small">— {site}</span>
       </div>
       <div className="welcome-actions">
         {!equipped && <button type="button" className="btn primary" onClick={equip} disabled={busy}>Équiper mon cadre</button>}
@@ -484,6 +485,7 @@ function SupporterGift({ userId, equipped, onEquipped }: { userId: string; equip
 
 // Annonce les succès débloqués depuis la dernière visite (la première fois, on note simplement ceux déjà acquis).
 function NewAchievements({ list, name }: { list: Achievement[]; name: string }) {
+  const site = useSiteName();
   const unlocked = list.filter((a) => a.unlocked);
   const [fresh, setFresh] = useState<Achievement[] | null>(null);
   const key = unlocked.map((a) => a.id).join(",");
@@ -509,7 +511,7 @@ function NewAchievements({ list, name }: { list: Achievement[]; name: string }) 
       title={a.name}
       text={<>{a.desc}. <Link to="/succes" onClick={close}>Voir tous mes succès</Link></>}
       share={{ pill: "NOUVEAU SUCCÈS", big: a.icon, title: a.name, subtitle: `${name} a débloqué « ${a.name} » : ${a.desc.toLowerCase()}` }}
-      message={`🏅 J'ai débloqué le succès « ${a.name} » sur La Médecine du Peuple (${a.desc.toLowerCase()}). Tu fais mieux ? 😏`}
+      message={`🏅 J'ai débloqué le succès « ${a.name} » sur ${site} (${a.desc.toLowerCase()}). Tu fais mieux ? 😏`}
       fileName={`succes-${a.id}.png`}
       onClose={close}
     />
