@@ -100,6 +100,8 @@
       // Déjà vu dans cette session du navigateur (rechargement) : pas d'écran de chargement du tout (12/12, demande de Lounis).
       try {
         if (sessionStorage.getItem("lmdp-splash-vu") && !/[?&]intro\b/.test(location.search)) { el.remove(); return; }
+        // Lien d'inscription (/rejoindre/…, 13/12, demande de Lounis) : page d'inscription tout de suite, sans animation.
+        if (/^\/rejoindre(\/|$)/.test(location.pathname)) { el.remove(); return; }
       } catch (e) {}
       try {
         var f = localStorage.getItem("lmdp-filiere-apercu") || localStorage.getItem("lmdp-filiere");
