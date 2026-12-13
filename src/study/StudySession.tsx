@@ -11,6 +11,7 @@ import { ErrorBox, Spinner } from "../components/ui";
 import { clock, fmtScore, plural, whenLabel } from "../lib/format";
 import { bestRun, COMBO_STEPS, comboLabel, play, playGoodSound, setSoundOn, soundOn } from "../lib/fx";
 import { levelFor, rankFor, xpFor } from "../lib/game";
+import { useFiliere } from "../lib/filiere";
 import { emptyAnswer, isAnswered, overrideCorrect, scoreAnswer, type Adjust, type AnswerValue, type Result } from "../lib/scoring";
 import type { Schedule } from "../lib/srs";
 import { shuffleOptions } from "../lib/shuffle";
@@ -113,6 +114,7 @@ function StudySessionGate(props: Props) {
 }
 
 function StudySessionCore({ mode, questions: rawQuestions, tags, timed, sequential, exam, caseById, label, timeLimitMs, startedAtMs, onFinish, onProgress, stopSignal, headExtra, resumeKey, resume, onExit }: Props) {
+  const filiere = useFiliere().id;
   const [schedules, setSchedules] = useState<Map<string, Schedule> | null>(null);
   const [slots, setSlots] = useState<Slot[]>(() => resume
     ? resume.slots.map((s) => ({ ...s, saved: null }))
@@ -374,13 +376,13 @@ function StudySessionCore({ mode, questions: rawQuestions, tags, timed, sequenti
     <Celebration
       pill="Niveau supérieur"
       big={<span className="celebrate-level">{levelUp}</span>}
-      title={rankFor(levelUp) !== rankFor(levelUp - 1) ? `Nouveau grade : ${rankFor(levelUp)} !` : `Niveau ${levelUp} !`}
-      text={rankFor(levelUp) !== rankFor(levelUp - 1)
-        ? <>Tu passes <strong>{rankFor(levelUp)}</strong>. Continue comme ça 💪</>
-        : <>Tu es toujours <strong>{rankFor(levelUp)}</strong>, encore un peu pour le grade suivant 💪</>}
+      title={rankFor(levelUp, filiere) !== rankFor(levelUp - 1, filiere) ? `Nouveau grade : ${rankFor(levelUp, filiere)} !` : `Niveau ${levelUp} !`}
+      text={rankFor(levelUp, filiere) !== rankFor(levelUp - 1, filiere)
+        ? <>Tu passes <strong>{rankFor(levelUp, filiere)}</strong>. Continue comme ça 💪</>
+        : <>Tu es toujours <strong>{rankFor(levelUp, filiere)}</strong>, encore un peu pour le grade suivant 💪</>}
       reward={<>🎁 Un coffre t'attend sur l'accueil</>}
-      share={{ pill: "NIVEAU SUPÉRIEUR", big: String(levelUp), title: rankFor(levelUp), subtitle: `${name} vient de passer niveau ${levelUp} sur La Médecine du Peuple 🔥` }}
-      message={`🔥 Je viens de passer niveau ${levelUp} (${rankFor(levelUp)}) sur La Médecine du Peuple ! Viens réviser avec moi et me défier en duel ⚔️`}
+      share={{ pill: "NIVEAU SUPÉRIEUR", big: String(levelUp), title: rankFor(levelUp, filiere), subtitle: `${name} vient de passer niveau ${levelUp} sur La Médecine du Peuple 🔥` }}
+      message={`🔥 Je viens de passer niveau ${levelUp} (${rankFor(levelUp, filiere)}) sur La Médecine du Peuple ! Viens réviser avec moi et me défier en duel ⚔️`}
       fileName={`niveau-${levelUp}.png`}
       onClose={() => setLevelUp(null)}
     />
