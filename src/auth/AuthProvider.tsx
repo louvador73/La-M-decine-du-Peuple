@@ -20,6 +20,7 @@ interface AuthState {
 }
 
 const AuthContext = createContext<AuthState | null>(null);
+const AUTH_RESET_KEY = "lmdp-session-reinit";
 
 // L'identifiant peut être tapé seul (« lounis ») ou comme adresse complète.
 export function toEmail(username: string): string {
@@ -47,6 +48,29 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => data.subscription.unsubscribe();
   }, []);
 
+  // Session coincée (13/12 : page blanche après l'écran de chargement, chez un compte qui venait de se déconnecter) :
+  // si la session n'est pas chargée au bout de 8 s, on oublie la session gardée dans ce navigateur et on recharge
+  // une fois ; si ça bloque encore, on affiche la page de connexion plutôt qu'une page blanche.
+  useEffect(() => {
+    if (!loading) return;
+    const t = setTimeout(() => {
+      let retried = false;
+      try {
+        retried = sessionStorage.getItem(AUTH_RESET_KEY) === "1";
+        if (!retried) {
+          sessionStorage.setItem(AUTH_RESET_KEY, "1");
+          Object.keys(localStorage).filter((k) => k.startsWith("sb-") && k.endsWith("-auth-token")).forEach((k) => localStorage.removeItem(k));
+        }
+      } catch { /* navigation privée */ }
+      if (!retried) location.reload();
+      else { setSession(null); setProfile(null); setLoading(false); }
+    }, 8000);
+    return () => clearTimeout(t);
+  }, [loading]);
+  useEffect(() => {
+    if (!loading) try { sessionStorage.removeItem(AUTH_RESET_KEY); } catch { /* navigation privée */ }
+  }, [loading]);
+
   const userId = session?.user.id;
   useEffect(() => {
     if (!userId) return;
@@ -54,7 +78,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .then(({ data }) => {
         setProfile(data as Profile | null);
         setLoading(false);
-      });
+      }, () => setLoading(false));
   }, [userId]);
 
   const value: AuthState = {
