@@ -561,6 +561,9 @@ function check(cond, msg) {
     await page.waitForSelector("[data-season-start]", { state: "detached" });
     check(true, "saison 2 : écran d'ouverture avec le choix du camp, repoussable");
     await page.waitForTimeout(1500); // la page d'accueil finit de charger (bibliothèque, progression) avant la mesure du cache
+    await page.waitForSelector(".nav [data-testid=pass-dot]");
+    check(/^([1-9]|9\+)$/.test(await page.textContent(".nav [data-testid=pass-dot]")), "pass de combat : pastille rouge sur l'onglet « Pass » quand une récompense est à récupérer");
+    await shot("12-pastille-pass");
     page.on("request", onRequest);
     await page.click(".nav >> text=Pass");
     await page.waitForSelector(".pass-zone");
@@ -580,6 +583,8 @@ function check(cond, msg) {
     await shot("12-pass-de-combat");
     await page.click("[data-claim-all]");
     await page.waitForSelector("[data-pass-toast]");
+    await page.waitForSelector(".nav [data-testid=pass-dot]", { state: "detached" });
+    check(true, "pass de combat : la pastille de l'onglet disparaît une fois tout récupéré");
     const mine = backend.db.passClaims.length;
     check(mine >= 6 && backend.db.passClaims.some((c) => c.track === "legend") && backend.db.streak_freezes.length > freezesBefore.length,
       `pass de combat : « Tout récupérer » verse les récompenses des deux voies (${mine} paliers)`);

@@ -20,6 +20,16 @@ export interface PassSeason {
   team: Team | null; legend: boolean; tiers: PassTier[];
 }
 
+/** Évènement envoyé après une réclamation : la pastille de l'onglet « Pass » se recalcule. */
+export const PASS_CLAIMED_EVENT = "lmdp-pass-claimed";
+
+/** Paliers atteints, pas encore récupérés et récupérables maintenant (voie Légendaire si adhérent, skin d'équipe si camp choisi). */
+export function readyTiers(pass: PassSeason, now = Date.now()): PassTier[] {
+  if (now < Date.parse(pass.starts_at) || now > Date.parse(pass.claim_until)) return [];
+  return pass.tiers.filter((t) => pass.xp >= t.xp && !t.claimed && (t.track === "free" || pass.legend)
+    && !(t.reward.type === "skin" && t.reward.team && !pass.team));
+}
+
 export async function myPass(): Promise<PassSeason | null> {
   return (must(await supabase.rpc("my_pass")) ?? null) as PassSeason | null;
 }
@@ -30,6 +40,7 @@ export async function claimPass(tier: number, track: Track): Promise<PassReward 
     return must(await supabase.rpc("claim_pass", { p_tier: tier, p_track: track })) as PassReward;
   } finally {
     invalidate(ME); // pièces, coffres, gels et objets ont changé
+    window.dispatchEvent(new Event(PASS_CLAIMED_EVENT));
   }
 }
 

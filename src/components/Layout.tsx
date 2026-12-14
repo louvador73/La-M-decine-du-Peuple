@@ -8,7 +8,7 @@ import { AdhesionNotice, BetaNotice, HessPill } from "./Hess";
 import { isBeta, useAccess } from "../lib/access";
 import { AvisLink } from "./AvisLink";
 import { useAuth } from "../auth/AuthProvider";
-import { myPass } from "../api/pass";
+import { myPass, PASS_CLAIMED_EVENT, readyTiers } from "../api/pass";
 import { load, ME, ME_TTL } from "../lib/dataCache";
 import { useAsync } from "../lib/useAsync";
 import { Spinner } from "./ui";
@@ -69,8 +69,14 @@ export function Layout() {
   const { hess, notMember, info: access } = useAccess();
   // P2 et K3 : pas de pass de combat cette saison (01/12), l'onglet garde son ancien nom « Parcours ».
   // Aussi pour tout compte sans pass (11/12 : rédacteurs P2, qui suivent l'année de leur promo).
-  const { data: pass, loading: passLoading, error: passError } = useAsync(() => load(`${ME}pass`, myPass, ME_TTL), [profile?.id]);
+  const { data: pass, loading: passLoading, error: passError, reload: reloadPass } = useAsync(() => load(`${ME}pass`, myPass, ME_TTL), [profile?.id]);
   const noPass = isBeta(access?.exempt) || (!passLoading && !passError && !pass);
+  // Pastille rouge sur l'onglet « Pass » : nombre de récompenses à récupérer (14/12, demande de Lounis).
+  const passReady = pass && !noPass ? readyTiers(pass).length : 0;
+  useEffect(() => {
+    window.addEventListener(PASS_CLAIMED_EVENT, reloadPass);
+    return () => window.removeEventListener(PASS_CLAIMED_EVENT, reloadPass);
+  }, [reloadPass]);
   const navLabel = (to: string, label: string) => (to === "/parcours" && noPass ? "Parcours" : label);
   useApplySeasonTheme();
   const filiere = useFiliere();
@@ -138,6 +144,10 @@ export function Layout() {
           ) : (
             <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => (active(to, isActive) ? "active" : "")}>
               <NavIcon to={to} /><span className="nav-label">{navLabel(to, label)}</span>
+              {to === "/parcours" && passReady > 0 && (
+                <span className="nav-dot" data-testid="pass-dot"
+                  aria-label={`${passReady} récompense${passReady > 1 ? "s" : ""} à récupérer`}>{passReady > 9 ? "9+" : passReady}</span>
+              )}
             </NavLink>
           ))}
           {canEdit && <NavLink to="/admin"><NavIcon to="/admin" /><span className="nav-label">Admin</span></NavLink>}

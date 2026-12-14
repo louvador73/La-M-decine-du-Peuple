@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
-import { claimPass, myPass, type PassReward, type PassSeason, type PassTier, type Team, type Track } from "../api/pass";
+import { claimPass, myPass, readyTiers, type PassReward, type PassSeason, type PassTier, type Team, type Track } from "../api/pass";
 import { ChestArt, RARITY } from "../components/Chests";
 import { LevelBadge } from "../components/Cosmetics";
 import { LearningPath } from "../components/LearningPath";
@@ -146,8 +146,7 @@ function PassView({ pass, busy, toast, err, onClaim, onTeam }: {
   const total = free[free.length - 1]?.xp ?? 1;
   const reached = started ? free.filter((t) => pass.xp >= t.xp).length : 0;
   const next = free.find((t) => !started || pass.xp < t.xp);
-  const ready = pass.tiers.filter((t) => started && pass.xp >= t.xp && !t.claimed && (t.track === "free" || pass.legend)
-    && !(t.reward.type === "skin" && t.reward.team && !pass.team));
+  const ready = readyTiers(pass);
   const finalSkin = pass.team ? SKINS[pass.team === "hemato" ? "cadre-hemoglobine" : "cadre-souffle"] : null;
   const team = pass.team ? TEAMS[pass.team] : null;
 
