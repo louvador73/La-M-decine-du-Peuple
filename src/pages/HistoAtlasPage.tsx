@@ -22,23 +22,22 @@ function Zoom({ fig, onClose }: { fig: HistoFigure; onClose: () => void }) {
   );
 }
 
-// Mode apprentissage : une figure par écran ; toucher l'image fait défiler jusqu'à la suivante.
+// Mode apprentissage : une coupe par écran (les schémas du cours ne sont pas montrés) ; toucher l'image fait défiler jusqu'à la suivante.
 // En « devinette », le premier toucher révèle le titre et la légende, le second passe à la suivante.
 function Learn({ onQuiz }: { onQuiz: () => void }) {
   const [organ, setOrgan] = useState<Organ>("tout");
-  const [coupes, setCoupes] = useState(false);
   const [guess, setGuess] = useState(false);
   const [revealed, setRevealed] = useState<Set<string>>(new Set());
   const [index, setIndex] = useState(0);
   const [zoom, setZoom] = useState<HistoFigure | null>(null);
   const feed = useRef<HTMLDivElement>(null);
   const list = useMemo(
-    () => HISTO_FIGURES.filter((f) => (organ === "tout" || f.organ === organ) && (!coupes || f.kind === "coupe")),
-    [organ, coupes],
+    () => HISTO_FIGURES.filter((f) => f.kind === "coupe" && (organ === "tout" || f.organ === organ)),
+    [organ],
   );
   const total = list.length;
 
-  useEffect(() => { feed.current?.scrollTo({ top: 0 }); setIndex(0); setRevealed(new Set()); }, [organ, coupes, guess]);
+  useEffect(() => { feed.current?.scrollTo({ top: 0 }); setIndex(0); setRevealed(new Set()); }, [organ, guess]);
 
   const goTo = useCallback((i: number) => {
     const el = feed.current;
@@ -69,7 +68,6 @@ function Learn({ onQuiz }: { onQuiz: () => void }) {
     <>
       <div className="histo-filters">
         <Chips value={organ} onChange={setOrgan} options={ORGANS} />
-        <label className="histo-check"><input type="checkbox" checked={coupes} onChange={(e) => setCoupes(e.target.checked)} /> Coupes seulement</label>
         <label className="histo-check"><input type="checkbox" checked={guess} onChange={(e) => setGuess(e.target.checked)} /> Devinette (légende cachée)</label>
       </div>
       <div className="histo-progress" aria-hidden="true"><span style={{ width: `${(100 * Math.min(index + 1, total)) / total}%` }} /></div>
@@ -101,7 +99,7 @@ function Learn({ onQuiz }: { onQuiz: () => void }) {
         })}
         <section className="histo-slide histo-end">
           <div className="big">🎉</div>
-          <h2>Tu as vu les {total} figures</h2>
+          <h2>Tu as vu les {total} coupes</h2>
           <p className="muted">Teste-toi maintenant : reconnais les coupes sans leur légende.</p>
           <div className="histo-end-btns">
             <button type="button" className="btn primary" onClick={onQuiz}>Passer au quiz</button>
@@ -212,6 +210,8 @@ function Quiz({ onLearn }: { onLearn: () => void }) {
 
 // Outils → Histologie : les figures du cours d'histologie du SEPI 2 d'hémato (sein et prostate),
 // en mode apprentissage (défilement, une figure par écran) et en quiz.
+const HISTO_COUPES = HISTO_FIGURES.filter((f) => f.kind === "coupe").length;
+
 export function HistoAtlasPage() {
   const [mode, setMode] = useState<Mode>("learn");
   return (
@@ -221,7 +221,7 @@ export function HistoAtlasPage() {
       <div className="ecg-toolbar"><Chips value={mode} onChange={setMode} options={MODES} /></div>
       <p className="muted small">
         {mode === "learn"
-          ? `Les ${HISTO_FIGURES.length} figures du cours d'histologie du SEPI 2 d'hémato, dans l'ordre du cours. Touche l'image pour passer à la suivante.`
+          ? `Les ${HISTO_COUPES} coupes histologiques du cours du SEPI 2 d'hémato, dans l'ordre du cours. Touche l'image pour passer à la suivante.`
           : `Comme un QCM : reconnais la coupe (légendes effacées), valide, puis vois la figure du cours. ${ROUNDS} coupes par partie, nouvel ordre à chaque fois.`}
       </p>
       {mode === "learn" ? <Learn onQuiz={() => setMode("quiz")} /> : <Quiz onLearn={() => setMode("learn")} />}

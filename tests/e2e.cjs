@@ -1037,13 +1037,14 @@ function check(cond, msg) {
       hx.on("pageerror", (e) => errors.push(e.message));
       await hx.goto(`${BASE}/outils`);
       await hx.click(".tool-card:has-text('Histologie du sein')");
-      await hx.waitForSelector(".histo-slide[data-fig=fig-01]");
+      await hx.waitForSelector(".histo-slide[data-fig=fig-06]");
+      check(await hx.locator(".histo-slide[data-fig=fig-01]").count() === 0, "histologie : coupes seulement, pas de schéma");
       const top = () => hx.evaluate(() => document.querySelector("[data-testid=histo-feed]").scrollTop);
-      await hx.click(".histo-slide[data-fig=fig-01] .histo-img img");
+      await hx.click(".histo-slide[data-fig=fig-06] .histo-img img");
       await hx.waitForFunction(() => document.querySelector("[data-testid=histo-feed]").scrollTop > 100);
       check((await top()) > 100, "histologie : toucher l'image fait défiler jusqu'à la suivante");
       await hx.screenshot({ path: path.join(OUT, "17h-histo-apprentissage.png") });
-      await hx.click(".histo-check:has-text('Coupes seulement')");
+      await hx.waitForTimeout(800); // fin du défilement animé avant de changer de mode
       await hx.click(".histo-check:has-text('Devinette')");
       await hx.waitForFunction(() => document.querySelector("[data-testid=histo-feed]").scrollTop === 0);
       const first = hx.locator(".histo-slide >> nth=0");

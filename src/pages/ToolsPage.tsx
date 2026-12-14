@@ -48,7 +48,7 @@ export function ToolsPage() {
           <div className="tool-visual tool-histo" aria-hidden="true"><img src="/histo/quiz/q-22.jpg" alt="" /></div>
           <div>
             <h2>Histologie du sein et de la prostate</h2>
-            <p className="muted small">Les {HISTO_FIGURES.length} figures du cours du SEPI 2 d'hémato à faire défiler d'un toucher, puis un quiz : reconnais {HISTO_QUIZ.length} coupes sans leur légende.</p>
+            <p className="muted small">Les {HISTO_FIGURES.filter((f) => f.kind === "coupe").length} coupes histologiques du cours du SEPI 2 d'hémato à faire défiler d'un toucher, puis un quiz : reconnais {HISTO_QUIZ.length} coupes sans leur légende.</p>
           </div>
         </Link>}
         {show("ecg") && <Link to="/outils/ecg" className="tool-card">
