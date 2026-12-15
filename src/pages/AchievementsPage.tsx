@@ -9,6 +9,7 @@ import { AchievementBadge } from "../components/AchievementBadge";
 import { StandingsHeader } from "../components/StandingsHeader";
 import { ErrorBox, Spinner } from "../components/ui";
 import { achievementsFrom } from "../lib/achievements";
+import { useFiliere } from "../lib/filiere";
 import { useAsync } from "../lib/useAsync";
 import { useLibrary, useProgress } from "../lib/useLibrary";
 
@@ -21,9 +22,10 @@ export function AchievementsPage() {
     return { wallet, streak, duels };
   }, []);
   const { profile } = useAuth();
+  const filiere = useFiliere().id;
   const list = lib && progress && extra.data ? achievementsFrom({
     questions: lib.questions, tags: lib.tags, attempts: progress.attempts, duels: extra.data.duels,
-    bestStreak: extra.data.streak.best, owned: extra.data.wallet.owned,
+    bestStreak: extra.data.streak.best, owned: extra.data.wallet.owned, filiere,
   }) : null;
   const unlockedKey = list?.filter((a) => a.unlocked).map((a) => a.id).join(",") ?? "";
   useEffect(() => {

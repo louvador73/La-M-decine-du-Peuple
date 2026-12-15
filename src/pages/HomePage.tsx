@@ -215,7 +215,7 @@ export function HomePage() {
       {(social.data || social.error) && (
         <NewAchievements name={name ?? "Je"} list={achievementsFrom({
           questions: lib.questions, tags: lib.tags, attempts: progress.attempts, duels: social.data?.duels ?? [],
-          bestStreak: streak.best, owned: wallet.owned,
+          bestStreak: streak.best, owned: wallet.owned, filiere,
         })} />
       )}
 

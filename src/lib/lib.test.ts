@@ -510,6 +510,21 @@ describe("succès et combos", async () => {
     expect(get(list, "sniper").unlocked).toBe(false);
   });
 
+  it("noms pharma, mêmes identifiants, Gram masqué en pharma seulement", () => {
+    const attempts = [at("q1", 0.5, "2026-11-07T23:30:00Z"), at("q1", 1, "2026-11-08T11:00:00Z")];
+    const med = achievements({ ...base, attempts });
+    const pharma = achievements({ ...base, attempts }, "pharma");
+    expect(get(med, "noctambule").name).toBe("Noctambule");
+    expect(get(pharma, "noctambule").name).toBe("Pharmacie de garde");
+    expect(get(pharma, "noctambule").unlocked).toBe(true);
+    expect(get(pharma, "remontada").name).toBe("Effet rebond");
+    expect(get(pharma, "leve-tot").name).toBe("Lève-tôt");
+    expect(get(pharma, "marathon").name).toBe("Marathonien");
+    expect(pharma.find((a) => a.id === "gram")).toBeUndefined();
+    expect(get(med, "gram")).toBeDefined();
+    expect(get(achievements({ ...base, attempts }, "kine"), "sniper").name).toBe("Sniper");
+  });
+
   it("horaires à l'heure de Paris et week-end complet", () => {
     // 23 h 30 UTC = 0 h 30 à Paris (heure d'hiver) ; samedi 7 et dimanche 8 novembre 2026.
     const list = achievements({ ...base, attempts: [at("q2", 1, "2026-11-07T23:30:00Z"), at("q2", 1, "2026-11-07T10:00:00Z")] });
