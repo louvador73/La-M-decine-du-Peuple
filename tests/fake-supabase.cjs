@@ -701,6 +701,10 @@ function createBackend() {
     if (body.action === "update") {
       const p = db.profiles.find((x) => x.id === body.id);
       if (body.role) p.role = body.role;
+      if ("promo_id" in body) {
+        if (body.promo_id && !db.promos.some((x) => x.id === body.promo_id)) return [400, { error: "Promo introuvable" }];
+        p.promo_id = body.promo_id || null;
+      }
       if (body.password) {
         [...users.values()].find((u) => u.id === body.id).password = body.password;
         p.must_change_password = true;

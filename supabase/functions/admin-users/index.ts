@@ -52,7 +52,7 @@ Deno.serve(async (req) => {
   switch (body.action) {
     case "list": {
       const { data: profiles, error } = await admin
-        .from("profiles").select("id, username, display_name, role, created_at, first_name, last_name, contact_email, invite_code")
+        .from("profiles").select("id, username, display_name, role, created_at, first_name, last_name, contact_email, invite_code, promo_id")
         .order("username");
       if (error) return json({ error: error.message }, 500);
       const { data: list } = await admin.auth.admin.listUsers({ perPage: 1000 });
@@ -108,6 +108,15 @@ Deno.serve(async (req) => {
         changes.role = body.role;
       }
       if (typeof body.display_name === "string") changes.display_name = body.display_name.trim() || null;
+      // Changement de promo par un admin (15/12) : la promo doit exister ; null = sans promo.
+      if ("promo_id" in body) {
+        const promoId = body.promo_id ? String(body.promo_id) : null;
+        if (promoId) {
+          const { data: promo } = await admin.from("promos").select("id").eq("id", promoId).maybeSingle();
+          if (!promo) return json({ error: "Promo introuvable" }, 400);
+        }
+        changes.promo_id = promoId;
+      }
       if (Object.keys(changes).length) {
         const { error } = await admin.from("profiles").update(changes).eq("id", id);
         if (error) return json({ error: error.message }, 400);

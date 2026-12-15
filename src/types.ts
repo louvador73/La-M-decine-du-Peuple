@@ -87,6 +87,7 @@ export interface ManagedUser extends Profile {
   last_name?: string | null;
   contact_email?: string | null;
   invite_code?: string | null;
+  promo_id?: string | null;
 }
 
 export interface CourseSheet {

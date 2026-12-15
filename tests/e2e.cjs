@@ -197,6 +197,13 @@ function check(cond, msg) {
     await page.waitForSelector("[data-supporter=amine]:has-text('Retirer le cadre Soutien')");
     const amineId = backend.db.profiles.find((p) => p.username === "amine").id;
     check(backend.db.purchases.some((x) => x.user_id === amineId && x.item_id === "cadre-soutien"), "soutien : cadre offert par l'admin");
+    // Changement de promo par l'admin (15/12)
+    await page.selectOption("[data-promo-of=amine]", { label: backend.db.promos[0].name });
+    await page.waitForFunction((id) => document.querySelector("[data-promo-of=amine]")?.value === id, backend.db.promos[0].id);
+    check(backend.db.profiles.find((p) => p.id === amineId).promo_id === backend.db.promos[0].id, "promo changée par l'admin");
+    await page.selectOption("[data-promo-of=amine]", { value: "" });
+    await page.waitForFunction(() => document.querySelector("[data-promo-of=amine]")?.value === "");
+    check(!backend.db.profiles.find((p) => p.id === amineId).promo_id, "promo retirée par l'admin");
 
     // Création d'un compte rédacteur
     await page.click("text=Nouveau compte");

@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { listPromos } from "../api/leaderboard";
 import { memberList, setMember, setSupporter, supporterIds } from "../api/support";
 import { createUser, deleteUser, listUsers, updateUser } from "../api/users";
 import { useAuth } from "../auth/AuthProvider";
 import { Chips, ErrorBox, Spinner } from "../components/ui";
+import { invalidate, LIBRARY } from "../lib/dataCache";
 import { useAsync } from "../lib/useAsync";
 import type { ManagedUser, Role } from "../types";
 
@@ -22,6 +24,7 @@ export function UsersAdmin() {
   const { data: users, error, reload } = useAsync(listUsers, []);
   const { data: supporters, reload: reloadSupporters } = useAsync(supporterIds, []);
   const { data: members, reload: reloadMembers } = useAsync(memberList, []);
+  const { data: promos } = useAsync(listPromos, []);
   const [form, setForm] = useState<NewUser | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [created, setCreated] = useState<{ username: string; password: string } | null>(null);
@@ -173,6 +176,23 @@ export function UsersAdmin() {
                     }}>
                       {members.has(u.id) ? "Retirer l'adhésion" : "Adhérent ✅ (jusqu'au 1er mars)"}
                     </button>
+                  )}
+                  {promos && (
+                    <label className="user-promo">
+                      <span className="muted small">Promo</span>
+                      <select className="input" data-promo-of={u.username} value={u.promo_id ?? ""} onChange={(e) => {
+                        const id = e.target.value || null;
+                        const name = promos.find((p) => p.id === id)?.name ?? "sans promo";
+                        if (!confirm(`Passer ${u.username} en ${name} ?`)) return;
+                        act(async () => {
+                          await updateUser(u.id, { promo_id: id });
+                          if (me) invalidate(LIBRARY);
+                        });
+                      }}>
+                        <option value="">Sans promo</option>
+                        {promos.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+                      </select>
+                    </label>
                   )}
                   {supporters && (
                     <button type="button" className="link" data-supporter={u.username} onClick={() => {

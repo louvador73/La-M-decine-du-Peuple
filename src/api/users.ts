@@ -18,7 +18,7 @@ export const listUsers = () => call<{ users: ManagedUser[] }>({ action: "list" }
 export const createUser = (u: { username: string; password: string; display_name: string; role: Role }) =>
   call<{ id: string }>({ action: "create", ...u });
 
-export const updateUser = (id: string, changes: { password?: string; role?: Role; display_name?: string }) =>
+export const updateUser = (id: string, changes: { password?: string; role?: Role; display_name?: string; promo_id?: string | null }) =>
   call({ action: "update", id, ...changes });
 
 export const deleteUser = (id: string) => call({ action: "delete", id });
