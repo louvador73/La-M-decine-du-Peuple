@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { communityDecks, levelLabel, setDeckShared, type CommunityDeck } from "../api/contrib";
 import { deckStats, deleteDeck, followDeck, listDecks, listFollows, subdeckStats, unfollowDeck, type DeckStats, type FlashDeck } from "../api/flash";
 import { useAuth } from "../auth/AuthProvider";
 import { SubjectIcon } from "../components/SubjectIcon";
@@ -14,17 +15,18 @@ import { useLibrary } from "../lib/useLibrary";
 
 const AnkiImport = lazy(() => import("../flash/AnkiImport").then((m) => ({ default: m.AnkiImport })));
 
-// « Mes paquets » : paquets importés + paquets officiels ajoutés. En dessous, les paquets officiels
-// pas encore ajoutés, en « Paquets suggérés » (un clic les ajoute à « Mes paquets »).
+// « Mes paquets » : paquets importés + paquets officiels ou partagés ajoutés. En dessous, les paquets officiels
+// pas encore ajoutés, en « Paquets suggérés » (un clic les ajoute à « Mes paquets »), puis les « Paquets de la communauté »
+// (paquets personnels partagés par les étudiants de son année, 15/12).
 export function FlashcardsPage() {
   const { profile } = useAuth();
   const { lib, error: libError } = useLibrary();
   const data = useAsync(async () => {
-    const [decks, stats, follows, subs] = await Promise.all([listDecks(), deckStats(), listFollows(), subdeckStats()]);
+    const [decks, stats, follows, subs, community] = await Promise.all([listDecks(), deckStats(), listFollows(), subdeckStats(), communityDecks()]);
     const byDeck = new Map<string, typeof subs>();
     for (const s of subs) byDeck.set(s.deck_id, [...(byDeck.get(s.deck_id) ?? []), s]);
     const trees = new Map([...byDeck].map(([id, list]) => [id, subdeckTree(list)]));
-    return { decks, stats: new Map(stats.map((s) => [s.deck_id, s])), follows, trees };
+    return { decks, stats: new Map(stats.map((s) => [s.deck_id, s])), follows, trees, community: new Map(community.map((c) => [c.id, c])) };
   }, []);
   const [params, setParams] = useSearchParams();
   const [importing, setImporting] = useState(false);
@@ -38,17 +40,23 @@ export function FlashcardsPage() {
   const follows = data.data?.follows ?? new Set<string>();
   // Paquets officiels de l'année de l'étudiant (sans matière : pour tous).
   const official = decks.filter((d) => d.owner === null && (!d.ue_tag_id || ueIds.has(d.ue_tag_id)));
-  const mine = [...decks.filter((d) => d.owner !== null), ...official.filter((d) => follows.has(d.id))];
+  // Paquets partagés par d'autres étudiants (15/12) : ceux de son année, les plus ajoutés d'abord.
+  const community = data.data?.community ?? new Map<string, CommunityDeck>();
+  const others = decks.filter((d) => d.owner !== null && d.owner !== profile?.id && d.shared);
+  const own = decks.filter((d) => d.owner !== null && d.owner === profile?.id);
+  const mine = [...own, ...official.filter((d) => follows.has(d.id)), ...others.filter((d) => follows.has(d.id))];
   const suggested = official.filter((d) => !follows.has(d.id));
+  const shared = others.filter((d) => !follows.has(d.id) && (!d.ue_tag_id || ueIds.has(d.ue_tag_id)))
+    .sort((a, b) => (community.get(b.id)?.followers ?? 0) - (community.get(a.id)?.followers ?? 0) || a.title.localeCompare(b.title));
   const running = decks.find((d) => d.id === params.get("paquet"));
   const browsing = decks.find((d) => d.id === params.get("cartes"));
 
   // Un paquet officiel ouvert directement (lien) rejoint « Mes paquets ».
   useEffect(() => {
-    if (running && running.owner === null && data.data && !data.data.follows.has(running.id)) {
+    if (running && (running.owner === null || (running.shared && running.owner !== profile?.id)) && data.data && !data.data.follows.has(running.id)) {
       followDeck(running.id).catch(() => undefined);
     }
-  }, [running, data.data]);
+  }, [running, data.data, profile?.id]);
 
   if (libError || data.error) return <ErrorBox message={(libError || data.error)!} />;
   if (!lib || !data.data) return <Spinner />;
@@ -76,6 +84,11 @@ export function FlashcardsPage() {
   }
   const add = (d: FlashDeck) => act(d.id, () => followDeck(d.id));
   const unfollow = (d: FlashDeck) => act(d.id, () => unfollowDeck(d.id));
+  const unshare = (d: FlashDeck) => {
+    if (!confirm(`Retirer « ${d.title} » des paquets de la communauté ? Les étudiants qui l'ont ajouté ne le verront plus.`)) return;
+    act(d.id, () => setDeckShared(d.id, false));
+  };
+  const byWho = (d: FlashDeck) => { const c = community.get(d.id); return c ? `par ${c.author}${c.author_level ? ` (${levelLabel(c.author_level)})` : ""}` : undefined; };
   const remove = (d: FlashDeck) => {
     const official = d.owner === null;
     if (!confirm(official
@@ -110,15 +123,20 @@ export function FlashcardsPage() {
         )}
         <div className="flash-decks">
           {mine.map((d) => (
-            <DeckTile key={d.id} deck={d} stats={stats.get(d.id)} label={d.owner === null ? ueName(d) : undefined}
+            <DeckTile key={d.id} deck={d} stats={stats.get(d.id)} label={d.owner !== profile?.id ? ueName(d) : undefined}
+              by={d.owner !== null && d.owner !== profile?.id ? byWho(d) : undefined}
               subdecks={data.data!.trees.get(d.id)}
               onOpen={() => setParams({ paquet: d.id })}
               onOpenSub={(paths) => setParams({ paquet: d.id, sous: paths })}
               actions={<>
                 <button type="button" className="link flash-deck-cards" onClick={() => setParams({ cartes: d.id })}>📋 Cartes</button>
-                {d.owner === null
+                {d.owner !== profile?.id
                   ? <button type="button" className="link flash-deck-del" disabled={busy === d.id} onClick={() => unfollow(d)}>Retirer de mes paquets</button>
-                  : <button type="button" className="link danger flash-deck-del" disabled={busy === d.id} onClick={() => remove(d)}>Supprimer</button>}
+                  : <>
+                    <ShareControl deck={d} cards={stats.get(d.id)?.cards ?? 0} followers={community.get(d.id)?.followers ?? 0} ues={ues}
+                      onChange={() => data.reload()} onError={setError} />
+                    <button type="button" className="link danger flash-deck-del" disabled={busy === d.id} onClick={() => remove(d)}>Supprimer</button>
+                  </>}
               </>} />
           ))}
         </div>
@@ -144,12 +162,68 @@ export function FlashcardsPage() {
           </div>
         ))}
       </section>
+
+      <section className="flash-section" data-testid="community-decks">
+        <h2>Paquets de la communauté</h2>
+        <p className="muted small">Les paquets partagés par les étudiants, les plus ajoutés d'abord. Partage les tiens avec « 🌍 Partager » dans Mes paquets.</p>
+        {!shared.length && <Empty>{others.length ? "Tu as ajouté tous les paquets partagés de ton année 👌" : "Aucun paquet partagé pour l'instant : sois le premier ou la première !"}</Empty>}
+        <div className="flash-decks">
+          {shared.map((d) => {
+            const c = community.get(d.id);
+            return (
+              <DeckTile key={d.id} deck={d} stats={stats.get(d.id)} suggested label={ueName(d)} by={byWho(d)} onOpen={() => add(d)}
+                extra={<span className="flash-deck-followers">👥 {c?.followers ?? 0} ajout{(c?.followers ?? 0) > 1 ? "s" : ""}</span>}
+                actions={<>
+                  <button type="button" className="btn primary flash-add" disabled={busy === d.id} onClick={() => add(d)}>+ Ajouter à mes paquets</button>
+                  {canEdit && <button type="button" className="link danger flash-deck-del" disabled={busy === d.id} onClick={() => unshare(d)}>Retirer du partage</button>}
+                </>} />
+            );
+          })}
+        </div>
+      </section>
     </div>
   );
 }
 
-function DeckTile({ deck, stats, label, suggested, subdecks, onOpen, onOpenSub, actions }: {
-  deck: FlashDeck; stats?: DeckStats; label?: string; suggested?: boolean; subdecks?: SubdeckRow[];
+// « 🌍 Partager » un paquet personnel (10 cartes au moins, matière obligatoire) ; partagé : nombre d'ajouts et « Ne plus partager ».
+function ShareControl({ deck, cards, followers, ues, onChange, onError }: {
+  deck: FlashDeck; cards: number; followers: number; ues: { id: string; name: string }[]; onChange: () => void; onError: (m: string | null) => void;
+}) {
+  const [picking, setPicking] = useState(false);
+  const [ue, setUe] = useState(deck.ue_tag_id ?? "");
+  const [busy, setBusy] = useState(false);
+  async function run(fn: () => Promise<void>) {
+    setBusy(true); onError(null);
+    try { await fn(); setPicking(false); onChange(); } catch (e) { onError((e as Error).message); } finally { setBusy(false); }
+  }
+  if (deck.shared) {
+    return (
+      <span className="flash-shared">
+        <span className="flash-shared-on" title="Visible dans les paquets de la communauté">🌍 Partagé · {followers} ajout{followers > 1 ? "s" : ""}</span>
+        <button type="button" className="link" disabled={busy} onClick={() => run(() => setDeckShared(deck.id, false))}>Ne plus partager</button>
+      </span>
+    );
+  }
+  if (!picking) {
+    return <button type="button" className="link flash-share" disabled={busy} onClick={() => {
+      if (cards < 10) { onError("Un paquet partagé doit avoir au moins 10 cartes."); return; }
+      setPicking(true);
+    }}>🌍 Partager</button>;
+  }
+  return (
+    <span className="flash-share-box">
+      <select className="input" value={ue} onChange={(e) => setUe(e.target.value)} aria-label="Matière du paquet">
+        <option value="">Matière du paquet…</option>
+        {ues.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+      </select>
+      <button type="button" className="btn primary" disabled={busy || !ue} onClick={() => run(() => setDeckShared(deck.id, true, ue))}>Partager avec ma promo</button>
+      <button type="button" className="link" onClick={() => setPicking(false)}>Annuler</button>
+    </span>
+  );
+}
+
+function DeckTile({ deck, stats, label, by, extra, suggested, subdecks, onOpen, onOpenSub, actions }: {
+  deck: FlashDeck; stats?: DeckStats; label?: string; by?: string; extra?: React.ReactNode; suggested?: boolean; subdecks?: SubdeckRow[];
   onOpen: () => void; onOpenSub?: (paths: string[]) => void; actions?: React.ReactNode;
 }) {
   const total = stats?.cards ?? 0;
@@ -162,6 +236,8 @@ function DeckTile({ deck, stats, label, suggested, subdecks, onOpen, onOpenSub, 
         {label && <span className="flash-deck-ue"><SubjectIcon name={label} /> {label}</span>}
         <span className="flash-deck-title">{deck.title}</span>
         <span className="flash-deck-meta">{plural(total, "carte")}{deck.source ? ` · ${deck.source}` : ""}</span>
+        {by && <span className="flash-deck-by">✍️ {by}</span>}
+        {extra}
         {!suggested && (
           <>
             <span className="flash-deck-bar" aria-label={`${pct} % des cartes déjà vues`}><span style={{ width: `${pct}%` }} /></span>

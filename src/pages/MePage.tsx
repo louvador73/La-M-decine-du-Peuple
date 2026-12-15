@@ -21,6 +21,11 @@ export default function MePage() {
       ["/classement", "Classement", "Ta promo, saison en cours"],
       ["/duels", "Duels et amis", "Tes amis, tes défis"],
     ]],
+    ["Construire le site", [
+      ["/proposer", "Proposer une question", "Écris un QCM, publié avec ton pseudo"],
+      ["/flashcards", "Partager mes flashcards", "Tes paquets pour toute ta promo"],
+      ["/equipe", "L'équipe", "Les relecteurs et les contributeurs"],
+    ]],
     ["Boutique", [
       ["/boutique", "Boutique", "Cadres, couleurs, gels de série"],
     ]],

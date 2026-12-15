@@ -3,6 +3,8 @@ import type { AnswerValue, Result } from "../lib/scoring";
 import { TYPE_LABEL } from "../lib/format";
 import { ReportButton } from "./ReportButton";
 import { CourseLinkButton, hasCourseLink } from "./CourseLinkButton";
+import { ProposedBy } from "./ProposedBy";
+import { PROPOSED_SOURCE } from "../api/contrib";
 import type { Question, Tag } from "../types";
 
 interface Props {
@@ -115,6 +117,7 @@ export function QuestionView({ question: q, answer, onChange, corrected, result,
       )}
 
       {corrected && q.explanation && <div className="explanation">{q.explanation}</div>}
+      {corrected && tags && q.tag_ids.some((id) => tags.get(id)?.name === PROPOSED_SOURCE && tags.get(id)?.category === "Source") && <ProposedBy questionId={q.id} />}
       {reportable && corrected && tags && hasCourseLink(q, tags) && <CourseLinkButton key={`cours-${q.id}`} questionId={q.id} />}
       {reportable && corrected && <ReportButton key={q.id} questionId={q.id} />}
     </article>

@@ -13,6 +13,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-12-15", icon: "✍️", title: "Le site, c'est aussi toi : propose tes QCM", to: "/proposer",
+    text: "Écris une question sur ton cours (Moi → « Proposer une question ») : un relecteur de ta promo la vérifie, puis elle est publiée pour toute ta promo avec « Proposée par » ton pseudo sous la correction (ou anonymement si tu préfères). Tu peux aussi partager tes paquets de flashcards avec ta promo (« 🌍 Partager » dans Flashcards) : les plus ajoutés apparaissent dans « Paquets de la communauté ». Les relecteurs et les contributeurs sont sur la page « L'équipe »." },
   { date: "2026-12-13", icon: "🧴", title: "L'épreuve blanche d'hygiène est ouverte", ue: "Hygiène hospitalière", to: "/dossiers?dossier=c1afece2-1559-42ee-95b5-a1521a0ab9d6",
     text: "Touche cette annonce pour l'ouvrir directement. Sinon : S'entraîner → QCM → Hygiène hospitalière → « Épreuve blanche » → « Dossiers progressifs » → « Épreuve blanche d'hygiène hospitalière n° 1 ». 26 questions en 30 minutes, en mode examen. Classement anonyme jusqu'au lundi 14/12 à 17 h 30 : tu vois ta place, pas celle des autres." },
   { date: "2026-12-12", icon: "📄", title: "Revoir dans le cours, en un clic", ue: "Appareil digestif", to: "/libre",

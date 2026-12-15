@@ -9,6 +9,7 @@ const TABS: [string, string][] = [
   ["/admin", "QCM"],
   ["/admin/signalements", "Signalements"],
   ["/admin/retours", "Retours"],
+  ["/admin/propositions", "Propositions"],
   ["/admin/questionnaire", "Questionnaire"],
   ["/admin/import", "Importer"],
   ["/admin/dossiers", "Dossiers"],

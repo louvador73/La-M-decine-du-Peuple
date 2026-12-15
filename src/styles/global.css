@@ -2542,3 +2542,45 @@ body.qp-open { overflow: hidden; }
 @keyframes qp-go { 50% { transform: scale(1.14); filter: brightness(1.4); } 100% { transform: scale(1.3); opacity: 0; filter: brightness(2); } }
 @keyframes qp-twinkle { from { opacity: .25; } to { opacity: .6; } }
 @media (prefers-reduced-motion: reduce) { .qp, .qp *, .qp-card { animation: none !important; transition: none !important; } }
+
+/* Contributions des étudiants (15/12) : proposer une question, crédit sous la correction, relecteurs, paquets partagés. */
+.proposed-by { margin: 10px 0 0; font-size: 0.9rem; color: var(--muted); }
+.proposed-by a { font-weight: 600; }
+.propose-form .field { display: block; margin-bottom: 14px; }
+.propose-options { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 10px; }
+.propose-option { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border: 1px solid var(--line); border-radius: 12px; }
+.propose-option.good { border-color: #16a34a; background: color-mix(in srgb, #16a34a 8%, transparent); }
+.propose-option-body { flex: 1; display: grid; gap: 6px; min-width: 0; }
+.propose-option-body .input.small { font-size: 0.88rem; }
+.propose-correct { display: flex; gap: 4px; align-items: center; white-space: nowrap; font-weight: 600; padding-top: 8px; }
+.propose-tips { margin: 10px 0 14px; }
+.propose-tips summary { cursor: pointer; font-weight: 600; }
+.propose-tips ul { margin: 8px 0 0; padding-left: 20px; }
+.propose-anon { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
+.proposal-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.proposal-admin-list { display: grid; gap: 14px; margin-top: 14px; }
+.proposal-item { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.proposal-item.review .field { display: block; margin: 10px 0; }
+.proposal-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 0.9rem; }
+.proposal-ue { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; }
+.proposal-stem { margin: 6px 0 0; }
+.proposal-note { margin: 6px 0 0; font-size: 0.9rem; color: var(--muted); }
+.proposal-status { font-weight: 700; font-size: 0.85rem; }
+.proposal-status.accepted { color: #16a34a; }
+.proposal-status.rejected { color: #dc2626; }
+.proposal-status.pending { color: #ca8a04; }
+.contrib-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.reviewer-badge, .contrib-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 0.8rem; font-weight: 700;
+  padding: 3px 10px; border-radius: 999px; background: #e0f2ef; color: #0f766e; text-decoration: none; }
+.contrib-badge { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
+.team-group { margin-top: 12px; }
+.team-promo { font-size: 1rem; margin: 0 0 6px; }
+.team-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.team-member { display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: inherit; font-weight: 600; }
+.team-rank { margin: 8px 0 0; padding-left: 22px; display: grid; gap: 6px; }
+.flash-deck-by { font-size: 0.82rem; color: var(--muted); }
+.flash-deck-followers { font-size: 0.82rem; font-weight: 700; color: var(--accent); }
+.flash-shared { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.flash-shared-on { font-size: 0.85rem; font-weight: 700; color: #0f766e; }
+.flash-share-box { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.flash-share-box .input { width: auto; }

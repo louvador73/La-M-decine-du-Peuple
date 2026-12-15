@@ -21,6 +21,11 @@ export interface PlayerCard {
   title: string | null;
   color: string | null;
   achievements: string[];
+  /** Rédacteur : badge « Relecteur » (15/12). */
+  reviewer?: boolean;
+  /** Questions proposées et publiées, paquets de flashcards partagés. */
+  proposed?: number;
+  shared_decks?: number;
 }
 
 // null : joueur introuvable ou hors de sa promo (et pas ami).

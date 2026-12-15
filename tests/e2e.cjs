@@ -2237,7 +2237,7 @@ function check(cond, msg) {
       await page.waitForSelector(".flash-deck:has-text('Paquet officiel test')");
       check(await page.isVisible(".train-tabs >> text=Flashcards"), "flashcards : onglet dans S'entraîner, paquet officiel affiché");
       const titles = await page.locator(".flash-section > h2, .flash-section-head > h2").allTextContents();
-      check(titles.join() === "Mes paquets,Paquets suggérés"
+      check(titles.join() === "Mes paquets,Paquets suggérés,Paquets de la communauté"
         && await page.isVisible(".flash-section:has(h2:text-is('Paquets suggérés')) .flash-deck:has-text('Paquet officiel test')"),
         "flashcards : « Mes paquets » en premier, paquet officiel dans « Paquets suggérés »");
       await shot("29-flash-suggeres");
@@ -2367,6 +2367,71 @@ function check(cond, msg) {
       await page.waitForFunction(() => !document.body.textContent.includes("SEPI 4 test"));
       check(!backend.db.flash_decks.some((d) => d.title === "SEPI 4 test") && backend.db.flash_logs.length >= logs0 + 3,
         "supprimer son paquet : cartes retirées, XP gardée");
+    }
+
+    // Contributions (15/12) : proposer une question → relecture → crédit ; paquet partagé avec la communauté ; page « L'équipe ».
+    {
+      const me = backend.db.profiles.find((x) => x.username === "karim");
+      const lv = backend.db.promos.find((x) => x.id === me.promo_id)?.level || "D1";
+      await page.goto(`${BASE}/proposer`);
+      await page.waitForSelector("[data-testid=propose-ue] option >> nth=1", { state: "attached" });
+      const ueIds = await page.$$eval("[data-testid=propose-ue] option", (os) => os.map((o) => o.value).filter(Boolean));
+      const ueId = ueIds[0];
+      await page.selectOption("[data-testid=propose-ue]", ueId);
+      await page.fill("[data-testid=propose-stem]", "Concernant le nœud sinusal, quelle(s) proposition(s) est (sont) exacte(s) ?");
+      await page.fill("[data-testid=propose-opt-0]", "Il est situé dans l'oreillette droite");
+      await page.check("[data-testid=propose-good-0]");
+      await page.fill("[data-testid=propose-opt-1]", "Il est situé dans le ventricule gauche");
+      await page.click("[data-testid=propose-send]");
+      await page.waitForSelector("[data-testid=proposal-sent]");
+      const prop = backend.db.question_proposals.find((x) => x.user_id === me.id);
+      check(prop && prop.status === "pending" && prop.options.length === 2 && prop.options[0].key === "A",
+        "proposer une question : proposition enregistrée en attente de relecture");
+      await shot("40-proposer");
+      // Relecture : le rédacteur de l'année publie la question.
+      const ueTag = backend.db.tags.find((t) => t.id === prop.ue_tag_id);
+      ueTag.level = ueTag.level || lv;
+      if (!String(ueTag.level).split(",").every((l) => l === lv)) me.role = "admin";
+      await page.goto(`${BASE}/admin/propositions`);
+      await page.waitForSelector("[data-testid=proposal-accept]");
+      await page.click("[data-testid=proposal-accept]");
+      await page.waitForFunction(() => !document.querySelector("[data-testid=proposal-accept]"));
+      const q = backend.db.questions.find((x) => x.id === prop.question_id);
+      const qTags = backend.db.question_tags.filter((x) => x.question_id === q?.id).map((x) => backend.db.tags.find((t) => t.id === x.tag_id)?.name);
+      check(q && q.proposed_by === me.id && qTags.includes("Proposé par les étudiants") && qTags.includes(ueTag.name),
+        `relecture : question publiée, créditée à son auteur, tag « Proposé par les étudiants » (${qTags})`);
+      me.role = "editor";
+      // Paquet partagé par un autre étudiant : visible dans « Paquets de la communauté », ajout possible.
+      const other = backend.db.profiles.find((x) => x.id !== me.id && x.role === "user") || backend.db.profiles.find((x) => x.id !== me.id);
+      const shared = { id: "33333333-3333-4333-8333-333333333333", owner: other.id, title: "Paquet de la promo", description: null, ue_tag_id: ueTag.id,
+        sepi_tag_id: null, source: null, shared: true, shared_at: new Date().toISOString(), created_at: new Date().toISOString() };
+      backend.db.flash_decks.push(shared);
+      for (let i = 0; i < 10; i++) backend.db.flash_cards.push({ id: require("crypto").randomUUID(), deck_id: shared.id, position: i, front: `Recto ${i}`, back: `Verso ${i}`, created_at: new Date().toISOString() });
+      // Son propre paquet de 10 cartes, à partager.
+      const own = { id: "44444444-4444-4444-8444-444444444444", owner: me.id, title: "Mon paquet à partager", description: null, ue_tag_id: null,
+        sepi_tag_id: null, source: null, created_at: new Date().toISOString() };
+      backend.db.flash_decks.push(own);
+      for (let i = 0; i < 10; i++) backend.db.flash_cards.push({ id: require("crypto").randomUUID(), deck_id: own.id, position: i, front: `R ${i}`, back: `V ${i}`, created_at: new Date().toISOString() });
+      await page.goto(`${BASE}/flashcards`);
+      await page.waitForSelector("[data-testid=community-decks] .flash-deck:has-text('Paquet de la promo')");
+      await page.click("[data-testid=community-decks] .flash-deck:has-text('Paquet de la promo') button:has-text('+ Ajouter à mes paquets')");
+      await page.waitForFunction(() => !document.querySelector("[data-testid=community-decks] .flash-deck"));
+      check(backend.db.flash_follows.some((f) => f.user_id === me.id && f.deck_id === shared.id), "paquet de la communauté ajouté à « Mes paquets »");
+      await page.click(".flash-deck:has-text('Mon paquet à partager') button:has-text('🌍 Partager')");
+      await page.selectOption(".flash-share-box select", ueTag.id);
+      await page.click(".flash-share-box button:has-text('Partager avec ma promo')");
+      await page.waitForSelector(".flash-deck:has-text('Mon paquet à partager') .flash-shared-on");
+      check(backend.db.flash_decks.find((d) => d.id === own.id)?.shared === true, "partager son paquet avec sa promo");
+      await shot("41-flash-communaute");
+      // Page « L'équipe » : karim est relecteur et contributeur.
+      await page.goto(`${BASE}/equipe`);
+      await page.waitForSelector("text=karim");
+      check((await page.textContent("main, .page")).includes("Relecteur"), "page « L'équipe » : relecteurs et contributeurs");
+      await page.goto(`${BASE}/joueur/${me.id}`);
+      await page.waitForSelector("[data-testid=contrib-badges]");
+      check((await page.textContent("[data-testid=contrib-badges]")).includes("Relecteur"), "carte joueur : badge Relecteur et contributions");
+      backend.db.flash_decks = backend.db.flash_decks.filter((d) => ![shared.id, own.id].includes(d.id));
+      backend.db.flash_follows = backend.db.flash_follows.filter((f) => ![shared.id, own.id].includes(f.deck_id));
     }
 
     const listReqs = qwtRequests.filter((u) => !/[?&]id=(in|eq)\./.test(u));

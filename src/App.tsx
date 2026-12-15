@@ -58,6 +58,9 @@ const ArticlePage = lazy(() => import("./pages/ArticlePage").then((m) => ({ defa
 const ReadinessPage = lazy(() => import("./pages/ReadinessPage").then((m) => ({ default: m.ReadinessPage })));
 const PartielsPage = lazy(() => import("./pages/PartielsPage").then((m) => ({ default: m.PartielsPage })));
 const MePage = lazy(() => import("./pages/MePage"));
+const ProposePage = lazy(() => import("./pages/ProposePage").then((m) => ({ default: m.ProposePage })));
+const TeamPage = lazy(() => import("./pages/TeamPage").then((m) => ({ default: m.TeamPage })));
+const ProposalsAdmin = lazy(() => import("./admin/ProposalsAdmin").then((m) => ({ default: m.ProposalsAdmin })));
 const SupportPage = lazy(() => import("./pages/SupportPage").then((m) => ({ default: m.SupportPage })));
 
 // Préchargement (25/11) : une fois l'accueil affiché, le navigateur télécharge les autres pages pendant qu'il ne fait rien,
@@ -68,6 +71,9 @@ const PAGES = [
   () => import("./admin/CasesAdmin"),
   () => import("./admin/EcgAdmin"),
   () => import("./admin/FeedbackAdmin"),
+  () => import("./admin/ProposalsAdmin"),
+  () => import("./pages/ProposePage"),
+  () => import("./pages/TeamPage"),
   () => import("./admin/ImportAdmin"),
   () => import("./admin/InvitesAdmin"),
   () => import("./admin/PromosAdmin"),
@@ -203,6 +209,8 @@ export function App() {
               <Route path="mot-de-passe" element={<PasswordPage />} />
               <Route path="soutenir" element={<SupportPage />} />
               <Route path="retours" element={<FeedbackPage />} />
+              <Route path="proposer" element={<ProposePage />} />
+              <Route path="equipe" element={<TeamPage />} />
               <Route path="avis" element={<Navigate to="/soutenir" replace />} />
               <Route element={<EditorOnly />}>
                 <Route path="admin" element={<AdminLayout />}>
@@ -210,6 +218,7 @@ export function App() {
                   <Route path="qcm/:id" element={<QuestionEditor />} />
                   <Route path="signalements" element={<ReportsAdmin />} />
                   <Route path="retours" element={<FeedbackAdmin />} />
+                  <Route path="propositions" element={<ProposalsAdmin />} />
                   <Route path="questionnaire" element={<SurveyAdmin />} />
                   <Route path="import" element={<ImportAdmin />} />
                   <Route path="dossiers" element={<CasesAdmin />} />

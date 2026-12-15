@@ -5,7 +5,7 @@
 const { randomUUID } = require("node:crypto");
 
 function createBackend() {
-  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], ecg_cards: [], question_reports: [], feedback: [], survey_responses: [], vocab_words: [], sheet_reads: [], quest_claims: [], bonuses: [], streak_freezes: [], friendships: [], duels: [], flash_decks: [], flash_cards: [], flash_reviews: [], flash_logs: [], flash_follows: [], flash_suspended: [],
+  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], ecg_cards: [], question_reports: [], feedback: [], survey_responses: [], vocab_words: [], sheet_reads: [], quest_claims: [], bonuses: [], streak_freezes: [], friendships: [], duels: [], flash_decks: [], flash_cards: [], flash_reviews: [], flash_logs: [], flash_follows: [], flash_suspended: [], question_proposals: [],
     // Extrait du catalogue de la migration 20261025050000_shop.sql.
     shop_items: [
       // Boutique de la saison 2 : effet et son de bonne réponse, cadre animé, skin programmé (caché avant sa date).
@@ -260,7 +260,7 @@ function createBackend() {
     my_flash_xp: (me) => db.flash_logs.filter((f) => f.user_id === me).reduce((n, f) => n + f.xp, 0),
     flash_deck_stats: (me) => {
       const tomorrow = new Date(shiftDay(today(), 1) + "T00:00:00+01:00").getTime();
-      return db.flash_decks.filter((d) => d.owner === null || d.owner === me).map((d) => {
+      return db.flash_decks.filter((d) => d.owner === null || d.owner === me || d.shared).map((d) => {
         const cards = db.flash_cards.filter((c) => c.deck_id === d.id && !db.flash_suspended.some((s) => s.user_id === me && s.card_id === c.id));
         const revs = cards.map((c) => db.flash_reviews.find((r) => r.user_id === me && r.card_id === c.id)).filter(Boolean);
         return { deck_id: d.id, cards: cards.length, seen: revs.length, due: revs.filter((r) => Date.parse(r.due) < tomorrow).length };
@@ -270,7 +270,7 @@ function createBackend() {
       const tomorrow = new Date(shiftDay(today(), 1) + "T00:00:00+01:00").getTime();
       const out = new Map();
       for (const c of db.flash_cards) {
-        if (!c.subdeck || !db.flash_decks.some((d) => d.id === c.deck_id && (d.owner === null || d.owner === me))) continue;
+        if (!c.subdeck || !db.flash_decks.some((d) => d.id === c.deck_id && (d.owner === null || d.owner === me || d.shared))) continue;
         if (db.flash_suspended.some((s) => s.user_id === me && s.card_id === c.id)) continue;
         const k = c.deck_id + "\u0000" + c.subdeck;
         const row = out.get(k) || { deck_id: c.deck_id, subdeck: c.subdeck, cards: 0, seen: 0, due: 0 };
@@ -281,7 +281,7 @@ function createBackend() {
       return [...out.values()];
     },
     flash_session: (me, b) => {
-      const d = db.flash_decks.find((x) => x.id === b.p_deck && (x.owner === null || x.owner === me));
+      const d = db.flash_decks.find((x) => x.id === b.p_deck && (x.owner === null || x.owner === me || x.shared));
       if (!d) return [];
       return db.flash_cards.filter((c) => c.deck_id === d.id).sort((x, y) => x.position - y.position).map((c) => {
         const r = db.flash_reviews.find((x) => x.user_id === me && x.card_id === c.id) || {};
@@ -289,6 +289,110 @@ function createBackend() {
           due: r.due ?? null, last_review: r.last_review ?? null, ivl: r.interval ?? null, reps: r.reps ?? null, lapses: r.lapses ?? null,
           suspended: db.flash_suspended.some((s) => s.user_id === me && s.card_id === c.id), subdeck: c.subdeck ?? null };
       });
+    },
+    // Contributions des étudiants : mêmes règles que la migration 20261215100000_contributions.sql.
+    submit_proposal: (me, b) => {
+      const p = db.profiles.find((x) => x.id === me);
+      const ue = db.tags.find((t) => t.id === b.p_ue && t.category === "UE");
+      if (!ue) fail("Matière inconnue");
+      const lv = db.promos?.find((x) => x.id === p.promo_id)?.level || "D1";
+      const ueLv = String(ue.level || "").split(",");
+      if (p.role !== "admin" && !ueLv.includes(lv) && !(p.extra_levels || []).some((l) => ueLv.includes(l))) fail("Tu ne peux proposer une question que dans une matière de ton année");
+      const stem = (b.p_stem || "").trim();
+      if (stem.length < 10) fail("Énoncé trop court");
+      const opts = (b.p_options || []).filter((o) => (o.text || "").trim());
+      if (opts.length < 2 || opts.length > 6) fail("Il faut de 2 à 6 propositions");
+      const good = opts.filter((o) => o.correct).length;
+      if (good < 1) fail("Coche au moins une proposition juste");
+      if (b.p_type === "single" && good !== 1) fail("Une question à réponse unique a exactement une proposition juste");
+      if (db.question_proposals.filter((x) => x.user_id === me && x.status === "pending").length >= 10) fail("Tu as déjà 10 propositions en attente de relecture");
+      const row = { id: randomUUID(), user_id: me, ue_tag_id: ue.id, sepi_tag_id: b.p_sepi || null, type: b.p_type, stem,
+        options: opts.map((o, i) => ({ key: "ABCDEF"[i], text: o.text.trim(), correct: !!o.correct, explanation: o.explanation || null })),
+        explanation: b.p_explanation || null, anonymous: !!b.p_anonymous, status: "pending", review_note: null, question_id: null,
+        reviewed_by: null, reviewed_at: null, created_at: new Date().toISOString() };
+      db.question_proposals.push(row);
+      return row.id;
+    },
+    my_proposals: (me) => db.question_proposals.filter((x) => x.user_id === me).sort((a, b) => b.created_at.localeCompare(a.created_at))
+      .map((x) => ({ ...x, ue: db.tags.find((t) => t.id === x.ue_tag_id)?.name ?? "", sepi: db.tags.find((t) => t.id === x.sepi_tag_id)?.name ?? null })),
+    list_proposals: (me, b) => {
+      const p = db.profiles.find((x) => x.id === me);
+      if (!["admin", "editor"].includes(p.role)) return [];
+      const lv = db.promos?.find((x) => x.id === p.promo_id)?.level;
+      return db.question_proposals.filter((x) => x.status === b.p_status).filter((x) => {
+        if (p.role === "admin") return true;
+        const ue = db.tags.find((t) => t.id === x.ue_tag_id);
+        return !!lv && String(ue?.level || "").split(",").every((l) => l === lv);
+      }).map((x) => {
+        const a = db.profiles.find((y) => y.id === x.user_id);
+        return { ...x, ue: db.tags.find((t) => t.id === x.ue_tag_id)?.name ?? "", sepi: db.tags.find((t) => t.id === x.sepi_tag_id)?.name ?? null,
+          author: nameOf(x.user_id), author_level: db.promos?.find((y) => y.id === a?.promo_id)?.level ?? null };
+      });
+    },
+    review_proposal: (me, b) => {
+      const p = db.profiles.find((x) => x.id === me);
+      const x = db.question_proposals.find((y) => y.id === b.p_id);
+      if (!x || !["admin", "editor"].includes(p.role)) fail("Proposition introuvable");
+      if (x.status !== "pending") fail("Proposition déjà relue");
+      x.reviewed_by = me; x.reviewed_at = new Date().toISOString(); x.review_note = b.p_note || null;
+      if (!b.p_accept) {
+        if (!(b.p_note || "").trim()) fail("Explique pourquoi la proposition est refusée");
+        x.status = "rejected"; return null;
+      }
+      const opts = (b.p_options || x.options).map((o, i) => ({ key: "ABCDEF"[i], text: o.text, correct: !!o.correct, explanation: o.explanation || null }));
+      const ue = db.tags.find((t) => t.id === x.ue_tag_id);
+      const q = { id: randomUUID(), bank_id: null, type: b.p_type || x.type, stem: b.p_stem || x.stem, options: opts, accepted_answers: [],
+        explanation: b.p_explanation ?? x.explanation, image_url: null, source: `Proposition d'étudiant · ${ue.name}`, position: 0,
+        case_id: null, case_step: null, created_by: me, proposed_by: x.anonymous ? null : x.user_id,
+        created_at: new Date().toISOString(), updated_at: new Date().toISOString() };
+      db.questions.push(q);
+      let src = db.tags.find((t) => t.name === "Proposé par les étudiants" && t.category === "Source");
+      if (!src) { src = { id: randomUUID(), name: "Proposé par les étudiants", category: "Source", color: "#0f766e" }; db.tags.push(src); }
+      const sepi = b.p_sepi !== undefined && b.p_sepi !== null ? b.p_sepi : x.sepi_tag_id;
+      for (const t of [ue.id, sepi, src.id]) if (t) db.question_tags.push({ question_id: q.id, tag_id: t });
+      x.status = "accepted"; x.question_id = q.id;
+      return q.id;
+    },
+    question_credit: (me, b) => {
+      const q = db.questions.find((x) => x.id === b.p_question);
+      if (!q?.proposed_by) return null;
+      const a = db.profiles.find((y) => y.id === q.proposed_by);
+      return a ? { id: a.id, name: nameOf(a.id), level: db.promos?.find((y) => y.id === a.promo_id)?.level ?? null } : null;
+    },
+    community_decks: (me) => db.flash_decks.filter((d) => d.shared && d.owner).map((d) => {
+      const a = db.profiles.find((y) => y.id === d.owner);
+      return { id: d.id, title: d.title, description: d.description ?? null, ue_tag_id: d.ue_tag_id ?? null, author: nameOf(d.owner), author_id: d.owner,
+        author_level: db.promos?.find((y) => y.id === a?.promo_id)?.level ?? null, cards: db.flash_cards.filter((c) => c.deck_id === d.id).length,
+        followers: db.flash_follows.filter((f) => f.deck_id === d.id).length, shared_at: d.shared_at ?? null };
+    }),
+    set_deck_shared: (me, b) => {
+      const p = db.profiles.find((x) => x.id === me);
+      const d = db.flash_decks.find((x) => x.id === b.p_deck);
+      if (!d || !d.owner) fail("Paquet introuvable");
+      const editor = ["admin", "editor"].includes(p.role);
+      if (d.owner !== me && !(editor && !b.p_shared)) fail("Ce paquet n'est pas à toi");
+      if (b.p_shared) {
+        if (db.flash_cards.filter((c) => c.deck_id === d.id).length < 10) fail("Il faut au moins 10 cartes pour partager un paquet");
+        if (!b.p_ue) fail("Choisis la matière du paquet");
+        d.ue_tag_id = b.p_ue; d.shared = true; d.shared_at = new Date().toISOString();
+      } else {
+        d.shared = false; d.shared_at = null;
+        db.flash_follows = db.flash_follows.filter((f) => f.deck_id !== d.id);
+      }
+      return null;
+    },
+    team_page: () => {
+      const info = (a) => ({ id: a.id, name: nameOf(a.id), promo: db.promos?.find((y) => y.id === a.promo_id)?.name ?? null,
+        level: db.promos?.find((y) => y.id === a.promo_id)?.level ?? null });
+      const people = db.profiles.filter((a) => a.role !== "admin");
+      const reviewers = people.filter((a) => a.role === "editor").map(info);
+      const contributors = people.map((a) => ({ ...info(a), questions: db.questions.filter((q) => q.proposed_by === a.id).length }))
+        .filter((a) => a.questions > 0).sort((x, y) => y.questions - x.questions).slice(0, 30);
+      const sharers = people.map((a) => {
+        const decks = db.flash_decks.filter((d) => d.shared && d.owner === a.id);
+        return { ...info(a), decks: decks.length, followers: db.flash_follows.filter((f) => decks.some((d) => d.id === f.deck_id)).length };
+      }).filter((a) => a.decks > 0).sort((x, y) => y.followers - x.followers).slice(0, 30);
+      return { reviewers, contributors, sharers };
     },
     my_duel_xp: (me) => db.duels.filter((d) => d.finished_at && [d.challenger, d.opponent].includes(me)).reduce((n, d) => n + (d.winner === me ? 30 : d.winner ? 5 : 10), 0),
   };
@@ -463,7 +567,7 @@ function createBackend() {
 
     // Flashcards : paquets officiels (owner null, rédacteurs) ou personnels ; XP fixée comme flash_log_xp().
     if (table.startsWith("flash_")) {
-      const visibleDeck = (id) => db.flash_decks.find((d) => d.id === id && (d.owner === null || d.owner === user.id));
+      const visibleDeck = (id) => db.flash_decks.find((d) => d.id === id && (d.owner === null || d.owner === user.id || d.shared));
       const writableDeck = (id) => db.flash_decks.find((d) => d.id === id && (d.owner === user.id || (d.owner === null && canEdit)));
       if (table === "flash_decks") {
         if (method === "POST") {
@@ -539,7 +643,7 @@ function createBackend() {
       if (table === "flash_follows") {
         if (method === "GET") return [200, db.flash_follows.filter((f) => f.user_id === user.id)];
         if (method === "POST") {
-          if (!db.flash_decks.some((d) => d.id === body.deck_id && d.owner === null)) return [403, { message: "new row violates row-level security policy" }];
+          if (!db.flash_decks.some((d) => d.id === body.deck_id && (d.owner === null || (d.shared && d.owner !== user.id)))) return [403, { message: "new row violates row-level security policy" }];
           if (!db.flash_follows.some((f) => f.user_id === user.id && f.deck_id === body.deck_id)) db.flash_follows.push({ user_id: user.id, deck_id: body.deck_id, created_at: new Date().toISOString() });
           return [201, null];
         }
@@ -550,7 +654,7 @@ function createBackend() {
         }
       }
       if (method === "GET" && table === "flash_decks") {
-        return [200, db.flash_decks.filter((d) => d.owner === null || d.owner === user.id).sort((a, b) => a.title.localeCompare(b.title))];
+        return [200, db.flash_decks.filter((d) => d.owner === null || d.owner === user.id || d.shared).sort((a, b) => a.title.localeCompare(b.title))];
       }
       if (["flash_reviews", "flash_logs", "flash_cards"].includes(table) && method === "GET") {
         return [200, db[table].filter((r) => table === "flash_cards" ? visibleDeck(r.deck_id) : r.user_id === user.id)];
@@ -885,6 +989,8 @@ function createBackend() {
         duels_played: duels.filter((d) => d.finished_at).length, duels_won: duels.filter((d) => d.winner === pl.id).length,
         frame: eq.frame ?? null, skin: eq.skin ?? null, title: eq.title ?? null, color: eq.color ?? null,
         achievements: db.user_achievements.filter((x) => x.user_id === pl.id).map((x) => x.id),
+        reviewer: pl.role === "editor", proposed: db.questions.filter((q) => q.proposed_by === pl.id).length,
+        shared_decks: db.flash_decks.filter((d) => d.shared && d.owner === pl.id).length,
       });
     }
     // Adhésion libre et Mode Hess : même règle que la migration 20261128000000_memberships.sql.

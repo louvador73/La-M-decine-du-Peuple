@@ -13,6 +13,8 @@ export interface FlashDeck {
   sepi_tag_id: string | null;
   source: string | null;
   created_at: string;
+  /** Paquet personnel partagé avec la communauté (15/12). */
+  shared?: boolean;
 }
 export interface DeckStats { deck_id: string; cards: number; seen: number; due: number }
 export interface SubdeckStats extends DeckStats { subdeck: string }

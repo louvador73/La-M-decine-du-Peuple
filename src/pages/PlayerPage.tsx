@@ -70,6 +70,13 @@ export function PlayerPage() {
           <div>
             <h1 className="player-card-name">{card.name}{card.is_me && <span className="muted small"> (toi)</span>}</h1>
             <TitleChip title={card.title ? items.get(card.title) : undefined} />
+            {(card.reviewer || !!card.proposed || !!card.shared_decks) && (
+              <div className="contrib-badges" data-testid="contrib-badges">
+                {card.reviewer && <Link to="/equipe" className="reviewer-badge" title="Relit les questions de sa promo">🛡️ Relecteur</Link>}
+                {!!card.proposed && <span className="contrib-badge">✍️ {card.proposed > 1 ? `${card.proposed} questions publiées` : "1 question publiée"}</span>}
+                {!!card.shared_decks && <span className="contrib-badge">🃏 {card.shared_decks > 1 ? `${card.shared_decks} paquets partagés` : "1 paquet partagé"}</span>}
+              </div>
+            )}
             <div className="player-card-rank">{rank} · niveau {level}</div>
             <div className="progress" title={`${into} / ${needed} XP`}><span style={{ width: `${(100 * into) / needed}%` }} /></div>
             <div className="muted small">
