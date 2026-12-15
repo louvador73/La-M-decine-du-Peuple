@@ -7,7 +7,7 @@ import { AchievementBadge } from "../components/AchievementBadge";
 import { ShareButton } from "../components/Celebrate";
 import { LevelBadge, TitleChip } from "../components/Cosmetics";
 import { ErrorBox, Spinner } from "../components/ui";
-import { ACHIEVEMENT_COUNT, unlockedFrom } from "../lib/achievements";
+import { achievementCount, unlockedFrom } from "../lib/achievements";
 import { levelFor, rankFor } from "../lib/game";
 import { useAsync } from "../lib/useAsync";
 import { useFiliere, useSiteName } from "../lib/filiere";
@@ -43,7 +43,7 @@ export function PlayerPage() {
   const { level, into, needed } = levelFor(Number(card.xp));
   const rank = rankFor(level, filiere);
   const rate = card.answers ? Math.round((100 * card.perfect) / card.answers) : 0;
-  const badges = unlockedFrom(card.achievements);
+  const badges = unlockedFrom(card.achievements, filiere);
   const frame = card.frame ? items.get(card.frame) : undefined;
 
   async function act(fn: () => Promise<void>) {
@@ -96,7 +96,7 @@ export function PlayerPage() {
           ))}
         </div>
 
-        <h2 className="player-h2">Succès <span className="muted small">{badges.length} / {ACHIEVEMENT_COUNT}</span></h2>
+        <h2 className="player-h2">Succès <span className="muted small">{badges.length} / {achievementCount(filiere)}</span></h2>
         {badges.length ? (
           <div className="player-badges">
             {badges.map((a) => (

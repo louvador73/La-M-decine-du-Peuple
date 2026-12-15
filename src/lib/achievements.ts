@@ -108,9 +108,29 @@ function stats(input: AchievementInput): Stats {
   };
 }
 
-export function achievements(input: AchievementInput): Achievement[] {
+// Pharma (demande de Rayan, 15/12) : mêmes succès et mêmes objectifs, quelques noms à la sauce officine.
+// Les identifiants ne changent pas : un succès débloqué le reste.
+type Override = Partial<Pick<Def, "name" | "desc" | "icon">>;
+const PHARMA: Record<string, Override> = {
+  machine: { name: "Robot de l'officine", icon: "🤖" },
+  sniper: { name: "Posologie au milligramme", icon: "⚖️" },
+  duelliste: { name: "Interaction médicamenteuse" },
+  gladiateur: { name: "Antagoniste compétitif" },
+  noctambule: { name: "Pharmacie de garde", icon: "🌙" },
+  remontada: { name: "Effet rebond" },
+};
+// Succès impossibles dans une filière (le jeu Gram est un outil d'infectio D1, absent en pharma).
+const HIDDEN_FOR: Record<string, string[]> = { pharma: ["gram"] };
+
+function defsFor(filiere?: string): Def[] {
+  const hide = new Set(HIDDEN_FOR[filiere ?? ""] ?? []);
+  const over: Record<string, Override> = filiere === "pharma" ? PHARMA : {};
+  return DEFS.filter((d) => !hide.has(d.id)).map((d) => ({ ...d, ...over[d.id] }));
+}
+
+export function achievements(input: AchievementInput, filiere?: string): Achievement[] {
   const s = stats(input);
-  return DEFS.map((d) => {
+  return defsFor(filiere).map((d) => {
     const v = d.value(s);
     const unlocked = v >= d.goal;
     return {
@@ -121,12 +141,14 @@ export function achievements(input: AchievementInput): Achievement[] {
   });
 }
 
-export const ACHIEVEMENT_COUNT = DEFS.length;
+export function achievementCount(filiere?: string): number {
+  return defsFor(filiere).length;
+}
 
 // Succès débloqués d'un autre joueur (carte joueur), dans l'ordre de la liste.
-export function unlockedFrom(ids: string[]): Achievement[] {
+export function unlockedFrom(ids: string[], filiere?: string): Achievement[] {
   const have = new Set(ids);
-  return DEFS.filter((d) => have.has(d.id)).map((d) => ({
+  return defsFor(filiere).filter((d) => have.has(d.id)).map((d) => ({
     id: d.id, name: d.name, desc: d.desc, icon: d.icon, tier: d.tier, hidden: d.hidden, unlocked: true, progress: 1,
   }));
 }
@@ -168,6 +190,7 @@ export function achievementsFrom(d: {
   duels: { won: boolean | null }[];
   bestStreak: number;
   owned: Set<string>;
+  filiere?: string;
 }): Achievement[] {
   let gramBest = 0;
   try { gramBest = Number(localStorage.getItem("lmdp-gram-record")) || 0; } catch { /* navigation privée */ }
@@ -178,5 +201,5 @@ export function achievementsFrom(d: {
     bestStreak: d.bestStreak,
     gramBest,
     supporter: d.owned.has("cadre-soutien"),
-  });
+  }, d.filiere);
 }
