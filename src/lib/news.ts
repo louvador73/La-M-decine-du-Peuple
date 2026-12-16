@@ -13,6 +13,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-12-16", icon: "🙏", title: "Tes signalements te rapportent des pièces", to: "/retours#signalements",
+    text: "Tu repères une erreur dans une correction ? « Signaler ce QCM » sous la correction. Dès qu'un relecteur la corrige, tu reçois 10 pièces 🪙 et un « merci » sur l'accueil. Suis tous tes signalements dans Avis → « Mes signalements »." },
   { date: "2026-12-15", icon: "✍️", title: "Le site, c'est aussi toi : propose tes QCM", to: "/proposer",
     text: "Écris une question sur ton cours (Moi → « Proposer une question ») : un relecteur de ta promo la vérifie, puis elle est publiée pour toute ta promo avec « Proposée par » ton pseudo sous la correction (ou anonymement si tu préfères). Tu peux aussi partager tes paquets de flashcards avec ta promo (« 🌍 Partager » dans Flashcards) : les plus ajoutés apparaissent dans « Paquets de la communauté ». Les relecteurs et les contributeurs sont sur la page « L'équipe »." },
   { date: "2026-12-13", icon: "🧴", title: "L'épreuve blanche d'hygiène est ouverte", ue: "Hygiène hospitalière", to: "/dossiers?dossier=c1afece2-1559-42ee-95b5-a1521a0ab9d6",

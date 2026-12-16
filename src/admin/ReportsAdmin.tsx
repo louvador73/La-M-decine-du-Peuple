@@ -54,7 +54,8 @@ export function ReportsAdmin() {
                   {q && <Link className="btn" to={`/admin/qcm/${q.id}`}>Ouvrir le QCM</Link>}
                   {status === "ouvert" && <>
                     <button type="button" className="btn" onClick={() => close(list, "rejete")}>Rejeter</button>
-                    <button type="button" className="btn primary" onClick={() => close(list, "corrige")}>Marquer corrigé</button>
+                    <button type="button" className="btn primary" onClick={() => close(list, "corrige")}
+                      title="Chaque auteur du signalement reçoit 10 pièces et un « merci » sur son accueil">Marquer corrigé (+10 🪙 à l'auteur)</button>
                   </>}
                 </div>
               </li>

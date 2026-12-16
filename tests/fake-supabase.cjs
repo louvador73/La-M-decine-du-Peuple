@@ -394,6 +394,13 @@ function createBackend() {
       }).filter((a) => a.decks > 0).sort((x, y) => y.followers - x.followers).slice(0, 30);
       return { reviewers, contributors, sharers };
     },
+    my_reports: (me) => db.question_reports.filter((r) => r.user_id === me).sort((a, b) => b.created_at.localeCompare(a.created_at)).map((r) => {
+      const q = db.questions.find((x) => x.id === r.question_id);
+      const ue = db.question_tags.filter((qt) => qt.question_id === r.question_id).map((qt) => db.tags.find((t) => t.id === qt.tag_id)).find((t) => t?.category === "UE");
+      return { id: r.id, question_id: r.question_id, reason: r.reason, comment: r.comment ?? null, status: r.status, created_at: r.created_at,
+        resolved_at: r.resolved_at ?? null, stem: (q?.stem || "").replace(/\s+/g, " ").slice(0, 160), ue: ue?.name ?? null,
+        coins: db.bonuses.find((b) => b.user_id === me && b.id === `signalement-${r.id}`)?.coins ?? null };
+    }),
     my_duel_xp: (me) => db.duels.filter((d) => d.finished_at && [d.challenger, d.opponent].includes(me)).reduce((n, d) => n + (d.winner === me ? 30 : d.winner ? 5 : 10), 0),
   };
   function streakStatus(uid) {
@@ -765,7 +772,14 @@ function createBackend() {
 
     if (method === "PATCH") {
       const changed = [];
-      db[table].forEach((r, i) => { if (match(r)) { db[table][i] = { ...r, ...body }; changed.push(db[table][i]); } });
+      db[table].forEach((r, i) => { if (match(r)) {
+        // Signalement corrigé : 10 pièces à son auteur, une fois (déclencheur report_resolved, migration 20261215110000).
+        if (table === "question_reports" && r.status === "ouvert" && body.status === "corrige" && r.user_id !== user.id
+          && !db.bonuses.some((b) => b.user_id === r.user_id && b.id === `signalement-${r.id}`)) {
+          db.bonuses.push({ user_id: r.user_id, id: `signalement-${r.id}`, label: "Merci pour ton signalement", coins: 10, created_at: new Date().toISOString() });
+        }
+        const extra = table === "question_reports" && body.status && body.status !== "ouvert" ? { resolved_at: new Date().toISOString() } : {};
+        db[table][i] = { ...r, ...extra, ...body }; changed.push(db[table][i]); } });
       if (!returning) return [204, null];
       return [200, wantsObject ? changed[0] : changed];
     }
