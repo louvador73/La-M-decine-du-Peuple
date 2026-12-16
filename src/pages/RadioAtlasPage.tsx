@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { CtSlice } from "../components/CtSlice";
+import { ToolReportButton } from "../components/ToolReportButton";
 import { Chips } from "../components/ui";
 import { RADIO_SLICES, type RadioSlice } from "../lib/radio";
 import { quizMarks, quizTarget, RADIO_IMAGE_FAMILIES, RADIO_IMAGES, radioImageUrl, radioQuizUrl, type RadioImage } from "../lib/radioImages";
@@ -112,6 +113,7 @@ function CourseImageCard({ img }: { img: RadioImage }) {
       <Legend img={img} />
       <p className="ecg-credit">Image du cours · {img.source}</p>
       {slice && <SchemaToggle slice={slice} />}
+      <ToolReportButton item={{ tool: "radio", id: img.id, label: `${img.family} · ${img.title}`, ue: "Cardiologie" }} />
     </article>
   );
 }
@@ -217,6 +219,9 @@ function Quiz({ kind, onRestart }: { kind: QuizKind; onRestart: () => void }) {
             <Legend img={q.img} />
             {slice && <SchemaToggle slice={slice} />}
             <p className="ecg-credit">Image du cours · {q.img.source}</p>
+            <ToolReportButton item={q.kind === "anatomie"
+              ? { tool: "radio", id: `${q.img.id}#${q.mark}`, label: `${q.img.title} · repère « ${q.mark} » = ${q.answer}`, ue: "Cardiologie" }
+              : { tool: "radio", id: q.img.id, label: `${q.img.title} · diagnostic : ${q.answer}`, ue: "Cardiologie" }} />
           </div>
         )}
       </article>

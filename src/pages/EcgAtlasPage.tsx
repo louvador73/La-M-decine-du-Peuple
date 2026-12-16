@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { listEcgCards } from "../api/ecg";
 import { EcgStrip } from "../components/EcgStrip";
+import { ToolReportButton } from "../components/ToolReportButton";
 import { Chips, ErrorBox, Spinner } from "../components/ui";
 import { DRAWN_CARDS, ECG_FAMILIES, type EcgCard } from "../lib/ecgAtlas";
 import { shuffle } from "../lib/shuffle";
@@ -73,6 +74,7 @@ function AtlasCard({ card, mode, all, onValidate }: { card: EcgCard; mode: Mode;
             {picked === card.title ? "Bien vu !" : `Raté : c'était ${card.title}.`}</p>}
           <ul className="ecg-signs">{card.signs.map((s) => <li key={s}>{s}</li>)}</ul>
           {card.tip && <p className="ecg-tip">💡 {card.tip}</p>}
+          <ToolReportButton item={{ tool: "ecg", id: card.id, label: `${card.family} · ${card.title}`, ue: "Cardiologie" }} />
         </div>
       )}
     </article>

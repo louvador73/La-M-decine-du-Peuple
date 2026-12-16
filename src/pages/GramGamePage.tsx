@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { ToolReportButton } from "../components/ToolReportButton";
 import { GERMS, type Germ, type Gram } from "../lib/gram";
 import { shuffle } from "../lib/shuffle";
 
@@ -87,6 +88,7 @@ export function GramGamePage() {
             <div className={"gram-feedback " + (answer === germ.gram ? "ok" : "ko")}>
               <b>{answer === germ.gram ? "✓ Bien joué" : "✗ Raté"}</b> : Gram {germ.gram === "+" ? "+" : "−"} · {germ.shape}
               <span className="muted small"> · cours d'infectio, {germ.sepi}</span>
+              <ToolReportButton key={germ.name} item={{ tool: "gram", id: germ.name, label: `${germ.name} : Gram ${germ.gram === "+" ? "+" : "−"} · ${germ.shape}`, ue: "Infectiologie" }} />
             </div>
           )}
           {!answer ? (

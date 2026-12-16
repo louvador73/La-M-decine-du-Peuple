@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { FEEDBACK_KINDS, FEEDBACK_STATUSES, markRepliesSeen, myFeedback, repliesSeenAt, replyTime, sendFeedback, type FeedbackKind } from "../api/feedback";
 import { useAuth } from "../auth/AuthProvider";
-import { myReports, REPORT_REASONS } from "../api/reports";
+import { ANY_REASON_LABEL, myReports } from "../api/reports";
 import { Empty, ErrorBox, Spinner } from "../components/ui";
 import { useAsync } from "../lib/useAsync";
 import { useSiteName } from "../lib/filiere";
@@ -121,9 +121,9 @@ export function FeedbackPage() {
       )}
 
       <h2 className="support-h2" id="signalements">Mes signalements</h2>
-      <p className="muted small">Les QCM que tu as signalés après une correction. Chaque erreur corrigée grâce à toi te rapporte 10 pièces 🪙.</p>
+      <p className="muted small">Les QCM et les éléments des outils (atlas, quiz d'images…) que tu as signalés. Chaque erreur corrigée grâce à toi te rapporte 10 pièces 🪙.</p>
       {reports.error ? <ErrorBox message={reports.error} /> : !reports.data ? <Spinner /> : reports.data.length === 0 ? (
-        <Empty>Tu n'as pas encore signalé de QCM. Une erreur dans une correction ? Bouton « Signaler ce QCM » sous la correction.</Empty>
+        <Empty>Tu n'as encore rien signalé. Une erreur dans une correction ? Bouton « Signaler ce QCM » sous la correction, ou « Signaler une erreur » dans les outils.</Empty>
       ) : (
         <ul className="report-list" data-testid="my-reports">
           {reports.data.map((r) => (
@@ -145,5 +145,5 @@ export function FeedbackPage() {
   );
 }
 
-const REASON_LABEL = new Map(REPORT_REASONS);
+const REASON_LABEL = ANY_REASON_LABEL;
 const REPORT_STATUS = { ouvert: "⏳ En cours de vérification", corrige: "✅ Corrigé, merci !", rejete: "Vérifié : pas d'erreur retenue" } as const;

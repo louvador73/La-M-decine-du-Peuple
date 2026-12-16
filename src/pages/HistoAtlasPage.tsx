@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { ToolReportButton } from "../components/ToolReportButton";
 import { Chips } from "../components/ui";
 import {
   HISTO_BY_ID, HISTO_FIGURES, HISTO_QUIZ, HISTO_SOURCE, histoQuizUrl, histoUrl,
@@ -91,6 +92,7 @@ function Learn({ onQuiz }: { onQuiz: () => void }) {
                 <div className="histo-text">
                   <h2>{f.title}</h2>
                   <p>{f.caption}</p>
+                  <ToolReportButton item={{ tool: "histo", id: f.id, label: f.title, ue: "Hémato-Cancéro" }} />
                   <p className="histo-next">{i < total - 1 ? "Touche l'image pour la suivante ↓" : "Touche pour terminer ↓"}</p>
                 </div>
               )}
@@ -195,6 +197,7 @@ function Quiz({ onLearn }: { onLearn: () => void }) {
               <div className="histo-quiz-img"><img src={histoUrl(q.fig)} alt={q.fig.title} width={q.fig.w} height={q.fig.h} loading="lazy" /></div>
               <p className="radio-caption">{q.fig.caption}</p>
               <p className="ecg-credit">Figure du cours · {HISTO_SOURCE}</p>
+              <ToolReportButton item={{ tool: "histo", id: q.item.id, label: `${q.fig.title} · réponse : ${q.item.answer}`, ue: "Hémato-Cancéro" }} />
             </div>
           )}
         </article>

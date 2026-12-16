@@ -4,8 +4,11 @@
 // les comptes, chacun ne voit que sa progression.
 const { randomUUID } = require("node:crypto");
 
+// Noms des outils (comme my_reports(), migration 20261216100000_tool_reports.sql).
+const TOOL_NAMES = { ecg: "Atlas ECG", gram: "Gram + ou Gram −", radio: "Atlas de radiologie", histo: "Histologie du sein et de la prostate", histodig: "Histologie digestive", imagerie: "Pointe l'anomalie" };
+
 function createBackend() {
-  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], ecg_cards: [], question_reports: [], feedback: [], survey_responses: [], vocab_words: [], sheet_reads: [], quest_claims: [], bonuses: [], streak_freezes: [], friendships: [], duels: [], flash_decks: [], flash_cards: [], flash_reviews: [], flash_logs: [], flash_follows: [], flash_suspended: [], question_proposals: [],
+  const db = { profiles: [], banks: [], tags: [], questions: [], question_tags: [], cards: [], attempts: [], course_sheets: [], case_files: [], ecg_cards: [], question_reports: [], tool_reports: [], feedback: [], survey_responses: [], vocab_words: [], sheet_reads: [], quest_claims: [], bonuses: [], streak_freezes: [], friendships: [], duels: [], flash_decks: [], flash_cards: [], flash_reviews: [], flash_logs: [], flash_follows: [], flash_suspended: [], question_proposals: [],
     // Extrait du catalogue de la migration 20261025050000_shop.sql.
     shop_items: [
       // Boutique de la saison 2 : effet et son de bonne réponse, cadre animé, skin programmé (caché avant sa date).
@@ -406,7 +409,12 @@ function createBackend() {
       return { id: r.id, question_id: r.question_id, reason: r.reason, comment: r.comment ?? null, status: r.status, created_at: r.created_at,
         resolved_at: r.resolved_at ?? null, stem: (q?.stem || "").replace(/\s+/g, " ").slice(0, 160), ue: ue?.name ?? null,
         coins: db.bonuses.find((b) => b.user_id === me && b.id === `signalement-${r.id}`)?.coins ?? null };
-    }),
+    }).concat(db.tool_reports.filter((r) => r.user_id === me).map((r) => ({
+      // Signalements d'outils (migration 20261216100000_tool_reports.sql) : question_id null, stem = « <outil> · <élément> ».
+      id: r.id, question_id: null, reason: r.reason, comment: r.comment ?? null, status: r.status, created_at: r.created_at,
+      resolved_at: r.resolved_at ?? null, stem: `${TOOL_NAMES[r.tool] ?? r.tool} · ${r.item_label}`.slice(0, 160), ue: r.ue ?? null,
+      coins: db.bonuses.find((b) => b.user_id === me && b.id === `signalement-${r.id}`)?.coins ?? null,
+    }))).sort((a, b) => b.created_at.localeCompare(a.created_at)),
     my_duel_xp: (me) => db.duels.filter((d) => d.finished_at && [d.challenger, d.opponent].includes(me)).reduce((n, d) => n + (d.winner === me ? 30 : d.winner ? 5 : 10), 0),
   };
   function streakStatus(uid) {
@@ -566,6 +574,18 @@ function createBackend() {
       }
     }
 
+    // Signalements d'outils : même règle (un seul ouvert par joueur et par élément).
+    if (table === "tool_reports") {
+      if (method === "PATCH" && !canEdit) return [403, { message: "permission denied" }];
+      if (method === "POST") {
+        if (db.tool_reports.some((x) => x.tool === body.tool && x.item_id === body.item_id && x.user_id === user.id && x.status === "ouvert")) {
+          return [409, { code: "23505", message: 'duplicate key value violates unique constraint "tool_reports_open_once"' }];
+        }
+        db.tool_reports.push({ id: randomUUID(), comment: null, ue: null, ...body, user_id: user.id, status: "ouvert", created_at: new Date().toISOString() });
+        return [201, null];
+      }
+    }
+
     // Retours : un inscrit envoie (5 par heure au plus) et lit les siens, les rédacteurs lisent et traitent tout.
     if (table === "feedback") {
       if (method === "PATCH" && !canEdit) return [403, { message: "permission denied" }];
@@ -698,7 +718,7 @@ function createBackend() {
     }
     if (scoped) filters.push((r) => r.user_id === user.id);
     if (table === "profiles" && profile?.role !== "admin") filters.push((r) => r.id === user.id);
-    if ((table === "question_reports" || table === "feedback" || table === "survey_responses") && !canEdit) filters.push((r) => r.user_id === user.id);
+    if ((table === "question_reports" || table === "tool_reports" || table === "feedback" || table === "survey_responses") && !canEdit) filters.push((r) => r.user_id === user.id);
     // Fin de saison (28/11) : comme la RLS, seulement la promo du joueur (tout pour les rédacteurs).
     if ((table === "season_ends" || table === "season_results") && !canEdit) filters.push((r) => r.promo_id === profile?.promo_id);
     const match = (r) => filters.every((f) => f(r));
@@ -780,11 +800,11 @@ function createBackend() {
       const changed = [];
       db[table].forEach((r, i) => { if (match(r)) {
         // Signalement corrigé : 10 pièces à son auteur, une fois (déclencheur report_resolved, migration 20261215110000).
-        if (table === "question_reports" && r.status === "ouvert" && body.status === "corrige" && r.user_id !== user.id
+        if ((table === "question_reports" || table === "tool_reports") && r.status === "ouvert" && body.status === "corrige" && r.user_id !== user.id
           && !db.bonuses.some((b) => b.user_id === r.user_id && b.id === `signalement-${r.id}`)) {
           db.bonuses.push({ user_id: r.user_id, id: `signalement-${r.id}`, label: "Merci pour ton signalement", coins: 10, created_at: new Date().toISOString() });
         }
-        const extra = table === "question_reports" && body.status && body.status !== "ouvert" ? { resolved_at: new Date().toISOString() } : {};
+        const extra = (table === "question_reports" || table === "tool_reports") && body.status && body.status !== "ouvert" ? { resolved_at: new Date().toISOString() } : {};
         db[table][i] = { ...r, ...extra, ...body }; changed.push(db[table][i]); } });
       if (!returning) return [204, null];
       return [200, wantsObject ? changed[0] : changed];

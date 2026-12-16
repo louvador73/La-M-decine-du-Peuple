@@ -25,8 +25,9 @@ export function ReportThanks({ userId }: { userId: string }) {
       <div className="welcome-text">
         <strong>Ta correction a été prise en compte, merci !</strong>
         <span className="muted small">
-          {list.length > 1 ? `${list.length} QCM que tu as signalés ont été corrigés` : "Le QCM que tu as signalé a été corrigé"}
-          {list.length === 1 && list[0].ue ? ` (${list[0].ue})` : ""} : grâce à toi, toute ta promo révise sur une question juste.
+          {list.length > 1 ? `${list.length} erreurs que tu as signalées ont été corrigées`
+            : list[0].question_id ? "Le QCM que tu as signalé a été corrigé" : "L'erreur que tu as signalée dans un outil a été corrigée"}
+          {list.length === 1 && list[0].ue ? ` (${list[0].ue})` : ""} : grâce à toi, toute ta promo révise sur {!list.every((r) => r.question_id) ? "un contenu juste" : list.length > 1 ? "des questions justes" : "une question juste"}.
           {coins > 0 && <> <strong className="ink">+{coins} pièces 🪙</strong></>}
         </span>
         <span className="muted small">— {site}</span>

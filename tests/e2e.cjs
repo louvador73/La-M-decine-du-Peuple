@@ -943,6 +943,19 @@ function check(cond, msg) {
       await game.click(".gram-btn.pos");
       await game.waitForSelector(".gram-feedback");
       check(/Gram [+−]/.test(await game.textContent(".gram-feedback")), "jeu Gram : correction après la réponse");
+      // Signaler une erreur dans un outil (16/12) : motif + précision ; taper dans le champ ne déclenche pas les raccourcis du jeu.
+      const germ = await game.textContent(".gram-name");
+      await game.click("[data-testid=tool-report] >> text=Signaler une erreur");
+      await game.click("[data-testid=tool-report] .chip:has-text('Information inexacte')");
+      await game.fill("[data-testid=tool-report] textarea", "");
+      await game.type("[data-testid=tool-report] textarea", "Forme fausse - cf. SEPI 3 ");
+      await game.keyboard.press("Enter");
+      check(await game.textContent(".gram-name") === germ, "outils : écrire un signalement ne passe pas au germe suivant");
+      await game.click("[data-testid=tool-report] >> text=Envoyer le signalement");
+      await game.waitForSelector("[data-testid=tool-report] .report-done");
+      const tr = backend.db.tool_reports[0];
+      check(backend.db.tool_reports.length === 1 && tr.tool === "gram" && tr.item_id === germ.trim() && tr.reason === "inexact"
+        && tr.ue === "Infectiologie" && tr.comment.includes("SEPI 3") && tr.item_label.startsWith(germ.trim()), "outils : élément signalé avec l'outil, l'UE, le motif et la précision");
       await game.click(".gram-next");
       for (let i = 1; i < 20; i++) { await game.click(".gram-btn.neg"); await game.click(".gram-next"); }
       await game.waitForSelector(".gram-end");
@@ -1384,7 +1397,15 @@ function check(cond, msg) {
     check(await page.isVisible("text=« L'item B est faux d'après la diapo 12 »"), "le rédacteur voit le signalement et sa précision");
     await shot("15b-admin-signalements");
     await page.click("text=Marquer corrigé");
-    await page.waitForSelector("text=Aucun signalement à traiter");
+    await page.waitForSelector("text=Aucun signalement de QCM à traiter");
+    // Signalements des outils : même onglet, section « Outils », même récompense.
+    await page.waitForSelector("[data-testid=tool-reports-admin] .report-item:has-text('Information inexacte · 1')");
+    check(await page.isVisible("[data-testid=tool-reports-admin] >> text=Gram + ou Gram −"), "le rédacteur voit le signalement d'outil et l'outil concerné");
+    await page.click("[data-testid=tool-reports-admin] >> text=Marquer corrigé");
+    await page.waitForSelector("text=Aucun signalement d'outil à traiter");
+    check(backend.db.tool_reports[0].status === "corrige"
+      && backend.db.bonuses.some((b) => b.user_id === backend.db.tool_reports[0].user_id && b.id === `signalement-${backend.db.tool_reports[0].id}` && b.coins === 10),
+      "signalement d'outil corrigé : 10 pièces pour son auteur");
     check(backend.db.question_reports[0].status === "corrige", "signalement marqué corrigé");
     check(backend.db.bonuses.some((b) => b.user_id === backend.db.question_reports[0].user_id && b.id === `signalement-${backend.db.question_reports[0].id}` && b.coins === 10),
       "signalement corrigé : 10 pièces pour son auteur");
@@ -2390,6 +2411,8 @@ function check(cond, msg) {
       const now = new Date().toISOString();
       backend.db.question_reports.push({ id: rid, question_id: q.id, user_id: me.id, reason: "correction", comment: "Item C faux", status: "corrige", created_at: now, resolved_at: now });
       backend.db.bonuses.push({ user_id: me.id, id: `signalement-${rid}`, label: "Merci pour ton signalement", coins: 10, created_at: now });
+      backend.db.tool_reports.push({ id: require("crypto").randomUUID(), tool: "ecg", item_id: "fa", item_label: "Troubles du rythme · Fibrillation atriale",
+        ue: "Cardiologie", user_id: me.id, reason: "image", comment: null, status: "ouvert", created_at: now });
       await page.evaluate((id) => localStorage.removeItem(`lmdp-signalements-merci.${id}`), me.id);
       await page.goto(`${BASE}/`);
       await page.waitForSelector("[data-testid=report-thanks]", { state: "attached" });
@@ -2397,6 +2420,8 @@ function check(cond, msg) {
       await page.goto(`${BASE}/retours#signalements`);
       await page.waitForSelector("[data-testid=my-reports] .report-item:has-text('Corrigé, merci')");
       check(await page.isVisible("[data-testid=my-reports] .tag:has-text('+10 pièces')"), "Avis → « Mes signalements » : statut et pièces");
+      check(await page.isVisible("[data-testid=my-reports] .report-item:has-text('Atlas ECG · Troubles du rythme · Fibrillation atriale'):has-text('Image illisible')"),
+        "Avis → « Mes signalements » : signalements d'outils aussi");
     }
 
     // Contributions (15/12) : proposer une question → relecture → crédit ; paquet partagé avec la communauté ; page « L'équipe ».

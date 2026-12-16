@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
+import { ToolReportButton } from "../components/ToolReportButton";
 import { Chips } from "../components/ui";
+import type { ToolItem } from "../api/reports";
 import { ZoomViewer } from "../components/ZoomViewer";
 import {
   DIG_CHAPTERS, DIG_CHAPTER_NAME, DIG_FIGURES, DIG_SOURCE, POINT_ITEMS, QUIZ_FIGURES, digLabel, digUrl, figureOf, isCoupe, organChoices, pointChoices,
@@ -89,7 +91,7 @@ function Atlas() {
   );
 }
 
-interface Round { key: string; answer: string; choices: string[]; view: (done: boolean) => ReactNode; after: ReactNode }
+interface Round { key: string; answer: string; choices: string[]; view: (done: boolean) => ReactNode; after: ReactNode; report: ToolItem }
 
 // Partie de quiz commune : 15 questions, choix puis « Valider », correction, score et « À revoir ».
 function Quiz({ title, make }: { title: string; make: (ch: Ch) => Round[] }) {
@@ -155,6 +157,7 @@ function Quiz({ title, make }: { title: string; make: (ch: Ch) => Round[] }) {
             <div className="ecg-body">
               <p className={ok ? "ecg-verdict ok" : "ecg-verdict bad"}>{ok ? "Bien vu !" : `Raté : c'était « ${q.answer} ».`}</p>
               {q.after}
+              <ToolReportButton item={q.report} />
             </div>
           )}
         </article>
@@ -169,6 +172,7 @@ const after = (f: DigFigure) => <p className="ecg-credit">{digLabel(f)} · {DIG_
 function makeCoupe(ch: Ch): Round[] {
   return shuffle(QUIZ_FIGURES.filter((f) => ch === "tout" || f.ch === ch)).slice(0, ROUNDS).map((f) => ({
     key: f.id, answer: f.org!, choices: organChoices(f), after: after(f),
+    report: { tool: "histodig", id: f.id, label: `${digLabel(f)} · organe : ${f.org}`, ue: "Appareil digestif" },
     view: () => <ZoomViewer src={digUrl(f.id)} w={f.w} h={f.h} alt="Coupe à reconnaître" className="hd-view hd-quiz" />,
   }));
 }
@@ -176,6 +180,7 @@ function makeCoupe(ch: Ch): Round[] {
 function makePointe(ch: Ch): Round[] {
   return shuffle(POINT_ITEMS.filter((it) => ch === "tout" || it.ch === ch)).slice(0, ROUNDS).map((it) => ({
     key: `${it.img.id}-${it.k}`, answer: it.pt.a, choices: pointChoices(it), after: after(figureOf(it.img.id)),
+    report: { tool: "histodig", id: `${it.img.id}#${it.k}`, label: `${it.img.title} · structure pointée : ${it.pt.a}`, ue: "Appareil digestif" },
     view: (done) => (
       <>
         <p className="muted small hd-sub">{it.img.title}</p>

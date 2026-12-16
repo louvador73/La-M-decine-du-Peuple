@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { ToolReportButton } from "../components/ToolReportButton";
 import { Chips } from "../components/ui";
 import {
   hitTarget, IMAGERIE_CASES, IMAGERIE_STRUCTURES, IMAGERIE_UE, imagerieAnswerUrl, imagerieQuizUrl, STRUCTURE_QUESTIONS,
@@ -15,6 +16,8 @@ const ROUNDS = 15;
 
 const casesFor = (ue: Ue) => IMAGERIE_CASES.filter((c) => ue === "tout" || c.ue === ue);
 const label = (c: ImagerieCase) => `${IMAGERIE_UE[c.ue]} · ${c.mod}`;
+// UE de l'image (nom du tag UE), pour les droits des rédacteurs qui traitent un signalement.
+const ueName = (u: ImagerieUe) => IMAGERIE_UE[u];
 
 // Zones de la bonne réponse, dessinées par-dessus l'image (mêmes proportions que l'image).
 function Zones({ c, point }: { c: ImagerieCase; point: [number, number] | null }) {
@@ -116,6 +119,7 @@ function StructureQuiz({ onAtlas }: { onAtlas: () => void }) {
             <Legend s={s} hl={k} />
             <p className="radio-caption">{s.caption}</p>
             <p className="ecg-credit">{s.source}</p>
+            <ToolReportButton item={{ tool: "imagerie", id: `${s.id}#${k}`, label: `${s.title} · repère : ${good}`, ue: ueName(s.ue) }} />
           </div>
         )}
       </article>
@@ -207,6 +211,7 @@ function Quiz({ onAtlas }: { onAtlas: () => void }) {
               <div className="histo-quiz-img"><img src={imagerieAnswerUrl(c)} alt={`${c.title} (flèches du cours)`} width={c.w} height={c.h} loading="lazy" /></div>
               <p className="radio-caption">{c.caption}</p>
               <p className="ecg-credit">Image du cours (flèches du prof) · {c.source}</p>
+              <ToolReportButton item={{ tool: "imagerie", id: c.id, label: `${c.mod} · ${c.title}`, ue: ueName(c.ue) }} />
             </div>
           )}
         </article>
@@ -252,6 +257,7 @@ function Atlas() {
                 <Legend s={s} />
                 <p className="small">{s.caption}</p>
                 <p className="ecg-credit">{s.source}</p>
+                <ToolReportButton item={{ tool: "imagerie", id: s.id, label: `${s.mod} · ${s.title}`, ue: ueName(s.ue) }} />
               </article>
             ))}
           </div>
@@ -268,6 +274,7 @@ function Atlas() {
                 <h3>{c.title}</h3>
                 <p className="small">{c.caption}</p>
                 <p className="ecg-credit">{c.source}</p>
+                <ToolReportButton item={{ tool: "imagerie", id: c.id, label: `${c.mod} · ${c.title}`, ue: ueName(c.ue) }} />
               </article>
             ))}
           </div>
