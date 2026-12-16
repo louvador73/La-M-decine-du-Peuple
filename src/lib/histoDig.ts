@@ -10,7 +10,7 @@ import data from "../data/histoDig.json";
 import { shuffle } from "./shuffle";
 
 export type DigChapter = "oeso_estomac" | "grele_colon" | "foie" | "glandes";
-export interface DigFigure { id: string; ch: DigChapter; n: number; t: string; cap: string; w: number; h: number; org?: string; labels?: number[][] }
+export interface DigFigure { id: string; ch: DigChapter; n: number; t: string; cap: string; w: number; h: number; org?: string; labels?: number[][]; organ: DigOrgan }
 export interface DigPoint { x: number; y: number; a: string }
 export interface DigPointImage { id: string; title: string; w: number; h: number; masks: number[][]; pts: DigPoint[] }
 
@@ -20,7 +20,28 @@ export const DIG_CHAPTERS: [DigChapter, string][] = [
 export const DIG_CHAPTER_NAME = Object.fromEntries(DIG_CHAPTERS) as Record<DigChapter, string>;
 export const DIG_SOURCE = "Cours d'histologie du SEPI 1 d'appareil digestif (Drive d'Amine)";
 
-export const DIG_FIGURES = data.figs as DigFigure[];
+// Organes (16/12, demande de Lounis : « différencie chaque organe, œsophage, estomac séparément ») : chaque figure est
+// rangée dans un organe d'après sa place dans le cours (numéro de figure dans l'identifiant « <cours>-<page>-<n> »).
+export type DigOrgan = "oesophage" | "estomac" | "grele" | "colon" | "foie" | "salivaires" | "vesicule" | "pancreas";
+export const DIG_ORGAN_LIST: [DigOrgan, string][] = [
+  ["oesophage", "Œsophage"], ["estomac", "Estomac"], ["grele", "Intestin grêle"], ["colon", "Côlon, rectum et anus"],
+  ["foie", "Foie"], ["salivaires", "Glandes salivaires"], ["vesicule", "Vésicule biliaire"], ["pancreas", "Pancréas"],
+];
+export const DIG_ORGAN_NAME = Object.fromEntries(DIG_ORGAN_LIST) as Record<DigOrgan, string>;
+
+/** Organe d'une figure : œsophage jusqu'à la ligne Z (figure 18), grêle jusqu'à la paroi musculaire (20), salivaires jusqu'à 10,
+ *  vésicule de 11 à 15, puis pancréas. */
+export function organOf(f: { id: string; ch: DigChapter }): DigOrgan {
+  const n = Number(f.id.split("-")[2]);
+  switch (f.ch) {
+    case "oeso_estomac": return n <= 18 ? "oesophage" : "estomac";
+    case "grele_colon": return n <= 20 ? "grele" : "colon";
+    case "foie": return "foie";
+    case "glandes": return n <= 10 ? "salivaires" : n <= 15 ? "vesicule" : "pancreas";
+  }
+}
+
+export const DIG_FIGURES = (data.figs as Omit<DigFigure, "organ">[]).map((f) => ({ ...f, organ: organOf(f) })) as DigFigure[];
 export const DIG_POINTS = data.points as DigPointImage[];
 export const digUrl = (id: string) => `/histo-dig/${id}.jpg`;
 export const digLabel = (f: DigFigure) => `${DIG_CHAPTER_NAME[f.ch]} · Figure ${f.n}`;
@@ -32,8 +53,11 @@ export const figureOf = (id: string) => BY_ID.get(id) ?? DIG_FIGURES.find((f) =>
 
 export const QUIZ_FIGURES = DIG_FIGURES.filter((f) => f.org);
 export const DIG_ORGANS = [...new Set(QUIZ_FIGURES.map((f) => f.org!))];
-export interface PointItem { img: DigPointImage; pt: DigPoint; k: number; ch: DigChapter }
-export const POINT_ITEMS: PointItem[] = DIG_POINTS.flatMap((img) => img.pts.map((pt, k) => ({ img, pt, k, ch: figureOf(img.id).ch })));
+export interface PointItem { img: DigPointImage; pt: DigPoint; k: number; ch: DigChapter; organ: DigOrgan }
+export const POINT_ITEMS: PointItem[] = DIG_POINTS.flatMap((img) => img.pts.map((pt, k) => ({ img, pt, k, ch: figureOf(img.id).ch, organ: figureOf(img.id).organ })));
+
+/** Filtre par organes : liste vide = tous. */
+export const inOrgans = (organs: DigOrgan[], o: DigOrgan) => organs.length === 0 || organs.includes(o);
 
 const chapterOfOrgan = (o: string) => QUIZ_FIGURES.find((f) => f.org === o)!.ch;
 

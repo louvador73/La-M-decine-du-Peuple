@@ -1110,6 +1110,18 @@ function check(cond, msg) {
       await hd.click(".ecg-choice >> nth=0"); await hd.click(".ecg-validate");
       await hd.waitForSelector("[data-testid=hd-mark] b");
       check(await hd.locator(".hd-occ").count() === 0, "histo dig : après la réponse, nom affiché et légendes du cours dévoilées");
+      // Filtre par organe (16/12) : œsophage et estomac séparés, plusieurs organes cochables.
+      check(await hd.locator("[data-testid=hd-organs] .chip").count() === 9, "histo dig : « Tous les organes » + 8 organes");
+      await hd.click("[data-testid=hd-organs] .chip:has-text('Œsophage')");
+      await hd.waitForSelector("[data-testid=hd-organs] .chip.on:has-text('Œsophage')");
+      const oeso = await hd.getAttribute("[data-quiz]", "data-quiz");
+      check(/^oeso_estomac-0\d\d-0(0\d|1[0-8])-/.test(oeso), "histo dig : « Œsophage » seul → repère d'une figure de l'œsophage (" + oeso + ")");
+      await hd.click("[data-testid=hd-organs] .chip:has-text('Estomac')");
+      check(await hd.locator("[data-testid=hd-organs] .chip.on").count() === 2, "histo dig : œsophage + estomac cochés ensemble");
+      await hd.click(".chip:has-text('Quiz : quelle coupe ?')");
+      await hd.click("[data-testid=hd-organs] .chip:has-text('Foie')");
+      await hd.waitForSelector("[data-testid=hd-single]");
+      check(true, "histo dig : un seul organe à réponse unique → message « ajoute un autre organe »");
       await hd.screenshot({ path: path.join(OUT, "17m-histo-dig-pointe.png") });
       await hd.close();
     }

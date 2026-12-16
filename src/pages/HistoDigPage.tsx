@@ -6,20 +6,38 @@ import { Chips } from "../components/ui";
 import type { ToolItem } from "../api/reports";
 import { ZoomViewer } from "../components/ZoomViewer";
 import {
-  DIG_CHAPTERS, DIG_CHAPTER_NAME, DIG_FIGURES, DIG_SOURCE, POINT_ITEMS, QUIZ_FIGURES, digLabel, digUrl, figureOf, isCoupe, organChoices, pointChoices,
-  type DigChapter, type DigFigure,
+  DIG_FIGURES, DIG_ORGAN_LIST, DIG_ORGAN_NAME, DIG_SOURCE, POINT_ITEMS, QUIZ_FIGURES, digLabel, digUrl, figureOf, inOrgans, isCoupe,
+  organChoices, pointChoices, type DigFigure, type DigOrgan,
 } from "../lib/histoDig";
 import { shuffle } from "../lib/shuffle";
 
 type Mode = "atlas" | "coupe" | "pointe";
 const MODES: [Mode, string][] = [["atlas", "Défiler les coupes"], ["coupe", "Quiz : quelle coupe ?"], ["pointe", "Quiz : élément pointé"]];
-type Ch = "tout" | DigChapter;
-const CHAPTERS: [Ch, string][] = [["tout", "Tous les cours"], ...DIG_CHAPTERS];
 const ROUNDS = 15;
 const store = {
   get: (k: string, d: string) => { try { return localStorage.getItem("lmdp-histo-dig." + k) ?? d; } catch { return d; } },
   set: (k: string, v: string) => { try { localStorage.setItem("lmdp-histo-dig." + k, v); } catch { /* navigation privée */ } },
 };
+
+// Filtre par organe (16/12, demande de Lounis) : « Tous » ou un ou plusieurs organes (touche un organe pour l'ajouter ou le retirer).
+// `count` : nombre de figures ou de questions de chaque organe ; un organe sans rien n'est pas proposé.
+function OrganFilter({ value, onChange, count }: { value: DigOrgan[]; onChange: (v: DigOrgan[]) => void; count: (o: DigOrgan) => number }) {
+  const options = DIG_ORGAN_LIST.filter(([o]) => count(o) > 0);
+  const toggle = (o: DigOrgan) => onChange(value.includes(o) ? value.filter((x) => x !== o) : DIG_ORGAN_LIST.map(([x]) => x).filter((x) => x === o || value.includes(x)));
+  return (
+    <div className="chips hd-organs" data-testid="hd-organs">
+      <button type="button" className={"chip" + (value.length === 0 ? " on" : "")} aria-pressed={value.length === 0} onClick={() => onChange([])}>Tous les organes</button>
+      {options.map(([o, label]) => (
+        <button key={o} type="button" className={"chip" + (value.includes(o) ? " on" : "")} aria-pressed={value.includes(o)} onClick={() => toggle(o)}>
+          {label} <span className="muted small">{count(o)}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+const ORGAN_IDS = new Set(DIG_ORGAN_LIST.map(([o]) => o));
+const readOrgans = () => store.get("organes", "").split(",").filter((o): o is DigOrgan => ORGAN_IDS.has(o as DigOrgan));
 
 /** Caches façon « Anki Image Occlusion » : un rectangle sur chaque légende de l'image, toucher pour la révéler. */
 function Occlusion({ labels, revealed, onReveal }: { labels: number[][]; revealed: Set<number>; onReveal: (k: number) => void }) {
@@ -32,13 +50,13 @@ function Occlusion({ labels, revealed, onReveal }: { labels: number[][]; reveale
 
 // Défiler les coupes : une figure en grand, zoomable, flèches / balayage / vignettes ; légendes de l'image cachables.
 function Atlas() {
-  const [ch, setCh] = useState<Ch>(() => store.get("ch", "tout") as Ch);
+  const [organs, setOrgans] = useState<DigOrgan[]>(readOrgans);
   const [all, setAll] = useState(() => store.get("tout", "0") === "1");
   const [hide, setHide] = useState(() => store.get("cacher", "0") === "1");
-  const list = useMemo(() => DIG_FIGURES.filter((f) => (ch === "tout" || f.ch === ch) && (all || isCoupe(f))), [ch, all]);
+  const list = useMemo(() => DIG_FIGURES.filter((f) => inOrgans(organs, f.organ) && (all || isCoupe(f))), [organs, all]);
   const [i, setI] = useState(0);
   const [revealed, setRevealed] = useState<Set<number>>(new Set());
-  useEffect(() => { setI(0); }, [ch, all]);
+  useEffect(() => { setI(0); }, [organs, all]);
   const f = list[Math.min(i, list.length - 1)];
   useEffect(() => { setRevealed(new Set()); }, [f, hide]);
   const go = (d: number) => setI((k) => (k + d + list.length) % list.length);
@@ -61,17 +79,18 @@ function Atlas() {
     document.querySelector(`.hd-thumbs [data-i="${i}"]`)?.scrollIntoView({ block: "nearest", inline: "center" });
     for (const n of [list[i + 1], list[i - 1]]) if (n) new Image().src = digUrl(n.id);
   }, [i, list]);
-  if (!f) return null;
+  if (!f) return <p className="muted">Aucune figure pour ce choix.</p>;
   return (
     <>
       <div className="histo-filters">
-        <Chips value={ch} onChange={(v) => { setCh(v); store.set("ch", v); }} options={CHAPTERS} />
+        <OrganFilter value={organs} onChange={(v) => { setOrgans(v); store.set("organes", v.join(",")); }}
+          count={(o) => DIG_FIGURES.filter((f) => f.organ === o && (all || isCoupe(f))).length} />
         <label className="histo-check"><input type="checkbox" checked={all} onChange={(e) => { setAll(e.target.checked); store.set("tout", e.target.checked ? "1" : "0"); }} /> Avec les schémas</label>
         <label className="histo-check"><input type="checkbox" checked={hide} onChange={toggleHide} data-testid="hd-hide" /> Cacher les légendes (touche un cache pour le révéler)</label>
       </div>
       <ZoomViewer key={f.id} src={digUrl(f.id)} w={f.w} h={f.h} alt={digLabel(f)} onSwipe={go} className="hd-view"
         top={<>
-          <span className="hd-count" data-testid="hd-count">{list.indexOf(f) + 1} / {list.length} · {DIG_CHAPTER_NAME[f.ch]}</span>
+          <span className="hd-count" data-testid="hd-count">{list.indexOf(f) + 1} / {list.length} · {DIG_ORGAN_NAME[f.organ]}</span>
           <button type="button" className="hd-nav prev" aria-label="Figure précédente" onClick={() => go(-1)}>‹</button>
           <button type="button" className="hd-nav next" aria-label="Figure suivante" onClick={() => go(1)}>›</button>
           {hide && labels.length > 0 && <button type="button" className="hd-reveal" onClick={() => setRevealed(allShown ? new Set() : new Set(labels.map((_, k) => k)))}>
@@ -94,16 +113,16 @@ function Atlas() {
 interface Round { key: string; answer: string; choices: string[]; view: (done: boolean) => ReactNode; after: ReactNode; report: ToolItem }
 
 // Partie de quiz commune : 15 questions, choix puis « Valider », correction, score et « À revoir ».
-function Quiz({ title, make }: { title: string; make: (ch: Ch) => Round[] }) {
-  const [ch, setCh] = useState<Ch>("tout");
+function Quiz({ title, make, count }: { title: string; make: (organs: DigOrgan[]) => Round[]; count: (o: DigOrgan) => number }) {
+  const [organs, setOrgans] = useState<DigOrgan[]>([]);
   const [game, setGame] = useState(0);
-  const rounds = useMemo(() => make(ch), [ch, game]); // eslint-disable-line react-hooks/exhaustive-deps
+  const rounds = useMemo(() => make(organs), [organs, game]); // eslint-disable-line react-hooks/exhaustive-deps
   const [i, setI] = useState(0);
   const [score, setScore] = useState(0);
   const [sel, setSel] = useState<string | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [missed, setMissed] = useState<string[]>([]);
-  const restart = (c = ch) => { setCh(c); setGame((g) => g + 1); setI(0); setScore(0); setSel(null); setPicked(null); setMissed([]); };
+  const restart = (o = organs) => { setOrgans(o); setGame((g) => g + 1); setI(0); setScore(0); setSel(null); setPicked(null); setMissed([]); };
   const q = rounds[i];
   const validate = (c: string | null) => {
     if (!c || picked || !q) return;
@@ -122,7 +141,13 @@ function Quiz({ title, make }: { title: string; make: (ch: Ch) => Round[] }) {
     return () => window.removeEventListener("keydown", key);
   }); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const head = <div className="histo-filters"><Chips value={ch} onChange={(c) => restart(c)} options={CHAPTERS} /></div>;
+  const single = rounds.length > 0 && new Set(rounds.map((r) => r.answer)).size === 1;
+  const head = (
+    <div className="histo-filters">
+      <OrganFilter value={organs} onChange={(o) => restart(o)} count={count} />
+      {single && <p className="muted small" data-testid="hd-single">Avec ce choix, la réponse est toujours la même : ajoute un autre organe pour que le quiz ait du sens.</p>}
+    </div>
+  );
   if (!q) {
     return (
       <>
@@ -169,16 +194,16 @@ function Quiz({ title, make }: { title: string; make: (ch: Ch) => Round[] }) {
 
 const after = (f: DigFigure) => <p className="ecg-credit">{digLabel(f)} · {DIG_SOURCE}</p>;
 
-function makeCoupe(ch: Ch): Round[] {
-  return shuffle(QUIZ_FIGURES.filter((f) => ch === "tout" || f.ch === ch)).slice(0, ROUNDS).map((f) => ({
+function makeCoupe(organs: DigOrgan[]): Round[] {
+  return shuffle(QUIZ_FIGURES.filter((f) => inOrgans(organs, f.organ))).slice(0, ROUNDS).map((f) => ({
     key: f.id, answer: f.org!, choices: organChoices(f), after: after(f),
     report: { tool: "histodig", id: f.id, label: `${digLabel(f)} · organe : ${f.org}`, ue: "Appareil digestif" },
     view: () => <ZoomViewer src={digUrl(f.id)} w={f.w} h={f.h} alt="Coupe à reconnaître" className="hd-view hd-quiz" />,
   }));
 }
 
-function makePointe(ch: Ch): Round[] {
-  return shuffle(POINT_ITEMS.filter((it) => ch === "tout" || it.ch === ch)).slice(0, ROUNDS).map((it) => ({
+function makePointe(organs: DigOrgan[]): Round[] {
+  return shuffle(POINT_ITEMS.filter((it) => inOrgans(organs, it.organ))).slice(0, ROUNDS).map((it) => ({
     key: `${it.img.id}-${it.k}`, answer: it.pt.a, choices: pointChoices(it), after: after(figureOf(it.img.id)),
     report: { tool: "histodig", id: `${it.img.id}#${it.k}`, label: `${it.img.title} · structure pointée : ${it.pt.a}`, ue: "Appareil digestif" },
     view: (done) => (
@@ -217,8 +242,10 @@ export function HistoDigPage() {
         {mode === "pointe" && `Quelle structure est pointée ? Les légendes de l'image sont cachées jusqu'à ta réponse. ${ROUNDS} questions par partie.`}
       </p>
       {mode === "atlas" && <Atlas />}
-      {mode === "coupe" && <Quiz key="coupe" title="De quel organe provient cette coupe ?" make={makeCoupe} />}
-      {mode === "pointe" && <Quiz key="pointe" title="Quelle est la structure pointée ?" make={makePointe} />}
+      {mode === "coupe" && <Quiz key="coupe" title="De quel organe provient cette coupe ?" make={makeCoupe}
+        count={(o) => QUIZ_FIGURES.filter((f) => f.organ === o).length} />}
+      {mode === "pointe" && <Quiz key="pointe" title="Quelle est la structure pointée ?" make={makePointe}
+        count={(o) => POINT_ITEMS.filter((it) => it.organ === o).length} />}
     </>
   );
 }
