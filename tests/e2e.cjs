@@ -1692,6 +1692,16 @@ function check(cond, msg) {
       check(!(await page.isVisible(".pass-zone")), "P2 : pas de pass Hémato vs Pneumo (réservé aux D1), le Parcours à la place");
       // Soutenir : le site est gratuit pour les P2, mais ils peuvent faire un don (lien « 💚 Don » et carte sur l'accueil).
       await page.goto(`${BASE}/`);
+      // Bonne chance pour les partiels du 17/12 (16/12) : message puis coffre de bonne chance, avant la carte de don.
+      if (Date.now() < Date.parse("2026-12-18T00:00:00+01:00")) {
+        await page.waitForSelector("[data-testid=p2-luck-card]:has-text('InshAllah')");
+        const luck = backend.db.chests.filter((c) => c.source === "cadeau-partiels-p2-2026-12");
+        check(luck.length === 1, "P2 : message de bonne chance et coffre de bonne chance des partiels");
+        await page.click("[data-testid=p2-luck-card] button");
+        check(!(await page.isVisible("[data-testid=p2-luck-card]")), "P2 : le message de bonne chance se ferme");
+        for (const c of luck) c.opened_at = new Date().toISOString();
+        await page.reload();
+      }
       await page.waitForSelector("[data-testid=p2-don-card]");
       check(await page.isVisible("[data-p2-don-link]:has-text('Don')"), "P2 : lien « 💚 Don » visible en haut sur téléphone");
       await page.click("[data-testid=p2-don-card] a.btn");

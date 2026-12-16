@@ -233,6 +233,7 @@ export function HomePage() {
 
       {/* Une seule annonce à la fois : la première affichée cache les suivantes (CSS .home-notices). */}
       <div className="home-notices">
+        {profile && access.info?.exempt === "p2" && Date.now() < P2_LUCK_UNTIL && <P2GoodLuckCard userId={profile.id} />}
         {examDone !== null && !freeYear && <AfterExamCard examAt={examDone} />}
         {profile && <ReportThanks userId={profile.id} />}
         {chests.data && <ChestCard chests={chests.data} onOpened={() => { chests.reload(); daily.reload(); }} />}
@@ -423,6 +424,38 @@ function WelcomePack({ equipped }: { equipped: boolean }) {
 // Cadre « Soutien » reçu après un don (offert par un admin) : remerciement sur l'accueil, une fois par compte (navigateur).
 // P2 (accès gratuit) : invitation discrète à faire un don (05/12, des P2 ne trouvaient pas comment donner).
 // Masquable pour de bon (navigateur) ; disparaît d'elle-même après un don.
+// Message de bonne chance aux P2 Med avant les partiels du jeudi 17/12 (16/12, demande de Lounis),
+// affiché jusqu'au vendredi 18/12 0 h (Paris). Le coffre de bonne chance est créé par sync_chests().
+const P2_LUCK_UNTIL = Date.parse("2026-12-18T00:00:00+01:00");
+
+function P2GoodLuckCard({ userId }: { userId: string }) {
+  const key = `lmdp-p2-bonne-chance-2026-12.${userId}`;
+  const [hidden, setHidden] = useState(() => {
+    try { return localStorage.getItem(key) === "1"; } catch { return false; }
+  });
+  if (hidden) return null;
+  const close = () => {
+    try { localStorage.setItem(key, "1"); } catch { /* stockage indisponible */ }
+    setHidden(true);
+  };
+  return (
+    <section className="card welcome-pack supporter-gift" data-testid="p2-luck-card">
+      <span className="welcome-emblem" aria-hidden="true" style={{ fontSize: 44, lineHeight: 1 }}>🍀</span>
+      <div className="welcome-text">
+        <strong>Bon partiel les P2 !</strong>
+        <span className="muted small">
+          Toute l'équipe LMDP vous souhaite bonne chance. InshAllah vous réussissez, si Dieu le veut ! On espère que le site vous a servi.
+          Pensez à faire une pause après le partiel. Et à la fin de la semaine, on ajoute l'<strong>ANATOMIE</strong> sous forme de jeu vidéo !!
+          En attendant, un coffre de bonne chance vous attend 🎁
+        </span>
+      </div>
+      <div className="welcome-actions">
+        <button type="button" className="btn primary" onClick={close}>Ouvrir mon coffre 🎁</button>
+      </div>
+    </section>
+  );
+}
+
 function P2DonCard({ userId }: { userId: string }) {
   const key = `lmdp-p2-don-vu.${userId}`;
   const [hidden, setHidden] = useState(() => {

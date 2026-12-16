@@ -233,6 +233,12 @@ function createBackend() {
     sync_chests: (me) => {
       SOCIAL.claim_level_rewards(me);
       SOCIAL.claim_daily_chest(me);
+      // Coffre de bonne chance des P2 Med pour les partiels du 17/12 (comme la migration 20261216000000).
+      const promo = db.promos.find((x) => x.id === db.profiles.find((p) => p.id === me)?.promo_id);
+      if (promo?.level === "P2" && Date.now() < Date.parse("2026-12-18T00:00:00+01:00")
+        && !db.chests.some((c) => c.user_id === me && c.source === "cadeau-partiels-p2-2026-12")) {
+        db.chests.push({ id: randomUUID(), user_id: me, kind: "gift", source: "cadeau-partiels-p2-2026-12", title: "Coffre de bonne chance pour les partiels", level: null, rarity: null, created_at: new Date().toISOString(), opened_at: null, reward: null });
+      }
       return db.chests.filter((c) => c.user_id === me && !c.opened_at);
     },
     // Ouverture : contenu fixe pour des tests reproductibles (pièces du niveau, ou 10 pour le coffre du jour) ;
