@@ -17,6 +17,7 @@ import { LevelBadge, TitleChip } from "../components/Cosmetics";
 import { AchievementBadge } from "../components/AchievementBadge";
 import { Celebration } from "../components/Celebrate";
 import { InstallApp } from "../components/InstallApp";
+import { ReportThanks } from "../components/ReportThanks";
 import { NewsButton, NewsPanel, seenNewsDate } from "../components/NewsBanner";
 import { StreakCard, StreakChip } from "../components/StreakCard";
 import { Emblem } from "../components/Emblems";
@@ -233,6 +234,7 @@ export function HomePage() {
       {/* Une seule annonce à la fois : la première affichée cache les suivantes (CSS .home-notices). */}
       <div className="home-notices">
         {examDone !== null && !freeYear && <AfterExamCard examAt={examDone} />}
+        {profile && <ReportThanks userId={profile.id} />}
         {chests.data && <ChestCard chests={chests.data} onOpened={() => { chests.reload(); daily.reload(); }} />}
         {profile && wallet.owned.has("cadre-soutien") && (
           <SupporterGift userId={profile.id} equipped={equipped.frame?.id === "cadre-soutien"} onEquipped={() => daily.reload()} />

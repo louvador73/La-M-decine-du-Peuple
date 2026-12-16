@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { FEEDBACK_KINDS, FEEDBACK_STATUSES, markRepliesSeen, myFeedback, repliesSeenAt, replyTime, sendFeedback, type FeedbackKind } from "../api/feedback";
 import { useAuth } from "../auth/AuthProvider";
+import { myReports, REPORT_REASONS } from "../api/reports";
 import { Empty, ErrorBox, Spinner } from "../components/ui";
 import { useAsync } from "../lib/useAsync";
 import { useSiteName } from "../lib/filiere";
@@ -21,6 +22,11 @@ export function FeedbackPage() {
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const reports = useAsync(() => (profile ? myReports() : Promise.resolve([])), [profile?.id]);
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash === "#signalements" && reports.data) document.getElementById("signalements")?.scrollIntoView({ block: "start" });
+  }, [hash, reports.data]);
   const mine = useAsync(() => (profile ? myFeedback(profile.id) : Promise.resolve([])), [profile?.id, sent]);
   // Réponses de l'équipe : « Nouvelle » tant qu'elles n'ont pas été vues sur cette page, puis la pastille du bouton Avis s'éteint.
   const [seenBefore] = useState(() => (profile ? repliesSeenAt(profile.id) : 0));
@@ -113,6 +119,31 @@ export function FeedbackPage() {
           ))}
         </ul>
       )}
+
+      <h2 className="support-h2" id="signalements">Mes signalements</h2>
+      <p className="muted small">Les QCM que tu as signalés après une correction. Chaque erreur corrigée grâce à toi te rapporte 10 pièces 🪙.</p>
+      {reports.error ? <ErrorBox message={reports.error} /> : !reports.data ? <Spinner /> : reports.data.length === 0 ? (
+        <Empty>Tu n'as pas encore signalé de QCM. Une erreur dans une correction ? Bouton « Signaler ce QCM » sous la correction.</Empty>
+      ) : (
+        <ul className="report-list" data-testid="my-reports">
+          {reports.data.map((r) => (
+            <li key={r.id} className="report-item">
+              <div className="report-reasons">
+                {r.ue && <span className="tag">{r.ue}</span>}
+                <span className="tag">{REASON_LABEL.get(r.reason)}</span>
+                <span className={"tag report-status-" + r.status}>{REPORT_STATUS[r.status]}</span>
+                {r.coins ? <span className="tag new-reply">+{r.coins} pièces</span> : null}
+                <span className="muted small">{new Date(r.created_at).toLocaleDateString("fr-FR")}</span>
+              </div>
+              <p className="report-comment">{r.stem}{r.stem.length >= 160 ? "…" : ""}</p>
+              {r.comment && <p className="muted small">Ta remarque : {r.comment}</p>}
+            </li>
+          ))}
+        </ul>
+      )}
     </>
   );
 }
+
+const REASON_LABEL = new Map(REPORT_REASONS);
+const REPORT_STATUS = { ouvert: "⏳ En cours de vérification", corrige: "✅ Corrigé, merci !", rejete: "Vérifié : pas d'erreur retenue" } as const;

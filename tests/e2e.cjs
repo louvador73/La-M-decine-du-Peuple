@@ -1386,6 +1386,8 @@ function check(cond, msg) {
     await page.click("text=Marquer corrigé");
     await page.waitForSelector("text=Aucun signalement à traiter");
     check(backend.db.question_reports[0].status === "corrige", "signalement marqué corrigé");
+    check(backend.db.bonuses.some((b) => b.user_id === backend.db.question_reports[0].user_id && b.id === `signalement-${backend.db.question_reports[0].id}` && b.coins === 10),
+      "signalement corrigé : 10 pièces pour son auteur");
     // Retours des inscrits : vus et traités par le rédacteur (envoyés plus loin par un étudiant)
     backend.db.feedback.push({ id: "fb-test", user_id: backend.db.question_reports[0].user_id, kind: "bug", message: "Le classement ne charge pas", page: "Classement", contact_email: "etu@test.fr", status: "nouveau", created_at: new Date().toISOString() });
     await page.click(".tabs >> text=Retours");
@@ -2367,6 +2369,23 @@ function check(cond, msg) {
       await page.waitForFunction(() => !document.body.textContent.includes("SEPI 4 test"));
       check(!backend.db.flash_decks.some((d) => d.title === "SEPI 4 test") && backend.db.flash_logs.length >= logs0 + 3,
         "supprimer son paquet : cartes retirées, XP gardée");
+    }
+
+    // Signalements suivis (15/12) : un QCM que j'ai signalé est corrigé → « merci » sur l'accueil et « Mes signalements ».
+    {
+      const me = backend.db.profiles.find((x) => x.username === "karim");
+      const q = backend.db.questions.find((x) => !x.case_id);
+      const rid = require("crypto").randomUUID();
+      const now = new Date().toISOString();
+      backend.db.question_reports.push({ id: rid, question_id: q.id, user_id: me.id, reason: "correction", comment: "Item C faux", status: "corrige", created_at: now, resolved_at: now });
+      backend.db.bonuses.push({ user_id: me.id, id: `signalement-${rid}`, label: "Merci pour ton signalement", coins: 10, created_at: now });
+      await page.evaluate((id) => localStorage.removeItem(`lmdp-signalements-merci.${id}`), me.id);
+      await page.goto(`${BASE}/`);
+      await page.waitForSelector("[data-testid=report-thanks]", { state: "attached" });
+      check((await page.textContent("[data-testid=report-thanks]")).includes("+10 pièces"), "accueil : « Ta correction a été prise en compte, merci ! » avec les pièces");
+      await page.goto(`${BASE}/retours#signalements`);
+      await page.waitForSelector("[data-testid=my-reports] .report-item:has-text('Corrigé, merci')");
+      check(await page.isVisible("[data-testid=my-reports] .tag:has-text('+10 pièces')"), "Avis → « Mes signalements » : statut et pièces");
     }
 
     // Contributions (15/12) : proposer une question → relecture → crédit ; paquet partagé avec la communauté ; page « L'équipe ».

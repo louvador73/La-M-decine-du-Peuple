@@ -9,7 +9,7 @@ export function ReportButton({ questionId }: { questionId: string }) {
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState<string | null>(null);
 
-  if (state === "sent") return <p className="report-done">Merci, c'est noté : un rédacteur va vérifier ce QCM. Il est retiré de tes prochaines sessions et de ton ancrage le temps de le corriger.</p>;
+  if (state === "sent") return <p className="report-done">Merci, c'est noté : un rédacteur va vérifier ce QCM. Il est retiré de tes prochaines sessions et de ton ancrage le temps de le corriger. S'il y avait bien une erreur, tu reçois 10 pièces 🪙 (suivi dans Avis → « Mes signalements »).</p>;
   if (!open) return <button type="button" className="link report-link" onClick={() => setOpen(true)}>⚑ Signaler ce QCM</button>;
 
   async function send() {

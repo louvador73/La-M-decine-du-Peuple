@@ -46,3 +46,22 @@ export async function resolveReports(ids: string[], status: Exclude<ReportStatus
   must(await supabase.from("question_reports").update({ status, resolved_at: new Date().toISOString() }).in("id", ids));
   invalidate(LIBRARY);
 }
+
+// Suivi de mes signalements (migration 20261215110000_report_thanks.sql) : un signalement corrigé rapporte 10 pièces.
+export interface MyReport {
+  id: string; question_id: string; reason: ReportReason; comment: string | null; status: ReportStatus;
+  created_at: string; resolved_at: string | null; stem: string; ue: string | null; coins: number | null;
+}
+
+export async function myReports(): Promise<MyReport[]> {
+  return (must(await supabase.rpc("my_reports")) ?? []) as MyReport[];
+}
+
+/** Dernier signalement corrigé déjà « remercié » sur cet appareil (date de correction, en ms). */
+const thanksKey = (userId: string) => `lmdp-signalements-merci.${userId}`;
+export function thanksSeenAt(userId: string): number {
+  try { return Number(localStorage.getItem(thanksKey(userId)) || 0); } catch { return 0; }
+}
+export function markThanksSeen(userId: string, at: number): void {
+  try { localStorage.setItem(thanksKey(userId), String(at)); } catch { /* stockage indisponible */ }
+}
