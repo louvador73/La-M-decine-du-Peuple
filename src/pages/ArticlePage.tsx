@@ -4,6 +4,7 @@ import * as pdfjs from "pdfjs-dist";
 import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import "pdfjs-dist/web/pdf_viewer.css";
 import { privateFileUrl } from "../api/sheets";
+import { PDF_OPTIONS } from "../lib/sheetText";
 import { addVocab, listVocab } from "../api/vocab";
 import { ErrorBox, Spinner } from "../components/ui";
 import { extractAbbreviations, findAbbrev, type Abbrev } from "../lib/abbrev";
@@ -65,7 +66,7 @@ export function ArticlePage() {
         if (cancelled) return;
         setPdfUrl(url);
         const bytes = await fetch(url).then((r) => { if (!r.ok) throw new Error("Article introuvable"); return r.arrayBuffer(); });
-        const doc = await pdfjs.getDocument({ data: new Uint8Array(bytes) }).promise;
+        const doc = await pdfjs.getDocument({ data: new Uint8Array(bytes), ...PDF_OPTIONS }).promise;
         const box = pagesRef.current!;
         box.innerHTML = "";
         setLoading(false);

@@ -22,8 +22,16 @@ export async function loadSheetPdf(sheet: CourseSheet): Promise<pdfjs.PDFDocumen
   }
   const res = await fetch(url);
   if (!res.ok) throw new Error(res.status === 400 || res.status === 403 ? "reservee" : "Fiche introuvable");
-  return pdfjs.getDocument({ data: new Uint8Array(await res.arrayBuffer()) }).promise;
+  return pdfjs.getDocument({ data: new Uint8Array(await res.arrayBuffer()), ...PDF_OPTIONS }).promise;
 }
+
+/** Fichiers annexes de pdf.js servis par le site (vite.config.ts) : images JPEG 2000 / JBIG2, polices standard, CMaps. */
+export const PDF_OPTIONS = {
+  wasmUrl: "/pdfjs/wasm/",
+  standardFontDataUrl: "/pdfjs/standard_fonts/",
+  cMapUrl: "/pdfjs/cmaps/",
+  cMapPacked: true,
+};
 
 export async function pdfPageTexts(doc: pdfjs.PDFDocumentProxy, sheetId: string): Promise<PageText[]> {
   const out: PageText[] = [];
@@ -40,7 +48,14 @@ export async function pdfPageTexts(doc: pdfjs.PDFDocumentProxy, sheetId: string)
 export async function sheetPageTexts(sheet: CourseSheet, doc?: pdfjs.PDFDocumentProxy): Promise<PageText[]> {
   const cached = await getPersisted<PageText[]>(textKey(sheet), TEXT_TTL);
   if (cached) return cached;
-  const pages = await pdfPageTexts(doc ?? await loadSheetPdf(sheet), sheet.id);
-  await setPersisted(textKey(sheet), pages);
-  return pages;
+  // Un PDF ouvert seulement pour lire son texte est refermé aussitôt : plusieurs diaporamas de 5 à 12 Mo gardés
+  // en mémoire faisaient échouer l'affichage de la page ensuite (surtout sur téléphone).
+  const own = doc ? null : await loadSheetPdf(sheet);
+  try {
+    const pages = await pdfPageTexts(doc ?? own!, sheet.id);
+    await setPersisted(textKey(sheet), pages);
+    return pages;
+  } finally {
+    own?.destroy().catch(() => undefined);
+  }
 }

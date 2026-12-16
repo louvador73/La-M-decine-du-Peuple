@@ -1,5 +1,6 @@
-import { lazy, useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { HessGate } from "./components/Hess";
+import { Spinner } from "./components/ui";
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { AuthProvider, useAuth } from "./auth/AuthProvider";
 import { useApplyFiliere } from "./lib/filiere";
@@ -61,6 +62,7 @@ const MePage = lazy(() => import("./pages/MePage"));
 const ProposePage = lazy(() => import("./pages/ProposePage").then((m) => ({ default: m.ProposePage })));
 const TeamPage = lazy(() => import("./pages/TeamPage").then((m) => ({ default: m.TeamPage })));
 const ProposalsAdmin = lazy(() => import("./admin/ProposalsAdmin").then((m) => ({ default: m.ProposalsAdmin })));
+const CourseLookupPage = lazy(() => import("./components/CourseLookup"));
 const SupportPage = lazy(() => import("./pages/SupportPage").then((m) => ({ default: m.SupportPage })));
 
 // Préchargement (25/11) : une fois l'accueil affiché, le navigateur télécharge les autres pages pendant qu'il ne fait rien,
@@ -169,6 +171,8 @@ export function App() {
         <Routes>
           <Route path="rejoindre/:code" element={<SignupPage />} />
           <Route element={<Gate />}>
+            {/* Revoir dans le cours : page seule, ouverte dans un nouvel onglet depuis la correction (16/12). */}
+            <Route path="cours/qcm/:id" element={<Suspense fallback={<Spinner />}><CourseLookupPage /></Suspense>} />
             <Route element={<Layout />}>
               <Route index element={<HomePage />} />
               {/* Pass de combat : la voie gratuite est ouverte à tous, Mode Hess compris. */}

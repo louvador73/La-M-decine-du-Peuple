@@ -1664,16 +1664,17 @@ function check(cond, msg) {
         await page.click(".opt[data-key='B']");
         await page.click("button:has-text('Valider')");
         await page.waitForSelector("[data-testid=course-link]");
-        await page.click("[data-testid=course-link]");
-        await page.waitForSelector("[data-testid=course-lookup] .cl-page canvas", { timeout: 20000 });
-        check(await page.getAttribute(".cl-page", "data-page") === "3" && (await page.textContent(".cl-where")).includes("Physiologie de l'estomac"),
+        check(await page.getAttribute("[data-testid=course-link]", "target") === "_blank", "revoir dans le cours : s'ouvre dans un nouvel onglet");
+        const [coursTab] = await Promise.all([page.context().waitForEvent("page"), page.click("[data-testid=course-link]")]);
+        await coursTab.waitForSelector("[data-testid=course-lookup] .cl-page canvas", { timeout: 20000 });
+        check(await coursTab.getAttribute(".cl-page", "data-page") === "3" && (await coursTab.textContent(".cl-where")).includes("Physiologie de l'estomac"),
           "revoir dans le cours : la fiche du chapitre s'ouvre à la page de la sécrétion acide (p. 3)");
-        await shot("21e-revoir-cours");
-        await page.click(".cl-nav button:has-text('Suivante')");
-        await page.waitForSelector(".cl-page[data-page='4'] canvas");
+        await coursTab.screenshot({ path: path.join(OUT, "21e-revoir-cours.png"), fullPage: true });
+        await coursTab.click(".cl-nav button:has-text('Suivante')");
+        await coursTab.waitForSelector(".cl-page[data-page='4'] canvas");
         check(true, "revoir dans le cours : page suivante");
-        await page.click("[data-testid=course-lookup-close]");
-        check(await page.isVisible(".feedback") && !(await page.isVisible(".cl-overlay")), "revoir dans le cours : fermer revient à la correction");
+        await coursTab.close();
+        check(await page.isVisible(".feedback"), "revoir dans le cours : la correction reste ouverte dans le premier onglet");
         await page.goto(`${BASE}/libre`);
       }
       await shot("21b-p2-entrainement");

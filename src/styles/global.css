@@ -2461,9 +2461,8 @@ button.train-case { width: 100%; text-align: left; font: inherit; cursor: pointe
 @media (max-width: 600px) { .hd-view { min-height: 52dvh; } .hd-nav { width: 40px; height: 48px; } }
 
 /* ---------- Revoir dans le cours (12/12) : src/components/CourseLookup.tsx ---------- */
-.btn.course-link { display: flex; width: fit-content; margin: 18px auto 0 0; gap: 6px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-color: transparent; }
-body.cl-open { overflow: hidden; }
-.cl-overlay { position: fixed; inset: 0; z-index: 90; overflow-y: auto; background: var(--bg); -webkit-overflow-scrolling: touch; }
+.btn.course-link { display: flex; width: fit-content; text-decoration: none; margin: 18px auto 0 0; gap: 6px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-color: transparent; }
+.cl-pagewrap { min-height: 100dvh; background: var(--bg); }
 .cl-bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; background: var(--surface); border-bottom: 1px solid var(--line); }
 .cl-bar-title { font-weight: 800; color: var(--accent); }
 .cl-body { max-width: 1000px; margin: 0 auto; padding: 16px 12px calc(40px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; }
@@ -2478,6 +2477,9 @@ body.cl-open { overflow: hidden; }
 .cl-others h3 { margin: 6px 0 8px; font-size: 15px; }
 .cl-whole { align-self: flex-start; }
 .cl-note { font-size: 13px; }
+.cl-fallback { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px; }
+.cl-fallback p { margin: 0; }
+.cl-detail { font-size: 12px; }
 
 /* Choix de la quête façon jeu vidéo (QuestPicker, 12/12) : ouvert par « Commencer » sur l'écran de chargement. */
 body.qp-open { overflow: hidden; }

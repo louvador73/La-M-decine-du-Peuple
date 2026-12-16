@@ -1,8 +1,8 @@
-// « 📄 Revoir dans le cours » (12/12, demande de Lounis) : panneau plein écran ouvert depuis la correction d'un QCM de dig
-// ou de loco (par-dessus la session, qui reste en place). Cherche dans les fiches de cours la page qui traite du QCM
+// « 📄 Revoir dans le cours » (12/12, demande de Lounis) : page /cours/qcm/<id>, ouverte dans un nouvel onglet depuis la
+// correction d'un QCM de dig ou de loco (16/12 ; avant, panneau par-dessus la session). Cherche dans les fiches de cours la page qui traite du QCM
 // (src/lib/sheetMatch.ts) et l'affiche, avec les pages voisines et les autres passages possibles. Chargé à la demande (pdf.js).
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import { getQuestionsByIds, listTags } from "../api/content";
 import { listSheets, sheetUrl } from "../api/sheets";
@@ -21,20 +21,23 @@ interface Found {
   tried: number;
 }
 
-export default function CourseLookup({ questionId, onClose }: { questionId: string; onClose: () => void }) {
-  useEffect(() => {
-    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    window.addEventListener("keydown", esc);
-    document.body.classList.add("cl-open");
-    return () => { window.removeEventListener("keydown", esc); document.body.classList.remove("cl-open"); };
-  }, [onClose]);
+// Page à part (16/12, demande de Lounis : des P2 trouvaient le panneau peu pratique) : /cours/qcm/<id>, ouverte dans un
+// nouvel onglet depuis la correction, pour garder la session de QCM intacte dans le premier.
+export default function CourseLookupPage() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  useEffect(() => { document.title = "Revoir dans le cours · La Médecine du Peuple"; }, []);
+  const close = () => {
+    window.close(); // ferme l'onglet ouvert depuis la correction ; sinon, retour à S'entraîner
+    setTimeout(() => { if (!window.closed) navigate("/libre"); }, 150);
+  };
   return (
-    <div className="cl-overlay" role="dialog" aria-modal="true" aria-label="Revoir dans le cours">
+    <div className="cl-pagewrap">
       <div className="cl-bar">
         <span className="cl-bar-title">📄 Revoir dans le cours</span>
-        <button type="button" className="btn" onClick={onClose} data-testid="course-lookup-close">✕ Fermer</button>
+        <button type="button" className="btn" onClick={close} data-testid="course-lookup-close">✕ Fermer</button>
       </div>
-      <Lookup questionId={questionId} />
+      {id ? <Lookup questionId={id} /> : null}
     </div>
   );
 }
@@ -130,7 +133,7 @@ function Lookup({ questionId }: { questionId: string }) {
                   const on = h.sheetId === view.sheetId && h.page === view.page;
                   return (
                     <button key={`${h.sheetId}-${h.page}`} type="button" className={"chip" + (on ? " on" : "")}
-                      onClick={(e) => { setView({ sheetId: h.sheetId, page: h.page }); e.currentTarget.closest(".cl-overlay")?.scrollTo({ top: 0, behavior: "smooth" }); }}>
+                      onClick={() => { setView({ sheetId: h.sheetId, page: h.page }); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
                       {s && found.hits.some((x) => x.sheetId !== h.sheetId) ? `${shortTitle(s.title)} · ` : ""}p. {h.page}
                     </button>
                   );
@@ -158,41 +161,71 @@ function OpenWhole({ sheet, page }: { sheet: CourseSheet; page: number }) {
 }
 
 // Une page du PDF, à la largeur de l'écran, avec page précédente / suivante.
+// Si le dessin échoue (fiche lourde, mémoire du téléphone), on réessaie en plus basse résolution avec le PDF rouvert,
+// puis on propose d'ouvrir la page dans le lecteur PDF du navigateur.
 function PdfPage({ sheet, page, docs, onPage }: { sheet: CourseSheet; page: number; docs: Map<string, PDFDocumentProxy>; onPage: (n: number) => void }) {
   const box = useRef<HTMLDivElement>(null);
   const [count, setCount] = useState(0);
   const [state, setState] = useState<"loading" | "ok" | "reserved" | "error">("loading");
+  const [detail, setDetail] = useState("");
 
   useEffect(() => {
     let cancelled = false;
     setState("loading");
+    const draw = async (sharp: boolean) => {
+      let doc = docs.get(sheet.id);
+      if (!doc) {
+        doc = await loadSheetPdf(sheet);
+        if (cancelled) { doc.destroy().catch(() => undefined); return; }
+        // Une seule fiche gardée ouverte à la fois : les autres sont refermées pour libérer la mémoire.
+        for (const [id, d] of docs) if (id !== sheet.id) { d.destroy().catch(() => undefined); docs.delete(id); }
+        docs.set(sheet.id, doc);
+        sheetPageTexts(sheet, doc).catch(() => undefined); // garde le texte si ce n'était pas déjà fait
+      }
+      setCount(doc.numPages);
+      const p = await doc.getPage(Math.min(page, doc.numPages));
+      const el = box.current;
+      if (!el || cancelled) return;
+      const base = p.getViewport({ scale: 1 });
+      const width = Math.min(el.parentElement?.clientWidth || 800, 1000);
+      const dpr = sharp ? Math.min(window.devicePixelRatio || 1, 2) : 1;
+      // Garde le canevas sous ~8 millions de pixels (limite des navigateurs mobiles).
+      let scale = (width / base.width) * dpr;
+      const px = base.width * base.height * scale * scale;
+      if (px > 8e6) scale *= Math.sqrt(8e6 / px);
+      const viewport = p.getViewport({ scale });
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.floor(viewport.width);
+      canvas.height = Math.floor(viewport.height);
+      canvas.style.width = `${width}px`;
+      canvas.setAttribute("aria-label", `${sheet.title}, page ${page}`);
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("Canevas indisponible");
+      await p.render({ canvas, canvasContext: ctx, viewport }).promise;
+      p.cleanup();
+      if (cancelled) return;
+      el.replaceChildren(canvas);
+      setState("ok");
+    };
     (async () => {
       try {
-        let doc = docs.get(sheet.id);
-        if (!doc) {
-          doc = await loadSheetPdf(sheet);
-          docs.set(sheet.id, doc);
-          sheetPageTexts(sheet, doc).catch(() => undefined); // garde le texte si ce n'était pas déjà fait
-        }
-        if (cancelled) return;
-        setCount(doc.numPages);
-        const p = await doc.getPage(Math.min(page, doc.numPages));
-        const el = box.current!;
-        const base = p.getViewport({ scale: 1 });
-        const width = Math.min(el.parentElement?.clientWidth || 800, 1000);
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const viewport = p.getViewport({ scale: (width / base.width) * dpr });
-        const canvas = document.createElement("canvas");
-        canvas.width = viewport.width;
-        canvas.height = viewport.height;
-        canvas.style.width = `${viewport.width / dpr}px`;
-        canvas.setAttribute("aria-label", `${sheet.title}, page ${page}`);
-        await p.render({ canvas, canvasContext: canvas.getContext("2d")!, viewport }).promise;
-        if (cancelled) return;
-        el.replaceChildren(canvas);
-        setState("ok");
+        await draw(true);
       } catch (e) {
-        if (!cancelled) setState((e as Error).message === "reservee" ? "reserved" : "error");
+        if (cancelled) return;
+        if ((e as Error).message === "reservee") { setState("reserved"); return; }
+        console.error("Revoir dans le cours : 1er essai", sheet.file_path, page, e);
+        // 2e essai : PDF rouvert, résolution normale.
+        const old = docs.get(sheet.id);
+        docs.delete(sheet.id);
+        old?.destroy().catch(() => undefined);
+        try {
+          await draw(false);
+        } catch (e2) {
+          if (cancelled) return;
+          console.error("Revoir dans le cours : 2e essai", sheet.file_path, page, e2);
+          setDetail((e2 as Error).message || String(e2));
+          setState((e2 as Error).message === "reservee" ? "reserved" : "error");
+        }
       }
     })();
     return () => { cancelled = true; };
@@ -201,10 +234,10 @@ function PdfPage({ sheet, page, docs, onPage }: { sheet: CourseSheet; page: numb
   return (
     <section className="cl-page-wrap">
       {state === "reserved" && <HessLock what="Cette fiche" />}
-      {state === "error" && <ErrorBox message="Impossible d'afficher la fiche." />}
+      {state === "error" && <PageFallback sheet={sheet} page={page} detail={detail} />}
       {state === "loading" && <Spinner label="Ouverture de la page…" />}
       <div ref={box} className="cl-page" data-page={page} hidden={state !== "ok"} />
-      {state === "ok" && count > 1 && (
+      {(state === "ok" || state === "error") && count > 1 && (
         <div className="cl-nav">
           <button type="button" className="btn" disabled={page <= 1} onClick={() => onPage(page - 1)}>◀ Précédente</button>
           <span className="muted">{page} / {count}</span>
@@ -212,5 +245,18 @@ function PdfPage({ sheet, page, docs, onPage }: { sheet: CourseSheet; page: numb
         </div>
       )}
     </section>
+  );
+}
+
+// La page n'a pas pu être dessinée ici : on l'ouvre directement dans le lecteur PDF du navigateur, à la bonne page.
+function PageFallback({ sheet, page, detail }: { sheet: CourseSheet; page: number; detail: string }) {
+  const [url, setUrl] = useState<string | null>(null);
+  useEffect(() => { sheetUrl(sheet).then(setUrl).catch(() => setUrl(null)); }, [sheet]);
+  return (
+    <div className="cl-fallback" data-testid="course-lookup-fallback">
+      <p><strong>Cette page ne s'affiche pas ici</strong>, mais tu peux la lire directement dans le PDF.</p>
+      {url && <a className="btn primary" href={`${url}#page=${page}`} target="_blank" rel="noreferrer">📄 Ouvrir la page {page} du PDF</a>}
+      {detail && <p className="muted cl-detail">Détail : {detail}</p>}
+    </div>
   );
 }
