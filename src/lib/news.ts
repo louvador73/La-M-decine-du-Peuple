@@ -14,7 +14,7 @@ export interface NewsItem {
 
 export const NEWS: NewsItem[] = [
   { date: "2026-12-17", icon: "📣", title: "En janvier : nouvelle saison et 5 € par partiel", ue: "Appareil digestif", to: "/avis",
-    text: "Le site reste gratuit jusqu'à la fin de l'année. Début janvier, nouvelle saison : skins exclusifs, thèmes en rapport avec les matières et un pass de combat 🔥 Le site devient alors payant, à un tarif abordable pour tout le monde : 5 € par partiel (anat, neuro, uro et LCA pour le prochain), et tu as accès à tout jusqu'à la fin des partiels. Dis-nous ce que tu en penses dans le questionnaire (touche cette annonce)." },
+    text: "Le site reste gratuit jusqu'à la fin de l'année. Début janvier, nouvelle saison : skins exclusifs, thèmes en rapport avec les matières et un pass de combat 🔥 Le site devient alors payant, à un tarif abordable pour tout le monde : 5 € par partiel groupé, pas par matière. Un seul paiement de 5 € te donne accès à toutes les ressources de l'anat, de la neuro, de l'uro et de la LCA réunies, jusqu'à la fin des partiels. Dis-nous ce que tu en penses dans le questionnaire (touche cette annonce)." },
   { date: "2026-12-17", icon: "📝", title: "Partiels finis : bravo, et à vous de choisir la suite", ue: "Appareil digestif", to: "/avis",
     text: "Félicitations pour votre partiel 💚 Reposez-vous, vous l'avez mérité. La suite arrive : l'anat avec plein de ressources et un jeu d'anatomie interactif d'après les cours du Pr Bellier, et les premiers SEPI de neuro et d'uro. Dites-nous en 3 minutes ce que vous avez pensé du site (touche cette annonce)." },
   { date: "2026-12-16", icon: "🙏", title: "Tes signalements te rapportent des pièces", to: "/retours#signalements",

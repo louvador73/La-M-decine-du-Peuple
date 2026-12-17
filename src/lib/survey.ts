@@ -145,10 +145,11 @@ export const P2_SURVEY: SurveyDef = {
   pricing: true,
   pricingTitle: "Le site en 2027 : 5 € par partiel",
   pricingIntro: "Le site reste gratuit pour vous jusqu'à la fin de l'année. À partir de janvier, il devient payant, mais on reste sur un tarif abordable pour tout le monde : "
-    + "5 € par partiel. Pour le prochain, c'est 5 € pour l'anat, la neuro, l'uro et la LCA : tu paies une fois et tu as accès à tout jusqu'à la fin des partiels. "
+    + "5 € par partiel groupé, pas par matière. Pour le prochain partiel, un seul paiement de 5 € te donne accès à toutes les ressources de l'anat, de la neuro, "
+    + "de l'uro et de la LCA réunies, jusqu'à la fin des partiels. "
     + "Cet argent récompense notre travail et paie les modèles d'IA et l'hébergement du site. "
     + "Et début janvier, nouvelle saison : skins exclusifs, thèmes en rapport avec les matières et un pass de combat.",
-  pricingQuestion: "5 € pour tout le partiel, ça te paraît…",
+  pricingQuestion: "5 € une seule fois pour les 4 matières du partiel, ça te paraît…",
   pricingOptions: [
     ["juste", "Juste", "Un prix correct pour tout ce qu'il y a sur le site"],
     ["pas-cher", "Pas cher du tout", ""],
