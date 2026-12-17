@@ -91,9 +91,12 @@ function SurveyResults({ def }: { def: SurveyDef }) {
 
       {def.pricing && <section className="card">
         <h2>{def.pricingTitle ?? "Si le site devenait payant"}</h2>
-        <ul>{PRICING.map(([v, l]) => <li key={v}>{l} : {count((a) => a.prix?.formule === v)} ({pct(count((a) => a.prix?.formule === v), n)})</li>)}</ul>
-        <h3>Budget par mois</h3>
-        <ul>{BUDGET.map(([v, l]) => <li key={v}>{l} : {count((a) => a.prix?.budget === v)}</li>)}</ul>
+        {def.pricingQuestion && <h3>{def.pricingQuestion}</h3>}
+        <ul>{(def.pricingOptions ?? PRICING).map(([v, l]) => <li key={v}>{l} : {count((a) => a.prix?.formule === v)} ({pct(count((a) => a.prix?.formule === v), n)})</li>)}</ul>
+        {def.budget !== false && <>
+          <h3>Budget par mois</h3>
+          <ul>{BUDGET.map(([v, l]) => <li key={v}>{l} : {count((a) => a.prix?.budget === v)}</li>)}</ul>
+        </>}
         {texts((r) => r.answers.prix?.comment)}
       </section>}
 

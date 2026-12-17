@@ -91,6 +91,10 @@ export interface SurveyDef {
   /** Titre et texte d'explication de cette partie (sinon ceux du questionnaire des D1). */
   pricingTitle?: string;
   pricingIntro?: string;
+  /** Question et choix de cette partie (sinon les formules des D1 : `PRICING`) ; `budget` : demander le budget par mois. */
+  pricingQuestion?: string;
+  pricingOptions?: [string, string, string][];
+  budget?: boolean;
 }
 
 export const D1_SURVEY: SurveyDef = {
@@ -136,11 +140,22 @@ export const P2_SURVEY: SurveyDef = {
   ],
   extraText: { choice: "anat_jeu", title: "Envies pour le jeu d'anatomie",
     placeholder: "Ce que tu voudrais dans le jeu d'anatomie : modes, structures, difficulté… (facultatif)" },
-  // 17/12, demande de Lounis : expliquer « le topo habituel » sur les dons et le paiement du site.
+  // 17/12, demandes de Lounis : le site reste gratuit jusqu'à la fin de l'année, puis 5 € par partiel dès janvier
+  // (anat, neuro, uro et LCA pour le prochain), accès jusqu'à la fin des partiels ; nouvelle saison début janvier.
   pricing: true,
-  pricingTitle: "Et si le site devenait payant pour les P2 ?",
-  pricingIntro: "Le site est gratuit pour vous cette année. Les dons récompensent notre travail et paient les modèles d'IA et l'hébergement du site. "
-    + "On ne veut pas vous demander un gros investissement : on souhaite que le site reste abordable pour tout le monde. Rien n'est décidé, on veut ton avis avant.",
+  pricingTitle: "Le site en 2027 : 5 € par partiel",
+  pricingIntro: "Le site reste gratuit pour vous jusqu'à la fin de l'année. À partir de janvier, il devient payant, mais on reste sur un tarif abordable pour tout le monde : "
+    + "5 € par partiel. Pour le prochain, c'est 5 € pour l'anat, la neuro, l'uro et la LCA : tu paies une fois et tu as accès à tout jusqu'à la fin des partiels. "
+    + "Cet argent récompense notre travail et paie les modèles d'IA et l'hébergement du site. "
+    + "Et début janvier, nouvelle saison : skins exclusifs, thèmes en rapport avec les matières et un pass de combat.",
+  pricingQuestion: "5 € pour tout le partiel, ça te paraît…",
+  pricingOptions: [
+    ["juste", "Juste", "Un prix correct pour tout ce qu'il y a sur le site"],
+    ["pas-cher", "Pas cher du tout", ""],
+    ["un-peu-cher", "Un peu cher", ""],
+    ["non", "Je n'utiliserai plus le site s'il est payant", ""],
+  ],
+  budget: false,
 };
 
 /** Du plus récent au plus ancien (admin). */

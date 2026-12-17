@@ -148,17 +148,19 @@ export function SurveyPage() {
         {DEF.pricing && <section className="card survey-q">
           <h2>6. {DEF.pricingTitle ?? "Si le site devenait en partie payant…"}</h2>
           <p className="muted small" data-pricing-intro>{DEF.pricingIntro ?? "Héberger le site et l'IA qui écrit les QCM coûte chaque mois. Rien n'est décidé : on veut ton avis avant."}</p>
-          <h3>Quelle formule te paraîtrait la plus juste ?</h3>
+          <h3>{DEF.pricingQuestion ?? "Quelle formule te paraîtrait la plus juste ?"}</h3>
           <div className="survey-pricing" role="radiogroup" data-choice="formule">
-            {PRICING.map(([v, label, hint]) => (
+            {(DEF.pricingOptions ?? PRICING).map(([v, label, hint]) => (
               <button key={v} type="button" role="radio" aria-checked={a.prix.formule === v} data-value={v}
                 className={"survey-price" + (a.prix.formule === v ? " on" : "")} onClick={() => set("prix", { ...a.prix, formule: v })}>
                 <strong>{label}</strong>{hint && <span>{hint}</span>}
               </button>
             ))}
           </div>
-          <h3>Combien serais-tu prêt à payer par mois ?</h3>
-          <Choice name="budget" value={a.prix.budget} options={BUDGET} onChange={(v) => set("prix", { ...a.prix, budget: v })} />
+          {DEF.budget !== false && <>
+            <h3>Combien serais-tu prêt à payer par mois ?</h3>
+            <Choice name="budget" value={a.prix.budget} options={BUDGET} onChange={(v) => set("prix", { ...a.prix, budget: v })} />
+          </>}
           <h3>Un commentaire sur le prix ?</h3>
           <textarea rows={2} maxLength={1000} value={a.prix.comment} onChange={(e) => set("prix", { ...a.prix, comment: e.target.value })} placeholder="Facultatif" data-field="prix" />
         </section>}
