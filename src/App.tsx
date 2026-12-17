@@ -58,6 +58,7 @@ const HistoAtlasPage = lazy(() => import("./pages/HistoAtlasPage").then((m) => (
 const RadioAtlasPage = lazy(() => import("./pages/RadioAtlasPage").then((m) => ({ default: m.RadioAtlasPage })));
 const ArticlePage = lazy(() => import("./pages/ArticlePage").then((m) => ({ default: m.ArticlePage })));
 const ReadinessPage = lazy(() => import("./pages/ReadinessPage").then((m) => ({ default: m.ReadinessPage })));
+const AgendaPage = lazy(() => import("./pages/AgendaPage").then((m) => ({ default: m.AgendaPage })));
 const PartielsPage = lazy(() => import("./pages/PartielsPage").then((m) => ({ default: m.PartielsPage })));
 const MePage = lazy(() => import("./pages/MePage"));
 const ProposePage = lazy(() => import("./pages/ProposePage").then((m) => ({ default: m.ProposePage })));
@@ -114,6 +115,7 @@ const PAGES = [
   () => import("./pages/SupportPage"),
   () => import("./pages/ToolsPage"),
   () => import("./pages/VocabPage"),
+  () => import("./pages/AgendaPage"),
 ];
 function usePreloadPages() {
   useEffect(() => {
@@ -212,6 +214,7 @@ export function App() {
               <Route path="fiches" element={<SheetsPage />} />
               <Route path="fiches/:id" element={<SheetView />} />
               <Route path="moi" element={<MePage />} />
+              <Route path="agenda" element={<AgendaPage />} />
               <Route path="mot-de-passe" element={<PasswordPage />} />
               <Route path="soutenir" element={<SupportPage />} />
               <Route path="retours" element={<FeedbackPage />} />

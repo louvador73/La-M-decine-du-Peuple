@@ -13,6 +13,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-12-17", icon: "📅", title: "Nouveau : ton agenda, et une saison jusqu'aux partiels", to: "/agenda",
+    text: "Moi → « Agenda » : le planning de la fac de ta promo (cours, SEPI, partiels, vacances) et tes propres sessions (révisions, travail autonome, perso), à cocher une fois faites. Et le classement ne repart plus à zéro le 1er janvier : la saison 2 continue jusqu'à la fin de tes partiels." },
   { date: "2026-12-17", icon: "📣", title: "En janvier : nouvelle saison et 5 € par partiel", ue: "Appareil digestif", to: "/avis",
     text: "Le site reste gratuit jusqu'à la fin de l'année. Début janvier, nouvelle saison : skins exclusifs, thèmes en rapport avec les matières et un pass de combat 🔥 Le site devient alors payant, à un tarif abordable pour tout le monde : 5 € par partiel groupé, pas par matière. Un seul paiement de 5 € te donne accès à toutes les ressources de l'anat, de la neuro, de l'uro et de la LCA réunies, jusqu'à la fin des partiels. Dis-nous ce que tu en penses dans le questionnaire (touche cette annonce)." },
   { date: "2026-12-17", icon: "📝", title: "Partiels finis : bravo, et à vous de choisir la suite", ue: "Appareil digestif", to: "/avis",

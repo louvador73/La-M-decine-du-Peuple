@@ -28,6 +28,7 @@ function createBackend() {
     ],
     purchases: [], equipment: [], memberships: [], hessFrom: "2099-01-01T00:00:00Z", invite_links: [], user_achievements: [], chests: [], passClaims: [], seasonTeams: [], season_ends: [], season_results: [],
     promos: [{ id: randomUUID(), name: "D1 2026-2027", created_at: new Date().toISOString() }],
+    agenda_events: [], agenda_sessions: [],
     leaderboard_prizes: [{ rank: 1, label: "Un Collège (livre de médecine) au choix", image: "/lots/college-neurologie.jpg" }, { rank: 2, label: "Lot surprise" }, { rank: 3, label: "Lot surprise" }] };
   const users = new Map(); // email → { id, password }
   const files = new Map();
@@ -541,7 +542,7 @@ function createBackend() {
   function handleRest(method, table, params, headers, body, user) {
     const profile = user && db.profiles.find((p) => p.id === user.id);
     const canEdit = profile?.role === "admin" || profile?.role === "editor";
-    const scoped = ["cards", "attempts", "vocab_words", "sheet_reads", "quest_claims", "bonuses", "purchases", "equipment", "streak_freezes", "user_achievements"].includes(table);
+    const scoped = ["cards", "attempts", "vocab_words", "sheet_reads", "quest_claims", "bonuses", "purchases", "equipment", "streak_freezes", "user_achievements", "agenda_sessions"].includes(table);
     if (["friendships", "duels"].includes(table)) return [403, { message: `permission denied for table ${table}` }];
     if (table === "invite_links" && profile?.role !== "admin") return [method === "GET" ? 200 : 403, method === "GET" ? [] : { message: "permission denied" }];
     if (table === "invite_links" && method === "POST" && db.invite_links.some((x) => x.code === body?.code)) {
@@ -549,6 +550,10 @@ function createBackend() {
     }
     if (["promos", "leaderboard_prizes"].includes(table) && method !== "GET" && profile?.role !== "admin") {
       return [403, { message: `new row violates row-level security policy for table "${table}"` }];
+    }
+    // Agenda (17/12) : planning de la fac écrit par l'admin, lu par sa promo (l'équipe lit tout).
+    if (table === "agenda_events" && method !== "GET" && profile?.role !== "admin") {
+      return [403, { message: 'new row violates row-level security policy for table "agenda_events"' }];
     }
     if (table === "promos" && method === "POST" && db.promos.some((x) => x.name === body?.name)) {
       return [409, { message: 'duplicate key value violates unique constraint "promos_name_key"' }];
@@ -721,6 +726,7 @@ function createBackend() {
     if ((table === "question_reports" || table === "tool_reports" || table === "feedback" || table === "survey_responses") && !canEdit) filters.push((r) => r.user_id === user.id);
     // Fin de saison (28/11) : comme la RLS, seulement la promo du joueur (tout pour les rédacteurs).
     if ((table === "season_ends" || table === "season_results") && !canEdit) filters.push((r) => r.promo_id === profile?.promo_id);
+    if (table === "agenda_events" && !canEdit) filters.push((r) => r.promo_id === profile?.promo_id);
     const match = (r) => filters.every((f) => f(r));
     const wantsObject = (headers.accept || "").includes("vnd.pgrst.object");
     const returning = (headers.prefer || "").includes("return=representation");
@@ -755,6 +761,8 @@ function createBackend() {
         if (table === "attempts") row.id = attemptId++;
         if (["banks", "tags", "questions", "course_sheets", "promos", "case_files", "ecg_cards"].includes(table)) row.id = row.id || randomUUID();
         if (table === "invite_links") Object.assign(row, { uses: 0, active: true, ...row });
+        if (table === "agenda_sessions") Object.assign(row, { id: randomUUID(), start_time: null, end_time: null, note: null, kind: "revision", done: false, ...row, user_id: user.id });
+        if (table === "agenda_events") Object.assign(row, { id: randomUUID(), ends_on: null, start_time: null, end_time: null, note: null, kind: "cours", ...row });
         if (table === "questions") {
           const nCorrect = (row.options || []).filter((o) => o.correct).length;
           if (row.type === "single" && nCorrect !== 1) return [400, { message: "Un QCM à réponse unique doit avoir exactement une bonne réponse" }];
@@ -1116,7 +1124,13 @@ function createBackend() {
       const now = new Date();
       const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
       const lastStart = new Date(now.getFullYear(), now.getMonth() - 1, 1).getTime();
-      const since = { week: monday.getTime(), month: monthStart, lastmonth: lastStart }[body.p_period] ?? -Infinity;
+      // Saison longue (17/12) : comme leaderboard_rows(), « month » compte depuis promos.season_from de ma promo,
+      // et pas de gagnants du mois dernier tant que le mois dernier est dans la saison.
+      const myP = db.promos.find((x) => x.id === me.promo_id);
+      const longFrom = myP?.season_from && Date.parse(myP.season_from) <= now.getTime()
+        && (!myP.season_until || now.getTime() < Date.parse(myP.season_until)) ? Date.parse(myP.season_from) : null;
+      const since = { week: monday.getTime(), month: longFrom ?? monthStart,
+        lastmonth: longFrom !== null && longFrom <= lastStart ? Infinity : lastStart }[body.p_period] ?? -Infinity;
       const until = body.p_period === "lastmonth" ? monthStart : Infinity;
       const inRange = (t) => Date.parse(t) >= since && Date.parse(t) < until;
       const players = db.profiles.filter((x) => (x.leaderboard_visible || x.id === me.id)

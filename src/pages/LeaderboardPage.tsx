@@ -13,7 +13,7 @@ import { plural } from "../lib/format";
 import { levelFor, rankIndexFor, ranksFor, SEASON_ONE_START, seasonOf } from "../lib/game";
 import { useFiliere } from "../lib/filiere";
 import { useAsync } from "../lib/useAsync";
-import type { LeaderboardPeriod, LeaderboardRow, LeaderboardScope, ShopItem } from "../types";
+import type { LeaderboardPeriod, LeaderboardRow, LeaderboardScope, Promo, ShopItem } from "../types";
 
 const MEDALS = ["", "or", "argent", "bronze"];
 
@@ -25,6 +25,24 @@ function monthInfo(now = new Date()) {
   const lastDate = new Date(now.getFullYear(), now.getMonth() - 1, 1);
   const last = lastDate.toLocaleDateString("fr-FR", { month: "long" });
   return { days, month, last, season: seasonOf(now), lastSeason: seasonOf(lastDate) };
+}
+
+// Saison longue de la promo en cours (promos.season_from / season_until), sinon null.
+function longSeason(promo: Promo | undefined, now = new Date()) {
+  if (!promo?.season_from) return null;
+  const from = new Date(promo.season_from);
+  const until = promo.season_until ? new Date(promo.season_until) : null;
+  if (from > now || (until && until <= now)) return null;
+  const lastMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+  const fmt = (d: Date) => d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
+  return {
+    season: seasonOf(from),
+    from: fmt(from),
+    // Dernier jour : la veille de season_until (borne exclue).
+    until: until ? fmt(new Date(until.getTime() - 1)) : null,
+    days: until ? Math.ceil((until.getTime() - now.getTime()) / 86_400_000) : null,
+    lastMonthInside: from <= lastMonth,
+  };
 }
 
 export function LeaderboardPage() {
@@ -49,6 +67,9 @@ export function LeaderboardPage() {
   const { days, month, last, season, lastSeason } = monthInfo();
   const warmup = season === 0;
   // Pendant l'échauffement, pas de lots ; et ses « gagnants » ne sont pas affichés le mois suivant.
+  const myPromo = promos.find((p) => p.id === settings.promo_id);
+  // Saison longue (17/12) : la saison dure jusqu'à la fin des partiels de la promo, sans remise à zéro le 1er du mois.
+  const long = longSeason(myPromo);
   const end = seasonEnd.data ?? null;
   const frozen = (end?.results ?? []).map((r): LeaderboardRow => ({ ...r, is_me: r.player_id === profile?.id, promo: null }));
   const endMine = !!end && end.promo_id === settings.promo_id;
@@ -56,9 +77,8 @@ export function LeaderboardPage() {
   const intersaison = endMine && inIntersaison(end);
   const showFrozen = intersaison && period === "month" && scope === "promo";
   // Gagnants du mois dernier : ceux de la saison figée s'il y en a une (les XP gagnés après la clôture ne comptent pas).
-  const lastWinners = lastSeason <= 0 ? [] : endMine && end!.season === lastSeason
+  const lastWinners = lastSeason <= 0 || (long && long.lastMonthInside) ? [] : endMine && end!.season === lastSeason
     ? frozen.filter((r) => r.rank <= 3) : (winners.data ?? []).filter((r) => r.rank <= 3);
-  const myPromo = promos.find((p) => p.id === settings.promo_id);
   // Une promo peut avoir ses propres lots (les P2, encore peu nombreux : lots surprise), sinon les lots communs.
   const prizes = myPromo?.prizes?.length ? [...myPromo.prizes].sort((a, b) => a.rank - b.rank) : commonPrizes;
   // Classement figé : les lots de la saison close (season_ends.prizes) s'il y en a.
@@ -129,9 +149,11 @@ export function LeaderboardPage() {
       ) : prizes.length > 0 && (
         <section className={"card prize-banner" + (warmup ? " warmup" : "")}>
           <div className="prize-head">
-            <h2>{warmup ? "Échauffement" : `Saison ${season} · ${month}`}</h2>
-            <span className="prize-countdown">
-              {warmup ? `Saison 1 dans ${plural(days, "jour")}` : days > 1 ? `Fin dans ${days} jours` : "Dernier jour !"}
+            <h2>{warmup ? "Échauffement" : long ? `Saison ${long.season} · jusqu'aux partiels` : `Saison ${season} · ${month}`}</h2>
+            <span className="prize-countdown" data-testid="season-countdown">
+              {warmup ? `Saison 1 dans ${plural(days, "jour")}`
+                : long ? (long.days === null ? "Fin des partiels" : long.days > 1 ? `Fin dans ${long.days} jours` : "Dernier jour !")
+                : days > 1 ? `Fin dans ${days} jours` : "Dernier jour !"}
             </span>
           </div>
           {warmup ? (
@@ -140,7 +162,14 @@ export function LeaderboardPage() {
               il repart à zéro et la <strong>saison 1</strong> est lancée : les 3 premiers de chaque promo gagneront :
             </p>
           ) : (
-            <p className="muted small">Une saison par mois, remise à zéro le 1er. Les 3 premiers {myPromo?.prizes?.length ? "de ta promo" : "de chaque promo"} gagnent :</p>
+            long ? (
+              <p className="muted small" data-testid="long-season">
+                Une saison jusqu'à la fin des partiels : commencée le {long.from}, elle se termine {long.until ? <>le <strong>{long.until}</strong></> : "à la fin de tes partiels"}
+                {" "}(<Link to="/agenda">voir l'agenda</Link>). Pas de remise à zéro le 1er du mois. Les 3 premiers {myPromo?.prizes?.length ? "de ta promo" : "de chaque promo"} gagnent :
+              </p>
+            ) : (
+              <p className="muted small">Une saison par mois, remise à zéro le 1er. Les 3 premiers {myPromo?.prizes?.length ? "de ta promo" : "de chaque promo"} gagnent :</p>
+            )
           )}
           <ol className="prize-list">
             {prizes.map((p) => (
@@ -154,7 +183,7 @@ export function LeaderboardPage() {
       )}
 
       <div className="board-filters">
-        <Chips value={period} onChange={setPeriod} options={[["month", "Ce mois-ci"], ["week", "Cette semaine"], ["all", "Depuis toujours"]]} />
+        <Chips value={period} onChange={setPeriod} options={[["month", long ? "Cette saison" : "Ce mois-ci"], ["week", "Cette semaine"], ["all", "Depuis toujours"]]} />
         <Chips value={scope} onChange={setScope} options={[["promo", myPromo ? myPromo.name : "Ma promo"], ["all", "Tout le site"]]} />
       </div>
 

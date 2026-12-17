@@ -12,6 +12,9 @@ export default function MePage() {
   const navigate = useNavigate();
   const p2 = info?.exempt === "p2";
   const groups: [string, Row[]][] = [
+    ["Mon organisation", [
+      ["/agenda", "Agenda", "Planning de la fac et tes sessions de travail"],
+    ]],
     ["Ma progression", [
       ["/progression", "Statistiques", "Réussite par matière, ancrage"],
       ["/succes", "Succès", "Tes badges à collectionner"],

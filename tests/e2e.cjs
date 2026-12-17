@@ -609,6 +609,51 @@ function check(cond, msg) {
     check(await page.isVisible("[data-team-xp=pneumo]") && await page.locator(".board-name[data-team=pneumo]").count() >= 1,
       "classement : score des équipes en haut de Communauté, pseudo des joueurs à la couleur de leur camp");
     await shot("12b-classement-equipes");
+    // Saison longue jusqu'aux partiels (17/12) et Agenda : planning de la fac de la promo + sessions personnelles.
+    {
+      const pr = backend.db.promos.find((x) => x.id === meProfile.promo_id);
+      const dayIso = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toLocaleDateString("sv-SE"); };
+      pr.season_from = new Date(Date.now() - 40 * 86400e3).toISOString();
+      pr.season_until = new Date(Date.now() + 20 * 86400e3).toISOString();
+      await page.goto(BASE + "/classement");
+      await page.waitForSelector("[data-testid=long-season]");
+      check((await page.textContent("[data-testid=season-countdown]")).includes("Fin dans 20 jours")
+        && await page.isVisible(".board-filters >> text=Cette saison"), "classement : saison longue jusqu'à la fin des partiels (pas de remise à zéro au 1er)");
+      backend.db.agenda_events.push(
+        { id: "ev-partiel", promo_id: pr.id, starts_on: dayIso(10), ends_on: dayIso(11), start_time: "09:00:00", end_time: null, title: "Partiels de neuro", kind: "partiel", note: null },
+        { id: "ev-cours", promo_id: pr.id, starts_on: dayIso(0), ends_on: null, start_time: "08:00:00", end_time: "10:00:00", title: "Cours d'anatomie", kind: "cours", note: "Amphi A" },
+        { id: "ev-autre-promo", promo_id: "autre", starts_on: dayIso(0), ends_on: null, start_time: null, end_time: null, title: "Cours d'une autre promo", kind: "cours", note: null });
+      await page.click(".nav >> text=Moi"); await page.click(".me-row[href='/agenda']");
+      await page.waitForSelector("[data-testid=agenda-grid]");
+      check((await page.textContent("[data-testid=agenda-next-exam]")).includes("Dans 10 jours"), "agenda : compte à rebours du prochain partiel");
+      const dayText = await page.textContent("[data-testid=agenda-day]");
+      check(dayText.includes("Cours d'anatomie") && dayText.includes("Amphi A") && !dayText.includes("autre promo"),
+        "agenda : planning de la fac de sa promo seulement, détail du jour");
+      await page.click("button:has-text('+ Ajouter une session')");
+      await page.click("[data-testid=agenda-form] >> text=Travail autonome");
+      await page.fill("[data-testid=agenda-form] input[placeholder^='Ex.']", "Fiches de neuro");
+      await page.fill("[data-testid=agenda-form] input[type=time] >> nth=0", "14:00");
+      await page.selectOption("[data-testid=agenda-form] select", "2");
+      await page.click("[data-testid=agenda-form] button[type=submit]");
+      await page.waitForSelector("[data-testid=agenda-mine] >> text=Fiches de neuro");
+      const mineRows = backend.db.agenda_sessions.filter((x) => x.user_id === meId);
+      check(mineRows.length === 2 && mineRows.every((x) => x.kind === "autonome" && x.start_time === "14:00") && mineRows[1].day === dayIso(7),
+        "agenda : ajouter une session de travail autonome, répétée chaque semaine");
+      await page.click("[data-testid=agenda-mine] input[type=checkbox]");
+      await page.waitForSelector("[data-testid=agenda-mine] .agenda-item.done");
+      check(backend.db.agenda_sessions.filter((x) => x.done).length === 1, "agenda : cocher une session faite");
+      await shot("12c-agenda");
+      await page.click(".agenda-toolbar >> text=À venir");
+      await page.waitForSelector("[data-testid=agenda-upcoming]");
+      const up = await page.textContent("[data-testid=agenda-upcoming]");
+      check(up.includes("Partiels de neuro") && up.includes("Fiches de neuro") && up.includes("Fin de la saison"), "agenda : liste « À venir » (fac, sessions, fin de saison)");
+      await page.click(".agenda-toolbar >> text=Mois");
+      await page.click("[data-testid=agenda-mine] .agenda-del");
+      await page.waitForFunction(() => !document.querySelector("[data-testid=agenda-mine]"));
+      check(backend.db.agenda_sessions.length === 1, "agenda : supprimer une session");
+      backend.db.agenda_events = []; backend.db.agenda_sessions = [];
+      pr.season_from = null; pr.season_until = null;
+    }
     meProfile.promo_id = promoBefore;
     await page.click(".nav >> text=Pass");
     await page.waitForSelector(".pass-zone");

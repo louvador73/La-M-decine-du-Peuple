@@ -168,6 +168,10 @@ export interface Promo {
   // Lots propres à la promo (sinon les lots communs) et message affiché dessous.
   prizes?: Prize[] | null;
   prize_note?: string | null;
+  // Saison longue (17/12, migration 20261217100000_agenda_long_season.sql) : la saison du classement de la promo court
+  // de season_from jusqu'à season_until (fin de ses partiels ; null = date pas encore connue) au lieu d'un mois.
+  season_from?: string | null;
+  season_until?: string | null;
 }
 
 export type LeaderboardScope = "promo" | "all";

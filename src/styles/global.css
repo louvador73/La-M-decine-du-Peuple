@@ -2593,3 +2593,69 @@ body.qp-open { overflow: hidden; }
 .report-thanks-icon { font-size: 2.4rem; line-height: 1; }
 .report-status-corrige { background: #dcfce7; color: #166534; }
 .report-status-ouvert { background: #fef9c3; color: #854d0e; }
+
+/* ---------- Agenda (17/12) : planning de la fac + sessions personnelles ---------- */
+.agenda { --k-cours: #2563eb; --k-sepi: #7c3aed; --k-td: #0891b2; --k-partiel: #dc2626; --k-examen: #dc2626; --k-vacances: #16a34a;
+  --k-stage: #d97706; --k-autre: #64748b; --k-saison: #ca8a04; --k-mine: var(--accent); }
+.agenda-sub { margin: -6px 0 12px; }
+.agenda-next { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-left: 4px solid var(--k-partiel); }
+.agenda-next-icon { font-size: 24px; }
+.agenda-next > span:nth-child(2) { flex: 1; min-width: 0; }
+.agenda-next-count { font-weight: 800; color: var(--k-partiel); white-space: nowrap; }
+.agenda-empty-fac { margin: 0 0 10px; }
+.agenda-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.agenda-nav { display: flex; align-items: center; gap: 6px; }
+.agenda-nav .btn { padding: 6px 12px; }
+.agenda-month { min-width: 130px; text-align: center; text-transform: capitalize; }
+.agenda-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.agenda-dow { font-size: 12px; color: var(--muted); text-align: center; padding: 4px 0; text-transform: uppercase; }
+.agenda-cell { min-height: 84px; display: flex; flex-direction: column; align-items: stretch; gap: 2px; padding: 4px; text-align: left;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; font: inherit; color: inherit; overflow: hidden; }
+.agenda-cell.out { opacity: .45; }
+.agenda-cell.today .agenda-num { background: var(--accent); color: var(--on-accent); }
+.agenda-cell.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.agenda-num { align-self: flex-start; font-size: 13px; font-weight: 700; min-width: 22px; height: 22px; display: grid; place-items: center; border-radius: 999px; }
+.agenda-pill { font-size: 11px; line-height: 1.3; padding: 1px 5px; border-radius: 4px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: var(--k-autre); }
+.agenda-more { font-size: 11px; color: var(--muted); }
+.agenda-pill.k-cours, .agenda-dot.k-cours { background: var(--k-cours); }
+.agenda-pill.k-sepi, .agenda-dot.k-sepi { background: var(--k-sepi); }
+.agenda-pill.k-td, .agenda-dot.k-td { background: var(--k-td); }
+.agenda-pill.k-partiel, .agenda-dot.k-partiel, .agenda-pill.k-examen { background: var(--k-partiel); }
+.agenda-pill.k-vacances, .agenda-dot.k-vacances { background: var(--k-vacances); }
+.agenda-pill.k-stage, .agenda-dot.k-stage { background: var(--k-stage); }
+.agenda-pill.k-saison { background: var(--k-saison); }
+.agenda-pill.mine, .agenda-dot.mine { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.agenda-dot.mine { border-width: 2px; }
+.agenda-pill.mine.done { text-decoration: line-through; opacity: .6; }
+.agenda-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0 14px; }
+.agenda-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.agenda-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.agenda-day { margin-top: 4px; }
+.agenda-day-title { font-size: 17px; margin: 0 0 10px; text-transform: capitalize; }
+button.agenda-day-title { text-decoration: none; color: var(--text); }
+.agenda-list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.agenda-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg);
+  border-left: 4px solid var(--k-autre); }
+.agenda-item.k-cours { border-left-color: var(--k-cours); } .agenda-item.k-sepi { border-left-color: var(--k-sepi); }
+.agenda-item.k-td { border-left-color: var(--k-td); } .agenda-item.k-partiel, .agenda-item.k-examen { border-left-color: var(--k-partiel); }
+.agenda-item.k-vacances { border-left-color: var(--k-vacances); } .agenda-item.k-stage { border-left-color: var(--k-stage); }
+.agenda-item.k-saison { border-left-color: var(--k-saison); } .agenda-item.mine { border-left-color: var(--k-mine); }
+.agenda-item.done .agenda-item-main strong { text-decoration: line-through; opacity: .6; }
+.agenda-item input[type=checkbox] { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); }
+.agenda-item-icon { font-size: 18px; }
+.agenda-item-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.agenda-del { padding: 4px 8px; }
+.agenda-form { display: grid; gap: 10px; }
+.agenda-kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+.agenda-times { display: flex; flex-wrap: wrap; gap: 10px; }
+.agenda-times label { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
+.agenda-times .input { width: auto; }
+.agenda-form-actions { display: flex; justify-content: flex-end; gap: 8px; }
+@media (max-width: 640px) {
+  .agenda-grid { gap: 2px; }
+  .agenda-cell { min-height: 58px; padding: 2px; }
+  .agenda-pill { font-size: 0; height: 6px; padding: 0; }
+  .agenda-pill.mine { height: 6px; }
+  .agenda-dow { font-size: 10px; }
+}
