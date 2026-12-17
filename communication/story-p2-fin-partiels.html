@@ -1,0 +1,85 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>
+/* Stories P2 du 17/12/2026 (demande de Lounis) : félicitations après le partiel, teaser anat / neuro / uro, questionnaire /avis.
+   Thème P2 (modèle story-p2-qcm-dig.html). Capture : node communication/capture-story.cjs story-p2-fin-partiels.html 3 */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:'Inter Display','Inter',sans-serif}
+.s{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;padding:210px 70px 0;color:#0b4f4a;text-align:center;
+  background:radial-gradient(circle at 50% 22%,#f2faf8 0%,#dcefeb 45%,#b9ddd7 100%)}
+.s.on{display:flex}
+.brand{position:absolute;top:120px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:18px;font-weight:800;font-size:34px;color:#0b4f4a}
+.p2{position:absolute;top:96px;right:70px;width:128px;height:128px;border-radius:50%;background:#0f766e;color:#fff;border:6px solid #fff;display:grid;place-items:center;font-weight:900;font-size:54px;letter-spacing:-.02em;box-shadow:0 8px 22px rgba(11,79,74,.25)}
+.brand svg{width:60px;height:60px}
+.pill{background:#0f766e;color:#fff;font-weight:800;font-size:34px;letter-spacing:.06em;text-transform:uppercase;padding:16px 40px;border-radius:99px;margin-top:20px}
+.emoji{font-size:200px;line-height:1;margin-top:60px}
+h1{font-weight:900;font-size:120px;line-height:1.02;letter-spacing:-.02em;color:#0b3f3b;margin-top:24px}
+h1 em{font-style:normal;color:#14a394}
+.lead{font-size:44px;font-weight:600;color:#1f2937;line-height:1.3;margin-top:34px}
+.lead b{color:#0f766e}
+.rows{display:flex;flex-direction:column;gap:22px;width:100%;margin-top:56px}
+.r{background:#fff;border-radius:26px;padding:26px 40px;display:flex;align-items:center;gap:30px;text-align:left;box-shadow:0 8px 22px rgba(11,79,74,.12)}
+.r .n{flex:none;width:96px;height:96px;border-radius:24px;background:#e0f2ef;display:grid;place-items:center;font-size:56px;font-weight:900;color:#0f766e}
+.r .t{font-size:38px;font-weight:700;color:#1f2937;line-height:1.2}
+.r .t small{display:block;font-size:29px;font-weight:500;color:#5b6472;margin-top:6px}
+.shots{display:flex;gap:26px;width:100%;margin-top:44px}
+.shot{flex:1;background:#fff;border-radius:30px;padding:14px;box-shadow:0 12px 30px rgba(11,79,74,.18)}
+.shot img{width:100%;height:390px;object-fit:cover;border-radius:20px;display:block}
+.shot span{display:block;font-size:28px;font-weight:700;color:#0b4f4a;margin:14px 6px 4px}
+.tag{margin-top:30px;font-size:34px;font-weight:700;color:#0b4f4a}
+.tag b{color:#14a394}
+.slot{margin-top:46px;width:100%;height:230px}
+.bar{position:absolute;left:70px;right:70px;bottom:230px;background:#0b4f4a;color:#fff;border-radius:30px;padding:30px 44px;display:flex;align-items:center;justify-content:space-between}
+.bar span{font-size:30px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.bar b{font-size:50px;font-weight:900}
+</style></head><body>
+
+<!-- 1. Félicitations + repos -->
+<section class="s" id="s1">
+  <div class="p2">P2</div>
+  <div class="brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f766e"/><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>La Médecine du Peuple</div>
+  <div class="pill">Partiels terminés</div>
+  <div class="emoji">🎉</div>
+  <h1>Bravo<br>les <em>P2</em> !</h1>
+  <p class="lead">Le partiel est derrière vous.<br>Maintenant, <b>repos</b> : vous l'avez mérité.</p>
+  <div class="rows">
+    <div class="r"><div class="n">😴</div><div class="t">Dors, sors, vois tes proches<small>Zéro QCM pendant quelques jours, c'est permis</small></div></div>
+    <div class="r"><div class="n">💚</div><div class="t">Merci d'avoir révisé avec nous<small>Toute l'équipe LMDP est fière de vous</small></div></div>
+  </div>
+  <div class="bar"><span>La suite arrive</span><b>Story suivante 👉</b></div>
+</section>
+
+<!-- 2. Teaser : anat, jeu d'anatomie, neuro et uro -->
+<section class="s" id="s2">
+  <div class="p2">P2</div>
+  <div class="brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f766e"/><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>La Médecine du Peuple</div>
+  <div class="pill">Bientôt · Nouvelle UE</div>
+  <h1 style="font-size:104px;margin-top:40px">L'<em>anat</em><br>arrive 🦴</h1>
+  <div class="shots">
+    <div class="shot"><img src="apercu/anat-jeu-3d.jpg" alt=""><span>Modèle 3D à faire tourner</span></div>
+    <div class="shot"><img src="apercu/anat-jeu-coupe.jpg" alt=""><span>Coupes à reconnaître</span></div>
+  </div>
+  <p class="tag">🎮 Un <b>jeu d'anatomie interactif</b>,<br>d'après les cours du Pr Bellier</p>
+  <div class="rows" style="margin-top:40px;gap:18px">
+    <div class="r" style="padding:20px 36px"><div class="n">📚</div><div class="t">Plein de ressources en anat<small>QCM, fiches, annales… elles arrivent</small></div></div>
+    <div class="r" style="padding:20px 36px"><div class="n">🧠</div><div class="t">Neuro et uro<small>On commence à ajouter les premiers SEPI</small></div></div>
+  </div>
+  <div class="bar" style="bottom:200px"><span>Gratuit pour les P2</span><b>Lien en bio 👆</b></div>
+</section>
+
+<!-- 3. Questionnaire (emplacement vide pour l'autocollant lien vers /avis) -->
+<section class="s" id="s3">
+  <div class="p2">P2</div>
+  <div class="brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f766e"/><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>La Médecine du Peuple</div>
+  <div class="pill">Ton avis compte</div>
+  <div class="emoji" style="font-size:170px;margin-top:50px">📝</div>
+  <h1 style="font-size:100px">Le site t'a<br><em>servi</em> ?</h1>
+  <p class="lead">3 minutes pour noter chaque fonctionnalité<br>et <b>choisir la suite avec nous</b>.</p>
+  <div class="rows" style="gap:18px;margin-top:44px">
+    <div class="r" style="padding:20px 36px"><div class="n">1</div><div class="t">Ouvre le site<small>Lien en bio ou autocollant ci-dessous</small></div></div>
+    <div class="r" style="padding:20px 36px"><div class="n">2</div><div class="t">« Ton avis sur le site »<small>La carte en haut de l'accueil</small></div></div>
+    <div class="r" style="padding:20px 36px"><div class="n">3</div><div class="t">Note, commente, choisis<small>Même le mode du jeu d'anat</small></div></div>
+  </div>
+  <div class="slot"></div>
+  <div class="bar" style="bottom:200px"><span>Gratuit pour les P2</span><b>Lien en bio 👆</b></div>
+</section>
+<script>const id=(location.hash||'#s1').slice(1);document.getElementById(id).classList.add('on')</script>
+</body></html>

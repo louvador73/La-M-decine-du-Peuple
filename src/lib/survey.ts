@@ -1,5 +1,6 @@
-// Questionnaire d'avis après les partiels de novembre 2026 (page /avis, retirée le 27/11 à la demande de Lounis) :
-// questions gardées pour lire les réponses dans Admin → Questionnaire (table `survey_responses`).
+// Questionnaires d'avis (table `survey_responses`, synthèse dans Admin → Questionnaire).
+// 1) D1, après les partiels de novembre 2026 (page /avis retirée le 27/11) : questions gardées pour lire les réponses.
+// 2) P2 Med, après les partiels du 17/12/2026 (demande de Lounis, même modèle sans la partie « payant ») : page /avis.
 export const SURVEY_ID = "partiels-2026-11";
 /** Dernier jour pour répondre (exclu), même date que dans `submit_survey`. */
 export const SURVEY_END = new Date("2026-12-15T00:00:00+01:00");
@@ -69,3 +70,81 @@ export interface SurveyAnswers {
   reco: number;
 }
 
+
+/** Question de choix : [id, question, aide, options]. */
+export type ChoiceDef = [string, string, string, [string, string][]];
+
+/** Un questionnaire : ce qui change d'une promo à l'autre. Les réponses gardent la forme `SurveyAnswers`. */
+export interface SurveyDef {
+  id: string;
+  /** Promo à qui il s'adresse (affiché dans l'admin). */
+  label: string;
+  /** Dernier jour pour répondre (exclu), même date que dans `submit_survey`. */
+  end: Date;
+  ues: string[];
+  features: [string, string, string][];
+  choices: ChoiceDef[];
+  /** Champ libre sous un choix (réponse rangée dans `polys_attentes`). */
+  extraText?: { choice: string; title: string; placeholder: string };
+  /** Partie « si le site devenait payant » (D1 seulement). */
+  pricing: boolean;
+}
+
+export const D1_SURVEY: SurveyDef = {
+  id: SURVEY_ID, label: "D1 · partiels de novembre 2026", end: SURVEY_END, ues: SURVEY_UES, features: FEATURES, choices: CHOICES,
+  extraText: { choice: "polys", title: "Attentes pour les polys de pneumo-hémato",
+    placeholder: "Ce que tu attendrais de ces polys : format, longueur, schémas, tableaux, « à retenir »… (facultatif)" },
+  pricing: true,
+};
+
+export const P2_SURVEY: SurveyDef = {
+  id: "partiels-p2-2026-12",
+  label: "P2 · partiels de décembre 2026",
+  end: new Date("2027-01-11T00:00:00+01:00"),
+  ues: ["Appareil digestif", "Appareil locomoteur", "Hygiène hospitalière"],
+  features: [
+    ["qcm", "QCM par matière et par SEPI", "📝"],
+    ["annales", "Annales des profs et annales par sujet", "🎓"],
+    ["dossiers", "Dossiers progressifs", "🩺"],
+    ["ancrage", "Ancrage (révision espacée)", "⚓"],
+    ["flashcards", "Flashcards (paquets Anki)", "🃏"],
+    ["fiches", "Fiches de cours et fiches récap", "📄"],
+    ["revoir", "« Revoir dans le cours » après la correction", "🔎"],
+    ["imagerie", "Outil « Pointe l'anomalie » (scanner, IRM, radio)", "🩻"],
+    ["histo", "Histologie digestive (quiz des coupes)", "🔬"],
+    ["pret", "Jauge « Prêt pour le partiel ? »", "📊"],
+    ["parcours", "Parcours", "🗺️"],
+    ["duels", "Duels et amis", "⚔️"],
+    ["classement", "Classement et grades", "🏆"],
+    ["quetes", "Quêtes du jour et série", "🔥"],
+    ["boutique", "Boutique et skins", "🛍️"],
+    ["coffres", "Coffres", "🎁"],
+  ],
+  choices: [
+    ["anat_jeu", "Le jeu d'anatomie qui arrive : quel mode t'attire le plus ?",
+      "Un modèle 3D à faire tourner pour nommer chaque structure, et des coupes à reconnaître, d'après les cours du Pr Bellier.",
+      [["3d", "Le modèle 3D"], ["coupes", "Les coupes"], ["les-deux", "Les deux"], ["sans-avis", "Sans avis"]]],
+    ["prochaines_ue", "Pour l'anat, la neuro et l'uro, qu'est-ce qui t'aiderait le plus ?", "",
+      [["qcm-sepi", "Des QCM par SEPI dès le début"], ["annales", "Les annales corrigées"], ["fiches", "Des fiches courtes"],
+        ["outils", "Des outils interactifs (jeux, atlas)"]]],
+    ["saison", "Classement : une saison par mois ou une saison par partiel ?",
+      "Par partiel : on bosse les QCM de la matière jusqu'au partiel, et le gagnant remporte le lot de la matière.",
+      [["mois", "Une saison par mois (comme aujourd'hui)"], ["partiel", "Une saison par partiel"], ["sans-avis", "Sans avis"]]],
+  ],
+  extraText: { choice: "anat_jeu", title: "Envies pour le jeu d'anatomie",
+    placeholder: "Ce que tu voudrais dans le jeu d'anatomie : modes, structures, difficulté… (facultatif)" },
+  pricing: false,
+};
+
+/** Du plus récent au plus ancien (admin). */
+export const SURVEYS: SurveyDef[] = [P2_SURVEY, D1_SURVEY];
+export const surveyOpen = (def: SurveyDef) => Date.now() < def.end.getTime();
+
+// Carte de l'accueil masquée une fois le questionnaire envoyé (navigateur ; la page /avis le sait aussi par la base).
+const doneKey = (survey: string, userId: string) => `lmdp-questionnaire-fait.${survey}.${userId}`;
+export function surveyDone(survey: string, userId: string): boolean {
+  try { return localStorage.getItem(doneKey(survey, userId)) === "1"; } catch { return false; }
+}
+export function markSurveyDone(survey: string, userId: string): void {
+  try { localStorage.setItem(doneKey(survey, userId), "1"); } catch { /* navigation privée */ }
+}

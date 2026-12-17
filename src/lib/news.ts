@@ -13,6 +13,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-12-17", icon: "📝", title: "Partiels finis : bravo, et à vous de choisir la suite", ue: "Appareil digestif", to: "/avis",
+    text: "Félicitations pour votre partiel 💚 Reposez-vous, vous l'avez mérité. La suite arrive : l'anat avec plein de ressources et un jeu d'anatomie interactif d'après les cours du Pr Bellier, et les premiers SEPI de neuro et d'uro. Dites-nous en 3 minutes ce que vous avez pensé du site (touche cette annonce)." },
   { date: "2026-12-16", icon: "🙏", title: "Tes signalements te rapportent des pièces", to: "/retours#signalements",
     text: "Tu repères une erreur dans une correction ? « Signaler ce QCM » sous la correction. Dès qu'un relecteur la corrige, tu reçois 10 pièces 🪙 et un « merci » sur l'accueil. Suis tous tes signalements dans Avis → « Mes signalements »." },
   { date: "2026-12-15", icon: "✍️", title: "Le site, c'est aussi toi : propose tes QCM", to: "/proposer",

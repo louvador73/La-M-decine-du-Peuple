@@ -37,6 +37,7 @@ import { isDue } from "../lib/srs";
 import { useAsync } from "../lib/useAsync";
 import { useLibrary, useProgress } from "../lib/useLibrary";
 import { isBeta, useAccess } from "../lib/access";
+import { P2_SURVEY, surveyDone, surveyOpen } from "../lib/survey";
 import { loadSession, restorable, sessionDone, sessionKey } from "../lib/savedSession";
 import type { DailyQuest } from "../types";
 import { useFiliere, useSiteName } from "../lib/filiere";
@@ -234,6 +235,7 @@ export function HomePage() {
       {/* Une seule annonce à la fois : la première affichée cache les suivantes (CSS .home-notices). */}
       <div className="home-notices">
         {profile && access.info?.exempt === "p2" && Date.now() < P2_LUCK_UNTIL && <P2GoodLuckCard userId={profile.id} />}
+        {profile && access.info?.exempt === "p2" && surveyOpen(P2_SURVEY) && !surveyDone(P2_SURVEY.id, profile.id) && <SurveyCard />}
         {examDone !== null && !freeYear && <AfterExamCard examAt={examDone} />}
         {profile && <ReportThanks userId={profile.id} />}
         {chests.data && <ChestCard chests={chests.data} onOpened={() => { chests.reload(); daily.reload(); }} />}
@@ -550,6 +552,20 @@ function NewAchievements({ list, name }: { list: Achievement[]; name: string }) 
       fileName={`succes-${a.id}.png`}
       onClose={close}
     />
+  );
+}
+
+// Questionnaire des P2 après les partiels du 17/12 (demande de Lounis) : affiché tant qu'il n'est pas envoyé (navigateur).
+function SurveyCard() {
+  return (
+    <section className="card survey-card" data-survey-card>
+      <span className="survey-card-icon" aria-hidden="true">📝</span>
+      <div>
+        <strong>Ton avis sur le site</strong>
+        <span className="muted small">3 minutes pour noter le site et choisir avec nous la suite : jeu d'anatomie, neuro, uro…</span>
+      </div>
+      <Link className="btn primary chunky" to="/avis">Donner mon avis</Link>
+    </section>
   );
 }
 

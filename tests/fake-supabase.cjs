@@ -66,7 +66,7 @@ function createBackend() {
   const SOCIAL = {
     // Questionnaire d'avis (migration 20261126000000_surveys.sql) : une réponse par compte, sans récompense.
     submit_survey: (me, b) => {
-      if (b.p_survey !== "partiels-2026-11") fail("Questionnaire inconnu");
+      if (b.p_survey !== "partiels-2026-11" && b.p_survey !== "partiels-p2-2026-12") fail("Questionnaire inconnu");
       if (db.survey_responses.some((r) => r.user_id === me && r.survey === b.p_survey)) return 0;
       db.survey_responses.push({ id: randomUUID(), survey: b.p_survey, user_id: me, answers: b.p_answers, created_at: new Date().toISOString() });
       return 1;

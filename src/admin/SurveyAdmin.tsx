@@ -1,6 +1,7 @@
+import { useState } from "react";
 import { listResponses, type SurveyResponse } from "../api/survey";
 import { Empty, ErrorBox, Spinner } from "../components/ui";
-import { BUDGET, CHOICES, FEATURES, HELP_OPTIONS, LIKE_OPTIONS, PRICING, SURVEY_ID, SURVEY_UES } from "../lib/survey";
+import { BUDGET, HELP_OPTIONS, LIKE_OPTIONS, PRICING, SURVEYS, type SurveyDef } from "../lib/survey";
 import { useAsync } from "../lib/useAsync";
 
 const avgNum = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
@@ -8,12 +9,29 @@ const avg = (xs: number[]) => (xs.length ? avgNum(xs).toFixed(1).replace(".", ",
 const pct = (n: number, total: number) => (total ? `${Math.round((100 * n) / total)} %` : "—");
 const date = (at: string) => new Date(at).toLocaleDateString("fr-FR");
 
-// Admin → Questionnaire : synthèse des réponses (notes, fonctionnalités, choix, prix) puis les commentaires.
+// Admin → Questionnaire : un onglet par questionnaire (P2 de décembre, D1 de novembre), puis sa synthèse.
 export function SurveyAdmin() {
-  const { data, error } = useAsync(() => listResponses(SURVEY_ID), []);
+  const [id, setId] = useState(SURVEYS[0].id);
+  const def = SURVEYS.find((s) => s.id === id) ?? SURVEYS[0];
+  return (
+    <>
+      <div className="survey-choices" role="tablist" data-survey-tabs>
+        {SURVEYS.map((s) => (
+          <button key={s.id} type="button" role="tab" aria-selected={s.id === def.id} className={"chip" + (s.id === def.id ? " on" : "")}
+            onClick={() => setId(s.id)} data-survey-tab={s.id}>{s.label}</button>
+        ))}
+      </div>
+      <SurveyResults key={def.id} def={def} />
+    </>
+  );
+}
+
+// Synthèse des réponses (notes, fonctionnalités, choix, prix) puis les commentaires.
+function SurveyResults({ def }: { def: SurveyDef }) {
+  const { data, error } = useAsync(() => listResponses(def.id), [def.id]);
   if (error) return <ErrorBox message={error} />;
   if (!data) return <Spinner />;
-  if (!data.length) return <Empty>Pas encore de réponse au questionnaire (page /avis).</Empty>;
+  if (!data.length) return <Empty>Pas encore de réponse à ce questionnaire (page /avis).</Empty>;
 
   const n = data.length;
   const answers = data.map((r) => r.answers);
@@ -22,7 +40,7 @@ export function SurveyAdmin() {
   // Recommandation façon NPS : % de 9-10 moins % de 0-6.
   const nps = recos.length ? Math.round((100 * (recos.filter((x) => x >= 9).length - recos.filter((x) => x <= 6).length)) / recos.length) : null;
   const count = (pick: (a: (typeof answers)[number]) => boolean) => answers.filter(pick).length;
-  const features = FEATURES.map(([id, label, icon]) => {
+  const features = def.features.map(([id, label, icon]) => {
     const rows = data.map((r) => ({ at: r.created_at, f: r.answers.features?.[id] })).filter((x) => x.f);
     const rated = rows.map((x) => x.f!.stars).filter((s) => s >= 1);
     return { id, label, icon, rated, unused: rows.filter((x) => x.f!.stars === 0).length,
@@ -41,7 +59,7 @@ export function SurveyAdmin() {
         <h3>QCM proches du partiel ?</h3>
         <table className="survey-table">
           <thead><tr><th>UE</th>{LIKE_OPTIONS.map(([v, l]) => <th key={v}>{l}</th>)}</tr></thead>
-          <tbody>{SURVEY_UES.map((ue) => (
+          <tbody>{def.ues.map((ue) => (
             <tr key={ue}><td>{ue}</td>{LIKE_OPTIONS.map(([v]) => <td key={v}>{count((a) => a.ue?.[ue] === v)}</td>)}</tr>
           ))}</tbody>
         </table>
@@ -59,23 +77,25 @@ export function SurveyAdmin() {
 
       <section className="card">
         <h2>Choix à faire ensemble</h2>
-        {CHOICES.map(([id, question, , options]) => (
+        {def.choices.map(([id, question, , options]) => (
           <div key={id} data-choice-row={id}>
             <h3>{question}</h3>
             <ul>{options.map(([v, l]) => <li key={v}>{l} : {count((a) => a.choix?.[id] === v)} ({pct(count((a) => a.choix?.[id] === v), n)})</li>)}</ul>
           </div>
         ))}
-        <h3>Attentes pour les polys de pneumo-hémato</h3>
-        {texts((r) => r.answers.polys_attentes)}
+        {def.extraText && <>
+          <h3>{def.extraText.title}</h3>
+          {texts((r) => r.answers.polys_attentes)}
+        </>}
       </section>
 
-      <section className="card">
+      {def.pricing && <section className="card">
         <h2>Si le site devenait payant</h2>
         <ul>{PRICING.map(([v, l]) => <li key={v}>{l} : {count((a) => a.prix?.formule === v)} ({pct(count((a) => a.prix?.formule === v), n)})</li>)}</ul>
         <h3>Budget par mois</h3>
         <ul>{BUDGET.map(([v, l]) => <li key={v}>{l} : {count((a) => a.prix?.budget === v)}</li>)}</ul>
         {texts((r) => r.answers.prix?.comment)}
-      </section>
+      </section>}
 
       {features.filter((f) => f.comments.length).map((f) => (
         <section key={f.id} className="card">

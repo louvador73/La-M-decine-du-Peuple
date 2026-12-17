@@ -1736,6 +1736,25 @@ function check(cond, msg) {
         for (const c of luck) c.opened_at = new Date().toISOString();
         await page.reload();
       }
+      // Questionnaire des P2 après les partiels du 17/12 : carte sur l'accueil → /avis, puis la carte disparaît.
+      if (Date.now() < Date.parse("2027-01-11T00:00:00+01:00")) {
+        await page.waitForSelector("[data-survey-card]");
+        await page.click("[data-survey-card] a.btn");
+        await page.waitForSelector(".survey-q:has-text('Appareil locomoteur')");
+        check(!(await page.isVisible("text=Si le site devenait en partie payant")) && await page.isVisible("[data-feature=imagerie]"),
+          "P2 : questionnaire sans la partie payante, avec les outils de P2");
+        await page.click("[data-scale=note] button:has-text('9')");
+        await page.click("[data-choice=aide] [data-value=beaucoup]");
+        await page.click("[data-feature=histo] [data-stars='5']");
+        await page.click("[data-choice=anat_jeu] [data-value=les-deux]");
+        await page.fill("[data-field=polys]", "Des coupes du genou");
+        await page.click(".survey-send");
+        await page.waitForSelector("[data-survey=done]");
+        const sr = backend.db.survey_responses.find((r) => r.survey === "partiels-p2-2026-12");
+        check(sr && sr.answers.note === 9 && sr.answers.features.histo.stars === 5 && sr.answers.choix.anat_jeu === "les-deux"
+          && sr.answers.polys_attentes === "Des coupes du genou", "P2 : questionnaire envoyé et enregistré");
+        await page.goto(`${BASE}/`);
+      }
       await page.waitForSelector("[data-testid=p2-don-card]");
       check(await page.isVisible("[data-p2-don-link]:has-text('Don')"), "P2 : lien « 💚 Don » visible en haut sur téléphone");
       await page.click("[data-testid=p2-don-card] a.btn");
@@ -1833,16 +1852,13 @@ function check(cond, msg) {
     check(true, "avis : la pastille s'éteint une fois la réponse vue");
     await page.reload();
     await page.waitForSelector(".feedback-reply");
-    // Questionnaire retiré (27/11) : /avis renvoie vers la page d'adhésion ; une réponse ancienne reste lisible dans l'admin.
-    await page.goto(BASE + "/avis");
-    await page.waitForSelector(".support-hero >> text=adhésion libre");
-    check(page.url().endsWith("/soutenir"), "questionnaire retiré : /avis mène à l'adhésion");
+    // Questionnaire des D1 retiré (27/11) ; une réponse ancienne reste lisible dans l'admin (onglet D1).
     const me = backend.db.profiles.find((x) => x.username === "karim");
     backend.db.survey_responses.push({ id: "sr-test", survey: "partiels-2026-11", user_id: me.id, created_at: new Date().toISOString(), answers: {
       note: 8, aide: "beaucoup", ue: { Infectiologie: "tres" }, features: { fiches: { stars: 4, comment: "Les synthèses de parasito sont top" }, coffres: { stars: 0, comment: "" } },
       choix: { saison: "partiel" }, polys_attentes: "", prix: { formule: "freemium", budget: "3", comment: "" }, remarque: "Plus de dossiers de cardio", reco: 9 } });
     // Cadre « Soutien » offert après un don : remerciement sur l'accueil, puis équipement
-    const donor = backend.db.survey_responses[0].user_id;
+    const donor = backend.db.survey_responses.find((r) => r.survey === "partiels-2026-11").user_id;
     backend.db.purchases.push({ user_id: donor, item_id: "cadre-soutien", price: 0, created_at: new Date().toISOString() });
     await page.goto(BASE + "/");
     await page.reload();
@@ -2078,6 +2094,7 @@ function check(cond, msg) {
       await lp.screenshot({ path: path.join(OUT, "33b-accueil-amis.png"), fullPage: true });
       // Admin → Questionnaire : synthèse des réponses
       await lp.goto(BASE + "/admin/questionnaire");
+      await lp.click("[data-survey-tab=partiels-2026-11]");
       await lp.waitForSelector("[data-survey-admin='1']");
       check(await lp.isVisible("text=8,0 / 10") && /4,0/.test(await lp.textContent("[data-feature-row=fiches]"))
         && await lp.isVisible(".survey-text:has-text('Les synthèses de parasito sont top')") && await lp.isVisible("text=Freemium : 1")
