@@ -146,8 +146,8 @@ export function SurveyPage() {
         </section>
 
         {DEF.pricing && <section className="card survey-q">
-          <h2>6. Si le site devenait en partie payant…</h2>
-          <p className="muted small">Héberger le site et l'IA qui écrit les QCM coûte chaque mois. Rien n'est décidé : on veut ton avis avant.</p>
+          <h2>6. {DEF.pricingTitle ?? "Si le site devenait en partie payant…"}</h2>
+          <p className="muted small" data-pricing-intro>{DEF.pricingIntro ?? "Héberger le site et l'IA qui écrit les QCM coûte chaque mois. Rien n'est décidé : on veut ton avis avant."}</p>
           <h3>Quelle formule te paraîtrait la plus juste ?</h3>
           <div className="survey-pricing" role="radiogroup" data-choice="formule">
             {PRICING.map(([v, label, hint]) => (

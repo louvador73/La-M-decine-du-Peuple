@@ -1741,8 +1741,9 @@ function check(cond, msg) {
         await page.waitForSelector("[data-survey-card]");
         await page.click("[data-survey-card] a.btn");
         await page.waitForSelector(".survey-q:has-text('Appareil locomoteur')");
-        check(!(await page.isVisible("text=Si le site devenait en partie payant")) && await page.isVisible("[data-feature=imagerie]"),
-          "P2 : questionnaire sans la partie payante, avec les outils de P2");
+        check((await page.textContent("[data-pricing-intro]")).includes("abordable pour tout le monde") && await page.isVisible("[data-feature=imagerie]"),
+          "P2 : questionnaire avec l'explication des dons et les outils de P2");
+        await page.click("[data-choice=formule] [data-value=matiere]");
         await page.click("[data-scale=note] button:has-text('9')");
         await page.click("[data-choice=aide] [data-value=beaucoup]");
         await page.click("[data-feature=histo] [data-stars='5']");
@@ -1752,7 +1753,7 @@ function check(cond, msg) {
         await page.waitForSelector("[data-survey=done]");
         const sr = backend.db.survey_responses.find((r) => r.survey === "partiels-p2-2026-12");
         check(sr && sr.answers.note === 9 && sr.answers.features.histo.stars === 5 && sr.answers.choix.anat_jeu === "les-deux"
-          && sr.answers.polys_attentes === "Des coupes du genou", "P2 : questionnaire envoyé et enregistré");
+          && sr.answers.polys_attentes === "Des coupes du genou" && sr.answers.prix.formule === "matiere", "P2 : questionnaire envoyé et enregistré");
         await page.goto(`${BASE}/`);
       }
       await page.waitForSelector("[data-testid=p2-don-card]");

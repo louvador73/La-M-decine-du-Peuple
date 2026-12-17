@@ -86,8 +86,11 @@ export interface SurveyDef {
   choices: ChoiceDef[];
   /** Champ libre sous un choix (réponse rangée dans `polys_attentes`). */
   extraText?: { choice: string; title: string; placeholder: string };
-  /** Partie « si le site devenait payant » (D1 seulement). */
+  /** Partie « si le site devenait payant ». */
   pricing: boolean;
+  /** Titre et texte d'explication de cette partie (sinon ceux du questionnaire des D1). */
+  pricingTitle?: string;
+  pricingIntro?: string;
 }
 
 export const D1_SURVEY: SurveyDef = {
@@ -133,7 +136,11 @@ export const P2_SURVEY: SurveyDef = {
   ],
   extraText: { choice: "anat_jeu", title: "Envies pour le jeu d'anatomie",
     placeholder: "Ce que tu voudrais dans le jeu d'anatomie : modes, structures, difficulté… (facultatif)" },
-  pricing: false,
+  // 17/12, demande de Lounis : expliquer « le topo habituel » sur les dons et le paiement du site.
+  pricing: true,
+  pricingTitle: "Et si le site devenait payant pour les P2 ?",
+  pricingIntro: "Le site est gratuit pour vous cette année. Les dons récompensent notre travail et paient les modèles d'IA et l'hébergement du site. "
+    + "On ne veut pas vous demander un gros investissement : on souhaite que le site reste abordable pour tout le monde. Rien n'est décidé, on veut ton avis avant.",
 };
 
 /** Du plus récent au plus ancien (admin). */
