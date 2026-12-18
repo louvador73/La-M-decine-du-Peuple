@@ -623,6 +623,12 @@ function check(cond, msg) {
         { id: "ev-partiel", promo_id: pr.id, starts_on: dayIso(10), ends_on: dayIso(11), start_time: "09:00:00", end_time: null, title: "Partiels de neuro", kind: "partiel", note: null },
         { id: "ev-cours", promo_id: pr.id, starts_on: dayIso(0), ends_on: null, start_time: "08:00:00", end_time: "10:00:00", title: "Cours d'anatomie", kind: "cours", note: "Amphi A" },
         { id: "ev-autre-promo", promo_id: "autre", starts_on: dayIso(0), ends_on: null, start_time: null, end_time: null, title: "Cours d'une autre promo", kind: "cours", note: null });
+      check(!(await page.isVisible(".nav a[href='/agenda']")), "agenda : pas dans la barre d'onglets du téléphone");
+      await page.setViewportSize({ width: 1280, height: 800 });
+      check(await page.isVisible(".nav a[href='/agenda']"), "agenda : dans la barre latérale de l'ordinateur");
+      await page.click(".nav a[href='/agenda']"); await page.waitForSelector("[data-testid=agenda-grid]");
+      check(await page.isVisible(".nav a[href='/agenda'].active"), "agenda : onglet allumé");
+      await page.setViewportSize({ width: 390, height: 844 }); await page.goto(BASE + "/");
       await page.click(".nav >> text=Moi"); await page.click(".me-row[href='/agenda']");
       await page.waitForSelector("[data-testid=agenda-grid]");
       check((await page.textContent("[data-testid=agenda-next-exam]")).includes("Dans 10 jours"), "agenda : compte à rebours du prochain partiel");

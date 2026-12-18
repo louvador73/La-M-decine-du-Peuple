@@ -23,6 +23,7 @@ const ICON: Record<string, ReactNode> = {
   "/moi": <><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" /></>,
   "/fiches": <path d="M4 5.5C6.5 4.3 9.5 4.3 12 6c2.5-1.7 5.5-1.7 8-.5V19c-2.5-1.2-5.5-1.2-8 .5-2.5-1.7-5.5-1.7-8-.5zM12 6v13.5" />,
   "/outils": <path d="M14.5 4.5a4.5 4.5 0 0 0-4.3 5.8L4 16.5 7.5 20l6.2-6.2a4.5 4.5 0 0 0 5.8-4.3l-2.7 2.7-3-3z" />,
+  "/agenda": <><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2" /></>,
   "/classement": <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3" />,
   "/boutique": <path d="M5 8h14l-1.2 12H6.2zM9 8V6.5a3 3 0 0 1 6 0V8" />,
   "/admin": <><circle cx="12" cy="12" r="3" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" /></>,
@@ -36,6 +37,8 @@ const LINKS: [string, string][] = [
   ["/libre", "S'entraîner"],
   ["/fiches", "Cours"],
   ["/outils", "Outils"],
+  // Agenda (18/12, demande de Lounis) : dans la barre latérale de l'ordinateur ; sur téléphone il reste dans « Moi » (barre d'onglets pleine).
+  ["/agenda", "Agenda"],
   ["/moi", "Moi"],
 ];
 // Pages rangées sous « Moi » : l'onglet reste allumé quand on y est.
@@ -142,7 +145,7 @@ export function Layout() {
               })()}
             </div>
           ) : (
-            <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => (active(to, isActive) ? "active" : "")}>
+            <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => (active(to, isActive) ? "active" : "") + (to === "/agenda" ? " nav-desk" : "")}>
               <NavIcon to={to} /><span className="nav-label">{navLabel(to, label)}</span>
               {to === "/parcours" && passReady > 0 && (
                 <span className="nav-dot" data-testid="pass-dot"
