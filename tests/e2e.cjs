@@ -2044,11 +2044,8 @@ function check(cond, msg) {
     await page.click(".news-chip");
     await page.waitForSelector(".news");
     // Le faux serveur n'a pas les UE Cardiologie, Infectiologie ni LCA : seules les annonces générales s'affichent.
-    check(await page.locator(".news .news-item").count() === 3, "nouveautés : 3 annonces affichées");
-    if (await page.locator(".news-more").count()) {
-      await page.click(".news-more");
-      check(await page.locator(".news .news-item").count() > 3, "nouveautés : les autres annonces se déplient");
-    }
+    check(await page.locator(".news .news-item").count() === 5, "nouveautés : les 5 dernières annonces seulement");
+    check(await page.locator(".news-more").count() === 0, "nouveautés : pas de bouton pour déplier les anciennes");
     check(await page.locator(".news >> text=Atlas ECG").count() === 0, "nouveautés : pas d'annonce d'une UE que l'étudiant ne voit pas");
     await page.reload();
     await page.waitForSelector(".news-chip");

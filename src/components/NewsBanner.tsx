@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import type { NewsItem } from "../lib/news";
 
 const SEEN_KEY = "nouveautes-vues"; // date de l'annonce la plus récente déjà ouverte
-const SHOWN = 3;
+const SHOWN = 5; // 18/12, demande de Lounis : seulement les 5 dernières, sinon c'est trop long à lire
 const WEEK = 7 * 24 * 3600 * 1000;
 
 function read(key: string): string | null {
@@ -20,7 +20,7 @@ const dateFr = (d: string) => new Date(d + "T12:00:00").toLocaleDateString("fr-F
 export function NewsButton({ items, open, onToggle }: { items: NewsItem[]; open: boolean; onToggle: () => void }) {
   const [seen, setSeen] = useState(() => read(SEEN_KEY) ?? new Date(Date.now() - WEEK).toISOString().slice(0, 10));
   if (!items.length) return null;
-  const fresh = items.filter((n) => n.date > seen).length;
+  const fresh = items.slice(0, SHOWN).filter((n) => n.date > seen).length;
   return (
     <button type="button" className={"home-chip news-chip" + (open ? " on" : "")} aria-expanded={open} onClick={() => {
       if (!open && items[0]) { write(SEEN_KEY, items[0].date); setSeen(items[0].date); }
@@ -32,10 +32,9 @@ export function NewsButton({ items, open, onToggle }: { items: NewsItem[]; open:
   );
 }
 
-// Liste des annonces (ouverte depuis le bouton).
+// Liste des annonces (ouverte depuis le bouton) : les SHOWN plus récentes seulement.
 export function NewsPanel({ items, seen }: { items: NewsItem[]; seen?: string }) {
-  const [all, setAll] = useState(false);
-  const list = all ? items : items.slice(0, SHOWN);
+  const list = items.slice(0, SHOWN);
   return (
     <section className="card news home-pop" aria-label="Nouveautés">
       <ul className="news-list">
@@ -54,11 +53,6 @@ export function NewsPanel({ items, seen }: { items: NewsItem[]; seen?: string })
           return <li key={n.date + n.title}>{n.to ? <Link className="news-item" to={n.to}>{body}</Link> : <div className="news-item">{body}</div>}</li>;
         })}
       </ul>
-      {items.length > SHOWN && (
-        <button type="button" className="link news-more" onClick={() => setAll(!all)}>
-          {all ? "Réduire" : `Voir les ${items.length - SHOWN} autres nouveautés`}
-        </button>
-      )}
     </section>
   );
 }

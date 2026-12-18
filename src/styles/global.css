@@ -986,7 +986,6 @@ a.news-item:hover { background: var(--accent-soft); }
 .news-text { flex-basis: 100%; font-size: 14px; color: var(--muted); }
 .news-new { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; padding: 1px 8px; border-radius: 99px; background: var(--accent); color: var(--surface); }
 .news-date { flex: none; font-size: 12px; color: var(--muted); white-space: nowrap; padding-top: 2px; }
-.news-more { margin-top: 6px; }
 
 /* Série façon Duolingo (accueil) et gels de série (boutique) */
 .streak-card { display: flex; align-items: center; gap: 16px; padding: 14px 18px; }
