@@ -13,6 +13,9 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-12-18", icon: "🧠", title: "Neuro : 13 fiches de cours, une par SEPI", ue: "Système nerveux et extrémité céphalique",
+    to: "/fiches?matiere=Syst%C3%A8me+nerveux+et+extr%C3%A9mit%C3%A9+c%C3%A9phalique",
+    text: "Du SEPI 1 au SEPI 13 : le cours du prof remis au propre, dans l'ordre des diapos. Claires (définitions encadrées, « À retenir » à la fin de chaque partie), synthétisées (l'essentiel en gras, tableaux récap, schémas du cours) et assez complètes pour comprendre le cours avec, pas juste l'apprendre. Les erreurs des diapos sont signalées et corrigées. Dans Cours → Système nerveux et extrémité céphalique (touche cette annonce)." },
   { date: "2026-12-18", icon: "🏁", title: "Fin de la saison 1 : le classement est figé", ue: "Appareil digestif", to: "/classement",
     text: "Les partiels sont passés : le classement de la saison 1 est définitif (200 joueurs, plus de 200 000 réponses). La cérémonie de fin de saison s'ouvre sur l'accueil : podium, ta place et tes chiffres. Lots du podium : 1er, le skin de son choix créé sur mesure (son avatar ou autre chose) ; 2e, l'adhésion offerte pour soi et une personne de son choix ; 3e, 1 000 pièces + l'adhésion offerte pour la prochaine saison. La saison 2 démarre le lundi 21 décembre et dure jusqu'à la fin des partiels de mars." },
   { date: "2026-12-17", icon: "📅", title: "Nouveau : ton agenda, et une saison jusqu'aux partiels", to: "/agenda",
