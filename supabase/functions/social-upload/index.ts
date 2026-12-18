@@ -7,7 +7,7 @@
 // Protégé par un jeton dont seule l'empreinte SHA-256 est ici ; le jeton lui-même n'est jamais versionné.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
-const TOKEN_SHA256 = "245c7ed4ec7c7bfa213f9438e9e7cd9f5a5342fa8cf1f04a5e0e1ecfa4746e8b";
+const TOKEN_SHA256 = "074952571aac9706b179b0b9ce0aded895af9fa200e7d3cfb58db1d46a8e17d4";
 
 async function sha256(text: string): Promise<string> {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
