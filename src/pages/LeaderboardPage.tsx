@@ -36,7 +36,7 @@ function longSeason(promo: Promo | undefined, now = new Date()) {
   const lastMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
   const fmt = (d: Date) => d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
   return {
-    season: seasonOf(from),
+    season: promo.season ?? seasonOf(from),
     from: fmt(from),
     // Dernier jour : la veille de season_until (borne exclue).
     until: until ? fmt(new Date(until.getTime() - 1)) : null,

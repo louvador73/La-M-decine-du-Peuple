@@ -1,0 +1,50 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>
+/* Stories de fin de saison 2 des P2 (18/12/2026) : thème P2, pastille blanche. Capture : node communication/capture-story.cjs story-p2-fin-saison-2.html 2 */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:'Inter Display','Inter',sans-serif}
+.s{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;padding:260px 70px 0;color:#0b4f4a;text-align:center;
+  background:radial-gradient(circle at 50% 22%,#f2faf8 0%,#dcefeb 45%,#b9ddd7 100%)}
+.s.on{display:flex}
+.brand{position:absolute;top:120px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:18px;font-weight:800;font-size:34px;color:#0b4f4a}
+.brand svg{width:60px;height:60px}
+.p2{position:absolute;top:96px;right:60px;width:120px;height:120px;border-radius:50%;background:#0f766e;color:#fff;border:6px solid #fff;display:grid;place-items:center;font-weight:900;font-size:50px;box-shadow:0 8px 22px rgba(11,79,74,.25)}
+.pill{background:#fff;color:#0f766e;font-weight:800;font-size:32px;letter-spacing:.06em;text-transform:uppercase;padding:16px 40px;border-radius:99px;box-shadow:0 8px 22px rgba(11,79,74,.18)}
+h1{font-weight:900;font-size:112px;line-height:1.02;letter-spacing:-.02em;color:#0b3f3b;margin-top:28px}
+h1 em,h2 em{font-style:normal;color:#14a394}
+h2{font-weight:900;font-size:76px;line-height:1.05;color:#0b3f3b;margin-top:30px}
+.lead{font-size:40px;font-weight:600;color:#1f2937;line-height:1.3;margin-top:28px}
+.lead b{color:#0f766e}
+.trophy{font-size:210px;line-height:1;margin-top:40px;filter:drop-shadow(0 16px 26px rgba(11,79,74,.25))}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:24px;width:100%;margin-top:50px}
+.st{display:flex;flex-direction:column;align-items:center;gap:10px;width:290px}
+.av{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;font-size:66px;font-weight:900;color:#fff;border:8px solid #fff;box-shadow:0 10px 24px rgba(11,79,74,.2)}
+.g1 .av{width:176px;height:176px;font-size:84px}
+.nm{font-size:42px;font-weight:900;color:#0b3f3b}
+.xp{font-size:28px;font-weight:700;color:#0f766e}
+.blk{width:100%;border-radius:22px 22px 0 0;display:grid;place-items:center;font-size:96px;font-weight:900;color:#fff;text-shadow:0 4px 8px rgba(0,0,0,.25)}
+.g1 .av,.g1 .blk{background:linear-gradient(180deg,#facc15,#ca8a04)} .g1 .blk{height:280px}
+.g2 .av,.g2 .blk{background:linear-gradient(180deg,#cbd5e1,#64748b)} .g2 .blk{height:205px}
+.g3 .av,.g3 .blk{background:linear-gradient(180deg,#fdba74,#b45309)} .g3 .blk{height:150px}
+.crown{font-size:64px;margin-bottom:-12px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%;margin-top:46px}
+.n{background:#fff;border-radius:28px;padding:32px 20px;box-shadow:0 8px 22px rgba(11,79,74,.12)}
+.n b{display:block;font-size:84px;font-weight:900;line-height:1;color:#0f766e}
+.n span{display:block;font-size:30px;font-weight:600;color:#3d4450;margin-top:10px}
+.n.wide{grid-column:1/3}
+.rows{display:flex;flex-direction:column;gap:22px;width:100%;margin-top:46px}
+.r{background:#fff;border-radius:26px;padding:24px 36px;display:flex;align-items:center;gap:28px;text-align:left;box-shadow:0 8px 22px rgba(11,79,74,.12)}
+.r .ic{flex:none;width:92px;height:92px;border-radius:24px;background:#e0f2ef;display:grid;place-items:center;font-size:52px}
+.r .t{font-size:38px;font-weight:800;color:#0b3f3b;line-height:1.2}
+.r .t small{display:block;font-size:28px;font-weight:500;color:#5b6472;margin-top:6px}
+.bar{position:absolute;left:70px;right:70px;bottom:230px;background:#0b4f4a;color:#fff;border-radius:30px;padding:28px 44px;display:flex;align-items:center;justify-content:space-between}
+.bar span{font-size:28px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.bar b{font-size:46px;font-weight:900}
+</style></head><body>
+<section class="s" id="s1"><div class="brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f766e"/><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>La Médecine du Peuple</div><div class="p2">P2</div><div class="pill" style="margin-top:20px">Fin de la saison 2 🏁</div><h1 style="font-size:110px;margin-top:60px">🏆 Le podium<br>des <em>P2</em></h1><div class="pod">
+    <div class="st g2"><div class="av">T</div><div class="nm">troubadour</div><div class="xp">56 165 XP</div><div class="blk">2</div></div>
+    <div class="st g1"><div class="crown">👑</div><div class="av">V</div><div class="nm">val</div><div class="xp">60 632 XP</div><div class="blk">1</div></div>
+    <div class="st g3"><div class="av">L</div><div class="nm">lakaiize</div><div class="xp">42 482 XP</div><div class="blk">3</div></div>
+  </div><p class="lead" style="font-size:34px;margin-top:50px">200 joueurs · 200 441 réponses · 3,6 M d'XP</p><div class="bar" style="bottom:230px"><span>Bravo à vous trois</span><b>Lots surprise 🎁</b></div></section>
+<section class="s" id="s2"><div class="brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f766e"/><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>La Médecine du Peuple</div><div class="p2">P2</div><div class="pill" style="margin-top:20px">Saison 3</div><div class="trophy" style="font-size:180px">🚀</div><h1 style="font-size:104px">Départ le<br><em>19 décembre</em></h1><p class="lead">Une seule saison jusqu'à la fin<br>des <b>partiels de mars</b>.</p><div class="rows"><div class="r"><div class="ic">🎬</div><div class="t">Ta cérémonie de fin de saison<small>Podium, ta place et tes chiffres sur l'accueil</small></div></div><div class="r"><div class="ic">📅</div><div class="t">Le compte à rebours<small>Classement → « Saison 3 · jusqu'aux partiels »</small></div></div></div><div class="bar" style="bottom:230px"><span>Gratuit pour les P2</span><b>Lien en bio 👆</b></div></section>
+<script>const id=(location.hash||'#s1').slice(1);document.getElementById(id).classList.add('on')</script>
+</body></html>

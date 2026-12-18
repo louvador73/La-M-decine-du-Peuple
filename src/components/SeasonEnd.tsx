@@ -150,7 +150,7 @@ export function SeasonEndScreen({ end, userId, onClose }: { end: SeasonEnd; user
                   {me.rank <= 3 ? `Sur le podium ! 🎉 ${prizeFor(me.rank) ? `Ton lot : ${prizeFor(me.rank)}.` : ""}`
                     : me.rank <= 10 ? "Dans le top 10 de la promo, énorme 💪"
                     : me.rank <= Math.ceil(end.players / 2) ? "Dans la première moitié du classement, bien joué !"
-                    : "Chaque QCM compte : la saison 2, c'est la tienne 🔥"}
+                    : `Chaque QCM compte : la saison ${end.season + 1}, c'est la tienne 🔥`}
                 </p>
               </>
             ) : (

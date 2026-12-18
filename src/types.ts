@@ -172,6 +172,8 @@ export interface Promo {
   // de season_from jusqu'à season_until (fin de ses partiels ; null = date pas encore connue) au lieu d'un mois.
   season_from?: string | null;
   season_until?: string | null;
+  // Numéro de la saison longue en cours (18/12 : saison 3 des P2), sinon déduit du mois de season_from.
+  season?: number | null;
 }
 
 export type LeaderboardScope = "promo" | "all";
