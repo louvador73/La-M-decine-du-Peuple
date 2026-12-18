@@ -45,6 +45,13 @@ function longSeason(promo: Promo | undefined, now = new Date()) {
   };
 }
 
+// La saison close s'est-elle terminée le mois dernier ? Ses résultats figés sont alors les « gagnants du mois dernier ».
+function endedLastMonth(end: { ended_at: string }, now = new Date()) {
+  const d = new Date(end.ended_at);
+  const last = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+  return d.getFullYear() === last.getFullYear() && d.getMonth() === last.getMonth();
+}
+
 export function LeaderboardPage() {
   const { profile } = useAuth();
   const [scope, setScope] = useState<LeaderboardScope>("promo");
@@ -77,7 +84,7 @@ export function LeaderboardPage() {
   const intersaison = endMine && inIntersaison(end);
   const showFrozen = intersaison && period === "month" && scope === "promo";
   // Gagnants du mois dernier : ceux de la saison figée s'il y en a une (les XP gagnés après la clôture ne comptent pas).
-  const lastWinners = lastSeason <= 0 || (long && long.lastMonthInside) ? [] : endMine && end!.season === lastSeason
+  const lastWinners = lastSeason <= 0 || (long && long.lastMonthInside) ? [] : endMine && endedLastMonth(end!)
     ? frozen.filter((r) => r.rank <= 3) : (winners.data ?? []).filter((r) => r.rank <= 3);
   // Une promo peut avoir ses propres lots (les P2, encore peu nombreux : lots surprise), sinon les lots communs.
   const prizes = myPromo?.prizes?.length ? [...myPromo.prizes].sort((a, b) => a.rank - b.rank) : commonPrizes;
@@ -234,7 +241,7 @@ export function LeaderboardPage() {
           </ol>
           {myPromo && lastWinners.length > 0 && (
             <section className="card hall">
-              <h2>Gagnants de la saison {lastSeason} ({last})</h2>
+              <h2>Gagnants de la saison {endMine && endedLastMonth(end!) ? end!.season : lastSeason} ({last})</h2>
               <ol className="board">
                 {lastWinners.map((r) => (
                   <li key={`w-${r.rank}-${r.name}`} className={r.is_me ? "board-row me" : "board-row"}>

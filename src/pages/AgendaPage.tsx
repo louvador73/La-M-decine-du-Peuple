@@ -75,7 +75,7 @@ export function AgendaPage() {
       // La saison se termine à season_until (exclu) : le dernier jour est la veille si c'est minuit pile.
       const end = new Date(new Date(promo.season_until).getTime() - 1);
       const day = isoDay(end);
-      const n = promo.season_from ? seasonOf(new Date(promo.season_from)) : null;
+      const n = promo.season ?? (promo.season_from ? seasonOf(new Date(promo.season_from)) : null);
       list.push({ id: "fin-saison", promo_id: promo.id, starts_on: day, ends_on: null, start_time: null, end_time: null,
         title: `Fin de la saison${n ? ` ${n}` : ""} du classement`, kind: "saison", note: "Le classement de la saison est figé : les 3 premiers de ta promo gagnent les lots." });
     }

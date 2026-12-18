@@ -13,8 +13,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
-  { date: "2026-12-18", icon: "🏁", title: "Fin de la saison 2 : le classement est figé", ue: "Appareil digestif", to: "/classement",
-    text: "Les partiels sont passés : le classement de la saison 2 est définitif (200 joueurs, plus de 200 000 réponses). La cérémonie de fin de saison s'ouvre sur l'accueil : podium, ta place et tes chiffres. Lots du podium : 1er, le skin de son choix créé sur mesure (son avatar ou autre chose) ; 2e, l'adhésion offerte pour soi et une personne de son choix ; 3e, 1 000 pièces + l'adhésion offerte pour la prochaine saison. La saison 3 démarre le lundi 21 décembre et dure jusqu'à la fin des partiels de mars." },
+  { date: "2026-12-18", icon: "🏁", title: "Fin de la saison 1 : le classement est figé", ue: "Appareil digestif", to: "/classement",
+    text: "Les partiels sont passés : le classement de la saison 1 est définitif (200 joueurs, plus de 200 000 réponses). La cérémonie de fin de saison s'ouvre sur l'accueil : podium, ta place et tes chiffres. Lots du podium : 1er, le skin de son choix créé sur mesure (son avatar ou autre chose) ; 2e, l'adhésion offerte pour soi et une personne de son choix ; 3e, 1 000 pièces + l'adhésion offerte pour la prochaine saison. La saison 2 démarre le lundi 21 décembre et dure jusqu'à la fin des partiels de mars." },
   { date: "2026-12-17", icon: "📅", title: "Nouveau : ton agenda, et une saison jusqu'aux partiels", to: "/agenda",
     text: "Moi → « Agenda » : le planning de la fac de ta promo (cours, SEPI, partiels, vacances) et tes propres sessions (révisions, travail autonome, perso), à cocher une fois faites. Et le classement ne repart plus à zéro le 1er janvier : la saison 2 continue jusqu'à la fin de tes partiels." },
   { date: "2026-12-17", icon: "📣", title: "En janvier : nouvelle saison et 5 € par partiel", ue: "Appareil digestif", to: "/avis",
