@@ -2021,7 +2021,8 @@ function check(cond, msg) {
       // Pharma (19/12) : son propre manifeste, ses icônes, et le logo posé sur l'onglet et l'écran d'accueil.
       const manPh = await page.evaluate(() => fetch("/manifest-pharma.webmanifest").then((r) => r.json()));
       const iconsPh = await page.evaluate(() => Promise.all(
-        ["/icons/pharma-192.png", "/icons/pharma-512.png", "/icons/pharma-maskable-512.png", "/icons/pharma-apple-touch-icon.png", "/logo-pharma.svg"]
+        ["/icons/pharma-192.png", "/icons/pharma-512.png", "/icons/pharma-maskable-512.png", "/icons/pharma-apple-touch-icon.png",
+           "/logo-pharma.svg", "/logo-pharma-app.svg", "/favicon-pharma.svg"]
           .map((u) => fetch(u).then((r) => r.status))));
       check(manPh.name === "La Pharma du Peuple" && manPh.icons.every((i) => i.src.includes("pharma")) && iconsPh.every((s) => s === 200),
         "appli : manifeste et icônes de La Pharma du Peuple en ligne");
@@ -2033,8 +2034,14 @@ function check(cond, msg) {
         document.querySelector('link[rel="apple-touch-icon"]').getAttribute("href"),
         document.querySelector('link[rel="icon"]').getAttribute("href"),
       ]);
-      check(links[0] === "/manifest-pharma.webmanifest" && links[1] === "/icons/pharma-apple-touch-icon.png" && links[2] === "/logo-pharma.svg",
+      check(links[0] === "/manifest-pharma.webmanifest" && links[1] === "/icons/pharma-apple-touch-icon.png" && links[2] === "/favicon-pharma.svg",
         "pharma : manifeste, icône d'écran d'accueil et favicon de la filière");
+      // Trois dessins selon la taille (19/12) : l'onglet et l'interface n'ont ni halo ni détails fins.
+      const svgs = await page.evaluate(() => Promise.all(["/logo-pharma-app.svg", "/logo-pharma.svg", "/favicon-pharma.svg"]
+        .map((u) => fetch(u).then((r) => r.text()))));
+      check(svgs[0].includes("filter=\"url(#glow-k1)\"") && !svgs[1].includes("glow-k1\")") && !svgs[2].includes("glow-k1\")")
+        && svgs[1].includes("scale(0.94)") && (svgs[1].match(/y1="228"/g) || []).length === 1 && !svgs[2].includes('y1="228"'),
+        "pharma : logo d'appli avec halo, logo d'interface sans halo, favicon encore simplifié");
       await page.evaluate(() => localStorage.removeItem("lmdp-filiere-apercu"));
       await page.goto(BASE + "/");
       await page.waitForSelector(".player");
