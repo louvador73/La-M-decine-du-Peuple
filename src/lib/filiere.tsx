@@ -13,6 +13,10 @@ export interface Filiere {
   brand: string;
   /** Nom court (écran d'accueil du téléphone, boutons). */
   short: string;
+  /** Manifeste de l'appli installable (icône et nom sur l'écran d'accueil). Par défaut, celui de l'index. */
+  manifest?: string;
+  /** Icône de l'appli sur iPhone (« Sur l'écran d'accueil »). Par défaut, celle de l'index. */
+  appleIcon?: string;
   /** Nom de la filière, pour le choix à l'inscription. */
   label: string;
   logo: string;
@@ -23,7 +27,7 @@ export interface Filiere {
 export const FILIERES: Record<FiliereId, Filiere> = {
   medecine: { id: "medecine", brand: "La Médecine du Peuple", short: "Méd. du Peuple", label: "Médecine", logo: "/favicon.svg", themeColor: "#0f766e" },
   kine: { id: "kine", brand: "Les Kinés du Peuple", short: "Kinés du Peuple", label: "Kiné", logo: "/logo-kine.svg", themeColor: "#eab308" },
-  pharma: { id: "pharma", brand: "La Pharma du Peuple", short: "Pharma du Peuple", label: "Pharma", logo: "/logo-pharma.svg", themeColor: "#15803d" },
+  pharma: { id: "pharma", brand: "La Pharma du Peuple", short: "Pharma du Peuple", label: "Pharma", logo: "/logo-pharma.svg", themeColor: "#15803d", manifest: "/manifest-pharma.webmanifest", appleIcon: "/icons/pharma-apple-touch-icon.png" },
   maieutique: { id: "maieutique", brand: "La Maïeu du Peuple", short: "Maïeu du Peuple", label: "Maïeutique", logo: "/logo-maieu.svg", themeColor: "#0ea5e9" },
 };
 
@@ -128,6 +132,9 @@ export function useApplyFiliere(profile: Profile | null) {
     document.querySelector('link[rel="icon"]')?.setAttribute("href", filiere.logo);
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", filiere.themeColor);
     document.querySelector('meta[name="apple-mobile-web-app-title"]')?.setAttribute("content", filiere.short);
+    // Appli installée : icône et nom de la filière sur l'écran d'accueil (19/12, demande de Rayan).
+    document.querySelector('link[rel="manifest"]')?.setAttribute("href", filiere.manifest ?? "/manifest.webmanifest");
+    document.querySelector('link[rel="apple-touch-icon"]')?.setAttribute("href", filiere.appleIcon ?? "/icons/apple-touch-icon.png");
   }, [filiere]);
 }
 
