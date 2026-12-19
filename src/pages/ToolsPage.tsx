@@ -5,10 +5,14 @@ import { EcgStrip } from "../components/EcgStrip";
 import { CoursHeader } from "../components/CoursHeader";
 import { Spinner } from "../components/ui";
 import { DRAWN_CARDS } from "../lib/ecgAtlas";
+import { useFiliere } from "../lib/filiere";
 import { HISTO_FIGURES, HISTO_QUIZ } from "../lib/histoAtlas";
 import { POINT_ITEMS } from "../lib/histoDig";
 import { IMAGERIE_CASES } from "../lib/imagerieAtlas";
 import { hiddenUeNames } from "../lib/useLibrary";
+
+// Outils rattachés à une filière plutôt qu'à une UE (19/12) : la chimie thérapeutique est propre à la pharma.
+const TOOL_FILIERE = { chimie: "pharma" } as const;
 
 // UE de chaque outil (une liste = visible si l'une des UE l'est) : un étudiant ne voit que les outils des UE de son année (les P2 ne voient pas ceux de D1).
 const TOOL_UE = { histodig: "Appareil digestif", imag: ["Appareil digestif", "Appareil locomoteur"], histo: "Hémato-Cancéro", ecg: "Cardiologie", radio: "Cardiologie", gram: "Infectiologie", vocab: "LCA" } as const;
@@ -16,6 +20,7 @@ const TOOL_UE = { histodig: "Appareil digestif", imag: ["Appareil digestif", "Ap
 // Onglet « Outils » : les aides à la révision qui ne sont pas des QCM.
 export function ToolsPage() {
   const { profile } = useAuth();
+  const filiere = useFiliere();
   const [hidden, setHidden] = useState<Set<string> | null>(null);
   useEffect(() => {
     let alive = true;
@@ -24,12 +29,26 @@ export function ToolsPage() {
   }, [profile]);
   if (!hidden) return <Spinner />;
   const show = (k: keyof typeof TOOL_UE) => ([] as string[]).concat(TOOL_UE[k]).some((ue) => !hidden.has(ue));
-  const none = !(Object.keys(TOOL_UE) as (keyof typeof TOOL_UE)[]).some(show);
+  const showF = (k: keyof typeof TOOL_FILIERE) => filiere.id === TOOL_FILIERE[k];
+  const none = !(Object.keys(TOOL_UE) as (keyof typeof TOOL_UE)[]).some(show)
+    && !(Object.keys(TOOL_FILIERE) as (keyof typeof TOOL_FILIERE)[]).some(showF);
   return (
     <>
       <CoursHeader title="Outils" />
       {none && <p className="muted">Les outils de ton année arrivent bientôt : en attendant, entraîne-toi sur les QCM et les annales.</p>}
       <div className="tools-grid">
+        {showF("chimie") && <Link to="/outils/chimie-therapeutique" className="tool-card">
+          <div className="tool-visual tool-chimie" aria-hidden="true">
+            <svg viewBox="0 0 400 140"><g fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round">
+              <path d="M150,42 L186,42 L186,80 L150,80 Z" /><path d="M186,80 L224,92 L246,62 L222,34 L190,44" />
+              <path d="M150,42 L118,30" /><path d="M150,80 L118,96" /><path d="M246,62 L282,62" />
+            </g><circle cx="110" cy="26" r="9" fill="currentColor" /><circle cx="110" cy="100" r="9" fill="currentColor" /><circle cx="292" cy="62" r="9" fill="currentColor" /></svg>
+          </div>
+          <div>
+            <h2>Chimie thérapeutique</h2>
+            <p className="muted small">Construis la molécule substituant par substituant et regarde bouger le spectre, la stabilité et l'absorption. Puis joue à « Quelle famille ? ».</p>
+          </div>
+        </Link>}
         {show("histodig") && <Link to="/outils/histologie-dig" className="tool-card">
           <div className="tool-visual tool-histo" aria-hidden="true"><img src="/histo-dig/oeso_estomac-035-053.jpg" alt="" /></div>
           <div>

@@ -9,6 +9,8 @@ export interface AchievementInput {
   duelsWon: number;
   bestStreak: number;
   gramBest: number;
+  /** Record au jeu « Quelle famille ? » de chimie thérapeutique (pharma). */
+  famillesBest: number;
   supporter: boolean;
 }
 
@@ -34,7 +36,7 @@ interface Def {
 interface Stats {
   total: number; perfect: number; bestRun: number; bestDay: number; faculty: number; ues: number;
   exam: number; ancrage: number; night: boolean; early: boolean; weekend: boolean; comeback: boolean;
-  duelsWon: number; bestStreak: number; gramBest: number; supporter: boolean;
+  duelsWon: number; bestStreak: number; gramBest: number; famillesBest: number; supporter: boolean;
 }
 
 const DEFS: Def[] = [
@@ -54,6 +56,8 @@ const DEFS: Def[] = [
   { id: "duelliste", name: "Duelliste", desc: "Gagner un duel", icon: "⚔️", tier: "bronze", goal: 1, value: (s) => s.duelsWon },
   { id: "gladiateur", name: "Gladiateur", desc: "Gagner 10 duels", icon: "🛡️", tier: "or", goal: 10, value: (s) => s.duelsWon },
   { id: "gram", name: "Maître du Gram", desc: "20 / 20 au jeu Gram + ou Gram −", icon: "🧫", tier: "argent", goal: 20, value: (s) => s.gramBest },
+  // L'objectif suit le nombre de structures du quiz (QUIZ de src/lib/chimie/antibiotiques.ts) : à mettre à jour si on en ajoute.
+  { id: "familles", name: "Pharmacomodulateur", desc: "13 / 13 au jeu « Quelle famille ? »", icon: "⚗️", tier: "argent", goal: 13, value: (s) => s.famillesBest },
   // Cachés
   { id: "noctambule", name: "Noctambule", desc: "Un QCM entre minuit et 5 h", icon: "🦉", tier: "secret", hidden: true, goal: 1, value: (s) => +s.night },
   { id: "leve-tot", name: "Lève-tôt", desc: "Un QCM entre 5 h et 7 h du matin", icon: "🌅", tier: "secret", hidden: true, goal: 1, value: (s) => +s.early },
@@ -104,7 +108,8 @@ function stats(input: AchievementInput): Stats {
   return {
     total: list.length, perfect, bestRun, bestDay: Math.max(0, ...perDay.values()), faculty, ues: ues.size,
     exam, ancrage, night, early, weekend, comeback,
-    duelsWon: input.duelsWon, bestStreak: input.bestStreak, gramBest: input.gramBest, supporter: input.supporter,
+    duelsWon: input.duelsWon, bestStreak: input.bestStreak, gramBest: input.gramBest,
+    famillesBest: input.famillesBest, supporter: input.supporter,
   };
 }
 
@@ -121,9 +126,12 @@ const PHARMA: Record<string, Override> = {
 };
 // Succès impossibles dans une filière (le jeu Gram est un outil d'infectio D1, absent en pharma).
 const HIDDEN_FOR: Record<string, string[]> = { pharma: ["gram"] };
+// Succès propres à une filière (la chimie thérapeutique est un outil de pharma) : masqués ailleurs.
+const ONLY_FOR: Record<string, string> = { familles: "pharma" };
 
 function defsFor(filiere?: string): Def[] {
   const hide = new Set(HIDDEN_FOR[filiere ?? ""] ?? []);
+  for (const [id, f] of Object.entries(ONLY_FOR)) if (filiere !== f) hide.add(id);
   const over: Record<string, Override> = filiere === "pharma" ? PHARMA : {};
   return DEFS.filter((d) => !hide.has(d.id)).map((d) => ({ ...d, ...over[d.id] }));
 }
@@ -192,14 +200,18 @@ export function achievementsFrom(d: {
   owned: Set<string>;
   filiere?: string;
 }): Achievement[] {
-  let gramBest = 0;
-  try { gramBest = Number(localStorage.getItem("lmdp-gram-record")) || 0; } catch { /* navigation privée */ }
+  let gramBest = 0, famillesBest = 0;
+  try {
+    gramBest = Number(localStorage.getItem("lmdp-gram-record")) || 0;
+    famillesBest = Number(localStorage.getItem("lmdp-familles-record")) || 0;
+  } catch { /* navigation privée */ }
   return achievements({
     attempts: d.attempts,
     questionInfo: questionInfoFrom(d.questions, d.tags),
     duelsWon: d.duels.filter((x) => x.won).length,
     bestStreak: d.bestStreak,
     gramBest,
+    famillesBest,
     supporter: d.owned.has("cadre-soutien"),
   }, d.filiere);
 }

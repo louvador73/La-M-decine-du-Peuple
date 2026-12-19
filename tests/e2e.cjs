@@ -1241,6 +1241,82 @@ function check(cond, msg) {
       check((await ix.textContent("[data-testid=imag-st-score] .big")) === "14 / 15", "structure : score sur 15 en fin de partie");
       await ix.close();
     }
+
+    // Chimie thérapeutique (pharma, 19/12) : atelier de pharmacomodulation et jeu « Quelle famille ? »
+    {
+      const ch = await ctx.newPage();
+      await closeFx(ch); await closeNotice(ch);
+      ch.on("pageerror", (e) => errors.push(e.message));
+      await ch.goto(`${BASE}/outils`);
+      // L'outil est rattaché à la filière, pas à une UE : invisible en médecine.
+      check(await ch.locator(".tool-card:has-text('Chimie thérapeutique')").count() === 0, "chimie : l'outil n'est pas proposé en médecine");
+      await ch.evaluate(() => localStorage.setItem("lmdp-filiere-apercu", "pharma"));
+      await ch.goto(`${BASE}/outils`);
+      await ch.click(".tool-card:has-text('Chimie thérapeutique')");
+      await ch.waitForSelector(".tool-card:has-text('Antibiotiques')");
+      await ch.click(".tool-card:has-text('Antibiotiques')");
+      await ch.waitForSelector(".chem-stage svg");
+      // Atelier : le noyau de base est la pénicilline G, et les jauges disent pourquoi.
+      check((await ch.textContent(".chem-mol")).includes("Pénicilline G"), "chimie : le noyau péname + benzyle est reconnu comme la pénicilline G");
+      check(await ch.locator(".chem-stage line").count() > 10 && !(await ch.innerHTML(".chem-stage")).includes("NaN"), "chimie : la structure est dessinée (liaisons, pas de coordonnée invalide)");
+      const voBase = await ch.locator(".chem-gauge:has-text('Absorption digestive') .chem-gauge-bar span.on").count();
+      await ch.click(".chem-opt:has-text('α-amino-p-hydroxybenzyle')");
+      await ch.waitForSelector(".chem-mol:has-text('Amoxicilline')");
+      const voAmox = await ch.locator(".chem-gauge:has-text('Absorption digestive') .chem-gauge-bar span.on").count();
+      check(voAmox > voBase, "chimie : l'amoxicilline monte la jauge d'absorption digestive (" + voBase + " → " + voAmox + ")");
+      await ch.click(".chem-gauge:has-text('Absorption digestive') .chem-gauge-head");
+      check((await ch.textContent(".chem-gauge:has-text('Absorption digestive') .chem-why")).includes("tyrosine"), "chimie : la jauge touchée cite la phrase du cours (analogie avec la tyrosine)");
+      await ch.click(".chem-opt:has-text('+ acide clavulanique')");
+      check((await ch.textContent(".chem-mol")).includes("AUGMENTIN"), "chimie : amoxicilline + acide clavulanique = AUGMENTIN®");
+      // Numérotation des carbones à la demande.
+      check(await ch.locator(".chem-stage text.chem-num").count() === 0, "chimie : pas de numérotation tant qu'elle n'est pas demandée");
+      await ch.click(".chem-check input");
+      await ch.waitForSelector(".chem-stage text.chem-num");
+      check(await ch.locator(".chem-stage text.chem-num").count() === 7, "chimie : la numérotation du péname affiche ses 7 positions");
+      await ch.screenshot({ path: path.join(OUT, "17n-chimie-atelier.png"), fullPage: true });
+      // Céphalosporines et quinolones : autres noyaux, autres positions.
+      await ch.click(".chem-familles .chip:has-text('Céphalosporines')");
+      await ch.waitForSelector(".chem-pos:has-text('Position 7α')");
+      check(await ch.locator(".chem-pos").count() === 3, "chimie : les céphalosporines ont trois zones de pharmacomodulation");
+      await ch.click(".chem-opt:has-text('Oxime + aminothiazole')");
+      await ch.click(".chem-opt:has-text('Ammonium quaternaire')");
+      check((await ch.textContent(".chem-mol")).includes("Céfépime"), "chimie : oxime en 7 + ammonium quaternaire en 3 = céfépime (C4G)");
+      await ch.click(".chem-familles .chip:has-text('Quinolones')");
+      await ch.waitForSelector(".chem-verrou");
+      check((await ch.textContent(".chem-verrou")).includes("3 et 4"), "chimie : les positions 3 et 4 des quinolones sont annoncées verrouillées");
+      await ch.click(".chem-opt:has-text('Fluor') >> nth=0");
+      await ch.click(".chem-opt:has-text('Pipérazine') >> nth=0");
+      await ch.click(".chem-opt:has-text('Cyclopropyle')");
+      check((await ch.textContent(".chem-mol")).includes("Ciprofloxacine"), "chimie : F en 6 + pipérazine en 7 + cyclopropyle en 1 = ciprofloxacine");
+      await ch.click(".btn-ghost:has-text('Revenir au noyau de base')");
+      check((await ch.textContent(".chem-mol")).includes("nalidixique"), "chimie : retour au noyau de base = acide nalidixique");
+      // Jeu « Quelle famille ? » : 13 structures, sans légende qui donne la réponse.
+      await ch.click(".chem-modes .chip:has-text('Quelle famille ?')");
+      await ch.waitForSelector(".chem-choix");
+      check(await ch.locator(".chem-choice").count() === 13, "chimie : 13 sous-familles proposées");
+      check(await ch.locator(".chem-notes").count() === 0, "chimie : aucune légende sous la structure du quiz (elle donnerait la réponse)");
+      for (let k = 0; k < 13; k++) {
+        await ch.click(".chem-choice >> nth=0");
+        await ch.waitForSelector(".chem-correc");
+        check(await ch.locator(".chem-choice.ok").count() === 1, "chimie : la bonne réponse est mise en vert" + (k ? " (" + (k + 1) + ")" : ""));
+        await ch.click(".chem-correc .chunky");
+      }
+      await ch.waitForSelector(".chem-fin");
+      check(/\d+ \/ 13/.test(await ch.textContent(".chem-fin h2")), "chimie : score sur 13 en fin de partie");
+      check(await ch.evaluate(() => localStorage.getItem("lmdp-familles-record") !== null), "chimie : le record est gardé dans le navigateur");
+      await ch.screenshot({ path: path.join(OUT, "17o-chimie-quiz.png"), fullPage: true });
+      // Succès « Pharmacomodulateur » : propre à la pharma, décroché par un sans-faute.
+      await ch.evaluate(() => localStorage.setItem("lmdp-familles-record", "13"));
+      await ch.goto(`${BASE}/succes`);
+      await ch.waitForSelector(".ach");
+      check(await ch.locator("[data-ach=familles].on").count() === 1
+        && (await ch.textContent("[data-ach=familles]")).includes("Pharmacomodulateur"), "chimie : succès « Pharmacomodulateur » débloqué à 13 / 13");
+      await ch.evaluate(() => { localStorage.removeItem("lmdp-filiere-apercu"); localStorage.removeItem("lmdp-familles-record"); });
+      await ch.goto(`${BASE}/succes`);
+      await ch.waitForSelector(".ach");
+      check(await ch.locator("[data-ach=familles]").count() === 0, "chimie : le succès n'existe pas en médecine");
+      await ch.close();
+    }
     delete dp.article_path;
     // Épreuve en plusieurs parties : chaque partie affiche son propre énoncé au-dessus de ses questions.
     dp.parts = [{ from: 1, title: "Partie A : arrivée aux urgences", intro: dp.intro }, { from: 2, title: "Partie B : la suite", intro: dp.intro + " Suite du dossier." }];

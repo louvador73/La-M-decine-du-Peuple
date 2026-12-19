@@ -13,6 +13,8 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  { date: "2026-12-19", icon: "⚗️", title: "Nouvel outil : la chimie thérapeutique", filieres: ["pharma"], to: "/outils/chimie-therapeutique",
+    text: "Outils → « Chimie thérapeutique » → « Antibiotiques ». Construis la molécule substituant par substituant (chaîne en 6 des pénicillines, positions 7 et 3 des céphalosporines, 1, 6, 7 et 8 des quinolones) et regarde bouger le spectre Gram + / Gram −, la résistance aux β-lactamases, la stabilité en milieu acide et l'absorption orale. Chaque jauge se touche pour lire la phrase du cours qui la justifie, et le site reconnaît la molécule obtenue. Puis teste-toi : « Quelle famille ? », 13 structures à classer, avec un succès à décrocher." },
   { date: "2026-12-18", icon: "🧠", title: "Neuro : 13 fiches de cours, une par SEPI", ue: "Système nerveux et extrémité céphalique",
     to: "/fiches?matiere=Syst%C3%A8me+nerveux+et+extr%C3%A9mit%C3%A9+c%C3%A9phalique",
     text: "Du SEPI 1 au SEPI 13 : le cours du prof remis au propre, dans l'ordre des diapos. Claires (définitions encadrées, « À retenir » à la fin de chaque partie), synthétisées (l'essentiel en gras, tableaux récap, schémas du cours) et assez complètes pour comprendre le cours avec, pas juste l'apprendre. Les erreurs des diapos sont signalées et corrigées. Dans Cours → Système nerveux et extrémité céphalique (touche cette annonce)." },
