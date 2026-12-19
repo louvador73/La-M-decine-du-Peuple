@@ -2659,3 +2659,80 @@ button.agenda-day-title { text-decoration: none; color: var(--text); }
   .agenda-pill.mine { height: 6px; }
   .agenda-dow { font-size: 10px; }
 }
+
+/* ---------- Chimie thérapeutique (19/12) : structures dessinées par le site, jauges de RSA ---------- */
+.chem-page .page-title { margin-bottom: 6px; }
+.chem-modes, .chem-familles { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.chem-titre { font-size: 19px; margin: 14px 0 4px; }
+.chem-layout { display: grid; gap: 16px; margin-top: 14px; }
+@media (min-width: 900px) { .chem-layout { grid-template-columns: 1.05fr .95fr; align-items: start; } }
+.chem-col { display: grid; gap: 12px; align-content: start; }
+
+.chem-stage {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 10px; box-shadow: var(--shadow);
+}
+.chem-svg { display: block; width: 100%; height: auto; }
+.chem-bond { stroke: var(--text); stroke-width: 2; stroke-linecap: round; }
+.chem-atom { font: 600 15px/1 ui-sans-serif, system-ui, sans-serif; fill: var(--text); }
+.chem-s { fill: #b45309; } .chem-n { fill: #1d4ed8; } .chem-o { fill: #b91c1c; } .chem-f { fill: #0f766e; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .chem-s { fill: #fbbf24; }
+  :root:not([data-theme="light"]) .chem-n { fill: #93c5fd; }
+  :root:not([data-theme="light"]) .chem-o { fill: #fca5a5; }
+  :root:not([data-theme="light"]) .chem-f { fill: #5eead4; }
+}
+.chem-num { font: 600 11px/1 ui-sans-serif, system-ui, sans-serif; fill: var(--muted); }
+.chem-lock { fill: var(--bad-soft); stroke: var(--bad); stroke-width: 1.5; stroke-dasharray: 5 4; opacity: .55; }
+.chem-notes { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
+.chem-notes li { margin: 2px 0; }
+.chem-check { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+.chem-verrou {
+  margin: 0; padding: 10px 12px; border-radius: 12px; font-size: 13px;
+  background: var(--bad-soft); color: var(--bad);
+}
+.chem-mol { margin: 0; padding: 12px 14px; border-radius: var(--radius); background: var(--accent-soft); }
+.chem-mol strong { color: var(--accent); }
+.chem-mol p { margin: 4px 0 0; }
+
+.chem-pos h3 { font-size: 14px; margin: 0 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.chem-opts { display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.chem-opt {
+  display: grid; gap: 2px; text-align: left; padding: 8px 10px; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: inherit; font-size: 14px;
+}
+.chem-opt small { color: var(--muted); font-size: 12px; }
+.chem-opt.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.chem-opt.on small { color: var(--accent); }
+
+.chem-gauges { display: grid; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.chem-gauge-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px; width: 100%;
+  background: none; border: 0; padding: 0; cursor: pointer; color: inherit; text-align: left;
+}
+.chem-gauge-nom { font-size: 14px; font-weight: 600; }
+.chem-gauge-val { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.chem-gauge-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 5px; }
+.chem-gauge-bar span { height: 8px; border-radius: 99px; background: var(--line); transition: background .2s ease; }
+.chem-gauge-bar span.on { background: var(--accent); }
+.chem-why { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+.chem-why li { margin: 3px 0; }
+
+.chem-choix { display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin: 12px 0; }
+.chem-choice {
+  padding: 9px 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+  color: inherit; font-size: 14px; cursor: pointer; text-align: left;
+}
+.chem-choice:disabled { cursor: default; }
+.chem-choice.ok { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); font-weight: 600; }
+.chem-choice.ko { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+.chem-correc { padding: 12px 14px; border-radius: var(--radius); }
+.chem-correc.ok { background: var(--ok-soft); color: var(--ok); }
+.chem-correc.ko { background: var(--bad-soft); color: var(--bad); }
+.chem-correc p { margin: 6px 0 10px; color: var(--text); }
+.chem-fin ul { padding-left: 18px; font-size: 14px; }
+.chem-fin li { margin: 6px 0; }
+.chem-source { margin-top: 22px; }
+.tool-chimie { color: var(--accent); background: var(--accent-soft); display: grid; place-items: center; }
+.tool-chimie svg { width: 100%; height: 100%; }
+.chem-chapter-visual { font-size: 40px; display: grid; place-items: center; background: var(--accent-soft); }

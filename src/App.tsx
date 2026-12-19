@@ -54,6 +54,8 @@ const SurveyAdmin = lazy(() => import("./admin/SurveyAdmin").then((m) => ({ defa
 const FeedbackPage = lazy(() => import("./pages/FeedbackPage").then((m) => ({ default: m.FeedbackPage })));
 const ImagerieAtlasPage = lazy(() => import("./pages/ImagerieAtlasPage").then((m) => ({ default: m.ImagerieAtlasPage })));
 const HistoDigPage = lazy(() => import("./pages/HistoDigPage").then((m) => ({ default: m.HistoDigPage })));
+const ChimieTherapeutiquePage = lazy(() => import("./pages/ChimieTherapeutiquePage").then((m) => ({ default: m.ChimieTherapeutiquePage })));
+const ChimieAntibiotiquesPage = lazy(() => import("./pages/ChimieAntibiotiquesPage").then((m) => ({ default: m.ChimieAntibiotiquesPage })));
 const HistoAtlasPage = lazy(() => import("./pages/HistoAtlasPage").then((m) => ({ default: m.HistoAtlasPage })));
 const RadioAtlasPage = lazy(() => import("./pages/RadioAtlasPage").then((m) => ({ default: m.RadioAtlasPage })));
 const ArticlePage = lazy(() => import("./pages/ArticlePage").then((m) => ({ default: m.ArticlePage })));
@@ -106,6 +108,7 @@ const PAGES = [
   () => import("./pages/HistoAtlasPage"),
   () => import("./pages/HistoDigPage"),
   () => import("./pages/ImagerieAtlasPage"),
+  () => import("./pages/ChimieTherapeutiquePage"),
   () => import("./pages/RadioAtlasPage"),
   () => import("./pages/RanksPage"),
   () => import("./pages/ReadinessPage"),
@@ -198,6 +201,8 @@ export function App() {
                 <Route path="outils/histologie" element={<HistoAtlasPage />} />
                 <Route path="outils/histologie-dig" element={<HistoDigPage />} />
                 <Route path="outils/imagerie" element={<ImagerieAtlasPage />} />
+                <Route path="outils/chimie-therapeutique" element={<ChimieTherapeutiquePage />} />
+                <Route path="outils/chimie-therapeutique/antibiotiques" element={<ChimieAntibiotiquesPage />} />
                 <Route path="lecture/:caseId" element={<ArticlePage />} />
                 <Route path="dossiers" element={<CasesPage />} />
               </Route>

@@ -494,7 +494,7 @@ describe("succès et combos", async () => {
   const { achievements } = await import("./achievements");
   const { bestRun } = await import("./fx");
   const at = (q: string, score: number, iso: string, mode: Attempt["mode"] = "libre") => ({ question_id: q, score, created_at: iso, mode });
-  const base = { questionInfo: new Map([["q1", { ue: "Cardiologie", faculty: true }], ["q2", { ue: "LCA", faculty: false }]]), duelsWon: 0, bestStreak: 0, gramBest: 0, supporter: false };
+  const base = { questionInfo: new Map([["q1", { ue: "Cardiologie", faculty: true }], ["q2", { ue: "LCA", faculty: false }]]), duelsWon: 0, bestStreak: 0, gramBest: 0, famillesBest: 0, supporter: false };
   const get = (list: ReturnType<typeof achievements>, id: string) => list.find((a) => a.id === id)!;
 
   it("plus longue suite de bonnes réponses", () => {
