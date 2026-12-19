@@ -2018,6 +2018,28 @@ function check(cond, msg) {
       const man = await page.evaluate(() => fetch("/manifest.webmanifest").then((r) => r.json()));
       const icon = await page.evaluate(() => fetch("/icons/icon-512.png").then((r) => r.status));
       check(man.display === "standalone" && man.icons.length === 3 && icon === 200, "appli : manifeste et icônes en ligne");
+      // Pharma (19/12) : son propre manifeste, ses icônes, et le logo posé sur l'onglet et l'écran d'accueil.
+      const manPh = await page.evaluate(() => fetch("/manifest-pharma.webmanifest").then((r) => r.json()));
+      const iconsPh = await page.evaluate(() => Promise.all(
+        ["/icons/pharma-192.png", "/icons/pharma-512.png", "/icons/pharma-maskable-512.png", "/icons/pharma-apple-touch-icon.png", "/logo-pharma.svg"]
+          .map((u) => fetch(u).then((r) => r.status))));
+      check(manPh.name === "La Pharma du Peuple" && manPh.icons.every((i) => i.src.includes("pharma")) && iconsPh.every((s) => s === 200),
+        "appli : manifeste et icônes de La Pharma du Peuple en ligne");
+      await page.evaluate(() => localStorage.setItem("lmdp-filiere-apercu", "pharma"));
+      await page.goto(BASE + "/");
+      await page.waitForSelector("html[data-filiere=pharma]");
+      const links = await page.evaluate(() => [
+        document.querySelector('link[rel="manifest"]').getAttribute("href"),
+        document.querySelector('link[rel="apple-touch-icon"]').getAttribute("href"),
+        document.querySelector('link[rel="icon"]').getAttribute("href"),
+      ]);
+      check(links[0] === "/manifest-pharma.webmanifest" && links[1] === "/icons/pharma-apple-touch-icon.png" && links[2] === "/logo-pharma.svg",
+        "pharma : manifeste, icône d'écran d'accueil et favicon de la filière");
+      await page.evaluate(() => localStorage.removeItem("lmdp-filiere-apercu"));
+      await page.goto(BASE + "/");
+      await page.waitForSelector(".player");
+      check(await page.evaluate(() => document.querySelector('link[rel="manifest"]').getAttribute("href")) === "/manifest.webmanifest",
+        "médecine : manifeste d'origine conservé");
       await page.goto(BASE + "/");
       await page.waitForSelector(".install-app");
       await page.click(".install-app >> text=Plus tard");
