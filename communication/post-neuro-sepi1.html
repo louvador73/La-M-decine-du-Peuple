@@ -1,0 +1,104 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden;font-family:'Inter Display','Inter',sans-serif}
+.s{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;padding:200px 70px 0;color:#0b4f4a;text-align:center;
+  background:radial-gradient(circle at 50% 22%,#f2faf8 0%,#dcefeb 45%,#b9ddd7 100%)}
+.s.on{display:flex}
+.p2{position:absolute;top:44px;right:56px;width:116px;height:116px;border-radius:50%;background:#0f766e;color:#fff;border:6px solid #fff;display:grid;place-items:center;font-weight:900;font-size:48px;letter-spacing:-.02em;box-shadow:0 8px 22px rgba(11,79,74,.25)}
+.brand{position:absolute;top:70px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:16px;font-weight:800;font-size:32px;color:#0b4f4a}
+.brand svg{width:56px;height:56px}
+.pill{background:#0f766e;color:#fff;font-weight:800;font-size:32px;letter-spacing:.06em;text-transform:uppercase;padding:14px 38px;border-radius:99px}
+.big{font-weight:900;font-size:230px;line-height:.9;letter-spacing:-.04em;color:#0f766e;margin-top:30px}
+h1{font-weight:900;font-size:88px;line-height:1.02;letter-spacing:-.02em;color:#0b3f3b;margin-top:8px}
+h1 em{font-style:normal;color:#14a394}
+.sub{font-size:36px;font-weight:600;color:#3d5a57;margin-top:22px;line-height:1.3}
+.thumbs{display:flex;gap:22px;margin-top:40px}
+.thumbs div{width:280px;height:250px;border-radius:24px;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 26px rgba(11,79,74,.22);background:#000}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.duo{display:flex;gap:28px;margin-top:34px;align-items:flex-start}
+.col{display:flex;flex-direction:column;align-items:center;gap:16px}
+.lab{font-size:30px;font-weight:800;color:#0b3f3b}
+.lab i{font-style:normal;display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#0f766e;color:#fff;margin-right:12px;font-size:30px}
+.shot{position:relative;border-radius:26px;overflow:hidden;border:7px solid #fff;box-shadow:0 12px 30px rgba(11,79,74,.22);background:#000}
+.shot img{display:block;width:100%}
+.ring{position:absolute;border:6px solid #22c55e;border-radius:50%}
+.tap{position:absolute;width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;background:rgba(20,163,148,.35);border:5px solid #fff;display:grid;place-items:center;font-size:38px}
+.mark{position:absolute;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:#facc15;border:5px solid #fff;display:grid;place-items:center;font-size:34px;font-weight:900;color:#0b3f3b;box-shadow:0 0 0 3px rgba(0,0,0,.35)}
+.verdict{margin-top:24px;background:#fff;border-radius:24px;padding:22px 34px;font-size:32px;font-weight:600;color:#1f2937;box-shadow:0 8px 22px rgba(11,79,74,.12);text-align:left;width:100%}
+.verdict b{color:#15803d}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;margin-top:30px}
+.ch{background:#fff;border:4px solid #dbe7e4;border-radius:22px;padding:20px 16px;font-size:32px;font-weight:700;color:#1f2937}
+.ch.ok{border-color:#22c55e;background:#ecfdf3;color:#15803d}
+.rows{display:flex;flex-direction:column;gap:18px;width:100%;margin-top:40px}
+.r{background:#fff;border-radius:24px;padding:20px 36px;display:flex;align-items:center;gap:30px;text-align:left;box-shadow:0 8px 22px rgba(11,79,74,.12)}
+.r .n{flex:none;width:116px;font-size:62px;font-weight:900;color:#0f766e}
+.r .t{font-size:34px;font-weight:600;color:#1f2937;line-height:1.2}
+.r .t small{display:block;font-size:27px;font-weight:500;color:#5b6472;margin-top:4px}
+.path{display:flex;flex-direction:column;gap:14px;width:100%;margin-top:44px}
+.step{background:#fff;border-radius:26px;padding:24px 36px;display:flex;align-items:center;gap:28px;text-align:left;box-shadow:0 8px 22px rgba(11,79,74,.12)}
+.step .n{flex:none;width:76px;height:76px;border-radius:50%;background:#0f766e;color:#fff;display:grid;place-items:center;font-size:42px;font-weight:900}
+.step .t{font-size:42px;font-weight:800;color:#1f2937}
+.step .t small{display:block;font-size:28px;font-weight:500;color:#5b6472;margin-top:4px}
+.arrow{font-size:34px;color:#14a394;font-weight:900;line-height:.6}
+.bar{position:absolute;left:70px;right:70px;bottom:70px;background:#0b4f4a;color:#fff;border-radius:28px;padding:26px 42px;display:flex;align-items:center;justify-content:space-between}
+.bar span{font-size:28px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.bar b{font-size:44px;font-weight:900}
+.ideas{display:flex;flex-direction:column;gap:26px;width:100%;margin-top:60px}
+.ideas div{background:#fff;border-radius:26px;padding:34px 38px;display:flex;align-items:center;gap:26px;text-align:left;font-size:36px;font-weight:700;color:#1f2937;box-shadow:0 8px 22px rgba(11,79,74,.12)}
+.ideas i{font-style:normal;flex:none;width:76px;height:76px;border-radius:50%;background:#e0f2ef;display:grid;place-items:center;font-size:42px}
+.ask{margin-top:60px;font-size:46px;font-weight:900;color:#0b3f3b}
+.ask em{font-style:normal;color:#14a394}
+
+.cov{display:flex;gap:0;margin-top:34px;height:250px}
+.cov div{width:260px;height:250px;border-radius:20px;overflow:hidden;border:6px solid #fff;box-shadow:0 12px 30px rgba(11,79,74,.25);background:#fff;margin:0 -30px}
+.cov div:nth-child(1){transform:rotate(-7deg) translateY(16px)}.cov div:nth-child(3){transform:rotate(7deg) translateY(16px)}.cov div:nth-child(2){position:relative;z-index:2}
+.cov img{width:100%;height:100%;object-fit:cover;object-position:top}
+.ex{width:100%;border-radius:22px;overflow:hidden;border:6px solid #fff;box-shadow:0 12px 30px rgba(11,79,74,.22);background:#fff;margin-top:30px}
+.ex img{display:block;width:100%}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.tags span{background:#fff;border-radius:99px;padding:12px 24px;font-size:28px;font-weight:700;color:#0b3f3b;box-shadow:0 6px 16px rgba(11,79,74,.12)}
+.tags span b{color:#0f766e}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;width:100%;margin-top:30px;text-align:left}
+.list div{background:#fff;border-radius:18px;padding:13px 20px;font-size:25px;font-weight:600;color:#1f2937;box-shadow:0 6px 16px rgba(11,79,74,.10);line-height:1.15}
+.list b{color:#0f766e;font-weight:900;margin-right:8px}
+.ex.tall img{max-height:760px;object-fit:cover;object-position:top}
+.where{margin-top:26px;background:#0f766e;color:#fff;border-radius:22px;padding:20px 30px;font-size:32px;font-weight:800}
+</style></head><body>
+<section class="s" id="s1">
+  <div class="p2">P2</div>
+  <div class="brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f766e"/><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>La Médecine du Peuple</div>
+  <div class="pill">Dispo · Neuro SEPI 1</div>
+  <h1 style="margin-top:26px;font-size:68px">Système nerveux central :<br><em>développement et histologie</em></h1>
+  <div class="sub">La fiche du SEPI 1 est sur le site,<br>construite d’après <b>les diaporamas des profs sur UNESS</b></div>
+  <div class="ex" style="width:860px"><img src="post-neuro-sepi1/synthese.jpg" alt="" style="max-height:490px;object-fit:cover;object-position:top"></div>
+  <div class="bar"><span>Pour les P2</span><b>Swipe 👉</b></div>
+</section>
+<section class="s" id="s2">
+  <div class="p2">P2</div>
+  <div class="brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f766e"/><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>La Médecine du Peuple</div>
+  <div class="pill">Pas à pas</div>
+  <h1 style="margin-top:24px;font-size:70px">La neurulation, <em>étape par étape</em></h1>
+  <div class="ex"><img src="post-neuro-sepi1/neurulation.jpg" alt="" style="max-height:660px;object-fit:cover;object-position:top"></div>
+  <div class="bar"><span>Pour les P2</span><b>Swipe 👉</b></div>
+</section>
+<section class="s" id="s3">
+  <div class="p2">P2</div>
+  <div class="brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f766e"/><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>La Médecine du Peuple</div>
+  <div class="pill">Tout relier</div>
+  <h1 style="margin-top:24px;font-size:66px">Des 3 vésicules aux 5,<br><em>en un tableau</em></h1>
+  <div class="ex"><img src="post-neuro-sepi1/vesicules.jpg" alt=""></div>
+  <div class="tags"><span><b>Définitions</b> encadrées</span><span><b>Schémas</b> du cours</span><span><b>À retenir</b> à chaque partie</span></div>
+  <div class="bar"><span>Pour les P2</span><b>Swipe 👉</b></div>
+</section>
+<section class="s" id="s4">
+  <div class="p2">P2</div>
+  <div class="brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f766e"/><path d="M6 17h5l2-6 4 12 3-9 2 3h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>La Médecine du Peuple</div>
+  <div class="pill">31 pages, le cours entier</div>
+  <h1 style="margin-top:24px;font-size:66px">Tu comprends le cours,<br><em>pas juste les mots-clés</em></h1>
+  <div class="sub" style="font-size:30px;margin-top:10px">Tout vient des diaporamas des profs sur UNESS, remis au propre</div>
+  <div class="ex" style="width:880px"><img src="post-neuro-sepi1/ventricules.jpg" alt="" style="max-height:490px;object-fit:cover;object-position:top"></div>
+  <div class="where">Onglet « Cours » → Système nerveux → SEPI 1</div>
+  <div class="bar"><span>Sur le site</span><b>Lien en bio 🔗</b></div>
+</section>
+<script>const id=(location.hash||'#s1').slice(1);document.getElementById(id).classList.add('on')</script>
+</body></html>
